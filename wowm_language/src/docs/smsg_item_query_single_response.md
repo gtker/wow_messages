@@ -29,7 +29,7 @@ smsg SMSG_ITEM_QUERY_SINGLE_RESPONSE = 0x0058 {
         Spell required_spell;
         u32 required_honor_rank;
         u32 required_city_rank;
-        (u32)Faction required_faction;
+        Faction required_faction;
         u32 required_faction_rank;
         u32 max_count;
         u32 stackable;
@@ -301,7 +301,7 @@ smsg SMSG_ITEM_QUERY_SINGLE_RESPONSE = 0x0058 {
         Spell required_spell;
         u32 required_honor_rank;
         u32 required_city_rank;
-        (u32)Faction required_faction;
+        Faction required_faction;
         u32 required_faction_rank;
         u32 max_count;
         u32 stackable;
@@ -460,7 +460,7 @@ smsg SMSG_ITEM_QUERY_SINGLE_RESPONSE = 0x0058 {
         Spell required_spell;
         u32 required_honor_rank;
         u32 required_city_rank;
-        (u32)Faction required_faction;
+        Faction required_faction;
         u32 required_faction_rank;
         u32 max_count;
         u32 stackable;

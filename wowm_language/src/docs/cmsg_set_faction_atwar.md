@@ -26,8 +26,8 @@ CMSG have a header of 6 bytes.
 
 | Offset | Size / Endianness | Type | Name | Comment |
 | ------ | ----------------- | ---- | ---- | ------- |
-| 0x06 | 2 / - | [Faction](faction.md) | faction |  |
-| 0x08 | 1 / - | [FactionFlag](factionflag.md) | flags |  |
+| 0x06 | 4 / - | [Faction](faction.md) | faction |  |
+| 0x0A | 1 / - | [FactionFlag](factionflag.md) | flags |  |
 
 ## Client Version 2.4.3
 
@@ -55,8 +55,8 @@ CMSG have a header of 6 bytes.
 
 | Offset | Size / Endianness | Type | Name | Comment |
 | ------ | ----------------- | ---- | ---- | ------- |
-| 0x06 | 2 / - | [Faction](faction.md) | faction |  |
-| 0x08 | 1 / - | [FactionFlag](factionflag.md) | flags |  |
+| 0x06 | 4 / - | [Faction](faction.md) | faction |  |
+| 0x0A | 1 / - | [FactionFlag](factionflag.md) | flags |  |
 
 ## Client Version 3.3.5
 
@@ -84,6 +84,6 @@ CMSG have a header of 6 bytes.
 
 | Offset | Size / Endianness | Type | Name | Comment |
 | ------ | ----------------- | ---- | ---- | ------- |
-| 0x06 | 2 / - | [Faction](faction.md) | faction |  |
-| 0x08 | 1 / - | [FactionFlag](factionflag.md) | flags |  |
+| 0x06 | 4 / - | [Faction](faction.md) | faction |  |
+| 0x0A | 1 / - | [FactionFlag](factionflag.md) | flags |  |
 

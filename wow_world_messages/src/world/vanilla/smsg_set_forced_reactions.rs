@@ -30,7 +30,7 @@ impl SMSG_SET_FORCED_REACTIONS {
         let reactions = {
             let mut reactions = Vec::with_capacity(amount_of_reactions as usize);
 
-            let allocation_size = u64::from(amount_of_reactions) * 6;
+            let allocation_size = u64::from(amount_of_reactions) * 8;
             if allocation_size > crate::errors::MAX_ALLOCATION_SIZE {
                 return Err(crate::errors::ParseErrorKind::AllocationTooLargeError(allocation_size));
             }
@@ -92,7 +92,7 @@ impl crate::Message for SMSG_SET_FORCED_REACTIONS {
             writeln!(s, "    /* reactions: ForcedReaction[amount_of_reactions] start */").unwrap();
             for (i, v) in self.reactions.iter().enumerate() {
                 writeln!(s, "    /* reactions: ForcedReaction[amount_of_reactions] {i} start */").unwrap();
-                crate::util::write_bytes(&mut s, &mut bytes, 2, "faction", "        ");
+                crate::util::write_bytes(&mut s, &mut bytes, 4, "faction", "        ");
                 crate::util::write_bytes(&mut s, &mut bytes, 4, "reputation_rank", "        ");
                 writeln!(s, "    /* reactions: ForcedReaction[amount_of_reactions] {i} end */").unwrap();
             }
@@ -135,7 +135,7 @@ impl crate::vanilla::ServerMessage for SMSG_SET_FORCED_REACTIONS {}
 impl SMSG_SET_FORCED_REACTIONS {
     pub(crate) fn size(&self) -> usize {
         4 // amount_of_reactions: u32
-        + self.reactions.len() * 6 // reactions: ForcedReaction[amount_of_reactions]
+        + self.reactions.len() * 8 // reactions: ForcedReaction[amount_of_reactions]
     }
 }
 

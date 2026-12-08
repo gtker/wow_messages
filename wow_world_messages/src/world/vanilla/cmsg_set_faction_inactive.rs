@@ -18,12 +18,12 @@ pub struct CMSG_SET_FACTION_INACTIVE {
 impl crate::private::Sealed for CMSG_SET_FACTION_INACTIVE {}
 impl CMSG_SET_FACTION_INACTIVE {
     fn read_inner(mut r: &mut &[u8], body_size: u32) -> Result<Self, crate::errors::ParseErrorKind> {
-        if body_size != 3 {
+        if body_size != 5 {
             return Err(crate::errors::ParseErrorKind::InvalidSize);
         }
 
         // faction: Faction
-        let faction = crate::util::read_u16_le(&mut r)?.try_into()?;
+        let faction = crate::util::read_u32_le(&mut r)?.try_into()?;
 
         // inactive: Bool
         let inactive = crate::util::read_bool_u8(&mut r)?;
@@ -58,7 +58,7 @@ impl crate::Message for CMSG_SET_FACTION_INACTIVE {
 
         writeln!(s, "}} [").unwrap();
 
-        let [a, b] = 7_u16.to_be_bytes();
+        let [a, b] = 9_u16.to_be_bytes();
         writeln!(s, "    {a:#04X}, {b:#04X}, /* size */").unwrap();
         let [a, b, c, d] = 791_u32.to_le_bytes();
         writeln!(s, "    {a:#04X}, {b:#04X}, {c:#04X}, {d:#04X}, /* opcode */").unwrap();
@@ -66,7 +66,7 @@ impl crate::Message for CMSG_SET_FACTION_INACTIVE {
         self.write_into_vec(&mut bytes).unwrap();
         let mut bytes = bytes.into_iter();
 
-        crate::util::write_bytes(&mut s, &mut bytes, 2, "faction", "    ");
+        crate::util::write_bytes(&mut s, &mut bytes, 4, "faction", "    ");
         crate::util::write_bytes(&mut s, &mut bytes, 1, "inactive", "    ");
 
 
@@ -78,7 +78,7 @@ impl crate::Message for CMSG_SET_FACTION_INACTIVE {
     }
 
     fn size_without_header(&self) -> u32 {
-        3
+        5
     }
 
     fn write_into_vec(&self, mut w: impl Write) -> Result<(), std::io::Error> {

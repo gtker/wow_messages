@@ -1,6 +1,6 @@
 /// Auto generated from the original `wowm` in file [`wow_message_parser/wowm/world/faction/faction.wowm:1`](https://github.com/gtker/wow_messages/tree/main/wow_message_parser/wowm/world/faction/faction.wowm#L1):
 /// ```text
-/// enum Faction : u16 {
+/// enum Faction : u32 {
 ///     NONE = 0;
 ///     PLAYER_HUMAN = 1;
 ///     PLAYER_ORC = 2;
@@ -392,7 +392,7 @@ pub enum Faction {
 }
 
 impl Faction {
-    pub const fn as_int(&self) -> u16 {
+    pub const fn as_int(&self) -> u32 {
         match self {
             Self::None => 0x0,
             Self::PlayerHuman => 0x1,
@@ -784,7 +784,7 @@ impl Faction {
         ]
     }
 
-    pub const fn from_int(value: u16) -> Result<Self, crate::errors::EnumError> {
+    pub const fn from_int(value: u32) -> Result<Self, crate::errors::EnumError> {
         match value {
             0 => Ok(Self::None),
             1 => Ok(Self::PlayerHuman),
@@ -1382,9 +1382,9 @@ impl std::fmt::Display for Faction {
     }
 }
 
-impl TryFrom<u16> for Faction {
+impl TryFrom<u32> for Faction {
     type Error = crate::errors::EnumError;
-    fn try_from(value: u16) -> Result<Self, Self::Error> {
+    fn try_from(value: u32) -> Result<Self, Self::Error> {
         Self::from_int(value)
     }
 }
@@ -1396,19 +1396,17 @@ impl TryFrom<u8> for Faction {
     }
 }
 
-impl TryFrom<u32> for Faction {
+impl TryFrom<u16> for Faction {
     type Error = crate::errors::EnumError;
-    fn try_from(value: u32) -> Result<Self, Self::Error> {
-        TryInto::<u16>::try_into(value)
-            .map_err(|_| crate::errors::EnumError::new(NAME, value.into()))?
-            .try_into()
+    fn try_from(value: u16) -> Result<Self, Self::Error> {
+        Self::from_int(value.into())
     }
 }
 
 impl TryFrom<u64> for Faction {
     type Error = crate::errors::EnumError;
     fn try_from(value: u64) -> Result<Self, Self::Error> {
-        TryInto::<u16>::try_into(value)
+        TryInto::<u32>::try_into(value)
             .map_err(|_| crate::errors::EnumError::new(NAME, value.into()))?
             .try_into()
     }
@@ -1417,7 +1415,7 @@ impl TryFrom<u64> for Faction {
 impl TryFrom<i8> for Faction {
     type Error = crate::errors::EnumError;
     fn try_from(value: i8) -> Result<Self, Self::Error> {
-        TryInto::<u16>::try_into(value)
+        TryInto::<u32>::try_into(value)
             .map_err(|_| crate::errors::EnumError::new(NAME, value.into()))?
             .try_into()
     }
@@ -1426,24 +1424,24 @@ impl TryFrom<i8> for Faction {
 impl TryFrom<i16> for Faction {
     type Error = crate::errors::EnumError;
     fn try_from(value: i16) -> Result<Self, Self::Error> {
-        let v = u16::from_le_bytes(value.to_le_bytes());
-        Self::from_int(v)
+        TryInto::<u32>::try_into(value)
+            .map_err(|_| crate::errors::EnumError::new(NAME, value.into()))?
+            .try_into()
     }
 }
 
 impl TryFrom<i32> for Faction {
     type Error = crate::errors::EnumError;
     fn try_from(value: i32) -> Result<Self, Self::Error> {
-        TryInto::<u16>::try_into(value)
-            .map_err(|_| crate::errors::EnumError::new(NAME, value.into()))?
-            .try_into()
+        let v = u32::from_le_bytes(value.to_le_bytes());
+        Self::from_int(v)
     }
 }
 
 impl TryFrom<i64> for Faction {
     type Error = crate::errors::EnumError;
     fn try_from(value: i64) -> Result<Self, Self::Error> {
-        TryInto::<u16>::try_into(value)
+        TryInto::<u32>::try_into(value)
             .map_err(|_| crate::errors::EnumError::new(NAME, value.into()))?
             .try_into()
     }
@@ -1452,7 +1450,7 @@ impl TryFrom<i64> for Faction {
 impl TryFrom<usize> for Faction {
     type Error = crate::errors::EnumError;
     fn try_from(value: usize) -> Result<Self, Self::Error> {
-        TryInto::<u16>::try_into(value)
+        TryInto::<u32>::try_into(value)
             .map_err(|_| crate::errors::EnumError::new(NAME, value as i128))?
             .try_into()
     }

@@ -125502,7 +125502,7 @@
             }
           }
         ],
-        "integer_type": "U16",
+        "integer_type": "U32",
         "tags": {
           "version": {
             "version_type_tag": "world",
@@ -128380,7 +128380,7 @@
             "tags": {}
           }
         ],
-        "integer_type": "U16",
+        "integer_type": "U32",
         "tags": {
           "version": {
             "version_type_tag": "world",
@@ -131936,7 +131936,7 @@
             }
           }
         ],
-        "integer_type": "U16",
+        "integer_type": "U32",
         "tags": {
           "version": {
             "version_type_tag": "world",
@@ -216695,8 +216695,8 @@
         },
         "sizes": {
           "constant_sized": true,
-          "minimum_size": 6,
-          "maximum_size": 6
+          "minimum_size": 8,
+          "maximum_size": 8
         },
         "members": [
           {
@@ -216706,7 +216706,7 @@
               "data_type": {
                 "data_type_tag": "Enum",
                 "type_name": "Faction",
-                "integer_type": "U16",
+                "integer_type": "U32",
                 "tags": {
                   "version": {
                     "version_type_tag": "world",
@@ -216795,8 +216795,8 @@
         },
         "sizes": {
           "constant_sized": true,
-          "minimum_size": 6,
-          "maximum_size": 6
+          "minimum_size": 8,
+          "maximum_size": 8
         },
         "members": [
           {
@@ -216806,7 +216806,7 @@
               "data_type": {
                 "data_type_tag": "Enum",
                 "type_name": "Faction",
-                "integer_type": "U16",
+                "integer_type": "U32",
                 "tags": {
                   "version": {
                     "version_type_tag": "world",
@@ -216895,8 +216895,8 @@
         },
         "sizes": {
           "constant_sized": true,
-          "minimum_size": 6,
-          "maximum_size": 6
+          "minimum_size": 8,
+          "maximum_size": 8
         },
         "members": [
           {
@@ -216906,7 +216906,7 @@
               "data_type": {
                 "data_type_tag": "Enum",
                 "type_name": "Faction",
-                "integer_type": "U16",
+                "integer_type": "U32",
                 "tags": {
                   "version": {
                     "version_type_tag": "world",
@@ -216995,8 +216995,8 @@
         },
         "sizes": {
           "constant_sized": true,
-          "minimum_size": 6,
-          "maximum_size": 6
+          "minimum_size": 8,
+          "maximum_size": 8
         },
         "members": [
           {
@@ -217006,7 +217006,7 @@
               "data_type": {
                 "data_type_tag": "Enum",
                 "type_name": "Faction",
-                "integer_type": "U16",
+                "integer_type": "U32",
                 "tags": {
                   "version": {
                     "version_type_tag": "world",
@@ -217095,8 +217095,8 @@
         },
         "sizes": {
           "constant_sized": true,
-          "minimum_size": 6,
-          "maximum_size": 6
+          "minimum_size": 8,
+          "maximum_size": 8
         },
         "members": [
           {
@@ -217106,7 +217106,7 @@
               "data_type": {
                 "data_type_tag": "Enum",
                 "type_name": "Faction",
-                "integer_type": "U16",
+                "integer_type": "U32",
                 "tags": {
                   "version": {
                     "version_type_tag": "world",
@@ -217195,8 +217195,8 @@
         },
         "sizes": {
           "constant_sized": true,
-          "minimum_size": 6,
-          "maximum_size": 6
+          "minimum_size": 8,
+          "maximum_size": 8
         },
         "members": [
           {
@@ -217206,7 +217206,7 @@
               "data_type": {
                 "data_type_tag": "Enum",
                 "type_name": "Faction",
-                "integer_type": "U16",
+                "integer_type": "U32",
                 "tags": {
                   "version": {
                     "version_type_tag": "world",
@@ -286550,7 +286550,7 @@
                       }
                     }
                   },
-                  "upcast": true
+                  "upcast": false
                 },
                 "constant_value": null,
                 "used_as_size_in": null,
@@ -288512,7 +288512,7 @@
                       }
                     }
                   },
-                  "upcast": true
+                  "upcast": false
                 },
                 "constant_value": null,
                 "used_as_size_in": null,
@@ -290754,7 +290754,7 @@
                       }
                     }
                   },
-                  "upcast": true
+                  "upcast": false
                 },
                 "constant_value": null,
                 "used_as_size_in": null,
@@ -292899,8 +292899,8 @@
         },
         "sizes": {
           "constant_sized": false,
-          "minimum_size": 224,
-          "maximum_size": 2264
+          "minimum_size": 228,
+          "maximum_size": 2268
         },
         "members": [
           {
@@ -292986,7 +292986,7 @@
               "data_type": {
                 "data_type_tag": "Enum",
                 "type_name": "Faction",
-                "integer_type": "U16",
+                "integer_type": "U32",
                 "tags": {
                   "version": {
                     "version_type_tag": "world",
@@ -293038,7 +293038,7 @@
               "data_type": {
                 "data_type_tag": "Enum",
                 "type_name": "Faction",
-                "integer_type": "U16",
+                "integer_type": "U32",
                 "tags": {
                   "version": {
                     "version_type_tag": "world",
@@ -293923,8 +293923,8 @@
         },
         "sizes": {
           "constant_sized": false,
-          "minimum_size": 240,
-          "maximum_size": 2280
+          "minimum_size": 244,
+          "maximum_size": 2284
         },
         "members": [
           {
@@ -294025,7 +294025,7 @@
               "data_type": {
                 "data_type_tag": "Enum",
                 "type_name": "Faction",
-                "integer_type": "U16",
+                "integer_type": "U32",
                 "tags": {
                   "version": {
                     "version_type_tag": "world",
@@ -294077,7 +294077,7 @@
               "data_type": {
                 "data_type_tag": "Enum",
                 "type_name": "Faction",
-                "integer_type": "U16",
+                "integer_type": "U32",
                 "tags": {
                   "version": {
                     "version_type_tag": "world",
@@ -295168,7 +295168,7 @@
                     }
                   }
                 },
-                "upcast": true
+                "upcast": false
               },
               "constant_value": null,
               "used_as_size_in": null,
@@ -295220,7 +295220,7 @@
                     }
                   }
                 },
-                "upcast": true
+                "upcast": false
               },
               "constant_value": null,
               "used_as_size_in": null,
@@ -502010,8 +502010,8 @@
         },
         "sizes": {
           "constant_sized": true,
-          "minimum_size": 2,
-          "maximum_size": 2
+          "minimum_size": 4,
+          "maximum_size": 4
         },
         "members": [
           {
@@ -502021,7 +502021,7 @@
               "data_type": {
                 "data_type_tag": "Enum",
                 "type_name": "Faction",
-                "integer_type": "U16",
+                "integer_type": "U32",
                 "tags": {
                   "version": {
                     "version_type_tag": "world",
@@ -502091,8 +502091,8 @@
         },
         "sizes": {
           "constant_sized": true,
-          "minimum_size": 2,
-          "maximum_size": 2
+          "minimum_size": 4,
+          "maximum_size": 4
         },
         "members": [
           {
@@ -502102,7 +502102,7 @@
               "data_type": {
                 "data_type_tag": "Enum",
                 "type_name": "Faction",
-                "integer_type": "U16",
+                "integer_type": "U32",
                 "tags": {
                   "version": {
                     "version_type_tag": "world",
@@ -502172,8 +502172,8 @@
         },
         "sizes": {
           "constant_sized": true,
-          "minimum_size": 2,
-          "maximum_size": 2
+          "minimum_size": 4,
+          "maximum_size": 4
         },
         "members": [
           {
@@ -502183,7 +502183,7 @@
               "data_type": {
                 "data_type_tag": "Enum",
                 "type_name": "Faction",
-                "integer_type": "U16",
+                "integer_type": "U32",
                 "tags": {
                   "version": {
                     "version_type_tag": "world",
@@ -502287,8 +502287,8 @@
                     },
                     "sizes": {
                       "constant_sized": true,
-                      "minimum_size": 6,
-                      "maximum_size": 6
+                      "minimum_size": 8,
+                      "maximum_size": 8
                     },
                     "members": [
                       {
@@ -502298,7 +502298,7 @@
                           "data_type": {
                             "data_type_tag": "Enum",
                             "type_name": "Faction",
-                            "integer_type": "U16",
+                            "integer_type": "U32",
                             "tags": {
                               "version": {
                                 "version_type_tag": "world",
@@ -502492,8 +502492,8 @@
                     },
                     "sizes": {
                       "constant_sized": true,
-                      "minimum_size": 6,
-                      "maximum_size": 6
+                      "minimum_size": 8,
+                      "maximum_size": 8
                     },
                     "members": [
                       {
@@ -502503,7 +502503,7 @@
                           "data_type": {
                             "data_type_tag": "Enum",
                             "type_name": "Faction",
-                            "integer_type": "U16",
+                            "integer_type": "U32",
                             "tags": {
                               "version": {
                                 "version_type_tag": "world",
@@ -502719,8 +502719,8 @@
                     },
                     "sizes": {
                       "constant_sized": true,
-                      "minimum_size": 6,
-                      "maximum_size": 6
+                      "minimum_size": 8,
+                      "maximum_size": 8
                     },
                     "members": [
                       {
@@ -502730,7 +502730,7 @@
                           "data_type": {
                             "data_type_tag": "Enum",
                             "type_name": "Faction",
-                            "integer_type": "U16",
+                            "integer_type": "U32",
                             "tags": {
                               "version": {
                                 "version_type_tag": "world",
@@ -502884,8 +502884,8 @@
         },
         "sizes": {
           "constant_sized": true,
-          "minimum_size": 3,
-          "maximum_size": 3
+          "minimum_size": 5,
+          "maximum_size": 5
         },
         "members": [
           {
@@ -502895,7 +502895,7 @@
               "data_type": {
                 "data_type_tag": "Enum",
                 "type_name": "Faction",
-                "integer_type": "U16",
+                "integer_type": "U32",
                 "tags": {
                   "version": {
                     "version_type_tag": "world",
@@ -503010,8 +503010,8 @@
         },
         "sizes": {
           "constant_sized": true,
-          "minimum_size": 3,
-          "maximum_size": 3
+          "minimum_size": 5,
+          "maximum_size": 5
         },
         "members": [
           {
@@ -503021,7 +503021,7 @@
               "data_type": {
                 "data_type_tag": "Enum",
                 "type_name": "Faction",
-                "integer_type": "U16",
+                "integer_type": "U32",
                 "tags": {
                   "version": {
                     "version_type_tag": "world",
@@ -503136,8 +503136,8 @@
         },
         "sizes": {
           "constant_sized": true,
-          "minimum_size": 3,
-          "maximum_size": 3
+          "minimum_size": 5,
+          "maximum_size": 5
         },
         "members": [
           {
@@ -503147,7 +503147,7 @@
               "data_type": {
                 "data_type_tag": "Enum",
                 "type_name": "Faction",
-                "integer_type": "U16",
+                "integer_type": "U32",
                 "tags": {
                   "version": {
                     "version_type_tag": "world",
@@ -640248,8 +640248,8 @@
                     },
                     "sizes": {
                       "constant_sized": true,
-                      "minimum_size": 6,
-                      "maximum_size": 6
+                      "minimum_size": 8,
+                      "maximum_size": 8
                     },
                     "members": [
                       {
@@ -640259,7 +640259,7 @@
                           "data_type": {
                             "data_type_tag": "Enum",
                             "type_name": "Faction",
-                            "integer_type": "U16",
+                            "integer_type": "U32",
                             "tags": {
                               "version": {
                                 "version_type_tag": "world",
@@ -640437,8 +640437,8 @@
                     },
                     "sizes": {
                       "constant_sized": true,
-                      "minimum_size": 6,
-                      "maximum_size": 6
+                      "minimum_size": 8,
+                      "maximum_size": 8
                     },
                     "members": [
                       {
@@ -640448,7 +640448,7 @@
                           "data_type": {
                             "data_type_tag": "Enum",
                             "type_name": "Faction",
-                            "integer_type": "U16",
+                            "integer_type": "U32",
                             "tags": {
                               "version": {
                                 "version_type_tag": "world",
@@ -640626,8 +640626,8 @@
                     },
                     "sizes": {
                       "constant_sized": true,
-                      "minimum_size": 6,
-                      "maximum_size": 6
+                      "minimum_size": 8,
+                      "maximum_size": 8
                     },
                     "members": [
                       {
@@ -640637,7 +640637,7 @@
                           "data_type": {
                             "data_type_tag": "Enum",
                             "type_name": "Faction",
-                            "integer_type": "U16",
+                            "integer_type": "U32",
                             "tags": {
                               "version": {
                                 "version_type_tag": "world",
@@ -697566,8 +697566,8 @@
         },
         "sizes": {
           "constant_sized": true,
-          "minimum_size": 3,
-          "maximum_size": 3
+          "minimum_size": 5,
+          "maximum_size": 5
         },
         "members": [
           {
@@ -697577,7 +697577,7 @@
               "data_type": {
                 "data_type_tag": "Enum",
                 "type_name": "Faction",
-                "integer_type": "U16",
+                "integer_type": "U32",
                 "tags": {
                   "version": {
                     "version_type_tag": "world",
@@ -697667,8 +697667,8 @@
         },
         "sizes": {
           "constant_sized": true,
-          "minimum_size": 3,
-          "maximum_size": 3
+          "minimum_size": 5,
+          "maximum_size": 5
         },
         "members": [
           {
@@ -697678,7 +697678,7 @@
               "data_type": {
                 "data_type_tag": "Enum",
                 "type_name": "Faction",
-                "integer_type": "U16",
+                "integer_type": "U32",
                 "tags": {
                   "version": {
                     "version_type_tag": "world",
@@ -697768,8 +697768,8 @@
         },
         "sizes": {
           "constant_sized": true,
-          "minimum_size": 3,
-          "maximum_size": 3
+          "minimum_size": 5,
+          "maximum_size": 5
         },
         "members": [
           {
@@ -697779,7 +697779,7 @@
               "data_type": {
                 "data_type_tag": "Enum",
                 "type_name": "Faction",
-                "integer_type": "U16",
+                "integer_type": "U32",
                 "tags": {
                   "version": {
                     "version_type_tag": "world",
@@ -697937,8 +697937,8 @@
         },
         "sizes": {
           "constant_sized": true,
-          "minimum_size": 2,
-          "maximum_size": 2
+          "minimum_size": 4,
+          "maximum_size": 4
         },
         "members": [
           {
@@ -697948,7 +697948,7 @@
               "data_type": {
                 "data_type_tag": "Enum",
                 "type_name": "Faction",
-                "integer_type": "U16",
+                "integer_type": "U32",
                 "tags": {
                   "version": {
                     "version_type_tag": "world",
@@ -698018,8 +698018,8 @@
         },
         "sizes": {
           "constant_sized": true,
-          "minimum_size": 2,
-          "maximum_size": 2
+          "minimum_size": 4,
+          "maximum_size": 4
         },
         "members": [
           {
@@ -698029,7 +698029,7 @@
               "data_type": {
                 "data_type_tag": "Enum",
                 "type_name": "Faction",
-                "integer_type": "U16",
+                "integer_type": "U32",
                 "tags": {
                   "version": {
                     "version_type_tag": "world",
@@ -698099,8 +698099,8 @@
         },
         "sizes": {
           "constant_sized": true,
-          "minimum_size": 2,
-          "maximum_size": 2
+          "minimum_size": 4,
+          "maximum_size": 4
         },
         "members": [
           {
@@ -698110,7 +698110,7 @@
               "data_type": {
                 "data_type_tag": "Enum",
                 "type_name": "Faction",
-                "integer_type": "U16",
+                "integer_type": "U32",
                 "tags": {
                   "version": {
                     "version_type_tag": "world",

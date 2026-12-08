@@ -15,9 +15,9 @@ use crate::wrath::{
 ///     u32 zone_or_sort;
 ///     u32 quest_type;
 ///     u32 suggest_player_amount;
-///     (u32)Faction reputation_objective_faction;
+///     Faction reputation_objective_faction;
 ///     u32 reputation_objective_value;
-///     (u32)Faction required_opposite_faction;
+///     Faction required_opposite_faction;
 ///     u32 required_opposite_reputation_value;
 ///     u32 next_quest_in_chain;
 ///     u32 xp_id;
@@ -140,13 +140,13 @@ impl SMSG_QUEST_QUERY_RESPONSE {
         let suggest_player_amount = crate::util::read_u32_le(&mut r)?;
 
         // reputation_objective_faction: Faction
-        let reputation_objective_faction = (crate::util::read_u32_le(&mut r)? as u16).try_into()?;
+        let reputation_objective_faction = crate::util::read_u32_le(&mut r)?.try_into()?;
 
         // reputation_objective_value: u32
         let reputation_objective_value = crate::util::read_u32_le(&mut r)?;
 
         // required_opposite_faction: Faction
-        let required_opposite_faction = (crate::util::read_u32_le(&mut r)? as u16).try_into()?;
+        let required_opposite_faction = crate::util::read_u32_le(&mut r)?.try_into()?;
 
         // required_opposite_reputation_value: u32
         let required_opposite_reputation_value = crate::util::read_u32_le(&mut r)?;
@@ -615,13 +615,13 @@ impl crate::Message for SMSG_QUEST_QUERY_RESPONSE {
         w.write_all(&self.suggest_player_amount.to_le_bytes())?;
 
         // reputation_objective_faction: Faction
-        w.write_all(&u32::from(self.reputation_objective_faction.as_int()).to_le_bytes())?;
+        w.write_all(&(self.reputation_objective_faction.as_int().to_le_bytes()))?;
 
         // reputation_objective_value: u32
         w.write_all(&self.reputation_objective_value.to_le_bytes())?;
 
         // required_opposite_faction: Faction
-        w.write_all(&u32::from(self.required_opposite_faction.as_int()).to_le_bytes())?;
+        w.write_all(&(self.required_opposite_faction.as_int().to_le_bytes()))?;
 
         // required_opposite_reputation_value: u32
         w.write_all(&self.required_opposite_reputation_value.to_le_bytes())?;

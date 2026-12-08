@@ -1411,11 +1411,11 @@
             ptvcursor_add(ptv, hf_woww_item, 4, ENC_LITTLE_ENDIAN);
             break;
         case CMSG_SET_FACTION_ATWAR:
-            ptvcursor_add(ptv, hf_woww_faction, 2, ENC_LITTLE_ENDIAN);
+            ptvcursor_add(ptv, hf_woww_faction, 4, ENC_LITTLE_ENDIAN);
             ptvcursor_add(ptv, hf_woww_faction_flag, 1, ENC_LITTLE_ENDIAN);
             break;
         case CMSG_SET_FACTION_INACTIVE:
-            ptvcursor_add(ptv, hf_woww_faction, 2, ENC_LITTLE_ENDIAN);
+            ptvcursor_add(ptv, hf_woww_faction, 4, ENC_LITTLE_ENDIAN);
             ptvcursor_add(ptv, hf_woww_inactive, 1, ENC_NA);
             break;
         case CMSG_SET_SELECTION:
@@ -1433,7 +1433,7 @@
             ptvcursor_add(ptv, hf_woww_slot, 1, ENC_LITTLE_ENDIAN);
             break;
         case CMSG_SET_WATCHED_FACTION:
-            ptvcursor_add(ptv, hf_woww_faction, 2, ENC_LITTLE_ENDIAN);
+            ptvcursor_add(ptv, hf_woww_faction, 4, ENC_LITTLE_ENDIAN);
             break;
         case CMSG_SPIRIT_HEALER_ACTIVATE:
             ptvcursor_add(ptv, hf_woww_guid, 8, ENC_LITTLE_ENDIAN);
@@ -5607,9 +5607,9 @@
             ptvcursor_add(ptv, hf_woww_quest_level, 4, ENC_LITTLE_ENDIAN);
             ptvcursor_add(ptv, hf_woww_zone_or_sort, 4, ENC_LITTLE_ENDIAN);
             ptvcursor_add(ptv, hf_woww_quest_type, 4, ENC_LITTLE_ENDIAN);
-            ptvcursor_add(ptv, hf_woww_faction, 2, ENC_LITTLE_ENDIAN);
+            ptvcursor_add(ptv, hf_woww_faction, 4, ENC_LITTLE_ENDIAN);
             ptvcursor_add(ptv, hf_woww_reputation_objective_value, 4, ENC_LITTLE_ENDIAN);
-            ptvcursor_add(ptv, hf_woww_faction, 2, ENC_LITTLE_ENDIAN);
+            ptvcursor_add(ptv, hf_woww_faction, 4, ENC_LITTLE_ENDIAN);
             ptvcursor_add(ptv, hf_woww_required_opposite_reputation_value, 4, ENC_LITTLE_ENDIAN);
             ptvcursor_add(ptv, hf_woww_next_quest_in_chain, 4, ENC_LITTLE_ENDIAN);
             ptvcursor_add(ptv, hf_woww_money_reward, 4, ENC_LITTLE_ENDIAN);
@@ -5730,13 +5730,13 @@
             ptvcursor_add_ret_uint(ptv, hf_woww_amount_of_faction_standings, 4, ENC_LITTLE_ENDIAN, &amount_of_faction_standings);
             for (uint32_t i1 = 0; i1 < amount_of_faction_standings; ++i1) {
                 ptvcursor_add_text_with_subtree(ptv, SUBTREE_UNDEFINED_LENGTH, ett_message, "FactionStanding %i", i1);
-                ptvcursor_add(ptv, hf_woww_faction, 2, ENC_LITTLE_ENDIAN);
+                ptvcursor_add(ptv, hf_woww_faction, 4, ENC_LITTLE_ENDIAN);
                 ptvcursor_add(ptv, hf_woww_standing, 4, ENC_LITTLE_ENDIAN);
                 ptvcursor_pop_subtree(ptv);
             }
             break;
         case SMSG_SET_FACTION_VISIBLE:
-            ptvcursor_add(ptv, hf_woww_faction, 2, ENC_LITTLE_ENDIAN);
+            ptvcursor_add(ptv, hf_woww_faction, 4, ENC_LITTLE_ENDIAN);
             break;
         case SMSG_SET_FLAT_SPELL_MODIFIER:
             ptvcursor_add(ptv, hf_woww_eff, 1, ENC_LITTLE_ENDIAN);
@@ -5747,7 +5747,7 @@
             ptvcursor_add_ret_uint(ptv, hf_woww_amount_of_reactions, 4, ENC_LITTLE_ENDIAN, &amount_of_reactions);
             for (uint32_t i1 = 0; i1 < amount_of_reactions; ++i1) {
                 ptvcursor_add_text_with_subtree(ptv, SUBTREE_UNDEFINED_LENGTH, ett_message, "ForcedReaction %i", i1);
-                ptvcursor_add(ptv, hf_woww_faction, 2, ENC_LITTLE_ENDIAN);
+                ptvcursor_add(ptv, hf_woww_faction, 4, ENC_LITTLE_ENDIAN);
                 ptvcursor_add(ptv, hf_woww_reputation_rank, 4, ENC_LITTLE_ENDIAN);
                 ptvcursor_pop_subtree(ptv);
             }

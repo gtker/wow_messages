@@ -42,7 +42,7 @@ impl SMSG_SET_FACTION_STANDING {
         let faction_standings = {
             let mut faction_standings = Vec::with_capacity(amount_of_faction_standings as usize);
 
-            let allocation_size = u64::from(amount_of_faction_standings) * 6;
+            let allocation_size = u64::from(amount_of_faction_standings) * 8;
             if allocation_size > crate::errors::MAX_ALLOCATION_SIZE_WRATH {
                 return Err(crate::errors::ParseErrorKind::AllocationTooLargeError(allocation_size));
             }
@@ -110,7 +110,7 @@ impl crate::Message for SMSG_SET_FACTION_STANDING {
             writeln!(s, "    /* faction_standings: FactionStanding[amount_of_faction_standings] start */").unwrap();
             for (i, v) in self.faction_standings.iter().enumerate() {
                 writeln!(s, "    /* faction_standings: FactionStanding[amount_of_faction_standings] {i} start */").unwrap();
-                crate::util::write_bytes(&mut s, &mut bytes, 2, "faction", "        ");
+                crate::util::write_bytes(&mut s, &mut bytes, 4, "faction", "        ");
                 crate::util::write_bytes(&mut s, &mut bytes, 4, "standing", "        ");
                 writeln!(s, "    /* faction_standings: FactionStanding[amount_of_faction_standings] {i} end */").unwrap();
             }
@@ -161,7 +161,7 @@ impl SMSG_SET_FACTION_STANDING {
         4 // refer_a_friend_bonus: f32
         + 1 // any_rank_increased: Bool
         + 4 // amount_of_faction_standings: u32
-        + self.faction_standings.len() * 6 // faction_standings: FactionStanding[amount_of_faction_standings]
+        + self.faction_standings.len() * 8 // faction_standings: FactionStanding[amount_of_faction_standings]
     }
 }
 

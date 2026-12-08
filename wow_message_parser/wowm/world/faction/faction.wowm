@@ -1,4 +1,4 @@
-enum Faction : u16 {
+enum Faction : u32 {
     NONE = 0;
     PLAYER_HUMAN = 1 {
         display = "PLAYER, Human";
@@ -355,7 +355,7 @@ enum Faction : u16 {
     versions = "1.12";
 }
 
-enum Faction : u16 {
+enum Faction : u32 {
     NONE = 0;
     PLAYER_HUMAN = 1 {
         display = "PLAYER, Human";
@@ -916,7 +916,7 @@ enum Faction : u16 {
     versions = "2.4.3";
 }
 
-enum Faction : u16 {
+enum Faction : u32 {
     NONE = 0;
     PLAYER_HUMAN = 1 {
         display = "PLAYER, Human";

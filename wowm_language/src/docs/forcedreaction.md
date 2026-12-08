@@ -15,8 +15,8 @@ struct ForcedReaction {
 
 | Offset | Size / Endianness | Type | Name | Comment |
 | ------ | ----------------- | ---- | ---- | ------- |
-| 0x00 | 2 / - | [Faction](faction.md) | faction |  |
-| 0x02 | 4 / Little | u32 | reputation_rank |  |
+| 0x00 | 4 / - | [Faction](faction.md) | faction |  |
+| 0x04 | 4 / Little | u32 | reputation_rank |  |
 
 
 Used in:
@@ -37,8 +37,8 @@ struct ForcedReaction {
 
 | Offset | Size / Endianness | Type | Name | Comment |
 | ------ | ----------------- | ---- | ---- | ------- |
-| 0x00 | 2 / - | [Faction](faction.md) | faction |  |
-| 0x02 | 4 / Little | u32 | reputation_rank |  |
+| 0x00 | 4 / - | [Faction](faction.md) | faction |  |
+| 0x04 | 4 / Little | u32 | reputation_rank |  |
 
 
 Used in:
@@ -59,8 +59,8 @@ struct ForcedReaction {
 
 | Offset | Size / Endianness | Type | Name | Comment |
 | ------ | ----------------- | ---- | ---- | ------- |
-| 0x00 | 2 / - | [Faction](faction.md) | faction |  |
-| 0x02 | 4 / Little | u32 | reputation_rank |  |
+| 0x00 | 4 / - | [Faction](faction.md) | faction |  |
+| 0x04 | 4 / Little | u32 | reputation_rank |  |
 
 
 Used in:

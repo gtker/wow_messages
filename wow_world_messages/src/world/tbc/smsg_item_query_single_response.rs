@@ -36,7 +36,7 @@ use std::time::Duration;
 ///         Spell required_spell;
 ///         u32 required_honor_rank;
 ///         u32 required_city_rank;
-///         (u32)Faction required_faction;
+///         Faction required_faction;
 ///         u32 required_faction_rank;
 ///         u32 max_count;
 ///         u32 stackable;
@@ -177,7 +177,7 @@ impl SMSG_ITEM_QUERY_SINGLE_RESPONSE {
             let required_city_rank = crate::util::read_u32_le(&mut r)?;
 
             // required_faction: Faction
-            let required_faction = (crate::util::read_u32_le(&mut r)? as u16).try_into()?;
+            let required_faction = crate::util::read_u32_le(&mut r)?.try_into()?;
 
             // required_faction_rank: u32
             let required_faction_rank = crate::util::read_u32_le(&mut r)?;
@@ -733,7 +733,7 @@ impl crate::Message for SMSG_ITEM_QUERY_SINGLE_RESPONSE {
             w.write_all(&v.required_city_rank.to_le_bytes())?;
 
             // required_faction: Faction
-            w.write_all(&u32::from(v.required_faction.as_int()).to_le_bytes())?;
+            w.write_all(&(v.required_faction.as_int().to_le_bytes()))?;
 
             // required_faction_rank: u32
             w.write_all(&v.required_faction_rank.to_le_bytes())?;

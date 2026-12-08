@@ -30,7 +30,7 @@ impl FactionStanding {
 impl FactionStanding {
     pub(crate) fn read<R: std::io::Read>(mut r: R) -> Result<Self, crate::errors::ParseErrorKind> {
         // faction: Faction
-        let faction = crate::util::read_u16_le(&mut r)?.try_into()?;
+        let faction = crate::util::read_u32_le(&mut r)?.try_into()?;
 
         // standing: u32
         let standing = crate::util::read_u32_le(&mut r)?;

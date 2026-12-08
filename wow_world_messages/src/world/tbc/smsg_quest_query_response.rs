@@ -87,7 +87,7 @@ pub struct SMSG_QUEST_QUERY_RESPONSE {
 impl crate::private::Sealed for SMSG_QUEST_QUERY_RESPONSE {}
 impl SMSG_QUEST_QUERY_RESPONSE {
     fn read_inner(mut r: &mut &[u8], body_size: u32) -> Result<Self, crate::errors::ParseErrorKind> {
-        if !(240..=2280).contains(&body_size) {
+        if !(244..=2284).contains(&body_size) {
             return Err(crate::errors::ParseErrorKind::InvalidSize);
         }
 
@@ -110,13 +110,13 @@ impl SMSG_QUEST_QUERY_RESPONSE {
         let suggest_player_amount = crate::util::read_u32_le(&mut r)?;
 
         // reputation_objective_faction: Faction
-        let reputation_objective_faction = crate::util::read_u16_le(&mut r)?.try_into()?;
+        let reputation_objective_faction = crate::util::read_u32_le(&mut r)?.try_into()?;
 
         // reputation_objective_value: u32
         let reputation_objective_value = crate::util::read_u32_le(&mut r)?;
 
         // required_opposite_faction: Faction
-        let required_opposite_faction = crate::util::read_u16_le(&mut r)?.try_into()?;
+        let required_opposite_faction = crate::util::read_u32_le(&mut r)?.try_into()?;
 
         // required_opposite_reputation_value: u32
         let required_opposite_reputation_value = crate::util::read_u32_le(&mut r)?;
@@ -357,9 +357,9 @@ impl crate::Message for SMSG_QUEST_QUERY_RESPONSE {
         crate::util::write_bytes(&mut s, &mut bytes, 4, "zone_or_sort", "    ");
         crate::util::write_bytes(&mut s, &mut bytes, 4, "quest_type", "    ");
         crate::util::write_bytes(&mut s, &mut bytes, 4, "suggest_player_amount", "    ");
-        crate::util::write_bytes(&mut s, &mut bytes, 2, "reputation_objective_faction", "    ");
+        crate::util::write_bytes(&mut s, &mut bytes, 4, "reputation_objective_faction", "    ");
         crate::util::write_bytes(&mut s, &mut bytes, 4, "reputation_objective_value", "    ");
-        crate::util::write_bytes(&mut s, &mut bytes, 2, "required_opposite_faction", "    ");
+        crate::util::write_bytes(&mut s, &mut bytes, 4, "required_opposite_faction", "    ");
         crate::util::write_bytes(&mut s, &mut bytes, 4, "required_opposite_reputation_value", "    ");
         crate::util::write_bytes(&mut s, &mut bytes, 4, "next_quest_in_chain", "    ");
         crate::util::write_bytes(&mut s, &mut bytes, 4, "money_reward", "    ");
@@ -560,9 +560,9 @@ impl SMSG_QUEST_QUERY_RESPONSE {
         + 4 // zone_or_sort: u32
         + 4 // quest_type: u32
         + 4 // suggest_player_amount: u32
-        + 2 // reputation_objective_faction: Faction
+        + 4 // reputation_objective_faction: Faction
         + 4 // reputation_objective_value: u32
-        + 2 // required_opposite_faction: Faction
+        + 4 // required_opposite_faction: Faction
         + 4 // required_opposite_reputation_value: u32
         + 4 // next_quest_in_chain: u32
         + 4 // money_reward: Gold

@@ -25,7 +25,7 @@ SMSG have a header of 4 bytes.
 
 | Offset | Size / Endianness | Type | Name | Comment |
 | ------ | ----------------- | ---- | ---- | ------- |
-| 0x04 | 2 / - | [Faction](faction.md) | faction |  |
+| 0x04 | 4 / - | [Faction](faction.md) | faction |  |
 
 ## Client Version 2.4.3
 
@@ -52,7 +52,7 @@ SMSG have a header of 4 bytes.
 
 | Offset | Size / Endianness | Type | Name | Comment |
 | ------ | ----------------- | ---- | ---- | ------- |
-| 0x04 | 2 / - | [Faction](faction.md) | faction |  |
+| 0x04 | 4 / - | [Faction](faction.md) | faction |  |
 
 ## Client Version 3.3.5
 
@@ -79,5 +79,5 @@ SMSG have a header of 4 bytes.
 
 | Offset | Size / Endianness | Type | Name | Comment |
 | ------ | ----------------- | ---- | ---- | ------- |
-| 0x04 | 2 / - | [Faction](faction.md) | faction |  |
+| 0x04 | 4 / - | [Faction](faction.md) | faction |  |
 

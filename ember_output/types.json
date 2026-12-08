@@ -3137,7 +3137,7 @@
     },
     "Faction": {
       "kind": "enum",
-      "underlying": "uint16",
+      "underlying": "uint32",
       "values": {
         "ALLIANCE": 469,
         "ALLIANCE_FORCES": 891,
