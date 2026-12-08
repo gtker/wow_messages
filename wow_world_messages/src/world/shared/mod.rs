@@ -775,6 +775,10 @@ pub mod smsg_force_flight_back_speed_change_tbc_wrath;
 #[cfg(any(feature = "tbc", feature = "wrath"))]
 pub mod smsg_force_flight_speed_change_tbc_wrath;
 #[cfg(any(feature = "vanilla", feature = "tbc", feature = "wrath"))]
+pub mod smsg_force_move_root_vanilla_tbc_wrath;
+#[cfg(any(feature = "vanilla", feature = "tbc", feature = "wrath"))]
+pub mod smsg_force_move_unroot_vanilla_tbc_wrath;
+#[cfg(any(feature = "vanilla", feature = "tbc", feature = "wrath"))]
 pub mod smsg_force_run_back_speed_change_vanilla_tbc_wrath;
 #[cfg(any(feature = "tbc", feature = "wrath"))]
 pub mod smsg_force_run_speed_change_tbc_wrath;

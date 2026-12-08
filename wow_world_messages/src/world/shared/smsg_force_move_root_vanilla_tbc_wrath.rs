@@ -2,21 +2,21 @@ use std::io::{Read, Write};
 
 use crate::Guid;
 
-/// Auto generated from the original `wowm` in file [`wow_message_parser/wowm/world/movement/smsg/smsg_force_move_unroot.wowm:8`](https://github.com/gtker/wow_messages/tree/main/wow_message_parser/wowm/world/movement/smsg/smsg_force_move_unroot.wowm#L8):
+/// Auto generated from the original `wowm` in file [`wow_message_parser/wowm/world/movement/smsg/smsg_force_move_root.wowm:13`](https://github.com/gtker/wow_messages/tree/main/wow_message_parser/wowm/world/movement/smsg/smsg_force_move_root.wowm#L13):
 /// ```text
-/// smsg SMSG_FORCE_MOVE_UNROOT = 0x00EA {
+/// smsg SMSG_FORCE_MOVE_ROOT = 0x00E8 {
 ///     PackedGuid guid;
 ///     u32 counter;
 /// }
 /// ```
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord, Default)]
-pub struct SMSG_FORCE_MOVE_UNROOT {
+pub struct SMSG_FORCE_MOVE_ROOT {
     pub guid: Guid,
     pub counter: u32,
 }
 
-impl crate::private::Sealed for SMSG_FORCE_MOVE_UNROOT {}
-impl SMSG_FORCE_MOVE_UNROOT {
+impl crate::private::Sealed for SMSG_FORCE_MOVE_ROOT {}
+impl SMSG_FORCE_MOVE_ROOT {
     fn read_inner(mut r: &mut &[u8], body_size: u32) -> Result<Self, crate::errors::ParseErrorKind> {
         if !(5..=13).contains(&body_size) {
             return Err(crate::errors::ParseErrorKind::InvalidSize);
@@ -36,12 +36,12 @@ impl SMSG_FORCE_MOVE_UNROOT {
 
 }
 
-impl crate::Message for SMSG_FORCE_MOVE_UNROOT {
-    const OPCODE: u32 = 0x00ea;
+impl crate::Message for SMSG_FORCE_MOVE_ROOT {
+    const OPCODE: u32 = 0x00e8;
 
     #[cfg(feature = "print-testcase")]
     fn message_name(&self) -> &'static str {
-        "SMSG_FORCE_MOVE_UNROOT"
+        "SMSG_FORCE_MOVE_ROOT"
     }
 
     #[cfg(feature = "print-testcase")]
@@ -51,7 +51,7 @@ impl crate::Message for SMSG_FORCE_MOVE_UNROOT {
 
         let mut s = String::new();
 
-        writeln!(s, "test SMSG_FORCE_MOVE_UNROOT {{").unwrap();
+        writeln!(s, "test SMSG_FORCE_MOVE_ROOT {{").unwrap();
         // Members
         writeln!(s, "    guid = {};", self.guid.guid()).unwrap();
         writeln!(s, "    counter = {};", self.counter).unwrap();
@@ -60,7 +60,7 @@ impl crate::Message for SMSG_FORCE_MOVE_UNROOT {
 
         let [a, b] = (u16::try_from(self.size() + 2).unwrap()).to_be_bytes();
         writeln!(s, "    {a:#04X}, {b:#04X}, /* size */").unwrap();
-        let [a, b] = 234_u16.to_le_bytes();
+        let [a, b] = 232_u16.to_le_bytes();
         writeln!(s, "    {a:#04X}, {b:#04X}, /* opcode */").unwrap();
         let mut bytes: Vec<u8> = Vec::new();
         self.write_into_vec(&mut bytes).unwrap();
@@ -71,7 +71,7 @@ impl crate::Message for SMSG_FORCE_MOVE_UNROOT {
 
 
         writeln!(s, "] {{").unwrap();
-        writeln!(s, "    versions = \"{}\";", std::env::var("WOWM_TEST_CASE_WORLD_VERSION").unwrap_or("2.4.3".to_string())).unwrap();
+        writeln!(s, "    versions = \"{}\";", std::env::var("WOWM_TEST_CASE_WORLD_VERSION").unwrap_or("1.10 1.11 1.12 2 3".to_string())).unwrap();
         writeln!(s, "}}\n").unwrap();
 
         Some(s)
@@ -92,15 +92,21 @@ impl crate::Message for SMSG_FORCE_MOVE_UNROOT {
     }
 
     fn read_body<S: crate::private::Sealed>(r: &mut &[u8], body_size: u32) -> Result<Self, crate::errors::ParseError> {
-        Self::read_inner(r, body_size).map_err(|a| crate::errors::ParseError::new(234, "SMSG_FORCE_MOVE_UNROOT", body_size, a))
+        Self::read_inner(r, body_size).map_err(|a| crate::errors::ParseError::new(232, "SMSG_FORCE_MOVE_ROOT", body_size, a))
     }
 
 }
 
-#[cfg(feature = "tbc")]
-impl crate::tbc::ServerMessage for SMSG_FORCE_MOVE_UNROOT {}
+#[cfg(feature = "vanilla")]
+impl crate::vanilla::ServerMessage for SMSG_FORCE_MOVE_ROOT {}
 
-impl SMSG_FORCE_MOVE_UNROOT {
+#[cfg(feature = "tbc")]
+impl crate::tbc::ServerMessage for SMSG_FORCE_MOVE_ROOT {}
+
+#[cfg(feature = "wrath")]
+impl crate::wrath::ServerMessage for SMSG_FORCE_MOVE_ROOT {}
+
+impl SMSG_FORCE_MOVE_ROOT {
     pub(crate) const fn size(&self) -> usize {
         crate::util::packed_guid_size(&self.guid) // guid: PackedGuid
         + 4 // counter: u32
