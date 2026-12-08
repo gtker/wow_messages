@@ -1,6 +1,6 @@
 #tag_all versions "1.12 2 3";
 
 smsg SMSG_SPLINE_MOVE_ROOT = 0x031A {
-    Guid guid;
+    PackedGuid guid;
 }
 

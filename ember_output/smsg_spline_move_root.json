@@ -5,7 +5,7 @@
   "fields": [
     {
       "name": "guid",
-      "type": "uint64"
+      "type": "PackedGuid"
     }
   ]
 }

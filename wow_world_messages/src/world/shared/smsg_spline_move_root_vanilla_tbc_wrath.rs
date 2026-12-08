@@ -5,7 +5,7 @@ use crate::Guid;
 /// Auto generated from the original `wowm` in file [`wow_message_parser/wowm/world/movement/smsg/smsg_spline_move_root.wowm:3`](https://github.com/gtker/wow_messages/tree/main/wow_message_parser/wowm/world/movement/smsg/smsg_spline_move_root.wowm#L3):
 /// ```text
 /// smsg SMSG_SPLINE_MOVE_ROOT = 0x031A {
-///     Guid guid;
+///     PackedGuid guid;
 /// }
 /// ```
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord, Default)]
@@ -16,12 +16,12 @@ pub struct SMSG_SPLINE_MOVE_ROOT {
 impl crate::private::Sealed for SMSG_SPLINE_MOVE_ROOT {}
 impl SMSG_SPLINE_MOVE_ROOT {
     fn read_inner(mut r: &mut &[u8], body_size: u32) -> Result<Self, crate::errors::ParseErrorKind> {
-        if body_size != 8 {
+        if !(1..=9).contains(&body_size) {
             return Err(crate::errors::ParseErrorKind::InvalidSize);
         }
 
-        // guid: Guid
-        let guid = crate::util::read_guid(&mut r)?;
+        // guid: PackedGuid
+        let guid = crate::util::read_packed_guid(&mut r)?;
 
         Ok(Self {
             guid,
@@ -51,7 +51,7 @@ impl crate::Message for SMSG_SPLINE_MOVE_ROOT {
 
         writeln!(s, "}} [").unwrap();
 
-        let [a, b] = 10_u16.to_be_bytes();
+        let [a, b] = (u16::try_from(self.size() + 2).unwrap()).to_be_bytes();
         writeln!(s, "    {a:#04X}, {b:#04X}, /* size */").unwrap();
         let [a, b] = 794_u16.to_le_bytes();
         writeln!(s, "    {a:#04X}, {b:#04X}, /* opcode */").unwrap();
@@ -59,7 +59,7 @@ impl crate::Message for SMSG_SPLINE_MOVE_ROOT {
         self.write_into_vec(&mut bytes).unwrap();
         let mut bytes = bytes.into_iter();
 
-        crate::util::write_bytes(&mut s, &mut bytes, 8, "guid", "    ");
+        crate::util::write_bytes(&mut s, &mut bytes, crate::util::packed_guid_size(&self.guid), "guid", "    ");
 
 
         writeln!(s, "] {{").unwrap();
@@ -70,12 +70,12 @@ impl crate::Message for SMSG_SPLINE_MOVE_ROOT {
     }
 
     fn size_without_header(&self) -> u32 {
-        8
+        self.size() as u32
     }
 
     fn write_into_vec(&self, mut w: impl Write) -> Result<(), std::io::Error> {
-        // guid: Guid
-        w.write_all(&self.guid.guid().to_le_bytes())?;
+        // guid: PackedGuid
+        crate::util::write_packed_guid(&self.guid, &mut w)?;
 
         Ok(())
     }
@@ -94,4 +94,10 @@ impl crate::tbc::ServerMessage for SMSG_SPLINE_MOVE_ROOT {}
 
 #[cfg(feature = "wrath")]
 impl crate::wrath::ServerMessage for SMSG_SPLINE_MOVE_ROOT {}
+
+impl SMSG_SPLINE_MOVE_ROOT {
+    pub(crate) const fn size(&self) -> usize {
+        crate::util::packed_guid_size(&self.guid) // guid: PackedGuid
+    }
+}
 

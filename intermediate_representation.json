@@ -698252,9 +698252,9 @@
           "opcode": 794
         },
         "sizes": {
-          "constant_sized": true,
-          "minimum_size": 8,
-          "maximum_size": 8
+          "constant_sized": false,
+          "minimum_size": 1,
+          "maximum_size": 9
         },
         "members": [
           {
@@ -698262,7 +698262,7 @@
             "struct_member_content": {
               "name": "guid",
               "data_type": {
-                "data_type_tag": "Guid"
+                "data_type_tag": "PackedGuid"
               },
               "constant_value": null,
               "used_as_size_in": null,

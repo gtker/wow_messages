@@ -6078,7 +6078,7 @@
             add_packed_guid(ptv, pinfo);
             break;
         case SMSG_SPLINE_MOVE_ROOT:
-            ptvcursor_add(ptv, hf_woww_guid, 8, ENC_LITTLE_ENDIAN);
+            add_packed_guid(ptv, pinfo);
             break;
         case SMSG_SPLINE_MOVE_SET_HOVER:
             add_packed_guid(ptv, pinfo);
