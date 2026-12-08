@@ -5418,10 +5418,9 @@
         "FORWARD": 1,
         "HOVER": 1073741824,
         "JUMPING": 8192,
-        "LEVITATING": 1024,
+        "KEEP_SWIM_STATE": 1024,
         "NONE": 0,
-        "ONTRANSPORT": 33554432,
-        "ON_TRANSPORT": 512,
+        "ON_TRANSPORT": 33554432,
         "PITCH_DOWN": 128,
         "PITCH_UP": 64,
         "ROOT": 4096,
@@ -8645,10 +8644,6 @@
         {
           "name": "position",
           "type": "Vector4d"
-        },
-        {
-          "name": "timestamp",
-          "type": "uint32"
         }
       ]
     },

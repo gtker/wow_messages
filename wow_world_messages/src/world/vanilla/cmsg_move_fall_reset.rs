@@ -19,7 +19,7 @@ pub struct CMSG_MOVE_FALL_RESET {
 impl crate::private::Sealed for CMSG_MOVE_FALL_RESET {}
 impl CMSG_MOVE_FALL_RESET {
     fn read_inner(mut r: &mut &[u8], body_size: u32) -> Result<Self, crate::errors::ParseErrorKind> {
-        if !(28..=81).contains(&body_size) {
+        if !(28..=77).contains(&body_size) {
             return Err(crate::errors::ParseErrorKind::InvalidSize);
         }
 
@@ -78,7 +78,6 @@ impl crate::Message for CMSG_MOVE_FALL_RESET {
             writeln!(s, "                orientation = {};", if if_statement.transport.position.orientation.to_string().contains('.') { if_statement.transport.position.orientation.to_string() } else { format!("{}.0", if_statement.transport.position.orientation) }).unwrap();
 
             writeln!(s, "            }};").unwrap();
-            writeln!(s, "            timestamp = {};", if_statement.transport.timestamp).unwrap();
 
             writeln!(s, "        }};").unwrap();
         }
@@ -130,7 +129,6 @@ impl crate::Message for CMSG_MOVE_FALL_RESET {
             crate::util::write_bytes(&mut s, &mut bytes, 4, "z", "                ");
             crate::util::write_bytes(&mut s, &mut bytes, 4, "orientation", "                ");
             writeln!(s, "    /* position: Vector4d end */").unwrap();
-            crate::util::write_bytes(&mut s, &mut bytes, 4, "timestamp", "            ");
             writeln!(s, "    /* transport: TransportInfo end */").unwrap();
         }
 

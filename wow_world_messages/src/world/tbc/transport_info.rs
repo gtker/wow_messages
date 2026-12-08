@@ -1,9 +1,9 @@
 use std::io::{Read, Write};
 
 use crate::Guid;
-use wow_world_base::shared::vector4d_vanilla_tbc_wrath::Vector4d;
+use crate::tbc::Vector4d;
 
-/// Auto generated from the original `wowm` in file [`wow_message_parser/wowm/world/movement/common_movement.wowm:3`](https://github.com/gtker/wow_messages/tree/main/wow_message_parser/wowm/world/movement/common_movement.wowm#L3):
+/// Auto generated from the original `wowm` in file [`wow_message_parser/wowm/world/movement/common_movement_2_4_3.wowm:3`](https://github.com/gtker/wow_messages/tree/main/wow_message_parser/wowm/world/movement/common_movement_2_4_3.wowm#L3):
 /// ```text
 /// struct TransportInfo {
 ///     PackedGuid guid;

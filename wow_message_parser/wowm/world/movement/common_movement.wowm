@@ -3,9 +3,6 @@
 struct TransportInfo {
     PackedGuid guid;
     Vector4d position;
-    u32 timestamp;
-} {
-    versions = "2";
 }
 
 flag MovementFlags : u32 {
@@ -19,8 +16,7 @@ flag MovementFlags : u32 {
     PITCH_UP           = 0x00000040;
     PITCH_DOWN         = 0x00000080;
     WALK_MODE          = 0x00000100;
-    ON_TRANSPORT       = 0x00000200;
-    LEVITATING         = 0x00000400;
+    KEEP_SWIM_STATE    = 0x00000400;
     FIXED_Z            = 0x00000800;
     ROOT               = 0x00001000;
     JUMPING            = 0x00002000;
@@ -29,7 +25,7 @@ flag MovementFlags : u32 {
     SPLINE_ENABLED     = 0x00400000;
     CAN_FLY            = 0x00800000;
     FLYING             = 0x01000000;
-    ONTRANSPORT        = 0x02000000;
+    ON_TRANSPORT       = 0x02000000;
     SPLINE_ELEVATION   = 0x04000000;
     WATERWALKING       = 0x10000000;
     SAFE_FALL          = 0x20000000;

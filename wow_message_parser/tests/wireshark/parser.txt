@@ -359,7 +359,6 @@
                 ptvcursor_add(ptv, hf_woww_z, 4, ENC_LITTLE_ENDIAN);
                 ptvcursor_add(ptv, hf_woww_orientation, 4, ENC_LITTLE_ENDIAN);
                 ptvcursor_pop_subtree(ptv);
-                ptvcursor_add(ptv, hf_woww_timestamp, 4, ENC_LITTLE_ENDIAN);
                 ptvcursor_pop_subtree(ptv);
             }
             if (flags & MOVEMENT_FLAGS_SWIMMING) {
@@ -398,7 +397,6 @@
                 ptvcursor_add(ptv, hf_woww_z, 4, ENC_LITTLE_ENDIAN);
                 ptvcursor_add(ptv, hf_woww_orientation, 4, ENC_LITTLE_ENDIAN);
                 ptvcursor_pop_subtree(ptv);
-                ptvcursor_add(ptv, hf_woww_timestamp, 4, ENC_LITTLE_ENDIAN);
                 ptvcursor_pop_subtree(ptv);
             }
             if (flags & MOVEMENT_FLAGS_SWIMMING) {
@@ -437,7 +435,6 @@
                 ptvcursor_add(ptv, hf_woww_z, 4, ENC_LITTLE_ENDIAN);
                 ptvcursor_add(ptv, hf_woww_orientation, 4, ENC_LITTLE_ENDIAN);
                 ptvcursor_pop_subtree(ptv);
-                ptvcursor_add(ptv, hf_woww_timestamp, 4, ENC_LITTLE_ENDIAN);
                 ptvcursor_pop_subtree(ptv);
             }
             if (flags & MOVEMENT_FLAGS_SWIMMING) {
@@ -477,7 +474,6 @@
                 ptvcursor_add(ptv, hf_woww_z, 4, ENC_LITTLE_ENDIAN);
                 ptvcursor_add(ptv, hf_woww_orientation, 4, ENC_LITTLE_ENDIAN);
                 ptvcursor_pop_subtree(ptv);
-                ptvcursor_add(ptv, hf_woww_timestamp, 4, ENC_LITTLE_ENDIAN);
                 ptvcursor_pop_subtree(ptv);
             }
             if (flags & MOVEMENT_FLAGS_SWIMMING) {
@@ -517,7 +513,6 @@
                 ptvcursor_add(ptv, hf_woww_z, 4, ENC_LITTLE_ENDIAN);
                 ptvcursor_add(ptv, hf_woww_orientation, 4, ENC_LITTLE_ENDIAN);
                 ptvcursor_pop_subtree(ptv);
-                ptvcursor_add(ptv, hf_woww_timestamp, 4, ENC_LITTLE_ENDIAN);
                 ptvcursor_pop_subtree(ptv);
             }
             if (flags & MOVEMENT_FLAGS_SWIMMING) {
@@ -557,7 +552,6 @@
                 ptvcursor_add(ptv, hf_woww_z, 4, ENC_LITTLE_ENDIAN);
                 ptvcursor_add(ptv, hf_woww_orientation, 4, ENC_LITTLE_ENDIAN);
                 ptvcursor_pop_subtree(ptv);
-                ptvcursor_add(ptv, hf_woww_timestamp, 4, ENC_LITTLE_ENDIAN);
                 ptvcursor_pop_subtree(ptv);
             }
             if (flags & MOVEMENT_FLAGS_SWIMMING) {
@@ -597,7 +591,6 @@
                 ptvcursor_add(ptv, hf_woww_z, 4, ENC_LITTLE_ENDIAN);
                 ptvcursor_add(ptv, hf_woww_orientation, 4, ENC_LITTLE_ENDIAN);
                 ptvcursor_pop_subtree(ptv);
-                ptvcursor_add(ptv, hf_woww_timestamp, 4, ENC_LITTLE_ENDIAN);
                 ptvcursor_pop_subtree(ptv);
             }
             if (flags & MOVEMENT_FLAGS_SWIMMING) {
@@ -637,7 +630,6 @@
                 ptvcursor_add(ptv, hf_woww_z, 4, ENC_LITTLE_ENDIAN);
                 ptvcursor_add(ptv, hf_woww_orientation, 4, ENC_LITTLE_ENDIAN);
                 ptvcursor_pop_subtree(ptv);
-                ptvcursor_add(ptv, hf_woww_timestamp, 4, ENC_LITTLE_ENDIAN);
                 ptvcursor_pop_subtree(ptv);
             }
             if (flags & MOVEMENT_FLAGS_SWIMMING) {
@@ -899,7 +891,6 @@
                 ptvcursor_add(ptv, hf_woww_z, 4, ENC_LITTLE_ENDIAN);
                 ptvcursor_add(ptv, hf_woww_orientation, 4, ENC_LITTLE_ENDIAN);
                 ptvcursor_pop_subtree(ptv);
-                ptvcursor_add(ptv, hf_woww_timestamp, 4, ENC_LITTLE_ENDIAN);
                 ptvcursor_pop_subtree(ptv);
             }
             if (flags & MOVEMENT_FLAGS_SWIMMING) {
@@ -938,7 +929,6 @@
                 ptvcursor_add(ptv, hf_woww_z, 4, ENC_LITTLE_ENDIAN);
                 ptvcursor_add(ptv, hf_woww_orientation, 4, ENC_LITTLE_ENDIAN);
                 ptvcursor_pop_subtree(ptv);
-                ptvcursor_add(ptv, hf_woww_timestamp, 4, ENC_LITTLE_ENDIAN);
                 ptvcursor_pop_subtree(ptv);
             }
             if (flags & MOVEMENT_FLAGS_SWIMMING) {
@@ -978,7 +968,6 @@
                 ptvcursor_add(ptv, hf_woww_z, 4, ENC_LITTLE_ENDIAN);
                 ptvcursor_add(ptv, hf_woww_orientation, 4, ENC_LITTLE_ENDIAN);
                 ptvcursor_pop_subtree(ptv);
-                ptvcursor_add(ptv, hf_woww_timestamp, 4, ENC_LITTLE_ENDIAN);
                 ptvcursor_pop_subtree(ptv);
             }
             if (flags & MOVEMENT_FLAGS_SWIMMING) {
@@ -1018,7 +1007,6 @@
                 ptvcursor_add(ptv, hf_woww_z, 4, ENC_LITTLE_ENDIAN);
                 ptvcursor_add(ptv, hf_woww_orientation, 4, ENC_LITTLE_ENDIAN);
                 ptvcursor_pop_subtree(ptv);
-                ptvcursor_add(ptv, hf_woww_timestamp, 4, ENC_LITTLE_ENDIAN);
                 ptvcursor_pop_subtree(ptv);
             }
             if (flags & MOVEMENT_FLAGS_SWIMMING) {
@@ -1056,7 +1044,6 @@
                 ptvcursor_add(ptv, hf_woww_z, 4, ENC_LITTLE_ENDIAN);
                 ptvcursor_add(ptv, hf_woww_orientation, 4, ENC_LITTLE_ENDIAN);
                 ptvcursor_pop_subtree(ptv);
-                ptvcursor_add(ptv, hf_woww_timestamp, 4, ENC_LITTLE_ENDIAN);
                 ptvcursor_pop_subtree(ptv);
             }
             if (flags & MOVEMENT_FLAGS_SWIMMING) {
@@ -1101,7 +1088,6 @@
                 ptvcursor_add(ptv, hf_woww_z, 4, ENC_LITTLE_ENDIAN);
                 ptvcursor_add(ptv, hf_woww_orientation, 4, ENC_LITTLE_ENDIAN);
                 ptvcursor_pop_subtree(ptv);
-                ptvcursor_add(ptv, hf_woww_timestamp, 4, ENC_LITTLE_ENDIAN);
                 ptvcursor_pop_subtree(ptv);
             }
             if (flags & MOVEMENT_FLAGS_SWIMMING) {
@@ -1146,7 +1132,6 @@
                 ptvcursor_add(ptv, hf_woww_z, 4, ENC_LITTLE_ENDIAN);
                 ptvcursor_add(ptv, hf_woww_orientation, 4, ENC_LITTLE_ENDIAN);
                 ptvcursor_pop_subtree(ptv);
-                ptvcursor_add(ptv, hf_woww_timestamp, 4, ENC_LITTLE_ENDIAN);
                 ptvcursor_pop_subtree(ptv);
             }
             if (flags & MOVEMENT_FLAGS_SWIMMING) {
@@ -1750,7 +1735,6 @@
                     ptvcursor_add(ptv, hf_woww_z, 4, ENC_LITTLE_ENDIAN);
                     ptvcursor_add(ptv, hf_woww_orientation, 4, ENC_LITTLE_ENDIAN);
                     ptvcursor_pop_subtree(ptv);
-                    ptvcursor_add(ptv, hf_woww_timestamp, 4, ENC_LITTLE_ENDIAN);
                     ptvcursor_pop_subtree(ptv);
                 }
                 if (flags & MOVEMENT_FLAGS_SWIMMING) {
@@ -1787,7 +1771,6 @@
                     ptvcursor_add(ptv, hf_woww_z, 4, ENC_LITTLE_ENDIAN);
                     ptvcursor_add(ptv, hf_woww_orientation, 4, ENC_LITTLE_ENDIAN);
                     ptvcursor_pop_subtree(ptv);
-                    ptvcursor_add(ptv, hf_woww_timestamp, 4, ENC_LITTLE_ENDIAN);
                     ptvcursor_pop_subtree(ptv);
                 }
                 if (flags & MOVEMENT_FLAGS_SWIMMING) {
@@ -1827,7 +1810,6 @@
                     ptvcursor_add(ptv, hf_woww_z, 4, ENC_LITTLE_ENDIAN);
                     ptvcursor_add(ptv, hf_woww_orientation, 4, ENC_LITTLE_ENDIAN);
                     ptvcursor_pop_subtree(ptv);
-                    ptvcursor_add(ptv, hf_woww_timestamp, 4, ENC_LITTLE_ENDIAN);
                     ptvcursor_pop_subtree(ptv);
                 }
                 if (flags & MOVEMENT_FLAGS_SWIMMING) {
@@ -1867,7 +1849,6 @@
                     ptvcursor_add(ptv, hf_woww_z, 4, ENC_LITTLE_ENDIAN);
                     ptvcursor_add(ptv, hf_woww_orientation, 4, ENC_LITTLE_ENDIAN);
                     ptvcursor_pop_subtree(ptv);
-                    ptvcursor_add(ptv, hf_woww_timestamp, 4, ENC_LITTLE_ENDIAN);
                     ptvcursor_pop_subtree(ptv);
                 }
                 if (flags & MOVEMENT_FLAGS_SWIMMING) {
@@ -1904,7 +1885,6 @@
                     ptvcursor_add(ptv, hf_woww_z, 4, ENC_LITTLE_ENDIAN);
                     ptvcursor_add(ptv, hf_woww_orientation, 4, ENC_LITTLE_ENDIAN);
                     ptvcursor_pop_subtree(ptv);
-                    ptvcursor_add(ptv, hf_woww_timestamp, 4, ENC_LITTLE_ENDIAN);
                     ptvcursor_pop_subtree(ptv);
                 }
                 if (flags & MOVEMENT_FLAGS_SWIMMING) {
@@ -1944,7 +1924,6 @@
                     ptvcursor_add(ptv, hf_woww_z, 4, ENC_LITTLE_ENDIAN);
                     ptvcursor_add(ptv, hf_woww_orientation, 4, ENC_LITTLE_ENDIAN);
                     ptvcursor_pop_subtree(ptv);
-                    ptvcursor_add(ptv, hf_woww_timestamp, 4, ENC_LITTLE_ENDIAN);
                     ptvcursor_pop_subtree(ptv);
                 }
                 if (flags & MOVEMENT_FLAGS_SWIMMING) {
@@ -1981,7 +1960,6 @@
                     ptvcursor_add(ptv, hf_woww_z, 4, ENC_LITTLE_ENDIAN);
                     ptvcursor_add(ptv, hf_woww_orientation, 4, ENC_LITTLE_ENDIAN);
                     ptvcursor_pop_subtree(ptv);
-                    ptvcursor_add(ptv, hf_woww_timestamp, 4, ENC_LITTLE_ENDIAN);
                     ptvcursor_pop_subtree(ptv);
                 }
                 if (flags & MOVEMENT_FLAGS_SWIMMING) {
@@ -2021,7 +1999,6 @@
                     ptvcursor_add(ptv, hf_woww_z, 4, ENC_LITTLE_ENDIAN);
                     ptvcursor_add(ptv, hf_woww_orientation, 4, ENC_LITTLE_ENDIAN);
                     ptvcursor_pop_subtree(ptv);
-                    ptvcursor_add(ptv, hf_woww_timestamp, 4, ENC_LITTLE_ENDIAN);
                     ptvcursor_pop_subtree(ptv);
                 }
                 if (flags & MOVEMENT_FLAGS_SWIMMING) {
@@ -2058,7 +2035,6 @@
                     ptvcursor_add(ptv, hf_woww_z, 4, ENC_LITTLE_ENDIAN);
                     ptvcursor_add(ptv, hf_woww_orientation, 4, ENC_LITTLE_ENDIAN);
                     ptvcursor_pop_subtree(ptv);
-                    ptvcursor_add(ptv, hf_woww_timestamp, 4, ENC_LITTLE_ENDIAN);
                     ptvcursor_pop_subtree(ptv);
                 }
                 if (flags & MOVEMENT_FLAGS_SWIMMING) {
@@ -2098,7 +2074,6 @@
                     ptvcursor_add(ptv, hf_woww_z, 4, ENC_LITTLE_ENDIAN);
                     ptvcursor_add(ptv, hf_woww_orientation, 4, ENC_LITTLE_ENDIAN);
                     ptvcursor_pop_subtree(ptv);
-                    ptvcursor_add(ptv, hf_woww_timestamp, 4, ENC_LITTLE_ENDIAN);
                     ptvcursor_pop_subtree(ptv);
                 }
                 if (flags & MOVEMENT_FLAGS_SWIMMING) {
@@ -2135,7 +2110,6 @@
                     ptvcursor_add(ptv, hf_woww_z, 4, ENC_LITTLE_ENDIAN);
                     ptvcursor_add(ptv, hf_woww_orientation, 4, ENC_LITTLE_ENDIAN);
                     ptvcursor_pop_subtree(ptv);
-                    ptvcursor_add(ptv, hf_woww_timestamp, 4, ENC_LITTLE_ENDIAN);
                     ptvcursor_pop_subtree(ptv);
                 }
                 if (flags & MOVEMENT_FLAGS_SWIMMING) {
@@ -2175,7 +2149,6 @@
                     ptvcursor_add(ptv, hf_woww_z, 4, ENC_LITTLE_ENDIAN);
                     ptvcursor_add(ptv, hf_woww_orientation, 4, ENC_LITTLE_ENDIAN);
                     ptvcursor_pop_subtree(ptv);
-                    ptvcursor_add(ptv, hf_woww_timestamp, 4, ENC_LITTLE_ENDIAN);
                     ptvcursor_pop_subtree(ptv);
                 }
                 if (flags & MOVEMENT_FLAGS_SWIMMING) {
@@ -2212,7 +2185,6 @@
                     ptvcursor_add(ptv, hf_woww_z, 4, ENC_LITTLE_ENDIAN);
                     ptvcursor_add(ptv, hf_woww_orientation, 4, ENC_LITTLE_ENDIAN);
                     ptvcursor_pop_subtree(ptv);
-                    ptvcursor_add(ptv, hf_woww_timestamp, 4, ENC_LITTLE_ENDIAN);
                     ptvcursor_pop_subtree(ptv);
                 }
                 if (flags & MOVEMENT_FLAGS_SWIMMING) {
@@ -2252,7 +2224,6 @@
                     ptvcursor_add(ptv, hf_woww_z, 4, ENC_LITTLE_ENDIAN);
                     ptvcursor_add(ptv, hf_woww_orientation, 4, ENC_LITTLE_ENDIAN);
                     ptvcursor_pop_subtree(ptv);
-                    ptvcursor_add(ptv, hf_woww_timestamp, 4, ENC_LITTLE_ENDIAN);
                     ptvcursor_pop_subtree(ptv);
                 }
                 if (flags & MOVEMENT_FLAGS_SWIMMING) {
@@ -2289,7 +2260,6 @@
                     ptvcursor_add(ptv, hf_woww_z, 4, ENC_LITTLE_ENDIAN);
                     ptvcursor_add(ptv, hf_woww_orientation, 4, ENC_LITTLE_ENDIAN);
                     ptvcursor_pop_subtree(ptv);
-                    ptvcursor_add(ptv, hf_woww_timestamp, 4, ENC_LITTLE_ENDIAN);
                     ptvcursor_pop_subtree(ptv);
                 }
                 if (flags & MOVEMENT_FLAGS_SWIMMING) {
@@ -2329,7 +2299,6 @@
                     ptvcursor_add(ptv, hf_woww_z, 4, ENC_LITTLE_ENDIAN);
                     ptvcursor_add(ptv, hf_woww_orientation, 4, ENC_LITTLE_ENDIAN);
                     ptvcursor_pop_subtree(ptv);
-                    ptvcursor_add(ptv, hf_woww_timestamp, 4, ENC_LITTLE_ENDIAN);
                     ptvcursor_pop_subtree(ptv);
                 }
                 if (flags & MOVEMENT_FLAGS_SWIMMING) {
@@ -2366,7 +2335,6 @@
                     ptvcursor_add(ptv, hf_woww_z, 4, ENC_LITTLE_ENDIAN);
                     ptvcursor_add(ptv, hf_woww_orientation, 4, ENC_LITTLE_ENDIAN);
                     ptvcursor_pop_subtree(ptv);
-                    ptvcursor_add(ptv, hf_woww_timestamp, 4, ENC_LITTLE_ENDIAN);
                     ptvcursor_pop_subtree(ptv);
                 }
                 if (flags & MOVEMENT_FLAGS_SWIMMING) {
@@ -2406,7 +2374,6 @@
                     ptvcursor_add(ptv, hf_woww_z, 4, ENC_LITTLE_ENDIAN);
                     ptvcursor_add(ptv, hf_woww_orientation, 4, ENC_LITTLE_ENDIAN);
                     ptvcursor_pop_subtree(ptv);
-                    ptvcursor_add(ptv, hf_woww_timestamp, 4, ENC_LITTLE_ENDIAN);
                     ptvcursor_pop_subtree(ptv);
                 }
                 if (flags & MOVEMENT_FLAGS_SWIMMING) {
@@ -2443,7 +2410,6 @@
                     ptvcursor_add(ptv, hf_woww_z, 4, ENC_LITTLE_ENDIAN);
                     ptvcursor_add(ptv, hf_woww_orientation, 4, ENC_LITTLE_ENDIAN);
                     ptvcursor_pop_subtree(ptv);
-                    ptvcursor_add(ptv, hf_woww_timestamp, 4, ENC_LITTLE_ENDIAN);
                     ptvcursor_pop_subtree(ptv);
                 }
                 if (flags & MOVEMENT_FLAGS_SWIMMING) {
@@ -2483,7 +2449,6 @@
                     ptvcursor_add(ptv, hf_woww_z, 4, ENC_LITTLE_ENDIAN);
                     ptvcursor_add(ptv, hf_woww_orientation, 4, ENC_LITTLE_ENDIAN);
                     ptvcursor_pop_subtree(ptv);
-                    ptvcursor_add(ptv, hf_woww_timestamp, 4, ENC_LITTLE_ENDIAN);
                     ptvcursor_pop_subtree(ptv);
                 }
                 if (flags & MOVEMENT_FLAGS_SWIMMING) {
@@ -2520,7 +2485,6 @@
                     ptvcursor_add(ptv, hf_woww_z, 4, ENC_LITTLE_ENDIAN);
                     ptvcursor_add(ptv, hf_woww_orientation, 4, ENC_LITTLE_ENDIAN);
                     ptvcursor_pop_subtree(ptv);
-                    ptvcursor_add(ptv, hf_woww_timestamp, 4, ENC_LITTLE_ENDIAN);
                     ptvcursor_pop_subtree(ptv);
                 }
                 if (flags & MOVEMENT_FLAGS_SWIMMING) {
@@ -2560,7 +2524,6 @@
                     ptvcursor_add(ptv, hf_woww_z, 4, ENC_LITTLE_ENDIAN);
                     ptvcursor_add(ptv, hf_woww_orientation, 4, ENC_LITTLE_ENDIAN);
                     ptvcursor_pop_subtree(ptv);
-                    ptvcursor_add(ptv, hf_woww_timestamp, 4, ENC_LITTLE_ENDIAN);
                     ptvcursor_pop_subtree(ptv);
                 }
                 if (flags & MOVEMENT_FLAGS_SWIMMING) {
@@ -2597,7 +2560,6 @@
                     ptvcursor_add(ptv, hf_woww_z, 4, ENC_LITTLE_ENDIAN);
                     ptvcursor_add(ptv, hf_woww_orientation, 4, ENC_LITTLE_ENDIAN);
                     ptvcursor_pop_subtree(ptv);
-                    ptvcursor_add(ptv, hf_woww_timestamp, 4, ENC_LITTLE_ENDIAN);
                     ptvcursor_pop_subtree(ptv);
                 }
                 if (flags & MOVEMENT_FLAGS_SWIMMING) {
@@ -2637,7 +2599,6 @@
                     ptvcursor_add(ptv, hf_woww_z, 4, ENC_LITTLE_ENDIAN);
                     ptvcursor_add(ptv, hf_woww_orientation, 4, ENC_LITTLE_ENDIAN);
                     ptvcursor_pop_subtree(ptv);
-                    ptvcursor_add(ptv, hf_woww_timestamp, 4, ENC_LITTLE_ENDIAN);
                     ptvcursor_pop_subtree(ptv);
                 }
                 if (flags & MOVEMENT_FLAGS_SWIMMING) {
@@ -2674,7 +2635,6 @@
                     ptvcursor_add(ptv, hf_woww_z, 4, ENC_LITTLE_ENDIAN);
                     ptvcursor_add(ptv, hf_woww_orientation, 4, ENC_LITTLE_ENDIAN);
                     ptvcursor_pop_subtree(ptv);
-                    ptvcursor_add(ptv, hf_woww_timestamp, 4, ENC_LITTLE_ENDIAN);
                     ptvcursor_pop_subtree(ptv);
                 }
                 if (flags & MOVEMENT_FLAGS_SWIMMING) {
@@ -2714,7 +2674,6 @@
                     ptvcursor_add(ptv, hf_woww_z, 4, ENC_LITTLE_ENDIAN);
                     ptvcursor_add(ptv, hf_woww_orientation, 4, ENC_LITTLE_ENDIAN);
                     ptvcursor_pop_subtree(ptv);
-                    ptvcursor_add(ptv, hf_woww_timestamp, 4, ENC_LITTLE_ENDIAN);
                     ptvcursor_pop_subtree(ptv);
                 }
                 if (flags & MOVEMENT_FLAGS_SWIMMING) {
@@ -2751,7 +2710,6 @@
                     ptvcursor_add(ptv, hf_woww_z, 4, ENC_LITTLE_ENDIAN);
                     ptvcursor_add(ptv, hf_woww_orientation, 4, ENC_LITTLE_ENDIAN);
                     ptvcursor_pop_subtree(ptv);
-                    ptvcursor_add(ptv, hf_woww_timestamp, 4, ENC_LITTLE_ENDIAN);
                     ptvcursor_pop_subtree(ptv);
                 }
                 if (flags & MOVEMENT_FLAGS_SWIMMING) {
@@ -2791,7 +2749,6 @@
                     ptvcursor_add(ptv, hf_woww_z, 4, ENC_LITTLE_ENDIAN);
                     ptvcursor_add(ptv, hf_woww_orientation, 4, ENC_LITTLE_ENDIAN);
                     ptvcursor_pop_subtree(ptv);
-                    ptvcursor_add(ptv, hf_woww_timestamp, 4, ENC_LITTLE_ENDIAN);
                     ptvcursor_pop_subtree(ptv);
                 }
                 if (flags & MOVEMENT_FLAGS_SWIMMING) {
@@ -2828,7 +2785,6 @@
                     ptvcursor_add(ptv, hf_woww_z, 4, ENC_LITTLE_ENDIAN);
                     ptvcursor_add(ptv, hf_woww_orientation, 4, ENC_LITTLE_ENDIAN);
                     ptvcursor_pop_subtree(ptv);
-                    ptvcursor_add(ptv, hf_woww_timestamp, 4, ENC_LITTLE_ENDIAN);
                     ptvcursor_pop_subtree(ptv);
                 }
                 if (flags & MOVEMENT_FLAGS_SWIMMING) {
@@ -2868,7 +2824,6 @@
                     ptvcursor_add(ptv, hf_woww_z, 4, ENC_LITTLE_ENDIAN);
                     ptvcursor_add(ptv, hf_woww_orientation, 4, ENC_LITTLE_ENDIAN);
                     ptvcursor_pop_subtree(ptv);
-                    ptvcursor_add(ptv, hf_woww_timestamp, 4, ENC_LITTLE_ENDIAN);
                     ptvcursor_pop_subtree(ptv);
                 }
                 if (flags & MOVEMENT_FLAGS_SWIMMING) {
@@ -2905,7 +2860,6 @@
                     ptvcursor_add(ptv, hf_woww_z, 4, ENC_LITTLE_ENDIAN);
                     ptvcursor_add(ptv, hf_woww_orientation, 4, ENC_LITTLE_ENDIAN);
                     ptvcursor_pop_subtree(ptv);
-                    ptvcursor_add(ptv, hf_woww_timestamp, 4, ENC_LITTLE_ENDIAN);
                     ptvcursor_pop_subtree(ptv);
                 }
                 if (flags & MOVEMENT_FLAGS_SWIMMING) {
@@ -2945,7 +2899,6 @@
                     ptvcursor_add(ptv, hf_woww_z, 4, ENC_LITTLE_ENDIAN);
                     ptvcursor_add(ptv, hf_woww_orientation, 4, ENC_LITTLE_ENDIAN);
                     ptvcursor_pop_subtree(ptv);
-                    ptvcursor_add(ptv, hf_woww_timestamp, 4, ENC_LITTLE_ENDIAN);
                     ptvcursor_pop_subtree(ptv);
                 }
                 if (flags & MOVEMENT_FLAGS_SWIMMING) {
@@ -2982,7 +2935,6 @@
                     ptvcursor_add(ptv, hf_woww_z, 4, ENC_LITTLE_ENDIAN);
                     ptvcursor_add(ptv, hf_woww_orientation, 4, ENC_LITTLE_ENDIAN);
                     ptvcursor_pop_subtree(ptv);
-                    ptvcursor_add(ptv, hf_woww_timestamp, 4, ENC_LITTLE_ENDIAN);
                     ptvcursor_pop_subtree(ptv);
                 }
                 if (flags & MOVEMENT_FLAGS_SWIMMING) {
@@ -3022,7 +2974,6 @@
                     ptvcursor_add(ptv, hf_woww_z, 4, ENC_LITTLE_ENDIAN);
                     ptvcursor_add(ptv, hf_woww_orientation, 4, ENC_LITTLE_ENDIAN);
                     ptvcursor_pop_subtree(ptv);
-                    ptvcursor_add(ptv, hf_woww_timestamp, 4, ENC_LITTLE_ENDIAN);
                     ptvcursor_pop_subtree(ptv);
                 }
                 if (flags & MOVEMENT_FLAGS_SWIMMING) {
@@ -3059,7 +3010,6 @@
                     ptvcursor_add(ptv, hf_woww_z, 4, ENC_LITTLE_ENDIAN);
                     ptvcursor_add(ptv, hf_woww_orientation, 4, ENC_LITTLE_ENDIAN);
                     ptvcursor_pop_subtree(ptv);
-                    ptvcursor_add(ptv, hf_woww_timestamp, 4, ENC_LITTLE_ENDIAN);
                     ptvcursor_pop_subtree(ptv);
                 }
                 if (flags & MOVEMENT_FLAGS_SWIMMING) {
@@ -3099,7 +3049,6 @@
                     ptvcursor_add(ptv, hf_woww_z, 4, ENC_LITTLE_ENDIAN);
                     ptvcursor_add(ptv, hf_woww_orientation, 4, ENC_LITTLE_ENDIAN);
                     ptvcursor_pop_subtree(ptv);
-                    ptvcursor_add(ptv, hf_woww_timestamp, 4, ENC_LITTLE_ENDIAN);
                     ptvcursor_pop_subtree(ptv);
                 }
                 if (flags & MOVEMENT_FLAGS_SWIMMING) {
@@ -3136,7 +3085,6 @@
                     ptvcursor_add(ptv, hf_woww_z, 4, ENC_LITTLE_ENDIAN);
                     ptvcursor_add(ptv, hf_woww_orientation, 4, ENC_LITTLE_ENDIAN);
                     ptvcursor_pop_subtree(ptv);
-                    ptvcursor_add(ptv, hf_woww_timestamp, 4, ENC_LITTLE_ENDIAN);
                     ptvcursor_pop_subtree(ptv);
                 }
                 if (flags & MOVEMENT_FLAGS_SWIMMING) {
@@ -3176,7 +3124,6 @@
                     ptvcursor_add(ptv, hf_woww_z, 4, ENC_LITTLE_ENDIAN);
                     ptvcursor_add(ptv, hf_woww_orientation, 4, ENC_LITTLE_ENDIAN);
                     ptvcursor_pop_subtree(ptv);
-                    ptvcursor_add(ptv, hf_woww_timestamp, 4, ENC_LITTLE_ENDIAN);
                     ptvcursor_pop_subtree(ptv);
                 }
                 if (flags & MOVEMENT_FLAGS_SWIMMING) {
@@ -3213,7 +3160,6 @@
                     ptvcursor_add(ptv, hf_woww_z, 4, ENC_LITTLE_ENDIAN);
                     ptvcursor_add(ptv, hf_woww_orientation, 4, ENC_LITTLE_ENDIAN);
                     ptvcursor_pop_subtree(ptv);
-                    ptvcursor_add(ptv, hf_woww_timestamp, 4, ENC_LITTLE_ENDIAN);
                     ptvcursor_pop_subtree(ptv);
                 }
                 if (flags & MOVEMENT_FLAGS_SWIMMING) {
@@ -3253,7 +3199,6 @@
                     ptvcursor_add(ptv, hf_woww_z, 4, ENC_LITTLE_ENDIAN);
                     ptvcursor_add(ptv, hf_woww_orientation, 4, ENC_LITTLE_ENDIAN);
                     ptvcursor_pop_subtree(ptv);
-                    ptvcursor_add(ptv, hf_woww_timestamp, 4, ENC_LITTLE_ENDIAN);
                     ptvcursor_pop_subtree(ptv);
                 }
                 if (flags & MOVEMENT_FLAGS_SWIMMING) {
@@ -3290,7 +3235,6 @@
                     ptvcursor_add(ptv, hf_woww_z, 4, ENC_LITTLE_ENDIAN);
                     ptvcursor_add(ptv, hf_woww_orientation, 4, ENC_LITTLE_ENDIAN);
                     ptvcursor_pop_subtree(ptv);
-                    ptvcursor_add(ptv, hf_woww_timestamp, 4, ENC_LITTLE_ENDIAN);
                     ptvcursor_pop_subtree(ptv);
                 }
                 if (flags & MOVEMENT_FLAGS_SWIMMING) {
@@ -3330,7 +3274,6 @@
                     ptvcursor_add(ptv, hf_woww_z, 4, ENC_LITTLE_ENDIAN);
                     ptvcursor_add(ptv, hf_woww_orientation, 4, ENC_LITTLE_ENDIAN);
                     ptvcursor_pop_subtree(ptv);
-                    ptvcursor_add(ptv, hf_woww_timestamp, 4, ENC_LITTLE_ENDIAN);
                     ptvcursor_pop_subtree(ptv);
                 }
                 if (flags & MOVEMENT_FLAGS_SWIMMING) {
@@ -3367,7 +3310,6 @@
                     ptvcursor_add(ptv, hf_woww_z, 4, ENC_LITTLE_ENDIAN);
                     ptvcursor_add(ptv, hf_woww_orientation, 4, ENC_LITTLE_ENDIAN);
                     ptvcursor_pop_subtree(ptv);
-                    ptvcursor_add(ptv, hf_woww_timestamp, 4, ENC_LITTLE_ENDIAN);
                     ptvcursor_pop_subtree(ptv);
                 }
                 if (flags & MOVEMENT_FLAGS_SWIMMING) {
@@ -3408,7 +3350,6 @@
                     ptvcursor_add(ptv, hf_woww_z, 4, ENC_LITTLE_ENDIAN);
                     ptvcursor_add(ptv, hf_woww_orientation, 4, ENC_LITTLE_ENDIAN);
                     ptvcursor_pop_subtree(ptv);
-                    ptvcursor_add(ptv, hf_woww_timestamp, 4, ENC_LITTLE_ENDIAN);
                     ptvcursor_pop_subtree(ptv);
                 }
                 if (flags & MOVEMENT_FLAGS_SWIMMING) {
@@ -3458,7 +3399,6 @@
                 ptvcursor_add(ptv, hf_woww_z, 4, ENC_LITTLE_ENDIAN);
                 ptvcursor_add(ptv, hf_woww_orientation, 4, ENC_LITTLE_ENDIAN);
                 ptvcursor_pop_subtree(ptv);
-                ptvcursor_add(ptv, hf_woww_timestamp, 4, ENC_LITTLE_ENDIAN);
                 ptvcursor_pop_subtree(ptv);
             }
             if (flags & MOVEMENT_FLAGS_SWIMMING) {

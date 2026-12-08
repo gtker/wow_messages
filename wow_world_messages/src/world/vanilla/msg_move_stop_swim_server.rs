@@ -21,7 +21,7 @@ pub struct MSG_MOVE_STOP_SWIM_Server {
 impl crate::private::Sealed for MSG_MOVE_STOP_SWIM_Server {}
 impl MSG_MOVE_STOP_SWIM_Server {
     fn read_inner(mut r: &mut &[u8], body_size: u32) -> Result<Self, crate::errors::ParseErrorKind> {
-        if !(29..=90).contains(&body_size) {
+        if !(29..=86).contains(&body_size) {
             return Err(crate::errors::ParseErrorKind::InvalidSize);
         }
 
@@ -85,7 +85,6 @@ impl crate::Message for MSG_MOVE_STOP_SWIM_Server {
             writeln!(s, "                orientation = {};", if if_statement.transport.position.orientation.to_string().contains('.') { if_statement.transport.position.orientation.to_string() } else { format!("{}.0", if_statement.transport.position.orientation) }).unwrap();
 
             writeln!(s, "            }};").unwrap();
-            writeln!(s, "            timestamp = {};", if_statement.transport.timestamp).unwrap();
 
             writeln!(s, "        }};").unwrap();
         }
@@ -138,7 +137,6 @@ impl crate::Message for MSG_MOVE_STOP_SWIM_Server {
             crate::util::write_bytes(&mut s, &mut bytes, 4, "z", "                ");
             crate::util::write_bytes(&mut s, &mut bytes, 4, "orientation", "                ");
             writeln!(s, "    /* position: Vector4d end */").unwrap();
-            crate::util::write_bytes(&mut s, &mut bytes, 4, "timestamp", "            ");
             writeln!(s, "    /* transport: TransportInfo end */").unwrap();
         }
 
