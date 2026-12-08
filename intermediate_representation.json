@@ -530130,8 +530130,8 @@
         },
         "sizes": {
           "constant_sized": false,
-          "minimum_size": 14,
-          "maximum_size": 8013
+          "minimum_size": 15,
+          "maximum_size": 8014
         },
         "members": [
           {
@@ -530165,7 +530165,22 @@
           {
             "struct_member_tag": "Definition",
             "struct_member_content": {
-              "name": "player",
+              "name": "resurrection_sickness_will_be_applied",
+              "data_type": {
+                "data_type_tag": "Bool",
+                "integer_type": "U8"
+              },
+              "constant_value": null,
+              "used_as_size_in": null,
+              "size_of_fields_before_size": null,
+              "used_in_if": false,
+              "tags": {}
+            }
+          },
+          {
+            "struct_member_tag": "Definition",
+            "struct_member_content": {
+              "name": "ignore_corpse_reclaim_delay",
               "data_type": {
                 "data_type_tag": "Bool",
                 "integer_type": "U8"
@@ -530210,7 +530225,7 @@
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/resurrect/smsg_resurrect_request.wowm",
           "start_position": 1,
-          "end_position": 7
+          "end_position": 8
         },
         "only_has_io_error": false,
         "has_manual_size_field": false,
@@ -530227,7 +530242,12 @@
             "enum_part_of_separate_statements": false
           },
           {
-            "name": "player",
+            "name": "resurrection_sickness_will_be_applied",
+            "is_elseif_flag": false,
+            "enum_part_of_separate_statements": false
+          },
+          {
+            "name": "ignore_corpse_reclaim_delay",
             "is_elseif_flag": false,
             "enum_part_of_separate_statements": false
           }

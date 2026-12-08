@@ -7,20 +7,22 @@ use crate::Guid;
 /// smsg SMSG_RESURRECT_REQUEST = 0x015B {
 ///     Guid guid;
 ///     SizedCString name;
-///     Bool player;
+///     Bool resurrection_sickness_will_be_applied;
+///     Bool ignore_corpse_reclaim_delay;
 /// }
 /// ```
 #[derive(Debug, Clone, PartialEq, Eq, Hash, PartialOrd, Ord, Default)]
 pub struct SMSG_RESURRECT_REQUEST {
     pub guid: Guid,
     pub name: String,
-    pub player: bool,
+    pub resurrection_sickness_will_be_applied: bool,
+    pub ignore_corpse_reclaim_delay: bool,
 }
 
 impl crate::private::Sealed for SMSG_RESURRECT_REQUEST {}
 impl SMSG_RESURRECT_REQUEST {
     fn read_inner(mut r: &mut &[u8], body_size: u32) -> Result<Self, crate::errors::ParseErrorKind> {
-        if !(14..=8013).contains(&body_size) {
+        if !(15..=8014).contains(&body_size) {
             return Err(crate::errors::ParseErrorKind::InvalidSize);
         }
 
@@ -34,13 +36,17 @@ impl SMSG_RESURRECT_REQUEST {
             String::from_utf8(name)?
         };
 
-        // player: Bool
-        let player = crate::util::read_bool_u8(&mut r)?;
+        // resurrection_sickness_will_be_applied: Bool
+        let resurrection_sickness_will_be_applied = crate::util::read_bool_u8(&mut r)?;
+
+        // ignore_corpse_reclaim_delay: Bool
+        let ignore_corpse_reclaim_delay = crate::util::read_bool_u8(&mut r)?;
 
         Ok(Self {
             guid,
             name,
-            player,
+            resurrection_sickness_will_be_applied,
+            ignore_corpse_reclaim_delay,
         })
     }
 
@@ -65,7 +71,8 @@ impl crate::Message for SMSG_RESURRECT_REQUEST {
         // Members
         writeln!(s, "    guid = {};", self.guid.guid()).unwrap();
         writeln!(s, "    name = \"{}\";", self.name).unwrap();
-        writeln!(s, "    player = {};", if self.player { "TRUE" } else { "FALSE" }).unwrap();
+        writeln!(s, "    resurrection_sickness_will_be_applied = {};", if self.resurrection_sickness_will_be_applied { "TRUE" } else { "FALSE" }).unwrap();
+        writeln!(s, "    ignore_corpse_reclaim_delay = {};", if self.ignore_corpse_reclaim_delay { "TRUE" } else { "FALSE" }).unwrap();
 
         writeln!(s, "}} [").unwrap();
 
@@ -79,7 +86,8 @@ impl crate::Message for SMSG_RESURRECT_REQUEST {
 
         crate::util::write_bytes(&mut s, &mut bytes, 8, "guid", "    ");
         crate::util::write_bytes(&mut s, &mut bytes, self.name.len() + 5, "name", "    ");
-        crate::util::write_bytes(&mut s, &mut bytes, 1, "player", "    ");
+        crate::util::write_bytes(&mut s, &mut bytes, 1, "resurrection_sickness_will_be_applied", "    ");
+        crate::util::write_bytes(&mut s, &mut bytes, 1, "ignore_corpse_reclaim_delay", "    ");
 
 
         writeln!(s, "] {{").unwrap();
@@ -103,8 +111,11 @@ impl crate::Message for SMSG_RESURRECT_REQUEST {
         // Null terminator
         w.write_all(&[0])?;
 
-        // player: Bool
-        w.write_all(u8::from(self.player).to_le_bytes().as_slice())?;
+        // resurrection_sickness_will_be_applied: Bool
+        w.write_all(u8::from(self.resurrection_sickness_will_be_applied).to_le_bytes().as_slice())?;
+
+        // ignore_corpse_reclaim_delay: Bool
+        w.write_all(u8::from(self.ignore_corpse_reclaim_delay).to_le_bytes().as_slice())?;
 
         Ok(())
     }
@@ -128,7 +139,8 @@ impl SMSG_RESURRECT_REQUEST {
     pub(crate) fn size(&self) -> usize {
         8 // guid: Guid
         + self.name.len() + 5 // name: SizedCString
-        + 1 // player: Bool
+        + 1 // resurrection_sickness_will_be_applied: Bool
+        + 1 // ignore_corpse_reclaim_delay: Bool
     }
 }
 

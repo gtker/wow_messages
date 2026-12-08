@@ -1,7 +1,8 @@
 smsg SMSG_RESURRECT_REQUEST = 0x015B {
     Guid guid;
     SizedCString name;
-    Bool player;
+    Bool resurrection_sickness_will_be_applied;
+    Bool ignore_corpse_reclaim_delay;
 } {
     versions = "1 2 3";
 }

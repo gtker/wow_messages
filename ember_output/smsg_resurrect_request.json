@@ -12,7 +12,11 @@
       "type": "PrefixedString32"
     },
     {
-      "name": "player",
+      "name": "resurrection_sickness_will_be_applied",
+      "type": "Bool"
+    },
+    {
+      "name": "ignore_corpse_reclaim_delay",
       "type": "Bool"
     }
   ]

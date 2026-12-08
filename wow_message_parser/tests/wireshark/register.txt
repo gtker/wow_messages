@@ -1984,6 +1984,12 @@
                 NULL, HFILL
             }
         },
+        { &hf_woww_ignore_corpse_reclaim_delay,
+            { "Ignore Corpse Reclaim Delay", "woww.ignore.corpse.reclaim.delay",
+                FT_UINT8, BASE_HEX_DEC, NULL, 0,
+                NULL, HFILL
+            }
+        },
         { &hf_woww_ignored,
             { "Ignored", "woww.ignored",
                 FT_UINT64, BASE_HEX_DEC, NULL, 0,
@@ -3613,6 +3619,12 @@
         { &hf_woww_resisted,
             { "Resisted", "woww.resisted",
                 FT_UINT32, BASE_HEX_DEC, NULL, 0,
+                NULL, HFILL
+            }
+        },
+        { &hf_woww_resurrection_sickness_will_be_applied,
+            { "Resurrection Sickness Will Be Applied", "woww.resurrection.sickness.will.be.applied",
+                FT_UINT8, BASE_HEX_DEC, NULL, 0,
                 NULL, HFILL
             }
         },
