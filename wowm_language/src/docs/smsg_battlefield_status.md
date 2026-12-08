@@ -90,27 +90,27 @@ SMSG have a header of 4 bytes.
 | 0x0E | 2 / Little | u16 | unknown2 | mangosone sets to 0x1F90 |
 | 0x10 | 4 / Little | u32 | client_instance_id |  |
 | 0x14 | 1 / - | Bool | rated |  |
-| 0x15 | 1 / - | [StatusId](statusid.md) | status_id |  |
+| 0x15 | 4 / - | [StatusId](statusid.md) | status_id |  |
 
 If status_id is equal to `WAIT_QUEUE`:
 
 | Offset | Size / Endianness | Type | Name | Comment |
 | ------ | ----------------- | ---- | ---- | ------- |
-| 0x16 | 4 / Little | u32 | average_wait_time_in_ms |  |
-| 0x1A | 4 / Little | u32 | time_in_queue_in_ms |  |
+| 0x19 | 4 / Little | u32 | average_wait_time_in_ms |  |
+| 0x1D | 4 / Little | u32 | time_in_queue_in_ms |  |
 
 Else If status_id is equal to `WAIT_JOIN`:
 
 | Offset | Size / Endianness | Type | Name | Comment |
 | ------ | ----------------- | ---- | ---- | ------- |
-| 0x1E | 4 / Little | u32 | time_to_remove_in_queue_in_ms |  |
+| 0x21 | 4 / Little | u32 | time_to_remove_in_queue_in_ms |  |
 
 Else If status_id is equal to `IN_PROGRESS`:
 
 | Offset | Size / Endianness | Type | Name | Comment |
 | ------ | ----------------- | ---- | ---- | ------- |
-| 0x22 | 4 / Little | u32 | time_to_bg_autoleave_in_ms |  |
-| 0x26 | 4 / Little | u32 | time_to_bg_start_in_ms |  |
+| 0x25 | 4 / Little | u32 | time_to_bg_autoleave_in_ms |  |
+| 0x29 | 4 / Little | u32 | time_to_bg_start_in_ms |  |
 
 ## Client Version 3.3.5
 
@@ -173,7 +173,7 @@ SMSG have a header of 4 bytes.
 | - | 1 / - | u8 | maximum_level |  |
 | - | 4 / Little | u32 | client_instance_id |  |
 | - | 1 / - | Bool | rated |  |
-| - | 1 / - | [StatusId](statusid.md) | status_id |  |
+| - | 4 / - | [StatusId](statusid.md) | status_id |  |
 
 If status_id is equal to `WAIT_QUEUE`:
 

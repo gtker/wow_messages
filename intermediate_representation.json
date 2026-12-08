@@ -179338,7 +179338,7 @@
             }
           }
         ],
-        "integer_type": "U8",
+        "integer_type": "U32",
         "tags": {
           "version": {
             "version_type_tag": "world",
@@ -669286,7 +669286,7 @@
         "sizes": {
           "constant_sized": false,
           "minimum_size": 8,
-          "maximum_size": 22
+          "maximum_size": 25
         },
         "members": [
           {
@@ -669445,7 +669445,7 @@
                     "data_type": {
                       "data_type_tag": "Enum",
                       "type_name": "StatusId",
-                      "integer_type": "U8",
+                      "integer_type": "U32",
                       "tags": {
                         "version": {
                           "version_type_tag": "world",
@@ -669549,7 +669549,7 @@
                         "original_type": {
                           "data_type_tag": "Enum",
                           "type_name": "StatusId",
-                          "integer_type": "U8",
+                          "integer_type": "U32",
                           "tags": {
                             "version": {
                               "version_type_tag": "world",
@@ -669625,7 +669625,7 @@
                         "original_type": {
                           "data_type_tag": "Enum",
                           "type_name": "StatusId",
-                          "integer_type": "U8",
+                          "integer_type": "U32",
                           "tags": {
                             "version": {
                               "version_type_tag": "world",
@@ -669664,7 +669664,7 @@
                     "original_type": {
                       "data_type_tag": "Enum",
                       "type_name": "StatusId",
-                      "integer_type": "U8",
+                      "integer_type": "U32",
                       "tags": {
                         "version": {
                           "version_type_tag": "world",
@@ -672017,8 +672017,8 @@
         },
         "sizes": {
           "constant_sized": false,
-          "minimum_size": 18,
-          "maximum_size": 26
+          "minimum_size": 21,
+          "maximum_size": 29
         },
         "members": [
           {
@@ -672181,7 +672181,7 @@
               "data_type": {
                 "data_type_tag": "Enum",
                 "type_name": "StatusId",
-                "integer_type": "U8",
+                "integer_type": "U32",
                 "tags": {
                   "version": {
                     "version_type_tag": "world",
@@ -672285,7 +672285,7 @@
                   "original_type": {
                     "data_type_tag": "Enum",
                     "type_name": "StatusId",
-                    "integer_type": "U8",
+                    "integer_type": "U32",
                     "tags": {
                       "version": {
                         "version_type_tag": "world",
@@ -672361,7 +672361,7 @@
                   "original_type": {
                     "data_type_tag": "Enum",
                     "type_name": "StatusId",
-                    "integer_type": "U8",
+                    "integer_type": "U32",
                     "tags": {
                       "version": {
                         "version_type_tag": "world",
@@ -672400,7 +672400,7 @@
               "original_type": {
                 "data_type_tag": "Enum",
                 "type_name": "StatusId",
-                "integer_type": "U8",
+                "integer_type": "U32",
                 "tags": {
                   "version": {
                     "version_type_tag": "world",
@@ -672551,8 +672551,8 @@
         },
         "sizes": {
           "constant_sized": false,
-          "minimum_size": 20,
-          "maximum_size": 41
+          "minimum_size": 23,
+          "maximum_size": 44
         },
         "members": [
           {
@@ -672745,7 +672745,7 @@
               "data_type": {
                 "data_type_tag": "Enum",
                 "type_name": "StatusId",
-                "integer_type": "U8",
+                "integer_type": "U32",
                 "tags": {
                   "version": {
                     "version_type_tag": "world",
@@ -672900,7 +672900,7 @@
                   "original_type": {
                     "data_type_tag": "Enum",
                     "type_name": "StatusId",
-                    "integer_type": "U8",
+                    "integer_type": "U32",
                     "tags": {
                       "version": {
                         "version_type_tag": "world",
@@ -673066,7 +673066,7 @@
                   "original_type": {
                     "data_type_tag": "Enum",
                     "type_name": "StatusId",
-                    "integer_type": "U8",
+                    "integer_type": "U32",
                     "tags": {
                       "version": {
                         "version_type_tag": "world",
@@ -673105,7 +673105,7 @@
               "original_type": {
                 "data_type_tag": "Enum",
                 "type_name": "StatusId",
-                "integer_type": "U8",
+                "integer_type": "U32",
                 "tags": {
                   "version": {
                     "version_type_tag": "world",

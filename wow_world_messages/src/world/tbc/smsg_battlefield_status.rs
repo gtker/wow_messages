@@ -47,7 +47,7 @@ pub struct SMSG_BATTLEFIELD_STATUS {
 impl crate::private::Sealed for SMSG_BATTLEFIELD_STATUS {}
 impl SMSG_BATTLEFIELD_STATUS {
     fn read_inner(mut r: &mut &[u8], body_size: u32) -> Result<Self, crate::errors::ParseErrorKind> {
-        if !(18..=26).contains(&body_size) {
+        if !(21..=29).contains(&body_size) {
             return Err(crate::errors::ParseErrorKind::InvalidSize);
         }
 
@@ -73,7 +73,7 @@ impl SMSG_BATTLEFIELD_STATUS {
         let rated = crate::util::read_bool_u8(&mut r)?;
 
         // status_id: StatusId
-        let status_id = crate::util::read_u8_le(&mut r)?.try_into()?;
+        let status_id = crate::util::read_u32_le(&mut r)?.try_into()?;
 
         let status_id_if = match status_id {
             StatusId::None => SMSG_BATTLEFIELD_STATUS_StatusId::None,
@@ -192,7 +192,7 @@ impl crate::Message for SMSG_BATTLEFIELD_STATUS {
         crate::util::write_bytes(&mut s, &mut bytes, 2, "unknown2", "    ");
         crate::util::write_bytes(&mut s, &mut bytes, 4, "client_instance_id", "    ");
         crate::util::write_bytes(&mut s, &mut bytes, 1, "rated", "    ");
-        crate::util::write_bytes(&mut s, &mut bytes, 1, "status_id", "    ");
+        crate::util::write_bytes(&mut s, &mut bytes, 4, "status_id", "    ");
         match &self.status_id {
             crate::tbc::SMSG_BATTLEFIELD_STATUS_StatusId::WaitQueue {
                 average_wait_time_in_ms,
@@ -337,7 +337,7 @@ impl Default for SMSG_BATTLEFIELD_STATUS_StatusId {
 }
 
 impl SMSG_BATTLEFIELD_STATUS_StatusId {
-    pub(crate) const fn as_int(&self) -> u8 {
+    pub(crate) const fn as_int(&self) -> u32 {
         match self {
             Self::None => 0,
             Self::WaitQueue { .. } => 1,
@@ -367,24 +367,24 @@ impl SMSG_BATTLEFIELD_STATUS_StatusId {
             Self::WaitQueue {
                 ..
             } => {
-                1
+                4
                 + 4 // average_wait_time_in_ms: u32
                 + 4 // time_in_queue_in_ms: u32
             }
             Self::WaitJoin {
                 ..
             } => {
-                1
+                4
                 + 4 // time_to_remove_in_queue_in_ms: u32
             }
             Self::InProgress {
                 ..
             } => {
-                1
+                4
                 + 4 // time_to_bg_autoleave_in_ms: u32
                 + 4 // time_to_bg_start_in_ms: u32
             }
-            _ => 1,
+            _ => 4,
         }
     }
 }

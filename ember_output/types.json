@@ -7829,7 +7829,7 @@
     },
     "StatusId": {
       "kind": "enum",
-      "underlying": "uint8",
+      "underlying": "uint32",
       "values": {
         "IN_PROGRESS": 3,
         "NONE": 0,

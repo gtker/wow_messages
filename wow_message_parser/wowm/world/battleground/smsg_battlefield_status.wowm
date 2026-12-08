@@ -1,4 +1,4 @@
-enum StatusId : u8 {
+enum StatusId : u32 {
     /// first status, should mean bg is not instance
     NONE = 0;
     /// means bg is empty and waiting for queue
