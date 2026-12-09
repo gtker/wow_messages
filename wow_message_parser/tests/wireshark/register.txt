@@ -1516,12 +1516,6 @@
                 NULL, HFILL
             }
         },
-        { &hf_woww_equipped_item_inventory_type_mask,
-            { "Equipped Item Inventory Type Mask", "woww.equipped.item.inventory.type.mask",
-                FT_UINT32, BASE_HEX_DEC, NULL, 0,
-                NULL, HFILL
-            }
-        },
         { &hf_woww_equipped_item_subclass_mask,
             { "Equipped Item Subclass Mask", "woww.equipped.item.subclass.mask",
                 FT_UINT32, BASE_HEX_DEC, NULL, 0,
@@ -4008,6 +4002,12 @@
         },
         { &hf_woww_spell_on_lowest_slot,
             { "Spell On Lowest Slot", "woww.spell.on.lowest.slot",
+                FT_UINT32, BASE_HEX_DEC, NULL, 0,
+                NULL, HFILL
+            }
+        },
+        { &hf_woww_spell_on_permanent_cooldown,
+            { "Spell On Permanent Cooldown", "woww.spell.on.permanent.cooldown",
                 FT_UINT32, BASE_HEX_DEC, NULL, 0,
                 NULL, HFILL
             }

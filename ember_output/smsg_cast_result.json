@@ -16,7 +16,7 @@
       "branches": [
         {
           "when": {
-            "op": "neq",
+            "op": "eq",
             "field": "result",
             "value": "FAILURE"
           },
@@ -59,6 +59,19 @@
                   "when": {
                     "op": "eq",
                     "field": "reason",
+                    "value": "NOT_READY"
+                  },
+                  "fields": [
+                    {
+                      "name": "spell_on_permanent_cooldown",
+                      "type": "Bool32"
+                    }
+                  ]
+                },
+                {
+                  "when": {
+                    "op": "eq",
+                    "field": "reason",
                     "value": "EQUIPPED_ITEM_CLASS"
                   },
                   "fields": [
@@ -69,9 +82,39 @@
                     {
                       "name": "equipped_item_subclass_mask",
                       "type": "uint32"
+                    }
+                  ]
+                },
+                {
+                  "when": {
+                    "op": "eq",
+                    "field": "reason",
+                    "value": "EQUIPPED_ITEM_CLASS_MAINHAND"
+                  },
+                  "fields": [
+                    {
+                      "name": "equipped_item_class",
+                      "type": "uint32"
                     },
                     {
-                      "name": "equipped_item_inventory_type_mask",
+                      "name": "equipped_item_subclass_mask",
+                      "type": "uint32"
+                    }
+                  ]
+                },
+                {
+                  "when": {
+                    "op": "eq",
+                    "field": "reason",
+                    "value": "EQUIPPED_ITEM_CLASS_OFFHAND"
+                  },
+                  "fields": [
+                    {
+                      "name": "equipped_item_class",
+                      "type": "uint32"
+                    },
+                    {
+                      "name": "equipped_item_subclass_mask",
                       "type": "uint32"
                     }
                   ]

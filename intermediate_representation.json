@@ -512306,7 +512306,7 @@
         "sizes": {
           "constant_sized": false,
           "minimum_size": 5,
-          "maximum_size": 18
+          "maximum_size": 14
         },
         "members": [
           {
@@ -512361,7 +512361,7 @@
             "struct_member_content": {
               "variable_name": "result",
               "values": [
-                "SUCCESS"
+                "FAILURE"
               ],
               "members": [
                 {
@@ -512492,7 +512492,58 @@
                       {
                         "variable_name": "reason",
                         "values": [
-                          "EQUIPPED_ITEM_CLASS"
+                          "NOT_READY"
+                        ],
+                        "members": [
+                          {
+                            "struct_member_tag": "Definition",
+                            "struct_member_content": {
+                              "name": "spell_on_permanent_cooldown",
+                              "data_type": {
+                                "data_type_tag": "Bool",
+                                "integer_type": "U32"
+                              },
+                              "constant_value": null,
+                              "used_as_size_in": null,
+                              "size_of_fields_before_size": null,
+                              "used_in_if": false,
+                              "tags": {}
+                            }
+                          }
+                        ],
+                        "else_if_statements": [],
+                        "original_type": {
+                          "data_type_tag": "Enum",
+                          "type_name": "CastFailureReason",
+                          "integer_type": "U8",
+                          "tags": {
+                            "version": {
+                              "version_type_tag": "world",
+                              "version_type": {
+                                "world_version_tag": "specific",
+                                "versions": [
+                                  {
+                                    "major": 1,
+                                    "minor": 12,
+                                    "patch": null,
+                                    "build": null
+                                  }
+                                ]
+                              }
+                            }
+                          },
+                          "upcast": false
+                        },
+                        "definer_type": "Enum",
+                        "part_of_separate_if_statement": false,
+                        "is_else_if_flag": false
+                      },
+                      {
+                        "variable_name": "reason",
+                        "values": [
+                          "EQUIPPED_ITEM_CLASS",
+                          "EQUIPPED_ITEM_CLASS_MAINHAND",
+                          "EQUIPPED_ITEM_CLASS_OFFHAND"
                         ],
                         "members": [
                           {
@@ -512514,21 +512565,6 @@
                             "struct_member_tag": "Definition",
                             "struct_member_content": {
                               "name": "equipped_item_subclass_mask",
-                              "data_type": {
-                                "data_type_tag": "Integer",
-                                "integer_type": "U32"
-                              },
-                              "constant_value": null,
-                              "used_as_size_in": null,
-                              "size_of_fields_before_size": null,
-                              "used_in_if": false,
-                              "tags": {}
-                            }
-                          },
-                          {
-                            "struct_member_tag": "Definition",
-                            "struct_member_content": {
-                              "name": "equipped_item_inventory_type_mask",
                               "data_type": {
                                 "data_type_tag": "Integer",
                                 "integer_type": "U32"
@@ -512646,7 +512682,7 @@
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/spell/smsg_cast_result.wowm",
           "start_position": 303,
-          "end_position": 320
+          "end_position": 323
         },
         "only_has_io_error": false,
         "has_manual_size_field": false,
@@ -512660,7 +512696,7 @@
           {
             "name": "result",
             "enumerators": {
-              "SUCCESS": [
+              "FAILURE": [
                 {
                   "name": "reason",
                   "enumerators": {
@@ -512671,12 +512707,38 @@
                         "enum_part_of_separate_statements": false
                       },
                       {
-                        "name": "equipped_item_inventory_type_mask",
+                        "name": "equipped_item_subclass_mask",
+                        "is_elseif_flag": false,
+                        "enum_part_of_separate_statements": false
+                      }
+                    ],
+                    "EQUIPPED_ITEM_CLASS_MAINHAND": [
+                      {
+                        "name": "equipped_item_class",
                         "is_elseif_flag": false,
                         "enum_part_of_separate_statements": false
                       },
                       {
                         "name": "equipped_item_subclass_mask",
+                        "is_elseif_flag": false,
+                        "enum_part_of_separate_statements": false
+                      }
+                    ],
+                    "EQUIPPED_ITEM_CLASS_OFFHAND": [
+                      {
+                        "name": "equipped_item_class",
+                        "is_elseif_flag": false,
+                        "enum_part_of_separate_statements": false
+                      },
+                      {
+                        "name": "equipped_item_subclass_mask",
+                        "is_elseif_flag": false,
+                        "enum_part_of_separate_statements": false
+                      }
+                    ],
+                    "NOT_READY": [
+                      {
+                        "name": "spell_on_permanent_cooldown",
                         "is_elseif_flag": false,
                         "enum_part_of_separate_statements": false
                       }

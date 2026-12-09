@@ -3803,7 +3803,7 @@
         case SMSG_CAST_RESULT:
             ptvcursor_add(ptv, hf_woww_spell, 4, ENC_LITTLE_ENDIAN);
             ptvcursor_add_ret_uint(ptv, hf_woww_simple_spell_cast_result, 1, ENC_LITTLE_ENDIAN, &result);
-            if (result != SIMPLE_SPELL_CAST_RESULT_FAILURE) {
+            if (result == SIMPLE_SPELL_CAST_RESULT_FAILURE) {
                 ptvcursor_add_ret_uint(ptv, hf_woww_cast_failure_reason, 1, ENC_LITTLE_ENDIAN, &reason);
                 if (reason == CAST_FAILURE_REASON_REQUIRES_SPELL_FOCUS) {
                     ptvcursor_add(ptv, hf_woww_required_spell_focus, 4, ENC_LITTLE_ENDIAN);
@@ -3811,10 +3811,14 @@
                 else if (reason == CAST_FAILURE_REASON_REQUIRES_AREA) {
                     ptvcursor_add(ptv, hf_woww_area, 4, ENC_LITTLE_ENDIAN);
                 }
-                else if (reason == CAST_FAILURE_REASON_EQUIPPED_ITEM_CLASS) {
+                else if (reason == CAST_FAILURE_REASON_NOT_READY) {
+                    ptvcursor_add(ptv, hf_woww_spell_on_permanent_cooldown, 4, ENC_LITTLE_ENDIAN);
+                }
+                else if (reason == CAST_FAILURE_REASON_EQUIPPED_ITEM_CLASS
+                 || reason == CAST_FAILURE_REASON_EQUIPPED_ITEM_CLASS_MAINHAND
+                 || reason == CAST_FAILURE_REASON_EQUIPPED_ITEM_CLASS_OFFHAND) {
                     ptvcursor_add(ptv, hf_woww_equipped_item_class, 4, ENC_LITTLE_ENDIAN);
                     ptvcursor_add(ptv, hf_woww_equipped_item_subclass_mask, 4, ENC_LITTLE_ENDIAN);
-                    ptvcursor_add(ptv, hf_woww_equipped_item_inventory_type_mask, 4, ENC_LITTLE_ENDIAN);
                 }
             }
             break;

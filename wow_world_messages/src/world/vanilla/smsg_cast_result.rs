@@ -9,7 +9,7 @@ use crate::vanilla::{
 /// smsg SMSG_CAST_RESULT = 0x0130 {
 ///     Spell spell;
 ///     SimpleSpellCastResult result;
-///     if (result != FAILURE) {
+///     if (result == FAILURE) {
 ///         CastFailureReason reason;
 ///         if (reason == REQUIRES_SPELL_FOCUS) {
 ///             u32 required_spell_focus;
@@ -17,10 +17,14 @@ use crate::vanilla::{
 ///         else if (reason == REQUIRES_AREA) {
 ///             (u32)Area area;
 ///         }
-///         else if (reason == EQUIPPED_ITEM_CLASS) {
+///         else if (reason == NOT_READY) {
+///             Bool32 spell_on_permanent_cooldown;
+///         }
+///         else if (reason == EQUIPPED_ITEM_CLASS
+///             || reason == EQUIPPED_ITEM_CLASS_MAINHAND
+///             || reason == EQUIPPED_ITEM_CLASS_OFFHAND) {
 ///             u32 equipped_item_class;
 ///             u32 equipped_item_subclass_mask;
-///             u32 equipped_item_inventory_type_mask;
 ///         }
 ///     }
 /// }
@@ -34,7 +38,7 @@ pub struct SMSG_CAST_RESULT {
 impl crate::private::Sealed for SMSG_CAST_RESULT {}
 impl SMSG_CAST_RESULT {
     fn read_inner(mut r: &mut &[u8], body_size: u32) -> Result<Self, crate::errors::ParseErrorKind> {
-        if !(5..=18).contains(&body_size) {
+        if !(5..=14).contains(&body_size) {
             return Err(crate::errors::ParseErrorKind::InvalidSize);
         }
 
@@ -45,7 +49,8 @@ impl SMSG_CAST_RESULT {
         let result = crate::util::read_u8_le(&mut r)?.try_into()?;
 
         let result_if = match result {
-            SimpleSpellCastResult::Success => {
+            SimpleSpellCastResult::Success => SMSG_CAST_RESULT_SimpleSpellCastResult::Success,
+            SimpleSpellCastResult::Failure => {
                 // reason: CastFailureReason
                 let reason = crate::util::read_u8_le(&mut r)?.try_into()?;
 
@@ -82,17 +87,35 @@ impl SMSG_CAST_RESULT {
                         // equipped_item_subclass_mask: u32
                         let equipped_item_subclass_mask = crate::util::read_u32_le(&mut r)?;
 
-                        // equipped_item_inventory_type_mask: u32
-                        let equipped_item_inventory_type_mask = crate::util::read_u32_le(&mut r)?;
-
                         SMSG_CAST_RESULT_CastFailureReason::EquippedItemClass {
                             equipped_item_class,
-                            equipped_item_inventory_type_mask,
                             equipped_item_subclass_mask,
                         }
                     }
-                    CastFailureReason::EquippedItemClassMainhand => SMSG_CAST_RESULT_CastFailureReason::EquippedItemClassMainhand,
-                    CastFailureReason::EquippedItemClassOffhand => SMSG_CAST_RESULT_CastFailureReason::EquippedItemClassOffhand,
+                    CastFailureReason::EquippedItemClassMainhand => {
+                        // equipped_item_class: u32
+                        let equipped_item_class = crate::util::read_u32_le(&mut r)?;
+
+                        // equipped_item_subclass_mask: u32
+                        let equipped_item_subclass_mask = crate::util::read_u32_le(&mut r)?;
+
+                        SMSG_CAST_RESULT_CastFailureReason::EquippedItemClassMainhand {
+                            equipped_item_class,
+                            equipped_item_subclass_mask,
+                        }
+                    }
+                    CastFailureReason::EquippedItemClassOffhand => {
+                        // equipped_item_class: u32
+                        let equipped_item_class = crate::util::read_u32_le(&mut r)?;
+
+                        // equipped_item_subclass_mask: u32
+                        let equipped_item_subclass_mask = crate::util::read_u32_le(&mut r)?;
+
+                        SMSG_CAST_RESULT_CastFailureReason::EquippedItemClassOffhand {
+                            equipped_item_class,
+                            equipped_item_subclass_mask,
+                        }
+                    }
                     CastFailureReason::ErrorX => SMSG_CAST_RESULT_CastFailureReason::ErrorX,
                     CastFailureReason::Fizzle => SMSG_CAST_RESULT_CastFailureReason::Fizzle,
                     CastFailureReason::Fleeing => SMSG_CAST_RESULT_CastFailureReason::Fleeing,
@@ -125,7 +148,14 @@ impl SMSG_CAST_RESULT {
                     CastFailureReason::NotMounted => SMSG_CAST_RESULT_CastFailureReason::NotMounted,
                     CastFailureReason::NotOnTaxi => SMSG_CAST_RESULT_CastFailureReason::NotOnTaxi,
                     CastFailureReason::NotOnTransport => SMSG_CAST_RESULT_CastFailureReason::NotOnTransport,
-                    CastFailureReason::NotReady => SMSG_CAST_RESULT_CastFailureReason::NotReady,
+                    CastFailureReason::NotReady => {
+                        // spell_on_permanent_cooldown: Bool32
+                        let spell_on_permanent_cooldown = crate::util::read_bool_u32(&mut r)?;
+
+                        SMSG_CAST_RESULT_CastFailureReason::NotReady {
+                            spell_on_permanent_cooldown,
+                        }
+                    }
                     CastFailureReason::NotShapeshift => SMSG_CAST_RESULT_CastFailureReason::NotShapeshift,
                     CastFailureReason::NotStanding => SMSG_CAST_RESULT_CastFailureReason::NotStanding,
                     CastFailureReason::NotTradeable => SMSG_CAST_RESULT_CastFailureReason::NotTradeable,
@@ -227,11 +257,10 @@ impl SMSG_CAST_RESULT {
                     CastFailureReason::Unknown => SMSG_CAST_RESULT_CastFailureReason::Unknown,
                 };
 
-                SMSG_CAST_RESULT_SimpleSpellCastResult::Success {
+                SMSG_CAST_RESULT_SimpleSpellCastResult::Failure {
                     reason: reason_if,
                 }
             }
-            SimpleSpellCastResult::Failure => SMSG_CAST_RESULT_SimpleSpellCastResult::Failure,
         };
 
         Ok(Self {
@@ -262,19 +291,36 @@ impl crate::Message for SMSG_CAST_RESULT {
         writeln!(s, "    spell = {};", self.spell).unwrap();
         writeln!(s, "    result = {};", SimpleSpellCastResult::try_from(self.result.as_int()).unwrap().as_test_case_value()).unwrap();
         match &self.result {
-            crate::vanilla::SMSG_CAST_RESULT_SimpleSpellCastResult::Success {
+            crate::vanilla::SMSG_CAST_RESULT_SimpleSpellCastResult::Failure {
                 reason,
             } => {
                 writeln!(s, "    reason = {};", CastFailureReason::try_from(reason.as_int()).unwrap().as_test_case_value()).unwrap();
                 match &reason {
                     crate::vanilla::SMSG_CAST_RESULT_CastFailureReason::EquippedItemClass {
                         equipped_item_class,
-                        equipped_item_inventory_type_mask,
                         equipped_item_subclass_mask,
                     } => {
                         writeln!(s, "    equipped_item_class = {};", equipped_item_class).unwrap();
                         writeln!(s, "    equipped_item_subclass_mask = {};", equipped_item_subclass_mask).unwrap();
-                        writeln!(s, "    equipped_item_inventory_type_mask = {};", equipped_item_inventory_type_mask).unwrap();
+                    }
+                    crate::vanilla::SMSG_CAST_RESULT_CastFailureReason::EquippedItemClassMainhand {
+                        equipped_item_class,
+                        equipped_item_subclass_mask,
+                    } => {
+                        writeln!(s, "    equipped_item_class = {};", equipped_item_class).unwrap();
+                        writeln!(s, "    equipped_item_subclass_mask = {};", equipped_item_subclass_mask).unwrap();
+                    }
+                    crate::vanilla::SMSG_CAST_RESULT_CastFailureReason::EquippedItemClassOffhand {
+                        equipped_item_class,
+                        equipped_item_subclass_mask,
+                    } => {
+                        writeln!(s, "    equipped_item_class = {};", equipped_item_class).unwrap();
+                        writeln!(s, "    equipped_item_subclass_mask = {};", equipped_item_subclass_mask).unwrap();
+                    }
+                    crate::vanilla::SMSG_CAST_RESULT_CastFailureReason::NotReady {
+                        spell_on_permanent_cooldown,
+                    } => {
+                        writeln!(s, "    spell_on_permanent_cooldown = {};", if *spell_on_permanent_cooldown { "TRUE" } else { "FALSE" }).unwrap();
                     }
                     crate::vanilla::SMSG_CAST_RESULT_CastFailureReason::RequiresArea {
                         area,
@@ -307,19 +353,36 @@ impl crate::Message for SMSG_CAST_RESULT {
         crate::util::write_bytes(&mut s, &mut bytes, 4, "spell", "    ");
         crate::util::write_bytes(&mut s, &mut bytes, 1, "result", "    ");
         match &self.result {
-            crate::vanilla::SMSG_CAST_RESULT_SimpleSpellCastResult::Success {
+            crate::vanilla::SMSG_CAST_RESULT_SimpleSpellCastResult::Failure {
                 reason,
             } => {
                 crate::util::write_bytes(&mut s, &mut bytes, 1, "reason", "    ");
                 match &reason {
                     crate::vanilla::SMSG_CAST_RESULT_CastFailureReason::EquippedItemClass {
                         equipped_item_class,
-                        equipped_item_inventory_type_mask,
                         equipped_item_subclass_mask,
                     } => {
                         crate::util::write_bytes(&mut s, &mut bytes, 4, "equipped_item_class", "    ");
                         crate::util::write_bytes(&mut s, &mut bytes, 4, "equipped_item_subclass_mask", "    ");
-                        crate::util::write_bytes(&mut s, &mut bytes, 4, "equipped_item_inventory_type_mask", "    ");
+                    }
+                    crate::vanilla::SMSG_CAST_RESULT_CastFailureReason::EquippedItemClassMainhand {
+                        equipped_item_class,
+                        equipped_item_subclass_mask,
+                    } => {
+                        crate::util::write_bytes(&mut s, &mut bytes, 4, "equipped_item_class", "    ");
+                        crate::util::write_bytes(&mut s, &mut bytes, 4, "equipped_item_subclass_mask", "    ");
+                    }
+                    crate::vanilla::SMSG_CAST_RESULT_CastFailureReason::EquippedItemClassOffhand {
+                        equipped_item_class,
+                        equipped_item_subclass_mask,
+                    } => {
+                        crate::util::write_bytes(&mut s, &mut bytes, 4, "equipped_item_class", "    ");
+                        crate::util::write_bytes(&mut s, &mut bytes, 4, "equipped_item_subclass_mask", "    ");
+                    }
+                    crate::vanilla::SMSG_CAST_RESULT_CastFailureReason::NotReady {
+                        spell_on_permanent_cooldown,
+                    } => {
+                        crate::util::write_bytes(&mut s, &mut bytes, 4, "spell_on_permanent_cooldown", "    ");
                     }
                     crate::vanilla::SMSG_CAST_RESULT_CastFailureReason::RequiresArea {
                         area,
@@ -359,7 +422,7 @@ impl crate::Message for SMSG_CAST_RESULT {
         w.write_all(&(self.result.as_int().to_le_bytes()))?;
 
         match &self.result {
-            SMSG_CAST_RESULT_SimpleSpellCastResult::Success {
+            SMSG_CAST_RESULT_SimpleSpellCastResult::Failure {
                 reason,
             } => {
                 // reason: CastFailureReason
@@ -368,7 +431,6 @@ impl crate::Message for SMSG_CAST_RESULT {
                 match &reason {
                     SMSG_CAST_RESULT_CastFailureReason::EquippedItemClass {
                         equipped_item_class,
-                        equipped_item_inventory_type_mask,
                         equipped_item_subclass_mask,
                     } => {
                         // equipped_item_class: u32
@@ -377,8 +439,34 @@ impl crate::Message for SMSG_CAST_RESULT {
                         // equipped_item_subclass_mask: u32
                         w.write_all(&equipped_item_subclass_mask.to_le_bytes())?;
 
-                        // equipped_item_inventory_type_mask: u32
-                        w.write_all(&equipped_item_inventory_type_mask.to_le_bytes())?;
+                    }
+                    SMSG_CAST_RESULT_CastFailureReason::EquippedItemClassMainhand {
+                        equipped_item_class,
+                        equipped_item_subclass_mask,
+                    } => {
+                        // equipped_item_class: u32
+                        w.write_all(&equipped_item_class.to_le_bytes())?;
+
+                        // equipped_item_subclass_mask: u32
+                        w.write_all(&equipped_item_subclass_mask.to_le_bytes())?;
+
+                    }
+                    SMSG_CAST_RESULT_CastFailureReason::EquippedItemClassOffhand {
+                        equipped_item_class,
+                        equipped_item_subclass_mask,
+                    } => {
+                        // equipped_item_class: u32
+                        w.write_all(&equipped_item_class.to_le_bytes())?;
+
+                        // equipped_item_subclass_mask: u32
+                        w.write_all(&equipped_item_subclass_mask.to_le_bytes())?;
+
+                    }
+                    SMSG_CAST_RESULT_CastFailureReason::NotReady {
+                        spell_on_permanent_cooldown,
+                    } => {
+                        // spell_on_permanent_cooldown: Bool32
+                        w.write_all(u32::from(*spell_on_permanent_cooldown).to_le_bytes().as_slice())?;
 
                     }
                     SMSG_CAST_RESULT_CastFailureReason::RequiresArea {
@@ -450,11 +538,16 @@ pub enum SMSG_CAST_RESULT_CastFailureReason {
     EquippedItem,
     EquippedItemClass {
         equipped_item_class: u32,
-        equipped_item_inventory_type_mask: u32,
         equipped_item_subclass_mask: u32,
     },
-    EquippedItemClassMainhand,
-    EquippedItemClassOffhand,
+    EquippedItemClassMainhand {
+        equipped_item_class: u32,
+        equipped_item_subclass_mask: u32,
+    },
+    EquippedItemClassOffhand {
+        equipped_item_class: u32,
+        equipped_item_subclass_mask: u32,
+    },
     ErrorX,
     Fizzle,
     Fleeing,
@@ -487,7 +580,9 @@ pub enum SMSG_CAST_RESULT_CastFailureReason {
     NotMounted,
     NotOnTaxi,
     NotOnTransport,
-    NotReady,
+    NotReady {
+        spell_on_permanent_cooldown: bool,
+    },
     NotShapeshift,
     NotStanding,
     NotTradeable,
@@ -615,8 +710,8 @@ impl SMSG_CAST_RESULT_CastFailureReason {
             Self::DontReport => 23,
             Self::EquippedItem => 24,
             Self::EquippedItemClass { .. } => 25,
-            Self::EquippedItemClassMainhand => 26,
-            Self::EquippedItemClassOffhand => 27,
+            Self::EquippedItemClassMainhand { .. } => 26,
+            Self::EquippedItemClassOffhand { .. } => 27,
             Self::ErrorX => 28,
             Self::Fizzle => 29,
             Self::Fleeing => 30,
@@ -649,7 +744,7 @@ impl SMSG_CAST_RESULT_CastFailureReason {
             Self::NotMounted => 57,
             Self::NotOnTaxi => 58,
             Self::NotOnTransport => 59,
-            Self::NotReady => 60,
+            Self::NotReady { .. } => 60,
             Self::NotShapeshift => 61,
             Self::NotStanding => 62,
             Self::NotTradeable => 63,
@@ -769,8 +864,8 @@ impl std::fmt::Display for SMSG_CAST_RESULT_CastFailureReason {
             Self::DontReport => f.write_str("DontReport"),
             Self::EquippedItem => f.write_str("EquippedItem"),
             Self::EquippedItemClass{ .. } => f.write_str("EquippedItemClass"),
-            Self::EquippedItemClassMainhand => f.write_str("EquippedItemClassMainhand"),
-            Self::EquippedItemClassOffhand => f.write_str("EquippedItemClassOffhand"),
+            Self::EquippedItemClassMainhand{ .. } => f.write_str("EquippedItemClassMainhand"),
+            Self::EquippedItemClassOffhand{ .. } => f.write_str("EquippedItemClassOffhand"),
             Self::ErrorX => f.write_str("ErrorX"),
             Self::Fizzle => f.write_str("Fizzle"),
             Self::Fleeing => f.write_str("Fleeing"),
@@ -803,7 +898,7 @@ impl std::fmt::Display for SMSG_CAST_RESULT_CastFailureReason {
             Self::NotMounted => f.write_str("NotMounted"),
             Self::NotOnTaxi => f.write_str("NotOnTaxi"),
             Self::NotOnTransport => f.write_str("NotOnTransport"),
-            Self::NotReady => f.write_str("NotReady"),
+            Self::NotReady{ .. } => f.write_str("NotReady"),
             Self::NotShapeshift => f.write_str("NotShapeshift"),
             Self::NotStanding => f.write_str("NotStanding"),
             Self::NotTradeable => f.write_str("NotTradeable"),
@@ -901,8 +996,27 @@ impl SMSG_CAST_RESULT_CastFailureReason {
             } => {
                 1
                 + 4 // equipped_item_class: u32
-                + 4 // equipped_item_inventory_type_mask: u32
                 + 4 // equipped_item_subclass_mask: u32
+            }
+            Self::EquippedItemClassMainhand {
+                ..
+            } => {
+                1
+                + 4 // equipped_item_class: u32
+                + 4 // equipped_item_subclass_mask: u32
+            }
+            Self::EquippedItemClassOffhand {
+                ..
+            } => {
+                1
+                + 4 // equipped_item_class: u32
+                + 4 // equipped_item_subclass_mask: u32
+            }
+            Self::NotReady {
+                ..
+            } => {
+                1
+                + 4 // spell_on_permanent_cooldown: Bool32
             }
             Self::RequiresArea {
                 ..
@@ -923,24 +1037,24 @@ impl SMSG_CAST_RESULT_CastFailureReason {
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord)]
 pub enum SMSG_CAST_RESULT_SimpleSpellCastResult {
-    Success {
+    Success,
+    Failure {
         reason: SMSG_CAST_RESULT_CastFailureReason,
     },
-    Failure,
 }
 
 impl Default for SMSG_CAST_RESULT_SimpleSpellCastResult {
     fn default() -> Self {
         // First enumerator without any fields
-        Self::Failure
+        Self::Success
     }
 }
 
 impl SMSG_CAST_RESULT_SimpleSpellCastResult {
     pub(crate) const fn as_int(&self) -> u8 {
         match self {
-            Self::Success { .. } => 0,
-            Self::Failure => 2,
+            Self::Success => 0,
+            Self::Failure { .. } => 2,
         }
     }
 
@@ -949,8 +1063,8 @@ impl SMSG_CAST_RESULT_SimpleSpellCastResult {
 impl std::fmt::Display for SMSG_CAST_RESULT_SimpleSpellCastResult {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         match self {
-            Self::Success{ .. } => f.write_str("Success"),
-            Self::Failure => f.write_str("Failure"),
+            Self::Success => f.write_str("Success"),
+            Self::Failure{ .. } => f.write_str("Failure"),
         }
     }
 }
@@ -958,7 +1072,7 @@ impl std::fmt::Display for SMSG_CAST_RESULT_SimpleSpellCastResult {
 impl SMSG_CAST_RESULT_SimpleSpellCastResult {
     pub(crate) const fn size(&self) -> usize {
         match self {
-            Self::Success {
+            Self::Failure {
                 reason,
             } => {
                 1

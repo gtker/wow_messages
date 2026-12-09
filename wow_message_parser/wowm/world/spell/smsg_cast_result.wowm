@@ -303,16 +303,19 @@ enum CastFailureReason : u8 {
 smsg SMSG_CAST_RESULT = 0x0130 {
     Spell spell;
     SimpleSpellCastResult result;
-    if (result != FAILURE) {
+    if (result == FAILURE) {
         CastFailureReason reason;       
         if (reason == REQUIRES_SPELL_FOCUS) {
             u32 required_spell_focus;
         } else if (reason == REQUIRES_AREA) {
             (u32)Area area;
-        } else if (reason == EQUIPPED_ITEM_CLASS) {
+        } else if (reason == NOT_READY) {
+            Bool32 spell_on_permanent_cooldown;
+        } else if (reason == EQUIPPED_ITEM_CLASS
+                || reason == EQUIPPED_ITEM_CLASS_MAINHAND
+                || reason == EQUIPPED_ITEM_CLASS_OFFHAND) {
             u32 equipped_item_class;
             u32 equipped_item_subclass_mask;
-            u32 equipped_item_inventory_type_mask;
         }
     }
 }
