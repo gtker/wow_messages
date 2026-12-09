@@ -33,8 +33,14 @@ enum FriendResult : u8 {
 smsg SMSG_FRIEND_STATUS = 0x68 {
     FriendResult result;
     Guid guid;
+    if (result == ADDED_ONLINE || result == ADDED_OFFLINE) {
+        u8 status;
+        (u32)Area area;
+        Level32 level;
+        (u32)Class class;
+    }
 } {
-    versions = "1 2";
+    paste_versions = "1.12 2.4.3";
 }
 
 enum FriendResult : u8 {
@@ -62,6 +68,13 @@ enum FriendResult : u8 {
 smsg SMSG_FRIEND_STATUS = 0x68 {
     FriendResult result;
     Guid guid;
+    if (result == ADDED_ONLINE || result == ADDED_OFFLINE) {
+        CString note;
+        u8 status;
+        (u32)Area area;
+        Level32 level;
+        (u32)Class class;
+    }
 } {
     versions = "3.3.5";
 }

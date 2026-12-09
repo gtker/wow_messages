@@ -788,8 +788,6 @@ pub mod smsg_force_swim_speed_change_vanilla_tbc_wrath;
 pub mod smsg_force_turn_rate_change_vanilla_tbc_wrath;
 #[cfg(any(feature = "vanilla", feature = "tbc", feature = "wrath"))]
 pub mod smsg_force_walk_speed_change_vanilla_tbc_wrath;
-#[cfg(any(feature = "vanilla", feature = "tbc"))]
-pub mod smsg_friend_status_vanilla_tbc;
 #[cfg(any(feature = "vanilla", feature = "tbc", feature = "wrath"))]
 pub mod smsg_gameobject_custom_anim_vanilla_tbc_wrath;
 #[cfg(any(feature = "vanilla", feature = "tbc", feature = "wrath"))]

@@ -1,25 +1,36 @@
 use std::io::{Read, Write};
 
 use crate::Guid;
-use crate::wrath::FriendResult;
+use crate::shared::level_vanilla_tbc_wrath::Level;
+use crate::wrath::{
+    Area, Class, FriendResult,
+};
 
-/// Auto generated from the original `wowm` in file [`wow_message_parser/wowm/world/social/smsg_friend_status.wowm:62`](https://github.com/gtker/wow_messages/tree/main/wow_message_parser/wowm/world/social/smsg_friend_status.wowm#L62):
+/// Auto generated from the original `wowm` in file [`wow_message_parser/wowm/world/social/smsg_friend_status.wowm:68`](https://github.com/gtker/wow_messages/tree/main/wow_message_parser/wowm/world/social/smsg_friend_status.wowm#L68):
 /// ```text
 /// smsg SMSG_FRIEND_STATUS = 0x0068 {
 ///     FriendResult result;
 ///     Guid guid;
+///     if (result == ADDED_ONLINE
+///         || result == ADDED_OFFLINE) {
+///         CString note;
+///         u8 status;
+///         (u32)Area area;
+///         Level32 level;
+///         (u32)Class class;
+///     }
 /// }
 /// ```
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord, Default)]
+#[derive(Debug, Clone, PartialEq, Eq, Hash, PartialOrd, Ord, Default)]
 pub struct SMSG_FRIEND_STATUS {
-    pub result: FriendResult,
+    pub result: SMSG_FRIEND_STATUS_FriendResult,
     pub guid: Guid,
 }
 
 impl crate::private::Sealed for SMSG_FRIEND_STATUS {}
 impl SMSG_FRIEND_STATUS {
     fn read_inner(mut r: &mut &[u8], body_size: u32) -> Result<Self, crate::errors::ParseErrorKind> {
-        if body_size != 9 {
+        if !(9..=278).contains(&body_size) {
             return Err(crate::errors::ParseErrorKind::InvalidSize);
         }
 
@@ -29,8 +40,80 @@ impl SMSG_FRIEND_STATUS {
         // guid: Guid
         let guid = crate::util::read_guid(&mut r)?;
 
+        let result_if = match result {
+            FriendResult::DbError => SMSG_FRIEND_STATUS_FriendResult::DbError,
+            FriendResult::ListFull => SMSG_FRIEND_STATUS_FriendResult::ListFull,
+            FriendResult::Online => SMSG_FRIEND_STATUS_FriendResult::Online,
+            FriendResult::Offline => SMSG_FRIEND_STATUS_FriendResult::Offline,
+            FriendResult::NotFound => SMSG_FRIEND_STATUS_FriendResult::NotFound,
+            FriendResult::Removed => SMSG_FRIEND_STATUS_FriendResult::Removed,
+            FriendResult::AddedOnline => {
+                // note: CString
+                let note = {
+                    let note = crate::util::read_c_string_to_vec(&mut r)?;
+                    String::from_utf8(note)?
+                };
+
+                // status: u8
+                let status = crate::util::read_u8_le(&mut r)?;
+
+                // area: Area
+                let area = (crate::util::read_u32_le(&mut r)? as u16).try_into()?;
+
+                // level: Level32
+                let level = Level::new(crate::util::read_u32_le(&mut r)? as u8);
+
+                // class: Class
+                let class = (crate::util::read_u32_le(&mut r)? as u8).try_into()?;
+
+                SMSG_FRIEND_STATUS_FriendResult::AddedOnline {
+                    area,
+                    class,
+                    level,
+                    note,
+                    status,
+                }
+            }
+            FriendResult::AddedOffline => {
+                // note: CString
+                let note = {
+                    let note = crate::util::read_c_string_to_vec(&mut r)?;
+                    String::from_utf8(note)?
+                };
+
+                // status: u8
+                let status = crate::util::read_u8_le(&mut r)?;
+
+                // area: Area
+                let area = (crate::util::read_u32_le(&mut r)? as u16).try_into()?;
+
+                // level: Level32
+                let level = Level::new(crate::util::read_u32_le(&mut r)? as u8);
+
+                // class: Class
+                let class = (crate::util::read_u32_le(&mut r)? as u8).try_into()?;
+
+                SMSG_FRIEND_STATUS_FriendResult::AddedOffline {
+                    area,
+                    class,
+                    level,
+                    note,
+                    status,
+                }
+            }
+            FriendResult::Already => SMSG_FRIEND_STATUS_FriendResult::Already,
+            FriendResult::SelfX => SMSG_FRIEND_STATUS_FriendResult::SelfX,
+            FriendResult::Enemy => SMSG_FRIEND_STATUS_FriendResult::Enemy,
+            FriendResult::IgnoreFull => SMSG_FRIEND_STATUS_FriendResult::IgnoreFull,
+            FriendResult::IgnoreSelf => SMSG_FRIEND_STATUS_FriendResult::IgnoreSelf,
+            FriendResult::IgnoreNotFound => SMSG_FRIEND_STATUS_FriendResult::IgnoreNotFound,
+            FriendResult::IgnoreAlready => SMSG_FRIEND_STATUS_FriendResult::IgnoreAlready,
+            FriendResult::IgnoreAdded => SMSG_FRIEND_STATUS_FriendResult::IgnoreAdded,
+            FriendResult::IgnoreRemoved => SMSG_FRIEND_STATUS_FriendResult::IgnoreRemoved,
+        };
+
         Ok(Self {
-            result,
+            result: result_if,
             guid,
         })
     }
@@ -54,12 +137,42 @@ impl crate::Message for SMSG_FRIEND_STATUS {
 
         writeln!(s, "test SMSG_FRIEND_STATUS {{").unwrap();
         // Members
-        writeln!(s, "    result = {};", self.result.as_test_case_value()).unwrap();
+        writeln!(s, "    result = {};", FriendResult::try_from(self.result.as_int()).unwrap().as_test_case_value()).unwrap();
         writeln!(s, "    guid = {};", self.guid.guid()).unwrap();
+        match &self.result {
+            crate::wrath::SMSG_FRIEND_STATUS_FriendResult::AddedOnline {
+                area,
+                class,
+                level,
+                note,
+                status,
+            } => {
+                writeln!(s, "    note = \"{}\";", note).unwrap();
+                writeln!(s, "    status = {};", status).unwrap();
+                writeln!(s, "    area = {};", area.as_test_case_value()).unwrap();
+                writeln!(s, "    level = {};", level.as_int()).unwrap();
+                writeln!(s, "    class = {};", class.as_test_case_value()).unwrap();
+            }
+            crate::wrath::SMSG_FRIEND_STATUS_FriendResult::AddedOffline {
+                area,
+                class,
+                level,
+                note,
+                status,
+            } => {
+                writeln!(s, "    note = \"{}\";", note).unwrap();
+                writeln!(s, "    status = {};", status).unwrap();
+                writeln!(s, "    area = {};", area.as_test_case_value()).unwrap();
+                writeln!(s, "    level = {};", level.as_int()).unwrap();
+                writeln!(s, "    class = {};", class.as_test_case_value()).unwrap();
+            }
+            _ => {}
+        }
+
 
         writeln!(s, "}} [").unwrap();
 
-        let [a, b] = 11_u16.to_be_bytes();
+        let [a, b] = (u16::try_from(self.size() + 2).unwrap()).to_be_bytes();
         writeln!(s, "    {a:#04X}, {b:#04X}, /* size */").unwrap();
         let [a, b] = 104_u16.to_le_bytes();
         writeln!(s, "    {a:#04X}, {b:#04X}, /* opcode */").unwrap();
@@ -69,6 +182,36 @@ impl crate::Message for SMSG_FRIEND_STATUS {
 
         crate::util::write_bytes(&mut s, &mut bytes, 1, "result", "    ");
         crate::util::write_bytes(&mut s, &mut bytes, 8, "guid", "    ");
+        match &self.result {
+            crate::wrath::SMSG_FRIEND_STATUS_FriendResult::AddedOnline {
+                area,
+                class,
+                level,
+                note,
+                status,
+            } => {
+                crate::util::write_bytes(&mut s, &mut bytes, note.len() + 1, "note", "    ");
+                crate::util::write_bytes(&mut s, &mut bytes, 1, "status", "    ");
+                crate::util::write_bytes(&mut s, &mut bytes, 4, "area", "    ");
+                crate::util::write_bytes(&mut s, &mut bytes, 4, "level", "    ");
+                crate::util::write_bytes(&mut s, &mut bytes, 4, "class", "    ");
+            }
+            crate::wrath::SMSG_FRIEND_STATUS_FriendResult::AddedOffline {
+                area,
+                class,
+                level,
+                note,
+                status,
+            } => {
+                crate::util::write_bytes(&mut s, &mut bytes, note.len() + 1, "note", "    ");
+                crate::util::write_bytes(&mut s, &mut bytes, 1, "status", "    ");
+                crate::util::write_bytes(&mut s, &mut bytes, 4, "area", "    ");
+                crate::util::write_bytes(&mut s, &mut bytes, 4, "level", "    ");
+                crate::util::write_bytes(&mut s, &mut bytes, 4, "class", "    ");
+            }
+            _ => {}
+        }
+
 
 
         writeln!(s, "] {{").unwrap();
@@ -79,7 +222,7 @@ impl crate::Message for SMSG_FRIEND_STATUS {
     }
 
     fn size_without_header(&self) -> u32 {
-        9
+        self.size() as u32
     }
 
     fn write_into_vec(&self, mut w: impl Write) -> Result<(), std::io::Error> {
@@ -88,6 +231,64 @@ impl crate::Message for SMSG_FRIEND_STATUS {
 
         // guid: Guid
         w.write_all(&self.guid.guid().to_le_bytes())?;
+
+        match &self.result {
+            SMSG_FRIEND_STATUS_FriendResult::AddedOnline {
+                area,
+                class,
+                level,
+                note,
+                status,
+            } => {
+                // note: CString
+                // TODO: Guard against strings that are already null-terminated
+                assert_ne!(note.as_bytes().iter().next_back(), Some(&0_u8), "String `note` must not be null-terminated.");
+                w.write_all(note.as_bytes())?;
+                // Null terminator
+                w.write_all(&[0])?;
+
+                // status: u8
+                w.write_all(&status.to_le_bytes())?;
+
+                // area: Area
+                w.write_all(&u32::from(area.as_int()).to_le_bytes())?;
+
+                // level: Level32
+                w.write_all(&u32::from(level.as_int()).to_le_bytes())?;
+
+                // class: Class
+                w.write_all(&u32::from(class.as_int()).to_le_bytes())?;
+
+            }
+            SMSG_FRIEND_STATUS_FriendResult::AddedOffline {
+                area,
+                class,
+                level,
+                note,
+                status,
+            } => {
+                // note: CString
+                // TODO: Guard against strings that are already null-terminated
+                assert_ne!(note.as_bytes().iter().next_back(), Some(&0_u8), "String `note` must not be null-terminated.");
+                w.write_all(note.as_bytes())?;
+                // Null terminator
+                w.write_all(&[0])?;
+
+                // status: u8
+                w.write_all(&status.to_le_bytes())?;
+
+                // area: Area
+                w.write_all(&u32::from(area.as_int()).to_le_bytes())?;
+
+                // level: Level32
+                w.write_all(&u32::from(level.as_int()).to_le_bytes())?;
+
+                // class: Class
+                w.write_all(&u32::from(class.as_int()).to_le_bytes())?;
+
+            }
+            _ => {}
+        }
 
         Ok(())
     }
@@ -100,4 +301,130 @@ impl crate::Message for SMSG_FRIEND_STATUS {
 
 #[cfg(feature = "wrath")]
 impl crate::wrath::ServerMessage for SMSG_FRIEND_STATUS {}
+
+impl SMSG_FRIEND_STATUS {
+    pub(crate) fn size(&self) -> usize {
+        self.result.size() // result: SMSG_FRIEND_STATUS_FriendResult
+        + 8 // guid: Guid
+    }
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Hash, PartialOrd, Ord)]
+pub enum SMSG_FRIEND_STATUS_FriendResult {
+    DbError,
+    ListFull,
+    Online,
+    Offline,
+    NotFound,
+    Removed,
+    AddedOnline {
+        area: Area,
+        class: Class,
+        level: Level,
+        note: String,
+        status: u8,
+    },
+    AddedOffline {
+        area: Area,
+        class: Class,
+        level: Level,
+        note: String,
+        status: u8,
+    },
+    Already,
+    SelfX,
+    Enemy,
+    IgnoreFull,
+    IgnoreSelf,
+    IgnoreNotFound,
+    IgnoreAlready,
+    IgnoreAdded,
+    IgnoreRemoved,
+}
+
+impl Default for SMSG_FRIEND_STATUS_FriendResult {
+    fn default() -> Self {
+        // First enumerator without any fields
+        Self::DbError
+    }
+}
+
+impl SMSG_FRIEND_STATUS_FriendResult {
+    pub(crate) const fn as_int(&self) -> u8 {
+        match self {
+            Self::DbError => 0,
+            Self::ListFull => 1,
+            Self::Online => 2,
+            Self::Offline => 3,
+            Self::NotFound => 4,
+            Self::Removed => 5,
+            Self::AddedOnline { .. } => 6,
+            Self::AddedOffline { .. } => 7,
+            Self::Already => 8,
+            Self::SelfX => 9,
+            Self::Enemy => 10,
+            Self::IgnoreFull => 11,
+            Self::IgnoreSelf => 12,
+            Self::IgnoreNotFound => 13,
+            Self::IgnoreAlready => 14,
+            Self::IgnoreAdded => 15,
+            Self::IgnoreRemoved => 16,
+        }
+    }
+
+}
+
+impl std::fmt::Display for SMSG_FRIEND_STATUS_FriendResult {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        match self {
+            Self::DbError => f.write_str("DbError"),
+            Self::ListFull => f.write_str("ListFull"),
+            Self::Online => f.write_str("Online"),
+            Self::Offline => f.write_str("Offline"),
+            Self::NotFound => f.write_str("NotFound"),
+            Self::Removed => f.write_str("Removed"),
+            Self::AddedOnline{ .. } => f.write_str("AddedOnline"),
+            Self::AddedOffline{ .. } => f.write_str("AddedOffline"),
+            Self::Already => f.write_str("Already"),
+            Self::SelfX => f.write_str("SelfX"),
+            Self::Enemy => f.write_str("Enemy"),
+            Self::IgnoreFull => f.write_str("IgnoreFull"),
+            Self::IgnoreSelf => f.write_str("IgnoreSelf"),
+            Self::IgnoreNotFound => f.write_str("IgnoreNotFound"),
+            Self::IgnoreAlready => f.write_str("IgnoreAlready"),
+            Self::IgnoreAdded => f.write_str("IgnoreAdded"),
+            Self::IgnoreRemoved => f.write_str("IgnoreRemoved"),
+        }
+    }
+}
+
+impl SMSG_FRIEND_STATUS_FriendResult {
+    pub(crate) fn size(&self) -> usize {
+        match self {
+            Self::AddedOnline {
+                note,
+                ..
+            } => {
+                1
+                + 4 // area: Area
+                + 4 // class: Class
+                + 4 // level: Level32
+                + note.len() + 1 // note: CString
+                + 1 // status: u8
+            }
+            Self::AddedOffline {
+                note,
+                ..
+            } => {
+                1
+                + 4 // area: Area
+                + 4 // class: Class
+                + 4 // level: Level32
+                + note.len() + 1 // note: CString
+                + 1 // status: u8
+            }
+            _ => 1,
+        }
+    }
+}
 

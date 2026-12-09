@@ -10,6 +10,65 @@
     {
       "name": "guid",
       "type": "uint64"
+    },
+    {
+      "type": "if_chain",
+      "branches": [
+        {
+          "when": {
+            "op": "eq",
+            "field": "result",
+            "value": "ADDED_ONLINE"
+          },
+          "fields": [
+            {
+              "name": "status",
+              "type": "uint8"
+            },
+            {
+              "name": "area",
+              "type": "Area",
+              "as": "uint32"
+            },
+            {
+              "name": "level",
+              "type": "Level32"
+            },
+            {
+              "name": "class",
+              "type": "Class",
+              "as": "uint32"
+            }
+          ]
+        },
+        {
+          "when": {
+            "op": "eq",
+            "field": "result",
+            "value": "ADDED_OFFLINE"
+          },
+          "fields": [
+            {
+              "name": "status",
+              "type": "uint8"
+            },
+            {
+              "name": "area",
+              "type": "Area",
+              "as": "uint32"
+            },
+            {
+              "name": "level",
+              "type": "Level32"
+            },
+            {
+              "name": "class",
+              "type": "Class",
+              "as": "uint32"
+            }
+          ]
+        }
+      ]
     }
   ]
 }

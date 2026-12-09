@@ -4344,8 +4344,15 @@
             }
             break;
         case SMSG_FRIEND_STATUS:
-            ptvcursor_add(ptv, hf_woww_friend_result, 1, ENC_LITTLE_ENDIAN);
+            ptvcursor_add_ret_uint(ptv, hf_woww_friend_result, 1, ENC_LITTLE_ENDIAN, &result);
             ptvcursor_add(ptv, hf_woww_guid, 8, ENC_LITTLE_ENDIAN);
+            if (result == FRIEND_RESULT_ADDED_ONLINE
+             || result == FRIEND_RESULT_ADDED_OFFLINE) {
+                ptvcursor_add(ptv, hf_woww_status, 1, ENC_LITTLE_ENDIAN);
+                ptvcursor_add(ptv, hf_woww_area, 4, ENC_LITTLE_ENDIAN);
+                ptvcursor_add(ptv, hf_woww_level, 4, ENC_LITTLE_ENDIAN);
+                ptvcursor_add(ptv, hf_woww_class, 4, ENC_LITTLE_ENDIAN);
+            }
             break;
         case SMSG_GAMEOBJECT_CUSTOM_ANIM:
             ptvcursor_add(ptv, hf_woww_guid, 8, ENC_LITTLE_ENDIAN);
