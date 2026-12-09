@@ -4652,6 +4652,22 @@
           "type": "Item"
         },
         {
+          "name": "count",
+          "type": "uint32"
+        },
+        {
+          "name": "display_id",
+          "type": "uint32"
+        },
+        {
+          "name": "unknown",
+          "type": "uint32"
+        },
+        {
+          "name": "random_property_id",
+          "type": "uint32"
+        },
+        {
           "name": "ty",
           "type": "LootSlotType"
         }

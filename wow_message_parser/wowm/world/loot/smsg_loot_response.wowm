@@ -65,6 +65,11 @@ enum LootSlotType : u8 {
 struct LootItem {
     u8 index;
     Item item;
+    u32 count;
+    u32 display_id;
+    /// vmangos: client only uses it as the 4th number of the GetLootSlotLink item link
+    u32 unknown;
+    u32 random_property_id;
     LootSlotType ty;
 } {
     versions = "1 2";

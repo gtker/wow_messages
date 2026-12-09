@@ -7,7 +7,7 @@ use wow_world_base::shared::loot_method_error_vanilla_tbc_wrath::LootMethodError
 use wow_world_base::shared::loot_method_vanilla_tbc_wrath::LootMethod;
 use wow_world_base::shared::loot_slot_type_vanilla_tbc_wrath::LootSlotType;
 
-/// Auto generated from the original `wowm` in file [`wow_message_parser/wowm/world/loot/smsg_loot_response.wowm:118`](https://github.com/gtker/wow_messages/tree/main/wow_message_parser/wowm/world/loot/smsg_loot_response.wowm#L118):
+/// Auto generated from the original `wowm` in file [`wow_message_parser/wowm/world/loot/smsg_loot_response.wowm:123`](https://github.com/gtker/wow_messages/tree/main/wow_message_parser/wowm/world/loot/smsg_loot_response.wowm#L123):
 /// ```text
 /// smsg SMSG_LOOT_RESPONSE = 0x0160 {
 ///     Guid guid;
@@ -31,7 +31,7 @@ pub struct SMSG_LOOT_RESPONSE {
 impl crate::private::Sealed for SMSG_LOOT_RESPONSE {}
 impl SMSG_LOOT_RESPONSE {
     fn read_inner(mut r: &mut &[u8], body_size: u32) -> Result<Self, crate::errors::ParseErrorKind> {
-        if !(14..=1551).contains(&body_size) {
+        if !(14..=5647).contains(&body_size) {
             return Err(crate::errors::ParseErrorKind::InvalidSize);
         }
 
@@ -121,6 +121,10 @@ impl crate::Message for SMSG_LOOT_RESPONSE {
             // Members
             writeln!(s, "            index = {};", v.index).unwrap();
             writeln!(s, "            item = {};", v.item).unwrap();
+            writeln!(s, "            count = {};", v.count).unwrap();
+            writeln!(s, "            display_id = {};", v.display_id).unwrap();
+            writeln!(s, "            unknown = {};", v.unknown).unwrap();
+            writeln!(s, "            random_property_id = {};", v.random_property_id).unwrap();
             writeln!(s, "            ty = {};", v.ty.as_test_case_value()).unwrap();
 
             writeln!(s, "        }},").unwrap();
@@ -156,6 +160,10 @@ impl crate::Message for SMSG_LOOT_RESPONSE {
                 writeln!(s, "    /* items: LootItem[amount_of_items] {i} start */").unwrap();
                 crate::util::write_bytes(&mut s, &mut bytes, 1, "index", "        ");
                 crate::util::write_bytes(&mut s, &mut bytes, 4, "item", "        ");
+                crate::util::write_bytes(&mut s, &mut bytes, 4, "count", "        ");
+                crate::util::write_bytes(&mut s, &mut bytes, 4, "display_id", "        ");
+                crate::util::write_bytes(&mut s, &mut bytes, 4, "unknown", "        ");
+                crate::util::write_bytes(&mut s, &mut bytes, 4, "random_property_id", "        ");
                 crate::util::write_bytes(&mut s, &mut bytes, 1, "ty", "        ");
                 writeln!(s, "    /* items: LootItem[amount_of_items] {i} end */").unwrap();
             }
@@ -224,7 +232,7 @@ impl SMSG_LOOT_RESPONSE {
         + self.loot_method.size() // loot_method: SMSG_LOOT_RESPONSE_LootMethod
         + 4 // gold: Gold
         + 1 // amount_of_items: u8
-        + self.items.len() * 6 // items: LootItem[amount_of_items]
+        + self.items.len() * 22 // items: LootItem[amount_of_items]
     }
 }
 

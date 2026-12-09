@@ -226110,8 +226110,8 @@
         },
         "sizes": {
           "constant_sized": true,
-          "minimum_size": 6,
-          "maximum_size": 6
+          "minimum_size": 22,
+          "maximum_size": 22
         },
         "members": [
           {
@@ -226135,6 +226135,68 @@
               "name": "item",
               "data_type": {
                 "data_type_tag": "Item"
+              },
+              "constant_value": null,
+              "used_as_size_in": null,
+              "size_of_fields_before_size": null,
+              "used_in_if": false,
+              "tags": {}
+            }
+          },
+          {
+            "struct_member_tag": "Definition",
+            "struct_member_content": {
+              "name": "count",
+              "data_type": {
+                "data_type_tag": "Integer",
+                "integer_type": "U32"
+              },
+              "constant_value": null,
+              "used_as_size_in": null,
+              "size_of_fields_before_size": null,
+              "used_in_if": false,
+              "tags": {}
+            }
+          },
+          {
+            "struct_member_tag": "Definition",
+            "struct_member_content": {
+              "name": "display_id",
+              "data_type": {
+                "data_type_tag": "Integer",
+                "integer_type": "U32"
+              },
+              "constant_value": null,
+              "used_as_size_in": null,
+              "size_of_fields_before_size": null,
+              "used_in_if": false,
+              "tags": {}
+            }
+          },
+          {
+            "struct_member_tag": "Definition",
+            "struct_member_content": {
+              "name": "unknown",
+              "data_type": {
+                "data_type_tag": "Integer",
+                "integer_type": "U32"
+              },
+              "constant_value": null,
+              "used_as_size_in": null,
+              "size_of_fields_before_size": null,
+              "used_in_if": false,
+              "tags": {
+                "comment": "vmangos: client only uses it as the 4th number of the GetLootSlotLink item link"
+              }
+            }
+          },
+          {
+            "struct_member_tag": "Definition",
+            "struct_member_content": {
+              "name": "random_property_id",
+              "data_type": {
+                "data_type_tag": "Integer",
+                "integer_type": "U32"
               },
               "constant_value": null,
               "used_as_size_in": null,
@@ -226215,7 +226277,7 @@
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/loot/smsg_loot_response.wowm",
           "start_position": 65,
-          "end_position": 71
+          "end_position": 76
         },
         "only_has_io_error": false,
         "has_manual_size_field": false,
@@ -226228,6 +226290,26 @@
           },
           {
             "name": "item",
+            "is_elseif_flag": false,
+            "enum_part_of_separate_statements": false
+          },
+          {
+            "name": "count",
+            "is_elseif_flag": false,
+            "enum_part_of_separate_statements": false
+          },
+          {
+            "name": "display_id",
+            "is_elseif_flag": false,
+            "enum_part_of_separate_statements": false
+          },
+          {
+            "name": "unknown",
+            "is_elseif_flag": false,
+            "enum_part_of_separate_statements": false
+          },
+          {
+            "name": "random_property_id",
             "is_elseif_flag": false,
             "enum_part_of_separate_statements": false
           },
@@ -226405,8 +226487,8 @@
         "tests": [],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/loot/smsg_loot_response.wowm",
-          "start_position": 73,
-          "end_position": 83
+          "start_position": 78,
+          "end_position": 88
         },
         "only_has_io_error": false,
         "has_manual_size_field": false,
@@ -530135,7 +530217,7 @@
         "sizes": {
           "constant_sized": false,
           "minimum_size": 14,
-          "maximum_size": 1551
+          "maximum_size": 5647
         },
         "members": [
           {
@@ -530335,8 +530417,8 @@
                     },
                     "sizes": {
                       "constant_sized": true,
-                      "minimum_size": 6,
-                      "maximum_size": 6
+                      "minimum_size": 22,
+                      "maximum_size": 22
                     },
                     "members": [
                       {
@@ -530360,6 +530442,68 @@
                           "name": "item",
                           "data_type": {
                             "data_type_tag": "Item"
+                          },
+                          "constant_value": null,
+                          "used_as_size_in": null,
+                          "size_of_fields_before_size": null,
+                          "used_in_if": false,
+                          "tags": {}
+                        }
+                      },
+                      {
+                        "struct_member_tag": "Definition",
+                        "struct_member_content": {
+                          "name": "count",
+                          "data_type": {
+                            "data_type_tag": "Integer",
+                            "integer_type": "U32"
+                          },
+                          "constant_value": null,
+                          "used_as_size_in": null,
+                          "size_of_fields_before_size": null,
+                          "used_in_if": false,
+                          "tags": {}
+                        }
+                      },
+                      {
+                        "struct_member_tag": "Definition",
+                        "struct_member_content": {
+                          "name": "display_id",
+                          "data_type": {
+                            "data_type_tag": "Integer",
+                            "integer_type": "U32"
+                          },
+                          "constant_value": null,
+                          "used_as_size_in": null,
+                          "size_of_fields_before_size": null,
+                          "used_in_if": false,
+                          "tags": {}
+                        }
+                      },
+                      {
+                        "struct_member_tag": "Definition",
+                        "struct_member_content": {
+                          "name": "unknown",
+                          "data_type": {
+                            "data_type_tag": "Integer",
+                            "integer_type": "U32"
+                          },
+                          "constant_value": null,
+                          "used_as_size_in": null,
+                          "size_of_fields_before_size": null,
+                          "used_in_if": false,
+                          "tags": {
+                            "comment": "vmangos: client only uses it as the 4th number of the GetLootSlotLink item link"
+                          }
+                        }
+                      },
+                      {
+                        "struct_member_tag": "Definition",
+                        "struct_member_content": {
+                          "name": "random_property_id",
+                          "data_type": {
+                            "data_type_tag": "Integer",
+                            "integer_type": "U32"
                           },
                           "constant_value": null,
                           "used_as_size_in": null,
@@ -530440,7 +530584,7 @@
                     "file_info": {
                       "file_name": "wow_message_parser/wowm/world/loot/smsg_loot_response.wowm",
                       "start_position": 65,
-                      "end_position": 71
+                      "end_position": 76
                     },
                     "only_has_io_error": false,
                     "has_manual_size_field": false,
@@ -530453,6 +530597,26 @@
                       },
                       {
                         "name": "item",
+                        "is_elseif_flag": false,
+                        "enum_part_of_separate_statements": false
+                      },
+                      {
+                        "name": "count",
+                        "is_elseif_flag": false,
+                        "enum_part_of_separate_statements": false
+                      },
+                      {
+                        "name": "display_id",
+                        "is_elseif_flag": false,
+                        "enum_part_of_separate_statements": false
+                      },
+                      {
+                        "name": "unknown",
+                        "is_elseif_flag": false,
+                        "enum_part_of_separate_statements": false
+                      },
+                      {
+                        "name": "random_property_id",
                         "is_elseif_flag": false,
                         "enum_part_of_separate_statements": false
                       },
@@ -530505,8 +530669,8 @@
         "tests": [],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/loot/smsg_loot_response.wowm",
-          "start_position": 118,
-          "end_position": 129
+          "start_position": 123,
+          "end_position": 134
         },
         "only_has_io_error": false,
         "has_manual_size_field": false,
@@ -530918,8 +531082,8 @@
                     "tests": [],
                     "file_info": {
                       "file_name": "wow_message_parser/wowm/world/loot/smsg_loot_response.wowm",
-                      "start_position": 73,
-                      "end_position": 83
+                      "start_position": 78,
+                      "end_position": 88
                     },
                     "only_has_io_error": false,
                     "has_manual_size_field": false,
@@ -531188,15 +531352,15 @@
             },
             "file_info": {
               "file_name": "wow_message_parser/wowm/world/loot/smsg_loot_response.wowm",
-              "start_position": 85,
-              "end_position": 116
+              "start_position": 90,
+              "end_position": 121
             }
           }
         ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/loot/smsg_loot_response.wowm",
-          "start_position": 131,
-          "end_position": 142
+          "start_position": 136,
+          "end_position": 147
         },
         "only_has_io_error": false,
         "has_manual_size_field": false,
