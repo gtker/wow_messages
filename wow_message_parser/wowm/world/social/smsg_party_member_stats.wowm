@@ -23,7 +23,7 @@ smsg SMSG_PARTY_MEMBER_STATS = 0x007E {
         Level16 level;
     }
     if (mask & ZONE) {
-        (u32)Area area;
+        Area area;
     }
     if (mask & POSITION) {
         /// cmangos: float cast to u16

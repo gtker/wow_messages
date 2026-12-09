@@ -149,8 +149,7 @@
           "fields": [
             {
               "name": "area",
-              "type": "Area",
-              "as": "uint32"
+              "type": "Area"
             }
           ]
         }

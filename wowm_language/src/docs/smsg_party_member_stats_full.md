@@ -31,7 +31,7 @@ smsg SMSG_PARTY_MEMBER_STATS_FULL = 0x02F2 {
         Level16 level;
     }
     if (mask & ZONE) {
-        (u32)Area area;
+        Area area;
     }
     if (mask & POSITION) {
         u16 position_x;
@@ -133,7 +133,7 @@ If mask contains `ZONE`:
 
 | Offset | Size / Endianness | Type | Name | Comment |
 | ------ | ----------------- | ---- | ---- | ------- |
-| - | 4 / - | [Area](area.md) | area |  |
+| - | 2 / - | [Area](area.md) | area |  |
 
 If mask contains `POSITION`:
 

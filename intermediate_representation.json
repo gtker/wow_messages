@@ -306705,7 +306705,7 @@
         "sizes": {
           "constant_sized": false,
           "minimum_size": 5,
-          "maximum_size": 704
+          "maximum_size": 702
         },
         "members": [
           {
@@ -307187,7 +307187,7 @@
                     "data_type": {
                       "data_type_tag": "Enum",
                       "type_name": "Area",
-                      "integer_type": "U32",
+                      "integer_type": "U16",
                       "tags": {
                         "version": {
                           "version_type_tag": "world",
@@ -307204,7 +307204,7 @@
                           }
                         }
                       },
-                      "upcast": true
+                      "upcast": false
                     },
                     "constant_value": null,
                     "used_as_size_in": null,
@@ -686449,7 +686449,7 @@
         "sizes": {
           "constant_sized": false,
           "minimum_size": 5,
-          "maximum_size": 572
+          "maximum_size": 570
         },
         "members": [
           {
@@ -686931,7 +686931,7 @@
                     "data_type": {
                       "data_type_tag": "Enum",
                       "type_name": "Area",
-                      "integer_type": "U32",
+                      "integer_type": "U16",
                       "tags": {
                         "version": {
                           "version_type_tag": "world",
@@ -686948,7 +686948,7 @@
                           }
                         }
                       },
-                      "upcast": true
+                      "upcast": false
                     },
                     "constant_value": null,
                     "used_as_size_in": null,
