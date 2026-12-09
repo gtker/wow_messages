@@ -5,7 +5,7 @@ use crate::wrath::Area;
 /// Auto generated from the original `wowm` in file [`wow_message_parser/wowm/world/chat/smsg_defense_message.wowm:8`](https://github.com/gtker/wow_messages/tree/main/wow_message_parser/wowm/world/chat/smsg_defense_message.wowm#L8):
 /// ```text
 /// smsg SMSG_DEFENSE_MESSAGE = 0x033A {
-///     Area area;
+///     (u32)Area area;
 ///     SizedCString message;
 /// }
 /// ```
@@ -23,7 +23,7 @@ impl SMSG_DEFENSE_MESSAGE {
         }
 
         // area: Area
-        let area = crate::util::read_u32_le(&mut r)?.try_into()?;
+        let area = (crate::util::read_u32_le(&mut r)? as u16).try_into()?;
 
         // message: SizedCString
         let message = {
@@ -87,7 +87,7 @@ impl crate::Message for SMSG_DEFENSE_MESSAGE {
 
     fn write_into_vec(&self, mut w: impl Write) -> Result<(), std::io::Error> {
         // area: Area
-        w.write_all(&(self.area.as_int().to_le_bytes()))?;
+        w.write_all(&u32::from(self.area.as_int()).to_le_bytes())?;
 
         // message: SizedCString
         w.write_all(&((self.message.len() + 1) as u32).to_le_bytes())?;

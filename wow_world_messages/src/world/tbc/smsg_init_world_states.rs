@@ -8,7 +8,7 @@ use crate::tbc::{
 /// ```text
 /// smsg SMSG_INIT_WORLD_STATES = 0x02C2 {
 ///     Map map;
-///     Area area;
+///     (u32)Area area;
 ///     u16 amount_of_states;
 ///     WorldState[amount_of_states] states;
 /// }
@@ -31,7 +31,7 @@ impl SMSG_INIT_WORLD_STATES {
         let map = crate::util::read_u32_le(&mut r)?.try_into()?;
 
         // area: Area
-        let area = crate::util::read_u32_le(&mut r)?.try_into()?;
+        let area = (crate::util::read_u32_le(&mut r)? as u16).try_into()?;
 
         // amount_of_states: u16
         let amount_of_states = crate::util::read_u16_le(&mut r)?;
@@ -132,7 +132,7 @@ impl crate::Message for SMSG_INIT_WORLD_STATES {
         w.write_all(&(self.map.as_int().to_le_bytes()))?;
 
         // area: Area
-        w.write_all(&(self.area.as_int().to_le_bytes()))?;
+        w.write_all(&u32::from(self.area.as_int()).to_le_bytes())?;
 
         // amount_of_states: u16
         w.write_all(&(self.states.len() as u16).to_le_bytes())?;

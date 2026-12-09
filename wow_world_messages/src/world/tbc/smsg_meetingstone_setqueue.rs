@@ -7,7 +7,7 @@ use crate::tbc::{
 /// Auto generated from the original `wowm` in file [`wow_message_parser/wowm/world/meetingstone/smsg_meetingstone_setqueue.wowm:14`](https://github.com/gtker/wow_messages/tree/main/wow_message_parser/wowm/world/meetingstone/smsg_meetingstone_setqueue.wowm#L14):
 /// ```text
 /// smsg SMSG_MEETINGSTONE_SETQUEUE = 0x0295 {
-///     Area area;
+///     (u32)Area area;
 ///     MeetingStoneStatus status;
 /// }
 /// ```
@@ -25,7 +25,7 @@ impl SMSG_MEETINGSTONE_SETQUEUE {
         }
 
         // area: Area
-        let area = crate::util::read_u32_le(&mut r)?.try_into()?;
+        let area = (crate::util::read_u32_le(&mut r)? as u16).try_into()?;
 
         // status: MeetingStoneStatus
         let status = crate::util::read_u8_le(&mut r)?.try_into()?;
@@ -85,7 +85,7 @@ impl crate::Message for SMSG_MEETINGSTONE_SETQUEUE {
 
     fn write_into_vec(&self, mut w: impl Write) -> Result<(), std::io::Error> {
         // area: Area
-        w.write_all(&(self.area.as_int().to_le_bytes()))?;
+        w.write_all(&u32::from(self.area.as_int()).to_le_bytes())?;
 
         // status: MeetingStoneStatus
         w.write_all(&(self.status.as_int().to_le_bytes()))?;

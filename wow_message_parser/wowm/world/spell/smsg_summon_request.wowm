@@ -2,7 +2,7 @@
 
 smsg SMSG_SUMMON_REQUEST = 0x02AB {
     Guid summoner;
-    Area area;
+    (u32)Area area;
     Milliseconds auto_decline_time;
 }
 

@@ -6,7 +6,7 @@ use crate::wrath::Area;
 /// ```text
 /// smsg SMSG_BATTLEFIELD_MGR_QUEUE_REQUEST_RESPONSE = 0x04E4 {
 ///     u32 battle_id;
-///     Area area;
+///     (u32)Area area;
 ///     Bool queued;
 ///     Bool full;
 ///     Bool warmup;
@@ -32,7 +32,7 @@ impl SMSG_BATTLEFIELD_MGR_QUEUE_REQUEST_RESPONSE {
         let battle_id = crate::util::read_u32_le(&mut r)?;
 
         // area: Area
-        let area = crate::util::read_u32_le(&mut r)?.try_into()?;
+        let area = (crate::util::read_u32_le(&mut r)? as u16).try_into()?;
 
         // queued: Bool
         let queued = crate::util::read_bool_u8(&mut r)?;
@@ -110,7 +110,7 @@ impl crate::Message for SMSG_BATTLEFIELD_MGR_QUEUE_REQUEST_RESPONSE {
         w.write_all(&self.battle_id.to_le_bytes())?;
 
         // area: Area
-        w.write_all(&(self.area.as_int().to_le_bytes()))?;
+        w.write_all(&u32::from(self.area.as_int()).to_le_bytes())?;
 
         // queued: Bool
         w.write_all(u8::from(self.queued).to_le_bytes().as_slice())?;

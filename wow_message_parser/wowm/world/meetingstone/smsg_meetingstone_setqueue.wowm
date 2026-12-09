@@ -12,7 +12,7 @@ enum MeetingStoneStatus : u8 {
 }
 
 smsg SMSG_MEETINGSTONE_SETQUEUE = 0x0295 {
-    Area area;
+    (u32)Area area;
     MeetingStoneStatus status;
 } {
     paste_versions = "1.12 2.4.3";

@@ -10,7 +10,7 @@ struct Friend {
     Guid guid;
     FriendStatus status;
     if (status != OFFLINE) {
-        Area area;
+        (u32)Area area;
         Level32 level;
         (u32)Class class;
     }

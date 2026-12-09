@@ -16,7 +16,7 @@ use crate::tbc::{
 ///     Level level;
 ///     Class class;
 ///     u8 unknown1;
-///     Area area;
+///     (u32)Area area;
 ///     if (status == OFFLINE) {
 ///         f32 time_offline;
 ///     }
@@ -68,7 +68,7 @@ impl GuildMember {
         w.write_all(&self.unknown1.to_le_bytes())?;
 
         // area: Area
-        w.write_all(&(self.area.as_int().to_le_bytes()))?;
+        w.write_all(&u32::from(self.area.as_int()).to_le_bytes())?;
 
         match &self.status {
             GuildMember_GuildMemberStatus::Offline {
@@ -126,7 +126,7 @@ impl GuildMember {
         let unknown1 = crate::util::read_u8_le(&mut r)?;
 
         // area: Area
-        let area = crate::util::read_u32_le(&mut r)?.try_into()?;
+        let area = (crate::util::read_u32_le(&mut r)? as u16).try_into()?;
 
         let status_if = match status {
             GuildMemberStatus::Offline => {

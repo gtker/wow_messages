@@ -2,7 +2,7 @@
 smsg SMSG_BINDPOINTUPDATE = 0x0155 {
     Vector3d position;
     Map map;
-    Area area;
+    (u32)Area area;
 } {
     paste_versions = "1.12 2.4.3 3.3.5";
 }

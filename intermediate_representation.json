@@ -58023,7 +58023,7 @@
             }
           }
         ],
-        "integer_type": "U32",
+        "integer_type": "U16",
         "tags": {
           "version": {
             "version_type_tag": "world",
@@ -74559,7 +74559,7 @@
             }
           }
         ],
-        "integer_type": "U32",
+        "integer_type": "U16",
         "tags": {
           "version": {
             "version_type_tag": "world",
@@ -97743,7 +97743,7 @@
             }
           }
         ],
-        "integer_type": "U32",
+        "integer_type": "U16",
         "tags": {
           "version": {
             "version_type_tag": "world",
@@ -210769,7 +210769,7 @@
                     }
                   }
                 },
-                "upcast": false
+                "upcast": true
               },
               "constant_value": null,
               "used_as_size_in": null,
@@ -211776,7 +211776,7 @@
                     }
                   }
                 },
-                "upcast": false
+                "upcast": true
               },
               "constant_value": null,
               "used_as_size_in": null,
@@ -212726,7 +212726,7 @@
                     }
                   }
                 },
-                "upcast": false
+                "upcast": true
               },
               "constant_value": null,
               "used_as_size_in": null,
@@ -217499,7 +217499,7 @@
                           }
                         }
                       },
-                      "upcast": false
+                      "upcast": true
                     },
                     "constant_value": null,
                     "used_as_size_in": null,
@@ -219982,7 +219982,7 @@
                     }
                   }
                 },
-                "upcast": false
+                "upcast": true
               },
               "constant_value": null,
               "used_as_size_in": null,
@@ -220362,7 +220362,7 @@
                     }
                   }
                 },
-                "upcast": false
+                "upcast": true
               },
               "constant_value": null,
               "used_as_size_in": null,
@@ -220786,7 +220786,7 @@
                     }
                   }
                 },
-                "upcast": false
+                "upcast": true
               },
               "constant_value": null,
               "used_as_size_in": null,
@@ -224467,7 +224467,7 @@
                           }
                         }
                       },
-                      "upcast": false
+                      "upcast": true
                     },
                     "constant_value": null,
                     "used_as_size_in": null,
@@ -225148,7 +225148,7 @@
                     }
                   }
                 },
-                "upcast": false
+                "upcast": true
               },
               "constant_value": null,
               "used_as_size_in": null,
@@ -260055,7 +260055,7 @@
                     }
                   }
                 },
-                "upcast": false
+                "upcast": true
               },
               "constant_value": null,
               "used_as_size_in": null,
@@ -260452,7 +260452,7 @@
                                 }
                               }
                             },
-                            "upcast": false
+                            "upcast": true
                           },
                           "constant_value": null,
                           "used_as_size_in": null,
@@ -261721,7 +261721,7 @@
                                 }
                               }
                             },
-                            "upcast": false
+                            "upcast": true
                           },
                           "constant_value": null,
                           "used_as_size_in": null,
@@ -262087,7 +262087,7 @@
                                 }
                               }
                             },
-                            "upcast": false
+                            "upcast": true
                           },
                           "constant_value": null,
                           "used_as_size_in": null,
@@ -271713,7 +271713,7 @@
                     }
                   }
                 },
-                "upcast": false
+                "upcast": true
               },
               "constant_value": null,
               "used_as_size_in": null,
@@ -271991,7 +271991,7 @@
                     }
                   }
                 },
-                "upcast": false
+                "upcast": true
               },
               "constant_value": null,
               "used_as_size_in": null,
@@ -272263,7 +272263,7 @@
                     }
                   }
                 },
-                "upcast": false
+                "upcast": true
               },
               "constant_value": null,
               "used_as_size_in": null,
@@ -276105,7 +276105,7 @@
                                 }
                               }
                             },
-                            "upcast": false
+                            "upcast": true
                           },
                           "constant_value": null,
                           "used_as_size_in": null,
@@ -277130,7 +277130,7 @@
                                 }
                               }
                             },
-                            "upcast": false
+                            "upcast": true
                           },
                           "constant_value": null,
                           "used_as_size_in": null,
@@ -278037,7 +278037,7 @@
                                 }
                               }
                             },
-                            "upcast": false
+                            "upcast": true
                           },
                           "constant_value": null,
                           "used_as_size_in": null,
@@ -287940,7 +287940,7 @@
                       }
                     }
                   },
-                  "upcast": false
+                  "upcast": true
                 },
                 "constant_value": null,
                 "used_as_size_in": null,
@@ -289914,7 +289914,7 @@
                       }
                     }
                   },
-                  "upcast": false
+                  "upcast": true
                 },
                 "constant_value": null,
                 "used_as_size_in": null,
@@ -292216,7 +292216,7 @@
                       }
                     }
                   },
-                  "upcast": false
+                  "upcast": true
                 },
                 "constant_value": null,
                 "used_as_size_in": null,
@@ -299902,7 +299902,7 @@
                                 }
                               }
                             },
-                            "upcast": false
+                            "upcast": true
                           },
                           "constant_value": null,
                           "used_as_size_in": null,
@@ -300289,7 +300289,7 @@
                                 }
                               }
                             },
-                            "upcast": false
+                            "upcast": true
                           },
                           "constant_value": null,
                           "used_as_size_in": null,
@@ -300670,7 +300670,7 @@
                                 }
                               }
                             },
-                            "upcast": false
+                            "upcast": true
                           },
                           "constant_value": null,
                           "used_as_size_in": null,
@@ -301193,7 +301193,7 @@
                                       }
                                     }
                                   },
-                                  "upcast": false
+                                  "upcast": true
                                 },
                                 "constant_value": null,
                                 "used_as_size_in": null,
@@ -301690,7 +301690,7 @@
                                             }
                                           }
                                         },
-                                        "upcast": false
+                                        "upcast": true
                                       },
                                       "constant_value": null,
                                       "used_as_size_in": null,
@@ -302192,7 +302192,7 @@
                                             }
                                           }
                                         },
-                                        "upcast": false
+                                        "upcast": true
                                       },
                                       "constant_value": null,
                                       "used_as_size_in": null,
@@ -307204,7 +307204,7 @@
                           }
                         }
                       },
-                      "upcast": false
+                      "upcast": true
                     },
                     "constant_value": null,
                     "used_as_size_in": null,
@@ -308606,7 +308606,7 @@
                           }
                         }
                       },
-                      "upcast": false
+                      "upcast": true
                     },
                     "constant_value": null,
                     "used_as_size_in": null,
@@ -309944,7 +309944,7 @@
                           }
                         }
                       },
-                      "upcast": false
+                      "upcast": true
                     },
                     "constant_value": null,
                     "used_as_size_in": null,
@@ -312381,7 +312381,7 @@
                                 }
                               }
                             },
-                            "upcast": false
+                            "upcast": true
                           },
                           "constant_value": null,
                           "used_as_size_in": null,
@@ -313135,7 +313135,7 @@
                                 }
                               }
                             },
-                            "upcast": false
+                            "upcast": true
                           },
                           "constant_value": null,
                           "used_as_size_in": null,
@@ -313933,7 +313933,7 @@
                                 }
                               }
                             },
-                            "upcast": false
+                            "upcast": true
                           },
                           "constant_value": null,
                           "used_as_size_in": null,
@@ -510115,7 +510115,7 @@
                                     }
                                   }
                                 },
-                                "upcast": false
+                                "upcast": true
                               },
                               "constant_value": null,
                               "used_as_size_in": null,
@@ -510502,7 +510502,7 @@
                               }
                             }
                           },
-                          "upcast": false
+                          "upcast": true
                         },
                         "constant_value": null,
                         "used_as_size_in": null,
@@ -510998,7 +510998,7 @@
                               }
                             }
                           },
-                          "upcast": false
+                          "upcast": true
                         },
                         "constant_value": null,
                         "used_as_size_in": null,
@@ -521560,7 +521560,7 @@
                               }
                             }
                           },
-                          "upcast": false
+                          "upcast": true
                         },
                         "constant_value": null,
                         "used_as_size_in": null,
@@ -522056,7 +522056,7 @@
                               }
                             }
                           },
-                          "upcast": false
+                          "upcast": true
                         },
                         "constant_value": null,
                         "used_as_size_in": null,
@@ -527954,7 +527954,7 @@
                     }
                   }
                 },
-                "upcast": false
+                "upcast": true
               },
               "constant_value": null,
               "used_as_size_in": null,
@@ -528185,7 +528185,7 @@
                     }
                   }
                 },
-                "upcast": false
+                "upcast": true
               },
               "constant_value": null,
               "used_as_size_in": null,
@@ -528416,7 +528416,7 @@
                     }
                   }
                 },
-                "upcast": false
+                "upcast": true
               },
               "constant_value": null,
               "used_as_size_in": null,
@@ -528523,7 +528523,7 @@
                     }
                   }
                 },
-                "upcast": false
+                "upcast": true
               },
               "constant_value": null,
               "used_as_size_in": null,
@@ -528623,7 +528623,7 @@
                     }
                   }
                 },
-                "upcast": false
+                "upcast": true
               },
               "constant_value": null,
               "used_as_size_in": null,
@@ -528723,7 +528723,7 @@
                     }
                   }
                 },
-                "upcast": false
+                "upcast": true
               },
               "constant_value": null,
               "used_as_size_in": null,
@@ -561825,7 +561825,7 @@
                                             }
                                           }
                                         },
-                                        "upcast": false
+                                        "upcast": true
                                       },
                                       "constant_value": null,
                                       "used_as_size_in": null,
@@ -570219,7 +570219,7 @@
                     }
                   }
                 },
-                "upcast": false
+                "upcast": true
               },
               "constant_value": null,
               "used_as_size_in": null,
@@ -570400,7 +570400,7 @@
                     }
                   }
                 },
-                "upcast": false
+                "upcast": true
               },
               "constant_value": null,
               "used_as_size_in": null,
@@ -570482,7 +570482,7 @@
                     }
                   }
                 },
-                "upcast": false
+                "upcast": true
               },
               "constant_value": null,
               "used_as_size_in": null,
@@ -588150,7 +588150,7 @@
                     }
                   }
                 },
-                "upcast": false
+                "upcast": true
               },
               "constant_value": null,
               "used_as_size_in": null,
@@ -588251,7 +588251,7 @@
                     }
                   }
                 },
-                "upcast": false
+                "upcast": true
               },
               "constant_value": null,
               "used_as_size_in": null,
@@ -588352,7 +588352,7 @@
                     }
                   }
                 },
-                "upcast": false
+                "upcast": true
               },
               "constant_value": null,
               "used_as_size_in": null,
@@ -589218,7 +589218,7 @@
                                 }
                               }
                             },
-                            "upcast": false
+                            "upcast": true
                           },
                           "constant_value": null,
                           "used_as_size_in": null,
@@ -620463,7 +620463,7 @@
                     }
                   }
                 },
-                "upcast": false
+                "upcast": true
               },
               "constant_value": null,
               "used_as_size_in": null,
@@ -620544,7 +620544,7 @@
                     }
                   }
                 },
-                "upcast": false
+                "upcast": true
               },
               "constant_value": null,
               "used_as_size_in": null,
@@ -620625,7 +620625,7 @@
                     }
                   }
                 },
-                "upcast": false
+                "upcast": true
               },
               "constant_value": null,
               "used_as_size_in": null,
@@ -636195,7 +636195,7 @@
                     }
                   }
                 },
-                "upcast": false
+                "upcast": true
               },
               "constant_value": null,
               "used_as_size_in": null,
@@ -636321,7 +636321,7 @@
                     }
                   }
                 },
-                "upcast": false
+                "upcast": true
               },
               "constant_value": null,
               "used_as_size_in": null,
@@ -640440,7 +640440,7 @@
                     }
                   }
                 },
-                "upcast": false
+                "upcast": true
               },
               "constant_value": null,
               "used_as_size_in": null,
@@ -640559,7 +640559,7 @@
                     }
                   }
                 },
-                "upcast": false
+                "upcast": true
               },
               "constant_value": null,
               "used_as_size_in": null,
@@ -640678,7 +640678,7 @@
                     }
                   }
                 },
-                "upcast": false
+                "upcast": true
               },
               "constant_value": null,
               "used_as_size_in": null,
@@ -649310,7 +649310,7 @@
                     }
                   }
                 },
-                "upcast": false
+                "upcast": true
               },
               "constant_value": null,
               "used_as_size_in": null,
@@ -649571,7 +649571,7 @@
                     }
                   }
                 },
-                "upcast": false
+                "upcast": true
               },
               "constant_value": null,
               "used_as_size_in": null,
@@ -649832,7 +649832,7 @@
                     }
                   }
                 },
-                "upcast": false
+                "upcast": true
               },
               "constant_value": null,
               "used_as_size_in": null,
@@ -649865,7 +649865,7 @@
                     }
                   }
                 },
-                "upcast": false
+                "upcast": true
               },
               "constant_value": null,
               "used_as_size_in": null,
@@ -684952,7 +684952,7 @@
                     }
                   }
                 },
-                "upcast": false
+                "upcast": true
               },
               "constant_value": null,
               "used_as_size_in": null,
@@ -686948,7 +686948,7 @@
                           }
                         }
                       },
-                      "upcast": false
+                      "upcast": true
                     },
                     "constant_value": null,
                     "used_as_size_in": null,
@@ -688292,7 +688292,7 @@
                           }
                         }
                       },
-                      "upcast": false
+                      "upcast": true
                     },
                     "constant_value": null,
                     "used_as_size_in": null,
@@ -689630,7 +689630,7 @@
                           }
                         }
                       },
-                      "upcast": false
+                      "upcast": true
                     },
                     "constant_value": null,
                     "used_as_size_in": null,
@@ -700509,7 +700509,7 @@
                     }
                   }
                 },
-                "upcast": false
+                "upcast": true
               },
               "constant_value": null,
               "used_as_size_in": null,
@@ -700609,7 +700609,7 @@
                     }
                   }
                 },
-                "upcast": false
+                "upcast": true
               },
               "constant_value": null,
               "used_as_size_in": null,
@@ -700709,7 +700709,7 @@
                     }
                   }
                 },
-                "upcast": false
+                "upcast": true
               },
               "constant_value": null,
               "used_as_size_in": null,
@@ -718155,7 +718155,7 @@
                                       }
                                     }
                                   },
-                                  "upcast": false
+                                  "upcast": true
                                 },
                                 "constant_value": null,
                                 "used_as_size_in": null,
@@ -782849,7 +782849,7 @@
                     }
                   }
                 },
-                "upcast": false
+                "upcast": true
               },
               "constant_value": null,
               "used_as_size_in": null,
@@ -783339,7 +783339,7 @@
                     }
                   }
                 },
-                "upcast": false
+                "upcast": true
               },
               "constant_value": null,
               "used_as_size_in": null,

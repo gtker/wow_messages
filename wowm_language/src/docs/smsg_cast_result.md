@@ -15,7 +15,7 @@ smsg SMSG_CAST_RESULT = 0x0130 {
             u32 required_spell_focus;
         }
         else if (reason == REQUIRES_AREA) {
-            Area area;
+            (u32)Area area;
         }
         else if (reason == EQUIPPED_ITEM_CLASS) {
             u32 equipped_item_class;

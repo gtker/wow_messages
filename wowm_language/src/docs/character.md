@@ -18,7 +18,7 @@ struct Character {
     u8 hair_color;
     u8 facial_hair;
     Level level;
-    Area area;
+    (u32)Area area;
     Map map;
     Vector3d position;
     u32 guild_id;
@@ -82,7 +82,7 @@ struct Character {
     u8 hair_color;
     u8 facial_hair;
     Level level;
-    Area area;
+    (u32)Area area;
     Map map;
     Vector3d position;
     u32 guild_id;
@@ -142,7 +142,7 @@ struct Character {
     u8 hair_color;
     u8 facial_hair;
     Level level;
-    Area area;
+    (u32)Area area;
     Map map;
     Vector3d position;
     u32 guild_id;

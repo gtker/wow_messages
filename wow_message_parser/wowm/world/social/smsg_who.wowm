@@ -4,7 +4,7 @@ struct WhoPlayer {
     Level32 level;
     (u32)Class class;
     (u32)Race race;
-    Area area;
+    (u32)Area area;
 } {
     versions = "1.12";
 }
@@ -16,7 +16,7 @@ struct WhoPlayer {
     Class class;
     Race race;
     Gender gender;
-    Area area;
+    (u32)Area area;
 } {
     paste_versions = "2.4.3 3.3.5";
 }

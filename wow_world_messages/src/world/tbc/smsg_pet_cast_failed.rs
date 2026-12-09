@@ -14,7 +14,7 @@ use crate::tbc::{
 ///         u32 spell_focus;
 ///     }
 ///     else if (result == REQUIRES_AREA) {
-///         Area area;
+///         (u32)Area area;
 ///     }
 ///     else if (result == TOTEMS) {
 ///         u32[2] totems;
@@ -166,7 +166,7 @@ impl SMSG_PET_CAST_FAILED {
             SpellCastResult::Reagents => SMSG_PET_CAST_FAILED_SpellCastResult::Reagents,
             SpellCastResult::RequiresArea => {
                 // area: Area
-                let area = crate::util::read_u32_le(&mut r)?.try_into()?;
+                let area = (crate::util::read_u32_le(&mut r)? as u16).try_into()?;
 
                 SMSG_PET_CAST_FAILED_SpellCastResult::RequiresArea {
                     area,
@@ -447,7 +447,7 @@ impl crate::Message for SMSG_PET_CAST_FAILED {
                 area,
             } => {
                 // area: Area
-                w.write_all(&(area.as_int().to_le_bytes()))?;
+                w.write_all(&u32::from(area.as_int()).to_le_bytes())?;
 
             }
             SMSG_PET_CAST_FAILED_SpellCastResult::RequiresSpellFocus {

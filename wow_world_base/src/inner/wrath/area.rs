@@ -1,6 +1,6 @@
 /// Auto generated from the original `wowm` in file [`wow_message_parser/wowm/world/enums/area.wowm:8187`](https://github.com/gtker/wow_messages/tree/main/wow_message_parser/wowm/world/enums/area.wowm#L8187):
 /// ```text
-/// enum Area : u32 {
+/// enum Area : u16 {
 ///     NONE = 0;
 ///     DUN_MOROGH = 1;
 ///     LONGSHORE = 2;
@@ -4626,7 +4626,7 @@ pub enum Area {
 }
 
 impl Area {
-    pub const fn as_int(&self) -> u32 {
+    pub const fn as_int(&self) -> u16 {
         match self {
             Self::None => 0x0,
             Self::DunMorogh => 0x1,
@@ -9252,7 +9252,7 @@ impl Area {
         ]
     }
 
-    pub const fn from_int(value: u32) -> Result<Self, crate::errors::EnumError> {
+    pub const fn from_int(value: u16) -> Result<Self, crate::errors::EnumError> {
         match value {
             0 => Ok(Self::None),
             1 => Ok(Self::DunMorogh),
@@ -16201,9 +16201,9 @@ impl std::fmt::Display for Area {
     }
 }
 
-impl TryFrom<u32> for Area {
+impl TryFrom<u16> for Area {
     type Error = crate::errors::EnumError;
-    fn try_from(value: u32) -> Result<Self, Self::Error> {
+    fn try_from(value: u16) -> Result<Self, Self::Error> {
         Self::from_int(value)
     }
 }
@@ -16215,17 +16215,19 @@ impl TryFrom<u8> for Area {
     }
 }
 
-impl TryFrom<u16> for Area {
+impl TryFrom<u32> for Area {
     type Error = crate::errors::EnumError;
-    fn try_from(value: u16) -> Result<Self, Self::Error> {
-        Self::from_int(value.into())
+    fn try_from(value: u32) -> Result<Self, Self::Error> {
+        TryInto::<u16>::try_into(value)
+            .map_err(|_| crate::errors::EnumError::new(NAME, value.into()))?
+            .try_into()
     }
 }
 
 impl TryFrom<u64> for Area {
     type Error = crate::errors::EnumError;
     fn try_from(value: u64) -> Result<Self, Self::Error> {
-        TryInto::<u32>::try_into(value)
+        TryInto::<u16>::try_into(value)
             .map_err(|_| crate::errors::EnumError::new(NAME, value.into()))?
             .try_into()
     }
@@ -16234,7 +16236,7 @@ impl TryFrom<u64> for Area {
 impl TryFrom<i8> for Area {
     type Error = crate::errors::EnumError;
     fn try_from(value: i8) -> Result<Self, Self::Error> {
-        TryInto::<u32>::try_into(value)
+        TryInto::<u16>::try_into(value)
             .map_err(|_| crate::errors::EnumError::new(NAME, value.into()))?
             .try_into()
     }
@@ -16243,24 +16245,24 @@ impl TryFrom<i8> for Area {
 impl TryFrom<i16> for Area {
     type Error = crate::errors::EnumError;
     fn try_from(value: i16) -> Result<Self, Self::Error> {
-        TryInto::<u32>::try_into(value)
-            .map_err(|_| crate::errors::EnumError::new(NAME, value.into()))?
-            .try_into()
+        let v = u16::from_le_bytes(value.to_le_bytes());
+        Self::from_int(v)
     }
 }
 
 impl TryFrom<i32> for Area {
     type Error = crate::errors::EnumError;
     fn try_from(value: i32) -> Result<Self, Self::Error> {
-        let v = u32::from_le_bytes(value.to_le_bytes());
-        Self::from_int(v)
+        TryInto::<u16>::try_into(value)
+            .map_err(|_| crate::errors::EnumError::new(NAME, value.into()))?
+            .try_into()
     }
 }
 
 impl TryFrom<i64> for Area {
     type Error = crate::errors::EnumError;
     fn try_from(value: i64) -> Result<Self, Self::Error> {
-        TryInto::<u32>::try_into(value)
+        TryInto::<u16>::try_into(value)
             .map_err(|_| crate::errors::EnumError::new(NAME, value.into()))?
             .try_into()
     }
@@ -16269,7 +16271,7 @@ impl TryFrom<i64> for Area {
 impl TryFrom<usize> for Area {
     type Error = crate::errors::EnumError;
     fn try_from(value: usize) -> Result<Self, Self::Error> {
-        TryInto::<u32>::try_into(value)
+        TryInto::<u16>::try_into(value)
             .map_err(|_| crate::errors::EnumError::new(NAME, value as i128))?
             .try_into()
     }

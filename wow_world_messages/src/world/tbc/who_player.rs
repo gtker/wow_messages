@@ -14,7 +14,7 @@ use crate::tbc::{
 ///     Class class;
 ///     Race race;
 ///     Gender gender;
-///     Area area;
+///     (u32)Area area;
 /// }
 /// ```
 #[derive(Debug, Clone, PartialEq, Eq, Hash, PartialOrd, Ord, Default)]
@@ -57,7 +57,7 @@ impl WhoPlayer {
         w.write_all(&(self.gender.as_int().to_le_bytes()))?;
 
         // area: Area
-        w.write_all(&(self.area.as_int().to_le_bytes()))?;
+        w.write_all(&u32::from(self.area.as_int()).to_le_bytes())?;
 
         Ok(())
     }
@@ -90,7 +90,7 @@ impl WhoPlayer {
         let gender = crate::util::read_u8_le(&mut r)?.try_into()?;
 
         // area: Area
-        let area = crate::util::read_u32_le(&mut r)?.try_into()?;
+        let area = (crate::util::read_u32_le(&mut r)? as u16).try_into()?;
 
         Ok(Self {
             name,

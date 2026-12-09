@@ -7,7 +7,7 @@ use std::time::Duration;
 /// ```text
 /// smsg SMSG_BATTLEFIELD_MGR_ENTRY_INVITE = 0x04DE {
 ///     u32 battle_id;
-///     Area area;
+///     (u32)Area area;
 ///     Seconds accept_time;
 /// }
 /// ```
@@ -29,7 +29,7 @@ impl SMSG_BATTLEFIELD_MGR_ENTRY_INVITE {
         let battle_id = crate::util::read_u32_le(&mut r)?;
 
         // area: Area
-        let area = crate::util::read_u32_le(&mut r)?.try_into()?;
+        let area = (crate::util::read_u32_le(&mut r)? as u16).try_into()?;
 
         // accept_time: Seconds
         let accept_time = Duration::from_secs(crate::util::read_u32_le(&mut r)?.into());
@@ -95,7 +95,7 @@ impl crate::Message for SMSG_BATTLEFIELD_MGR_ENTRY_INVITE {
         w.write_all(&self.battle_id.to_le_bytes())?;
 
         // area: Area
-        w.write_all(&(self.area.as_int().to_le_bytes()))?;
+        w.write_all(&u32::from(self.area.as_int()).to_le_bytes())?;
 
         // accept_time: Seconds
         w.write_all((self.accept_time.as_secs() as u32).to_le_bytes().as_slice())?;

@@ -31,7 +31,7 @@ smsg SMSG_PARTY_MEMBER_STATS = 0x007E {
         Level16 level;
     }
     if (mask & ZONE) {
-        Area area;
+        (u32)Area area;
     }
     if (mask & POSITION) {
         u16 position_x;
@@ -242,7 +242,7 @@ smsg SMSG_PARTY_MEMBER_STATS = 0x007E {
         Level16 level;
     }
     if (mask & ZONE) {
-        Area area;
+        (u32)Area area;
     }
     if (mask & POSITION) {
         u16 position_x;
@@ -444,7 +444,7 @@ smsg SMSG_PARTY_MEMBER_STATS = 0x007E {
         Level16 level;
     }
     if (mask & ZONE) {
-        Area area;
+        (u32)Area area;
     }
     if (mask & POSITION) {
         u16 position_x;

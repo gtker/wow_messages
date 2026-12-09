@@ -228,7 +228,7 @@ smsg SMSG_ITEM_QUERY_SINGLE_RESPONSE = 0x0058 {
         u32 block;
         (u32)ItemSet item_set;
         u32 max_durability;
-        Area area;
+        (u32)Area area;
         Map map;
         (u32)BagFamily bag_family;
     }
@@ -717,7 +717,7 @@ smsg SMSG_ITEM_QUERY_SINGLE_RESPONSE = 0x0058 {
         u32 block;
         (u32)ItemSet item_set;
         u32 max_durability;
-        Area area;
+        (u32)Area area;
         Map map;
         BagFamily bag_family;
         /// mangosone: id from TotemCategory.dbc
@@ -901,7 +901,7 @@ smsg SMSG_ITEM_QUERY_SINGLE_RESPONSE = 0x0058 {
         u32 block;
         (u32)ItemSet item_set;
         u32 max_durability;
-        Area area;
+        (u32)Area area;
         Map map;
         BagFamily bag_family;
         /// mangosone: id from TotemCategory.dbc

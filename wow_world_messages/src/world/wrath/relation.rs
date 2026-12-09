@@ -15,7 +15,7 @@ use crate::wrath::{
 ///     if (relation_mask & FRIEND) {
 ///         FriendStatus status;
 ///         if (status == ONLINE) {
-///             Area area;
+///             (u32)Area area;
 ///             Level32 level;
 ///             (u32)Class class;
 ///         }
@@ -55,7 +55,7 @@ impl Relation {
                     level,
                 } => {
                     // area: Area
-                    w.write_all(&(area.as_int().to_le_bytes()))?;
+                    w.write_all(&u32::from(area.as_int()).to_le_bytes())?;
 
                     // level: Level32
                     w.write_all(&u32::from(level.as_int()).to_le_bytes())?;
@@ -95,7 +95,7 @@ impl Relation {
                 FriendStatus::Offline => Relation_FriendStatus::Offline,
                 FriendStatus::Online => {
                     // area: Area
-                    let area = crate::util::read_u32_le(&mut r)?.try_into()?;
+                    let area = (crate::util::read_u32_le(&mut r)? as u16).try_into()?;
 
                     // level: Level32
                     let level = Level::new(crate::util::read_u32_le(&mut r)? as u8);

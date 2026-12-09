@@ -10,7 +10,7 @@ use crate::tbc::{
 /// smsg SMSG_BINDPOINTUPDATE = 0x0155 {
 ///     Vector3d position;
 ///     Map map;
-///     Area area;
+///     (u32)Area area;
 /// }
 /// ```
 #[derive(Debug, Clone, Copy, PartialEq, PartialOrd, Default)]
@@ -34,7 +34,7 @@ impl SMSG_BINDPOINTUPDATE {
         let map = crate::util::read_u32_le(&mut r)?.try_into()?;
 
         // area: Area
-        let area = crate::util::read_u32_le(&mut r)?.try_into()?;
+        let area = (crate::util::read_u32_le(&mut r)? as u16).try_into()?;
 
         Ok(Self {
             position,
@@ -111,7 +111,7 @@ impl crate::Message for SMSG_BINDPOINTUPDATE {
         w.write_all(&(self.map.as_int().to_le_bytes()))?;
 
         // area: Area
-        w.write_all(&(self.area.as_int().to_le_bytes()))?;
+        w.write_all(&u32::from(self.area.as_int()).to_le_bytes())?;
 
         Ok(())
     }

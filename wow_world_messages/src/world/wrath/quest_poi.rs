@@ -10,7 +10,7 @@ use crate::wrath::{
 ///     u32 id;
 ///     u32 objective_id;
 ///     Map map;
-///     Area area;
+///     (u32)Area area;
 ///     u32 floor_id;
 ///     u32 unknown1;
 ///     u32 unknown2;
@@ -42,7 +42,7 @@ impl QuestPoi {
         w.write_all(&(self.map.as_int().to_le_bytes()))?;
 
         // area: Area
-        w.write_all(&(self.area.as_int().to_le_bytes()))?;
+        w.write_all(&u32::from(self.area.as_int()).to_le_bytes())?;
 
         // floor_id: u32
         w.write_all(&self.floor_id.to_le_bytes())?;
@@ -77,7 +77,7 @@ impl QuestPoi {
         let map = crate::util::read_u32_le(&mut r)?.try_into()?;
 
         // area: Area
-        let area = crate::util::read_u32_le(&mut r)?.try_into()?;
+        let area = (crate::util::read_u32_le(&mut r)? as u16).try_into()?;
 
         // floor_id: u32
         let floor_id = crate::util::read_u32_le(&mut r)?;

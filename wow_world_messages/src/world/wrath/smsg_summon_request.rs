@@ -8,7 +8,7 @@ use std::time::Duration;
 /// ```text
 /// smsg SMSG_SUMMON_REQUEST = 0x02AB {
 ///     Guid summoner;
-///     Area area;
+///     (u32)Area area;
 ///     Milliseconds auto_decline_time;
 /// }
 /// ```
@@ -30,7 +30,7 @@ impl SMSG_SUMMON_REQUEST {
         let summoner = crate::util::read_guid(&mut r)?;
 
         // area: Area
-        let area = crate::util::read_u32_le(&mut r)?.try_into()?;
+        let area = (crate::util::read_u32_le(&mut r)? as u16).try_into()?;
 
         // auto_decline_time: Milliseconds
         let auto_decline_time = Duration::from_millis(crate::util::read_u32_le(&mut r)?.into());
@@ -96,7 +96,7 @@ impl crate::Message for SMSG_SUMMON_REQUEST {
         w.write_all(&self.summoner.guid().to_le_bytes())?;
 
         // area: Area
-        w.write_all(&(self.area.as_int().to_le_bytes()))?;
+        w.write_all(&u32::from(self.area.as_int()).to_le_bytes())?;
 
         // auto_decline_time: Milliseconds
         w.write_all((self.auto_decline_time.as_millis() as u32).to_le_bytes().as_slice())?;

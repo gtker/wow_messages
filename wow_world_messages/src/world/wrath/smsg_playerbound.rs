@@ -7,7 +7,7 @@ use crate::wrath::Area;
 /// ```text
 /// smsg SMSG_PLAYERBOUND = 0x0158 {
 ///     Guid guid;
-///     Area area;
+///     (u32)Area area;
 /// }
 /// ```
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord, Default)]
@@ -27,7 +27,7 @@ impl SMSG_PLAYERBOUND {
         let guid = crate::util::read_guid(&mut r)?;
 
         // area: Area
-        let area = crate::util::read_u32_le(&mut r)?.try_into()?;
+        let area = (crate::util::read_u32_le(&mut r)? as u16).try_into()?;
 
         Ok(Self {
             guid,
@@ -87,7 +87,7 @@ impl crate::Message for SMSG_PLAYERBOUND {
         w.write_all(&self.guid.guid().to_le_bytes())?;
 
         // area: Area
-        w.write_all(&(self.area.as_int().to_le_bytes()))?;
+        w.write_all(&u32::from(self.area.as_int()).to_le_bytes())?;
 
         Ok(())
     }

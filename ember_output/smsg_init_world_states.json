@@ -9,7 +9,8 @@
     },
     {
       "name": "area",
-      "type": "Area"
+      "type": "Area",
+      "as": "uint32"
     },
     {
       "name": "amount_of_states",

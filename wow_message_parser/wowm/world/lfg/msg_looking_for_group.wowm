@@ -36,7 +36,7 @@ struct LfgPlayerMember {
 struct LfgPlayer {
     PackedGuid guid;
     Level32 level;
-    Area area;
+    (u32)Area area;
     LfgMode lfg_mode;
     u32[3] lfg_slots;
     CString comment;

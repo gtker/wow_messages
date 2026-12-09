@@ -52,7 +52,7 @@ use crate::wrath::{
 ///         u8 roles;
 ///     }
 ///     if (flags & AREA) {
-///         Area area;
+///         (u32)Area area;
 ///     }
 ///     if (flags & STATUS) {
 ///         u8 unknown1;
@@ -188,7 +188,7 @@ impl LfgListPlayer {
 
         if let Some(if_statement) = &self.flags.area {
             // area: Area
-            w.write_all(&(if_statement.area.as_int().to_le_bytes()))?;
+            w.write_all(&u32::from(if_statement.area.as_int()).to_le_bytes())?;
 
         }
 
@@ -381,7 +381,7 @@ impl LfgListPlayer {
 
         let flags_area = if flags.is_area() {
             // area: Area
-            let area = crate::util::read_u32_le(&mut r)?.try_into()?;
+            let area = (crate::util::read_u32_le(&mut r)? as u16).try_into()?;
 
             Some(LfgListPlayer_LfgUpdateFlag_Area {
                 area,

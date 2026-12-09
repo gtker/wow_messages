@@ -13,7 +13,7 @@ struct GuildMember {
     u32 rank;
     Level level;
     Class class;
-    Area area;
+    (u32)Area area;
     if (status == OFFLINE) {
         f32 time_offline;
     }
@@ -59,7 +59,7 @@ struct GuildMember {
     Level level;
     Class class;
     u8 unknown1;
-    Area area;
+    (u32)Area area;
     if (status == OFFLINE) {
         f32 time_offline;
     }
@@ -107,7 +107,7 @@ struct GuildMember {
     Level level;
     Class class;
     Gender gender;
-    Area area;
+    (u32)Area area;
     if (status == OFFLINE) {
         f32 time_offline;
     }

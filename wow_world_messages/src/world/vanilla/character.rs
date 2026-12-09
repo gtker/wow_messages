@@ -21,7 +21,7 @@ use crate::vanilla::{
 ///     u8 hair_color;
 ///     u8 facial_hair;
 ///     Level level;
-///     Area area;
+///     (u32)Area area;
 ///     Map map;
 ///     Vector3d position;
 ///     u32 guild_id;
@@ -125,7 +125,7 @@ impl Character {
         w.write_all(&self.level.as_int().to_le_bytes())?;
 
         // area: Area
-        w.write_all(&(self.area.as_int().to_le_bytes()))?;
+        w.write_all(&u32::from(self.area.as_int()).to_le_bytes())?;
 
         // map: Map
         w.write_all(&(self.map.as_int().to_le_bytes()))?;
@@ -205,7 +205,7 @@ impl Character {
         let level = Level::new(crate::util::read_u8_le(&mut r)?);
 
         // area: Area
-        let area = crate::util::read_u32_le(&mut r)?.try_into()?;
+        let area = (crate::util::read_u32_le(&mut r)? as u16).try_into()?;
 
         // map: Map
         let map = crate::util::read_u32_le(&mut r)?.try_into()?;

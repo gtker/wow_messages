@@ -13,7 +13,7 @@ struct Relation {
     if (relation_mask & FRIEND) {
         FriendStatus status;
         if (status == ONLINE) {
-            Area area;
+            (u32)Area area;
             Level32 level;
             (u32)Class class;
         }
@@ -37,7 +37,7 @@ struct Relation {
     if (relation_mask & FRIEND) {
         FriendStatus status;
         if (status == ONLINE) {
-            Area area;
+            (u32)Area area;
             Level32 level;
             (u32)Class class;
         }

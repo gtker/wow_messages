@@ -7,7 +7,7 @@ use crate::vanilla::Area;
 /// Auto generated from the original `wowm` in file [`wow_message_parser/wowm/world/client_set/cmsg_zoneupdate.wowm:3`](https://github.com/gtker/wow_messages/tree/main/wow_message_parser/wowm/world/client_set/cmsg_zoneupdate.wowm#L3):
 /// ```text
 /// cmsg CMSG_ZONEUPDATE = 0x01F4 {
-///     Area area;
+///     (u32)Area area;
 /// }
 /// ```
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord, Default)]
@@ -23,7 +23,7 @@ impl CMSG_ZONEUPDATE {
         }
 
         // area: Area
-        let area = crate::util::read_u32_le(&mut r)?.try_into()?;
+        let area = (crate::util::read_u32_le(&mut r)? as u16).try_into()?;
 
         Ok(Self {
             area,
@@ -46,7 +46,7 @@ impl crate::Message for CMSG_ZONEUPDATE {
 
     fn write_into_vec(&self, mut w: impl Write) -> Result<(), std::io::Error> {
         // area: Area
-        w.write_all(&(self.area.as_int().to_le_bytes()))?;
+        w.write_all(&u32::from(self.area.as_int()).to_le_bytes())?;
 
         Ok(())
     }

@@ -187,7 +187,7 @@
     },
     "Area": {
       "kind": "enum",
-      "underlying": "uint32",
+      "underlying": "uint16",
       "values": {
         "ABYSSAL_SANDS": 1939,
         "ADDLES_STEAD": 536,
@@ -2565,7 +2565,8 @@
         },
         {
           "name": "area",
-          "type": "Area"
+          "type": "Area",
+          "as": "uint32"
         },
         {
           "name": "map",
@@ -3424,7 +3425,8 @@
               "fields": [
                 {
                   "name": "area",
-                  "type": "Area"
+                  "type": "Area",
+                  "as": "uint32"
                 },
                 {
                   "name": "level",
@@ -3788,7 +3790,8 @@
         },
         {
           "name": "area",
-          "type": "Area"
+          "type": "Area",
+          "as": "uint32"
         },
         {
           "type": "if_chain",
@@ -8865,7 +8868,8 @@
         },
         {
           "name": "area",
-          "type": "Area"
+          "type": "Area",
+          "as": "uint32"
         }
       ]
     },

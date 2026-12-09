@@ -33,7 +33,7 @@ use crate::tbc::{
 ///         Level16 level;
 ///     }
 ///     if (mask & ZONE) {
-///         Area area;
+///         (u32)Area area;
 ///     }
 ///     if (mask & POSITION) {
 ///         u16 position_x;
@@ -176,7 +176,7 @@ impl SMSG_PARTY_MEMBER_STATS {
 
         let mask_zone = if mask.is_zone() {
             // area: Area
-            let area = crate::util::read_u32_le(&mut r)?.try_into()?;
+            let area = (crate::util::read_u32_le(&mut r)? as u16).try_into()?;
 
             Some(SMSG_PARTY_MEMBER_STATS_GroupUpdateFlags_Zone {
                 area,
@@ -606,7 +606,7 @@ impl crate::Message for SMSG_PARTY_MEMBER_STATS {
 
         if let Some(if_statement) = &self.mask.zone {
             // area: Area
-            w.write_all(&(if_statement.area.as_int().to_le_bytes()))?;
+            w.write_all(&u32::from(if_statement.area.as_int()).to_le_bytes())?;
 
         }
 

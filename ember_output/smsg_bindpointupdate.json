@@ -13,7 +13,8 @@
     },
     {
       "name": "area",
-      "type": "Area"
+      "type": "Area",
+      "as": "uint32"
     }
   ]
 }

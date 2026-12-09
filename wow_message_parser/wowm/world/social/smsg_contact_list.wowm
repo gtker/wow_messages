@@ -26,7 +26,7 @@ struct Relation {
         FriendStatus status;
         if (status == ONLINE)
         {
-            Area area;
+            (u32)Area area;
             Level32 level;
             (u32)Class class;
         }

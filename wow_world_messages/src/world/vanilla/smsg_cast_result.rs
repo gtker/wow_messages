@@ -15,7 +15,7 @@ use crate::vanilla::{
 ///             u32 required_spell_focus;
 ///         }
 ///         else if (reason == REQUIRES_AREA) {
-///             Area area;
+///             (u32)Area area;
 ///         }
 ///         else if (reason == EQUIPPED_ITEM_CLASS) {
 ///             u32 equipped_item_class;
@@ -160,7 +160,7 @@ impl SMSG_CAST_RESULT {
                     CastFailureReason::Reagents => SMSG_CAST_RESULT_CastFailureReason::Reagents,
                     CastFailureReason::RequiresArea => {
                         // area: Area
-                        let area = crate::util::read_u32_le(&mut r)?.try_into()?;
+                        let area = (crate::util::read_u32_le(&mut r)? as u16).try_into()?;
 
                         SMSG_CAST_RESULT_CastFailureReason::RequiresArea {
                             area,
@@ -385,7 +385,7 @@ impl crate::Message for SMSG_CAST_RESULT {
                         area,
                     } => {
                         // area: Area
-                        w.write_all(&(area.as_int().to_le_bytes()))?;
+                        w.write_all(&u32::from(area.as_int()).to_le_bytes())?;
 
                     }
                     SMSG_CAST_RESULT_CastFailureReason::RequiresSpellFocus {

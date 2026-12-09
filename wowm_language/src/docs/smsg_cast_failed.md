@@ -14,7 +14,7 @@ smsg SMSG_CAST_FAILED = 0x0130 {
         u32 spell_focus;
     }
     else if (result == REQUIRES_AREA) {
-        Area area;
+        (u32)Area area;
     }
     else if (result == TOTEMS) {
         u32[2] totems;
@@ -95,7 +95,7 @@ smsg SMSG_CAST_FAILED = 0x0130 {
         u32 spell_focus;
     }
     else if (result == REQUIRES_AREA) {
-        Area area;
+        (u32)Area area;
     }
     else if (result == TOTEMS) {
         u32[2] totems;

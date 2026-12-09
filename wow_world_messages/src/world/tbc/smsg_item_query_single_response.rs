@@ -67,7 +67,7 @@ use std::time::Duration;
 ///         u32 block;
 ///         (u32)ItemSet item_set;
 ///         u32 max_durability;
-///         Area area;
+///         (u32)Area area;
 ///         Map map;
 ///         BagFamily bag_family;
 ///         u32 totem_category;
@@ -291,7 +291,7 @@ impl SMSG_ITEM_QUERY_SINGLE_RESPONSE {
             let max_durability = crate::util::read_u32_le(&mut r)?;
 
             // area: Area
-            let area = crate::util::read_u32_le(&mut r)?.try_into()?;
+            let area = (crate::util::read_u32_le(&mut r)? as u16).try_into()?;
 
             // map: Map
             let map = crate::util::read_u32_le(&mut r)?.try_into()?;
@@ -836,7 +836,7 @@ impl crate::Message for SMSG_ITEM_QUERY_SINGLE_RESPONSE {
             w.write_all(&v.max_durability.to_le_bytes())?;
 
             // area: Area
-            w.write_all(&(v.area.as_int().to_le_bytes()))?;
+            w.write_all(&u32::from(v.area.as_int()).to_le_bytes())?;
 
             // map: Map
             w.write_all(&(v.map.as_int().to_le_bytes()))?;

@@ -12,7 +12,7 @@ struct WhoPlayer {
     Level32 level;
     (u32)Class class;
     (u32)Race race;
-    Area area;
+    (u32)Area area;
 }
 ```
 ### Body
@@ -43,7 +43,7 @@ struct WhoPlayer {
     Class class;
     Race race;
     Gender gender;
-    Area area;
+    (u32)Area area;
 }
 ```
 ### Body
@@ -75,7 +75,7 @@ struct WhoPlayer {
     Class class;
     Race race;
     Gender gender;
-    Area area;
+    (u32)Area area;
 }
 ```
 ### Body

@@ -12,7 +12,7 @@ use crate::vanilla::{
 ///     Guid guid;
 ///     FriendStatus status;
 ///     if (status != OFFLINE) {
-///         Area area;
+///         (u32)Area area;
 ///         Level32 level;
 ///         (u32)Class class;
 ///     }
@@ -39,7 +39,7 @@ impl Friend {
                 level,
             } => {
                 // area: Area
-                w.write_all(&(area.as_int().to_le_bytes()))?;
+                w.write_all(&u32::from(area.as_int()).to_le_bytes())?;
 
                 // level: Level32
                 w.write_all(&u32::from(level.as_int()).to_le_bytes())?;
@@ -54,7 +54,7 @@ impl Friend {
                 level,
             } => {
                 // area: Area
-                w.write_all(&(area.as_int().to_le_bytes()))?;
+                w.write_all(&u32::from(area.as_int()).to_le_bytes())?;
 
                 // level: Level32
                 w.write_all(&u32::from(level.as_int()).to_le_bytes())?;
@@ -69,7 +69,7 @@ impl Friend {
                 level,
             } => {
                 // area: Area
-                w.write_all(&(area.as_int().to_le_bytes()))?;
+                w.write_all(&u32::from(area.as_int()).to_le_bytes())?;
 
                 // level: Level32
                 w.write_all(&u32::from(level.as_int()).to_le_bytes())?;
@@ -84,7 +84,7 @@ impl Friend {
                 level,
             } => {
                 // area: Area
-                w.write_all(&(area.as_int().to_le_bytes()))?;
+                w.write_all(&u32::from(area.as_int()).to_le_bytes())?;
 
                 // level: Level32
                 w.write_all(&u32::from(level.as_int()).to_le_bytes())?;
@@ -112,7 +112,7 @@ impl Friend {
             FriendStatus::Offline => Friend_FriendStatus::Offline,
             FriendStatus::Online => {
                 // area: Area
-                let area = crate::util::read_u32_le(&mut r)?.try_into()?;
+                let area = (crate::util::read_u32_le(&mut r)? as u16).try_into()?;
 
                 // level: Level32
                 let level = Level::new(crate::util::read_u32_le(&mut r)? as u8);
@@ -128,7 +128,7 @@ impl Friend {
             }
             FriendStatus::Afk => {
                 // area: Area
-                let area = crate::util::read_u32_le(&mut r)?.try_into()?;
+                let area = (crate::util::read_u32_le(&mut r)? as u16).try_into()?;
 
                 // level: Level32
                 let level = Level::new(crate::util::read_u32_le(&mut r)? as u8);
@@ -144,7 +144,7 @@ impl Friend {
             }
             FriendStatus::Unknown3 => {
                 // area: Area
-                let area = crate::util::read_u32_le(&mut r)?.try_into()?;
+                let area = (crate::util::read_u32_le(&mut r)? as u16).try_into()?;
 
                 // level: Level32
                 let level = Level::new(crate::util::read_u32_le(&mut r)? as u8);
@@ -160,7 +160,7 @@ impl Friend {
             }
             FriendStatus::Dnd => {
                 // area: Area
-                let area = crate::util::read_u32_le(&mut r)?.try_into()?;
+                let area = (crate::util::read_u32_le(&mut r)? as u16).try_into()?;
 
                 // level: Level32
                 let level = Level::new(crate::util::read_u32_le(&mut r)? as u8);

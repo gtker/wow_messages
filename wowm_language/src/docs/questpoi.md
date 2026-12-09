@@ -10,7 +10,7 @@ struct QuestPoi {
     u32 id;
     u32 objective_id;
     Map map;
-    Area area;
+    (u32)Area area;
     u32 floor_id;
     u32 unknown1;
     u32 unknown2;

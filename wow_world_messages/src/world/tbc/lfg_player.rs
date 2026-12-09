@@ -11,7 +11,7 @@ use crate::tbc::{
 /// struct LfgPlayer {
 ///     PackedGuid guid;
 ///     Level32 level;
-///     Area area;
+///     (u32)Area area;
 ///     LfgMode lfg_mode;
 ///     u32[3] lfg_slots;
 ///     CString comment;
@@ -39,7 +39,7 @@ impl LfgPlayer {
         w.write_all(&u32::from(self.level.as_int()).to_le_bytes())?;
 
         // area: Area
-        w.write_all(&(self.area.as_int().to_le_bytes()))?;
+        w.write_all(&u32::from(self.area.as_int()).to_le_bytes())?;
 
         // lfg_mode: LfgMode
         w.write_all(&(self.lfg_mode.as_int().to_le_bytes()))?;
@@ -77,7 +77,7 @@ impl LfgPlayer {
         let level = Level::new(crate::util::read_u32_le(&mut r)? as u8);
 
         // area: Area
-        let area = crate::util::read_u32_le(&mut r)?.try_into()?;
+        let area = (crate::util::read_u32_le(&mut r)? as u16).try_into()?;
 
         // lfg_mode: LfgMode
         let lfg_mode = crate::util::read_u8_le(&mut r)?.try_into()?;

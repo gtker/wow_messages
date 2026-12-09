@@ -50,7 +50,7 @@ struct LfgListPlayer {
         u8 roles;
     }
     if (flags & AREA) {
-        Area area;
+        (u32)Area area;
     }
     if (flags & STATUS) {
         u8 unknown1;
