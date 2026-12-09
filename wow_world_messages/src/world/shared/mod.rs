@@ -23,6 +23,8 @@ pub mod dispelled_spell_tbc_wrath;
 #[cfg(any(feature = "vanilla", feature = "tbc"))]
 pub mod faction_initializer_vanilla_tbc;
 #[cfg(any(feature = "vanilla", feature = "tbc", feature = "wrath"))]
+pub mod faction_standing_vanilla_tbc_wrath;
+#[cfg(any(feature = "vanilla", feature = "tbc", feature = "wrath"))]
 pub mod gm_survey_question_vanilla_tbc_wrath;
 #[cfg(any(feature = "tbc", feature = "wrath"))]
 pub mod gossip_item_tbc_wrath;
@@ -504,6 +506,8 @@ pub mod cmsg_set_active_mover_vanilla_tbc_wrath;
 pub mod cmsg_set_ammo_vanilla_tbc_wrath;
 #[cfg(any(feature = "tbc", feature = "wrath"))]
 pub mod cmsg_set_contact_notes_tbc_wrath;
+#[cfg(any(feature = "vanilla", feature = "tbc", feature = "wrath"))]
+pub mod cmsg_set_faction_inactive_vanilla_tbc_wrath;
 #[cfg(any(feature = "tbc", feature = "wrath"))]
 pub mod cmsg_set_lfg_comment_tbc_wrath;
 #[cfg(any(feature = "vanilla", feature = "tbc", feature = "wrath"))]
@@ -518,6 +522,8 @@ pub mod cmsg_set_title_tbc_wrath;
 pub mod cmsg_set_trade_gold_vanilla_tbc_wrath;
 #[cfg(any(feature = "vanilla", feature = "tbc", feature = "wrath"))]
 pub mod cmsg_set_trade_item_vanilla_tbc_wrath;
+#[cfg(any(feature = "vanilla", feature = "tbc", feature = "wrath"))]
+pub mod cmsg_set_watched_faction_vanilla_tbc_wrath;
 #[cfg(any(feature = "tbc", feature = "wrath"))]
 pub mod cmsg_socket_gems_tbc_wrath;
 #[cfg(any(feature = "vanilla", feature = "tbc", feature = "wrath"))]
@@ -1010,6 +1016,8 @@ pub mod smsg_resurrect_request_vanilla_tbc_wrath;
 pub mod smsg_sell_item_vanilla_tbc;
 #[cfg(any(feature = "vanilla", feature = "tbc"))]
 pub mod smsg_server_message_vanilla_tbc;
+#[cfg(any(feature = "vanilla", feature = "tbc", feature = "wrath"))]
+pub mod smsg_set_faction_visible_vanilla_tbc_wrath;
 #[cfg(any(feature = "vanilla", feature = "tbc", feature = "wrath"))]
 pub mod smsg_set_flat_spell_modifier_vanilla_tbc_wrath;
 #[cfg(any(feature = "vanilla", feature = "tbc", feature = "wrath"))]

@@ -1,16 +1,14 @@
 use std::io::{Read, Write};
 
-use crate::wrath::Faction;
-
-/// Auto generated from the original `wowm` in file [`wow_message_parser/wowm/world/faction/cmsg_set_watched_faction.wowm:7`](https://github.com/gtker/wow_messages/tree/main/wow_message_parser/wowm/world/faction/cmsg_set_watched_faction.wowm#L7):
+/// Auto generated from the original `wowm` in file [`wow_message_parser/wowm/world/faction/cmsg_set_watched_faction.wowm:1`](https://github.com/gtker/wow_messages/tree/main/wow_message_parser/wowm/world/faction/cmsg_set_watched_faction.wowm#L1):
 /// ```text
 /// cmsg CMSG_SET_WATCHED_FACTION = 0x0318 {
-///     Faction faction;
+///     u32 reputation_id;
 /// }
 /// ```
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord, Default)]
 pub struct CMSG_SET_WATCHED_FACTION {
-    pub faction: Faction,
+    pub reputation_id: u32,
 }
 
 impl crate::private::Sealed for CMSG_SET_WATCHED_FACTION {}
@@ -20,11 +18,11 @@ impl CMSG_SET_WATCHED_FACTION {
             return Err(crate::errors::ParseErrorKind::InvalidSize);
         }
 
-        // faction: Faction
-        let faction = crate::util::read_u32_le(&mut r)?.try_into()?;
+        // reputation_id: u32
+        let reputation_id = crate::util::read_u32_le(&mut r)?;
 
         Ok(Self {
-            faction,
+            reputation_id,
         })
     }
 
@@ -47,7 +45,7 @@ impl crate::Message for CMSG_SET_WATCHED_FACTION {
 
         writeln!(s, "test CMSG_SET_WATCHED_FACTION {{").unwrap();
         // Members
-        writeln!(s, "    faction = {};", self.faction.as_test_case_value()).unwrap();
+        writeln!(s, "    reputation_id = {};", self.reputation_id).unwrap();
 
         writeln!(s, "}} [").unwrap();
 
@@ -59,11 +57,11 @@ impl crate::Message for CMSG_SET_WATCHED_FACTION {
         self.write_into_vec(&mut bytes).unwrap();
         let mut bytes = bytes.into_iter();
 
-        crate::util::write_bytes(&mut s, &mut bytes, 4, "faction", "    ");
+        crate::util::write_bytes(&mut s, &mut bytes, 4, "reputation_id", "    ");
 
 
         writeln!(s, "] {{").unwrap();
-        writeln!(s, "    versions = \"{}\";", std::env::var("WOWM_TEST_CASE_WORLD_VERSION").unwrap_or("3.3.5".to_string())).unwrap();
+        writeln!(s, "    versions = \"{}\";", std::env::var("WOWM_TEST_CASE_WORLD_VERSION").unwrap_or("1.10 1.11 1.12 2 3".to_string())).unwrap();
         writeln!(s, "}}\n").unwrap();
 
         Some(s)
@@ -74,8 +72,8 @@ impl crate::Message for CMSG_SET_WATCHED_FACTION {
     }
 
     fn write_into_vec(&self, mut w: impl Write) -> Result<(), std::io::Error> {
-        // faction: Faction
-        w.write_all(&(self.faction.as_int().to_le_bytes()))?;
+        // reputation_id: u32
+        w.write_all(&self.reputation_id.to_le_bytes())?;
 
         Ok(())
     }
@@ -85,6 +83,12 @@ impl crate::Message for CMSG_SET_WATCHED_FACTION {
     }
 
 }
+
+#[cfg(feature = "vanilla")]
+impl crate::vanilla::ClientMessage for CMSG_SET_WATCHED_FACTION {}
+
+#[cfg(feature = "tbc")]
+impl crate::tbc::ClientMessage for CMSG_SET_WATCHED_FACTION {}
 
 #[cfg(feature = "wrath")]
 impl crate::wrath::ClientMessage for CMSG_SET_WATCHED_FACTION {}

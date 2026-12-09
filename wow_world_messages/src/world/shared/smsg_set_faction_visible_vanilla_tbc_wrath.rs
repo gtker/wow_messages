@@ -1,16 +1,14 @@
 use std::io::{Read, Write};
 
-use crate::vanilla::Faction;
-
 /// Auto generated from the original `wowm` in file [`wow_message_parser/wowm/world/faction/smsg_set_faction_visible.wowm:1`](https://github.com/gtker/wow_messages/tree/main/wow_message_parser/wowm/world/faction/smsg_set_faction_visible.wowm#L1):
 /// ```text
 /// smsg SMSG_SET_FACTION_VISIBLE = 0x0123 {
-///     Faction faction;
+///     u32 reputation_id;
 /// }
 /// ```
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord, Default)]
 pub struct SMSG_SET_FACTION_VISIBLE {
-    pub faction: Faction,
+    pub reputation_id: u32,
 }
 
 impl crate::private::Sealed for SMSG_SET_FACTION_VISIBLE {}
@@ -20,11 +18,11 @@ impl SMSG_SET_FACTION_VISIBLE {
             return Err(crate::errors::ParseErrorKind::InvalidSize);
         }
 
-        // faction: Faction
-        let faction = crate::util::read_u32_le(&mut r)?.try_into()?;
+        // reputation_id: u32
+        let reputation_id = crate::util::read_u32_le(&mut r)?;
 
         Ok(Self {
-            faction,
+            reputation_id,
         })
     }
 
@@ -47,7 +45,7 @@ impl crate::Message for SMSG_SET_FACTION_VISIBLE {
 
         writeln!(s, "test SMSG_SET_FACTION_VISIBLE {{").unwrap();
         // Members
-        writeln!(s, "    faction = {};", self.faction.as_test_case_value()).unwrap();
+        writeln!(s, "    reputation_id = {};", self.reputation_id).unwrap();
 
         writeln!(s, "}} [").unwrap();
 
@@ -59,11 +57,11 @@ impl crate::Message for SMSG_SET_FACTION_VISIBLE {
         self.write_into_vec(&mut bytes).unwrap();
         let mut bytes = bytes.into_iter();
 
-        crate::util::write_bytes(&mut s, &mut bytes, 4, "faction", "    ");
+        crate::util::write_bytes(&mut s, &mut bytes, 4, "reputation_id", "    ");
 
 
         writeln!(s, "] {{").unwrap();
-        writeln!(s, "    versions = \"{}\";", std::env::var("WOWM_TEST_CASE_WORLD_VERSION").unwrap_or("1.12".to_string())).unwrap();
+        writeln!(s, "    versions = \"{}\";", std::env::var("WOWM_TEST_CASE_WORLD_VERSION").unwrap_or("1.12 2 3".to_string())).unwrap();
         writeln!(s, "}}\n").unwrap();
 
         Some(s)
@@ -74,8 +72,8 @@ impl crate::Message for SMSG_SET_FACTION_VISIBLE {
     }
 
     fn write_into_vec(&self, mut w: impl Write) -> Result<(), std::io::Error> {
-        // faction: Faction
-        w.write_all(&(self.faction.as_int().to_le_bytes()))?;
+        // reputation_id: u32
+        w.write_all(&self.reputation_id.to_le_bytes())?;
 
         Ok(())
     }
@@ -88,4 +86,10 @@ impl crate::Message for SMSG_SET_FACTION_VISIBLE {
 
 #[cfg(feature = "vanilla")]
 impl crate::vanilla::ServerMessage for SMSG_SET_FACTION_VISIBLE {}
+
+#[cfg(feature = "tbc")]
+impl crate::tbc::ServerMessage for SMSG_SET_FACTION_VISIBLE {}
+
+#[cfg(feature = "wrath")]
+impl crate::wrath::ServerMessage for SMSG_SET_FACTION_VISIBLE {}
 

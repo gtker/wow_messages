@@ -3508,6 +3508,12 @@
                 NULL, HFILL
             }
         },
+        { &hf_woww_reputation_id,
+            { "Reputation Id", "woww.reputation.id",
+                FT_UINT32, BASE_HEX_DEC, NULL, 0,
+                NULL, HFILL
+            }
+        },
         { &hf_woww_reputation_objective_value,
             { "Reputation Objective Value", "woww.reputation.objective.value",
                 FT_UINT32, BASE_HEX_DEC, NULL, 0,
@@ -4110,7 +4116,7 @@
         },
         { &hf_woww_standing,
             { "Standing", "woww.standing",
-                FT_UINT32, BASE_HEX_DEC, NULL, 0,
+                FT_INT32, BASE_DEC, NULL, 0,
                 NULL, HFILL
             }
         },

@@ -1,7 +1,7 @@
 smsg SMSG_SET_FACTION_VISIBLE = 0x0123 {
-    Faction faction;
+    u32 reputation_id;
 } {
-    paste_versions = "1.12 2.4.3 3.3.5";
+    versions = "1.12 2 3";
 }
 
 

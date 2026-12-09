@@ -1,17 +1,15 @@
 use std::io::{Read, Write};
 
-use crate::vanilla::Faction;
-
 /// Auto generated from the original `wowm` in file [`wow_message_parser/wowm/world/faction/cmsg_set_faction_inactive.wowm:1`](https://github.com/gtker/wow_messages/tree/main/wow_message_parser/wowm/world/faction/cmsg_set_faction_inactive.wowm#L1):
 /// ```text
 /// cmsg CMSG_SET_FACTION_INACTIVE = 0x0317 {
-///     Faction faction;
+///     u32 reputation_id;
 ///     Bool inactive;
 /// }
 /// ```
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord, Default)]
 pub struct CMSG_SET_FACTION_INACTIVE {
-    pub faction: Faction,
+    pub reputation_id: u32,
     pub inactive: bool,
 }
 
@@ -22,14 +20,14 @@ impl CMSG_SET_FACTION_INACTIVE {
             return Err(crate::errors::ParseErrorKind::InvalidSize);
         }
 
-        // faction: Faction
-        let faction = crate::util::read_u32_le(&mut r)?.try_into()?;
+        // reputation_id: u32
+        let reputation_id = crate::util::read_u32_le(&mut r)?;
 
         // inactive: Bool
         let inactive = crate::util::read_bool_u8(&mut r)?;
 
         Ok(Self {
-            faction,
+            reputation_id,
             inactive,
         })
     }
@@ -53,7 +51,7 @@ impl crate::Message for CMSG_SET_FACTION_INACTIVE {
 
         writeln!(s, "test CMSG_SET_FACTION_INACTIVE {{").unwrap();
         // Members
-        writeln!(s, "    faction = {};", self.faction.as_test_case_value()).unwrap();
+        writeln!(s, "    reputation_id = {};", self.reputation_id).unwrap();
         writeln!(s, "    inactive = {};", if self.inactive { "TRUE" } else { "FALSE" }).unwrap();
 
         writeln!(s, "}} [").unwrap();
@@ -66,12 +64,12 @@ impl crate::Message for CMSG_SET_FACTION_INACTIVE {
         self.write_into_vec(&mut bytes).unwrap();
         let mut bytes = bytes.into_iter();
 
-        crate::util::write_bytes(&mut s, &mut bytes, 4, "faction", "    ");
+        crate::util::write_bytes(&mut s, &mut bytes, 4, "reputation_id", "    ");
         crate::util::write_bytes(&mut s, &mut bytes, 1, "inactive", "    ");
 
 
         writeln!(s, "] {{").unwrap();
-        writeln!(s, "    versions = \"{}\";", std::env::var("WOWM_TEST_CASE_WORLD_VERSION").unwrap_or("1.12".to_string())).unwrap();
+        writeln!(s, "    versions = \"{}\";", std::env::var("WOWM_TEST_CASE_WORLD_VERSION").unwrap_or("1.12 2 3".to_string())).unwrap();
         writeln!(s, "}}\n").unwrap();
 
         Some(s)
@@ -82,8 +80,8 @@ impl crate::Message for CMSG_SET_FACTION_INACTIVE {
     }
 
     fn write_into_vec(&self, mut w: impl Write) -> Result<(), std::io::Error> {
-        // faction: Faction
-        w.write_all(&(self.faction.as_int().to_le_bytes()))?;
+        // reputation_id: u32
+        w.write_all(&self.reputation_id.to_le_bytes())?;
 
         // inactive: Bool
         w.write_all(u8::from(self.inactive).to_le_bytes().as_slice())?;
@@ -99,4 +97,10 @@ impl crate::Message for CMSG_SET_FACTION_INACTIVE {
 
 #[cfg(feature = "vanilla")]
 impl crate::vanilla::ClientMessage for CMSG_SET_FACTION_INACTIVE {}
+
+#[cfg(feature = "tbc")]
+impl crate::tbc::ClientMessage for CMSG_SET_FACTION_INACTIVE {}
+
+#[cfg(feature = "wrath")]
+impl crate::wrath::ClientMessage for CMSG_SET_FACTION_INACTIVE {}
 

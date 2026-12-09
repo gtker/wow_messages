@@ -1,10 +1,8 @@
 use std::io::{Read, Write};
 
-use crate::vanilla::{
-    Faction, FactionStanding,
-};
+use crate::vanilla::FactionStanding;
 
-/// Auto generated from the original `wowm` in file [`wow_message_parser/wowm/world/faction/smsg_set_faction_standing.wowm:9`](https://github.com/gtker/wow_messages/tree/main/wow_message_parser/wowm/world/faction/smsg_set_faction_standing.wowm#L9):
+/// Auto generated from the original `wowm` in file [`wow_message_parser/wowm/world/faction/smsg_set_faction_standing.wowm:8`](https://github.com/gtker/wow_messages/tree/main/wow_message_parser/wowm/world/faction/smsg_set_faction_standing.wowm#L8):
 /// ```text
 /// smsg SMSG_SET_FACTION_STANDING = 0x0124 {
 ///     u32 amount_of_faction_standings;
@@ -70,7 +68,7 @@ impl crate::Message for SMSG_SET_FACTION_STANDING {
         for v in self.faction_standings.as_slice() {
             writeln!(s, "        {{").unwrap();
             // Members
-            writeln!(s, "            faction = {};", v.faction.as_test_case_value()).unwrap();
+            writeln!(s, "            reputation_id = {};", v.reputation_id).unwrap();
             writeln!(s, "            standing = {};", v.standing).unwrap();
 
             writeln!(s, "        }},").unwrap();
@@ -92,7 +90,7 @@ impl crate::Message for SMSG_SET_FACTION_STANDING {
             writeln!(s, "    /* faction_standings: FactionStanding[amount_of_faction_standings] start */").unwrap();
             for (i, v) in self.faction_standings.iter().enumerate() {
                 writeln!(s, "    /* faction_standings: FactionStanding[amount_of_faction_standings] {i} start */").unwrap();
-                crate::util::write_bytes(&mut s, &mut bytes, 4, "faction", "        ");
+                crate::util::write_bytes(&mut s, &mut bytes, 4, "reputation_id", "        ");
                 crate::util::write_bytes(&mut s, &mut bytes, 4, "standing", "        ");
                 writeln!(s, "    /* faction_standings: FactionStanding[amount_of_faction_standings] {i} end */").unwrap();
             }

@@ -583,6 +583,7 @@ static int hf_woww_read_by_gm;
 static int hf_woww_realm_name;
 static int hf_woww_receiver;
 static int hf_woww_records;
+static int hf_woww_reputation_id;
 static int hf_woww_reputation_objective_value;
 static int hf_woww_reputation_rank;
 static int hf_woww_request_items_text;

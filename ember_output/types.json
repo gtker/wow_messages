@@ -3363,12 +3363,12 @@
       "kind": "struct",
       "fields": [
         {
-          "name": "faction",
-          "type": "Faction"
+          "name": "reputation_id",
+          "type": "uint32"
         },
         {
           "name": "standing",
-          "type": "uint32"
+          "type": "int32"
         }
       ]
     },

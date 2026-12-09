@@ -1,9 +1,8 @@
 struct FactionStanding {
-    Faction faction;
-    /* TODO NARROW_TYPE Units? */
-    u32 standing;
+    u32 reputation_id;
+    i32 standing;
 } {
-    paste_versions = "1.12 2.4.3 3.3.5";
+    versions = "1.12 2 3";
 }
 
 smsg SMSG_SET_FACTION_STANDING = 0x0124 {

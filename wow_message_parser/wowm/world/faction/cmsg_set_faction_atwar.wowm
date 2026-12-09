@@ -19,10 +19,10 @@ flag FactionFlag : u8 {
 }
 
 cmsg CMSG_SET_FACTION_ATWAR = 0x0125 {
-    Faction faction;
+    u32 reputation_id;
     FactionFlag flags;
 } {
-    paste_versions = "1.12 2.4.3";
+    paste_versions = "1.12 2";
 }
 
 flag FactionFlag : u8 {
@@ -48,7 +48,7 @@ flag FactionFlag : u8 {
 }
 
 cmsg CMSG_SET_FACTION_ATWAR = 0x0125 {
-    Faction faction;
+    u32 reputation_id;
     FactionFlag flags;
 } {
     versions = "3.3.5";

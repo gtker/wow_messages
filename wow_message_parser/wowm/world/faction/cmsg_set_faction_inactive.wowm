@@ -1,6 +1,6 @@
 cmsg CMSG_SET_FACTION_INACTIVE = 0x0317 {
-    Faction faction;
+    u32 reputation_id;
     Bool inactive;
 } {
-    paste_versions = "1.12 2.4.3 3.3.5";
+    versions = "1.12 2 3";
 }

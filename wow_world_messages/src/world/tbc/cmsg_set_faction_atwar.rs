@@ -1,19 +1,17 @@
 use std::io::{Read, Write};
 
-use crate::tbc::{
-    Faction, FactionFlag,
-};
+use crate::tbc::FactionFlag;
 
 /// Auto generated from the original `wowm` in file [`wow_message_parser/wowm/world/faction/cmsg_set_faction_atwar.wowm:21`](https://github.com/gtker/wow_messages/tree/main/wow_message_parser/wowm/world/faction/cmsg_set_faction_atwar.wowm#L21):
 /// ```text
 /// cmsg CMSG_SET_FACTION_ATWAR = 0x0125 {
-///     Faction faction;
+///     u32 reputation_id;
 ///     FactionFlag flags;
 /// }
 /// ```
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord, Default)]
 pub struct CMSG_SET_FACTION_ATWAR {
-    pub faction: Faction,
+    pub reputation_id: u32,
     pub flags: FactionFlag,
 }
 
@@ -24,14 +22,14 @@ impl CMSG_SET_FACTION_ATWAR {
             return Err(crate::errors::ParseErrorKind::InvalidSize);
         }
 
-        // faction: Faction
-        let faction = crate::util::read_u32_le(&mut r)?.try_into()?;
+        // reputation_id: u32
+        let reputation_id = crate::util::read_u32_le(&mut r)?;
 
         // flags: FactionFlag
         let flags = FactionFlag::new(crate::util::read_u8_le(&mut r)?);
 
         Ok(Self {
-            faction,
+            reputation_id,
             flags,
         })
     }
@@ -55,7 +53,7 @@ impl crate::Message for CMSG_SET_FACTION_ATWAR {
 
         writeln!(s, "test CMSG_SET_FACTION_ATWAR {{").unwrap();
         // Members
-        writeln!(s, "    faction = {};", self.faction.as_test_case_value()).unwrap();
+        writeln!(s, "    reputation_id = {};", self.reputation_id).unwrap();
         writeln!(s, "    flags = {};", self.flags.as_test_case_value()).unwrap();
 
         writeln!(s, "}} [").unwrap();
@@ -68,12 +66,12 @@ impl crate::Message for CMSG_SET_FACTION_ATWAR {
         self.write_into_vec(&mut bytes).unwrap();
         let mut bytes = bytes.into_iter();
 
-        crate::util::write_bytes(&mut s, &mut bytes, 4, "faction", "    ");
+        crate::util::write_bytes(&mut s, &mut bytes, 4, "reputation_id", "    ");
         crate::util::write_bytes(&mut s, &mut bytes, 1, "flags", "    ");
 
 
         writeln!(s, "] {{").unwrap();
-        writeln!(s, "    versions = \"{}\";", std::env::var("WOWM_TEST_CASE_WORLD_VERSION").unwrap_or("2.4.3".to_string())).unwrap();
+        writeln!(s, "    versions = \"{}\";", std::env::var("WOWM_TEST_CASE_WORLD_VERSION").unwrap_or("2".to_string())).unwrap();
         writeln!(s, "}}\n").unwrap();
 
         Some(s)
@@ -84,8 +82,8 @@ impl crate::Message for CMSG_SET_FACTION_ATWAR {
     }
 
     fn write_into_vec(&self, mut w: impl Write) -> Result<(), std::io::Error> {
-        // faction: Faction
-        w.write_all(&(self.faction.as_int().to_le_bytes()))?;
+        // reputation_id: u32
+        w.write_all(&self.reputation_id.to_le_bytes())?;
 
         // flags: FactionFlag
         w.write_all(&(self.flags.as_int().to_le_bytes()))?;

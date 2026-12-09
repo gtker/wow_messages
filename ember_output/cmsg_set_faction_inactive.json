@@ -4,8 +4,8 @@
   "direction": "client",
   "fields": [
     {
-      "name": "faction",
-      "type": "Faction"
+      "name": "reputation_id",
+      "type": "uint32"
     },
     {
       "name": "inactive",
