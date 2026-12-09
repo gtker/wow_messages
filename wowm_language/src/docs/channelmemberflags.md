@@ -33,3 +33,4 @@ The basic type is `u8`, a 1 byte (8 bit) integer.
 Used in:
 * [ChannelMember](channelmember.md)
 * [SMSG_CHANNEL_NOTIFY](smsg_channel_notify.md)
+* [SMSG_CHANNEL_NOTIFY](smsg_channel_notify.md)
