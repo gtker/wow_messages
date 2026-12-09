@@ -40484,6 +40484,10 @@
           {
             "object_name": "SMSG_CHANNEL_LIST",
             "definer_usage": "RegularUse"
+          },
+          {
+            "object_name": "SMSG_CHANNEL_NOTIFY",
+            "definer_usage": "RegularUse"
           }
         ],
         "file_info": {
@@ -40585,6 +40589,10 @@
         "objects_used_in": [
           {
             "object_name": "ChannelMember",
+            "definer_usage": "RegularUse"
+          },
+          {
+            "object_name": "SMSG_CHANNEL_NOTIFY",
             "definer_usage": "RegularUse"
           }
         ],
@@ -115584,7 +115592,7 @@
         "objects_used_in": [
           {
             "object_name": "SMSG_CHANNEL_NOTIFY",
-            "definer_usage": "RegularUse"
+            "definer_usage": "InIfStatement"
           }
         ],
         "file_info": {
@@ -115987,8 +115995,8 @@
         ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/chat/smsg_channel_notify.wowm",
-          "start_position": 76,
-          "end_position": 150
+          "start_position": 112,
+          "end_position": 186
         }
       },
       {
@@ -320844,7 +320852,7 @@
         "sizes": {
           "constant_sized": false,
           "minimum_size": 2,
-          "maximum_size": 257
+          "maximum_size": 513
         },
         "members": [
           {
@@ -320876,7 +320884,7 @@
               "constant_value": null,
               "used_as_size_in": null,
               "size_of_fields_before_size": null,
-              "used_in_if": false,
+              "used_in_if": true,
               "tags": {}
             }
           },
@@ -320892,6 +320900,462 @@
               "size_of_fields_before_size": null,
               "used_in_if": false,
               "tags": {}
+            }
+          },
+          {
+            "struct_member_tag": "IfStatement",
+            "struct_member_content": {
+              "variable_name": "notify_type",
+              "values": [
+                "JOINED_NOTICE",
+                "LEFT_NOTICE",
+                "PASSWORD_CHANGED_NOTICE",
+                "OWNER_CHANGED_NOTICE",
+                "ANNOUNCEMENTS_ON_NOTICE",
+                "ANNOUNCEMENTS_OFF_NOTICE",
+                "MODERATION_ON_NOTICE",
+                "MODERATION_OFF_NOTICE",
+                "PLAYER_ALREADY_MEMBER_NOTICE",
+                "INVITE_NOTICE"
+              ],
+              "members": [
+                {
+                  "struct_member_tag": "Definition",
+                  "struct_member_content": {
+                    "name": "player",
+                    "data_type": {
+                      "data_type_tag": "Guid"
+                    },
+                    "constant_value": null,
+                    "used_as_size_in": null,
+                    "size_of_fields_before_size": null,
+                    "used_in_if": false,
+                    "tags": {}
+                  }
+                }
+              ],
+              "else_if_statements": [
+                {
+                  "variable_name": "notify_type",
+                  "values": [
+                    "YOU_JOINED_NOTICE"
+                  ],
+                  "members": [
+                    {
+                      "struct_member_tag": "Definition",
+                      "struct_member_content": {
+                        "name": "channel_flags",
+                        "data_type": {
+                          "data_type_tag": "Flag",
+                          "type_name": "ChannelFlags",
+                          "integer_type": "U32",
+                          "tags": {
+                            "version": {
+                              "version_type_tag": "world",
+                              "version_type": {
+                                "world_version_tag": "specific",
+                                "versions": [
+                                  {
+                                    "major": 1,
+                                    "minor": null,
+                                    "patch": null,
+                                    "build": null
+                                  },
+                                  {
+                                    "major": 2,
+                                    "minor": null,
+                                    "patch": null,
+                                    "build": null
+                                  },
+                                  {
+                                    "major": 3,
+                                    "minor": null,
+                                    "patch": null,
+                                    "build": null
+                                  }
+                                ]
+                              }
+                            }
+                          },
+                          "upcast": true
+                        },
+                        "constant_value": null,
+                        "used_as_size_in": null,
+                        "size_of_fields_before_size": null,
+                        "used_in_if": false,
+                        "tags": {}
+                      }
+                    },
+                    {
+                      "struct_member_tag": "Definition",
+                      "struct_member_content": {
+                        "name": "channel_id",
+                        "data_type": {
+                          "data_type_tag": "Integer",
+                          "integer_type": "U32"
+                        },
+                        "constant_value": null,
+                        "used_as_size_in": null,
+                        "size_of_fields_before_size": null,
+                        "used_in_if": false,
+                        "tags": {}
+                      }
+                    }
+                  ],
+                  "else_if_statements": [],
+                  "original_type": {
+                    "data_type_tag": "Enum",
+                    "type_name": "ChatNotify",
+                    "integer_type": "U8",
+                    "tags": {
+                      "version": {
+                        "version_type_tag": "world",
+                        "version_type": {
+                          "world_version_tag": "specific",
+                          "versions": [
+                            {
+                              "major": 1,
+                              "minor": 12,
+                              "patch": null,
+                              "build": null
+                            }
+                          ]
+                        }
+                      }
+                    },
+                    "upcast": false
+                  },
+                  "definer_type": "Enum",
+                  "part_of_separate_if_statement": false,
+                  "is_else_if_flag": false
+                },
+                {
+                  "variable_name": "notify_type",
+                  "values": [
+                    "PLAYER_NOT_FOUND_NOTICE",
+                    "PLAYER_NOT_BANNED_NOTICE",
+                    "PLAYER_INVITED_NOTICE",
+                    "PLAYER_INVITE_BANNED_NOTICE"
+                  ],
+                  "members": [
+                    {
+                      "struct_member_tag": "Definition",
+                      "struct_member_content": {
+                        "name": "player_name",
+                        "data_type": {
+                          "data_type_tag": "CString"
+                        },
+                        "constant_value": null,
+                        "used_as_size_in": null,
+                        "size_of_fields_before_size": null,
+                        "used_in_if": false,
+                        "tags": {}
+                      }
+                    }
+                  ],
+                  "else_if_statements": [],
+                  "original_type": {
+                    "data_type_tag": "Enum",
+                    "type_name": "ChatNotify",
+                    "integer_type": "U8",
+                    "tags": {
+                      "version": {
+                        "version_type_tag": "world",
+                        "version_type": {
+                          "world_version_tag": "specific",
+                          "versions": [
+                            {
+                              "major": 1,
+                              "minor": 12,
+                              "patch": null,
+                              "build": null
+                            }
+                          ]
+                        }
+                      }
+                    },
+                    "upcast": false
+                  },
+                  "definer_type": "Enum",
+                  "part_of_separate_if_statement": false,
+                  "is_else_if_flag": false
+                },
+                {
+                  "variable_name": "notify_type",
+                  "values": [
+                    "CHANNEL_OWNER_NOTICE"
+                  ],
+                  "members": [
+                    {
+                      "struct_member_tag": "Definition",
+                      "struct_member_content": {
+                        "name": "owner_name",
+                        "data_type": {
+                          "data_type_tag": "CString"
+                        },
+                        "constant_value": null,
+                        "used_as_size_in": null,
+                        "size_of_fields_before_size": null,
+                        "used_in_if": false,
+                        "tags": {}
+                      }
+                    }
+                  ],
+                  "else_if_statements": [],
+                  "original_type": {
+                    "data_type_tag": "Enum",
+                    "type_name": "ChatNotify",
+                    "integer_type": "U8",
+                    "tags": {
+                      "version": {
+                        "version_type_tag": "world",
+                        "version_type": {
+                          "world_version_tag": "specific",
+                          "versions": [
+                            {
+                              "major": 1,
+                              "minor": 12,
+                              "patch": null,
+                              "build": null
+                            }
+                          ]
+                        }
+                      }
+                    },
+                    "upcast": false
+                  },
+                  "definer_type": "Enum",
+                  "part_of_separate_if_statement": false,
+                  "is_else_if_flag": false
+                },
+                {
+                  "variable_name": "notify_type",
+                  "values": [
+                    "MODE_CHANGE_NOTICE"
+                  ],
+                  "members": [
+                    {
+                      "struct_member_tag": "Definition",
+                      "struct_member_content": {
+                        "name": "changed_player",
+                        "data_type": {
+                          "data_type_tag": "Guid"
+                        },
+                        "constant_value": null,
+                        "used_as_size_in": null,
+                        "size_of_fields_before_size": null,
+                        "used_in_if": false,
+                        "tags": {}
+                      }
+                    },
+                    {
+                      "struct_member_tag": "Definition",
+                      "struct_member_content": {
+                        "name": "old_flags",
+                        "data_type": {
+                          "data_type_tag": "Flag",
+                          "type_name": "ChannelMemberFlags",
+                          "integer_type": "U8",
+                          "tags": {
+                            "version": {
+                              "version_type_tag": "world",
+                              "version_type": {
+                                "world_version_tag": "specific",
+                                "versions": [
+                                  {
+                                    "major": 1,
+                                    "minor": null,
+                                    "patch": null,
+                                    "build": null
+                                  },
+                                  {
+                                    "major": 2,
+                                    "minor": null,
+                                    "patch": null,
+                                    "build": null
+                                  },
+                                  {
+                                    "major": 3,
+                                    "minor": null,
+                                    "patch": null,
+                                    "build": null
+                                  }
+                                ]
+                              }
+                            }
+                          },
+                          "upcast": false
+                        },
+                        "constant_value": null,
+                        "used_as_size_in": null,
+                        "size_of_fields_before_size": null,
+                        "used_in_if": false,
+                        "tags": {}
+                      }
+                    },
+                    {
+                      "struct_member_tag": "Definition",
+                      "struct_member_content": {
+                        "name": "new_flags",
+                        "data_type": {
+                          "data_type_tag": "Flag",
+                          "type_name": "ChannelMemberFlags",
+                          "integer_type": "U8",
+                          "tags": {
+                            "version": {
+                              "version_type_tag": "world",
+                              "version_type": {
+                                "world_version_tag": "specific",
+                                "versions": [
+                                  {
+                                    "major": 1,
+                                    "minor": null,
+                                    "patch": null,
+                                    "build": null
+                                  },
+                                  {
+                                    "major": 2,
+                                    "minor": null,
+                                    "patch": null,
+                                    "build": null
+                                  },
+                                  {
+                                    "major": 3,
+                                    "minor": null,
+                                    "patch": null,
+                                    "build": null
+                                  }
+                                ]
+                              }
+                            }
+                          },
+                          "upcast": false
+                        },
+                        "constant_value": null,
+                        "used_as_size_in": null,
+                        "size_of_fields_before_size": null,
+                        "used_in_if": false,
+                        "tags": {}
+                      }
+                    }
+                  ],
+                  "else_if_statements": [],
+                  "original_type": {
+                    "data_type_tag": "Enum",
+                    "type_name": "ChatNotify",
+                    "integer_type": "U8",
+                    "tags": {
+                      "version": {
+                        "version_type_tag": "world",
+                        "version_type": {
+                          "world_version_tag": "specific",
+                          "versions": [
+                            {
+                              "major": 1,
+                              "minor": 12,
+                              "patch": null,
+                              "build": null
+                            }
+                          ]
+                        }
+                      }
+                    },
+                    "upcast": false
+                  },
+                  "definer_type": "Enum",
+                  "part_of_separate_if_statement": false,
+                  "is_else_if_flag": false
+                },
+                {
+                  "variable_name": "notify_type",
+                  "values": [
+                    "PLAYER_KICKED_NOTICE",
+                    "PLAYER_BANNED_NOTICE",
+                    "PLAYER_UNBANNED_NOTICE"
+                  ],
+                  "members": [
+                    {
+                      "struct_member_tag": "Definition",
+                      "struct_member_content": {
+                        "name": "target",
+                        "data_type": {
+                          "data_type_tag": "Guid"
+                        },
+                        "constant_value": null,
+                        "used_as_size_in": null,
+                        "size_of_fields_before_size": null,
+                        "used_in_if": false,
+                        "tags": {}
+                      }
+                    },
+                    {
+                      "struct_member_tag": "Definition",
+                      "struct_member_content": {
+                        "name": "source",
+                        "data_type": {
+                          "data_type_tag": "Guid"
+                        },
+                        "constant_value": null,
+                        "used_as_size_in": null,
+                        "size_of_fields_before_size": null,
+                        "used_in_if": false,
+                        "tags": {}
+                      }
+                    }
+                  ],
+                  "else_if_statements": [],
+                  "original_type": {
+                    "data_type_tag": "Enum",
+                    "type_name": "ChatNotify",
+                    "integer_type": "U8",
+                    "tags": {
+                      "version": {
+                        "version_type_tag": "world",
+                        "version_type": {
+                          "world_version_tag": "specific",
+                          "versions": [
+                            {
+                              "major": 1,
+                              "minor": 12,
+                              "patch": null,
+                              "build": null
+                            }
+                          ]
+                        }
+                      }
+                    },
+                    "upcast": false
+                  },
+                  "definer_type": "Enum",
+                  "part_of_separate_if_statement": false,
+                  "is_else_if_flag": false
+                }
+              ],
+              "original_type": {
+                "data_type_tag": "Enum",
+                "type_name": "ChatNotify",
+                "integer_type": "U8",
+                "tags": {
+                  "version": {
+                    "version_type_tag": "world",
+                    "version_type": {
+                      "world_version_tag": "specific",
+                      "versions": [
+                        {
+                          "major": 1,
+                          "minor": 12,
+                          "patch": null,
+                          "build": null
+                        }
+                      ]
+                    }
+                  }
+                },
+                "upcast": false
+              },
+              "definer_type": "Enum",
+              "part_of_separate_if_statement": false,
+              "is_else_if_flag": false
             }
           }
         ],
@@ -320915,7 +321379,7 @@
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/chat/smsg_channel_notify.wowm",
           "start_position": 69,
-          "end_position": 74
+          "end_position": 110
         },
         "only_has_io_error": false,
         "has_manual_size_field": false,
@@ -320923,6 +321387,181 @@
         "prepared_objects": [
           {
             "name": "notify_type",
+            "enumerators": {
+              "ANNOUNCEMENTS_OFF_NOTICE": [
+                {
+                  "name": "player",
+                  "is_elseif_flag": false,
+                  "enum_part_of_separate_statements": false
+                }
+              ],
+              "ANNOUNCEMENTS_ON_NOTICE": [
+                {
+                  "name": "player",
+                  "is_elseif_flag": false,
+                  "enum_part_of_separate_statements": false
+                }
+              ],
+              "CHANNEL_OWNER_NOTICE": [
+                {
+                  "name": "owner_name",
+                  "is_elseif_flag": false,
+                  "enum_part_of_separate_statements": false
+                }
+              ],
+              "INVITE_NOTICE": [
+                {
+                  "name": "player",
+                  "is_elseif_flag": false,
+                  "enum_part_of_separate_statements": false
+                }
+              ],
+              "JOINED_NOTICE": [
+                {
+                  "name": "player",
+                  "is_elseif_flag": false,
+                  "enum_part_of_separate_statements": false
+                }
+              ],
+              "LEFT_NOTICE": [
+                {
+                  "name": "player",
+                  "is_elseif_flag": false,
+                  "enum_part_of_separate_statements": false
+                }
+              ],
+              "MODERATION_OFF_NOTICE": [
+                {
+                  "name": "player",
+                  "is_elseif_flag": false,
+                  "enum_part_of_separate_statements": false
+                }
+              ],
+              "MODERATION_ON_NOTICE": [
+                {
+                  "name": "player",
+                  "is_elseif_flag": false,
+                  "enum_part_of_separate_statements": false
+                }
+              ],
+              "MODE_CHANGE_NOTICE": [
+                {
+                  "name": "changed_player",
+                  "is_elseif_flag": false,
+                  "enum_part_of_separate_statements": false
+                },
+                {
+                  "name": "new_flags",
+                  "is_elseif_flag": false,
+                  "enum_part_of_separate_statements": false,
+                  "definer_type": "Flag"
+                },
+                {
+                  "name": "old_flags",
+                  "is_elseif_flag": false,
+                  "enum_part_of_separate_statements": false,
+                  "definer_type": "Flag"
+                }
+              ],
+              "OWNER_CHANGED_NOTICE": [
+                {
+                  "name": "player",
+                  "is_elseif_flag": false,
+                  "enum_part_of_separate_statements": false
+                }
+              ],
+              "PASSWORD_CHANGED_NOTICE": [
+                {
+                  "name": "player",
+                  "is_elseif_flag": false,
+                  "enum_part_of_separate_statements": false
+                }
+              ],
+              "PLAYER_ALREADY_MEMBER_NOTICE": [
+                {
+                  "name": "player",
+                  "is_elseif_flag": false,
+                  "enum_part_of_separate_statements": false
+                }
+              ],
+              "PLAYER_BANNED_NOTICE": [
+                {
+                  "name": "source",
+                  "is_elseif_flag": false,
+                  "enum_part_of_separate_statements": false
+                },
+                {
+                  "name": "target",
+                  "is_elseif_flag": false,
+                  "enum_part_of_separate_statements": false
+                }
+              ],
+              "PLAYER_INVITED_NOTICE": [
+                {
+                  "name": "player_name",
+                  "is_elseif_flag": false,
+                  "enum_part_of_separate_statements": false
+                }
+              ],
+              "PLAYER_INVITE_BANNED_NOTICE": [
+                {
+                  "name": "player_name",
+                  "is_elseif_flag": false,
+                  "enum_part_of_separate_statements": false
+                }
+              ],
+              "PLAYER_KICKED_NOTICE": [
+                {
+                  "name": "source",
+                  "is_elseif_flag": false,
+                  "enum_part_of_separate_statements": false
+                },
+                {
+                  "name": "target",
+                  "is_elseif_flag": false,
+                  "enum_part_of_separate_statements": false
+                }
+              ],
+              "PLAYER_NOT_BANNED_NOTICE": [
+                {
+                  "name": "player_name",
+                  "is_elseif_flag": false,
+                  "enum_part_of_separate_statements": false
+                }
+              ],
+              "PLAYER_NOT_FOUND_NOTICE": [
+                {
+                  "name": "player_name",
+                  "is_elseif_flag": false,
+                  "enum_part_of_separate_statements": false
+                }
+              ],
+              "PLAYER_UNBANNED_NOTICE": [
+                {
+                  "name": "source",
+                  "is_elseif_flag": false,
+                  "enum_part_of_separate_statements": false
+                },
+                {
+                  "name": "target",
+                  "is_elseif_flag": false,
+                  "enum_part_of_separate_statements": false
+                }
+              ],
+              "YOU_JOINED_NOTICE": [
+                {
+                  "name": "channel_flags",
+                  "is_elseif_flag": false,
+                  "enum_part_of_separate_statements": false,
+                  "definer_type": "Flag"
+                },
+                {
+                  "name": "channel_id",
+                  "is_elseif_flag": false,
+                  "enum_part_of_separate_statements": false
+                }
+              ]
+            },
             "is_elseif_flag": false,
             "enum_part_of_separate_statements": false,
             "definer_type": "Enum"
@@ -321026,8 +321665,8 @@
         "tests": [],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/chat/smsg_channel_notify.wowm",
-          "start_position": 152,
-          "end_position": 161
+          "start_position": 188,
+          "end_position": 197
         },
         "only_has_io_error": false,
         "has_manual_size_field": false,

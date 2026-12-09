@@ -3830,8 +3830,44 @@
             }
             break;
         case SMSG_CHANNEL_NOTIFY:
-            ptvcursor_add(ptv, hf_woww_chat_notify, 1, ENC_LITTLE_ENDIAN);
+            ptvcursor_add_ret_uint(ptv, hf_woww_chat_notify, 1, ENC_LITTLE_ENDIAN, &notify_type);
             add_cstring(ptv, &hf_woww_channel_name);
+            if (notify_type == CHAT_NOTIFY_JOINED_NOTICE
+             || notify_type == CHAT_NOTIFY_LEFT_NOTICE
+             || notify_type == CHAT_NOTIFY_PASSWORD_CHANGED_NOTICE
+             || notify_type == CHAT_NOTIFY_OWNER_CHANGED_NOTICE
+             || notify_type == CHAT_NOTIFY_ANNOUNCEMENTS_ON_NOTICE
+             || notify_type == CHAT_NOTIFY_ANNOUNCEMENTS_OFF_NOTICE
+             || notify_type == CHAT_NOTIFY_MODERATION_ON_NOTICE
+             || notify_type == CHAT_NOTIFY_MODERATION_OFF_NOTICE
+             || notify_type == CHAT_NOTIFY_PLAYER_ALREADY_MEMBER_NOTICE
+             || notify_type == CHAT_NOTIFY_INVITE_NOTICE) {
+                ptvcursor_add(ptv, hf_woww_player, 8, ENC_LITTLE_ENDIAN);
+            }
+            else if (notify_type == CHAT_NOTIFY_YOU_JOINED_NOTICE) {
+                ptvcursor_add(ptv, hf_woww_channel_flags, 4, ENC_LITTLE_ENDIAN);
+                ptvcursor_add(ptv, hf_woww_channel_id, 4, ENC_LITTLE_ENDIAN);
+            }
+            else if (notify_type == CHAT_NOTIFY_PLAYER_NOT_FOUND_NOTICE
+             || notify_type == CHAT_NOTIFY_PLAYER_NOT_BANNED_NOTICE
+             || notify_type == CHAT_NOTIFY_PLAYER_INVITED_NOTICE
+             || notify_type == CHAT_NOTIFY_PLAYER_INVITE_BANNED_NOTICE) {
+                add_cstring(ptv, &hf_woww_player_name);
+            }
+            else if (notify_type == CHAT_NOTIFY_CHANNEL_OWNER_NOTICE) {
+                add_cstring(ptv, &hf_woww_owner_name);
+            }
+            else if (notify_type == CHAT_NOTIFY_MODE_CHANGE_NOTICE) {
+                ptvcursor_add(ptv, hf_woww_changed_player, 8, ENC_LITTLE_ENDIAN);
+                ptvcursor_add(ptv, hf_woww_channel_member_flags, 1, ENC_LITTLE_ENDIAN);
+                ptvcursor_add(ptv, hf_woww_channel_member_flags, 1, ENC_LITTLE_ENDIAN);
+            }
+            else if (notify_type == CHAT_NOTIFY_PLAYER_KICKED_NOTICE
+             || notify_type == CHAT_NOTIFY_PLAYER_BANNED_NOTICE
+             || notify_type == CHAT_NOTIFY_PLAYER_UNBANNED_NOTICE) {
+                ptvcursor_add(ptv, hf_woww_target, 8, ENC_LITTLE_ENDIAN);
+                ptvcursor_add(ptv, hf_woww_source, 8, ENC_LITTLE_ENDIAN);
+            }
             break;
         case SMSG_CHARACTER_LOGIN_FAILED:
             ptvcursor_add(ptv, hf_woww_world_result, 1, ENC_LITTLE_ENDIAN);

@@ -69,6 +69,42 @@ enum ChatNotify : u8 {
 smsg SMSG_CHANNEL_NOTIFY = 0x0099 {
     ChatNotify notify_type;
     CString channel_name;
+    if (notify_type == JOINED_NOTICE
+        || notify_type == LEFT_NOTICE
+        || notify_type == PASSWORD_CHANGED_NOTICE
+        || notify_type == OWNER_CHANGED_NOTICE
+        || notify_type == ANNOUNCEMENTS_ON_NOTICE
+        || notify_type == ANNOUNCEMENTS_OFF_NOTICE
+        || notify_type == MODERATION_ON_NOTICE
+        || notify_type == MODERATION_OFF_NOTICE
+        || notify_type == PLAYER_ALREADY_MEMBER_NOTICE
+        || notify_type == INVITE_NOTICE) {
+        Guid player;
+    }
+    else if (notify_type == YOU_JOINED_NOTICE) {
+        (u32)ChannelFlags channel_flags;
+        u32 channel_id;
+    }
+    else if (notify_type == PLAYER_NOT_FOUND_NOTICE
+        || notify_type == PLAYER_NOT_BANNED_NOTICE
+        || notify_type == PLAYER_INVITED_NOTICE
+        || notify_type == PLAYER_INVITE_BANNED_NOTICE) {
+        CString player_name;
+    }
+    else if (notify_type == CHANNEL_OWNER_NOTICE) {
+        CString owner_name;
+    }
+    else if (notify_type == MODE_CHANGE_NOTICE) {
+        Guid changed_player;
+        ChannelMemberFlags old_flags;
+        ChannelMemberFlags new_flags;
+    }
+    else if (notify_type == PLAYER_KICKED_NOTICE
+        || notify_type == PLAYER_BANNED_NOTICE
+        || notify_type == PLAYER_UNBANNED_NOTICE) {
+        Guid target;
+        Guid source;
+    }
 } {
     versions = "1.12";
 }

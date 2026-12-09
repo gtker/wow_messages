@@ -880,6 +880,12 @@
                 NULL, HFILL
             }
         },
+        { &hf_woww_changed_player,
+            { "Changed Player", "woww.changed.player",
+                FT_UINT64, BASE_HEX_DEC, NULL, 0,
+                NULL, HFILL
+            }
+        },
         { &hf_woww_channel,
             { "Channel", "woww.channel",
                 FT_STRINGZ, BASE_NONE, NULL, 0,
@@ -889,6 +895,12 @@
         { &hf_woww_channel_flags,
             { "Channel Flags", "woww.channel.flags",
                 FT_UINT8, BASE_HEX_DEC, NULL, 0,
+                NULL, HFILL
+            }
+        },
+        { &hf_woww_channel_id,
+            { "Channel Id", "woww.channel.id",
+                FT_UINT32, BASE_HEX_DEC, NULL, 0,
                 NULL, HFILL
             }
         },
@@ -2998,6 +3010,12 @@
                 NULL, HFILL
             }
         },
+        { &hf_woww_owner_name,
+            { "Owner Name", "woww.owner.name",
+                FT_STRINGZ, BASE_NONE, NULL, 0,
+                NULL, HFILL
+            }
+        },
         { &hf_woww_page_id,
             { "Page Id", "woww.page.id",
                 FT_UINT32, BASE_HEX_DEC, NULL, 0,
@@ -3853,6 +3871,12 @@
         { &hf_woww_sound_id,
             { "Sound Id", "woww.sound.id",
                 FT_UINT32, BASE_HEX_DEC, NULL, 0,
+                NULL, HFILL
+            }
+        },
+        { &hf_woww_source,
+            { "Source", "woww.source",
+                FT_UINT64, BASE_HEX_DEC, NULL, 0,
                 NULL, HFILL
             }
         },

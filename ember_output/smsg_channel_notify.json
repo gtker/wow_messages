@@ -10,6 +10,296 @@
     {
       "name": "channel_name",
       "type": "CString"
+    },
+    {
+      "type": "if_chain",
+      "branches": [
+        {
+          "when": {
+            "op": "eq",
+            "field": "notify_type",
+            "value": "JOINED_NOTICE"
+          },
+          "fields": [
+            {
+              "name": "player",
+              "type": "uint64"
+            }
+          ]
+        },
+        {
+          "when": {
+            "op": "eq",
+            "field": "notify_type",
+            "value": "LEFT_NOTICE"
+          },
+          "fields": [
+            {
+              "name": "player",
+              "type": "uint64"
+            }
+          ]
+        },
+        {
+          "when": {
+            "op": "eq",
+            "field": "notify_type",
+            "value": "PASSWORD_CHANGED_NOTICE"
+          },
+          "fields": [
+            {
+              "name": "player",
+              "type": "uint64"
+            }
+          ]
+        },
+        {
+          "when": {
+            "op": "eq",
+            "field": "notify_type",
+            "value": "OWNER_CHANGED_NOTICE"
+          },
+          "fields": [
+            {
+              "name": "player",
+              "type": "uint64"
+            }
+          ]
+        },
+        {
+          "when": {
+            "op": "eq",
+            "field": "notify_type",
+            "value": "ANNOUNCEMENTS_ON_NOTICE"
+          },
+          "fields": [
+            {
+              "name": "player",
+              "type": "uint64"
+            }
+          ]
+        },
+        {
+          "when": {
+            "op": "eq",
+            "field": "notify_type",
+            "value": "ANNOUNCEMENTS_OFF_NOTICE"
+          },
+          "fields": [
+            {
+              "name": "player",
+              "type": "uint64"
+            }
+          ]
+        },
+        {
+          "when": {
+            "op": "eq",
+            "field": "notify_type",
+            "value": "MODERATION_ON_NOTICE"
+          },
+          "fields": [
+            {
+              "name": "player",
+              "type": "uint64"
+            }
+          ]
+        },
+        {
+          "when": {
+            "op": "eq",
+            "field": "notify_type",
+            "value": "MODERATION_OFF_NOTICE"
+          },
+          "fields": [
+            {
+              "name": "player",
+              "type": "uint64"
+            }
+          ]
+        },
+        {
+          "when": {
+            "op": "eq",
+            "field": "notify_type",
+            "value": "PLAYER_ALREADY_MEMBER_NOTICE"
+          },
+          "fields": [
+            {
+              "name": "player",
+              "type": "uint64"
+            }
+          ]
+        },
+        {
+          "when": {
+            "op": "eq",
+            "field": "notify_type",
+            "value": "INVITE_NOTICE"
+          },
+          "fields": [
+            {
+              "name": "player",
+              "type": "uint64"
+            }
+          ]
+        },
+        {
+          "when": {
+            "op": "eq",
+            "field": "notify_type",
+            "value": "YOU_JOINED_NOTICE"
+          },
+          "fields": [
+            {
+              "name": "channel_flags",
+              "type": "ChannelFlags",
+              "as": "uint32"
+            },
+            {
+              "name": "channel_id",
+              "type": "uint32"
+            }
+          ]
+        },
+        {
+          "when": {
+            "op": "eq",
+            "field": "notify_type",
+            "value": "PLAYER_NOT_FOUND_NOTICE"
+          },
+          "fields": [
+            {
+              "name": "player_name",
+              "type": "CString"
+            }
+          ]
+        },
+        {
+          "when": {
+            "op": "eq",
+            "field": "notify_type",
+            "value": "PLAYER_NOT_BANNED_NOTICE"
+          },
+          "fields": [
+            {
+              "name": "player_name",
+              "type": "CString"
+            }
+          ]
+        },
+        {
+          "when": {
+            "op": "eq",
+            "field": "notify_type",
+            "value": "PLAYER_INVITED_NOTICE"
+          },
+          "fields": [
+            {
+              "name": "player_name",
+              "type": "CString"
+            }
+          ]
+        },
+        {
+          "when": {
+            "op": "eq",
+            "field": "notify_type",
+            "value": "PLAYER_INVITE_BANNED_NOTICE"
+          },
+          "fields": [
+            {
+              "name": "player_name",
+              "type": "CString"
+            }
+          ]
+        },
+        {
+          "when": {
+            "op": "eq",
+            "field": "notify_type",
+            "value": "CHANNEL_OWNER_NOTICE"
+          },
+          "fields": [
+            {
+              "name": "owner_name",
+              "type": "CString"
+            }
+          ]
+        },
+        {
+          "when": {
+            "op": "eq",
+            "field": "notify_type",
+            "value": "MODE_CHANGE_NOTICE"
+          },
+          "fields": [
+            {
+              "name": "changed_player",
+              "type": "uint64"
+            },
+            {
+              "name": "old_flags",
+              "type": "ChannelMemberFlags"
+            },
+            {
+              "name": "new_flags",
+              "type": "ChannelMemberFlags"
+            }
+          ]
+        },
+        {
+          "when": {
+            "op": "eq",
+            "field": "notify_type",
+            "value": "PLAYER_KICKED_NOTICE"
+          },
+          "fields": [
+            {
+              "name": "target",
+              "type": "uint64"
+            },
+            {
+              "name": "source",
+              "type": "uint64"
+            }
+          ]
+        },
+        {
+          "when": {
+            "op": "eq",
+            "field": "notify_type",
+            "value": "PLAYER_BANNED_NOTICE"
+          },
+          "fields": [
+            {
+              "name": "target",
+              "type": "uint64"
+            },
+            {
+              "name": "source",
+              "type": "uint64"
+            }
+          ]
+        },
+        {
+          "when": {
+            "op": "eq",
+            "field": "notify_type",
+            "value": "PLAYER_UNBANNED_NOTICE"
+          },
+          "fields": [
+            {
+              "name": "target",
+              "type": "uint64"
+            },
+            {
+              "name": "source",
+              "type": "uint64"
+            }
+          ]
+        }
+      ]
     }
   ]
 }

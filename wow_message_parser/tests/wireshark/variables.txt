@@ -58,6 +58,7 @@
     uint32_t miss_info = 0;
     uint32_t move_type = 0;
     uint32_t node_count = 0;
+    uint32_t notify_type = 0;
     uint32_t number_of_battlegrounds = 0;
     uint32_t opcode = 0;
     uint32_t reason = 0;
