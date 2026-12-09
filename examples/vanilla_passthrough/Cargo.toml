@@ -1,0 +1,15 @@
+[package]
+name = "vanilla_passthrough"
+version = "0.0.0"
+edition = "2021"
+publish = false
+metadata.release.release = false
+
+[dependencies]
+tokio = { version = "1.18.2", features = ["full"] }
+sha-1 = "0.10.1"
+wow_login_messages = { path = "../../wow_login_messages", features = ["tokio"] }
+wow_world_messages = { path = "../../wow_world_messages", features = ["tokio", "vanilla"] }
+
+[dependencies.wow_srp]
+version = "0.7.0"
