@@ -314683,7 +314683,7 @@
         "sizes": {
           "constant_sized": false,
           "minimum_size": 2,
-          "maximum_size": 65538
+          "maximum_size": 65546
         },
         "members": [
           {
@@ -314776,8 +314776,8 @@
         "tests": [],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/guild/smsg_guild_event.wowm",
-          "start_position": 56,
-          "end_position": 62
+          "start_position": 55,
+          "end_position": 64
         },
         "only_has_io_error": false,
         "has_manual_size_field": false,
@@ -314800,7 +314800,32 @@
             "enum_part_of_separate_statements": false
           }
         ],
-        "optional": null
+        "optional": {
+          "name": "has_guid",
+          "members": [
+            {
+              "struct_member_tag": "Definition",
+              "struct_member_content": {
+                "name": "guid",
+                "data_type": {
+                  "data_type_tag": "Guid"
+                },
+                "constant_value": null,
+                "used_as_size_in": null,
+                "size_of_fields_before_size": null,
+                "used_in_if": false,
+                "tags": {}
+              }
+            }
+          ],
+          "prepared_objects": [
+            {
+              "name": "guid",
+              "is_elseif_flag": false,
+              "enum_part_of_separate_statements": false
+            }
+          ]
+        }
       },
       {
         "name": "SMSG_GUILD_EVENT",
@@ -314811,7 +314836,7 @@
         "sizes": {
           "constant_sized": false,
           "minimum_size": 2,
-          "maximum_size": 65538
+          "maximum_size": 65546
         },
         "members": [
           {
@@ -314916,8 +314941,8 @@
         "tests": [],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/guild/smsg_guild_event.wowm",
-          "start_position": 65,
-          "end_position": 71
+          "start_position": 66,
+          "end_position": 75
         },
         "only_has_io_error": false,
         "has_manual_size_field": false,
@@ -314940,7 +314965,32 @@
             "enum_part_of_separate_statements": false
           }
         ],
-        "optional": null
+        "optional": {
+          "name": "has_guid",
+          "members": [
+            {
+              "struct_member_tag": "Definition",
+              "struct_member_content": {
+                "name": "guid",
+                "data_type": {
+                  "data_type_tag": "Guid"
+                },
+                "constant_value": null,
+                "used_as_size_in": null,
+                "size_of_fields_before_size": null,
+                "used_in_if": false,
+                "tags": {}
+              }
+            }
+          ],
+          "prepared_objects": [
+            {
+              "name": "guid",
+              "is_elseif_flag": false,
+              "enum_part_of_separate_statements": false
+            }
+          ]
+        }
       },
       {
         "name": "SMSG_GUILD_COMMAND_RESULT",

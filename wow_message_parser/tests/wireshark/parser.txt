@@ -4482,6 +4482,10 @@
             for (uint32_t i1 = 0; i1 < amount_of_events; ++i1) {
                 add_cstring(ptv, &hf_woww_event_descriptions);
             }
+            len = offset_packet_end - ptvcursor_current_offset(ptv);
+            if (len > 0) {
+                ptvcursor_add(ptv, hf_woww_guid, 8, ENC_LITTLE_ENDIAN);
+            }
             break;
         case SMSG_GUILD_INFO:
             add_cstring(ptv, &hf_woww_guild_name);

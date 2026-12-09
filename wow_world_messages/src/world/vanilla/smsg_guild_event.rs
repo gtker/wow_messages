@@ -1,25 +1,30 @@
 use std::io::{Read, Write};
 
+use crate::Guid;
 use crate::vanilla::GuildEvent;
 
-/// Auto generated from the original `wowm` in file [`wow_message_parser/wowm/world/guild/smsg_guild_event.wowm:56`](https://github.com/gtker/wow_messages/tree/main/wow_message_parser/wowm/world/guild/smsg_guild_event.wowm#L56):
+/// Auto generated from the original `wowm` in file [`wow_message_parser/wowm/world/guild/smsg_guild_event.wowm:55`](https://github.com/gtker/wow_messages/tree/main/wow_message_parser/wowm/world/guild/smsg_guild_event.wowm#L55):
 /// ```text
 /// smsg SMSG_GUILD_EVENT = 0x0092 {
 ///     GuildEvent event;
 ///     u8 amount_of_events;
 ///     CString[amount_of_events] event_descriptions;
+///     optional has_guid {
+///         Guid guid;
+///     }
 /// }
 /// ```
 #[derive(Debug, Clone, PartialEq, Eq, Hash, PartialOrd, Ord, Default)]
 pub struct SMSG_GUILD_EVENT {
     pub event: GuildEvent,
     pub event_descriptions: Vec<String>,
+    pub has_guid: Option<SMSG_GUILD_EVENT_has_guid>,
 }
 
 impl crate::private::Sealed for SMSG_GUILD_EVENT {}
 impl SMSG_GUILD_EVENT {
     fn read_inner(mut r: &mut &[u8], body_size: u32) -> Result<Self, crate::errors::ParseErrorKind> {
-        if !(2..=65538).contains(&body_size) {
+        if !(2..=65546).contains(&body_size) {
             return Err(crate::errors::ParseErrorKind::InvalidSize);
         }
 
@@ -39,9 +44,27 @@ impl SMSG_GUILD_EVENT {
             event_descriptions
         };
 
+        // optional has_guid
+        let current_size = {
+            1 // event: GuildEvent
+            + 1 // amount_of_events: u8
+            + event_descriptions.iter().fold(0, |acc, x| acc + x.len() + 1) // event_descriptions: CString[amount_of_events]
+        };
+        let has_guid = if current_size < body_size as usize {
+            // guid: Guid
+            let guid = crate::util::read_guid(&mut r)?;
+
+            Some(SMSG_GUILD_EVENT_has_guid {
+                guid,
+            })
+        } else {
+            None
+        };
+
         Ok(Self {
             event,
             event_descriptions,
+            has_guid,
         })
     }
 
@@ -71,6 +94,9 @@ impl crate::Message for SMSG_GUILD_EVENT {
             write!(s, "\"{v}\", ").unwrap();
         }
         writeln!(s, "    ];").unwrap();
+        if let Some(has_guid) = &self.has_guid {
+            writeln!(s, "    guid = {};", has_guid.guid.guid()).unwrap();
+        }
 
         writeln!(s, "}} [").unwrap();
 
@@ -90,6 +116,9 @@ impl crate::Message for SMSG_GUILD_EVENT {
                 crate::util::write_bytes(&mut s, &mut bytes, v.len() + 1, &format!("event_descriptions {i}"), "    ");
             }
             writeln!(s, "    /* event_descriptions: CString[amount_of_events] end */").unwrap();
+        }
+        if let Some(has_guid) = &self.has_guid {
+            crate::util::write_bytes(&mut s, &mut bytes, 8, "guid", "    ");
         }
 
 
@@ -117,6 +146,13 @@ impl crate::Message for SMSG_GUILD_EVENT {
             w.write_all(&[0])?;
         }
 
+        // optional has_guid
+        if let Some(v) = &self.has_guid {
+            // guid: Guid
+            w.write_all(&v.guid.guid().to_le_bytes())?;
+
+        }
+
         Ok(())
     }
 
@@ -134,6 +170,16 @@ impl SMSG_GUILD_EVENT {
         1 // event: GuildEvent
         + 1 // amount_of_events: u8
         + self.event_descriptions.iter().fold(0, |acc, x| acc + x.len() + 1) // event_descriptions: CString[amount_of_events]
+        + if let Some(has_guid) = &self.has_guid {
+            8 // guid: Guid
+        } else {
+            0
+        }
     }
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord, Default)]
+pub struct SMSG_GUILD_EVENT_has_guid {
+    pub guid: Guid,
 }
 

@@ -52,20 +52,24 @@ enum GuildEvent : u8 {
     versions = "2.4.3 3";
 }
 
-/* TODO CORRECT_LAYOUT Technically correct, but events require a specific amount of strings */
 smsg SMSG_GUILD_EVENT = 0x0092 {
     GuildEvent event;
     u8 amount_of_events;
     CString[amount_of_events] event_descriptions;
+    optional has_guid {
+        Guid guid;
+    }
 } {
     versions = "1";
 }
 
-/* TODO CORRECT_LAYOUT Technically correct, but events require a specific amount of strings */
 smsg SMSG_GUILD_EVENT = 0x0092 {
     GuildEvent event;
     u8 amount_of_events;
     CString[amount_of_events] event_descriptions;
+    optional has_guid {
+        Guid guid;
+    }
 } {
     versions = "2.4.3 3";
 }
