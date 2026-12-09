@@ -1360,6 +1360,12 @@
                 NULL, HFILL
             }
         },
+        { &hf_woww_dungeon_difficulty,
+            { "Dungeon Difficulty", "woww.dungeon.difficulty",
+                FT_UINT8, BASE_HEX_DEC, NULL, 0,
+                NULL, HFILL
+            }
+        },
         { &hf_woww_durability,
             { "Durability", "woww.durability",
                 FT_UINT32, BASE_HEX_DEC, NULL, 0,
@@ -1768,6 +1774,12 @@
                 NULL, HFILL
             }
         },
+        { &hf_woww_group_list_member_status,
+            { "Group List Member Status", "woww.group.list.member.status",
+                FT_UINT8, BASE_HEX_DEC, NULL, 0,
+                NULL, HFILL
+            }
+        },
         { &hf_woww_group_loot_setting,
             { "Group Loot Setting", "woww.group.loot.setting",
                 FT_UINT32, BASE_HEX_DEC, VALS(e_group_loot_setting_strings), 0,
@@ -2082,12 +2094,6 @@
         },
         { &hf_woww_is_frozen,
             { "Is Frozen", "woww.is.frozen",
-                FT_UINT8, BASE_HEX_DEC, NULL, 0,
-                NULL, HFILL
-            }
-        },
-        { &hf_woww_is_online,
-            { "Is Online", "woww.is.online",
                 FT_UINT8, BASE_HEX_DEC, NULL, 0,
                 NULL, HFILL
             }

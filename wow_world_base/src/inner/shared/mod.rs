@@ -266,6 +266,8 @@ pub mod channel_member_flags_vanilla_tbc_wrath;
 #[cfg(any(feature = "shared", feature = "vanilla", feature = "tbc"))]
 pub mod faction_flag_vanilla_tbc;
 #[cfg(any(feature = "shared", feature = "vanilla", feature = "tbc", feature = "wrath"))]
+pub mod group_list_member_status_vanilla_tbc_wrath;
+#[cfg(any(feature = "shared", feature = "vanilla", feature = "tbc", feature = "wrath"))]
 pub mod group_member_online_status_vanilla_tbc_wrath;
 #[cfg(any(feature = "shared", feature = "tbc", feature = "wrath"))]
 pub mod relation_type_tbc_wrath;

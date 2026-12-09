@@ -95,6 +95,7 @@ pub use wow_world_base::shared::cast_flags_vanilla_tbc::*;
 pub use wow_world_base::shared::channel_flags_vanilla_tbc_wrath::*;
 pub use wow_world_base::shared::channel_member_flags_vanilla_tbc_wrath::*;
 pub use wow_world_base::shared::faction_flag_vanilla_tbc::*;
+pub use wow_world_base::shared::group_list_member_status_vanilla_tbc_wrath::*;
 pub use wow_world_base::shared::group_member_online_status_vanilla_tbc_wrath::*;
 pub use wow_world_base::shared::spline_flag_vanilla_tbc::*;
 pub use wow_world_base::shared::update_flag_vanilla_tbc::*;

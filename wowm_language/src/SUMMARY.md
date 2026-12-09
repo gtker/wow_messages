@@ -149,6 +149,7 @@
 - [GmTicketStatusResponse](docs/gmticketstatusresponse.md)
 - [GmTicketStatus](docs/gmticketstatus.md)
 - [GmTicketType](docs/gmtickettype.md)
+- [GroupListMemberStatus](docs/grouplistmemberstatus.md)
 - [GroupLootSetting](docs/grouplootsetting.md)
 - [GroupMemberOnlineStatus](docs/groupmemberonlinestatus.md)
 - [GroupType](docs/grouptype.md)

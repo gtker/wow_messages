@@ -254,6 +254,7 @@ pub use default_channel_flags::*;
 pub(crate) mod emote_flags;
 pub use emote_flags::*;
 pub use crate::shared::faction_flag_vanilla_tbc::*;
+pub use crate::shared::group_list_member_status_vanilla_tbc_wrath::*;
 pub use crate::shared::group_member_online_status_vanilla_tbc_wrath::*;
 pub(crate) mod group_update_flags;
 pub use group_update_flags::*;

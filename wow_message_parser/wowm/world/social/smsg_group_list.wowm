@@ -5,10 +5,32 @@ enum GroupType : u8 {
     versions = "1 2";
 }
 
+flag GroupListMemberStatus : u8
+{
+    /// Lua_UnitIsConnected
+    ONLINE    = 0x01;
+    /// Lua_UnitIsPVP
+    PVP       = 0x02;
+    /// Lua_UnitIsDead
+    DEAD      = 0x04;
+    /// Lua_UnitIsGhost
+    GHOST     = 0x08;
+    /// Lua_UnitIsPVPFreeForAll
+    PVP_FFA   = 0x10;
+    /// used in calls from Lua_GetPlayerMapPosition/Lua_GetBattlefieldFlagPosition, while set they ignore the sent position
+    OFFLINE   = 0x20;
+    /// Lua_UnitIsAFK
+    AFK       = 0x40;
+    /// Lua_UnitIsDND
+    DND       = 0x80;
+} {
+    versions = "1.12 2 3";
+}
+
 struct GroupListMember {
     CString name;
     Guid guid;
-    Bool is_online;
+    GroupListMemberStatus status;
     /// mangoszero/cmangos/vmangos: own flags (groupid | (assistant?0x80:0))
     u8 flags;
 } {
@@ -27,6 +49,7 @@ smsg SMSG_GROUP_LIST = 0x007D {
         /// Zero if loot_setting is not MASTER_LOOT
         Guid master_loot;
         ItemQuality loot_threshold;
+        u8 dungeon_difficulty;
     }
 } {
     versions = "1.12";
@@ -35,7 +58,7 @@ smsg SMSG_GROUP_LIST = 0x007D {
 struct GroupListMember {
     CString name;
     Guid guid;
-    Bool is_online;
+    GroupListMemberStatus status;
     u8 group_id;
     /// mangosone: 0x2 main assist, 0x4 main tank
     u8 flags;
@@ -67,7 +90,7 @@ smsg SMSG_GROUP_LIST = 0x007D {
 struct GroupListMember {
     CString name;
     Guid guid;
-    Bool is_online;
+    GroupListMemberStatus status;
     u8 group_id;
     /// mangosone: 0x2 main assist, 0x4 main tank
     u8 flags;

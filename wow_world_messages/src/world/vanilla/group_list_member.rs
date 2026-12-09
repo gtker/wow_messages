@@ -1,13 +1,14 @@
 use std::io::{Read, Write};
 
 use crate::Guid;
+use crate::vanilla::GroupListMemberStatus;
 
-/// Auto generated from the original `wowm` in file [`wow_message_parser/wowm/world/social/smsg_group_list.wowm:8`](https://github.com/gtker/wow_messages/tree/main/wow_message_parser/wowm/world/social/smsg_group_list.wowm#L8):
+/// Auto generated from the original `wowm` in file [`wow_message_parser/wowm/world/social/smsg_group_list.wowm:30`](https://github.com/gtker/wow_messages/tree/main/wow_message_parser/wowm/world/social/smsg_group_list.wowm#L30):
 /// ```text
 /// struct GroupListMember {
 ///     CString name;
 ///     Guid guid;
-///     Bool is_online;
+///     GroupListMemberStatus status;
 ///     u8 flags;
 /// }
 /// ```
@@ -15,7 +16,7 @@ use crate::Guid;
 pub struct GroupListMember {
     pub name: String,
     pub guid: Guid,
-    pub is_online: bool,
+    pub status: GroupListMemberStatus,
     /// mangoszero/cmangos/vmangos: own flags (groupid | (assistant?0x80:0))
     pub flags: u8,
 }
@@ -32,8 +33,8 @@ impl GroupListMember {
         // guid: Guid
         w.write_all(&self.guid.guid().to_le_bytes())?;
 
-        // is_online: Bool
-        w.write_all(u8::from(self.is_online).to_le_bytes().as_slice())?;
+        // status: GroupListMemberStatus
+        w.write_all(&(self.status.as_int().to_le_bytes()))?;
 
         // flags: u8
         w.write_all(&self.flags.to_le_bytes())?;
@@ -53,8 +54,8 @@ impl GroupListMember {
         // guid: Guid
         let guid = crate::util::read_guid(&mut r)?;
 
-        // is_online: Bool
-        let is_online = crate::util::read_bool_u8(&mut r)?;
+        // status: GroupListMemberStatus
+        let status = GroupListMemberStatus::new(crate::util::read_u8_le(&mut r)?);
 
         // flags: u8
         let flags = crate::util::read_u8_le(&mut r)?;
@@ -62,7 +63,7 @@ impl GroupListMember {
         Ok(Self {
             name,
             guid,
-            is_online,
+            status,
             flags,
         })
     }
@@ -73,7 +74,7 @@ impl GroupListMember {
     pub(crate) fn size(&self) -> usize {
         self.name.len() + 1 // name: CString
         + 8 // guid: Guid
-        + 1 // is_online: Bool
+        + 1 // status: GroupListMemberStatus
         + 1 // flags: u8
     }
 }

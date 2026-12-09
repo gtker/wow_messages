@@ -41362,6 +41362,132 @@
         }
       },
       {
+        "name": "GroupListMemberStatus",
+        "definer_type": "Flag",
+        "enumerators": [
+          {
+            "name": "ONLINE",
+            "value": {
+              "value": "1",
+              "original_string": "0x01"
+            },
+            "tags": {
+              "comment": "Lua_UnitIsConnected"
+            }
+          },
+          {
+            "name": "PVP",
+            "value": {
+              "value": "2",
+              "original_string": "0x02"
+            },
+            "tags": {
+              "comment": "Lua_UnitIsPVP"
+            }
+          },
+          {
+            "name": "DEAD",
+            "value": {
+              "value": "4",
+              "original_string": "0x04"
+            },
+            "tags": {
+              "comment": "Lua_UnitIsDead"
+            }
+          },
+          {
+            "name": "GHOST",
+            "value": {
+              "value": "8",
+              "original_string": "0x08"
+            },
+            "tags": {
+              "comment": "Lua_UnitIsGhost"
+            }
+          },
+          {
+            "name": "PVP_FFA",
+            "value": {
+              "value": "16",
+              "original_string": "0x10"
+            },
+            "tags": {
+              "comment": "Lua_UnitIsPVPFreeForAll"
+            }
+          },
+          {
+            "name": "OFFLINE",
+            "value": {
+              "value": "32",
+              "original_string": "0x20"
+            },
+            "tags": {
+              "comment": "used in calls from Lua_GetPlayerMapPosition/Lua_GetBattlefieldFlagPosition, while set they ignore the sent position"
+            }
+          },
+          {
+            "name": "AFK",
+            "value": {
+              "value": "64",
+              "original_string": "0x40"
+            },
+            "tags": {
+              "comment": "Lua_UnitIsAFK"
+            }
+          },
+          {
+            "name": "DND",
+            "value": {
+              "value": "128",
+              "original_string": "0x80"
+            },
+            "tags": {
+              "comment": "Lua_UnitIsDND"
+            }
+          }
+        ],
+        "integer_type": "U8",
+        "tags": {
+          "version": {
+            "version_type_tag": "world",
+            "version_type": {
+              "world_version_tag": "specific",
+              "versions": [
+                {
+                  "major": 1,
+                  "minor": 12,
+                  "patch": null,
+                  "build": null
+                },
+                {
+                  "major": 2,
+                  "minor": null,
+                  "patch": null,
+                  "build": null
+                },
+                {
+                  "major": 3,
+                  "minor": null,
+                  "patch": null,
+                  "build": null
+                }
+              ]
+            }
+          }
+        },
+        "objects_used_in": [
+          {
+            "object_name": "GroupListMember",
+            "definer_usage": "RegularUse"
+          }
+        ],
+        "file_info": {
+          "file_name": "wow_message_parser/wowm/world/social/smsg_group_list.wowm",
+          "start_position": 8,
+          "end_position": 28
+        }
+      },
+      {
         "name": "GroupMemberOnlineStatus",
         "definer_type": "Flag",
         "enumerators": [
@@ -165131,8 +165257,8 @@
         ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/social/smsg_group_list.wowm",
-          "start_position": 79,
-          "end_position": 86
+          "start_position": 102,
+          "end_position": 109
         }
       },
       {
@@ -218063,10 +218189,40 @@
           {
             "struct_member_tag": "Definition",
             "struct_member_content": {
-              "name": "is_online",
+              "name": "status",
               "data_type": {
-                "data_type_tag": "Bool",
-                "integer_type": "U8"
+                "data_type_tag": "Flag",
+                "type_name": "GroupListMemberStatus",
+                "integer_type": "U8",
+                "tags": {
+                  "version": {
+                    "version_type_tag": "world",
+                    "version_type": {
+                      "world_version_tag": "specific",
+                      "versions": [
+                        {
+                          "major": 1,
+                          "minor": 12,
+                          "patch": null,
+                          "build": null
+                        },
+                        {
+                          "major": 2,
+                          "minor": null,
+                          "patch": null,
+                          "build": null
+                        },
+                        {
+                          "major": 3,
+                          "minor": null,
+                          "patch": null,
+                          "build": null
+                        }
+                      ]
+                    }
+                  }
+                },
+                "upcast": false
               },
               "constant_value": null,
               "used_as_size_in": null,
@@ -218112,8 +218268,8 @@
         "tests": [],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/social/smsg_group_list.wowm",
-          "start_position": 8,
-          "end_position": 16
+          "start_position": 30,
+          "end_position": 38
         },
         "only_has_io_error": false,
         "has_manual_size_field": false,
@@ -218130,9 +218286,10 @@
             "enum_part_of_separate_statements": false
           },
           {
-            "name": "is_online",
+            "name": "status",
             "is_elseif_flag": false,
-            "enum_part_of_separate_statements": false
+            "enum_part_of_separate_statements": false,
+            "definer_type": "Flag"
           },
           {
             "name": "flags",
@@ -218184,10 +218341,40 @@
           {
             "struct_member_tag": "Definition",
             "struct_member_content": {
-              "name": "is_online",
+              "name": "status",
               "data_type": {
-                "data_type_tag": "Bool",
-                "integer_type": "U8"
+                "data_type_tag": "Flag",
+                "type_name": "GroupListMemberStatus",
+                "integer_type": "U8",
+                "tags": {
+                  "version": {
+                    "version_type_tag": "world",
+                    "version_type": {
+                      "world_version_tag": "specific",
+                      "versions": [
+                        {
+                          "major": 1,
+                          "minor": 12,
+                          "patch": null,
+                          "build": null
+                        },
+                        {
+                          "major": 2,
+                          "minor": null,
+                          "patch": null,
+                          "build": null
+                        },
+                        {
+                          "major": 3,
+                          "minor": null,
+                          "patch": null,
+                          "build": null
+                        }
+                      ]
+                    }
+                  }
+                },
+                "upcast": false
               },
               "constant_value": null,
               "used_as_size_in": null,
@@ -218248,8 +218435,8 @@
         "tests": [],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/social/smsg_group_list.wowm",
-          "start_position": 35,
-          "end_position": 44
+          "start_position": 58,
+          "end_position": 67
         },
         "only_has_io_error": false,
         "has_manual_size_field": false,
@@ -218266,9 +218453,10 @@
             "enum_part_of_separate_statements": false
           },
           {
-            "name": "is_online",
+            "name": "status",
             "is_elseif_flag": false,
-            "enum_part_of_separate_statements": false
+            "enum_part_of_separate_statements": false,
+            "definer_type": "Flag"
           },
           {
             "name": "group_id",
@@ -218325,10 +218513,40 @@
           {
             "struct_member_tag": "Definition",
             "struct_member_content": {
-              "name": "is_online",
+              "name": "status",
               "data_type": {
-                "data_type_tag": "Bool",
-                "integer_type": "U8"
+                "data_type_tag": "Flag",
+                "type_name": "GroupListMemberStatus",
+                "integer_type": "U8",
+                "tags": {
+                  "version": {
+                    "version_type_tag": "world",
+                    "version_type": {
+                      "world_version_tag": "specific",
+                      "versions": [
+                        {
+                          "major": 1,
+                          "minor": 12,
+                          "patch": null,
+                          "build": null
+                        },
+                        {
+                          "major": 2,
+                          "minor": null,
+                          "patch": null,
+                          "build": null
+                        },
+                        {
+                          "major": 3,
+                          "minor": null,
+                          "patch": null,
+                          "build": null
+                        }
+                      ]
+                    }
+                  }
+                },
+                "upcast": false
               },
               "constant_value": null,
               "used_as_size_in": null,
@@ -218404,8 +218622,8 @@
         "tests": [],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/social/smsg_group_list.wowm",
-          "start_position": 67,
-          "end_position": 77
+          "start_position": 90,
+          "end_position": 100
         },
         "only_has_io_error": false,
         "has_manual_size_field": false,
@@ -218422,9 +218640,10 @@
             "enum_part_of_separate_statements": false
           },
           {
-            "name": "is_online",
+            "name": "status",
             "is_elseif_flag": false,
-            "enum_part_of_separate_statements": false
+            "enum_part_of_separate_statements": false,
+            "definer_type": "Flag"
           },
           {
             "name": "group_id",
@@ -304922,10 +305141,40 @@
                       {
                         "struct_member_tag": "Definition",
                         "struct_member_content": {
-                          "name": "is_online",
+                          "name": "status",
                           "data_type": {
-                            "data_type_tag": "Bool",
-                            "integer_type": "U8"
+                            "data_type_tag": "Flag",
+                            "type_name": "GroupListMemberStatus",
+                            "integer_type": "U8",
+                            "tags": {
+                              "version": {
+                                "version_type_tag": "world",
+                                "version_type": {
+                                  "world_version_tag": "specific",
+                                  "versions": [
+                                    {
+                                      "major": 1,
+                                      "minor": 12,
+                                      "patch": null,
+                                      "build": null
+                                    },
+                                    {
+                                      "major": 2,
+                                      "minor": null,
+                                      "patch": null,
+                                      "build": null
+                                    },
+                                    {
+                                      "major": 3,
+                                      "minor": null,
+                                      "patch": null,
+                                      "build": null
+                                    }
+                                  ]
+                                }
+                              }
+                            },
+                            "upcast": false
                           },
                           "constant_value": null,
                           "used_as_size_in": null,
@@ -304971,8 +305220,8 @@
                     "tests": [],
                     "file_info": {
                       "file_name": "wow_message_parser/wowm/world/social/smsg_group_list.wowm",
-                      "start_position": 8,
-                      "end_position": 16
+                      "start_position": 30,
+                      "end_position": 38
                     },
                     "only_has_io_error": false,
                     "has_manual_size_field": false,
@@ -304989,9 +305238,10 @@
                         "enum_part_of_separate_statements": false
                       },
                       {
-                        "name": "is_online",
+                        "name": "status",
                         "is_elseif_flag": false,
-                        "enum_part_of_separate_statements": false
+                        "enum_part_of_separate_statements": false,
+                        "definer_type": "Flag"
                       },
                       {
                         "name": "flags",
@@ -305049,8 +305299,8 @@
         "tests": [],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/social/smsg_group_list.wowm",
-          "start_position": 18,
-          "end_position": 33
+          "start_position": 40,
+          "end_position": 56
         },
         "only_has_io_error": false,
         "has_manual_size_field": false,
@@ -305185,6 +305435,21 @@
                 "used_in_if": false,
                 "tags": {}
               }
+            },
+            {
+              "struct_member_tag": "Definition",
+              "struct_member_content": {
+                "name": "dungeon_difficulty",
+                "data_type": {
+                  "data_type_tag": "Integer",
+                  "integer_type": "U8"
+                },
+                "constant_value": null,
+                "used_as_size_in": null,
+                "size_of_fields_before_size": null,
+                "used_in_if": false,
+                "tags": {}
+              }
             }
           ],
           "prepared_objects": [
@@ -305204,6 +305469,11 @@
               "is_elseif_flag": false,
               "enum_part_of_separate_statements": false,
               "definer_type": "Enum"
+            },
+            {
+              "name": "dungeon_difficulty",
+              "is_elseif_flag": false,
+              "enum_part_of_separate_statements": false
             }
           ]
         }
@@ -305385,10 +305655,40 @@
                       {
                         "struct_member_tag": "Definition",
                         "struct_member_content": {
-                          "name": "is_online",
+                          "name": "status",
                           "data_type": {
-                            "data_type_tag": "Bool",
-                            "integer_type": "U8"
+                            "data_type_tag": "Flag",
+                            "type_name": "GroupListMemberStatus",
+                            "integer_type": "U8",
+                            "tags": {
+                              "version": {
+                                "version_type_tag": "world",
+                                "version_type": {
+                                  "world_version_tag": "specific",
+                                  "versions": [
+                                    {
+                                      "major": 1,
+                                      "minor": 12,
+                                      "patch": null,
+                                      "build": null
+                                    },
+                                    {
+                                      "major": 2,
+                                      "minor": null,
+                                      "patch": null,
+                                      "build": null
+                                    },
+                                    {
+                                      "major": 3,
+                                      "minor": null,
+                                      "patch": null,
+                                      "build": null
+                                    }
+                                  ]
+                                }
+                              }
+                            },
+                            "upcast": false
                           },
                           "constant_value": null,
                           "used_as_size_in": null,
@@ -305449,8 +305749,8 @@
                     "tests": [],
                     "file_info": {
                       "file_name": "wow_message_parser/wowm/world/social/smsg_group_list.wowm",
-                      "start_position": 35,
-                      "end_position": 44
+                      "start_position": 58,
+                      "end_position": 67
                     },
                     "only_has_io_error": false,
                     "has_manual_size_field": false,
@@ -305467,9 +305767,10 @@
                         "enum_part_of_separate_statements": false
                       },
                       {
-                        "name": "is_online",
+                        "name": "status",
                         "is_elseif_flag": false,
-                        "enum_part_of_separate_statements": false
+                        "enum_part_of_separate_statements": false,
+                        "definer_type": "Flag"
                       },
                       {
                         "name": "group_id",
@@ -305532,8 +305833,8 @@
         "tests": [],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/social/smsg_group_list.wowm",
-          "start_position": 46,
-          "end_position": 65
+          "start_position": 69,
+          "end_position": 88
         },
         "only_has_io_error": false,
         "has_manual_size_field": false,
@@ -305921,10 +306222,40 @@
                       {
                         "struct_member_tag": "Definition",
                         "struct_member_content": {
-                          "name": "is_online",
+                          "name": "status",
                           "data_type": {
-                            "data_type_tag": "Bool",
-                            "integer_type": "U8"
+                            "data_type_tag": "Flag",
+                            "type_name": "GroupListMemberStatus",
+                            "integer_type": "U8",
+                            "tags": {
+                              "version": {
+                                "version_type_tag": "world",
+                                "version_type": {
+                                  "world_version_tag": "specific",
+                                  "versions": [
+                                    {
+                                      "major": 1,
+                                      "minor": 12,
+                                      "patch": null,
+                                      "build": null
+                                    },
+                                    {
+                                      "major": 2,
+                                      "minor": null,
+                                      "patch": null,
+                                      "build": null
+                                    },
+                                    {
+                                      "major": 3,
+                                      "minor": null,
+                                      "patch": null,
+                                      "build": null
+                                    }
+                                  ]
+                                }
+                              }
+                            },
+                            "upcast": false
                           },
                           "constant_value": null,
                           "used_as_size_in": null,
@@ -306000,8 +306331,8 @@
                     "tests": [],
                     "file_info": {
                       "file_name": "wow_message_parser/wowm/world/social/smsg_group_list.wowm",
-                      "start_position": 67,
-                      "end_position": 77
+                      "start_position": 90,
+                      "end_position": 100
                     },
                     "only_has_io_error": false,
                     "has_manual_size_field": false,
@@ -306018,9 +306349,10 @@
                         "enum_part_of_separate_statements": false
                       },
                       {
-                        "name": "is_online",
+                        "name": "status",
                         "is_elseif_flag": false,
-                        "enum_part_of_separate_statements": false
+                        "enum_part_of_separate_statements": false,
+                        "definer_type": "Flag"
                       },
                       {
                         "name": "group_id",
@@ -306088,8 +306420,8 @@
         "tests": [],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/social/smsg_group_list.wowm",
-          "start_position": 88,
-          "end_position": 111
+          "start_position": 111,
+          "end_position": 134
         },
         "only_has_io_error": false,
         "has_manual_size_field": false,

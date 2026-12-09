@@ -2,10 +2,11 @@ use std::io::{Read, Write};
 
 use crate::Guid;
 use crate::tbc::{
-    DungeonDifficulty, GroupListMember, GroupLootSetting, GroupType, ItemQuality,
+    DungeonDifficulty, GroupListMember, GroupListMemberStatus, GroupLootSetting, 
+    GroupType, ItemQuality,
 };
 
-/// Auto generated from the original `wowm` in file [`wow_message_parser/wowm/world/social/smsg_group_list.wowm:46`](https://github.com/gtker/wow_messages/tree/main/wow_message_parser/wowm/world/social/smsg_group_list.wowm#L46):
+/// Auto generated from the original `wowm` in file [`wow_message_parser/wowm/world/social/smsg_group_list.wowm:69`](https://github.com/gtker/wow_messages/tree/main/wow_message_parser/wowm/world/social/smsg_group_list.wowm#L69):
 /// ```text
 /// smsg SMSG_GROUP_LIST = 0x007D {
 ///     GroupType group_type;
@@ -157,7 +158,7 @@ impl crate::Message for SMSG_GROUP_LIST {
             // Members
             writeln!(s, "            name = \"{}\";", v.name).unwrap();
             writeln!(s, "            guid = {};", v.guid.guid()).unwrap();
-            writeln!(s, "            is_online = {};", if v.is_online { "TRUE" } else { "FALSE" }).unwrap();
+            writeln!(s, "            status = {};", v.status.as_test_case_value()).unwrap();
             writeln!(s, "            group_id = {};", v.group_id).unwrap();
             writeln!(s, "            flags = {};", v.flags).unwrap();
 
@@ -194,7 +195,7 @@ impl crate::Message for SMSG_GROUP_LIST {
                 writeln!(s, "    /* members: GroupListMember[amount_of_members] {i} start */").unwrap();
                 crate::util::write_bytes(&mut s, &mut bytes, v.name.len() + 1, "name", "        ");
                 crate::util::write_bytes(&mut s, &mut bytes, 8, "guid", "        ");
-                crate::util::write_bytes(&mut s, &mut bytes, 1, "is_online", "        ");
+                crate::util::write_bytes(&mut s, &mut bytes, 1, "status", "        ");
                 crate::util::write_bytes(&mut s, &mut bytes, 1, "group_id", "        ");
                 crate::util::write_bytes(&mut s, &mut bytes, 1, "flags", "        ");
                 writeln!(s, "    /* members: GroupListMember[amount_of_members] {i} end */").unwrap();

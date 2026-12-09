@@ -3608,14 +3608,28 @@
           "type": "uint64"
         },
         {
-          "name": "is_online",
-          "type": "Bool"
+          "name": "status",
+          "type": "GroupListMemberStatus"
         },
         {
           "name": "flags",
           "type": "uint8"
         }
       ]
+    },
+    "GroupListMemberStatus": {
+      "kind": "flags",
+      "underlying": "uint8",
+      "values": {
+        "AFK": 64,
+        "DEAD": 4,
+        "DND": 128,
+        "GHOST": 8,
+        "OFFLINE": 32,
+        "ONLINE": 1,
+        "PVP": 2,
+        "PVP_FFA": 16
+      }
     },
     "GroupLootSetting": {
       "kind": "enum",

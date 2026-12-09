@@ -205,6 +205,7 @@ pub use crate::shared::cast_flags_vanilla_tbc::*;
 pub use crate::shared::channel_flags_vanilla_tbc_wrath::*;
 pub use crate::shared::channel_member_flags_vanilla_tbc_wrath::*;
 pub use crate::shared::faction_flag_vanilla_tbc::*;
+pub use crate::shared::group_list_member_status_vanilla_tbc_wrath::*;
 pub use crate::shared::group_member_online_status_vanilla_tbc_wrath::*;
 pub(crate) mod group_update_flags;
 pub use group_update_flags::*;

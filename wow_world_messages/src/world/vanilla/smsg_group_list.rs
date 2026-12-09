@@ -2,10 +2,10 @@ use std::io::{Read, Write};
 
 use crate::Guid;
 use crate::vanilla::{
-    GroupListMember, GroupLootSetting, GroupType, ItemQuality,
+    GroupListMember, GroupListMemberStatus, GroupLootSetting, GroupType, ItemQuality,
 };
 
-/// Auto generated from the original `wowm` in file [`wow_message_parser/wowm/world/social/smsg_group_list.wowm:18`](https://github.com/gtker/wow_messages/tree/main/wow_message_parser/wowm/world/social/smsg_group_list.wowm#L18):
+/// Auto generated from the original `wowm` in file [`wow_message_parser/wowm/world/social/smsg_group_list.wowm:40`](https://github.com/gtker/wow_messages/tree/main/wow_message_parser/wowm/world/social/smsg_group_list.wowm#L40):
 /// ```text
 /// smsg SMSG_GROUP_LIST = 0x007D {
 ///     GroupType group_type;
@@ -17,6 +17,7 @@ use crate::vanilla::{
 ///         GroupLootSetting loot_setting;
 ///         Guid master_loot;
 ///         ItemQuality loot_threshold;
+///         u8 dungeon_difficulty;
 ///     }
 /// }
 /// ```
@@ -82,10 +83,14 @@ impl SMSG_GROUP_LIST {
             // loot_threshold: ItemQuality
             let loot_threshold = crate::util::read_u8_le(&mut r)?.try_into()?;
 
+            // dungeon_difficulty: u8
+            let dungeon_difficulty = crate::util::read_u8_le(&mut r)?;
+
             Some(SMSG_GROUP_LIST_group_not_empty {
                 loot_setting,
                 master_loot,
                 loot_threshold,
+                dungeon_difficulty,
             })
         } else {
             None
@@ -128,7 +133,7 @@ impl crate::Message for SMSG_GROUP_LIST {
             // Members
             writeln!(s, "            name = \"{}\";", v.name).unwrap();
             writeln!(s, "            guid = {};", v.guid.guid()).unwrap();
-            writeln!(s, "            is_online = {};", if v.is_online { "TRUE" } else { "FALSE" }).unwrap();
+            writeln!(s, "            status = {};", v.status.as_test_case_value()).unwrap();
             writeln!(s, "            flags = {};", v.flags).unwrap();
 
             writeln!(s, "        }},").unwrap();
@@ -139,6 +144,7 @@ impl crate::Message for SMSG_GROUP_LIST {
             writeln!(s, "    loot_setting = {};", group_not_empty.loot_setting.as_test_case_value()).unwrap();
             writeln!(s, "    master_loot = {};", group_not_empty.master_loot.guid()).unwrap();
             writeln!(s, "    loot_threshold = {};", group_not_empty.loot_threshold.as_test_case_value()).unwrap();
+            writeln!(s, "    dungeon_difficulty = {};", group_not_empty.dungeon_difficulty).unwrap();
         }
 
         writeln!(s, "}} [").unwrap();
@@ -160,7 +166,7 @@ impl crate::Message for SMSG_GROUP_LIST {
                 writeln!(s, "    /* members: GroupListMember[amount_of_members] {i} start */").unwrap();
                 crate::util::write_bytes(&mut s, &mut bytes, v.name.len() + 1, "name", "        ");
                 crate::util::write_bytes(&mut s, &mut bytes, 8, "guid", "        ");
-                crate::util::write_bytes(&mut s, &mut bytes, 1, "is_online", "        ");
+                crate::util::write_bytes(&mut s, &mut bytes, 1, "status", "        ");
                 crate::util::write_bytes(&mut s, &mut bytes, 1, "flags", "        ");
                 writeln!(s, "    /* members: GroupListMember[amount_of_members] {i} end */").unwrap();
             }
@@ -171,6 +177,7 @@ impl crate::Message for SMSG_GROUP_LIST {
             crate::util::write_bytes(&mut s, &mut bytes, 1, "loot_setting", "    ");
             crate::util::write_bytes(&mut s, &mut bytes, 8, "master_loot", "    ");
             crate::util::write_bytes(&mut s, &mut bytes, 1, "loot_threshold", "    ");
+            crate::util::write_bytes(&mut s, &mut bytes, 1, "dungeon_difficulty", "    ");
         }
 
 
@@ -214,6 +221,9 @@ impl crate::Message for SMSG_GROUP_LIST {
             // loot_threshold: ItemQuality
             w.write_all(&(v.loot_threshold.as_int().to_le_bytes()))?;
 
+            // dungeon_difficulty: u8
+            w.write_all(&v.dungeon_difficulty.to_le_bytes())?;
+
         }
 
         Ok(())
@@ -239,6 +249,7 @@ impl SMSG_GROUP_LIST {
             1 // loot_setting: GroupLootSetting
             + 8 // master_loot: Guid
             + 1 // loot_threshold: ItemQuality
+            + 1 // dungeon_difficulty: u8
         } else {
             0
         }
@@ -250,5 +261,6 @@ pub struct SMSG_GROUP_LIST_group_not_empty {
     pub loot_setting: GroupLootSetting,
     pub master_loot: Guid,
     pub loot_threshold: ItemQuality,
+    pub dungeon_difficulty: u8,
 }
 

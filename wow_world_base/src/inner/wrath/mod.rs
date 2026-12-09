@@ -267,6 +267,7 @@ pub(crate) mod faction_flag;
 pub use faction_flag::*;
 pub(crate) mod gameobject_cast_flags;
 pub use gameobject_cast_flags::*;
+pub use crate::shared::group_list_member_status_vanilla_tbc_wrath::*;
 pub use crate::shared::group_member_online_status_vanilla_tbc_wrath::*;
 pub(crate) mod group_update_flags;
 pub use group_update_flags::*;
