@@ -8353,7 +8353,6 @@ impl ServerOpcodeMessage {
             Self::SMSG_PET_MODE(c) => crate::Message::to_test_case_string(c.as_ref()),
             Self::SMSG_GOSSIP_MESSAGE(c) => crate::Message::to_test_case_string(c.as_ref()),
             Self::SMSG_GOSSIP_COMPLETE => crate::Message::to_test_case_string(&SMSG_GOSSIP_COMPLETE{}),
-            Self::SMSG_NPC_TEXT_UPDATE(c) => crate::Message::to_test_case_string(c.as_ref()),
             Self::SMSG_QUESTGIVER_STATUS(c) => crate::Message::to_test_case_string(c.as_ref()),
             Self::SMSG_QUESTGIVER_QUEST_LIST(c) => crate::Message::to_test_case_string(c.as_ref()),
             Self::SMSG_QUESTGIVER_QUEST_DETAILS(c) => crate::Message::to_test_case_string(c.as_ref()),

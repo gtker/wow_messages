@@ -241046,17 +241046,23 @@
           {
             "struct_member_tag": "Definition",
             "struct_member_content": {
-              "name": "texts",
+              "name": "male_text",
               "data_type": {
-                "data_type_tag": "Array",
-                "inner_type": {
-                  "array_type_tag": "CString"
-                },
-                "size": {
-                  "array_size_tag": "Fixed",
-                  "size": "2"
-                },
-                "compressed": false
+                "data_type_tag": "CString"
+              },
+              "constant_value": null,
+              "used_as_size_in": null,
+              "size_of_fields_before_size": null,
+              "used_in_if": false,
+              "tags": {}
+            }
+          },
+          {
+            "struct_member_tag": "Definition",
+            "struct_member_content": {
+              "name": "female_text",
+              "data_type": {
+                "data_type_tag": "CString"
               },
               "constant_value": null,
               "used_as_size_in": null,
@@ -241234,7 +241240,7 @@
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/gossip/smsg_npc_text_update.wowm",
           "start_position": 1,
-          "end_position": 8
+          "end_position": 9
         },
         "only_has_io_error": false,
         "has_manual_size_field": false,
@@ -241246,7 +241252,12 @@
             "enum_part_of_separate_statements": false
           },
           {
-            "name": "texts",
+            "name": "male_text",
+            "is_elseif_flag": false,
+            "enum_part_of_separate_statements": false
+          },
+          {
+            "name": "female_text",
             "is_elseif_flag": false,
             "enum_part_of_separate_statements": false
           },
@@ -241292,17 +241303,23 @@
           {
             "struct_member_tag": "Definition",
             "struct_member_content": {
-              "name": "texts",
+              "name": "male_text",
               "data_type": {
-                "data_type_tag": "Array",
-                "inner_type": {
-                  "array_type_tag": "CString"
-                },
-                "size": {
-                  "array_size_tag": "Fixed",
-                  "size": "2"
-                },
-                "compressed": false
+                "data_type_tag": "CString"
+              },
+              "constant_value": null,
+              "used_as_size_in": null,
+              "size_of_fields_before_size": null,
+              "used_in_if": false,
+              "tags": {}
+            }
+          },
+          {
+            "struct_member_tag": "Definition",
+            "struct_member_content": {
+              "name": "female_text",
+              "data_type": {
+                "data_type_tag": "CString"
               },
               "constant_value": null,
               "used_as_size_in": null,
@@ -241486,7 +241503,7 @@
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/gossip/smsg_npc_text_update.wowm",
           "start_position": 1,
-          "end_position": 8
+          "end_position": 9
         },
         "only_has_io_error": false,
         "has_manual_size_field": false,
@@ -241498,7 +241515,12 @@
             "enum_part_of_separate_statements": false
           },
           {
-            "name": "texts",
+            "name": "male_text",
+            "is_elseif_flag": false,
+            "enum_part_of_separate_statements": false
+          },
+          {
+            "name": "female_text",
             "is_elseif_flag": false,
             "enum_part_of_separate_statements": false
           },
@@ -241544,17 +241566,23 @@
           {
             "struct_member_tag": "Definition",
             "struct_member_content": {
-              "name": "texts",
+              "name": "male_text",
               "data_type": {
-                "data_type_tag": "Array",
-                "inner_type": {
-                  "array_type_tag": "CString"
-                },
-                "size": {
-                  "array_size_tag": "Fixed",
-                  "size": "2"
-                },
-                "compressed": false
+                "data_type_tag": "CString"
+              },
+              "constant_value": null,
+              "used_as_size_in": null,
+              "size_of_fields_before_size": null,
+              "used_in_if": false,
+              "tags": {}
+            }
+          },
+          {
+            "struct_member_tag": "Definition",
+            "struct_member_content": {
+              "name": "female_text",
+              "data_type": {
+                "data_type_tag": "CString"
               },
               "constant_value": null,
               "used_as_size_in": null,
@@ -241738,7 +241766,7 @@
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/gossip/smsg_npc_text_update.wowm",
           "start_position": 1,
-          "end_position": 8
+          "end_position": 9
         },
         "only_has_io_error": false,
         "has_manual_size_field": false,
@@ -241750,7 +241778,12 @@
             "enum_part_of_separate_statements": false
           },
           {
-            "name": "texts",
+            "name": "male_text",
+            "is_elseif_flag": false,
+            "enum_part_of_separate_statements": false
+          },
+          {
+            "name": "female_text",
             "is_elseif_flag": false,
             "enum_part_of_separate_statements": false
           },
@@ -538934,17 +538967,23 @@
                       {
                         "struct_member_tag": "Definition",
                         "struct_member_content": {
-                          "name": "texts",
+                          "name": "male_text",
                           "data_type": {
-                            "data_type_tag": "Array",
-                            "inner_type": {
-                              "array_type_tag": "CString"
-                            },
-                            "size": {
-                              "array_size_tag": "Fixed",
-                              "size": "2"
-                            },
-                            "compressed": false
+                            "data_type_tag": "CString"
+                          },
+                          "constant_value": null,
+                          "used_as_size_in": null,
+                          "size_of_fields_before_size": null,
+                          "used_in_if": false,
+                          "tags": {}
+                        }
+                      },
+                      {
+                        "struct_member_tag": "Definition",
+                        "struct_member_content": {
+                          "name": "female_text",
+                          "data_type": {
+                            "data_type_tag": "CString"
                           },
                           "constant_value": null,
                           "used_as_size_in": null,
@@ -539122,7 +539161,7 @@
                     "file_info": {
                       "file_name": "wow_message_parser/wowm/world/gossip/smsg_npc_text_update.wowm",
                       "start_position": 1,
-                      "end_position": 8
+                      "end_position": 9
                     },
                     "only_has_io_error": false,
                     "has_manual_size_field": false,
@@ -539134,7 +539173,12 @@
                         "enum_part_of_separate_statements": false
                       },
                       {
-                        "name": "texts",
+                        "name": "male_text",
+                        "is_elseif_flag": false,
+                        "enum_part_of_separate_statements": false
+                      },
+                      {
+                        "name": "female_text",
                         "is_elseif_flag": false,
                         "enum_part_of_separate_statements": false
                       },
@@ -539183,11 +539227,2411 @@
             }
           }
         },
-        "tests": [],
+        "tests": [
+          {
+            "subject": "SMSG_NPC_TEXT_UPDATE",
+            "members": [
+              {
+                "variable_name": "text_id",
+                "value": {
+                  "test_value_tag": "Integer",
+                  "content": {
+                    "value": "8130",
+                    "original_string": "8130"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "texts",
+                "value": {
+                  "test_value_tag": "ArrayOfSubObject",
+                  "content": {
+                    "type_name": "NpcTextUpdate",
+                    "members": [
+                      [
+                        {
+                          "variable_name": "probability",
+                          "value": {
+                            "test_value_tag": "FloatingPoint",
+                            "content": {
+                              "value": 1.0,
+                              "original_string": "1.0"
+                            }
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "male_text",
+                          "value": {
+                            "test_value_tag": "String",
+                            "content": "Greetings, $c - I'm a Commendation Officer acting on behalf of Stormwind.  It is my duty to assist adventurers who have received Alliance Commendation Signets.$B$BI accept signets in different quantities, but the most beneficial exchange for you is to hand in a set of ten at once.  I will enter your deeds into our records when you hand in your signets.  As a result, you will earn recognition from Stormwind for your duty and service."
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "female_text",
+                          "value": {
+                            "test_value_tag": "String",
+                            "content": "Greetings, $c - I'm a Commendation Officer acting on behalf of Stormwind.  It is my duty to assist adventurers who have received Alliance Commendation Signets.$B$BI accept signets in different quantities, but the most beneficial exchange for you is to hand in a set of ten at once.  I will enter your deeds into our records when you hand in your signets.  As a result, you will earn recognition from Stormwind for your duty and service."
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "language",
+                          "value": {
+                            "test_value_tag": "Enum",
+                            "content": {
+                              "value": "0",
+                              "original_string": "UNIVERSAL"
+                            }
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "emotes",
+                          "value": {
+                            "test_value_tag": "ArrayOfSubObject",
+                            "content": {
+                              "type_name": "NpcTextUpdateEmote",
+                              "members": [
+                                [
+                                  {
+                                    "variable_name": "delay",
+                                    "value": {
+                                      "test_value_tag": "Integer",
+                                      "content": {
+                                        "value": "0",
+                                        "original_string": "0"
+                                      }
+                                    },
+                                    "tags": {}
+                                  },
+                                  {
+                                    "variable_name": "emote",
+                                    "value": {
+                                      "test_value_tag": "Integer",
+                                      "content": {
+                                        "value": "66",
+                                        "original_string": "66"
+                                      }
+                                    },
+                                    "tags": {}
+                                  }
+                                ],
+                                [
+                                  {
+                                    "variable_name": "delay",
+                                    "value": {
+                                      "test_value_tag": "Integer",
+                                      "content": {
+                                        "value": "0",
+                                        "original_string": "0"
+                                      }
+                                    },
+                                    "tags": {}
+                                  },
+                                  {
+                                    "variable_name": "emote",
+                                    "value": {
+                                      "test_value_tag": "Integer",
+                                      "content": {
+                                        "value": "1",
+                                        "original_string": "1"
+                                      }
+                                    },
+                                    "tags": {}
+                                  }
+                                ],
+                                [
+                                  {
+                                    "variable_name": "delay",
+                                    "value": {
+                                      "test_value_tag": "Integer",
+                                      "content": {
+                                        "value": "0",
+                                        "original_string": "0"
+                                      }
+                                    },
+                                    "tags": {}
+                                  },
+                                  {
+                                    "variable_name": "emote",
+                                    "value": {
+                                      "test_value_tag": "Integer",
+                                      "content": {
+                                        "value": "0",
+                                        "original_string": "0"
+                                      }
+                                    },
+                                    "tags": {}
+                                  }
+                                ]
+                              ],
+                              "size": {
+                                "array_size_tag": "Fixed",
+                                "size": "3"
+                              }
+                            }
+                          },
+                          "tags": {}
+                        }
+                      ],
+                      [
+                        {
+                          "variable_name": "probability",
+                          "value": {
+                            "test_value_tag": "FloatingPoint",
+                            "content": {
+                              "value": 0.0,
+                              "original_string": "0.0"
+                            }
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "male_text",
+                          "value": {
+                            "test_value_tag": "String",
+                            "content": "Greetings $N"
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "female_text",
+                          "value": {
+                            "test_value_tag": "String",
+                            "content": "Greetings $N"
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "language",
+                          "value": {
+                            "test_value_tag": "Enum",
+                            "content": {
+                              "value": "0",
+                              "original_string": "UNIVERSAL"
+                            }
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "emotes",
+                          "value": {
+                            "test_value_tag": "ArrayOfSubObject",
+                            "content": {
+                              "type_name": "NpcTextUpdateEmote",
+                              "members": [
+                                [
+                                  {
+                                    "variable_name": "delay",
+                                    "value": {
+                                      "test_value_tag": "Integer",
+                                      "content": {
+                                        "value": "0",
+                                        "original_string": "0"
+                                      }
+                                    },
+                                    "tags": {}
+                                  },
+                                  {
+                                    "variable_name": "emote",
+                                    "value": {
+                                      "test_value_tag": "Integer",
+                                      "content": {
+                                        "value": "0",
+                                        "original_string": "0"
+                                      }
+                                    },
+                                    "tags": {}
+                                  }
+                                ],
+                                [
+                                  {
+                                    "variable_name": "delay",
+                                    "value": {
+                                      "test_value_tag": "Integer",
+                                      "content": {
+                                        "value": "0",
+                                        "original_string": "0"
+                                      }
+                                    },
+                                    "tags": {}
+                                  },
+                                  {
+                                    "variable_name": "emote",
+                                    "value": {
+                                      "test_value_tag": "Integer",
+                                      "content": {
+                                        "value": "0",
+                                        "original_string": "0"
+                                      }
+                                    },
+                                    "tags": {}
+                                  }
+                                ],
+                                [
+                                  {
+                                    "variable_name": "delay",
+                                    "value": {
+                                      "test_value_tag": "Integer",
+                                      "content": {
+                                        "value": "0",
+                                        "original_string": "0"
+                                      }
+                                    },
+                                    "tags": {}
+                                  },
+                                  {
+                                    "variable_name": "emote",
+                                    "value": {
+                                      "test_value_tag": "Integer",
+                                      "content": {
+                                        "value": "0",
+                                        "original_string": "0"
+                                      }
+                                    },
+                                    "tags": {}
+                                  }
+                                ]
+                              ],
+                              "size": {
+                                "array_size_tag": "Fixed",
+                                "size": "3"
+                              }
+                            }
+                          },
+                          "tags": {}
+                        }
+                      ],
+                      [
+                        {
+                          "variable_name": "probability",
+                          "value": {
+                            "test_value_tag": "FloatingPoint",
+                            "content": {
+                              "value": 0.0,
+                              "original_string": "0.0"
+                            }
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "male_text",
+                          "value": {
+                            "test_value_tag": "String",
+                            "content": "Greetings $N"
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "female_text",
+                          "value": {
+                            "test_value_tag": "String",
+                            "content": "Greetings $N"
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "language",
+                          "value": {
+                            "test_value_tag": "Enum",
+                            "content": {
+                              "value": "0",
+                              "original_string": "UNIVERSAL"
+                            }
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "emotes",
+                          "value": {
+                            "test_value_tag": "ArrayOfSubObject",
+                            "content": {
+                              "type_name": "NpcTextUpdateEmote",
+                              "members": [
+                                [
+                                  {
+                                    "variable_name": "delay",
+                                    "value": {
+                                      "test_value_tag": "Integer",
+                                      "content": {
+                                        "value": "0",
+                                        "original_string": "0"
+                                      }
+                                    },
+                                    "tags": {}
+                                  },
+                                  {
+                                    "variable_name": "emote",
+                                    "value": {
+                                      "test_value_tag": "Integer",
+                                      "content": {
+                                        "value": "0",
+                                        "original_string": "0"
+                                      }
+                                    },
+                                    "tags": {}
+                                  }
+                                ],
+                                [
+                                  {
+                                    "variable_name": "delay",
+                                    "value": {
+                                      "test_value_tag": "Integer",
+                                      "content": {
+                                        "value": "0",
+                                        "original_string": "0"
+                                      }
+                                    },
+                                    "tags": {}
+                                  },
+                                  {
+                                    "variable_name": "emote",
+                                    "value": {
+                                      "test_value_tag": "Integer",
+                                      "content": {
+                                        "value": "0",
+                                        "original_string": "0"
+                                      }
+                                    },
+                                    "tags": {}
+                                  }
+                                ],
+                                [
+                                  {
+                                    "variable_name": "delay",
+                                    "value": {
+                                      "test_value_tag": "Integer",
+                                      "content": {
+                                        "value": "0",
+                                        "original_string": "0"
+                                      }
+                                    },
+                                    "tags": {}
+                                  },
+                                  {
+                                    "variable_name": "emote",
+                                    "value": {
+                                      "test_value_tag": "Integer",
+                                      "content": {
+                                        "value": "0",
+                                        "original_string": "0"
+                                      }
+                                    },
+                                    "tags": {}
+                                  }
+                                ]
+                              ],
+                              "size": {
+                                "array_size_tag": "Fixed",
+                                "size": "3"
+                              }
+                            }
+                          },
+                          "tags": {}
+                        }
+                      ],
+                      [
+                        {
+                          "variable_name": "probability",
+                          "value": {
+                            "test_value_tag": "FloatingPoint",
+                            "content": {
+                              "value": 0.0,
+                              "original_string": "0.0"
+                            }
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "male_text",
+                          "value": {
+                            "test_value_tag": "String",
+                            "content": "Greetings $N"
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "female_text",
+                          "value": {
+                            "test_value_tag": "String",
+                            "content": "Greetings $N"
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "language",
+                          "value": {
+                            "test_value_tag": "Enum",
+                            "content": {
+                              "value": "0",
+                              "original_string": "UNIVERSAL"
+                            }
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "emotes",
+                          "value": {
+                            "test_value_tag": "ArrayOfSubObject",
+                            "content": {
+                              "type_name": "NpcTextUpdateEmote",
+                              "members": [
+                                [
+                                  {
+                                    "variable_name": "delay",
+                                    "value": {
+                                      "test_value_tag": "Integer",
+                                      "content": {
+                                        "value": "0",
+                                        "original_string": "0"
+                                      }
+                                    },
+                                    "tags": {}
+                                  },
+                                  {
+                                    "variable_name": "emote",
+                                    "value": {
+                                      "test_value_tag": "Integer",
+                                      "content": {
+                                        "value": "0",
+                                        "original_string": "0"
+                                      }
+                                    },
+                                    "tags": {}
+                                  }
+                                ],
+                                [
+                                  {
+                                    "variable_name": "delay",
+                                    "value": {
+                                      "test_value_tag": "Integer",
+                                      "content": {
+                                        "value": "0",
+                                        "original_string": "0"
+                                      }
+                                    },
+                                    "tags": {}
+                                  },
+                                  {
+                                    "variable_name": "emote",
+                                    "value": {
+                                      "test_value_tag": "Integer",
+                                      "content": {
+                                        "value": "0",
+                                        "original_string": "0"
+                                      }
+                                    },
+                                    "tags": {}
+                                  }
+                                ],
+                                [
+                                  {
+                                    "variable_name": "delay",
+                                    "value": {
+                                      "test_value_tag": "Integer",
+                                      "content": {
+                                        "value": "0",
+                                        "original_string": "0"
+                                      }
+                                    },
+                                    "tags": {}
+                                  },
+                                  {
+                                    "variable_name": "emote",
+                                    "value": {
+                                      "test_value_tag": "Integer",
+                                      "content": {
+                                        "value": "0",
+                                        "original_string": "0"
+                                      }
+                                    },
+                                    "tags": {}
+                                  }
+                                ]
+                              ],
+                              "size": {
+                                "array_size_tag": "Fixed",
+                                "size": "3"
+                              }
+                            }
+                          },
+                          "tags": {}
+                        }
+                      ],
+                      [
+                        {
+                          "variable_name": "probability",
+                          "value": {
+                            "test_value_tag": "FloatingPoint",
+                            "content": {
+                              "value": 0.0,
+                              "original_string": "0.0"
+                            }
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "male_text",
+                          "value": {
+                            "test_value_tag": "String",
+                            "content": "Greetings $N"
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "female_text",
+                          "value": {
+                            "test_value_tag": "String",
+                            "content": "Greetings $N"
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "language",
+                          "value": {
+                            "test_value_tag": "Enum",
+                            "content": {
+                              "value": "0",
+                              "original_string": "UNIVERSAL"
+                            }
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "emotes",
+                          "value": {
+                            "test_value_tag": "ArrayOfSubObject",
+                            "content": {
+                              "type_name": "NpcTextUpdateEmote",
+                              "members": [
+                                [
+                                  {
+                                    "variable_name": "delay",
+                                    "value": {
+                                      "test_value_tag": "Integer",
+                                      "content": {
+                                        "value": "0",
+                                        "original_string": "0"
+                                      }
+                                    },
+                                    "tags": {}
+                                  },
+                                  {
+                                    "variable_name": "emote",
+                                    "value": {
+                                      "test_value_tag": "Integer",
+                                      "content": {
+                                        "value": "0",
+                                        "original_string": "0"
+                                      }
+                                    },
+                                    "tags": {}
+                                  }
+                                ],
+                                [
+                                  {
+                                    "variable_name": "delay",
+                                    "value": {
+                                      "test_value_tag": "Integer",
+                                      "content": {
+                                        "value": "0",
+                                        "original_string": "0"
+                                      }
+                                    },
+                                    "tags": {}
+                                  },
+                                  {
+                                    "variable_name": "emote",
+                                    "value": {
+                                      "test_value_tag": "Integer",
+                                      "content": {
+                                        "value": "0",
+                                        "original_string": "0"
+                                      }
+                                    },
+                                    "tags": {}
+                                  }
+                                ],
+                                [
+                                  {
+                                    "variable_name": "delay",
+                                    "value": {
+                                      "test_value_tag": "Integer",
+                                      "content": {
+                                        "value": "0",
+                                        "original_string": "0"
+                                      }
+                                    },
+                                    "tags": {}
+                                  },
+                                  {
+                                    "variable_name": "emote",
+                                    "value": {
+                                      "test_value_tag": "Integer",
+                                      "content": {
+                                        "value": "0",
+                                        "original_string": "0"
+                                      }
+                                    },
+                                    "tags": {}
+                                  }
+                                ]
+                              ],
+                              "size": {
+                                "array_size_tag": "Fixed",
+                                "size": "3"
+                              }
+                            }
+                          },
+                          "tags": {}
+                        }
+                      ],
+                      [
+                        {
+                          "variable_name": "probability",
+                          "value": {
+                            "test_value_tag": "FloatingPoint",
+                            "content": {
+                              "value": 0.0,
+                              "original_string": "0.0"
+                            }
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "male_text",
+                          "value": {
+                            "test_value_tag": "String",
+                            "content": "Greetings $N"
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "female_text",
+                          "value": {
+                            "test_value_tag": "String",
+                            "content": "Greetings $N"
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "language",
+                          "value": {
+                            "test_value_tag": "Enum",
+                            "content": {
+                              "value": "0",
+                              "original_string": "UNIVERSAL"
+                            }
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "emotes",
+                          "value": {
+                            "test_value_tag": "ArrayOfSubObject",
+                            "content": {
+                              "type_name": "NpcTextUpdateEmote",
+                              "members": [
+                                [
+                                  {
+                                    "variable_name": "delay",
+                                    "value": {
+                                      "test_value_tag": "Integer",
+                                      "content": {
+                                        "value": "0",
+                                        "original_string": "0"
+                                      }
+                                    },
+                                    "tags": {}
+                                  },
+                                  {
+                                    "variable_name": "emote",
+                                    "value": {
+                                      "test_value_tag": "Integer",
+                                      "content": {
+                                        "value": "0",
+                                        "original_string": "0"
+                                      }
+                                    },
+                                    "tags": {}
+                                  }
+                                ],
+                                [
+                                  {
+                                    "variable_name": "delay",
+                                    "value": {
+                                      "test_value_tag": "Integer",
+                                      "content": {
+                                        "value": "0",
+                                        "original_string": "0"
+                                      }
+                                    },
+                                    "tags": {}
+                                  },
+                                  {
+                                    "variable_name": "emote",
+                                    "value": {
+                                      "test_value_tag": "Integer",
+                                      "content": {
+                                        "value": "0",
+                                        "original_string": "0"
+                                      }
+                                    },
+                                    "tags": {}
+                                  }
+                                ],
+                                [
+                                  {
+                                    "variable_name": "delay",
+                                    "value": {
+                                      "test_value_tag": "Integer",
+                                      "content": {
+                                        "value": "0",
+                                        "original_string": "0"
+                                      }
+                                    },
+                                    "tags": {}
+                                  },
+                                  {
+                                    "variable_name": "emote",
+                                    "value": {
+                                      "test_value_tag": "Integer",
+                                      "content": {
+                                        "value": "0",
+                                        "original_string": "0"
+                                      }
+                                    },
+                                    "tags": {}
+                                  }
+                                ]
+                              ],
+                              "size": {
+                                "array_size_tag": "Fixed",
+                                "size": "3"
+                              }
+                            }
+                          },
+                          "tags": {}
+                        }
+                      ],
+                      [
+                        {
+                          "variable_name": "probability",
+                          "value": {
+                            "test_value_tag": "FloatingPoint",
+                            "content": {
+                              "value": 0.0,
+                              "original_string": "0.0"
+                            }
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "male_text",
+                          "value": {
+                            "test_value_tag": "String",
+                            "content": "Greetings $N"
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "female_text",
+                          "value": {
+                            "test_value_tag": "String",
+                            "content": "Greetings $N"
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "language",
+                          "value": {
+                            "test_value_tag": "Enum",
+                            "content": {
+                              "value": "0",
+                              "original_string": "UNIVERSAL"
+                            }
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "emotes",
+                          "value": {
+                            "test_value_tag": "ArrayOfSubObject",
+                            "content": {
+                              "type_name": "NpcTextUpdateEmote",
+                              "members": [
+                                [
+                                  {
+                                    "variable_name": "delay",
+                                    "value": {
+                                      "test_value_tag": "Integer",
+                                      "content": {
+                                        "value": "0",
+                                        "original_string": "0"
+                                      }
+                                    },
+                                    "tags": {}
+                                  },
+                                  {
+                                    "variable_name": "emote",
+                                    "value": {
+                                      "test_value_tag": "Integer",
+                                      "content": {
+                                        "value": "0",
+                                        "original_string": "0"
+                                      }
+                                    },
+                                    "tags": {}
+                                  }
+                                ],
+                                [
+                                  {
+                                    "variable_name": "delay",
+                                    "value": {
+                                      "test_value_tag": "Integer",
+                                      "content": {
+                                        "value": "0",
+                                        "original_string": "0"
+                                      }
+                                    },
+                                    "tags": {}
+                                  },
+                                  {
+                                    "variable_name": "emote",
+                                    "value": {
+                                      "test_value_tag": "Integer",
+                                      "content": {
+                                        "value": "0",
+                                        "original_string": "0"
+                                      }
+                                    },
+                                    "tags": {}
+                                  }
+                                ],
+                                [
+                                  {
+                                    "variable_name": "delay",
+                                    "value": {
+                                      "test_value_tag": "Integer",
+                                      "content": {
+                                        "value": "0",
+                                        "original_string": "0"
+                                      }
+                                    },
+                                    "tags": {}
+                                  },
+                                  {
+                                    "variable_name": "emote",
+                                    "value": {
+                                      "test_value_tag": "Integer",
+                                      "content": {
+                                        "value": "0",
+                                        "original_string": "0"
+                                      }
+                                    },
+                                    "tags": {}
+                                  }
+                                ]
+                              ],
+                              "size": {
+                                "array_size_tag": "Fixed",
+                                "size": "3"
+                              }
+                            }
+                          },
+                          "tags": {}
+                        }
+                      ],
+                      [
+                        {
+                          "variable_name": "probability",
+                          "value": {
+                            "test_value_tag": "FloatingPoint",
+                            "content": {
+                              "value": 0.0,
+                              "original_string": "0.0"
+                            }
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "male_text",
+                          "value": {
+                            "test_value_tag": "String",
+                            "content": "Greetings $N"
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "female_text",
+                          "value": {
+                            "test_value_tag": "String",
+                            "content": "Greetings $N"
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "language",
+                          "value": {
+                            "test_value_tag": "Enum",
+                            "content": {
+                              "value": "0",
+                              "original_string": "UNIVERSAL"
+                            }
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "emotes",
+                          "value": {
+                            "test_value_tag": "ArrayOfSubObject",
+                            "content": {
+                              "type_name": "NpcTextUpdateEmote",
+                              "members": [
+                                [
+                                  {
+                                    "variable_name": "delay",
+                                    "value": {
+                                      "test_value_tag": "Integer",
+                                      "content": {
+                                        "value": "0",
+                                        "original_string": "0"
+                                      }
+                                    },
+                                    "tags": {}
+                                  },
+                                  {
+                                    "variable_name": "emote",
+                                    "value": {
+                                      "test_value_tag": "Integer",
+                                      "content": {
+                                        "value": "0",
+                                        "original_string": "0"
+                                      }
+                                    },
+                                    "tags": {}
+                                  }
+                                ],
+                                [
+                                  {
+                                    "variable_name": "delay",
+                                    "value": {
+                                      "test_value_tag": "Integer",
+                                      "content": {
+                                        "value": "0",
+                                        "original_string": "0"
+                                      }
+                                    },
+                                    "tags": {}
+                                  },
+                                  {
+                                    "variable_name": "emote",
+                                    "value": {
+                                      "test_value_tag": "Integer",
+                                      "content": {
+                                        "value": "0",
+                                        "original_string": "0"
+                                      }
+                                    },
+                                    "tags": {}
+                                  }
+                                ],
+                                [
+                                  {
+                                    "variable_name": "delay",
+                                    "value": {
+                                      "test_value_tag": "Integer",
+                                      "content": {
+                                        "value": "0",
+                                        "original_string": "0"
+                                      }
+                                    },
+                                    "tags": {}
+                                  },
+                                  {
+                                    "variable_name": "emote",
+                                    "value": {
+                                      "test_value_tag": "Integer",
+                                      "content": {
+                                        "value": "0",
+                                        "original_string": "0"
+                                      }
+                                    },
+                                    "tags": {}
+                                  }
+                                ]
+                              ],
+                              "size": {
+                                "array_size_tag": "Fixed",
+                                "size": "3"
+                              }
+                            }
+                          },
+                          "tags": {}
+                        }
+                      ]
+                    ],
+                    "size": {
+                      "array_size_tag": "Fixed",
+                      "size": "8"
+                    }
+                  }
+                },
+                "tags": {}
+              }
+            ],
+            "raw_bytes": [
+              5,
+              38,
+              128,
+              1,
+              194,
+              31,
+              0,
+              0,
+              0,
+              0,
+              128,
+              63,
+              71,
+              114,
+              101,
+              101,
+              116,
+              105,
+              110,
+              103,
+              115,
+              44,
+              32,
+              36,
+              99,
+              32,
+              45,
+              32,
+              73,
+              39,
+              109,
+              32,
+              97,
+              32,
+              67,
+              111,
+              109,
+              109,
+              101,
+              110,
+              100,
+              97,
+              116,
+              105,
+              111,
+              110,
+              32,
+              79,
+              102,
+              102,
+              105,
+              99,
+              101,
+              114,
+              32,
+              97,
+              99,
+              116,
+              105,
+              110,
+              103,
+              32,
+              111,
+              110,
+              32,
+              98,
+              101,
+              104,
+              97,
+              108,
+              102,
+              32,
+              111,
+              102,
+              32,
+              83,
+              116,
+              111,
+              114,
+              109,
+              119,
+              105,
+              110,
+              100,
+              46,
+              32,
+              32,
+              73,
+              116,
+              32,
+              105,
+              115,
+              32,
+              109,
+              121,
+              32,
+              100,
+              117,
+              116,
+              121,
+              32,
+              116,
+              111,
+              32,
+              97,
+              115,
+              115,
+              105,
+              115,
+              116,
+              32,
+              97,
+              100,
+              118,
+              101,
+              110,
+              116,
+              117,
+              114,
+              101,
+              114,
+              115,
+              32,
+              119,
+              104,
+              111,
+              32,
+              104,
+              97,
+              118,
+              101,
+              32,
+              114,
+              101,
+              99,
+              101,
+              105,
+              118,
+              101,
+              100,
+              32,
+              65,
+              108,
+              108,
+              105,
+              97,
+              110,
+              99,
+              101,
+              32,
+              67,
+              111,
+              109,
+              109,
+              101,
+              110,
+              100,
+              97,
+              116,
+              105,
+              111,
+              110,
+              32,
+              83,
+              105,
+              103,
+              110,
+              101,
+              116,
+              115,
+              46,
+              36,
+              66,
+              36,
+              66,
+              73,
+              32,
+              97,
+              99,
+              99,
+              101,
+              112,
+              116,
+              32,
+              115,
+              105,
+              103,
+              110,
+              101,
+              116,
+              115,
+              32,
+              105,
+              110,
+              32,
+              100,
+              105,
+              102,
+              102,
+              101,
+              114,
+              101,
+              110,
+              116,
+              32,
+              113,
+              117,
+              97,
+              110,
+              116,
+              105,
+              116,
+              105,
+              101,
+              115,
+              44,
+              32,
+              98,
+              117,
+              116,
+              32,
+              116,
+              104,
+              101,
+              32,
+              109,
+              111,
+              115,
+              116,
+              32,
+              98,
+              101,
+              110,
+              101,
+              102,
+              105,
+              99,
+              105,
+              97,
+              108,
+              32,
+              101,
+              120,
+              99,
+              104,
+              97,
+              110,
+              103,
+              101,
+              32,
+              102,
+              111,
+              114,
+              32,
+              121,
+              111,
+              117,
+              32,
+              105,
+              115,
+              32,
+              116,
+              111,
+              32,
+              104,
+              97,
+              110,
+              100,
+              32,
+              105,
+              110,
+              32,
+              97,
+              32,
+              115,
+              101,
+              116,
+              32,
+              111,
+              102,
+              32,
+              116,
+              101,
+              110,
+              32,
+              97,
+              116,
+              32,
+              111,
+              110,
+              99,
+              101,
+              46,
+              32,
+              32,
+              73,
+              32,
+              119,
+              105,
+              108,
+              108,
+              32,
+              101,
+              110,
+              116,
+              101,
+              114,
+              32,
+              121,
+              111,
+              117,
+              114,
+              32,
+              100,
+              101,
+              101,
+              100,
+              115,
+              32,
+              105,
+              110,
+              116,
+              111,
+              32,
+              111,
+              117,
+              114,
+              32,
+              114,
+              101,
+              99,
+              111,
+              114,
+              100,
+              115,
+              32,
+              119,
+              104,
+              101,
+              110,
+              32,
+              121,
+              111,
+              117,
+              32,
+              104,
+              97,
+              110,
+              100,
+              32,
+              105,
+              110,
+              32,
+              121,
+              111,
+              117,
+              114,
+              32,
+              115,
+              105,
+              103,
+              110,
+              101,
+              116,
+              115,
+              46,
+              32,
+              32,
+              65,
+              115,
+              32,
+              97,
+              32,
+              114,
+              101,
+              115,
+              117,
+              108,
+              116,
+              44,
+              32,
+              121,
+              111,
+              117,
+              32,
+              119,
+              105,
+              108,
+              108,
+              32,
+              101,
+              97,
+              114,
+              110,
+              32,
+              114,
+              101,
+              99,
+              111,
+              103,
+              110,
+              105,
+              116,
+              105,
+              111,
+              110,
+              32,
+              102,
+              114,
+              111,
+              109,
+              32,
+              83,
+              116,
+              111,
+              114,
+              109,
+              119,
+              105,
+              110,
+              100,
+              32,
+              102,
+              111,
+              114,
+              32,
+              121,
+              111,
+              117,
+              114,
+              32,
+              100,
+              117,
+              116,
+              121,
+              32,
+              97,
+              110,
+              100,
+              32,
+              115,
+              101,
+              114,
+              118,
+              105,
+              99,
+              101,
+              46,
+              0,
+              71,
+              114,
+              101,
+              101,
+              116,
+              105,
+              110,
+              103,
+              115,
+              44,
+              32,
+              36,
+              99,
+              32,
+              45,
+              32,
+              73,
+              39,
+              109,
+              32,
+              97,
+              32,
+              67,
+              111,
+              109,
+              109,
+              101,
+              110,
+              100,
+              97,
+              116,
+              105,
+              111,
+              110,
+              32,
+              79,
+              102,
+              102,
+              105,
+              99,
+              101,
+              114,
+              32,
+              97,
+              99,
+              116,
+              105,
+              110,
+              103,
+              32,
+              111,
+              110,
+              32,
+              98,
+              101,
+              104,
+              97,
+              108,
+              102,
+              32,
+              111,
+              102,
+              32,
+              83,
+              116,
+              111,
+              114,
+              109,
+              119,
+              105,
+              110,
+              100,
+              46,
+              32,
+              32,
+              73,
+              116,
+              32,
+              105,
+              115,
+              32,
+              109,
+              121,
+              32,
+              100,
+              117,
+              116,
+              121,
+              32,
+              116,
+              111,
+              32,
+              97,
+              115,
+              115,
+              105,
+              115,
+              116,
+              32,
+              97,
+              100,
+              118,
+              101,
+              110,
+              116,
+              117,
+              114,
+              101,
+              114,
+              115,
+              32,
+              119,
+              104,
+              111,
+              32,
+              104,
+              97,
+              118,
+              101,
+              32,
+              114,
+              101,
+              99,
+              101,
+              105,
+              118,
+              101,
+              100,
+              32,
+              65,
+              108,
+              108,
+              105,
+              97,
+              110,
+              99,
+              101,
+              32,
+              67,
+              111,
+              109,
+              109,
+              101,
+              110,
+              100,
+              97,
+              116,
+              105,
+              111,
+              110,
+              32,
+              83,
+              105,
+              103,
+              110,
+              101,
+              116,
+              115,
+              46,
+              36,
+              66,
+              36,
+              66,
+              73,
+              32,
+              97,
+              99,
+              99,
+              101,
+              112,
+              116,
+              32,
+              115,
+              105,
+              103,
+              110,
+              101,
+              116,
+              115,
+              32,
+              105,
+              110,
+              32,
+              100,
+              105,
+              102,
+              102,
+              101,
+              114,
+              101,
+              110,
+              116,
+              32,
+              113,
+              117,
+              97,
+              110,
+              116,
+              105,
+              116,
+              105,
+              101,
+              115,
+              44,
+              32,
+              98,
+              117,
+              116,
+              32,
+              116,
+              104,
+              101,
+              32,
+              109,
+              111,
+              115,
+              116,
+              32,
+              98,
+              101,
+              110,
+              101,
+              102,
+              105,
+              99,
+              105,
+              97,
+              108,
+              32,
+              101,
+              120,
+              99,
+              104,
+              97,
+              110,
+              103,
+              101,
+              32,
+              102,
+              111,
+              114,
+              32,
+              121,
+              111,
+              117,
+              32,
+              105,
+              115,
+              32,
+              116,
+              111,
+              32,
+              104,
+              97,
+              110,
+              100,
+              32,
+              105,
+              110,
+              32,
+              97,
+              32,
+              115,
+              101,
+              116,
+              32,
+              111,
+              102,
+              32,
+              116,
+              101,
+              110,
+              32,
+              97,
+              116,
+              32,
+              111,
+              110,
+              99,
+              101,
+              46,
+              32,
+              32,
+              73,
+              32,
+              119,
+              105,
+              108,
+              108,
+              32,
+              101,
+              110,
+              116,
+              101,
+              114,
+              32,
+              121,
+              111,
+              117,
+              114,
+              32,
+              100,
+              101,
+              101,
+              100,
+              115,
+              32,
+              105,
+              110,
+              116,
+              111,
+              32,
+              111,
+              117,
+              114,
+              32,
+              114,
+              101,
+              99,
+              111,
+              114,
+              100,
+              115,
+              32,
+              119,
+              104,
+              101,
+              110,
+              32,
+              121,
+              111,
+              117,
+              32,
+              104,
+              97,
+              110,
+              100,
+              32,
+              105,
+              110,
+              32,
+              121,
+              111,
+              117,
+              114,
+              32,
+              115,
+              105,
+              103,
+              110,
+              101,
+              116,
+              115,
+              46,
+              32,
+              32,
+              65,
+              115,
+              32,
+              97,
+              32,
+              114,
+              101,
+              115,
+              117,
+              108,
+              116,
+              44,
+              32,
+              121,
+              111,
+              117,
+              32,
+              119,
+              105,
+              108,
+              108,
+              32,
+              101,
+              97,
+              114,
+              110,
+              32,
+              114,
+              101,
+              99,
+              111,
+              103,
+              110,
+              105,
+              116,
+              105,
+              111,
+              110,
+              32,
+              102,
+              114,
+              111,
+              109,
+              32,
+              83,
+              116,
+              111,
+              114,
+              109,
+              119,
+              105,
+              110,
+              100,
+              32,
+              102,
+              111,
+              114,
+              32,
+              121,
+              111,
+              117,
+              114,
+              32,
+              100,
+              117,
+              116,
+              121,
+              32,
+              97,
+              110,
+              100,
+              32,
+              115,
+              101,
+              114,
+              118,
+              105,
+              99,
+              101,
+              46,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              66,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              71,
+              114,
+              101,
+              101,
+              116,
+              105,
+              110,
+              103,
+              115,
+              32,
+              36,
+              78,
+              0,
+              71,
+              114,
+              101,
+              101,
+              116,
+              105,
+              110,
+              103,
+              115,
+              32,
+              36,
+              78,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              71,
+              114,
+              101,
+              101,
+              116,
+              105,
+              110,
+              103,
+              115,
+              32,
+              36,
+              78,
+              0,
+              71,
+              114,
+              101,
+              101,
+              116,
+              105,
+              110,
+              103,
+              115,
+              32,
+              36,
+              78,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              71,
+              114,
+              101,
+              101,
+              116,
+              105,
+              110,
+              103,
+              115,
+              32,
+              36,
+              78,
+              0,
+              71,
+              114,
+              101,
+              101,
+              116,
+              105,
+              110,
+              103,
+              115,
+              32,
+              36,
+              78,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              71,
+              114,
+              101,
+              101,
+              116,
+              105,
+              110,
+              103,
+              115,
+              32,
+              36,
+              78,
+              0,
+              71,
+              114,
+              101,
+              101,
+              116,
+              105,
+              110,
+              103,
+              115,
+              32,
+              36,
+              78,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              71,
+              114,
+              101,
+              101,
+              116,
+              105,
+              110,
+              103,
+              115,
+              32,
+              36,
+              78,
+              0,
+              71,
+              114,
+              101,
+              101,
+              116,
+              105,
+              110,
+              103,
+              115,
+              32,
+              36,
+              78,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              71,
+              114,
+              101,
+              101,
+              116,
+              105,
+              110,
+              103,
+              115,
+              32,
+              36,
+              78,
+              0,
+              71,
+              114,
+              101,
+              101,
+              116,
+              105,
+              110,
+              103,
+              115,
+              32,
+              36,
+              78,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              71,
+              114,
+              101,
+              101,
+              116,
+              105,
+              110,
+              103,
+              115,
+              32,
+              36,
+              78,
+              0,
+              71,
+              114,
+              101,
+              101,
+              116,
+              105,
+              110,
+              103,
+              115,
+              32,
+              36,
+              78,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "tags": {
+              "version": {
+                "version_type_tag": "world",
+                "version_type": {
+                  "world_version_tag": "specific",
+                  "versions": [
+                    {
+                      "major": 1,
+                      "minor": 12,
+                      "patch": null,
+                      "build": null
+                    }
+                  ]
+                }
+              }
+            },
+            "file_info": {
+              "file_name": "wow_message_parser/wowm/world/gossip/smsg_npc_text_update.wowm",
+              "start_position": 18,
+              "end_position": 323
+            }
+          }
+        ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/gossip/smsg_npc_text_update.wowm",
-          "start_position": 10,
-          "end_position": 15
+          "start_position": 11,
+          "end_position": 16
         },
         "only_has_io_error": false,
         "has_manual_size_field": false,
@@ -539269,17 +541713,23 @@
                       {
                         "struct_member_tag": "Definition",
                         "struct_member_content": {
-                          "name": "texts",
+                          "name": "male_text",
                           "data_type": {
-                            "data_type_tag": "Array",
-                            "inner_type": {
-                              "array_type_tag": "CString"
-                            },
-                            "size": {
-                              "array_size_tag": "Fixed",
-                              "size": "2"
-                            },
-                            "compressed": false
+                            "data_type_tag": "CString"
+                          },
+                          "constant_value": null,
+                          "used_as_size_in": null,
+                          "size_of_fields_before_size": null,
+                          "used_in_if": false,
+                          "tags": {}
+                        }
+                      },
+                      {
+                        "struct_member_tag": "Definition",
+                        "struct_member_content": {
+                          "name": "female_text",
+                          "data_type": {
+                            "data_type_tag": "CString"
                           },
                           "constant_value": null,
                           "used_as_size_in": null,
@@ -539463,7 +541913,7 @@
                     "file_info": {
                       "file_name": "wow_message_parser/wowm/world/gossip/smsg_npc_text_update.wowm",
                       "start_position": 1,
-                      "end_position": 8
+                      "end_position": 9
                     },
                     "only_has_io_error": false,
                     "has_manual_size_field": false,
@@ -539475,7 +541925,12 @@
                         "enum_part_of_separate_statements": false
                       },
                       {
-                        "name": "texts",
+                        "name": "male_text",
+                        "is_elseif_flag": false,
+                        "enum_part_of_separate_statements": false
+                      },
+                      {
+                        "name": "female_text",
                         "is_elseif_flag": false,
                         "enum_part_of_separate_statements": false
                       },
@@ -539527,8 +541982,8 @@
         "tests": [],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/gossip/smsg_npc_text_update.wowm",
-          "start_position": 10,
-          "end_position": 15
+          "start_position": 11,
+          "end_position": 16
         },
         "only_has_io_error": false,
         "has_manual_size_field": false,
@@ -539610,17 +542065,23 @@
                       {
                         "struct_member_tag": "Definition",
                         "struct_member_content": {
-                          "name": "texts",
+                          "name": "male_text",
                           "data_type": {
-                            "data_type_tag": "Array",
-                            "inner_type": {
-                              "array_type_tag": "CString"
-                            },
-                            "size": {
-                              "array_size_tag": "Fixed",
-                              "size": "2"
-                            },
-                            "compressed": false
+                            "data_type_tag": "CString"
+                          },
+                          "constant_value": null,
+                          "used_as_size_in": null,
+                          "size_of_fields_before_size": null,
+                          "used_in_if": false,
+                          "tags": {}
+                        }
+                      },
+                      {
+                        "struct_member_tag": "Definition",
+                        "struct_member_content": {
+                          "name": "female_text",
+                          "data_type": {
+                            "data_type_tag": "CString"
                           },
                           "constant_value": null,
                           "used_as_size_in": null,
@@ -539804,7 +542265,7 @@
                     "file_info": {
                       "file_name": "wow_message_parser/wowm/world/gossip/smsg_npc_text_update.wowm",
                       "start_position": 1,
-                      "end_position": 8
+                      "end_position": 9
                     },
                     "only_has_io_error": false,
                     "has_manual_size_field": false,
@@ -539816,7 +542277,12 @@
                         "enum_part_of_separate_statements": false
                       },
                       {
-                        "name": "texts",
+                        "name": "male_text",
+                        "is_elseif_flag": false,
+                        "enum_part_of_separate_statements": false
+                      },
+                      {
+                        "name": "female_text",
                         "is_elseif_flag": false,
                         "enum_part_of_separate_statements": false
                       },
@@ -539868,8 +542334,8 @@
         "tests": [],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/gossip/smsg_npc_text_update.wowm",
-          "start_position": 10,
-          "end_position": 15
+          "start_position": 11,
+          "end_position": 16
         },
         "only_has_io_error": false,
         "has_manual_size_field": false,

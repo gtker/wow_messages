@@ -5606,11 +5606,12 @@
           "type": "float"
         },
         {
-          "name": "texts",
-          "type": "CString",
-          "array": {
-            "size": 2
-          }
+          "name": "male_text",
+          "type": "CString"
+        },
+        {
+          "name": "female_text",
+          "type": "CString"
         },
         {
           "name": "language",

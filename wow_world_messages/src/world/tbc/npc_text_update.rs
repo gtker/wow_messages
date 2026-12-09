@@ -8,7 +8,8 @@ use crate::tbc::{
 /// ```text
 /// struct NpcTextUpdate {
 ///     f32 probability;
-///     CString[2] texts;
+///     CString male_text;
+///     CString female_text;
 ///     Language language;
 ///     NpcTextUpdateEmote[3] emotes;
 /// }
@@ -16,7 +17,8 @@ use crate::tbc::{
 #[derive(Debug, Clone, PartialEq, PartialOrd, Default)]
 pub struct NpcTextUpdate {
     pub probability: f32,
-    pub texts: [String; 2],
+    pub male_text: String,
+    pub female_text: String,
     pub language: Language,
     pub emotes: [NpcTextUpdateEmote; 3],
 }
@@ -26,11 +28,19 @@ impl NpcTextUpdate {
         // probability: f32
         w.write_all(&self.probability.to_le_bytes())?;
 
-        // texts: CString[2]
-        for i in self.texts.iter() {
-            w.write_all(i.as_bytes())?;
-            w.write_all(&[0])?;
-        }
+        // male_text: CString
+        // TODO: Guard against strings that are already null-terminated
+        assert_ne!(self.male_text.as_bytes().iter().next_back(), Some(&0_u8), "String `male_text` must not be null-terminated.");
+        w.write_all(self.male_text.as_bytes())?;
+        // Null terminator
+        w.write_all(&[0])?;
+
+        // female_text: CString
+        // TODO: Guard against strings that are already null-terminated
+        assert_ne!(self.female_text.as_bytes().iter().next_back(), Some(&0_u8), "String `female_text` must not be null-terminated.");
+        w.write_all(self.female_text.as_bytes())?;
+        // Null terminator
+        w.write_all(&[0])?;
 
         // language: Language
         w.write_all(&(self.language.as_int().to_le_bytes()))?;
@@ -49,14 +59,16 @@ impl NpcTextUpdate {
         // probability: f32
         let probability = crate::util::read_f32_le(&mut r)?;
 
-        // texts: CString[2]
-        let texts = {
-            let mut texts = [(); 2].map(|_| String::default());
-            for i in texts.iter_mut() {
-                let s = crate::util::read_c_string_to_vec(&mut r)?;
-                *i = String::from_utf8(s)?;
-            }
-            texts
+        // male_text: CString
+        let male_text = {
+            let male_text = crate::util::read_c_string_to_vec(&mut r)?;
+            String::from_utf8(male_text)?
+        };
+
+        // female_text: CString
+        let female_text = {
+            let female_text = crate::util::read_c_string_to_vec(&mut r)?;
+            String::from_utf8(female_text)?
         };
 
         // language: Language
@@ -73,7 +85,8 @@ impl NpcTextUpdate {
 
         Ok(Self {
             probability,
-            texts,
+            male_text,
+            female_text,
             language,
             emotes,
         })
@@ -84,7 +97,8 @@ impl NpcTextUpdate {
 impl NpcTextUpdate {
     pub(crate) fn size(&self) -> usize {
         4 // probability: f32
-        + self.texts.iter().fold(0, |acc, x| acc + x.len() + 1) // texts: CString[2]
+        + self.male_text.len() + 1 // male_text: CString
+        + self.female_text.len() + 1 // female_text: CString
         + 4 // language: Language
         + 3 * 8 // emotes: NpcTextUpdateEmote[3]
     }

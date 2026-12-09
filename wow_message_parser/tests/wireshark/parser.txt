@@ -5094,9 +5094,8 @@
             for (uint32_t i1 = 0; i1 < 8; ++i1) {
                 ptvcursor_add_text_with_subtree(ptv, SUBTREE_UNDEFINED_LENGTH, ett_message, "NpcTextUpdate %i", i1);
                 ptvcursor_add(ptv, hf_woww_probability, 4, ENC_LITTLE_ENDIAN);
-                for (uint32_t i2 = 0; i2 < 2; ++i2) {
-                    add_cstring(ptv, &hf_woww_texts);
-                }
+                add_cstring(ptv, &hf_woww_male_text);
+                add_cstring(ptv, &hf_woww_female_text);
                 ptvcursor_add(ptv, hf_woww_language, 4, ENC_LITTLE_ENDIAN);
                 for (uint32_t i2 = 0; i2 < 3; ++i2) {
                     ptvcursor_add_text_with_subtree(ptv, SUBTREE_UNDEFINED_LENGTH, ett_message, "NpcTextUpdateEmote %i", i2);

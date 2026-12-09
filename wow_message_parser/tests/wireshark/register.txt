@@ -1618,6 +1618,12 @@
                 NULL, HFILL
             }
         },
+        { &hf_woww_female_text,
+            { "Female Text", "woww.female.text",
+                FT_STRINGZ, BASE_NONE, NULL, 0,
+                NULL, HFILL
+            }
+        },
         { &hf_woww_fields,
             { "Fields", "woww.fields",
                 FT_UINT32, BASE_HEX_DEC, NULL, 0,
@@ -2539,6 +2545,12 @@
         { &hf_woww_mailbox_id,
             { "Mailbox Id", "woww.mailbox.id",
                 FT_UINT64, BASE_HEX_DEC, NULL, 0,
+                NULL, HFILL
+            }
+        },
+        { &hf_woww_male_text,
+            { "Male Text", "woww.male.text",
+                FT_STRINGZ, BASE_NONE, NULL, 0,
                 NULL, HFILL
             }
         },
@@ -4291,12 +4303,6 @@
         { &hf_woww_text_id,
             { "Text Id", "woww.text.id",
                 FT_UINT32, BASE_HEX_DEC, NULL, 0,
-                NULL, HFILL
-            }
-        },
-        { &hf_woww_texts,
-            { "Texts", "woww.texts",
-                FT_STRINGZ, BASE_NONE, NULL, 0,
                 NULL, HFILL
             }
         },

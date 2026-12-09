@@ -4,7 +4,7 @@ use crate::tbc::{
     Language, NpcTextUpdate, NpcTextUpdateEmote,
 };
 
-/// Auto generated from the original `wowm` in file [`wow_message_parser/wowm/world/gossip/smsg_npc_text_update.wowm:10`](https://github.com/gtker/wow_messages/tree/main/wow_message_parser/wowm/world/gossip/smsg_npc_text_update.wowm#L10):
+/// Auto generated from the original `wowm` in file [`wow_message_parser/wowm/world/gossip/smsg_npc_text_update.wowm:11`](https://github.com/gtker/wow_messages/tree/main/wow_message_parser/wowm/world/gossip/smsg_npc_text_update.wowm#L11):
 /// ```text
 /// smsg SMSG_NPC_TEXT_UPDATE = 0x0180 {
 ///     u32 text_id;
@@ -67,11 +67,8 @@ impl crate::Message for SMSG_NPC_TEXT_UPDATE {
             writeln!(s, "        {{").unwrap();
             // Members
             writeln!(s, "            probability = {};", if v.probability.to_string().contains('.') { v.probability.to_string() } else { format!("{}.0", v.probability) }).unwrap();
-            writeln!(s, "            texts = [").unwrap();
-            for v in v.texts.as_slice() {
-                write!(s, "\"{v}\", ").unwrap();
-            }
-            writeln!(s, "            ];").unwrap();
+            writeln!(s, "            male_text = \"{}\";", v.male_text).unwrap();
+            writeln!(s, "            female_text = \"{}\";", v.female_text).unwrap();
             writeln!(s, "            language = {};", v.language.as_test_case_value()).unwrap();
             writeln!(s, "            emotes = [").unwrap();
             for v in v.emotes.as_slice() {
@@ -103,11 +100,8 @@ impl crate::Message for SMSG_NPC_TEXT_UPDATE {
         for (i, v) in self.texts.iter().enumerate() {
             writeln!(s, "    /* texts: NpcTextUpdate[8] {i} start */").unwrap();
             crate::util::write_bytes(&mut s, &mut bytes, 4, "probability", "        ");
-            writeln!(s, "    /* texts: CString[2] start */").unwrap();
-            for (i, v) in v.texts.iter().enumerate() {
-                crate::util::write_bytes(&mut s, &mut bytes, v.len() + 1, &format!("texts {i}"), "        ");
-            }
-            writeln!(s, "    /* texts: CString[2] end */").unwrap();
+            crate::util::write_bytes(&mut s, &mut bytes, v.male_text.len() + 1, "male_text", "        ");
+            crate::util::write_bytes(&mut s, &mut bytes, v.female_text.len() + 1, "female_text", "        ");
             crate::util::write_bytes(&mut s, &mut bytes, 4, "language", "        ");
             writeln!(s, "    /* emotes: NpcTextUpdateEmote[3] start */").unwrap();
             for (i, v) in v.emotes.iter().enumerate() {
