@@ -17,7 +17,7 @@ pub struct CMSG_GUILD_SET_OFFICER_NOTE {
 impl crate::private::Sealed for CMSG_GUILD_SET_OFFICER_NOTE {}
 impl CMSG_GUILD_SET_OFFICER_NOTE {
     fn read_inner(mut r: &mut &[u8], body_size: u32) -> Result<Self, crate::errors::ParseErrorKind> {
-        if !(2..=512).contains(&body_size) {
+        if !(2..=8192).contains(&body_size) {
             return Err(crate::errors::ParseErrorKind::InvalidSize);
         }
 

@@ -38,7 +38,7 @@ pub struct CMSG_CALENDAR_UPDATE_EVENT {
 impl crate::private::Sealed for CMSG_CALENDAR_UPDATE_EVENT {}
 impl CMSG_CALENDAR_UPDATE_EVENT {
     fn read_inner(mut r: &mut &[u8], body_size: u32) -> Result<Self, crate::errors::ParseErrorKind> {
-        if !(40..=550).contains(&body_size) {
+        if !(40..=8230).contains(&body_size) {
             return Err(crate::errors::ParseErrorKind::InvalidSize);
         }
 

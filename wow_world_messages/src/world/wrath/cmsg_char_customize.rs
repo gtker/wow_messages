@@ -31,7 +31,7 @@ pub struct CMSG_CHAR_CUSTOMIZE {
 impl crate::private::Sealed for CMSG_CHAR_CUSTOMIZE {}
 impl CMSG_CHAR_CUSTOMIZE {
     fn read_inner(mut r: &mut &[u8], body_size: u32) -> Result<Self, crate::errors::ParseErrorKind> {
-        if !(15..=270).contains(&body_size) {
+        if !(15..=4110).contains(&body_size) {
             return Err(crate::errors::ParseErrorKind::InvalidSize);
         }
 

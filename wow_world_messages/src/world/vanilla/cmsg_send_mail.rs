@@ -41,7 +41,7 @@ pub struct CMSG_SEND_MAIL {
 impl crate::private::Sealed for CMSG_SEND_MAIL {}
 impl CMSG_SEND_MAIL {
     fn read_inner(mut r: &mut &[u8], body_size: u32) -> Result<Self, crate::errors::ParseErrorKind> {
-        if !(43..=808).contains(&body_size) {
+        if !(43..=12328).contains(&body_size) {
             return Err(crate::errors::ParseErrorKind::InvalidSize);
         }
 

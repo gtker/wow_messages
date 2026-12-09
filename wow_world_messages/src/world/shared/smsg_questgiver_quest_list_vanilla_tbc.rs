@@ -29,7 +29,7 @@ pub struct SMSG_QUESTGIVER_QUEST_LIST {
 impl crate::private::Sealed for SMSG_QUESTGIVER_QUEST_LIST {}
 impl SMSG_QUESTGIVER_QUEST_LIST {
     fn read_inner(mut r: &mut &[u8], body_size: u32) -> Result<Self, crate::errors::ParseErrorKind> {
-        if !(18..=68881).contains(&body_size) {
+        if !(18..=1055761).contains(&body_size) {
             return Err(crate::errors::ParseErrorKind::InvalidSize);
         }
 

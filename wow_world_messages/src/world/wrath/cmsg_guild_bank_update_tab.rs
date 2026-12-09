@@ -22,7 +22,7 @@ pub struct CMSG_GUILD_BANK_UPDATE_TAB {
 impl crate::private::Sealed for CMSG_GUILD_BANK_UPDATE_TAB {}
 impl CMSG_GUILD_BANK_UPDATE_TAB {
     fn read_inner(mut r: &mut &[u8], body_size: u32) -> Result<Self, crate::errors::ParseErrorKind> {
-        if !(11..=521).contains(&body_size) {
+        if !(11..=8201).contains(&body_size) {
             return Err(crate::errors::ParseErrorKind::InvalidSize);
         }
 

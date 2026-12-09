@@ -35,7 +35,7 @@ pub struct SMSG_GUILD_BANK_LIST {
 impl crate::private::Sealed for SMSG_GUILD_BANK_LIST {}
 impl SMSG_GUILD_BANK_LIST {
     fn read_inner(mut r: &mut &[u8], body_size: u32) -> Result<Self, crate::errors::ParseErrorKind> {
-        if !(15..=465681).contains(&body_size) {
+        if !(15..=2431761).contains(&body_size) {
             return Err(crate::errors::ParseErrorKind::InvalidSize);
         }
 

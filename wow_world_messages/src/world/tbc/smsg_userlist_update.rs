@@ -24,7 +24,7 @@ pub struct SMSG_USERLIST_UPDATE {
 impl crate::private::Sealed for SMSG_USERLIST_UPDATE {}
 impl SMSG_USERLIST_UPDATE {
     fn read_inner(mut r: &mut &[u8], body_size: u32) -> Result<Self, crate::errors::ParseErrorKind> {
-        if !(15..=270).contains(&body_size) {
+        if !(15..=4110).contains(&body_size) {
             return Err(crate::errors::ParseErrorKind::InvalidSize);
         }
 

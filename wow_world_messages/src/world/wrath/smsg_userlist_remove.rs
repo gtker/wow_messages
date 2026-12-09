@@ -22,7 +22,7 @@ pub struct SMSG_USERLIST_REMOVE {
 impl crate::private::Sealed for SMSG_USERLIST_REMOVE {}
 impl SMSG_USERLIST_REMOVE {
     fn read_inner(mut r: &mut &[u8], body_size: u32) -> Result<Self, crate::errors::ParseErrorKind> {
-        if !(14..=269).contains(&body_size) {
+        if !(14..=4109).contains(&body_size) {
             return Err(crate::errors::ParseErrorKind::InvalidSize);
         }
 

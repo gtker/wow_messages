@@ -18,7 +18,7 @@ pub struct CMSG_CAST_SPELL {
 impl crate::private::Sealed for CMSG_CAST_SPELL {}
 impl CMSG_CAST_SPELL {
     fn read_inner(mut r: &mut &[u8], body_size: u32) -> Result<Self, crate::errors::ParseErrorKind> {
-        if !(6..=322).contains(&body_size) {
+        if !(6..=4162).contains(&body_size) {
             return Err(crate::errors::ParseErrorKind::InvalidSize);
         }
 

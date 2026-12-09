@@ -20,7 +20,7 @@ pub struct CMSG_SET_PLAYER_DECLINED_NAMES {
 impl crate::private::Sealed for CMSG_SET_PLAYER_DECLINED_NAMES {}
 impl CMSG_SET_PLAYER_DECLINED_NAMES {
     fn read_inner(mut r: &mut &[u8], body_size: u32) -> Result<Self, crate::errors::ParseErrorKind> {
-        if !(14..=1544).contains(&body_size) {
+        if !(14..=24584).contains(&body_size) {
             return Err(crate::errors::ParseErrorKind::InvalidSize);
         }
 

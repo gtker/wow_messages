@@ -31,7 +31,7 @@ pub struct CMSG_AUTH_SESSION {
 impl crate::private::Sealed for CMSG_AUTH_SESSION {}
 impl CMSG_AUTH_SESSION {
     fn read_inner(mut r: &mut &[u8], body_size: u32) -> Result<Self, crate::errors::ParseErrorKind> {
-        if !(37..=65827).contains(&body_size) {
+        if !(37..=69667).contains(&body_size) {
             return Err(crate::errors::ParseErrorKind::InvalidSize);
         }
 

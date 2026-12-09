@@ -33,7 +33,7 @@ pub struct CMSG_GMTICKET_CREATE {
 impl crate::private::Sealed for CMSG_GMTICKET_CREATE {}
 impl CMSG_GMTICKET_CREATE {
     fn read_inner(mut r: &mut &[u8], body_size: u32) -> Result<Self, crate::errors::ParseErrorKind> {
-        if !(19..=66072).contains(&body_size) {
+        if !(19..=73752).contains(&body_size) {
             return Err(crate::errors::ParseErrorKind::InvalidSize);
         }
 

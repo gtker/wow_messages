@@ -22,7 +22,7 @@ pub struct MessageWithComplexTypes {
 impl crate::private::Sealed for MessageWithComplexTypes {}
 impl MessageWithComplexTypes {
     fn read_inner(mut r: &mut &[u8], body_size: u32) -> Result<Self, crate::errors::ParseErrorKind> {
-        if !(23..=534).contains(&body_size) {
+        if !(23..=4374).contains(&body_size) {
             return Err(crate::errors::ParseErrorKind::InvalidSize);
         }
 

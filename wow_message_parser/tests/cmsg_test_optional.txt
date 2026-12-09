@@ -20,7 +20,7 @@ pub struct CMSG_TEST_OPTIONAL {
 impl crate::private::Sealed for CMSG_TEST_OPTIONAL {}
 impl CMSG_TEST_OPTIONAL {
     fn read_inner(mut r: &mut &[u8], body_size: u32) -> Result<Self, crate::errors::ParseErrorKind> {
-        if !(2..=258).contains(&body_size) {
+        if !(2..=4098).contains(&body_size) {
             return Err(crate::errors::ParseErrorKind::InvalidSize);
         }
 

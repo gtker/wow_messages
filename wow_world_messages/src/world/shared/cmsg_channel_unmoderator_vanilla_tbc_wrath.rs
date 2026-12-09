@@ -16,7 +16,7 @@ pub struct CMSG_CHANNEL_UNMODERATOR {
 impl crate::private::Sealed for CMSG_CHANNEL_UNMODERATOR {}
 impl CMSG_CHANNEL_UNMODERATOR {
     fn read_inner(mut r: &mut &[u8], body_size: u32) -> Result<Self, crate::errors::ParseErrorKind> {
-        if !(2..=512).contains(&body_size) {
+        if !(2..=8192).contains(&body_size) {
             return Err(crate::errors::ParseErrorKind::InvalidSize);
         }
 

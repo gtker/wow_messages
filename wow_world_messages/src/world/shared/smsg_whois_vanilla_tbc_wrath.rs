@@ -15,7 +15,7 @@ pub struct SMSG_WHOIS {
 impl crate::private::Sealed for SMSG_WHOIS {}
 impl SMSG_WHOIS {
     fn read_inner(mut r: &mut &[u8], body_size: u32) -> Result<Self, crate::errors::ParseErrorKind> {
-        if !(1..=256).contains(&body_size) {
+        if !(1..=4096).contains(&body_size) {
             return Err(crate::errors::ParseErrorKind::InvalidSize);
         }
 

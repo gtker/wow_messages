@@ -20,7 +20,7 @@ pub struct SMSG_NPC_TEXT_UPDATE {
 impl crate::private::Sealed for SMSG_NPC_TEXT_UPDATE {}
 impl SMSG_NPC_TEXT_UPDATE {
     fn read_inner(mut r: &mut &[u8], body_size: u32) -> Result<Self, crate::errors::ParseErrorKind> {
-        if !(276..=4356).contains(&body_size) {
+        if !(276..=65796).contains(&body_size) {
             return Err(crate::errors::ParseErrorKind::InvalidSize);
         }
 

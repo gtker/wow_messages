@@ -35,7 +35,7 @@ pub struct CMSG_AUCTION_LIST_ITEMS {
 impl crate::private::Sealed for CMSG_AUCTION_LIST_ITEMS {}
 impl CMSG_AUCTION_LIST_ITEMS {
     fn read_inner(mut r: &mut &[u8], body_size: u32) -> Result<Self, crate::errors::ParseErrorKind> {
-        if !(32..=287).contains(&body_size) {
+        if !(32..=4127).contains(&body_size) {
             return Err(crate::errors::ParseErrorKind::InvalidSize);
         }
 

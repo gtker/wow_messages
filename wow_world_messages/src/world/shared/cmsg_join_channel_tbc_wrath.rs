@@ -22,7 +22,7 @@ pub struct CMSG_JOIN_CHANNEL {
 impl crate::private::Sealed for CMSG_JOIN_CHANNEL {}
 impl CMSG_JOIN_CHANNEL {
     fn read_inner(mut r: &mut &[u8], body_size: u32) -> Result<Self, crate::errors::ParseErrorKind> {
-        if !(8..=518).contains(&body_size) {
+        if !(8..=8198).contains(&body_size) {
             return Err(crate::errors::ParseErrorKind::InvalidSize);
         }
 

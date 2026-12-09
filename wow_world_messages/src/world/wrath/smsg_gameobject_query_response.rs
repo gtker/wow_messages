@@ -30,7 +30,7 @@ pub struct SMSG_GAMEOBJECT_QUERY_RESPONSE {
 impl crate::private::Sealed for SMSG_GAMEOBJECT_QUERY_RESPONSE {}
 impl SMSG_GAMEOBJECT_QUERY_RESPONSE {
     fn read_inner(mut r: &mut &[u8], body_size: u32) -> Result<Self, crate::errors::ParseErrorKind> {
-        if !(4..=1856).contains(&body_size) {
+        if !(4..=28736).contains(&body_size) {
             return Err(crate::errors::ParseErrorKind::InvalidSize);
         }
 

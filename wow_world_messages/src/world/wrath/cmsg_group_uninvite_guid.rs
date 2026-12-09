@@ -18,7 +18,7 @@ pub struct CMSG_GROUP_UNINVITE_GUID {
 impl crate::private::Sealed for CMSG_GROUP_UNINVITE_GUID {}
 impl CMSG_GROUP_UNINVITE_GUID {
     fn read_inner(mut r: &mut &[u8], body_size: u32) -> Result<Self, crate::errors::ParseErrorKind> {
-        if !(9..=264).contains(&body_size) {
+        if !(9..=4104).contains(&body_size) {
             return Err(crate::errors::ParseErrorKind::InvalidSize);
         }
 

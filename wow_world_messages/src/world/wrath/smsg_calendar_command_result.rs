@@ -22,7 +22,7 @@ pub struct SMSG_CALENDAR_COMMAND_RESULT {
 impl crate::private::Sealed for SMSG_CALENDAR_COMMAND_RESULT {}
 impl SMSG_CALENDAR_COMMAND_RESULT {
     fn read_inner(mut r: &mut &[u8], body_size: u32) -> Result<Self, crate::errors::ParseErrorKind> {
-        if !(10..=265).contains(&body_size) {
+        if !(10..=4105).contains(&body_size) {
             return Err(crate::errors::ParseErrorKind::InvalidSize);
         }
 

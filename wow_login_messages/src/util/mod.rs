@@ -12,7 +12,7 @@ pub use async_std_impl::*;
 
 use std::io::Read;
 
-pub(crate) const CSTRING_LARGEST_ALLOWED: usize = 256;
+pub(crate) const CSTRING_LARGEST_ALLOWED: usize = 4096;
 
 #[cfg(feature = "sync")]
 pub fn read_fixed_string_to_vec<R: Read>(
@@ -48,10 +48,12 @@ pub fn read_bool_u8<R: Read>(r: &mut R) -> Result<bool, std::io::Error> {
     Ok(match v {
         0 => false,
         1 => true,
-        v => return Err(std::io::Error::new(
-            std::io::ErrorKind::InvalidData,
-            format!("invalid integer for bool: {v}")
-        )),
+        v => {
+            return Err(std::io::Error::new(
+                std::io::ErrorKind::InvalidData,
+                format!("invalid integer for bool: {v}"),
+            ))
+        }
     })
 }
 

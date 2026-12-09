@@ -30,7 +30,7 @@ pub struct SMSG_FRIEND_STATUS {
 impl crate::private::Sealed for SMSG_FRIEND_STATUS {}
 impl SMSG_FRIEND_STATUS {
     fn read_inner(mut r: &mut &[u8], body_size: u32) -> Result<Self, crate::errors::ParseErrorKind> {
-        if !(9..=278).contains(&body_size) {
+        if !(9..=4118).contains(&body_size) {
             return Err(crate::errors::ParseErrorKind::InvalidSize);
         }
 

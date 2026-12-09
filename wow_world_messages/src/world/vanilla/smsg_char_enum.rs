@@ -18,7 +18,7 @@ pub struct SMSG_CHAR_ENUM {
 impl crate::private::Sealed for SMSG_CHAR_ENUM {}
 impl SMSG_CHAR_ENUM {
     fn read_inner(mut r: &mut &[u8], body_size: u32) -> Result<Self, crate::errors::ParseErrorKind> {
-        if !(1..=105985).contains(&body_size) {
+        if !(1..=1089025).contains(&body_size) {
             return Err(crate::errors::ParseErrorKind::InvalidSize);
         }
 

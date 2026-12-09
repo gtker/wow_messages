@@ -16,7 +16,7 @@ pub struct CMSG_GROUP_CHANGE_SUB_GROUP {
 impl crate::private::Sealed for CMSG_GROUP_CHANGE_SUB_GROUP {}
 impl CMSG_GROUP_CHANGE_SUB_GROUP {
     fn read_inner(mut r: &mut &[u8], body_size: u32) -> Result<Self, crate::errors::ParseErrorKind> {
-        if !(2..=257).contains(&body_size) {
+        if !(2..=4097).contains(&body_size) {
             return Err(crate::errors::ParseErrorKind::InvalidSize);
         }
 

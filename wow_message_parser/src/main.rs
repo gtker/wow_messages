@@ -93,7 +93,7 @@ const MAX_ALLOCATION_SIZE_WRATH: i128 = 0x7F_FF_FF;
 
 // Also used in /utils.rs
 const CSTRING_SMALLEST_ALLOWED: u8 = 1;
-const CSTRING_LARGEST_ALLOWED: u16 = 256; // 256 is a guess
+const CSTRING_LARGEST_ALLOWED: u16 = 4096; // 4096 is a guess
 
 const SIZED_CSTRING_SMALLEST_ALLOWED: u8 = 4 + 1;
 const SIZED_CSTRING_LARGEST_ALLOWED: u16 = 4 + 8000; // 8000 is a guess

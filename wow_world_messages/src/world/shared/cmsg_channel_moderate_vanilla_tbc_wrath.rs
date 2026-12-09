@@ -14,7 +14,7 @@ pub struct CMSG_CHANNEL_MODERATE {
 impl crate::private::Sealed for CMSG_CHANNEL_MODERATE {}
 impl CMSG_CHANNEL_MODERATE {
     fn read_inner(mut r: &mut &[u8], body_size: u32) -> Result<Self, crate::errors::ParseErrorKind> {
-        if !(1..=256).contains(&body_size) {
+        if !(1..=4096).contains(&body_size) {
             return Err(crate::errors::ParseErrorKind::InvalidSize);
         }
 

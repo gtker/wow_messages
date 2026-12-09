@@ -62,7 +62,7 @@ pub struct SMSG_SPELL_GO {
 impl crate::private::Sealed for SMSG_SPELL_GO {}
 impl SMSG_SPELL_GO {
     fn read_inner(mut r: &mut &[u8], body_size: u32) -> Result<Self, crate::errors::ParseErrorKind> {
-        if !(21..=4980).contains(&body_size) {
+        if !(21..=8820).contains(&body_size) {
             return Err(crate::errors::ParseErrorKind::InvalidSize);
         }
 

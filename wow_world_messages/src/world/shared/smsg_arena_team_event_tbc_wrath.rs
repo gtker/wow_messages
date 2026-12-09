@@ -43,7 +43,7 @@ pub struct SMSG_ARENA_TEAM_EVENT {
 impl crate::private::Sealed for SMSG_ARENA_TEAM_EVENT {}
 impl SMSG_ARENA_TEAM_EVENT {
     fn read_inner(mut r: &mut &[u8], body_size: u32) -> Result<Self, crate::errors::ParseErrorKind> {
-        if !(2..=66306).contains(&body_size) {
+        if !(2..=1060866).contains(&body_size) {
             return Err(crate::errors::ParseErrorKind::InvalidSize);
         }
 

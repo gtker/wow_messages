@@ -52,7 +52,7 @@ pub struct CMSG_PETITION_BUY {
 impl crate::private::Sealed for CMSG_PETITION_BUY {}
 impl CMSG_PETITION_BUY {
     fn read_inner(mut r: &mut &[u8], body_size: u32) -> Result<Self, crate::errors::ParseErrorKind> {
-        if !(72..=327).contains(&body_size) {
+        if !(72..=4167).contains(&body_size) {
             return Err(crate::errors::ParseErrorKind::InvalidSize);
         }
 

@@ -18,7 +18,7 @@ pub struct CMSG_TEST_ENDLESS_U8 {
 impl crate::private::Sealed for CMSG_TEST_ENDLESS_U8 {}
 impl CMSG_TEST_ENDLESS_U8 {
     fn read_inner(mut r: &mut &[u8], body_size: u32) -> Result<Self, crate::errors::ParseErrorKind> {
-        if !(2..=65792).contains(&body_size) {
+        if !(2..=69632).contains(&body_size) {
             return Err(crate::errors::ParseErrorKind::InvalidSize);
         }
 

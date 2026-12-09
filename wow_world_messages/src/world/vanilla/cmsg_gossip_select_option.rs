@@ -22,7 +22,7 @@ pub struct CMSG_GOSSIP_SELECT_OPTION {
 impl crate::private::Sealed for CMSG_GOSSIP_SELECT_OPTION {}
 impl CMSG_GOSSIP_SELECT_OPTION {
     fn read_inner(mut r: &mut &[u8], body_size: u32) -> Result<Self, crate::errors::ParseErrorKind> {
-        if !(12..=268).contains(&body_size) {
+        if !(12..=4108).contains(&body_size) {
             return Err(crate::errors::ParseErrorKind::InvalidSize);
         }
 

@@ -2,7 +2,7 @@ use crate::errors::{ParseErrorKind, MAX_ALLOCATION_SIZE_WRATH};
 use std::io::Read;
 
 pub fn read_c_string_to_vec<R: Read>(r: &mut R) -> Result<Vec<u8>, std::io::Error> {
-    const CSTRING_LARGEST_ALLOWED: usize = 256;
+    const CSTRING_LARGEST_ALLOWED: usize = 4096;
 
     let mut v = Vec::with_capacity(CSTRING_LARGEST_ALLOWED);
 

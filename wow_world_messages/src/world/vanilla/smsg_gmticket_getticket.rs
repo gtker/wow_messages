@@ -37,7 +37,7 @@ pub enum SMSG_GMTICKET_GETTICKET {
 impl crate::private::Sealed for SMSG_GMTICKET_GETTICKET {}
 impl SMSG_GMTICKET_GETTICKET {
     fn read_inner(mut r: &mut &[u8], body_size: u32) -> Result<Self, crate::errors::ParseErrorKind> {
-        if !(4..=275).contains(&body_size) {
+        if !(4..=4115).contains(&body_size) {
             return Err(crate::errors::ParseErrorKind::InvalidSize);
         }
 

@@ -23,7 +23,7 @@ pub struct MSG_LIST_STABLED_PETS_Server {
 impl crate::private::Sealed for MSG_LIST_STABLED_PETS_Server {}
 impl MSG_LIST_STABLED_PETS_Server {
     fn read_inner(mut r: &mut &[u8], body_size: u32) -> Result<Self, crate::errors::ParseErrorKind> {
-        if !(10..=69898).contains(&body_size) {
+        if !(10..=1052938).contains(&body_size) {
             return Err(crate::errors::ParseErrorKind::InvalidSize);
         }
 

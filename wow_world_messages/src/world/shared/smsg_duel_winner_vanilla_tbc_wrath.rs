@@ -20,7 +20,7 @@ pub struct SMSG_DUEL_WINNER {
 impl crate::private::Sealed for SMSG_DUEL_WINNER {}
 impl SMSG_DUEL_WINNER {
     fn read_inner(mut r: &mut &[u8], body_size: u32) -> Result<Self, crate::errors::ParseErrorKind> {
-        if !(3..=513).contains(&body_size) {
+        if !(3..=8193).contains(&body_size) {
             return Err(crate::errors::ParseErrorKind::InvalidSize);
         }
 

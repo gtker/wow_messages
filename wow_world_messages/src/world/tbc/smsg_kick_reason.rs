@@ -17,7 +17,7 @@ pub struct SMSG_KICK_REASON {
 impl crate::private::Sealed for SMSG_KICK_REASON {}
 impl SMSG_KICK_REASON {
     fn read_inner(mut r: &mut &[u8], body_size: u32) -> Result<Self, crate::errors::ParseErrorKind> {
-        if !(2..=257).contains(&body_size) {
+        if !(2..=4097).contains(&body_size) {
             return Err(crate::errors::ParseErrorKind::InvalidSize);
         }
 

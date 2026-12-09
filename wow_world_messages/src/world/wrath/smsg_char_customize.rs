@@ -141,7 +141,7 @@ pub enum SMSG_CHAR_CUSTOMIZE {
 impl crate::private::Sealed for SMSG_CHAR_CUSTOMIZE {}
 impl SMSG_CHAR_CUSTOMIZE {
     fn read_inner(mut r: &mut &[u8], body_size: u32) -> Result<Self, crate::errors::ParseErrorKind> {
-        if !(1..=271).contains(&body_size) {
+        if !(1..=4111).contains(&body_size) {
             return Err(crate::errors::ParseErrorKind::InvalidSize);
         }
 
