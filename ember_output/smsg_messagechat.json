@@ -35,6 +35,23 @@
           "when": {
             "op": "eq",
             "field": "chat_type",
+            "value": "RAID_BOSS_WHISPER"
+          },
+          "fields": [
+            {
+              "name": "monster_name",
+              "type": "PrefixedString32"
+            },
+            {
+              "name": "monster",
+              "type": "uint64"
+            }
+          ]
+        },
+        {
+          "when": {
+            "op": "eq",
+            "field": "chat_type",
             "value": "RAID_BOSS_EMOTE"
           },
           "fields": [

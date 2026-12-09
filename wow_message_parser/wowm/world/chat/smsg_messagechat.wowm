@@ -11,6 +11,7 @@ smsg SMSG_MESSAGECHAT = 0x0096 {
     ChatType chat_type;
     Language language;
     if (chat_type == MONSTER_WHISPER
+     || chat_type == RAID_BOSS_WHISPER
      || chat_type == RAID_BOSS_EMOTE
      || chat_type == MONSTER_EMOTE) {
         SizedCString monster_name;

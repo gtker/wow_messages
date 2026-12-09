@@ -162841,8 +162841,8 @@
         ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/chat/smsg_messagechat.wowm",
-          "start_position": 73,
-          "end_position": 82
+          "start_position": 74,
+          "end_position": 83
         }
       },
       {
@@ -317306,6 +317306,7 @@
               "variable_name": "chat_type",
               "values": [
                 "MONSTER_WHISPER",
+                "RAID_BOSS_WHISPER",
                 "RAID_BOSS_EMOTE",
                 "MONSTER_EMOTE"
               ],
@@ -317678,7 +317679,6 @@
                     "BG_SYSTEM_HORDE",
                     "RAID_LEADER",
                     "RAID_WARNING",
-                    "RAID_BOSS_WHISPER",
                     "BATTLEGROUND",
                     "BATTLEGROUND_LEADER"
                   ],
@@ -318054,15 +318054,15 @@
             },
             "file_info": {
               "file_name": "wow_message_parser/wowm/world/chat/smsg_messagechat.wowm",
-              "start_position": 51,
-              "end_position": 71
+              "start_position": 52,
+              "end_position": 72
             }
           }
         ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/chat/smsg_messagechat.wowm",
           "start_position": 10,
-          "end_position": 49
+          "end_position": 50
         },
         "only_has_io_error": false,
         "has_manual_size_field": false,
@@ -318298,7 +318298,12 @@
               ],
               "RAID_BOSS_WHISPER": [
                 {
-                  "name": "sender2",
+                  "name": "monster",
+                  "is_elseif_flag": false,
+                  "enum_part_of_separate_statements": false
+                },
+                {
+                  "name": "monster_name",
                   "is_elseif_flag": false,
                   "enum_part_of_separate_statements": false
                 }
@@ -318825,8 +318830,8 @@
         "tests": [],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/chat/smsg_messagechat.wowm",
-          "start_position": 84,
-          "end_position": 114
+          "start_position": 85,
+          "end_position": 115
         },
         "only_has_io_error": false,
         "has_manual_size_field": false,
@@ -319844,8 +319849,8 @@
         "tests": [],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/chat/smsg_messagechat.wowm",
-          "start_position": 116,
-          "end_position": 164
+          "start_position": 117,
+          "end_position": 165
         },
         "only_has_io_error": false,
         "has_manual_size_field": false,

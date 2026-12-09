@@ -5,7 +5,7 @@ use crate::tbc::{
     ChatType, Language, NamedGuid, PlayerChatTag,
 };
 
-/// Auto generated from the original `wowm` in file [`wow_message_parser/wowm/world/chat/smsg_messagechat.wowm:84`](https://github.com/gtker/wow_messages/tree/main/wow_message_parser/wowm/world/chat/smsg_messagechat.wowm#L84):
+/// Auto generated from the original `wowm` in file [`wow_message_parser/wowm/world/chat/smsg_messagechat.wowm:85`](https://github.com/gtker/wow_messages/tree/main/wow_message_parser/wowm/world/chat/smsg_messagechat.wowm#L85):
 /// ```text
 /// smsg SMSG_MESSAGECHAT = 0x0096 {
 ///     ChatType chat_type;
