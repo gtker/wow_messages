@@ -356,7 +356,7 @@ enum ChatType : u8 {
     RESTRICTED             = 0x2E;
 }
 
-enum Language : u8 {
+enum Language : u32 {
     UNIVERSAL      = 0;
     ORCISH         = 1;
     DARNASSIAN     = 2;
@@ -375,6 +375,7 @@ enum Language : u8 {
     ZOMBIE         = 36;
     GNOMISH_BINARY = 37;
     GOBLIN_BINARY  = 38;
+    ADDON          = 0xFFFFFFFF;
 } {
     rust_base_type = "true";
     versions = "3";

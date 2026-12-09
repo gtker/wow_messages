@@ -42133,8 +42133,8 @@
         ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/social/social_common_2_4_3.wowm",
-          "start_position": 383,
-          "end_position": 426
+          "start_position": 384,
+          "end_position": 427
         }
       },
       {
@@ -154752,9 +154752,17 @@
               "original_string": "38"
             },
             "tags": {}
+          },
+          {
+            "name": "ADDON",
+            "value": {
+              "value": "4294967295",
+              "original_string": "0xFFFFFFFF"
+            },
+            "tags": {}
           }
         ],
-        "integer_type": "U8",
+        "integer_type": "U32",
         "tags": {
           "version": {
             "version_type_tag": "world",
@@ -154802,7 +154810,7 @@
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/social/social_common_2_4_3.wowm",
           "start_position": 359,
-          "end_position": 381
+          "end_position": 382
         }
       },
       {
@@ -241263,8 +241271,8 @@
         },
         "sizes": {
           "constant_sized": false,
-          "minimum_size": 31,
-          "maximum_size": 541
+          "minimum_size": 34,
+          "maximum_size": 544
         },
         "members": [
           {
@@ -241310,7 +241318,7 @@
               "data_type": {
                 "data_type_tag": "Enum",
                 "type_name": "Language",
-                "integer_type": "U8",
+                "integer_type": "U32",
                 "tags": {
                   "version": {
                     "version_type_tag": "world",
@@ -241515,8 +241523,8 @@
         },
         "sizes": {
           "constant_sized": false,
-          "minimum_size": 31,
-          "maximum_size": 541
+          "minimum_size": 34,
+          "maximum_size": 544
         },
         "members": [
           {
@@ -241562,7 +241570,7 @@
               "data_type": {
                 "data_type_tag": "Enum",
                 "type_name": "Language",
-                "integer_type": "U8",
+                "integer_type": "U32",
                 "tags": {
                   "version": {
                     "version_type_tag": "world",
@@ -289574,7 +289582,7 @@
                       }
                     }
                   },
-                  "upcast": true
+                  "upcast": false
                 },
                 "constant_value": null,
                 "used_as_size_in": null,
@@ -291861,7 +291869,7 @@
                       }
                     }
                   },
-                  "upcast": true
+                  "upcast": false
                 },
                 "constant_value": null,
                 "used_as_size_in": null,
@@ -316541,7 +316549,7 @@
                     }
                   }
                 },
-                "upcast": true
+                "upcast": false
               },
               "constant_value": null,
               "used_as_size_in": null,
@@ -316802,7 +316810,7 @@
                     }
                   }
                 },
-                "upcast": true
+                "upcast": false
               },
               "constant_value": null,
               "used_as_size_in": null,
@@ -318277,7 +318285,7 @@
                     }
                   }
                 },
-                "upcast": true
+                "upcast": false
               },
               "constant_value": null,
               "used_as_size_in": null,
@@ -319105,7 +319113,7 @@
                     }
                   }
                 },
-                "upcast": true
+                "upcast": false
               },
               "constant_value": null,
               "used_as_size_in": null,
@@ -539206,8 +539214,8 @@
         },
         "sizes": {
           "constant_sized": false,
-          "minimum_size": 252,
-          "maximum_size": 4332
+          "minimum_size": 276,
+          "maximum_size": 4356
         },
         "members": [
           {
@@ -539240,8 +539248,8 @@
                     },
                     "sizes": {
                       "constant_sized": false,
-                      "minimum_size": 31,
-                      "maximum_size": 541
+                      "minimum_size": 34,
+                      "maximum_size": 544
                     },
                     "members": [
                       {
@@ -539287,7 +539295,7 @@
                           "data_type": {
                             "data_type_tag": "Enum",
                             "type_name": "Language",
-                            "integer_type": "U8",
+                            "integer_type": "U32",
                             "tags": {
                               "version": {
                                 "version_type_tag": "world",
@@ -539547,8 +539555,8 @@
         },
         "sizes": {
           "constant_sized": false,
-          "minimum_size": 252,
-          "maximum_size": 4332
+          "minimum_size": 276,
+          "maximum_size": 4356
         },
         "members": [
           {
@@ -539581,8 +539589,8 @@
                     },
                     "sizes": {
                       "constant_sized": false,
-                      "minimum_size": 31,
-                      "maximum_size": 541
+                      "minimum_size": 34,
+                      "maximum_size": 544
                     },
                     "members": [
                       {
@@ -539628,7 +539636,7 @@
                           "data_type": {
                             "data_type_tag": "Enum",
                             "type_name": "Language",
-                            "integer_type": "U8",
+                            "integer_type": "U32",
                             "tags": {
                               "version": {
                                 "version_type_tag": "world",
@@ -744235,7 +744243,7 @@
                     }
                   }
                 },
-                "upcast": true
+                "upcast": false
               },
               "constant_value": null,
               "used_as_size_in": null,
@@ -745922,7 +745930,7 @@
                     }
                   }
                 },
-                "upcast": true
+                "upcast": false
               },
               "constant_value": null,
               "used_as_size_in": null,

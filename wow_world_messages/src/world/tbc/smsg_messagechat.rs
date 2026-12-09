@@ -9,7 +9,7 @@ use crate::tbc::{
 /// ```text
 /// smsg SMSG_MESSAGECHAT = 0x0096 {
 ///     ChatType chat_type;
-///     (u32)Language language;
+///     Language language;
 ///     if (chat_type == MONSTER_SAY
 ///         || chat_type == MONSTER_PARTY
 ///         || chat_type == MONSTER_YELL
@@ -55,7 +55,7 @@ impl SMSG_MESSAGECHAT {
         let chat_type = crate::util::read_u8_le(&mut r)?.try_into()?;
 
         // language: Language
-        let language = (crate::util::read_u32_le(&mut r)? as u8).try_into()?;
+        let language = crate::util::read_u32_le(&mut r)?.try_into()?;
 
         let chat_type_if = match chat_type {
             ChatType::System => {
@@ -1081,7 +1081,7 @@ impl crate::Message for SMSG_MESSAGECHAT {
         w.write_all(&(self.chat_type.as_int().to_le_bytes()))?;
 
         // language: Language
-        w.write_all(&u32::from(self.language.as_int()).to_le_bytes())?;
+        w.write_all(&(self.language.as_int().to_le_bytes()))?;
 
         match &self.chat_type {
             SMSG_MESSAGECHAT_ChatType::System {

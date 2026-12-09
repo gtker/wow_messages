@@ -20,7 +20,7 @@ pub struct SMSG_NPC_TEXT_UPDATE {
 impl crate::private::Sealed for SMSG_NPC_TEXT_UPDATE {}
 impl SMSG_NPC_TEXT_UPDATE {
     fn read_inner(mut r: &mut &[u8], body_size: u32) -> Result<Self, crate::errors::ParseErrorKind> {
-        if !(252..=4332).contains(&body_size) {
+        if !(276..=4356).contains(&body_size) {
             return Err(crate::errors::ParseErrorKind::InvalidSize);
         }
 
@@ -108,7 +108,7 @@ impl crate::Message for SMSG_NPC_TEXT_UPDATE {
                 crate::util::write_bytes(&mut s, &mut bytes, v.len() + 1, &format!("texts {i}"), "        ");
             }
             writeln!(s, "    /* texts: CString[2] end */").unwrap();
-            crate::util::write_bytes(&mut s, &mut bytes, 1, "language", "        ");
+            crate::util::write_bytes(&mut s, &mut bytes, 4, "language", "        ");
             writeln!(s, "    /* emotes: NpcTextUpdateEmote[3] start */").unwrap();
             for (i, v) in v.emotes.iter().enumerate() {
                 writeln!(s, "    /* emotes: NpcTextUpdateEmote[3] {i} start */").unwrap();

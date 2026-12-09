@@ -9,7 +9,7 @@ use crate::wrath::{
 /// ```text
 /// smsg SMSG_GM_MESSAGECHAT = 0x03B3 {
 ///     ChatType chat_type;
-///     (u32)Language language;
+///     Language language;
 ///     Guid sender;
 ///     u32 flags;
 ///     if (chat_type == MONSTER_SAY
@@ -86,7 +86,7 @@ impl SMSG_GM_MESSAGECHAT {
         let chat_type = crate::util::read_u8_le(&mut r)?.try_into()?;
 
         // language: Language
-        let language = (crate::util::read_u32_le(&mut r)? as u8).try_into()?;
+        let language = crate::util::read_u32_le(&mut r)?.try_into()?;
 
         // sender: Guid
         let sender = crate::util::read_guid(&mut r)?;
@@ -2432,7 +2432,7 @@ impl crate::Message for SMSG_GM_MESSAGECHAT {
         w.write_all(&(self.chat_type.as_int().to_le_bytes()))?;
 
         // language: Language
-        w.write_all(&u32::from(self.language.as_int()).to_le_bytes())?;
+        w.write_all(&(self.language.as_int().to_le_bytes()))?;
 
         // sender: Guid
         w.write_all(&self.sender.guid().to_le_bytes())?;

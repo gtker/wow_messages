@@ -60,7 +60,7 @@ impl NpcTextUpdate {
         };
 
         // language: Language
-        let language = crate::util::read_u8_le(&mut r)?.try_into()?;
+        let language = crate::util::read_u32_le(&mut r)?.try_into()?;
 
         // emotes: NpcTextUpdateEmote[3]
         let emotes = {
@@ -85,7 +85,7 @@ impl NpcTextUpdate {
     pub(crate) fn size(&self) -> usize {
         4 // probability: f32
         + self.texts.iter().fold(0, |acc, x| acc + x.len() + 1) // texts: CString[2]
-        + 1 // language: Language
+        + 4 // language: Language
         + 3 * 8 // emotes: NpcTextUpdateEmote[3]
     }
 }

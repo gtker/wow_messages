@@ -1,6 +1,6 @@
 /// Auto generated from the original `wowm` in file [`wow_message_parser/wowm/world/social/social_common_2_4_3.wowm:359`](https://github.com/gtker/wow_messages/tree/main/wow_message_parser/wowm/world/social/social_common_2_4_3.wowm#L359):
 /// ```text
-/// enum Language : u8 {
+/// enum Language : u32 {
 ///     UNIVERSAL = 0;
 ///     ORCISH = 1;
 ///     DARNASSIAN = 2;
@@ -19,6 +19,7 @@
 ///     ZOMBIE = 36;
 ///     GNOMISH_BINARY = 37;
 ///     GOBLIN_BINARY = 38;
+///     ADDON = 0xFFFFFFFF;
 /// }
 /// ```
 #[derive(Debug, Default, PartialEq, Eq, Hash, Ord, PartialOrd, Copy, Clone)]
@@ -43,10 +44,11 @@ pub enum Language {
     Zombie,
     GnomishBinary,
     GoblinBinary,
+    Addon,
 }
 
 impl Language {
-    pub const fn as_int(&self) -> u8 {
+    pub const fn as_int(&self) -> u32 {
         match self {
             Self::Universal => 0x0,
             Self::Orcish => 0x1,
@@ -66,10 +68,11 @@ impl Language {
             Self::Zombie => 0x24,
             Self::GnomishBinary => 0x25,
             Self::GoblinBinary => 0x26,
+            Self::Addon => 0xffffffff,
         }
     }
 
-    pub const fn variants() -> [Self; 18] {
+    pub const fn variants() -> [Self; 19] {
         [
             Self::Universal,
             Self::Orcish,
@@ -89,10 +92,11 @@ impl Language {
             Self::Zombie,
             Self::GnomishBinary,
             Self::GoblinBinary,
+            Self::Addon,
         ]
     }
 
-    pub const fn from_int(value: u8) -> Result<Self, crate::errors::EnumError> {
+    pub const fn from_int(value: u32) -> Result<Self, crate::errors::EnumError> {
         match value {
             0 => Ok(Self::Universal),
             1 => Ok(Self::Orcish),
@@ -112,6 +116,7 @@ impl Language {
             36 => Ok(Self::Zombie),
             37 => Ok(Self::GnomishBinary),
             38 => Ok(Self::GoblinBinary),
+            4294967295 => Ok(Self::Addon),
             v => Err(crate::errors::EnumError::new(NAME, v as i128),)
         }
     }
@@ -139,6 +144,7 @@ impl Language {
             Self::Zombie => "ZOMBIE",
             Self::GnomishBinary => "GNOMISH_BINARY",
             Self::GoblinBinary => "GOBLIN_BINARY",
+            Self::Addon => "ADDON",
         }
     }
 
@@ -167,39 +173,36 @@ impl std::fmt::Display for Language {
             Self::Zombie => "Zombie",
             Self::GnomishBinary => "GnomishBinary",
             Self::GoblinBinary => "GoblinBinary",
+            Self::Addon => "Addon",
         })
-    }
-}
-
-impl TryFrom<u8> for Language {
-    type Error = crate::errors::EnumError;
-    fn try_from(value: u8) -> Result<Self, Self::Error> {
-        Self::from_int(value)
-    }
-}
-
-impl TryFrom<u16> for Language {
-    type Error = crate::errors::EnumError;
-    fn try_from(value: u16) -> Result<Self, Self::Error> {
-        TryInto::<u8>::try_into(value)
-            .map_err(|_| crate::errors::EnumError::new(NAME, value.into()))?
-            .try_into()
     }
 }
 
 impl TryFrom<u32> for Language {
     type Error = crate::errors::EnumError;
     fn try_from(value: u32) -> Result<Self, Self::Error> {
-        TryInto::<u8>::try_into(value)
-            .map_err(|_| crate::errors::EnumError::new(NAME, value.into()))?
-            .try_into()
+        Self::from_int(value)
+    }
+}
+
+impl TryFrom<u8> for Language {
+    type Error = crate::errors::EnumError;
+    fn try_from(value: u8) -> Result<Self, Self::Error> {
+        Self::from_int(value.into())
+    }
+}
+
+impl TryFrom<u16> for Language {
+    type Error = crate::errors::EnumError;
+    fn try_from(value: u16) -> Result<Self, Self::Error> {
+        Self::from_int(value.into())
     }
 }
 
 impl TryFrom<u64> for Language {
     type Error = crate::errors::EnumError;
     fn try_from(value: u64) -> Result<Self, Self::Error> {
-        TryInto::<u8>::try_into(value)
+        TryInto::<u32>::try_into(value)
             .map_err(|_| crate::errors::EnumError::new(NAME, value.into()))?
             .try_into()
     }
@@ -208,15 +211,16 @@ impl TryFrom<u64> for Language {
 impl TryFrom<i8> for Language {
     type Error = crate::errors::EnumError;
     fn try_from(value: i8) -> Result<Self, Self::Error> {
-        let v = u8::from_le_bytes(value.to_le_bytes());
-        Self::from_int(v)
+        TryInto::<u32>::try_into(value)
+            .map_err(|_| crate::errors::EnumError::new(NAME, value.into()))?
+            .try_into()
     }
 }
 
 impl TryFrom<i16> for Language {
     type Error = crate::errors::EnumError;
     fn try_from(value: i16) -> Result<Self, Self::Error> {
-        TryInto::<u8>::try_into(value)
+        TryInto::<u32>::try_into(value)
             .map_err(|_| crate::errors::EnumError::new(NAME, value.into()))?
             .try_into()
     }
@@ -225,16 +229,15 @@ impl TryFrom<i16> for Language {
 impl TryFrom<i32> for Language {
     type Error = crate::errors::EnumError;
     fn try_from(value: i32) -> Result<Self, Self::Error> {
-        TryInto::<u8>::try_into(value)
-            .map_err(|_| crate::errors::EnumError::new(NAME, value.into()))?
-            .try_into()
+        let v = u32::from_le_bytes(value.to_le_bytes());
+        Self::from_int(v)
     }
 }
 
 impl TryFrom<i64> for Language {
     type Error = crate::errors::EnumError;
     fn try_from(value: i64) -> Result<Self, Self::Error> {
-        TryInto::<u8>::try_into(value)
+        TryInto::<u32>::try_into(value)
             .map_err(|_| crate::errors::EnumError::new(NAME, value.into()))?
             .try_into()
     }
@@ -243,7 +246,7 @@ impl TryFrom<i64> for Language {
 impl TryFrom<usize> for Language {
     type Error = crate::errors::EnumError;
     fn try_from(value: usize) -> Result<Self, Self::Error> {
-        TryInto::<u8>::try_into(value)
+        TryInto::<u32>::try_into(value)
             .map_err(|_| crate::errors::EnumError::new(NAME, value as i128))?
             .try_into()
     }

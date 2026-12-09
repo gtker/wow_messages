@@ -1,6 +1,6 @@
 smsg SMSG_GM_MESSAGECHAT = 0x03B2 {
     ChatType chat_type;
-    (u32)Language language;
+    Language language;
     if (chat_type == MONSTER_SAY
      || chat_type == MONSTER_PARTY
      || chat_type == MONSTER_YELL
@@ -39,7 +39,7 @@ smsg SMSG_GM_MESSAGECHAT = 0x03B2 {
 
 smsg SMSG_GM_MESSAGECHAT = 0x03B3 {
     ChatType chat_type;
-    (u32)Language language;
+    Language language;
     Guid sender;
     /// azerothcore sets to 0.
     u32 flags;
