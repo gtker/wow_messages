@@ -14,11 +14,11 @@ flag ChannelFlags : u8 {
 flag ChannelMemberFlags : u8 {
     NONE            = 0x00;
     OWNER           = 0x01;
-    MODERATOR       = 0x04;
-    VOICED          = 0x08;
-    MUTED           = 0x10;
-    CUSTOM          = 0x20;
-    MICROPHONE_MUTE = 0x40;
+    MODERATOR       = 0x02;
+    VOICED          = 0x04;
+    MUTED           = 0x08;
+    CUSTOM          = 0x10;
+    MICROPHONE_MUTE = 0x20;
 }
 
 struct ChannelMember {

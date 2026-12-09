@@ -2507,13 +2507,13 @@
       "kind": "flags",
       "underlying": "uint8",
       "values": {
-        "CUSTOM": 32,
-        "MICROPHONE_MUTE": 64,
-        "MODERATOR": 4,
-        "MUTED": 16,
+        "CUSTOM": 16,
+        "MICROPHONE_MUTE": 32,
+        "MODERATOR": 2,
+        "MUTED": 8,
         "NONE": 0,
         "OWNER": 1,
-        "VOICED": 8
+        "VOICED": 4
       }
     },
     "Character": {

@@ -40515,13 +40515,21 @@
           {
             "name": "MODERATOR",
             "value": {
+              "value": "2",
+              "original_string": "0x02"
+            },
+            "tags": {}
+          },
+          {
+            "name": "VOICED",
+            "value": {
               "value": "4",
               "original_string": "0x04"
             },
             "tags": {}
           },
           {
-            "name": "VOICED",
+            "name": "MUTED",
             "value": {
               "value": "8",
               "original_string": "0x08"
@@ -40529,7 +40537,7 @@
             "tags": {}
           },
           {
-            "name": "MUTED",
+            "name": "CUSTOM",
             "value": {
               "value": "16",
               "original_string": "0x10"
@@ -40537,18 +40545,10 @@
             "tags": {}
           },
           {
-            "name": "CUSTOM",
+            "name": "MICROPHONE_MUTE",
             "value": {
               "value": "32",
               "original_string": "0x20"
-            },
-            "tags": {}
-          },
-          {
-            "name": "MICROPHONE_MUTE",
-            "value": {
-              "value": "64",
-              "original_string": "0x40"
             },
             "tags": {}
           }

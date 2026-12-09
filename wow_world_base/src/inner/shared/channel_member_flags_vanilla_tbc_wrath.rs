@@ -3,11 +3,11 @@
 /// flag ChannelMemberFlags : u8 {
 ///     NONE = 0x00;
 ///     OWNER = 0x01;
-///     MODERATOR = 0x04;
-///     VOICED = 0x08;
-///     MUTED = 0x10;
-///     CUSTOM = 0x20;
-///     MICROPHONE_MUTE = 0x40;
+///     MODERATOR = 0x02;
+///     VOICED = 0x04;
+///     MUTED = 0x08;
+///     CUSTOM = 0x10;
+///     MICROPHONE_MUTE = 0x20;
 /// }
 /// ```
 #[derive(Debug, PartialEq, Eq, Hash, Ord, PartialOrd, Copy, Clone, Default)]
@@ -91,11 +91,11 @@ impl ChannelMemberFlags {
 
     pub const NONE: u8 = 0x00;
     pub const OWNER: u8 = 0x01;
-    pub const MODERATOR: u8 = 0x04;
-    pub const VOICED: u8 = 0x08;
-    pub const MUTED: u8 = 0x10;
-    pub const CUSTOM: u8 = 0x20;
-    pub const MICROPHONE_MUTE: u8 = 0x40;
+    pub const MODERATOR: u8 = 0x02;
+    pub const VOICED: u8 = 0x04;
+    pub const MUTED: u8 = 0x08;
+    pub const CUSTOM: u8 = 0x10;
+    pub const MICROPHONE_MUTE: u8 = 0x20;
 
     pub const fn empty() -> Self {
         Self { inner: 0 }
