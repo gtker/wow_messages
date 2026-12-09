@@ -391,6 +391,7 @@ pub const fn opcode_to_name(opcode: u32) -> Option<&'static str> {
         0x0209 => "SMSG_ACCOUNT_DATA_TIMES",
         0x020a => "CMSG_REQUEST_ACCOUNT_DATA",
         0x020b => "CMSG_UPDATE_ACCOUNT_DATA",
+        0x020c => "SMSG_UPDATE_ACCOUNT_DATA",
         0x0211 => "CMSG_GMTICKET_GETTICKET",
         0x0212 => "SMSG_GMTICKET_GETTICKET",
         0x0214 => "SMSG_GAMEOBJECT_SPAWN_ANIM",

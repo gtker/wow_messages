@@ -5539,6 +5539,7 @@ pub enum ServerOpcodeMessage {
     SMSG_GMTICKET_CREATE(SMSG_GMTICKET_CREATE),
     SMSG_GMTICKET_UPDATETEXT(SMSG_GMTICKET_UPDATETEXT),
     SMSG_ACCOUNT_DATA_TIMES(Box<SMSG_ACCOUNT_DATA_TIMES>),
+    SMSG_UPDATE_ACCOUNT_DATA(Box<SMSG_UPDATE_ACCOUNT_DATA>),
     SMSG_GMTICKET_GETTICKET(Box<SMSG_GMTICKET_GETTICKET>),
     SMSG_GAMEOBJECT_SPAWN_ANIM(SMSG_GAMEOBJECT_SPAWN_ANIM),
     SMSG_GAMEOBJECT_DESPAWN_ANIM(SMSG_GAMEOBJECT_DESPAWN_ANIM),
@@ -5894,6 +5895,7 @@ impl ServerOpcodeMessage {
             0x0206 => Ok(Self::SMSG_GMTICKET_CREATE(<SMSG_GMTICKET_CREATE as crate::Message>::read_body::<crate::traits::private::Internal>(&mut r, body_size).map_err(|a| a.opcode_convert())?)),
             0x0208 => Ok(Self::SMSG_GMTICKET_UPDATETEXT(<SMSG_GMTICKET_UPDATETEXT as crate::Message>::read_body::<crate::traits::private::Internal>(&mut r, body_size).map_err(|a| a.opcode_convert())?)),
             0x0209 => Ok(Self::SMSG_ACCOUNT_DATA_TIMES(Box::new(<SMSG_ACCOUNT_DATA_TIMES as crate::Message>::read_body::<crate::traits::private::Internal>(&mut r, body_size).map_err(|a| a.opcode_convert())?))),
+            0x020C => Ok(Self::SMSG_UPDATE_ACCOUNT_DATA(Box::new(<SMSG_UPDATE_ACCOUNT_DATA as crate::Message>::read_body::<crate::traits::private::Internal>(&mut r, body_size).map_err(|a| a.opcode_convert())?))),
             0x0212 => Ok(Self::SMSG_GMTICKET_GETTICKET(Box::new(<SMSG_GMTICKET_GETTICKET as crate::Message>::read_body::<crate::traits::private::Internal>(&mut r, body_size).map_err(|a| a.opcode_convert())?))),
             0x0214 => Ok(Self::SMSG_GAMEOBJECT_SPAWN_ANIM(<SMSG_GAMEOBJECT_SPAWN_ANIM as crate::Message>::read_body::<crate::traits::private::Internal>(&mut r, body_size).map_err(|a| a.opcode_convert())?)),
             0x0215 => Ok(Self::SMSG_GAMEOBJECT_DESPAWN_ANIM(<SMSG_GAMEOBJECT_DESPAWN_ANIM as crate::Message>::read_body::<crate::traits::private::Internal>(&mut r, body_size).map_err(|a| a.opcode_convert())?)),
@@ -6317,6 +6319,7 @@ impl ServerOpcodeMessage {
             Self::SMSG_GMTICKET_CREATE(c) => c.write_encrypted_server(w, e),
             Self::SMSG_GMTICKET_UPDATETEXT(c) => c.write_encrypted_server(w, e),
             Self::SMSG_ACCOUNT_DATA_TIMES(c) => c.write_encrypted_server(w, e),
+            Self::SMSG_UPDATE_ACCOUNT_DATA(c) => c.write_encrypted_server(w, e),
             Self::SMSG_GMTICKET_GETTICKET(c) => c.write_encrypted_server(w, e),
             Self::SMSG_GAMEOBJECT_SPAWN_ANIM(c) => c.write_encrypted_server(w, e),
             Self::SMSG_GAMEOBJECT_DESPAWN_ANIM(c) => c.write_encrypted_server(w, e),
@@ -6673,6 +6676,7 @@ impl ServerOpcodeMessage {
             Self::SMSG_GMTICKET_CREATE(c) => c.write_unencrypted_server(w),
             Self::SMSG_GMTICKET_UPDATETEXT(c) => c.write_unencrypted_server(w),
             Self::SMSG_ACCOUNT_DATA_TIMES(c) => c.write_unencrypted_server(w),
+            Self::SMSG_UPDATE_ACCOUNT_DATA(c) => c.write_unencrypted_server(w),
             Self::SMSG_GMTICKET_GETTICKET(c) => c.write_unencrypted_server(w),
             Self::SMSG_GAMEOBJECT_SPAWN_ANIM(c) => c.write_unencrypted_server(w),
             Self::SMSG_GAMEOBJECT_DESPAWN_ANIM(c) => c.write_unencrypted_server(w),
@@ -7029,6 +7033,7 @@ impl ServerOpcodeMessage {
             Self::SMSG_GMTICKET_CREATE(c) => c.tokio_write_encrypted_server(w, e).await,
             Self::SMSG_GMTICKET_UPDATETEXT(c) => c.tokio_write_encrypted_server(w, e).await,
             Self::SMSG_ACCOUNT_DATA_TIMES(c) => c.tokio_write_encrypted_server(w, e).await,
+            Self::SMSG_UPDATE_ACCOUNT_DATA(c) => c.tokio_write_encrypted_server(w, e).await,
             Self::SMSG_GMTICKET_GETTICKET(c) => c.tokio_write_encrypted_server(w, e).await,
             Self::SMSG_GAMEOBJECT_SPAWN_ANIM(c) => c.tokio_write_encrypted_server(w, e).await,
             Self::SMSG_GAMEOBJECT_DESPAWN_ANIM(c) => c.tokio_write_encrypted_server(w, e).await,
@@ -7385,6 +7390,7 @@ impl ServerOpcodeMessage {
             Self::SMSG_GMTICKET_CREATE(c) => c.tokio_write_unencrypted_server(w).await,
             Self::SMSG_GMTICKET_UPDATETEXT(c) => c.tokio_write_unencrypted_server(w).await,
             Self::SMSG_ACCOUNT_DATA_TIMES(c) => c.tokio_write_unencrypted_server(w).await,
+            Self::SMSG_UPDATE_ACCOUNT_DATA(c) => c.tokio_write_unencrypted_server(w).await,
             Self::SMSG_GMTICKET_GETTICKET(c) => c.tokio_write_unencrypted_server(w).await,
             Self::SMSG_GAMEOBJECT_SPAWN_ANIM(c) => c.tokio_write_unencrypted_server(w).await,
             Self::SMSG_GAMEOBJECT_DESPAWN_ANIM(c) => c.tokio_write_unencrypted_server(w).await,
@@ -7741,6 +7747,7 @@ impl ServerOpcodeMessage {
             Self::SMSG_GMTICKET_CREATE(c) => c.astd_write_encrypted_server(w, e).await,
             Self::SMSG_GMTICKET_UPDATETEXT(c) => c.astd_write_encrypted_server(w, e).await,
             Self::SMSG_ACCOUNT_DATA_TIMES(c) => c.astd_write_encrypted_server(w, e).await,
+            Self::SMSG_UPDATE_ACCOUNT_DATA(c) => c.astd_write_encrypted_server(w, e).await,
             Self::SMSG_GMTICKET_GETTICKET(c) => c.astd_write_encrypted_server(w, e).await,
             Self::SMSG_GAMEOBJECT_SPAWN_ANIM(c) => c.astd_write_encrypted_server(w, e).await,
             Self::SMSG_GAMEOBJECT_DESPAWN_ANIM(c) => c.astd_write_encrypted_server(w, e).await,
@@ -8097,6 +8104,7 @@ impl ServerOpcodeMessage {
             Self::SMSG_GMTICKET_CREATE(c) => c.astd_write_unencrypted_server(w).await,
             Self::SMSG_GMTICKET_UPDATETEXT(c) => c.astd_write_unencrypted_server(w).await,
             Self::SMSG_ACCOUNT_DATA_TIMES(c) => c.astd_write_unencrypted_server(w).await,
+            Self::SMSG_UPDATE_ACCOUNT_DATA(c) => c.astd_write_unencrypted_server(w).await,
             Self::SMSG_GMTICKET_GETTICKET(c) => c.astd_write_unencrypted_server(w).await,
             Self::SMSG_GAMEOBJECT_SPAWN_ANIM(c) => c.astd_write_unencrypted_server(w).await,
             Self::SMSG_GAMEOBJECT_DESPAWN_ANIM(c) => c.astd_write_unencrypted_server(w).await,
@@ -8407,6 +8415,7 @@ impl ServerOpcodeMessage {
             Self::SMSG_REMOVED_SPELL(c) => crate::Message::to_test_case_string(c),
             Self::SMSG_GMTICKET_CREATE(c) => crate::Message::to_test_case_string(c),
             Self::SMSG_GMTICKET_UPDATETEXT(c) => crate::Message::to_test_case_string(c),
+            Self::SMSG_UPDATE_ACCOUNT_DATA(c) => crate::Message::to_test_case_string(c.as_ref()),
             Self::SMSG_GMTICKET_GETTICKET(c) => crate::Message::to_test_case_string(c.as_ref()),
             Self::SMSG_GAMEOBJECT_SPAWN_ANIM(c) => crate::Message::to_test_case_string(c),
             Self::SMSG_GAMEOBJECT_DESPAWN_ANIM(c) => crate::Message::to_test_case_string(c),
@@ -8760,6 +8769,7 @@ impl ServerOpcodeMessage {
             Self::SMSG_GMTICKET_CREATE(_) => "SMSG_GMTICKET_CREATE",
             Self::SMSG_GMTICKET_UPDATETEXT(_) => "SMSG_GMTICKET_UPDATETEXT",
             Self::SMSG_ACCOUNT_DATA_TIMES(_) => "SMSG_ACCOUNT_DATA_TIMES",
+            Self::SMSG_UPDATE_ACCOUNT_DATA(_) => "SMSG_UPDATE_ACCOUNT_DATA",
             Self::SMSG_GMTICKET_GETTICKET(_) => "SMSG_GMTICKET_GETTICKET",
             Self::SMSG_GAMEOBJECT_SPAWN_ANIM(_) => "SMSG_GAMEOBJECT_SPAWN_ANIM",
             Self::SMSG_GAMEOBJECT_DESPAWN_ANIM(_) => "SMSG_GAMEOBJECT_DESPAWN_ANIM",
@@ -9118,6 +9128,7 @@ impl std::fmt::Display for ServerOpcodeMessage {
             ServerOpcodeMessage::SMSG_GMTICKET_CREATE(_) => "SMSG_GMTICKET_CREATE",
             ServerOpcodeMessage::SMSG_GMTICKET_UPDATETEXT(_) => "SMSG_GMTICKET_UPDATETEXT",
             ServerOpcodeMessage::SMSG_ACCOUNT_DATA_TIMES(_) => "SMSG_ACCOUNT_DATA_TIMES",
+            ServerOpcodeMessage::SMSG_UPDATE_ACCOUNT_DATA(_) => "SMSG_UPDATE_ACCOUNT_DATA",
             ServerOpcodeMessage::SMSG_GMTICKET_GETTICKET(_) => "SMSG_GMTICKET_GETTICKET",
             ServerOpcodeMessage::SMSG_GAMEOBJECT_SPAWN_ANIM(_) => "SMSG_GAMEOBJECT_SPAWN_ANIM",
             ServerOpcodeMessage::SMSG_GAMEOBJECT_DESPAWN_ANIM(_) => "SMSG_GAMEOBJECT_DESPAWN_ANIM",
@@ -10559,6 +10570,12 @@ impl From<SMSG_GMTICKET_UPDATETEXT> for ServerOpcodeMessage {
 impl From<SMSG_ACCOUNT_DATA_TIMES> for ServerOpcodeMessage {
     fn from(c: SMSG_ACCOUNT_DATA_TIMES) -> Self {
         Self::SMSG_ACCOUNT_DATA_TIMES(Box::new(c))
+    }
+}
+
+impl From<SMSG_UPDATE_ACCOUNT_DATA> for ServerOpcodeMessage {
+    fn from(c: SMSG_UPDATE_ACCOUNT_DATA) -> Self {
+        Self::SMSG_UPDATE_ACCOUNT_DATA(Box::new(c))
     }
 }
 

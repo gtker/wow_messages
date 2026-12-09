@@ -1,0 +1,22 @@
+{
+  "name": "UpdateAccountData",
+  "opcode": "smsg_update_account_data",
+  "direction": "server",
+  "fields": [
+    {
+      "name": "data_type",
+      "type": "uint32"
+    },
+    {
+      "name": "decompressed_size",
+      "type": "uint32"
+    },
+    {
+      "name": "compressed_data",
+      "type": "u8",
+      "array": {
+        "until_end": true
+      }
+    }
+  ]
+}

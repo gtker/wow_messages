@@ -6256,6 +6256,12 @@
                 ptvcursor_add(ptv, hf_woww_tutorial_data, 4, ENC_LITTLE_ENDIAN);
             }
             break;
+        case SMSG_UPDATE_ACCOUNT_DATA:
+            ptvcursor_add(ptv, hf_woww_data_type, 4, ENC_LITTLE_ENDIAN);
+            ptvcursor_add(ptv, hf_woww_decompressed_size, 4, ENC_LITTLE_ENDIAN);
+            len = offset_packet_end - ptvcursor_current_offset(ptv);
+            ptvcursor_add(ptv, hf_woww_compressed_data, len, ENC_NA);
+            break;
         case SMSG_UPDATE_AURA_DURATION:
             ptvcursor_add(ptv, hf_woww_aura_slot, 1, ENC_LITTLE_ENDIAN);
             ptvcursor_add(ptv, hf_woww_aura_duration, 4, ENC_LITTLE_ENDIAN);

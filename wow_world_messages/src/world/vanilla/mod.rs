@@ -1046,6 +1046,8 @@ pub use smsg_trigger_cinematic::*;
 pub(crate) mod smsg_turn_in_petition_results;
 pub use smsg_turn_in_petition_results::*;
 pub use crate::shared::smsg_tutorial_flags_vanilla_tbc_wrath::*;
+pub(crate) mod smsg_update_account_data;
+pub use smsg_update_account_data::*;
 pub use crate::shared::smsg_update_aura_duration_vanilla_tbc::*;
 pub use crate::shared::smsg_update_instance_ownership_vanilla_tbc_wrath::*;
 pub(crate) mod smsg_update_last_instance;

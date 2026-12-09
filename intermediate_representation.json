@@ -601201,6 +601201,116 @@
         },
         "sizes": {
           "constant_sized": false,
+          "minimum_size": 8,
+          "maximum_size": 65543
+        },
+        "members": [
+          {
+            "struct_member_tag": "Definition",
+            "struct_member_content": {
+              "name": "data_type",
+              "data_type": {
+                "data_type_tag": "Integer",
+                "integer_type": "U32"
+              },
+              "constant_value": null,
+              "used_as_size_in": null,
+              "size_of_fields_before_size": null,
+              "used_in_if": false,
+              "tags": {}
+            }
+          },
+          {
+            "struct_member_tag": "Definition",
+            "struct_member_content": {
+              "name": "decompressed_size",
+              "data_type": {
+                "data_type_tag": "Integer",
+                "integer_type": "U32"
+              },
+              "constant_value": null,
+              "used_as_size_in": null,
+              "size_of_fields_before_size": null,
+              "used_in_if": false,
+              "tags": {}
+            }
+          },
+          {
+            "struct_member_tag": "Definition",
+            "struct_member_content": {
+              "name": "compressed_data",
+              "data_type": {
+                "data_type_tag": "Array",
+                "inner_type": {
+                  "array_type_tag": "Integer",
+                  "integer_type": "U8"
+                },
+                "size": {
+                  "array_size_tag": "Endless"
+                },
+                "compressed": false
+              },
+              "constant_value": null,
+              "used_as_size_in": null,
+              "size_of_fields_before_size": null,
+              "used_in_if": false,
+              "tags": {}
+            }
+          }
+        ],
+        "tags": {
+          "comment": "Sent as response to [CMSG_REQUEST_ACCOUNT_DATA]",
+          "version": {
+            "version_type_tag": "world",
+            "version_type": {
+              "world_version_tag": "specific",
+              "versions": [
+                {
+                  "major": 1,
+                  "minor": null,
+                  "patch": null,
+                  "build": null
+                }
+              ]
+            }
+          }
+        },
+        "tests": [],
+        "file_info": {
+          "file_name": "wow_message_parser/wowm/world/login_logout/smsg_update_account_data.wowm",
+          "start_position": 2,
+          "end_position": 8
+        },
+        "only_has_io_error": true,
+        "has_manual_size_field": false,
+        "manual_size_subtraction": null,
+        "prepared_objects": [
+          {
+            "name": "data_type",
+            "is_elseif_flag": false,
+            "enum_part_of_separate_statements": false
+          },
+          {
+            "name": "decompressed_size",
+            "is_elseif_flag": false,
+            "enum_part_of_separate_statements": false
+          },
+          {
+            "name": "compressed_data",
+            "is_elseif_flag": false,
+            "enum_part_of_separate_statements": false
+          }
+        ],
+        "optional": null
+      },
+      {
+        "name": "SMSG_UPDATE_ACCOUNT_DATA",
+        "object_type": {
+          "container_type_tag": "SMsg",
+          "opcode": 524
+        },
+        "sizes": {
+          "constant_sized": false,
           "minimum_size": 20,
           "maximum_size": 65555
         },
@@ -601315,8 +601425,8 @@
         "tests": [],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/login_logout/smsg_update_account_data.wowm",
-          "start_position": 2,
-          "end_position": 11
+          "start_position": 11,
+          "end_position": 20
         },
         "only_has_io_error": true,
         "has_manual_size_field": false,
