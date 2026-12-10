@@ -1956,7 +1956,7 @@
         },
         { &hf_woww_hit_info,
             { "Hit Info", "woww.hit.info",
-                FT_UINT32, BASE_HEX_DEC, VALS(e_hit_info_strings), 0,
+                FT_UINT32, BASE_HEX_DEC, NULL, 0,
                 NULL, HFILL
             }
         },

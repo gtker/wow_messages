@@ -42,7 +42,7 @@ impl SMSG_ATTACKERSTATEUPDATE {
         }
 
         // hit_info: HitInfo
-        let hit_info = crate::util::read_u32_le(&mut r)?.try_into()?;
+        let hit_info = HitInfo::new(crate::util::read_u32_le(&mut r)?);
 
         // attacker: PackedGuid
         let attacker = crate::util::read_packed_guid(&mut r)?;
@@ -183,7 +183,9 @@ mod test {
 
     pub(crate) fn expected0() -> SMSG_ATTACKERSTATEUPDATE {
         SMSG_ATTACKERSTATEUPDATE {
-            hit_info: HitInfo::CriticalHit,
+            hit_info: HitInfo::empty()
+                .set_critical_hit()
+                ,
             attacker: Guid::new(0x17),
             target: Guid::new(0x64),
             total_damage: 0x539,

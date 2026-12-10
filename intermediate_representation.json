@@ -42390,6 +42390,184 @@
         "definer_type": "Flag",
         "enumerators": [
           {
+            "name": "NORMAL_SWING",
+            "value": {
+              "value": "0",
+              "original_string": "0x00000000"
+            },
+            "tags": {}
+          },
+          {
+            "name": "UNK1",
+            "value": {
+              "value": "1",
+              "original_string": "0x00000001"
+            },
+            "tags": {
+              "comment": "req correct packet structure"
+            }
+          },
+          {
+            "name": "AFFECTS_VICTIM",
+            "value": {
+              "value": "2",
+              "original_string": "0x00000002"
+            },
+            "tags": {
+              "comment": "no being hit animation on victim without it"
+            }
+          },
+          {
+            "name": "LEFT_SWING",
+            "value": {
+              "value": "4",
+              "original_string": "0x00000004"
+            },
+            "tags": {}
+          },
+          {
+            "name": "EARLY_CRITICAL_HIT",
+            "value": {
+              "value": "8",
+              "original_string": "0x00000008"
+            },
+            "tags": {
+              "comment": "According to vmangos used as crit prior to 1.9."
+            }
+          },
+          {
+            "name": "MISS",
+            "value": {
+              "value": "16",
+              "original_string": "0x00000010"
+            },
+            "tags": {}
+          },
+          {
+            "name": "ABSORB",
+            "value": {
+              "value": "32",
+              "original_string": "0x00000020"
+            },
+            "tags": {
+              "comment": "plays absorb sound"
+            }
+          },
+          {
+            "name": "RESIST",
+            "value": {
+              "value": "64",
+              "original_string": "0x00000040"
+            },
+            "tags": {
+              "comment": "resisted atleast some damage"
+            }
+          },
+          {
+            "name": "CRITICAL_HIT",
+            "value": {
+              "value": "128",
+              "original_string": "0x00000080"
+            },
+            "tags": {}
+          },
+          {
+            "name": "UNK9",
+            "value": {
+              "value": "256",
+              "original_string": "0x00000100"
+            },
+            "tags": {
+              "comment": "wotlk?"
+            }
+          },
+          {
+            "name": "UNK10",
+            "value": {
+              "value": "8192",
+              "original_string": "0x00002000"
+            },
+            "tags": {
+              "comment": "wotlk?"
+            }
+          },
+          {
+            "name": "GLANCING",
+            "value": {
+              "value": "16384",
+              "original_string": "0x00004000"
+            },
+            "tags": {}
+          },
+          {
+            "name": "CRUSHING",
+            "value": {
+              "value": "32768",
+              "original_string": "0x00008000"
+            },
+            "tags": {}
+          },
+          {
+            "name": "NO_ACTION",
+            "value": {
+              "value": "65536",
+              "original_string": "0x00010000"
+            },
+            "tags": {}
+          },
+          {
+            "name": "SWING_NO_HIT_SOUND",
+            "value": {
+              "value": "524288",
+              "original_string": "0x00080000"
+            },
+            "tags": {}
+          }
+        ],
+        "integer_type": "U32",
+        "tags": {
+          "version": {
+            "version_type_tag": "world",
+            "version_type": {
+              "world_version_tag": "specific",
+              "versions": [
+                {
+                  "major": 1,
+                  "minor": 12,
+                  "patch": null,
+                  "build": null
+                },
+                {
+                  "major": 2,
+                  "minor": null,
+                  "patch": null,
+                  "build": null
+                }
+              ]
+            }
+          }
+        },
+        "objects_used_in": [
+          {
+            "object_name": "SMSG_ATTACKERSTATEUPDATE",
+            "definer_usage": "RegularUse"
+          },
+          {
+            "object_name": "SMSG_SPELLNONMELEEDAMAGELOG",
+            "definer_usage": "RegularUse"
+          }
+        ],
+        "file_info": {
+          "file_name": "wow_message_parser/wowm/world/combat/smsg_attackerstateupdate.wowm",
+          "start_position": 1,
+          "end_position": 26
+        }
+      },
+      {
+        "name": "HitInfo",
+        "definer_type": "Flag",
+        "enumerators": [
+          {
             "name": "NORMALSWING",
             "value": {
               "value": "0",
@@ -135355,184 +135533,6 @@
           "file_name": "wow_message_parser/wowm/world/guild/smsg_guild_roster.wowm",
           "start_position": 1,
           "end_position": 6
-        }
-      },
-      {
-        "name": "HitInfo",
-        "definer_type": "Enum",
-        "enumerators": [
-          {
-            "name": "NORMAL_SWING",
-            "value": {
-              "value": "0",
-              "original_string": "0x00000000"
-            },
-            "tags": {}
-          },
-          {
-            "name": "UNK1",
-            "value": {
-              "value": "1",
-              "original_string": "0x00000001"
-            },
-            "tags": {
-              "comment": "req correct packet structure"
-            }
-          },
-          {
-            "name": "AFFECTS_VICTIM",
-            "value": {
-              "value": "2",
-              "original_string": "0x00000002"
-            },
-            "tags": {
-              "comment": "no being hit animation on victim without it"
-            }
-          },
-          {
-            "name": "LEFT_SWING",
-            "value": {
-              "value": "4",
-              "original_string": "0x00000004"
-            },
-            "tags": {}
-          },
-          {
-            "name": "EARLY_CRITICAL_HIT",
-            "value": {
-              "value": "8",
-              "original_string": "0x00000008"
-            },
-            "tags": {
-              "comment": "According to vmangos used as crit prior to 1.9."
-            }
-          },
-          {
-            "name": "MISS",
-            "value": {
-              "value": "16",
-              "original_string": "0x00000010"
-            },
-            "tags": {}
-          },
-          {
-            "name": "ABSORB",
-            "value": {
-              "value": "32",
-              "original_string": "0x00000020"
-            },
-            "tags": {
-              "comment": "plays absorb sound"
-            }
-          },
-          {
-            "name": "RESIST",
-            "value": {
-              "value": "64",
-              "original_string": "0x00000040"
-            },
-            "tags": {
-              "comment": "resisted atleast some damage"
-            }
-          },
-          {
-            "name": "CRITICAL_HIT",
-            "value": {
-              "value": "128",
-              "original_string": "0x00000080"
-            },
-            "tags": {}
-          },
-          {
-            "name": "UNK9",
-            "value": {
-              "value": "256",
-              "original_string": "0x00000100"
-            },
-            "tags": {
-              "comment": "wotlk?"
-            }
-          },
-          {
-            "name": "UNK10",
-            "value": {
-              "value": "8192",
-              "original_string": "0x00002000"
-            },
-            "tags": {
-              "comment": "wotlk?"
-            }
-          },
-          {
-            "name": "GLANCING",
-            "value": {
-              "value": "16384",
-              "original_string": "0x00004000"
-            },
-            "tags": {}
-          },
-          {
-            "name": "CRUSHING",
-            "value": {
-              "value": "32768",
-              "original_string": "0x00008000"
-            },
-            "tags": {}
-          },
-          {
-            "name": "NO_ACTION",
-            "value": {
-              "value": "65536",
-              "original_string": "0x00010000"
-            },
-            "tags": {}
-          },
-          {
-            "name": "SWING_NO_HIT_SOUND",
-            "value": {
-              "value": "524288",
-              "original_string": "0x00080000"
-            },
-            "tags": {}
-          }
-        ],
-        "integer_type": "U32",
-        "tags": {
-          "version": {
-            "version_type_tag": "world",
-            "version_type": {
-              "world_version_tag": "specific",
-              "versions": [
-                {
-                  "major": 1,
-                  "minor": 12,
-                  "patch": null,
-                  "build": null
-                },
-                {
-                  "major": 2,
-                  "minor": null,
-                  "patch": null,
-                  "build": null
-                }
-              ]
-            }
-          }
-        },
-        "objects_used_in": [
-          {
-            "object_name": "SMSG_ATTACKERSTATEUPDATE",
-            "definer_usage": "RegularUse"
-          },
-          {
-            "object_name": "SMSG_SPELLNONMELEEDAMAGELOG",
-            "definer_usage": "RegularUse"
-          }
-        ],
-        "file_info": {
-          "file_name": "wow_message_parser/wowm/world/combat/smsg_attackerstateupdate.wowm",
-          "start_position": 1,
-          "end_position": 26
         }
       },
       {
@@ -526783,7 +526783,7 @@
             "struct_member_content": {
               "name": "hit_info",
               "data_type": {
-                "data_type_tag": "Enum",
+                "data_type_tag": "Flag",
                 "type_name": "HitInfo",
                 "integer_type": "U32",
                 "tags": {
@@ -527133,11 +527133,10 @@
               {
                 "variable_name": "hit_info",
                 "value": {
-                  "test_value_tag": "Enum",
-                  "content": {
-                    "value": "128",
-                    "original_string": "CRITICAL_HIT"
-                  }
+                  "test_value_tag": "Flag",
+                  "content": [
+                    "CRITICAL_HIT"
+                  ]
                 },
                 "tags": {}
               },
@@ -527386,7 +527385,7 @@
           "start_position": 41,
           "end_position": 55
         },
-        "only_has_io_error": false,
+        "only_has_io_error": true,
         "has_manual_size_field": false,
         "manual_size_subtraction": null,
         "prepared_objects": [
@@ -527394,7 +527393,7 @@
             "name": "hit_info",
             "is_elseif_flag": false,
             "enum_part_of_separate_statements": false,
-            "definer_type": "Enum"
+            "definer_type": "Flag"
           },
           {
             "name": "attacker",
@@ -527461,7 +527460,7 @@
             "struct_member_content": {
               "name": "hit_info",
               "data_type": {
-                "data_type_tag": "Enum",
+                "data_type_tag": "Flag",
                 "type_name": "HitInfo",
                 "integer_type": "U32",
                 "tags": {
@@ -527810,7 +527809,7 @@
           "start_position": 41,
           "end_position": 55
         },
-        "only_has_io_error": false,
+        "only_has_io_error": true,
         "has_manual_size_field": false,
         "manual_size_subtraction": null,
         "prepared_objects": [
@@ -527818,7 +527817,7 @@
             "name": "hit_info",
             "is_elseif_flag": false,
             "enum_part_of_separate_statements": false,
-            "definer_type": "Enum"
+            "definer_type": "Flag"
           },
           {
             "name": "attacker",
@@ -623964,7 +623963,7 @@
             "struct_member_content": {
               "name": "hit_info",
               "data_type": {
-                "data_type_tag": "Enum",
+                "data_type_tag": "Flag",
                 "type_name": "HitInfo",
                 "integer_type": "U32",
                 "tags": {
@@ -624097,7 +624096,7 @@
             "name": "hit_info",
             "is_elseif_flag": false,
             "enum_part_of_separate_statements": false,
-            "definer_type": "Enum"
+            "definer_type": "Flag"
           },
           {
             "name": "extend_flag",
@@ -624305,7 +624304,7 @@
             "struct_member_content": {
               "name": "hit_info",
               "data_type": {
-                "data_type_tag": "Enum",
+                "data_type_tag": "Flag",
                 "type_name": "HitInfo",
                 "integer_type": "U32",
                 "tags": {
@@ -624438,7 +624437,7 @@
             "name": "hit_info",
             "is_elseif_flag": false,
             "enum_part_of_separate_statements": false,
-            "definer_type": "Enum"
+            "definer_type": "Flag"
           },
           {
             "name": "extend_flag",

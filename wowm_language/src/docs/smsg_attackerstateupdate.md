@@ -52,7 +52,7 @@ SMSG have a header of 4 bytes.
 ```c
 0, 51, // size
 74, 1, // opcode (330)
-128, 0, 0, 0, // hit_info: HitInfo CRITICAL_HIT (0x00000080)
+128, 0, 0, 0, // hit_info: HitInfo  CRITICAL_HIT (128)
 1, 23, // attacker: PackedGuid
 1, 100, // target: PackedGuid
 57, 5, 0, 0, // total_damage: u32

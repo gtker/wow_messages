@@ -3830,7 +3830,7 @@
       }
     },
     "HitInfo": {
-      "kind": "enum",
+      "kind": "flags",
       "underlying": "uint32",
       "values": {
         "ABSORB": 32,

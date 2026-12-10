@@ -1,4 +1,4 @@
-enum HitInfo : u32 {
+flag HitInfo : u32 {
     NORMAL_SWING        = 0x00000000;
     /// req correct packet structure
     UNK1                = 0x00000001;
