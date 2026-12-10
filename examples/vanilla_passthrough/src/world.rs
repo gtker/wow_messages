@@ -1,5 +1,5 @@
 use crate::Users;
-use tokio::io::AsyncReadExt;
+use tokio::io::{AsyncReadExt, AsyncWriteExt};
 use tokio::net::{TcpListener, TcpStream};
 use wow_srp::normalized_string::NormalizedString;
 use wow_srp::vanilla_header::{DecrypterHalf, ProofSeed};
@@ -103,11 +103,20 @@ async fn passthrough(mut client: TcpStream, users: Users) -> Result<(), String> 
 
     let to_client = async {
         loop {
-            let m = read_server_message(&mut upstream_r, &mut client_dec).await?;
-            println!("S -> C {m}");
-            m.tokio_write_encrypted_server(&mut client_w, &mut server_enc)
-                .await
-                .map_err(|e| e.to_string())?;
+            let (m, mut bytes) = read_server_message(&mut upstream_r, &mut client_dec).await?;
+            match m {
+                ServerOpcodeMessage::SMSG_COMPRESSED_MOVES(_) => {
+                    println!("S -> C Directly SMSG_COMPRESED_MOVES");
+                    server_enc.encrypt(&mut bytes[0..4]);
+                    client_w.write_all(&bytes).await.unwrap();
+                }
+                _ => {
+                    println!("S -> C {m}");
+                    m.tokio_write_encrypted_server(&mut client_w, &mut server_enc)
+                        .await
+                        .map_err(|e| e.to_string())?;
+                }
+            }
         }
     };
 
@@ -141,9 +150,31 @@ async fn read_client_message<R: AsyncReadExt + Unpin + Send>(
     frame.extend_from_slice(&h.opcode.to_le_bytes());
     frame.extend_from_slice(&body);
 
-    ClientOpcodeMessage::tokio_read_unencrypted(&frame[..])
+    let m = ClientOpcodeMessage::tokio_read_unencrypted(&frame[..])
         .await
-        .map_err(|e| describe_failure("client", &e, &frame, 6))
+        .map_err(|e| describe_failure("client", &e, &frame, 6))?;
+
+    // Compression output is not guaranteed to match the original bytes
+    if matches!(
+        m,
+        ClientOpcodeMessage::CMSG_GMTICKET_CREATE(_)
+            | ClientOpcodeMessage::CMSG_UPDATE_ACCOUNT_DATA(_)
+    ) {
+        return Ok(m);
+    }
+
+    let mut written = Vec::new();
+    m.tokio_write_unencrypted_client(&mut written)
+        .await
+        .map_err(|e| e.to_string())?;
+    if written != frame {
+        let reparsed = ClientOpcodeMessage::tokio_read_unencrypted(&written[..]).await;
+        return Err(identical_error(
+            "client", &m, &reparsed, &written, &frame, 6,
+        ));
+    }
+
+    Ok(m)
 }
 
 /// Reads and decrypts a whole server message, printing the full decrypted bytes
@@ -151,7 +182,7 @@ async fn read_client_message<R: AsyncReadExt + Unpin + Send>(
 async fn read_server_message<R: AsyncReadExt + Unpin + Send>(
     mut r: R,
     d: &mut DecrypterHalf,
-) -> Result<ServerOpcodeMessage, String> {
+) -> Result<(ServerOpcodeMessage, Vec<u8>), String> {
     let mut header = [0_u8; 4];
     r.read_exact(&mut header)
         .await
@@ -170,9 +201,66 @@ async fn read_server_message<R: AsyncReadExt + Unpin + Send>(
     frame.extend_from_slice(&h.opcode.to_le_bytes());
     frame.extend_from_slice(&body);
 
-    ServerOpcodeMessage::tokio_read_unencrypted(&frame[..])
+    let m = ServerOpcodeMessage::tokio_read_unencrypted(&frame[..])
         .await
-        .map_err(|e| describe_failure("server", &e, &frame, 4))
+        .map_err(|e| describe_failure("server", &e, &frame, 4))?;
+
+    // Compression output is not guaranteed to match the original bytes
+    if !matches!(
+        m,
+        ServerOpcodeMessage::SMSG_COMPRESSED_MOVES(_)
+            | ServerOpcodeMessage::SMSG_COMPRESSED_UPDATE_OBJECT(_)
+    ) {
+        let mut written = Vec::new();
+        m.tokio_write_unencrypted_server(&mut written)
+            .await
+            .map_err(|e| e.to_string())?;
+        if written != frame {
+            let reparsed = ServerOpcodeMessage::tokio_read_unencrypted(&written[..]).await;
+            return Err(identical_error(
+                "server", &m, &reparsed, &written, &frame, 4,
+            ));
+        }
+    }
+
+    Ok((m, frame))
+}
+
+/// Describes a message that was written differently than it was read.
+fn identical_error(
+    sender: &str,
+    m: &impl std::fmt::Debug,
+    reparsed: &impl std::fmt::Debug,
+    written: &[u8],
+    original: &[u8],
+    header_length: usize,
+) -> String {
+    let hex = |bytes: &[u8]| {
+        bytes
+            .iter()
+            .map(|b| format!("{b:02X}"))
+            .collect::<Vec<_>>()
+            .join(" ")
+    };
+    let first_difference = original
+        .iter()
+        .zip(written)
+        .position(|(a, b)| a != b)
+        .unwrap_or_else(|| original.len().min(written.len()));
+    let debug = format!("{m:?}");
+    let name = debug
+        .split(|c: char| !(c.is_alphanumeric() || c == '_'))
+        .next()
+        .unwrap_or("UNKNOWN");
+
+    format!(
+        "{sender} message {name} written differently than read, first difference at byte {first_difference}\nparsed original: {m:#?}\nparsed from written bytes: {reparsed:#?}\noriginal ({} bytes): {}\nwritten  ({} bytes): {}\nwowm test for original bytes:\n{}",
+        original.len(),
+        hex(original),
+        written.len(),
+        hex(written),
+        wowm_test_named(name, original, header_length),
+    )
 }
 
 fn describe_failure(
@@ -214,6 +302,10 @@ fn wowm_test(e: &ExpectedOpcodeError, frame: &[u8], header_length: usize) -> Str
     }
     .unwrap_or_else(|| "UNKNOWN".to_string());
 
+    wowm_test_named(&name, frame, header_length)
+}
+
+fn wowm_test_named(name: &str, frame: &[u8], header_length: usize) -> String {
     let bytes = |b: &[u8]| {
         b.iter()
             .map(|b| format!("0x{b:02X},"))
