@@ -1,9 +1,7 @@
 use std::io::{Read, Write};
 
 use crate::Guid;
-use crate::vanilla::{
-    AuraLog, AuraType, SpellSchool,
-};
+use crate::vanilla::AuraLog;
 
 /// Auto generated from the original `wowm` in file [`wow_message_parser/wowm/world/spell/smsg_periodicauralog.wowm:1`](https://github.com/gtker/wow_messages/tree/main/wow_message_parser/wowm/world/spell/smsg_periodicauralog.wowm#L1):
 /// ```text
@@ -75,179 +73,6 @@ impl crate::Message for SMSG_PERIODICAURALOG {
         "SMSG_PERIODICAURALOG"
     }
 
-    #[cfg(feature = "print-testcase")]
-    fn to_test_case_string(&self) -> Option<String> {
-        use std::fmt::Write;
-        use crate::traits::Message;
-
-        let mut s = String::new();
-
-        writeln!(s, "test SMSG_PERIODICAURALOG {{").unwrap();
-        // Members
-        writeln!(s, "    target = {};", self.target.guid()).unwrap();
-        writeln!(s, "    caster = {};", self.caster.guid()).unwrap();
-        writeln!(s, "    spell = {};", self.spell).unwrap();
-        writeln!(s, "    amount_of_auras = {};", self.auras.len()).unwrap();
-        writeln!(s, "    auras = [").unwrap();
-        for v in self.auras.as_slice() {
-            writeln!(s, "        {{").unwrap();
-            // Members
-            writeln!(s, "            aura_type = {};", AuraType::try_from(v.as_int()).unwrap().as_test_case_value()).unwrap();
-            match &v {
-                crate::vanilla::AuraLog::PeriodicDamage {
-                    absorbed,
-                    damage1,
-                    resisted,
-                    school,
-                } => {
-                    writeln!(s, "            damage1 = {};", damage1).unwrap();
-                    writeln!(s, "            school = {};", school.as_test_case_value()).unwrap();
-                    writeln!(s, "            absorbed = {};", absorbed).unwrap();
-                    writeln!(s, "            resisted = {};", resisted).unwrap();
-                }
-                crate::vanilla::AuraLog::PeriodicHeal {
-                    damage2,
-                } => {
-                    writeln!(s, "            damage2 = {};", damage2).unwrap();
-                }
-                crate::vanilla::AuraLog::ObsModHealth {
-                    damage2,
-                } => {
-                    writeln!(s, "            damage2 = {};", damage2).unwrap();
-                }
-                crate::vanilla::AuraLog::ObsModMana {
-                    damage3,
-                    misc_value1,
-                } => {
-                    writeln!(s, "            misc_value1 = {};", misc_value1).unwrap();
-                    writeln!(s, "            damage3 = {};", damage3).unwrap();
-                }
-                crate::vanilla::AuraLog::PeriodicEnergize {
-                    damage3,
-                    misc_value1,
-                } => {
-                    writeln!(s, "            misc_value1 = {};", misc_value1).unwrap();
-                    writeln!(s, "            damage3 = {};", damage3).unwrap();
-                }
-                crate::vanilla::AuraLog::PeriodicManaLeech {
-                    damage,
-                    gain_multiplier,
-                    misc_value2,
-                } => {
-                    writeln!(s, "            misc_value2 = {};", misc_value2).unwrap();
-                    writeln!(s, "            damage = {};", damage).unwrap();
-                    writeln!(s, "            gain_multiplier = {};", if gain_multiplier.to_string().contains('.') { gain_multiplier.to_string() } else { format!("{}.0", gain_multiplier) }).unwrap();
-                }
-                crate::vanilla::AuraLog::PeriodicDamagePercent {
-                    absorbed,
-                    damage1,
-                    resisted,
-                    school,
-                } => {
-                    writeln!(s, "            damage1 = {};", damage1).unwrap();
-                    writeln!(s, "            school = {};", school.as_test_case_value()).unwrap();
-                    writeln!(s, "            absorbed = {};", absorbed).unwrap();
-                    writeln!(s, "            resisted = {};", resisted).unwrap();
-                }
-                _ => {}
-            }
-
-
-            writeln!(s, "        }},").unwrap();
-        }
-        writeln!(s, "    ];").unwrap();
-
-        writeln!(s, "}} [").unwrap();
-
-        let [a, b] = (u16::try_from(self.size() + 2).unwrap()).to_be_bytes();
-        writeln!(s, "    {a:#04X}, {b:#04X}, /* size */").unwrap();
-        let [a, b] = 590_u16.to_le_bytes();
-        writeln!(s, "    {a:#04X}, {b:#04X}, /* opcode */").unwrap();
-        let mut bytes: Vec<u8> = Vec::new();
-        self.write_into_vec(&mut bytes).unwrap();
-        let mut bytes = bytes.into_iter();
-
-        crate::util::write_bytes(&mut s, &mut bytes, crate::util::packed_guid_size(&self.target), "target", "    ");
-        crate::util::write_bytes(&mut s, &mut bytes, crate::util::packed_guid_size(&self.caster), "caster", "    ");
-        crate::util::write_bytes(&mut s, &mut bytes, 4, "spell", "    ");
-        crate::util::write_bytes(&mut s, &mut bytes, 4, "amount_of_auras", "    ");
-        if !self.auras.is_empty() {
-            writeln!(s, "    /* auras: AuraLog[amount_of_auras] start */").unwrap();
-            for (i, v) in self.auras.iter().enumerate() {
-                writeln!(s, "    /* auras: AuraLog[amount_of_auras] {i} start */").unwrap();
-                crate::util::write_bytes(&mut s, &mut bytes, 4, "aura_type", "        ");
-                match &v {
-                    crate::vanilla::AuraLog::PeriodicDamage {
-                        absorbed,
-                        damage1,
-                        resisted,
-                        school,
-                    } => {
-                        crate::util::write_bytes(&mut s, &mut bytes, 4, "damage1", "        ");
-                        crate::util::write_bytes(&mut s, &mut bytes, 1, "school", "        ");
-                        crate::util::write_bytes(&mut s, &mut bytes, 4, "absorbed", "        ");
-                        crate::util::write_bytes(&mut s, &mut bytes, 4, "resisted", "        ");
-                    }
-                    crate::vanilla::AuraLog::PeriodicHeal {
-                        damage2,
-                    } => {
-                        crate::util::write_bytes(&mut s, &mut bytes, 4, "damage2", "        ");
-                    }
-                    crate::vanilla::AuraLog::ObsModHealth {
-                        damage2,
-                    } => {
-                        crate::util::write_bytes(&mut s, &mut bytes, 4, "damage2", "        ");
-                    }
-                    crate::vanilla::AuraLog::ObsModMana {
-                        damage3,
-                        misc_value1,
-                    } => {
-                        crate::util::write_bytes(&mut s, &mut bytes, 4, "misc_value1", "        ");
-                        crate::util::write_bytes(&mut s, &mut bytes, 4, "damage3", "        ");
-                    }
-                    crate::vanilla::AuraLog::PeriodicEnergize {
-                        damage3,
-                        misc_value1,
-                    } => {
-                        crate::util::write_bytes(&mut s, &mut bytes, 4, "misc_value1", "        ");
-                        crate::util::write_bytes(&mut s, &mut bytes, 4, "damage3", "        ");
-                    }
-                    crate::vanilla::AuraLog::PeriodicManaLeech {
-                        damage,
-                        gain_multiplier,
-                        misc_value2,
-                    } => {
-                        crate::util::write_bytes(&mut s, &mut bytes, 4, "misc_value2", "        ");
-                        crate::util::write_bytes(&mut s, &mut bytes, 4, "damage", "        ");
-                        crate::util::write_bytes(&mut s, &mut bytes, 4, "gain_multiplier", "        ");
-                    }
-                    crate::vanilla::AuraLog::PeriodicDamagePercent {
-                        absorbed,
-                        damage1,
-                        resisted,
-                        school,
-                    } => {
-                        crate::util::write_bytes(&mut s, &mut bytes, 4, "damage1", "        ");
-                        crate::util::write_bytes(&mut s, &mut bytes, 1, "school", "        ");
-                        crate::util::write_bytes(&mut s, &mut bytes, 4, "absorbed", "        ");
-                        crate::util::write_bytes(&mut s, &mut bytes, 4, "resisted", "        ");
-                    }
-                    _ => {}
-                }
-
-                writeln!(s, "    /* auras: AuraLog[amount_of_auras] {i} end */").unwrap();
-            }
-            writeln!(s, "    /* auras: AuraLog[amount_of_auras] end */").unwrap();
-        }
-
-
-        writeln!(s, "] {{").unwrap();
-        writeln!(s, "    versions = \"{}\";", std::env::var("WOWM_TEST_CASE_WORLD_VERSION").unwrap_or("1.12".to_string())).unwrap();
-        writeln!(s, "}}\n").unwrap();
-
-        Some(s)
-    }
-
     fn size_without_header(&self) -> u32 {
         self.size() as u32
     }
@@ -290,5 +115,100 @@ impl SMSG_PERIODICAURALOG {
         + 4 // amount_of_auras: u32
         + self.auras.iter().fold(0, |acc, x| acc + x.size()) // auras: AuraLog[amount_of_auras]
     }
+}
+
+#[cfg(test)]
+mod test {
+    #![allow(clippy::missing_const_for_fn)]
+    use super::SMSG_PERIODICAURALOG;
+    use super::*;
+    use super::super::*;
+    use crate::vanilla::opcodes::ServerOpcodeMessage;
+    use crate::Guid;
+    use crate::vanilla::{ClientMessage, ServerMessage};
+
+    const HEADER_SIZE: usize = 2 + 2;
+    const RAW0: [u8; 42] = [ 0x00, 0x28, 0x4E, 0x02, 0xDF, 0x58, 0x38, 0x01, 0x2B,
+         0x01, 0x30, 0xF1, 0x01, 0x0C, 0x85, 0x00, 0x00, 0x00, 0x01, 0x00, 0x00,
+         0x00, 0x03, 0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00, 0x02, 0x00, 0x00,
+         0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, ];
+
+    pub(crate) fn expected0() -> SMSG_PERIODICAURALOG {
+        SMSG_PERIODICAURALOG {
+            target: Guid::new(0xF13000012B013858),
+            caster: Guid::new(0xC),
+            spell: 0x85,
+            auras: vec![
+                AuraLog::PeriodicDamage {
+                    absorbed: 0x0,
+                    damage1: 0x1,
+                    resisted: 0x0,
+                    school_mask: 0x2,
+                }
+,            ],
+        }
+
+    }
+
+    // Generated from `wow_message_parser/wowm/world/spell/smsg_periodicauralog.wowm` line 11.
+    #[cfg(feature = "sync")]
+    #[cfg_attr(feature = "sync", test)]
+    fn smsg_periodicauralog0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::read_unencrypted(&mut std::io::Cursor::new(&RAW0)).unwrap();
+        let t = match t {
+            ServerOpcodeMessage::SMSG_PERIODICAURALOG(t) => t,
+            opcode => panic!("incorrect opcode. Expected SMSG_PERIODICAURALOG, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(t.size() + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.write_unencrypted_server(&mut std::io::Cursor::new(&mut dest)).unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+    // Generated from `wow_message_parser/wowm/world/spell/smsg_periodicauralog.wowm` line 11.
+    #[cfg(feature = "tokio")]
+    #[cfg_attr(feature = "tokio", tokio::test)]
+    async fn tokio_smsg_periodicauralog0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::tokio_read_unencrypted(&mut std::io::Cursor::new(&RAW0)).await.unwrap();
+        let t = match t {
+            ServerOpcodeMessage::SMSG_PERIODICAURALOG(t) => t,
+            opcode => panic!("incorrect opcode. Expected SMSG_PERIODICAURALOG, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(t.size() + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.tokio_write_unencrypted_server(&mut std::io::Cursor::new(&mut dest)).await.unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+    // Generated from `wow_message_parser/wowm/world/spell/smsg_periodicauralog.wowm` line 11.
+    #[cfg(feature = "async-std")]
+    #[cfg_attr(feature = "async-std", async_std::test)]
+    async fn astd_smsg_periodicauralog0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::astd_read_unencrypted(&mut async_std::io::Cursor::new(&RAW0)).await.unwrap();
+        let t = match t {
+            ServerOpcodeMessage::SMSG_PERIODICAURALOG(t) => t,
+            opcode => panic!("incorrect opcode. Expected SMSG_PERIODICAURALOG, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(t.size() + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.astd_write_unencrypted_server(&mut async_std::io::Cursor::new(&mut dest)).await.unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
 }
 

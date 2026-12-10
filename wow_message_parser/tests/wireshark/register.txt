@@ -3718,6 +3718,12 @@
                 NULL, HFILL
             }
         },
+        { &hf_woww_school_mask,
+            { "School Mask", "woww.school.mask",
+                FT_UINT32, BASE_HEX_DEC, NULL, 0,
+                NULL, HFILL
+            }
+        },
         { &hf_woww_search_strings,
             { "Search Strings", "woww.search.strings",
                 FT_STRINGZ, BASE_NONE, NULL, 0,

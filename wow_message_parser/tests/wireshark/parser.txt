@@ -5265,7 +5265,7 @@
                 if (aura_type == AURA_TYPE_PERIODIC_DAMAGE
                  || aura_type == AURA_TYPE_PERIODIC_DAMAGE_PERCENT) {
                     ptvcursor_add(ptv, hf_woww_damage, 4, ENC_LITTLE_ENDIAN);
-                    ptvcursor_add(ptv, hf_woww_spell_school, 1, ENC_LITTLE_ENDIAN);
+                    ptvcursor_add(ptv, hf_woww_school_mask, 4, ENC_LITTLE_ENDIAN);
                     ptvcursor_add(ptv, hf_woww_absorbed, 4, ENC_LITTLE_ENDIAN);
                     ptvcursor_add(ptv, hf_woww_resisted, 4, ENC_LITTLE_ENDIAN);
                 }

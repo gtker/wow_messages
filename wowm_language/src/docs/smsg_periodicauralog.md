@@ -35,6 +35,24 @@ SMSG have a header of 4 bytes.
 | - | 4 / Little | u32 | amount_of_auras |  |
 | - | ? / - | [AuraLog](auralog.md)[amount_of_auras] | auras |  |
 
+### Examples
+
+#### Example 1
+
+```c
+0, 40, // size
+78, 2, // opcode (590)
+223, 88, 56, 1, 43, 1, 48, 241, // target: PackedGuid
+1, 12, // caster: PackedGuid
+133, 0, 0, 0, // spell: Spell
+1, 0, 0, 0, // amount_of_auras: u32
+3, 0, 0, 0, // [0].AuraLog.aura_type: AuraType PERIODIC_DAMAGE (3)
+1, 0, 0, 0, // [0].AuraLog.damage1: u32
+2, 0, 0, 0, // [0].AuraLog.school_mask: u32
+0, 0, 0, 0, // [0].AuraLog.absorbed: u32
+0, 0, 0, 0, // [0].AuraLog.resisted: u32
+// auras: AuraLog[amount_of_auras]
+```
 ## Client Version 2.4.3
 
 ### Wowm Representation

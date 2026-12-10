@@ -1607,8 +1607,8 @@
                   "type": "uint32"
                 },
                 {
-                  "name": "school",
-                  "type": "SpellSchool"
+                  "name": "school_mask",
+                  "type": "uint32"
                 },
                 {
                   "name": "absorbed",
@@ -1632,8 +1632,8 @@
                   "type": "uint32"
                 },
                 {
-                  "name": "school",
-                  "type": "SpellSchool"
+                  "name": "school_mask",
+                  "type": "uint32"
                 },
                 {
                   "name": "absorbed",

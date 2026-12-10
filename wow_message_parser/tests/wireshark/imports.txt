@@ -618,6 +618,7 @@ static int hf_woww_roll_vote;
 static int hf_woww_round_time_in_ms;
 static int hf_woww_running_speed;
 static int hf_woww_scale;
+static int hf_woww_school_mask;
 static int hf_woww_search_strings;
 static int hf_woww_searched_name;
 static int hf_woww_self_player;

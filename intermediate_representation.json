@@ -106982,8 +106982,8 @@
         ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/spell/smsg_periodicauralog.wowm",
-          "start_position": 11,
-          "end_position": 240
+          "start_position": 41,
+          "end_position": 270
         }
       },
       {
@@ -109190,8 +109190,8 @@
         ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/spell/smsg_periodicauralog.wowm",
-          "start_position": 273,
-          "end_position": 577
+          "start_position": 303,
+          "end_position": 607
         }
       },
       {
@@ -111808,8 +111808,8 @@
         ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/spell/smsg_periodicauralog.wowm",
-          "start_position": 610,
-          "end_position": 954
+          "start_position": 640,
+          "end_position": 984
         }
       },
       {
@@ -207373,7 +207373,7 @@
         "sizes": {
           "constant_sized": false,
           "minimum_size": 4,
-          "maximum_size": 17
+          "maximum_size": 20
         },
         "members": [
           {
@@ -207436,40 +207436,10 @@
                 {
                   "struct_member_tag": "Definition",
                   "struct_member_content": {
-                    "name": "school",
+                    "name": "school_mask",
                     "data_type": {
-                      "data_type_tag": "Enum",
-                      "type_name": "SpellSchool",
-                      "integer_type": "U8",
-                      "tags": {
-                        "version": {
-                          "version_type_tag": "world",
-                          "version_type": {
-                            "world_version_tag": "specific",
-                            "versions": [
-                              {
-                                "major": 1,
-                                "minor": null,
-                                "patch": null,
-                                "build": null
-                              },
-                              {
-                                "major": 2,
-                                "minor": null,
-                                "patch": null,
-                                "build": null
-                              },
-                              {
-                                "major": 3,
-                                "minor": null,
-                                "patch": null,
-                                "build": null
-                              }
-                            ]
-                          }
-                        }
-                      },
-                      "upcast": false
+                      "data_type_tag": "Integer",
+                      "integer_type": "U32"
                     },
                     "constant_value": null,
                     "used_as_size_in": null,
@@ -207757,8 +207727,8 @@
         "tests": [],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/spell/smsg_periodicauralog.wowm",
-          "start_position": 242,
-          "end_position": 271
+          "start_position": 272,
+          "end_position": 301
         },
         "only_has_io_error": false,
         "has_manual_size_field": false,
@@ -207803,10 +207773,9 @@
                   "enum_part_of_separate_statements": false
                 },
                 {
-                  "name": "school",
+                  "name": "school_mask",
                   "is_elseif_flag": false,
-                  "enum_part_of_separate_statements": false,
-                  "definer_type": "Enum"
+                  "enum_part_of_separate_statements": false
                 }
               ],
               "PERIODIC_DAMAGE_PERCENT": [
@@ -207826,10 +207795,9 @@
                   "enum_part_of_separate_statements": false
                 },
                 {
-                  "name": "school",
+                  "name": "school_mask",
                   "is_elseif_flag": false,
-                  "enum_part_of_separate_statements": false,
-                  "definer_type": "Enum"
+                  "enum_part_of_separate_statements": false
                 }
               ],
               "PERIODIC_ENERGIZE": [
@@ -208268,8 +208236,8 @@
         "tests": [],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/spell/smsg_periodicauralog.wowm",
-          "start_position": 579,
-          "end_position": 608
+          "start_position": 609,
+          "end_position": 638
         },
         "only_has_io_error": false,
         "has_manual_size_field": false,
@@ -208828,8 +208796,8 @@
         "tests": [],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/spell/smsg_periodicauralog.wowm",
-          "start_position": 956,
-          "end_position": 992
+          "start_position": 986,
+          "end_position": 1022
         },
         "only_has_io_error": false,
         "has_manual_size_field": false,
@@ -625921,7 +625889,7 @@
                     "sizes": {
                       "constant_sized": false,
                       "minimum_size": 4,
-                      "maximum_size": 17
+                      "maximum_size": 20
                     },
                     "members": [
                       {
@@ -625984,40 +625952,10 @@
                             {
                               "struct_member_tag": "Definition",
                               "struct_member_content": {
-                                "name": "school",
+                                "name": "school_mask",
                                 "data_type": {
-                                  "data_type_tag": "Enum",
-                                  "type_name": "SpellSchool",
-                                  "integer_type": "U8",
-                                  "tags": {
-                                    "version": {
-                                      "version_type_tag": "world",
-                                      "version_type": {
-                                        "world_version_tag": "specific",
-                                        "versions": [
-                                          {
-                                            "major": 1,
-                                            "minor": null,
-                                            "patch": null,
-                                            "build": null
-                                          },
-                                          {
-                                            "major": 2,
-                                            "minor": null,
-                                            "patch": null,
-                                            "build": null
-                                          },
-                                          {
-                                            "major": 3,
-                                            "minor": null,
-                                            "patch": null,
-                                            "build": null
-                                          }
-                                        ]
-                                      }
-                                    }
-                                  },
-                                  "upcast": false
+                                  "data_type_tag": "Integer",
+                                  "integer_type": "U32"
                                 },
                                 "constant_value": null,
                                 "used_as_size_in": null,
@@ -626305,8 +626243,8 @@
                     "tests": [],
                     "file_info": {
                       "file_name": "wow_message_parser/wowm/world/spell/smsg_periodicauralog.wowm",
-                      "start_position": 242,
-                      "end_position": 271
+                      "start_position": 272,
+                      "end_position": 301
                     },
                     "only_has_io_error": false,
                     "has_manual_size_field": false,
@@ -626351,10 +626289,9 @@
                               "enum_part_of_separate_statements": false
                             },
                             {
-                              "name": "school",
+                              "name": "school_mask",
                               "is_elseif_flag": false,
-                              "enum_part_of_separate_statements": false,
-                              "definer_type": "Enum"
+                              "enum_part_of_separate_statements": false
                             }
                           ],
                           "PERIODIC_DAMAGE_PERCENT": [
@@ -626374,10 +626311,9 @@
                               "enum_part_of_separate_statements": false
                             },
                             {
-                              "name": "school",
+                              "name": "school_mask",
                               "is_elseif_flag": false,
-                              "enum_part_of_separate_statements": false,
-                              "definer_type": "Enum"
+                              "enum_part_of_separate_statements": false
                             }
                           ],
                           "PERIODIC_ENERGIZE": [
@@ -626455,7 +626391,184 @@
             }
           }
         },
-        "tests": [],
+        "tests": [
+          {
+            "subject": "SMSG_PERIODICAURALOG",
+            "members": [
+              {
+                "variable_name": "target",
+                "value": {
+                  "test_value_tag": "Guid",
+                  "content": {
+                    "value": "17379390967039211608",
+                    "original_string": "17379390967039211608"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "caster",
+                "value": {
+                  "test_value_tag": "Guid",
+                  "content": {
+                    "value": "12",
+                    "original_string": "12"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "spell",
+                "value": {
+                  "test_value_tag": "Integer",
+                  "content": {
+                    "value": "133",
+                    "original_string": "133"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "auras",
+                "value": {
+                  "test_value_tag": "ArrayOfSubObject",
+                  "content": {
+                    "type_name": "AuraLog",
+                    "members": [
+                      [
+                        {
+                          "variable_name": "aura_type",
+                          "value": {
+                            "test_value_tag": "Enum",
+                            "content": {
+                              "value": "3",
+                              "original_string": "PERIODIC_DAMAGE"
+                            }
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "absorbed",
+                          "value": {
+                            "test_value_tag": "Integer",
+                            "content": {
+                              "value": "0",
+                              "original_string": "0"
+                            }
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "damage1",
+                          "value": {
+                            "test_value_tag": "Integer",
+                            "content": {
+                              "value": "1",
+                              "original_string": "1"
+                            }
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "resisted",
+                          "value": {
+                            "test_value_tag": "Integer",
+                            "content": {
+                              "value": "0",
+                              "original_string": "0"
+                            }
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "school_mask",
+                          "value": {
+                            "test_value_tag": "Integer",
+                            "content": {
+                              "value": "2",
+                              "original_string": "2"
+                            }
+                          },
+                          "tags": {}
+                        }
+                      ]
+                    ],
+                    "size": {
+                      "array_size_tag": "Variable",
+                      "size": "amount_of_auras"
+                    }
+                  }
+                },
+                "tags": {}
+              }
+            ],
+            "raw_bytes": [
+              0,
+              40,
+              78,
+              2,
+              223,
+              88,
+              56,
+              1,
+              43,
+              1,
+              48,
+              241,
+              1,
+              12,
+              133,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              3,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              2,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "tags": {
+              "version": {
+                "version_type_tag": "world",
+                "version_type": {
+                  "world_version_tag": "specific",
+                  "versions": [
+                    {
+                      "major": 1,
+                      "minor": 12,
+                      "patch": null,
+                      "build": null
+                    }
+                  ]
+                }
+              }
+            },
+            "file_info": {
+              "file_name": "wow_message_parser/wowm/world/spell/smsg_periodicauralog.wowm",
+              "start_position": 11,
+              "end_position": 39
+            }
+          }
+        ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/spell/smsg_periodicauralog.wowm",
           "start_position": 1,
@@ -626962,8 +627075,8 @@
                     "tests": [],
                     "file_info": {
                       "file_name": "wow_message_parser/wowm/world/spell/smsg_periodicauralog.wowm",
-                      "start_position": 579,
-                      "end_position": 608
+                      "start_position": 609,
+                      "end_position": 638
                     },
                     "only_has_io_error": false,
                     "has_manual_size_field": false,
@@ -627668,8 +627781,8 @@
                     "tests": [],
                     "file_info": {
                       "file_name": "wow_message_parser/wowm/world/spell/smsg_periodicauralog.wowm",
-                      "start_position": 956,
-                      "end_position": 992
+                      "start_position": 986,
+                      "end_position": 1022
                     },
                     "only_has_io_error": false,
                     "has_manual_size_field": false,

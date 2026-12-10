@@ -1,17 +1,15 @@
 use std::io::{Read, Write};
 
-use crate::vanilla::{
-    AuraType, SpellSchool,
-};
+use crate::vanilla::AuraType;
 
-/// Auto generated from the original `wowm` in file [`wow_message_parser/wowm/world/spell/smsg_periodicauralog.wowm:242`](https://github.com/gtker/wow_messages/tree/main/wow_message_parser/wowm/world/spell/smsg_periodicauralog.wowm#L242):
+/// Auto generated from the original `wowm` in file [`wow_message_parser/wowm/world/spell/smsg_periodicauralog.wowm:272`](https://github.com/gtker/wow_messages/tree/main/wow_message_parser/wowm/world/spell/smsg_periodicauralog.wowm#L272):
 /// ```text
 /// struct AuraLog {
 ///     AuraType aura_type;
 ///     if (aura_type == PERIODIC_DAMAGE
 ///         || aura_type == PERIODIC_DAMAGE_PERCENT) {
 ///         u32 damage1;
-///         SpellSchool school;
+///         u32 school_mask;
 ///         u32 absorbed;
 ///         u32 resisted;
 ///     }
@@ -40,7 +38,7 @@ pub enum AuraLog {
         absorbed: u32,
         damage1: u32,
         resisted: u32,
-        school: SpellSchool,
+        school_mask: u32,
     },
     Dummy,
     ModConfuse,
@@ -145,7 +143,7 @@ pub enum AuraLog {
         absorbed: u32,
         damage1: u32,
         resisted: u32,
-        school: SpellSchool,
+        school_mask: u32,
     },
     ModResistChance,
     ModDetectRange,
@@ -261,13 +259,13 @@ impl AuraLog {
                 absorbed,
                 damage1,
                 resisted,
-                school,
+                school_mask,
             } => {
                 // damage1: u32
                 w.write_all(&damage1.to_le_bytes())?;
 
-                // school: SpellSchool
-                w.write_all(&(school.as_int().to_le_bytes()))?;
+                // school_mask: u32
+                w.write_all(&school_mask.to_le_bytes())?;
 
                 // absorbed: u32
                 w.write_all(&absorbed.to_le_bytes())?;
@@ -331,13 +329,13 @@ impl AuraLog {
                 absorbed,
                 damage1,
                 resisted,
-                school,
+                school_mask,
             } => {
                 // damage1: u32
                 w.write_all(&damage1.to_le_bytes())?;
 
-                // school: SpellSchool
-                w.write_all(&(school.as_int().to_le_bytes()))?;
+                // school_mask: u32
+                w.write_all(&school_mask.to_le_bytes())?;
 
                 // absorbed: u32
                 w.write_all(&absorbed.to_le_bytes())?;
@@ -366,8 +364,8 @@ impl AuraLog {
                 // damage1: u32
                 let damage1 = crate::util::read_u32_le(&mut r)?;
 
-                // school: SpellSchool
-                let school = crate::util::read_u8_le(&mut r)?.try_into()?;
+                // school_mask: u32
+                let school_mask = crate::util::read_u32_le(&mut r)?;
 
                 // absorbed: u32
                 let absorbed = crate::util::read_u32_le(&mut r)?;
@@ -379,7 +377,7 @@ impl AuraLog {
                     absorbed,
                     damage1,
                     resisted,
-                    school,
+                    school_mask,
                 }
             }
             AuraType::Dummy => AuraLog::Dummy,
@@ -522,8 +520,8 @@ impl AuraLog {
                 // damage1: u32
                 let damage1 = crate::util::read_u32_le(&mut r)?;
 
-                // school: SpellSchool
-                let school = crate::util::read_u8_le(&mut r)?.try_into()?;
+                // school_mask: u32
+                let school_mask = crate::util::read_u32_le(&mut r)?;
 
                 // absorbed: u32
                 let absorbed = crate::util::read_u32_le(&mut r)?;
@@ -535,7 +533,7 @@ impl AuraLog {
                     absorbed,
                     damage1,
                     resisted,
-                    school,
+                    school_mask,
                 }
             }
             AuraType::ModResistChance => AuraLog::ModResistChance,
@@ -657,7 +655,7 @@ impl AuraLog {
                 + 4 // absorbed: u32
                 + 4 // damage1: u32
                 + 4 // resisted: u32
-                + 1 // school: SpellSchool
+                + 4 // school_mask: u32
             }
             Self::PeriodicHeal {
                 ..
@@ -700,7 +698,7 @@ impl AuraLog {
                 + 4 // absorbed: u32
                 + 4 // damage1: u32
                 + 4 // resisted: u32
-                + 1 // school: SpellSchool
+                + 4 // school_mask: u32
             }
             _ => 4,
         }) // aura_type: AuraLog

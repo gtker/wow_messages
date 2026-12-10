@@ -447,26 +447,6 @@ static const value_string e_aura_type_strings[] =  {
 };
 
 typedef enum {
-    SPELL_SCHOOL_NORMAL = 0x0,
-    SPELL_SCHOOL_HOLY = 0x1,
-    SPELL_SCHOOL_FIRE = 0x2,
-    SPELL_SCHOOL_NATURE = 0x3,
-    SPELL_SCHOOL_FROST = 0x4,
-    SPELL_SCHOOL_SHADOW = 0x5,
-    SPELL_SCHOOL_ARCANE = 0x6,
-} e_spell_school;
-static const value_string e_spell_school_strings[] =  {
-    { SPELL_SCHOOL_NORMAL, "Normal" },
-    { SPELL_SCHOOL_HOLY, "Holy" },
-    { SPELL_SCHOOL_FIRE, "Fire" },
-    { SPELL_SCHOOL_NATURE, "Nature" },
-    { SPELL_SCHOOL_FROST, "Frost" },
-    { SPELL_SCHOOL_SHADOW, "Shadow" },
-    { SPELL_SCHOOL_ARCANE, "Arcane" },
-    { 0, NULL }
-};
-
-typedef enum {
     PVP_RANK_NO_RANK = 0x00,
     PVP_RANK_PARIAH = 0x01,
     PVP_RANK_OUTLAW = 0x02,
@@ -3383,6 +3363,26 @@ typedef enum {
 static const value_string e_guild_member_status_strings[] =  {
     { GUILD_MEMBER_STATUS_OFFLINE, "Offline" },
     { GUILD_MEMBER_STATUS_ONLINE, "Online" },
+    { 0, NULL }
+};
+
+typedef enum {
+    SPELL_SCHOOL_NORMAL = 0x0,
+    SPELL_SCHOOL_HOLY = 0x1,
+    SPELL_SCHOOL_FIRE = 0x2,
+    SPELL_SCHOOL_NATURE = 0x3,
+    SPELL_SCHOOL_FROST = 0x4,
+    SPELL_SCHOOL_SHADOW = 0x5,
+    SPELL_SCHOOL_ARCANE = 0x6,
+} e_spell_school;
+static const value_string e_spell_school_strings[] =  {
+    { SPELL_SCHOOL_NORMAL, "Normal" },
+    { SPELL_SCHOOL_HOLY, "Holy" },
+    { SPELL_SCHOOL_FIRE, "Fire" },
+    { SPELL_SCHOOL_NATURE, "Nature" },
+    { SPELL_SCHOOL_FROST, "Frost" },
+    { SPELL_SCHOOL_SHADOW, "Shadow" },
+    { SPELL_SCHOOL_ARCANE, "Arcane" },
     { 0, NULL }
 };
 

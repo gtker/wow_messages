@@ -8430,7 +8430,6 @@ impl ServerOpcodeMessage {
             Self::SMSG_ITEM_TEXT_QUERY_RESPONSE(c) => crate::Message::to_test_case_string(c.as_ref()),
             Self::SMSG_SPELLLOGMISS(c) => crate::Message::to_test_case_string(c.as_ref()),
             Self::SMSG_SPELLLOGEXECUTE(c) => crate::Message::to_test_case_string(c.as_ref()),
-            Self::SMSG_PERIODICAURALOG(c) => crate::Message::to_test_case_string(c.as_ref()),
             Self::SMSG_SPELLDAMAGESHIELD(c) => crate::Message::to_test_case_string(c.as_ref()),
             Self::SMSG_SPELLNONMELEEDAMAGELOG(c) => crate::Message::to_test_case_string(c.as_ref()),
             Self::SMSG_ZONE_UNDER_ATTACK(c) => crate::Message::to_test_case_string(c),
