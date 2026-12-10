@@ -22,7 +22,7 @@
           "when": {
             "op": "eq",
             "field": "exp_type",
-            "value": "NON_KILL"
+            "value": "KILL"
           },
           "fields": [
             {

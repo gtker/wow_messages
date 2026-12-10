@@ -3,7 +3,7 @@ use std::io::{Read, Write};
 use crate::Guid;
 use crate::wrath::ExperienceAwardType;
 
-/// Auto generated from the original `wowm` in file [`wow_message_parser/wowm/world/exp/smsg_log_xpgain.wowm:21`](https://github.com/gtker/wow_messages/tree/main/wow_message_parser/wowm/world/exp/smsg_log_xpgain.wowm#L21):
+/// Auto generated from the original `wowm` in file [`wow_message_parser/wowm/world/exp/smsg_log_xpgain.wowm:35`](https://github.com/gtker/wow_messages/tree/main/wow_message_parser/wowm/world/exp/smsg_log_xpgain.wowm#L35):
 /// ```text
 /// smsg SMSG_LOG_XPGAIN = 0x01D0 {
 ///     Guid target;
@@ -208,7 +208,7 @@ mod test {
 
     }
 
-    // Generated from `wow_message_parser/wowm/world/exp/smsg_log_xpgain.wowm` line 35.
+    // Generated from `wow_message_parser/wowm/world/exp/smsg_log_xpgain.wowm` line 49.
     #[cfg(feature = "sync")]
     #[cfg_attr(feature = "sync", test)]
     fn smsg_log_xpgain0() {
@@ -228,7 +228,7 @@ mod test {
         assert_eq!(dest, RAW0);
     }
 
-    // Generated from `wow_message_parser/wowm/world/exp/smsg_log_xpgain.wowm` line 35.
+    // Generated from `wow_message_parser/wowm/world/exp/smsg_log_xpgain.wowm` line 49.
     #[cfg(feature = "tokio")]
     #[cfg_attr(feature = "tokio", tokio::test)]
     async fn tokio_smsg_log_xpgain0() {
@@ -248,7 +248,7 @@ mod test {
         assert_eq!(dest, RAW0);
     }
 
-    // Generated from `wow_message_parser/wowm/world/exp/smsg_log_xpgain.wowm` line 35.
+    // Generated from `wow_message_parser/wowm/world/exp/smsg_log_xpgain.wowm` line 49.
     #[cfg(feature = "async-std")]
     #[cfg_attr(feature = "async-std", async_std::test)]
     async fn astd_smsg_log_xpgain0() {

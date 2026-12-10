@@ -10259,7 +10259,6 @@ impl ServerOpcodeMessage {
             Self::SMSG_NOTIFICATION(c) => crate::Message::to_test_case_string(c.as_ref()),
             Self::SMSG_PLAYED_TIME(c) => crate::Message::to_test_case_string(c),
             Self::SMSG_QUERY_TIME_RESPONSE(c) => crate::Message::to_test_case_string(c),
-            Self::SMSG_LOG_XPGAIN(c) => crate::Message::to_test_case_string(c.as_ref()),
             Self::SMSG_LEVELUP_INFO(c) => crate::Message::to_test_case_string(c.as_ref()),
             Self::MSG_MINIMAP_PING(c) => crate::Message::to_test_case_string(c.as_ref()),
             Self::SMSG_ENCHANTMENTLOG(c) => crate::Message::to_test_case_string(c.as_ref()),

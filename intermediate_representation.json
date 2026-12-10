@@ -562739,7 +562739,7 @@
             "struct_member_content": {
               "variable_name": "exp_type",
               "values": [
-                "NON_KILL"
+                "KILL"
               ],
               "members": [
                 {
@@ -562837,7 +562837,86 @@
             }
           }
         },
-        "tests": [],
+        "tests": [
+          {
+            "subject": "SMSG_LOG_XPGAIN",
+            "members": [
+              {
+                "variable_name": "target",
+                "value": {
+                  "test_value_tag": "Guid",
+                  "content": {
+                    "value": "0",
+                    "original_string": "0"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "total_exp",
+                "value": {
+                  "test_value_tag": "Integer",
+                  "content": {
+                    "value": "130",
+                    "original_string": "130"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "exp_type",
+                "value": {
+                  "test_value_tag": "Enum",
+                  "content": {
+                    "value": "1",
+                    "original_string": "NON_KILL"
+                  }
+                },
+                "tags": {}
+              }
+            ],
+            "raw_bytes": [
+              0,
+              15,
+              208,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              130,
+              0,
+              0,
+              0,
+              1
+            ],
+            "tags": {
+              "version": {
+                "version_type_tag": "world",
+                "version_type": {
+                  "world_version_tag": "specific",
+                  "versions": [
+                    {
+                      "major": 1,
+                      "minor": 12,
+                      "patch": null,
+                      "build": null
+                    }
+                  ]
+                }
+              }
+            },
+            "file_info": {
+              "file_name": "wow_message_parser/wowm/world/exp/smsg_log_xpgain.wowm",
+              "start_position": 21,
+              "end_position": 33
+            }
+          }
+        ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/exp/smsg_log_xpgain.wowm",
           "start_position": 8,
@@ -562860,7 +562939,7 @@
           {
             "name": "exp_type",
             "enumerators": {
-              "NON_KILL": [
+              "KILL": [
                 {
                   "name": "exp_group_bonus",
                   "is_elseif_flag": false,
@@ -563192,15 +563271,15 @@
             },
             "file_info": {
               "file_name": "wow_message_parser/wowm/world/exp/smsg_log_xpgain.wowm",
-              "start_position": 35,
-              "end_position": 53
+              "start_position": 49,
+              "end_position": 67
             }
           }
         ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/exp/smsg_log_xpgain.wowm",
-          "start_position": 21,
-          "end_position": 33
+          "start_position": 35,
+          "end_position": 47
         },
         "only_has_io_error": false,
         "has_manual_size_field": false,

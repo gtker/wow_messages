@@ -9,13 +9,27 @@ smsg SMSG_LOG_XPGAIN = 0x01D0 {
     Guid target;
     u32 total_exp;
     ExperienceAwardType exp_type; 
-    if (exp_type == NON_KILL) {
+    if (exp_type == KILL) {
         u32 experience_without_rested;
         /// mangoszero sets to 1 and comments: 1 - none 0 - 100% group bonus output
         f32 exp_group_bonus;
     }
 } {
     versions = "1 2";
+}
+
+test SMSG_LOG_XPGAIN {
+    target = 0;
+    total_exp = 130;
+    exp_type = NON_KILL;
+} [
+    0x00, 0x0F, /* size */
+    0xD0, 0x01, /* opcode */
+    0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, /* target */
+    0x82, 0x00, 0x00, 0x00, /* total_exp */
+    0x01, /* exp_type */
+] {
+    versions = "1.12";
 }
 
 smsg SMSG_LOG_XPGAIN = 0x01D0 {
