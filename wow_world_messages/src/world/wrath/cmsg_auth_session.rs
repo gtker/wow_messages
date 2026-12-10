@@ -91,7 +91,7 @@ impl CMSG_AUTH_SESSION {
             let mut buf = Vec::with_capacity(addon_info_decompressed_size as usize);
             let mut decoder = &mut flate2::read::ZlibDecoder::new(r);
             if addon_info_decompressed_size != 0 {
-                decoder.read_to_end(&mut buf)?;
+                decoder.read_to_end(&mut buf).map_err(crate::errors::ParseErrorKind::ZlibDecompression)?;
             }
             let mut r = &buf[..];
 

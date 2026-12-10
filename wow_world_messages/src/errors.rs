@@ -57,6 +57,7 @@ impl Error for ParseError {
             ParseErrorKind::DateTime(e) => Some(e),
             ParseErrorKind::InvalidSize { .. } => None,
             ParseErrorKind::AllocationTooLargeError(_) => None,
+            ParseErrorKind::ZlibDecompression(e) => Some(e),
         }
     }
 }
@@ -118,6 +119,7 @@ pub enum ParseErrorKind {
     InvalidSize,
     BufferSizeTooSmall(std::io::Error),
     AllocationTooLargeError(u64),
+    ZlibDecompression(std::io::Error),
 }
 
 impl Display for ParseErrorKind {
@@ -134,6 +136,7 @@ impl Display for ParseErrorKind {
             ParseErrorKind::AllocationTooLargeError(i) => {
                 write!(f, "message attempts to allocate buffer of size {i}")
             }
+            ParseErrorKind::ZlibDecompression(i) => write!(f, "zlib decompression error: '{i}'"),
         }
     }
 }

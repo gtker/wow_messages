@@ -35,7 +35,7 @@ impl CMSG_UPDATE_ACCOUNT_DATA {
             let mut buf = Vec::with_capacity(compressed_data_decompressed_size as usize);
             let mut decoder = &mut flate2::read::ZlibDecoder::new(r);
             if compressed_data_decompressed_size != 0 {
-                decoder.read_to_end(&mut buf).unwrap();
+                decoder.read_to_end(&mut buf).map_err(crate::errors::ParseErrorKind::ZlibDecompression)?;
             }
             let mut r = &buf[..];
 

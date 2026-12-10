@@ -130,11 +130,7 @@ fn print_read_array(
 
                 s.wln("let mut decoder = &mut flate2::read::ZlibDecoder::new(r);");
                 s.body(format!("if {name}_decompressed_size != 0"), |s| {
-                    if e.tags().contains_wrath() {
-                        s.wln("decoder.read_to_end(&mut buf)?;");
-                    } else {
-                        s.wln("decoder.read_to_end(&mut buf).unwrap();");
-                    }
+                s.wln("decoder.read_to_end(&mut buf).map_err(crate::errors::ParseErrorKind::ZlibDecompression)?;");
                 });
                 s.wln("let mut r = &buf[..];");
                 s.newline();

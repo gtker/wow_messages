@@ -71,7 +71,7 @@ impl CMSG_GMTICKET_CREATE {
                     let mut buf = Vec::with_capacity(compressed_chat_data_decompressed_size as usize);
                     let mut decoder = &mut flate2::read::ZlibDecoder::new(r);
                     if compressed_chat_data_decompressed_size != 0 {
-                        decoder.read_to_end(&mut buf).unwrap();
+                        decoder.read_to_end(&mut buf).map_err(crate::errors::ParseErrorKind::ZlibDecompression)?;
                     }
                     let mut r = &buf[..];
 
