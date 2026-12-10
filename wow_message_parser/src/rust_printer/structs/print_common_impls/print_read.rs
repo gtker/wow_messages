@@ -128,9 +128,12 @@ fn print_read_array(
                     "let mut buf = Vec::with_capacity({name}_decompressed_size as usize);"
                 ));
 
-                s.wln("let mut decoder = &mut flate2::read::ZlibDecoder::new(r);");
                 s.body(format!("if {name}_decompressed_size != 0"), |s| {
-                s.wln("decoder.read_to_end(&mut buf).map_err(crate::errors::ParseErrorKind::ZlibDecompression)?;");
+                    s.wln(format!(
+                        "let _{name}_zlib_header = crate::util::read_u16_le(&mut r)?;"
+                    ));
+                    s.wln("let mut decoder = &mut flate2::read::DeflateDecoder::new(r);");
+                    s.wln("decoder.read_to_end(&mut buf).map_err(crate::errors::ParseErrorKind::ZlibDecompression)?;");
                 });
                 s.wln("let mut r = &buf[..];");
                 s.newline();

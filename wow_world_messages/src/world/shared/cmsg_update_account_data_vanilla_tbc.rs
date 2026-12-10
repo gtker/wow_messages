@@ -4,7 +4,7 @@ use std::io::{Read, Write};
 use wow_world_base::shared::account_data_type_vanilla_tbc::AccountDataType;
 
 /// This is sent by the client after receiving [`SMSG_ACCOUNT_DATA_TIMES`](crate::vanilla::SMSG_ACCOUNT_DATA_TIMES). Client can also request a block through [`CMSG_REQUEST_ACCOUNT_DATA`](crate::vanilla::CMSG_REQUEST_ACCOUNT_DATA).
-/// Auto generated from the original `wowm` in file [`wow_message_parser/wowm/world/login_logout/cmsg_update_account_data.wowm:16`](https://github.com/gtker/wow_messages/tree/main/wow_message_parser/wowm/world/login_logout/cmsg_update_account_data.wowm#L16):
+/// Auto generated from the original `wowm` in file [`wow_message_parser/wowm/world/login_logout/cmsg_update_account_data.wowm:17`](https://github.com/gtker/wow_messages/tree/main/wow_message_parser/wowm/world/login_logout/cmsg_update_account_data.wowm#L17):
 /// ```text
 /// cmsg CMSG_UPDATE_ACCOUNT_DATA = 0x020B {
 ///     (u32)AccountDataType data_type;
@@ -33,8 +33,9 @@ impl CMSG_UPDATE_ACCOUNT_DATA {
             let compressed_data_decompressed_size = crate::util::read_u32_le(&mut r)?;
 
             let mut buf = Vec::with_capacity(compressed_data_decompressed_size as usize);
-            let mut decoder = &mut flate2::read::ZlibDecoder::new(r);
             if compressed_data_decompressed_size != 0 {
+                let _compressed_data_zlib_header = crate::util::read_u16_le(&mut r)?;
+                let mut decoder = &mut flate2::read::DeflateDecoder::new(r);
                 decoder.read_to_end(&mut buf).map_err(crate::errors::ParseErrorKind::ZlibDecompression)?;
             }
             let mut r = &buf[..];
@@ -386,18 +387,28 @@ mod test_vanilla {
     use crate::vanilla::{ClientMessage, ServerMessage};
 
     const HEADER_SIZE: usize = 2 + 4;
-    const RAW0: [u8; 14] = [ 0x00, 0x0C, 0x0B, 0x02, 0x00, 0x00, 0x06, 0x00, 0x00,
-         0x00, 0x00, 0x00, 0x00, 0x00, ];
+    const RAW0: [u8; 74] = [ 0x00, 0x48, 0x0B, 0x02, 0x00, 0x00, 0x06, 0x00, 0x00,
+         0x00, 0x3C, 0x00, 0x00, 0x00, 0x78, 0x01, 0x73, 0x2B, 0x4A, 0xCC, 0x4D,
+         0xB5, 0x52, 0x70, 0xCE, 0x48, 0x2C, 0x71, 0x03, 0x31, 0x8D, 0xB8, 0xC0,
+         0x94, 0x4F, 0x6A, 0x59, 0x6A, 0x8E, 0x95, 0x82, 0x09, 0x57, 0x84, 0x95,
+         0x82, 0xB1, 0x11, 0x57, 0xA4, 0x95, 0x82, 0xAE, 0xA9, 0x89, 0x19, 0x57,
+         0x38, 0x50, 0xC8, 0xD8, 0x80, 0xCB, 0xC3, 0x4A, 0xC1, 0xD0, 0xC8, 0x80,
+         0x0B, 0x00, 0x27, 0x5A, 0x0F, ];
 
     pub(crate) fn expected0() -> CMSG_UPDATE_ACCOUNT_DATA {
         CMSG_UPDATE_ACCOUNT_DATA {
             data_type: AccountDataType::PerCharacterLayoutCache,
-            compressed_data: vec![ ],
+            compressed_data: vec![ 0x46, 0x72, 0x61, 0x6D, 0x65, 0x3A, 0x20, 0x43,
+                 0x68, 0x61, 0x74, 0x46, 0x72, 0x61, 0x6D, 0x65, 0x32, 0x0A, 0x46,
+                 0x72, 0x61, 0x6D, 0x65, 0x4C, 0x65, 0x76, 0x65, 0x6C, 0x3A, 0x20,
+                 0x34, 0x0A, 0x58, 0x3A, 0x20, 0x33, 0x32, 0x0A, 0x59, 0x3A, 0x20,
+                 0x2D, 0x35, 0x34, 0x36, 0x0A, 0x57, 0x3A, 0x20, 0x34, 0x33, 0x30,
+                 0x0A, 0x48, 0x3A, 0x20, 0x31, 0x32, 0x30, 0x0A, ],
         }
 
     }
 
-    // Generated from `wow_message_parser/wowm/world/login_logout/cmsg_update_account_data.wowm` line 40.
+    // Generated from `wow_message_parser/wowm/world/login_logout/cmsg_update_account_data.wowm` line 27.
     #[cfg(feature = "sync")]
     #[cfg_attr(feature = "sync", test)]
     fn cmsg_update_account_data0() {
@@ -421,7 +432,7 @@ mod test_vanilla {
         assert_eq!(t, s);
     }
 
-    // Generated from `wow_message_parser/wowm/world/login_logout/cmsg_update_account_data.wowm` line 40.
+    // Generated from `wow_message_parser/wowm/world/login_logout/cmsg_update_account_data.wowm` line 27.
     #[cfg(feature = "tokio")]
     #[cfg_attr(feature = "tokio", tokio::test)]
     async fn tokio_cmsg_update_account_data0() {
@@ -445,7 +456,7 @@ mod test_vanilla {
         assert_eq!(t, s);
     }
 
-    // Generated from `wow_message_parser/wowm/world/login_logout/cmsg_update_account_data.wowm` line 40.
+    // Generated from `wow_message_parser/wowm/world/login_logout/cmsg_update_account_data.wowm` line 27.
     #[cfg(feature = "async-std")]
     #[cfg_attr(feature = "async-std", async_std::test)]
     async fn astd_cmsg_update_account_data0() {
@@ -469,7 +480,90 @@ mod test_vanilla {
         assert_eq!(t, s);
     }
 
-    const RAW1: [u8; 1186] = [ 0x04, 0xA0, 0x0B, 0x02, 0x00, 0x00, 0x07, 0x00, 0x00,
+    const RAW1: [u8; 14] = [ 0x00, 0x0C, 0x0B, 0x02, 0x00, 0x00, 0x06, 0x00, 0x00,
+         0x00, 0x00, 0x00, 0x00, 0x00, ];
+
+    pub(crate) fn expected1() -> CMSG_UPDATE_ACCOUNT_DATA {
+        CMSG_UPDATE_ACCOUNT_DATA {
+            data_type: AccountDataType::PerCharacterLayoutCache,
+            compressed_data: vec![ ],
+        }
+
+    }
+
+    // Generated from `wow_message_parser/wowm/world/login_logout/cmsg_update_account_data.wowm` line 61.
+    #[cfg(feature = "sync")]
+    #[cfg_attr(feature = "sync", test)]
+    fn cmsg_update_account_data1() {
+        let expected = expected1();
+        let t = ClientOpcodeMessage::read_unencrypted(&mut std::io::Cursor::new(&RAW1)).unwrap();
+        let t = match t {
+            ClientOpcodeMessage::CMSG_UPDATE_ACCOUNT_DATA(t) => t,
+            opcode => panic!("incorrect opcode. Expected CMSG_UPDATE_ACCOUNT_DATA, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        let mut dest = Vec::with_capacity(RAW1.len());
+        expected.write_unencrypted_client(&mut std::io::Cursor::new(&mut dest)).unwrap();
+
+        let s = ClientOpcodeMessage::read_unencrypted(&mut std::io::Cursor::new(&dest)).unwrap();
+        let s = match s {
+            ClientOpcodeMessage::CMSG_UPDATE_ACCOUNT_DATA(s) => s,
+            opcode => panic!("incorrect opcode. Expected CMSG_UPDATE_ACCOUNT_DATA, got {opcode:#?}", opcode = opcode),
+        };
+
+        assert_eq!(t, s);
+    }
+
+    // Generated from `wow_message_parser/wowm/world/login_logout/cmsg_update_account_data.wowm` line 61.
+    #[cfg(feature = "tokio")]
+    #[cfg_attr(feature = "tokio", tokio::test)]
+    async fn tokio_cmsg_update_account_data1() {
+        let expected = expected1();
+        let t = ClientOpcodeMessage::tokio_read_unencrypted(&mut std::io::Cursor::new(&RAW1)).await.unwrap();
+        let t = match t {
+            ClientOpcodeMessage::CMSG_UPDATE_ACCOUNT_DATA(t) => t,
+            opcode => panic!("incorrect opcode. Expected CMSG_UPDATE_ACCOUNT_DATA, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        let mut dest = Vec::with_capacity(RAW1.len());
+        expected.tokio_write_unencrypted_client(&mut std::io::Cursor::new(&mut dest)).await.unwrap();
+
+        let s = ClientOpcodeMessage::tokio_read_unencrypted(&mut std::io::Cursor::new(&dest)).await.unwrap();
+        let s = match s {
+            ClientOpcodeMessage::CMSG_UPDATE_ACCOUNT_DATA(s) => s,
+            opcode => panic!("incorrect opcode. Expected CMSG_UPDATE_ACCOUNT_DATA, got {opcode:#?}", opcode = opcode),
+        };
+
+        assert_eq!(t, s);
+    }
+
+    // Generated from `wow_message_parser/wowm/world/login_logout/cmsg_update_account_data.wowm` line 61.
+    #[cfg(feature = "async-std")]
+    #[cfg_attr(feature = "async-std", async_std::test)]
+    async fn astd_cmsg_update_account_data1() {
+        let expected = expected1();
+        let t = ClientOpcodeMessage::astd_read_unencrypted(&mut async_std::io::Cursor::new(&RAW1)).await.unwrap();
+        let t = match t {
+            ClientOpcodeMessage::CMSG_UPDATE_ACCOUNT_DATA(t) => t,
+            opcode => panic!("incorrect opcode. Expected CMSG_UPDATE_ACCOUNT_DATA, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        let mut dest = Vec::with_capacity(RAW1.len());
+        expected.astd_write_unencrypted_client(&mut async_std::io::Cursor::new(&mut dest)).await.unwrap();
+
+        let s = ClientOpcodeMessage::astd_read_unencrypted(&mut async_std::io::Cursor::new(&dest)).await.unwrap();
+        let s = match s {
+            ClientOpcodeMessage::CMSG_UPDATE_ACCOUNT_DATA(s) => s,
+            opcode => panic!("incorrect opcode. Expected CMSG_UPDATE_ACCOUNT_DATA, got {opcode:#?}", opcode = opcode),
+        };
+
+        assert_eq!(t, s);
+    }
+
+    const RAW2: [u8; 1186] = [ 0x04, 0xA0, 0x0B, 0x02, 0x00, 0x00, 0x07, 0x00, 0x00,
          0x00, 0x18, 0x14, 0x00, 0x00, 0x78, 0x01, 0xBD, 0x57, 0xDB, 0x96, 0xAB,
          0x28, 0x10, 0x7D, 0xE7, 0x2B, 0xFC, 0x04, 0xB5, 0x93, 0xB6, 0xF3, 0x48,
          0x14, 0x23, 0xD3, 0x44, 0xB2, 0x04, 0x3B, 0x27, 0xE7, 0x85, 0xFF, 0xFF,
@@ -570,7 +664,7 @@ mod test_vanilla {
          0x1B, 0x09, 0xC8, 0xCF, 0xFF, 0x1E, 0xBE, 0x7F, 0x01, 0x34, 0x99, 0x02,
          0x24, ];
 
-    pub(crate) fn expected1() -> CMSG_UPDATE_ACCOUNT_DATA {
+    pub(crate) fn expected2() -> CMSG_UPDATE_ACCOUNT_DATA {
         CMSG_UPDATE_ACCOUNT_DATA {
             data_type: AccountDataType::PerCharacterChatCache,
             compressed_data: vec![ 0x56, 0x45, 0x52, 0x53, 0x49, 0x4F, 0x4E, 0x20,
@@ -1045,19 +1139,19 @@ mod test_vanilla {
 
     }
 
-    // Generated from `wow_message_parser/wowm/world/login_logout/cmsg_update_account_data.wowm` line 52.
+    // Generated from `wow_message_parser/wowm/world/login_logout/cmsg_update_account_data.wowm` line 73.
     #[cfg(feature = "sync")]
     #[cfg_attr(feature = "sync", test)]
-    fn cmsg_update_account_data1() {
-        let expected = expected1();
-        let t = ClientOpcodeMessage::read_unencrypted(&mut std::io::Cursor::new(&RAW1)).unwrap();
+    fn cmsg_update_account_data2() {
+        let expected = expected2();
+        let t = ClientOpcodeMessage::read_unencrypted(&mut std::io::Cursor::new(&RAW2)).unwrap();
         let t = match t {
             ClientOpcodeMessage::CMSG_UPDATE_ACCOUNT_DATA(t) => t,
             opcode => panic!("incorrect opcode. Expected CMSG_UPDATE_ACCOUNT_DATA, got {opcode:#?}"),
         };
 
         assert_eq!(t.as_ref(), &expected);
-        let mut dest = Vec::with_capacity(RAW1.len());
+        let mut dest = Vec::with_capacity(RAW2.len());
         expected.write_unencrypted_client(&mut std::io::Cursor::new(&mut dest)).unwrap();
 
         let s = ClientOpcodeMessage::read_unencrypted(&mut std::io::Cursor::new(&dest)).unwrap();
@@ -1069,19 +1163,19 @@ mod test_vanilla {
         assert_eq!(t, s);
     }
 
-    // Generated from `wow_message_parser/wowm/world/login_logout/cmsg_update_account_data.wowm` line 52.
+    // Generated from `wow_message_parser/wowm/world/login_logout/cmsg_update_account_data.wowm` line 73.
     #[cfg(feature = "tokio")]
     #[cfg_attr(feature = "tokio", tokio::test)]
-    async fn tokio_cmsg_update_account_data1() {
-        let expected = expected1();
-        let t = ClientOpcodeMessage::tokio_read_unencrypted(&mut std::io::Cursor::new(&RAW1)).await.unwrap();
+    async fn tokio_cmsg_update_account_data2() {
+        let expected = expected2();
+        let t = ClientOpcodeMessage::tokio_read_unencrypted(&mut std::io::Cursor::new(&RAW2)).await.unwrap();
         let t = match t {
             ClientOpcodeMessage::CMSG_UPDATE_ACCOUNT_DATA(t) => t,
             opcode => panic!("incorrect opcode. Expected CMSG_UPDATE_ACCOUNT_DATA, got {opcode:#?}"),
         };
 
         assert_eq!(t.as_ref(), &expected);
-        let mut dest = Vec::with_capacity(RAW1.len());
+        let mut dest = Vec::with_capacity(RAW2.len());
         expected.tokio_write_unencrypted_client(&mut std::io::Cursor::new(&mut dest)).await.unwrap();
 
         let s = ClientOpcodeMessage::tokio_read_unencrypted(&mut std::io::Cursor::new(&dest)).await.unwrap();
@@ -1093,19 +1187,19 @@ mod test_vanilla {
         assert_eq!(t, s);
     }
 
-    // Generated from `wow_message_parser/wowm/world/login_logout/cmsg_update_account_data.wowm` line 52.
+    // Generated from `wow_message_parser/wowm/world/login_logout/cmsg_update_account_data.wowm` line 73.
     #[cfg(feature = "async-std")]
     #[cfg_attr(feature = "async-std", async_std::test)]
-    async fn astd_cmsg_update_account_data1() {
-        let expected = expected1();
-        let t = ClientOpcodeMessage::astd_read_unencrypted(&mut async_std::io::Cursor::new(&RAW1)).await.unwrap();
+    async fn astd_cmsg_update_account_data2() {
+        let expected = expected2();
+        let t = ClientOpcodeMessage::astd_read_unencrypted(&mut async_std::io::Cursor::new(&RAW2)).await.unwrap();
         let t = match t {
             ClientOpcodeMessage::CMSG_UPDATE_ACCOUNT_DATA(t) => t,
             opcode => panic!("incorrect opcode. Expected CMSG_UPDATE_ACCOUNT_DATA, got {opcode:#?}"),
         };
 
         assert_eq!(t.as_ref(), &expected);
-        let mut dest = Vec::with_capacity(RAW1.len());
+        let mut dest = Vec::with_capacity(RAW2.len());
         expected.astd_write_unencrypted_client(&mut async_std::io::Cursor::new(&mut dest)).await.unwrap();
 
         let s = ClientOpcodeMessage::astd_read_unencrypted(&mut async_std::io::Cursor::new(&dest)).await.unwrap();
@@ -1129,18 +1223,28 @@ mod test_tbc {
     use crate::tbc::{ClientMessage, ServerMessage};
 
     const HEADER_SIZE: usize = 2 + 4;
-    const RAW0: [u8; 14] = [ 0x00, 0x0C, 0x0B, 0x02, 0x00, 0x00, 0x06, 0x00, 0x00,
-         0x00, 0x00, 0x00, 0x00, 0x00, ];
+    const RAW0: [u8; 74] = [ 0x00, 0x48, 0x0B, 0x02, 0x00, 0x00, 0x06, 0x00, 0x00,
+         0x00, 0x3C, 0x00, 0x00, 0x00, 0x78, 0x01, 0x73, 0x2B, 0x4A, 0xCC, 0x4D,
+         0xB5, 0x52, 0x70, 0xCE, 0x48, 0x2C, 0x71, 0x03, 0x31, 0x8D, 0xB8, 0xC0,
+         0x94, 0x4F, 0x6A, 0x59, 0x6A, 0x8E, 0x95, 0x82, 0x09, 0x57, 0x84, 0x95,
+         0x82, 0xB1, 0x11, 0x57, 0xA4, 0x95, 0x82, 0xAE, 0xA9, 0x89, 0x19, 0x57,
+         0x38, 0x50, 0xC8, 0xD8, 0x80, 0xCB, 0xC3, 0x4A, 0xC1, 0xD0, 0xC8, 0x80,
+         0x0B, 0x00, 0x27, 0x5A, 0x0F, ];
 
     pub(crate) fn expected0() -> CMSG_UPDATE_ACCOUNT_DATA {
         CMSG_UPDATE_ACCOUNT_DATA {
             data_type: AccountDataType::PerCharacterLayoutCache,
-            compressed_data: vec![ ],
+            compressed_data: vec![ 0x46, 0x72, 0x61, 0x6D, 0x65, 0x3A, 0x20, 0x43,
+                 0x68, 0x61, 0x74, 0x46, 0x72, 0x61, 0x6D, 0x65, 0x32, 0x0A, 0x46,
+                 0x72, 0x61, 0x6D, 0x65, 0x4C, 0x65, 0x76, 0x65, 0x6C, 0x3A, 0x20,
+                 0x34, 0x0A, 0x58, 0x3A, 0x20, 0x33, 0x32, 0x0A, 0x59, 0x3A, 0x20,
+                 0x2D, 0x35, 0x34, 0x36, 0x0A, 0x57, 0x3A, 0x20, 0x34, 0x33, 0x30,
+                 0x0A, 0x48, 0x3A, 0x20, 0x31, 0x32, 0x30, 0x0A, ],
         }
 
     }
 
-    // Generated from `wow_message_parser/wowm/world/login_logout/cmsg_update_account_data.wowm` line 40.
+    // Generated from `wow_message_parser/wowm/world/login_logout/cmsg_update_account_data.wowm` line 27.
     #[cfg(feature = "sync")]
     #[cfg_attr(feature = "sync", test)]
     fn cmsg_update_account_data0() {
@@ -1164,7 +1268,7 @@ mod test_tbc {
         assert_eq!(t, s);
     }
 
-    // Generated from `wow_message_parser/wowm/world/login_logout/cmsg_update_account_data.wowm` line 40.
+    // Generated from `wow_message_parser/wowm/world/login_logout/cmsg_update_account_data.wowm` line 27.
     #[cfg(feature = "tokio")]
     #[cfg_attr(feature = "tokio", tokio::test)]
     async fn tokio_cmsg_update_account_data0() {
@@ -1188,7 +1292,7 @@ mod test_tbc {
         assert_eq!(t, s);
     }
 
-    // Generated from `wow_message_parser/wowm/world/login_logout/cmsg_update_account_data.wowm` line 40.
+    // Generated from `wow_message_parser/wowm/world/login_logout/cmsg_update_account_data.wowm` line 27.
     #[cfg(feature = "async-std")]
     #[cfg_attr(feature = "async-std", async_std::test)]
     async fn astd_cmsg_update_account_data0() {
@@ -1212,7 +1316,90 @@ mod test_tbc {
         assert_eq!(t, s);
     }
 
-    const RAW1: [u8; 1186] = [ 0x04, 0xA0, 0x0B, 0x02, 0x00, 0x00, 0x07, 0x00, 0x00,
+    const RAW1: [u8; 14] = [ 0x00, 0x0C, 0x0B, 0x02, 0x00, 0x00, 0x06, 0x00, 0x00,
+         0x00, 0x00, 0x00, 0x00, 0x00, ];
+
+    pub(crate) fn expected1() -> CMSG_UPDATE_ACCOUNT_DATA {
+        CMSG_UPDATE_ACCOUNT_DATA {
+            data_type: AccountDataType::PerCharacterLayoutCache,
+            compressed_data: vec![ ],
+        }
+
+    }
+
+    // Generated from `wow_message_parser/wowm/world/login_logout/cmsg_update_account_data.wowm` line 61.
+    #[cfg(feature = "sync")]
+    #[cfg_attr(feature = "sync", test)]
+    fn cmsg_update_account_data1() {
+        let expected = expected1();
+        let t = ClientOpcodeMessage::read_unencrypted(&mut std::io::Cursor::new(&RAW1)).unwrap();
+        let t = match t {
+            ClientOpcodeMessage::CMSG_UPDATE_ACCOUNT_DATA(t) => t,
+            opcode => panic!("incorrect opcode. Expected CMSG_UPDATE_ACCOUNT_DATA, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        let mut dest = Vec::with_capacity(RAW1.len());
+        expected.write_unencrypted_client(&mut std::io::Cursor::new(&mut dest)).unwrap();
+
+        let s = ClientOpcodeMessage::read_unencrypted(&mut std::io::Cursor::new(&dest)).unwrap();
+        let s = match s {
+            ClientOpcodeMessage::CMSG_UPDATE_ACCOUNT_DATA(s) => s,
+            opcode => panic!("incorrect opcode. Expected CMSG_UPDATE_ACCOUNT_DATA, got {opcode:#?}", opcode = opcode),
+        };
+
+        assert_eq!(t, s);
+    }
+
+    // Generated from `wow_message_parser/wowm/world/login_logout/cmsg_update_account_data.wowm` line 61.
+    #[cfg(feature = "tokio")]
+    #[cfg_attr(feature = "tokio", tokio::test)]
+    async fn tokio_cmsg_update_account_data1() {
+        let expected = expected1();
+        let t = ClientOpcodeMessage::tokio_read_unencrypted(&mut std::io::Cursor::new(&RAW1)).await.unwrap();
+        let t = match t {
+            ClientOpcodeMessage::CMSG_UPDATE_ACCOUNT_DATA(t) => t,
+            opcode => panic!("incorrect opcode. Expected CMSG_UPDATE_ACCOUNT_DATA, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        let mut dest = Vec::with_capacity(RAW1.len());
+        expected.tokio_write_unencrypted_client(&mut std::io::Cursor::new(&mut dest)).await.unwrap();
+
+        let s = ClientOpcodeMessage::tokio_read_unencrypted(&mut std::io::Cursor::new(&dest)).await.unwrap();
+        let s = match s {
+            ClientOpcodeMessage::CMSG_UPDATE_ACCOUNT_DATA(s) => s,
+            opcode => panic!("incorrect opcode. Expected CMSG_UPDATE_ACCOUNT_DATA, got {opcode:#?}", opcode = opcode),
+        };
+
+        assert_eq!(t, s);
+    }
+
+    // Generated from `wow_message_parser/wowm/world/login_logout/cmsg_update_account_data.wowm` line 61.
+    #[cfg(feature = "async-std")]
+    #[cfg_attr(feature = "async-std", async_std::test)]
+    async fn astd_cmsg_update_account_data1() {
+        let expected = expected1();
+        let t = ClientOpcodeMessage::astd_read_unencrypted(&mut async_std::io::Cursor::new(&RAW1)).await.unwrap();
+        let t = match t {
+            ClientOpcodeMessage::CMSG_UPDATE_ACCOUNT_DATA(t) => t,
+            opcode => panic!("incorrect opcode. Expected CMSG_UPDATE_ACCOUNT_DATA, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        let mut dest = Vec::with_capacity(RAW1.len());
+        expected.astd_write_unencrypted_client(&mut async_std::io::Cursor::new(&mut dest)).await.unwrap();
+
+        let s = ClientOpcodeMessage::astd_read_unencrypted(&mut async_std::io::Cursor::new(&dest)).await.unwrap();
+        let s = match s {
+            ClientOpcodeMessage::CMSG_UPDATE_ACCOUNT_DATA(s) => s,
+            opcode => panic!("incorrect opcode. Expected CMSG_UPDATE_ACCOUNT_DATA, got {opcode:#?}", opcode = opcode),
+        };
+
+        assert_eq!(t, s);
+    }
+
+    const RAW2: [u8; 1186] = [ 0x04, 0xA0, 0x0B, 0x02, 0x00, 0x00, 0x07, 0x00, 0x00,
          0x00, 0x18, 0x14, 0x00, 0x00, 0x78, 0x01, 0xBD, 0x57, 0xDB, 0x96, 0xAB,
          0x28, 0x10, 0x7D, 0xE7, 0x2B, 0xFC, 0x04, 0xB5, 0x93, 0xB6, 0xF3, 0x48,
          0x14, 0x23, 0xD3, 0x44, 0xB2, 0x04, 0x3B, 0x27, 0xE7, 0x85, 0xFF, 0xFF,
@@ -1313,7 +1500,7 @@ mod test_tbc {
          0x1B, 0x09, 0xC8, 0xCF, 0xFF, 0x1E, 0xBE, 0x7F, 0x01, 0x34, 0x99, 0x02,
          0x24, ];
 
-    pub(crate) fn expected1() -> CMSG_UPDATE_ACCOUNT_DATA {
+    pub(crate) fn expected2() -> CMSG_UPDATE_ACCOUNT_DATA {
         CMSG_UPDATE_ACCOUNT_DATA {
             data_type: AccountDataType::PerCharacterChatCache,
             compressed_data: vec![ 0x56, 0x45, 0x52, 0x53, 0x49, 0x4F, 0x4E, 0x20,
@@ -1788,19 +1975,19 @@ mod test_tbc {
 
     }
 
-    // Generated from `wow_message_parser/wowm/world/login_logout/cmsg_update_account_data.wowm` line 52.
+    // Generated from `wow_message_parser/wowm/world/login_logout/cmsg_update_account_data.wowm` line 73.
     #[cfg(feature = "sync")]
     #[cfg_attr(feature = "sync", test)]
-    fn cmsg_update_account_data1() {
-        let expected = expected1();
-        let t = ClientOpcodeMessage::read_unencrypted(&mut std::io::Cursor::new(&RAW1)).unwrap();
+    fn cmsg_update_account_data2() {
+        let expected = expected2();
+        let t = ClientOpcodeMessage::read_unencrypted(&mut std::io::Cursor::new(&RAW2)).unwrap();
         let t = match t {
             ClientOpcodeMessage::CMSG_UPDATE_ACCOUNT_DATA(t) => t,
             opcode => panic!("incorrect opcode. Expected CMSG_UPDATE_ACCOUNT_DATA, got {opcode:#?}"),
         };
 
         assert_eq!(t.as_ref(), &expected);
-        let mut dest = Vec::with_capacity(RAW1.len());
+        let mut dest = Vec::with_capacity(RAW2.len());
         expected.write_unencrypted_client(&mut std::io::Cursor::new(&mut dest)).unwrap();
 
         let s = ClientOpcodeMessage::read_unencrypted(&mut std::io::Cursor::new(&dest)).unwrap();
@@ -1812,19 +1999,19 @@ mod test_tbc {
         assert_eq!(t, s);
     }
 
-    // Generated from `wow_message_parser/wowm/world/login_logout/cmsg_update_account_data.wowm` line 52.
+    // Generated from `wow_message_parser/wowm/world/login_logout/cmsg_update_account_data.wowm` line 73.
     #[cfg(feature = "tokio")]
     #[cfg_attr(feature = "tokio", tokio::test)]
-    async fn tokio_cmsg_update_account_data1() {
-        let expected = expected1();
-        let t = ClientOpcodeMessage::tokio_read_unencrypted(&mut std::io::Cursor::new(&RAW1)).await.unwrap();
+    async fn tokio_cmsg_update_account_data2() {
+        let expected = expected2();
+        let t = ClientOpcodeMessage::tokio_read_unencrypted(&mut std::io::Cursor::new(&RAW2)).await.unwrap();
         let t = match t {
             ClientOpcodeMessage::CMSG_UPDATE_ACCOUNT_DATA(t) => t,
             opcode => panic!("incorrect opcode. Expected CMSG_UPDATE_ACCOUNT_DATA, got {opcode:#?}"),
         };
 
         assert_eq!(t.as_ref(), &expected);
-        let mut dest = Vec::with_capacity(RAW1.len());
+        let mut dest = Vec::with_capacity(RAW2.len());
         expected.tokio_write_unencrypted_client(&mut std::io::Cursor::new(&mut dest)).await.unwrap();
 
         let s = ClientOpcodeMessage::tokio_read_unencrypted(&mut std::io::Cursor::new(&dest)).await.unwrap();
@@ -1836,19 +2023,19 @@ mod test_tbc {
         assert_eq!(t, s);
     }
 
-    // Generated from `wow_message_parser/wowm/world/login_logout/cmsg_update_account_data.wowm` line 52.
+    // Generated from `wow_message_parser/wowm/world/login_logout/cmsg_update_account_data.wowm` line 73.
     #[cfg(feature = "async-std")]
     #[cfg_attr(feature = "async-std", async_std::test)]
-    async fn astd_cmsg_update_account_data1() {
-        let expected = expected1();
-        let t = ClientOpcodeMessage::astd_read_unencrypted(&mut async_std::io::Cursor::new(&RAW1)).await.unwrap();
+    async fn astd_cmsg_update_account_data2() {
+        let expected = expected2();
+        let t = ClientOpcodeMessage::astd_read_unencrypted(&mut async_std::io::Cursor::new(&RAW2)).await.unwrap();
         let t = match t {
             ClientOpcodeMessage::CMSG_UPDATE_ACCOUNT_DATA(t) => t,
             opcode => panic!("incorrect opcode. Expected CMSG_UPDATE_ACCOUNT_DATA, got {opcode:#?}"),
         };
 
         assert_eq!(t.as_ref(), &expected);
-        let mut dest = Vec::with_capacity(RAW1.len());
+        let mut dest = Vec::with_capacity(RAW2.len());
         expected.astd_write_unencrypted_client(&mut async_std::io::Cursor::new(&mut dest)).await.unwrap();
 
         let s = ClientOpcodeMessage::astd_read_unencrypted(&mut async_std::io::Cursor::new(&dest)).await.unwrap();

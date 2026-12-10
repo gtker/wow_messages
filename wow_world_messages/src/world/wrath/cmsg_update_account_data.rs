@@ -2,7 +2,7 @@ use crate::Message;
 use std::io::{Read, Write};
 
 /// Respond with [`SMSG_UPDATE_ACCOUNT_DATA_COMPLETE`](crate::wrath::SMSG_UPDATE_ACCOUNT_DATA_COMPLETE)
-/// Auto generated from the original `wowm` in file [`wow_message_parser/wowm/world/login_logout/cmsg_update_account_data.wowm:27`](https://github.com/gtker/wow_messages/tree/main/wow_message_parser/wowm/world/login_logout/cmsg_update_account_data.wowm#L27):
+/// Auto generated from the original `wowm` in file [`wow_message_parser/wowm/world/login_logout/cmsg_update_account_data.wowm:48`](https://github.com/gtker/wow_messages/tree/main/wow_message_parser/wowm/world/login_logout/cmsg_update_account_data.wowm#L48):
 /// ```text
 /// cmsg CMSG_UPDATE_ACCOUNT_DATA = 0x020B {
 ///     u32 data_type;
@@ -42,8 +42,9 @@ impl CMSG_UPDATE_ACCOUNT_DATA {
             }
 
             let mut buf = Vec::with_capacity(compressed_data_decompressed_size as usize);
-            let mut decoder = &mut flate2::read::ZlibDecoder::new(r);
             if compressed_data_decompressed_size != 0 {
+                let _compressed_data_zlib_header = crate::util::read_u16_le(&mut r)?;
+                let mut decoder = &mut flate2::read::DeflateDecoder::new(r);
                 decoder.read_to_end(&mut buf).map_err(crate::errors::ParseErrorKind::ZlibDecompression)?;
             }
             let mut r = &buf[..];

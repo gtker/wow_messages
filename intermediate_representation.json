@@ -46738,7 +46738,9 @@
               "value": "6",
               "original_string": "6"
             },
-            "tags": {}
+            "tags": {
+              "comment": "Sent when changing `layout-cache.txt` inside character specific settings in WTF folder."
+            }
           },
           {
             "name": "PER_CHARACTER_CHAT_CACHE",
@@ -46789,7 +46791,7 @@
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/login_logout/cmsg_update_account_data.wowm",
           "start_position": 1,
-          "end_position": 13
+          "end_position": 14
         }
       },
       {
@@ -597168,6 +597170,194 @@
                 "value": {
                   "test_value_tag": "Array",
                   "content": {
+                    "values": [
+                      "70",
+                      "114",
+                      "97",
+                      "109",
+                      "101",
+                      "58",
+                      "32",
+                      "67",
+                      "104",
+                      "97",
+                      "116",
+                      "70",
+                      "114",
+                      "97",
+                      "109",
+                      "101",
+                      "50",
+                      "10",
+                      "70",
+                      "114",
+                      "97",
+                      "109",
+                      "101",
+                      "76",
+                      "101",
+                      "118",
+                      "101",
+                      "108",
+                      "58",
+                      "32",
+                      "52",
+                      "10",
+                      "88",
+                      "58",
+                      "32",
+                      "51",
+                      "50",
+                      "10",
+                      "89",
+                      "58",
+                      "32",
+                      "45",
+                      "53",
+                      "52",
+                      "54",
+                      "10",
+                      "87",
+                      "58",
+                      "32",
+                      "52",
+                      "51",
+                      "48",
+                      "10",
+                      "72",
+                      "58",
+                      "32",
+                      "49",
+                      "50",
+                      "48",
+                      "10"
+                    ],
+                    "size": {
+                      "array_size_tag": "Endless"
+                    }
+                  }
+                },
+                "tags": {}
+              }
+            ],
+            "raw_bytes": [
+              0,
+              72,
+              11,
+              2,
+              0,
+              0,
+              6,
+              0,
+              0,
+              0,
+              60,
+              0,
+              0,
+              0,
+              120,
+              1,
+              115,
+              43,
+              74,
+              204,
+              77,
+              181,
+              82,
+              112,
+              206,
+              72,
+              44,
+              113,
+              3,
+              49,
+              141,
+              184,
+              192,
+              148,
+              79,
+              106,
+              89,
+              106,
+              142,
+              149,
+              130,
+              9,
+              87,
+              132,
+              149,
+              130,
+              177,
+              17,
+              87,
+              164,
+              149,
+              130,
+              174,
+              169,
+              137,
+              25,
+              87,
+              56,
+              80,
+              200,
+              216,
+              128,
+              203,
+              195,
+              74,
+              193,
+              208,
+              200,
+              128,
+              11,
+              0,
+              39,
+              90,
+              15
+            ],
+            "tags": {
+              "comment": "Actual message sent by client where the last 0xA3 byte of the Adler32 checksum of the compressed data is left out. This is a known bug in the client. The actual data is not affected only the ability to calculate the checksum.",
+              "version": {
+                "version_type_tag": "world",
+                "version_type": {
+                  "world_version_tag": "specific",
+                  "versions": [
+                    {
+                      "major": 1,
+                      "minor": 12,
+                      "patch": null,
+                      "build": null
+                    }
+                  ]
+                }
+              }
+            },
+            "file_info": {
+              "file_name": "wow_message_parser/wowm/world/login_logout/cmsg_update_account_data.wowm",
+              "start_position": 27,
+              "end_position": 45
+            }
+          },
+          {
+            "subject": "CMSG_UPDATE_ACCOUNT_DATA",
+            "members": [
+              {
+                "variable_name": "data_type",
+                "value": {
+                  "test_value_tag": "Enum",
+                  "content": {
+                    "value": "6",
+                    "original_string": "PER_CHARACTER_LAYOUT_CACHE"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "compressed_data",
+                "value": {
+                  "test_value_tag": "Array",
+                  "content": {
                     "values": [],
                     "size": {
                       "array_size_tag": "Endless"
@@ -597211,8 +597401,8 @@
             },
             "file_info": {
               "file_name": "wow_message_parser/wowm/world/login_logout/cmsg_update_account_data.wowm",
-              "start_position": 40,
-              "end_position": 50
+              "start_position": 61,
+              "end_position": 71
             }
           },
           {
@@ -603594,15 +603784,15 @@
             },
             "file_info": {
               "file_name": "wow_message_parser/wowm/world/login_logout/cmsg_update_account_data.wowm",
-              "start_position": 52,
-              "end_position": 456
+              "start_position": 73,
+              "end_position": 477
             }
           }
         ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/login_logout/cmsg_update_account_data.wowm",
-          "start_position": 16,
-          "end_position": 24
+          "start_position": 17,
+          "end_position": 25
         },
         "only_has_io_error": false,
         "has_manual_size_field": false,
@@ -603713,8 +603903,8 @@
         "tests": [],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/login_logout/cmsg_update_account_data.wowm",
-          "start_position": 27,
-          "end_position": 38
+          "start_position": 48,
+          "end_position": 59
         },
         "only_has_io_error": true,
         "has_manual_size_field": false,

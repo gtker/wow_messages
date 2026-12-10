@@ -5,6 +5,7 @@ enum AccountDataType : u8 {
     PER_CHARACTER_BINDINGS_CACHE    = 3;
     GLOBAL_MACROS_CACHE             = 4;
     PER_CHARACTER_MACROS_CACHE      = 5;
+    /// Sent when changing `layout-cache.txt` inside character specific settings in WTF folder.
     PER_CHARACTER_LAYOUT_CACHE      = 6;
     PER_CHARACTER_CHAT_CACHE        = 7;
     NUM_ACCOUNT_DATA_TYPES          = 8;
@@ -21,6 +22,26 @@ cmsg CMSG_UPDATE_ACCOUNT_DATA = 0x020B {
     }
 } {
     versions = "1.12 2";
+}
+
+test CMSG_UPDATE_ACCOUNT_DATA {
+    data_type = PER_CHARACTER_LAYOUT_CACHE;
+    compressed_data = [
+        70, 114, 97, 109, 101, 58, 32, 67, 104, 97, 116, 70, 114, 97, 109, 101, 50, 10, 70, 114, 97, 109, 101, 76, 101, 118, 101, 108, 58, 32, 52, 10, 88, 58, 32, 51, 50, 10, 89, 58, 32, 45, 53, 52, 54, 10, 87, 58, 32, 52, 51, 48, 10, 72, 58, 32, 49, 50, 48, 10
+    ];
+} [
+    0x00, 0x48, /* size */
+    0x0B, 0x02, 0x00, 0x00, /* opcode */
+    0x06, 0x00, 0x00, 0x00, /* data_type */
+    0x3C, 0x00, 0x00, 0x00, /* compressed_data */
+    0x78, 0x01, 0x73, 0x2B, 0x4A, 0xCC, 0x4D, 0xB5,
+    0x52, 0x70, 0xCE, 0x48, 0x2C, 0x71, 0x03, 0x31, 0x8D, 0xB8, 0xC0, 0x94, 0x4F, 0x6A, 0x59, 0x6A,
+    0x8E, 0x95, 0x82, 0x09, 0x57, 0x84, 0x95, 0x82, 0xB1, 0x11, 0x57, 0xA4, 0x95, 0x82, 0xAE, 0xA9,
+    0x89, 0x19, 0x57, 0x38, 0x50, 0xC8, 0xD8, 0x80, 0xCB, 0xC3, 0x4A, 0xC1, 0xD0, 0xC8, 0x80, 0x0B,
+    0x00, 0x27, 0x5A, 0x0F,
+] {
+    versions = "1.12";
+    comment = "Actual message sent by client where the last 0xA3 byte of the Adler32 checksum of the compressed data is left out. This is a known bug in the client. The actual data is not affected only the ability to calculate the checksum.";
 }
 
 /// Respond with [SMSG_UPDATE_ACCOUNT_DATA_COMPLETE]

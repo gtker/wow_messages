@@ -22,6 +22,7 @@ pub enum AccountDataType {
     PerCharacterBindingsCache,
     GlobalMacrosCache,
     PerCharacterMacrosCache,
+    /// Sent when changing `layout-cache.txt` inside character specific settings in WTF folder.
     PerCharacterLayoutCache,
     PerCharacterChatCache,
     NumAccountDataTypes,

@@ -308,8 +308,10 @@ fn print_container_example_member(
                 print_container_example_definition(s, &compressed, bytes, values, o, tags, prefix);
 
                 let mut decoded_bytes = Vec::new();
-                let mut decoder = flate2::read::ZlibDecoder::new(bytes.as_slice());
                 if bytes.len() != 0 {
+                    bytes.next().unwrap(); // Skip header byte 1
+                    bytes.next().unwrap(); // Skip header byte 2
+                    let mut decoder = flate2::read::DeflateDecoder::new(bytes.as_slice());
                     decoder
                         .read_to_end(&mut decoded_bytes)
                         .expect("Failed to decode ZLib compressed field.");

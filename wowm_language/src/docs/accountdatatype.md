@@ -30,7 +30,7 @@ The basic type is `u8`, a 1 byte (8 bit) integer.
 | `PER_CHARACTER_BINDINGS_CACHE` | 3 (0x03) |  |
 | `GLOBAL_MACROS_CACHE` | 4 (0x04) |  |
 | `PER_CHARACTER_MACROS_CACHE` | 5 (0x05) |  |
-| `PER_CHARACTER_LAYOUT_CACHE` | 6 (0x06) |  |
+| `PER_CHARACTER_LAYOUT_CACHE` | 6 (0x06) | Sent when changing `layout-cache.txt` inside character specific settings in WTF folder. |
 | `PER_CHARACTER_CHAT_CACHE` | 7 (0x07) |  |
 | `NUM_ACCOUNT_DATA_TYPES` | 8 (0x08) |  |
 
