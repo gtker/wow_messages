@@ -36,7 +36,7 @@ impl SMSG_ADDON_INFO {
             return Err(crate::errors::ParseErrorKind::InvalidSize);
         }
 
-        panic!("SKIP_SERIALIZE_READ_PANIC This message has an `AddonArray` tag which makes it impossible to generate a correct read implementation for it.")
+        return Err(crate::errors::ParseErrorKind::ReadImplementationCanNotBeImplemented);
     }
 
 }

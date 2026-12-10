@@ -856,7 +856,7 @@ pub(crate) fn print_read(
         .iter()
         .any(|a| matches!(a.ty(), Type::AddonArray))
     {
-        s.wln("panic!(\"SKIP_SERIALIZE_READ_PANIC This message has an `AddonArray` tag which makes it impossible to generate a correct read implementation for it.\")");
+        s.wln("return Err(crate::errors::ParseErrorKind::ReadImplementationCanNotBeImplemented);");
         return;
     }
 
