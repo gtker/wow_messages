@@ -211161,10 +211161,7 @@
                 "data_type_tag": "Integer",
                 "integer_type": "U32"
               },
-              "constant_value": {
-                "value": "0",
-                "original_string": "0"
-              },
+              "constant_value": null,
               "used_as_size_in": null,
               "size_of_fields_before_size": null,
               "used_in_if": false,
@@ -211179,10 +211176,7 @@
                 "data_type_tag": "Integer",
                 "integer_type": "U8"
               },
-              "constant_value": {
-                "value": "0",
-                "original_string": "0"
-              },
+              "constant_value": null,
               "used_as_size_in": null,
               "size_of_fields_before_size": null,
               "used_in_if": false,
@@ -276468,10 +276462,7 @@
                             "data_type_tag": "Integer",
                             "integer_type": "U32"
                           },
-                          "constant_value": {
-                            "value": "0",
-                            "original_string": "0"
-                          },
+                          "constant_value": null,
                           "used_as_size_in": null,
                           "size_of_fields_before_size": null,
                           "used_in_if": false,
@@ -276486,10 +276477,7 @@
                             "data_type_tag": "Integer",
                             "integer_type": "U8"
                           },
-                          "constant_value": {
-                            "value": "0",
-                            "original_string": "0"
-                          },
+                          "constant_value": null,
                           "used_as_size_in": null,
                           "size_of_fields_before_size": null,
                           "used_in_if": false,
@@ -276737,7 +276725,4603 @@
             "file_info": {
               "file_name": "wow_message_parser/wowm/world/character_screen/smsg_char_enum.wowm",
               "start_position": 53,
-              "end_position": 61
+              "end_position": 62
+            }
+          },
+          {
+            "subject": "SMSG_CHAR_ENUM",
+            "members": [
+              {
+                "variable_name": "amount_of_characters",
+                "value": {
+                  "test_value_tag": "Integer",
+                  "content": {
+                    "value": "0",
+                    "original_string": "0"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "characters",
+                "value": {
+                  "test_value_tag": "ArrayOfSubObject",
+                  "content": {
+                    "type_name": "Character",
+                    "members": [
+                      [
+                        {
+                          "variable_name": "guid",
+                          "value": {
+                            "test_value_tag": "Guid",
+                            "content": {
+                              "value": "7",
+                              "original_string": "7"
+                            }
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "name",
+                          "value": {
+                            "test_value_tag": "String",
+                            "content": "Aas"
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "race",
+                          "value": {
+                            "test_value_tag": "Enum",
+                            "content": {
+                              "value": "1",
+                              "original_string": "HUMAN"
+                            }
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "class",
+                          "value": {
+                            "test_value_tag": "Enum",
+                            "content": {
+                              "value": "4",
+                              "original_string": "ROGUE"
+                            }
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "gender",
+                          "value": {
+                            "test_value_tag": "Enum",
+                            "content": {
+                              "value": "1",
+                              "original_string": "FEMALE"
+                            }
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "skin",
+                          "value": {
+                            "test_value_tag": "Integer",
+                            "content": {
+                              "value": "1",
+                              "original_string": "1"
+                            }
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "face",
+                          "value": {
+                            "test_value_tag": "Integer",
+                            "content": {
+                              "value": "10",
+                              "original_string": "10"
+                            }
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "hair_style",
+                          "value": {
+                            "test_value_tag": "Integer",
+                            "content": {
+                              "value": "10",
+                              "original_string": "10"
+                            }
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "hair_color",
+                          "value": {
+                            "test_value_tag": "Integer",
+                            "content": {
+                              "value": "2",
+                              "original_string": "2"
+                            }
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "facial_hair",
+                          "value": {
+                            "test_value_tag": "Integer",
+                            "content": {
+                              "value": "3",
+                              "original_string": "3"
+                            }
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "level",
+                          "value": {
+                            "test_value_tag": "Level",
+                            "content": {
+                              "value": "61",
+                              "original_string": "61"
+                            }
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "area",
+                          "value": {
+                            "test_value_tag": "Enum",
+                            "content": {
+                              "value": "22",
+                              "original_string": "PROGRAMMER_ISLE"
+                            }
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "map",
+                          "value": {
+                            "test_value_tag": "Enum",
+                            "content": {
+                              "value": "451",
+                              "original_string": "DEVELOPMENT_LAND"
+                            }
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "position",
+                          "value": {
+                            "test_value_tag": "SubObject",
+                            "content": {
+                              "type_name": "Vector3d",
+                              "members": [
+                                {
+                                  "variable_name": "x",
+                                  "value": {
+                                    "test_value_tag": "FloatingPoint",
+                                    "content": {
+                                      "value": 16241.0,
+                                      "original_string": "16241.0"
+                                    }
+                                  },
+                                  "tags": {}
+                                },
+                                {
+                                  "variable_name": "y",
+                                  "value": {
+                                    "test_value_tag": "FloatingPoint",
+                                    "content": {
+                                      "value": 16147.1,
+                                      "original_string": "16147.1"
+                                    }
+                                  },
+                                  "tags": {}
+                                },
+                                {
+                                  "variable_name": "z",
+                                  "value": {
+                                    "test_value_tag": "FloatingPoint",
+                                    "content": {
+                                      "value": 69.4451,
+                                      "original_string": "69.4451"
+                                    }
+                                  },
+                                  "tags": {}
+                                }
+                              ]
+                            }
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "guild_id",
+                          "value": {
+                            "test_value_tag": "Integer",
+                            "content": {
+                              "value": "0",
+                              "original_string": "0"
+                            }
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "flags",
+                          "value": {
+                            "test_value_tag": "Flag",
+                            "content": [
+                              "NONE"
+                            ]
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "first_login",
+                          "value": {
+                            "test_value_tag": "Bool",
+                            "content": false
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "pet_display_id",
+                          "value": {
+                            "test_value_tag": "Integer",
+                            "content": {
+                              "value": "0",
+                              "original_string": "0"
+                            }
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "pet_level",
+                          "value": {
+                            "test_value_tag": "Level",
+                            "content": {
+                              "value": "0",
+                              "original_string": "0"
+                            }
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "pet_family",
+                          "value": {
+                            "test_value_tag": "Enum",
+                            "content": {
+                              "value": "0",
+                              "original_string": "NONE"
+                            }
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "equipment",
+                          "value": {
+                            "test_value_tag": "ArrayOfSubObject",
+                            "content": {
+                              "type_name": "CharacterGear",
+                              "members": [
+                                [
+                                  {
+                                    "variable_name": "equipment_display_id",
+                                    "value": {
+                                      "test_value_tag": "Integer",
+                                      "content": {
+                                        "value": "0",
+                                        "original_string": "0"
+                                      }
+                                    },
+                                    "tags": {}
+                                  },
+                                  {
+                                    "variable_name": "inventory_type",
+                                    "value": {
+                                      "test_value_tag": "Enum",
+                                      "content": {
+                                        "value": "0",
+                                        "original_string": "NON_EQUIP"
+                                      }
+                                    },
+                                    "tags": {}
+                                  }
+                                ],
+                                [
+                                  {
+                                    "variable_name": "equipment_display_id",
+                                    "value": {
+                                      "test_value_tag": "Integer",
+                                      "content": {
+                                        "value": "0",
+                                        "original_string": "0"
+                                      }
+                                    },
+                                    "tags": {}
+                                  },
+                                  {
+                                    "variable_name": "inventory_type",
+                                    "value": {
+                                      "test_value_tag": "Enum",
+                                      "content": {
+                                        "value": "0",
+                                        "original_string": "NON_EQUIP"
+                                      }
+                                    },
+                                    "tags": {}
+                                  }
+                                ],
+                                [
+                                  {
+                                    "variable_name": "equipment_display_id",
+                                    "value": {
+                                      "test_value_tag": "Integer",
+                                      "content": {
+                                        "value": "0",
+                                        "original_string": "0"
+                                      }
+                                    },
+                                    "tags": {}
+                                  },
+                                  {
+                                    "variable_name": "inventory_type",
+                                    "value": {
+                                      "test_value_tag": "Enum",
+                                      "content": {
+                                        "value": "0",
+                                        "original_string": "NON_EQUIP"
+                                      }
+                                    },
+                                    "tags": {}
+                                  }
+                                ],
+                                [
+                                  {
+                                    "variable_name": "equipment_display_id",
+                                    "value": {
+                                      "test_value_tag": "Integer",
+                                      "content": {
+                                        "value": "9906",
+                                        "original_string": "9906"
+                                      }
+                                    },
+                                    "tags": {}
+                                  },
+                                  {
+                                    "variable_name": "inventory_type",
+                                    "value": {
+                                      "test_value_tag": "Enum",
+                                      "content": {
+                                        "value": "4",
+                                        "original_string": "BODY"
+                                      }
+                                    },
+                                    "tags": {}
+                                  }
+                                ],
+                                [
+                                  {
+                                    "variable_name": "equipment_display_id",
+                                    "value": {
+                                      "test_value_tag": "Integer",
+                                      "content": {
+                                        "value": "0",
+                                        "original_string": "0"
+                                      }
+                                    },
+                                    "tags": {}
+                                  },
+                                  {
+                                    "variable_name": "inventory_type",
+                                    "value": {
+                                      "test_value_tag": "Enum",
+                                      "content": {
+                                        "value": "0",
+                                        "original_string": "NON_EQUIP"
+                                      }
+                                    },
+                                    "tags": {}
+                                  }
+                                ],
+                                [
+                                  {
+                                    "variable_name": "equipment_display_id",
+                                    "value": {
+                                      "test_value_tag": "Integer",
+                                      "content": {
+                                        "value": "0",
+                                        "original_string": "0"
+                                      }
+                                    },
+                                    "tags": {}
+                                  },
+                                  {
+                                    "variable_name": "inventory_type",
+                                    "value": {
+                                      "test_value_tag": "Enum",
+                                      "content": {
+                                        "value": "0",
+                                        "original_string": "NON_EQUIP"
+                                      }
+                                    },
+                                    "tags": {}
+                                  }
+                                ],
+                                [
+                                  {
+                                    "variable_name": "equipment_display_id",
+                                    "value": {
+                                      "test_value_tag": "Integer",
+                                      "content": {
+                                        "value": "9913",
+                                        "original_string": "9913"
+                                      }
+                                    },
+                                    "tags": {}
+                                  },
+                                  {
+                                    "variable_name": "inventory_type",
+                                    "value": {
+                                      "test_value_tag": "Enum",
+                                      "content": {
+                                        "value": "7",
+                                        "original_string": "LEGS"
+                                      }
+                                    },
+                                    "tags": {}
+                                  }
+                                ],
+                                [
+                                  {
+                                    "variable_name": "equipment_display_id",
+                                    "value": {
+                                      "test_value_tag": "Integer",
+                                      "content": {
+                                        "value": "9915",
+                                        "original_string": "9915"
+                                      }
+                                    },
+                                    "tags": {}
+                                  },
+                                  {
+                                    "variable_name": "inventory_type",
+                                    "value": {
+                                      "test_value_tag": "Enum",
+                                      "content": {
+                                        "value": "8",
+                                        "original_string": "FEET"
+                                      }
+                                    },
+                                    "tags": {}
+                                  }
+                                ],
+                                [
+                                  {
+                                    "variable_name": "equipment_display_id",
+                                    "value": {
+                                      "test_value_tag": "Integer",
+                                      "content": {
+                                        "value": "0",
+                                        "original_string": "0"
+                                      }
+                                    },
+                                    "tags": {}
+                                  },
+                                  {
+                                    "variable_name": "inventory_type",
+                                    "value": {
+                                      "test_value_tag": "Enum",
+                                      "content": {
+                                        "value": "0",
+                                        "original_string": "NON_EQUIP"
+                                      }
+                                    },
+                                    "tags": {}
+                                  }
+                                ],
+                                [
+                                  {
+                                    "variable_name": "equipment_display_id",
+                                    "value": {
+                                      "test_value_tag": "Integer",
+                                      "content": {
+                                        "value": "0",
+                                        "original_string": "0"
+                                      }
+                                    },
+                                    "tags": {}
+                                  },
+                                  {
+                                    "variable_name": "inventory_type",
+                                    "value": {
+                                      "test_value_tag": "Enum",
+                                      "content": {
+                                        "value": "0",
+                                        "original_string": "NON_EQUIP"
+                                      }
+                                    },
+                                    "tags": {}
+                                  }
+                                ],
+                                [
+                                  {
+                                    "variable_name": "equipment_display_id",
+                                    "value": {
+                                      "test_value_tag": "Integer",
+                                      "content": {
+                                        "value": "0",
+                                        "original_string": "0"
+                                      }
+                                    },
+                                    "tags": {}
+                                  },
+                                  {
+                                    "variable_name": "inventory_type",
+                                    "value": {
+                                      "test_value_tag": "Enum",
+                                      "content": {
+                                        "value": "0",
+                                        "original_string": "NON_EQUIP"
+                                      }
+                                    },
+                                    "tags": {}
+                                  }
+                                ],
+                                [
+                                  {
+                                    "variable_name": "equipment_display_id",
+                                    "value": {
+                                      "test_value_tag": "Integer",
+                                      "content": {
+                                        "value": "0",
+                                        "original_string": "0"
+                                      }
+                                    },
+                                    "tags": {}
+                                  },
+                                  {
+                                    "variable_name": "inventory_type",
+                                    "value": {
+                                      "test_value_tag": "Enum",
+                                      "content": {
+                                        "value": "0",
+                                        "original_string": "NON_EQUIP"
+                                      }
+                                    },
+                                    "tags": {}
+                                  }
+                                ],
+                                [
+                                  {
+                                    "variable_name": "equipment_display_id",
+                                    "value": {
+                                      "test_value_tag": "Integer",
+                                      "content": {
+                                        "value": "0",
+                                        "original_string": "0"
+                                      }
+                                    },
+                                    "tags": {}
+                                  },
+                                  {
+                                    "variable_name": "inventory_type",
+                                    "value": {
+                                      "test_value_tag": "Enum",
+                                      "content": {
+                                        "value": "0",
+                                        "original_string": "NON_EQUIP"
+                                      }
+                                    },
+                                    "tags": {}
+                                  }
+                                ],
+                                [
+                                  {
+                                    "variable_name": "equipment_display_id",
+                                    "value": {
+                                      "test_value_tag": "Integer",
+                                      "content": {
+                                        "value": "0",
+                                        "original_string": "0"
+                                      }
+                                    },
+                                    "tags": {}
+                                  },
+                                  {
+                                    "variable_name": "inventory_type",
+                                    "value": {
+                                      "test_value_tag": "Enum",
+                                      "content": {
+                                        "value": "0",
+                                        "original_string": "NON_EQUIP"
+                                      }
+                                    },
+                                    "tags": {}
+                                  }
+                                ],
+                                [
+                                  {
+                                    "variable_name": "equipment_display_id",
+                                    "value": {
+                                      "test_value_tag": "Integer",
+                                      "content": {
+                                        "value": "0",
+                                        "original_string": "0"
+                                      }
+                                    },
+                                    "tags": {}
+                                  },
+                                  {
+                                    "variable_name": "inventory_type",
+                                    "value": {
+                                      "test_value_tag": "Enum",
+                                      "content": {
+                                        "value": "0",
+                                        "original_string": "NON_EQUIP"
+                                      }
+                                    },
+                                    "tags": {}
+                                  }
+                                ],
+                                [
+                                  {
+                                    "variable_name": "equipment_display_id",
+                                    "value": {
+                                      "test_value_tag": "Integer",
+                                      "content": {
+                                        "value": "0",
+                                        "original_string": "0"
+                                      }
+                                    },
+                                    "tags": {}
+                                  },
+                                  {
+                                    "variable_name": "inventory_type",
+                                    "value": {
+                                      "test_value_tag": "Enum",
+                                      "content": {
+                                        "value": "0",
+                                        "original_string": "NON_EQUIP"
+                                      }
+                                    },
+                                    "tags": {}
+                                  }
+                                ],
+                                [
+                                  {
+                                    "variable_name": "equipment_display_id",
+                                    "value": {
+                                      "test_value_tag": "Integer",
+                                      "content": {
+                                        "value": "0",
+                                        "original_string": "0"
+                                      }
+                                    },
+                                    "tags": {}
+                                  },
+                                  {
+                                    "variable_name": "inventory_type",
+                                    "value": {
+                                      "test_value_tag": "Enum",
+                                      "content": {
+                                        "value": "0",
+                                        "original_string": "NON_EQUIP"
+                                      }
+                                    },
+                                    "tags": {}
+                                  }
+                                ],
+                                [
+                                  {
+                                    "variable_name": "equipment_display_id",
+                                    "value": {
+                                      "test_value_tag": "Integer",
+                                      "content": {
+                                        "value": "16754",
+                                        "original_string": "16754"
+                                      }
+                                    },
+                                    "tags": {}
+                                  },
+                                  {
+                                    "variable_name": "inventory_type",
+                                    "value": {
+                                      "test_value_tag": "Enum",
+                                      "content": {
+                                        "value": "25",
+                                        "original_string": "THROWN"
+                                      }
+                                    },
+                                    "tags": {}
+                                  }
+                                ],
+                                [
+                                  {
+                                    "variable_name": "equipment_display_id",
+                                    "value": {
+                                      "test_value_tag": "Integer",
+                                      "content": {
+                                        "value": "0",
+                                        "original_string": "0"
+                                      }
+                                    },
+                                    "tags": {}
+                                  },
+                                  {
+                                    "variable_name": "inventory_type",
+                                    "value": {
+                                      "test_value_tag": "Enum",
+                                      "content": {
+                                        "value": "0",
+                                        "original_string": "NON_EQUIP"
+                                      }
+                                    },
+                                    "tags": {}
+                                  }
+                                ]
+                              ],
+                              "size": {
+                                "array_size_tag": "Fixed",
+                                "size": "19"
+                              }
+                            }
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "first_bag_display_id",
+                          "value": {
+                            "test_value_tag": "Integer",
+                            "content": {
+                              "value": "6430",
+                              "original_string": "6430"
+                            }
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "first_bag_inventory_id",
+                          "value": {
+                            "test_value_tag": "Integer",
+                            "content": {
+                              "value": "18",
+                              "original_string": "18"
+                            }
+                          },
+                          "tags": {}
+                        }
+                      ],
+                      [
+                        {
+                          "variable_name": "guid",
+                          "value": {
+                            "test_value_tag": "Guid",
+                            "content": {
+                              "value": "9",
+                              "original_string": "9"
+                            }
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "name",
+                          "value": {
+                            "test_value_tag": "String",
+                            "content": "Asdff"
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "race",
+                          "value": {
+                            "test_value_tag": "Enum",
+                            "content": {
+                              "value": "1",
+                              "original_string": "HUMAN"
+                            }
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "class",
+                          "value": {
+                            "test_value_tag": "Enum",
+                            "content": {
+                              "value": "1",
+                              "original_string": "WARRIOR"
+                            }
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "gender",
+                          "value": {
+                            "test_value_tag": "Enum",
+                            "content": {
+                              "value": "1",
+                              "original_string": "FEMALE"
+                            }
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "skin",
+                          "value": {
+                            "test_value_tag": "Integer",
+                            "content": {
+                              "value": "1",
+                              "original_string": "1"
+                            }
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "face",
+                          "value": {
+                            "test_value_tag": "Integer",
+                            "content": {
+                              "value": "3",
+                              "original_string": "3"
+                            }
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "hair_style",
+                          "value": {
+                            "test_value_tag": "Integer",
+                            "content": {
+                              "value": "3",
+                              "original_string": "3"
+                            }
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "hair_color",
+                          "value": {
+                            "test_value_tag": "Integer",
+                            "content": {
+                              "value": "3",
+                              "original_string": "3"
+                            }
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "facial_hair",
+                          "value": {
+                            "test_value_tag": "Integer",
+                            "content": {
+                              "value": "0",
+                              "original_string": "0"
+                            }
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "level",
+                          "value": {
+                            "test_value_tag": "Level",
+                            "content": {
+                              "value": "1",
+                              "original_string": "1"
+                            }
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "area",
+                          "value": {
+                            "test_value_tag": "Enum",
+                            "content": {
+                              "value": "1519",
+                              "original_string": "STORMWIND_CITY"
+                            }
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "map",
+                          "value": {
+                            "test_value_tag": "Enum",
+                            "content": {
+                              "value": "0",
+                              "original_string": "EASTERN_KINGDOMS"
+                            }
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "position",
+                          "value": {
+                            "test_value_tag": "SubObject",
+                            "content": {
+                              "type_name": "Vector3d",
+                              "members": [
+                                {
+                                  "variable_name": "x",
+                                  "value": {
+                                    "test_value_tag": "FloatingPoint",
+                                    "content": {
+                                      "value": -8885.73,
+                                      "original_string": "-8885.73"
+                                    }
+                                  },
+                                  "tags": {}
+                                },
+                                {
+                                  "variable_name": "y",
+                                  "value": {
+                                    "test_value_tag": "FloatingPoint",
+                                    "content": {
+                                      "value": 676.066,
+                                      "original_string": "676.066"
+                                    }
+                                  },
+                                  "tags": {}
+                                },
+                                {
+                                  "variable_name": "z",
+                                  "value": {
+                                    "test_value_tag": "FloatingPoint",
+                                    "content": {
+                                      "value": 100.081,
+                                      "original_string": "100.081"
+                                    }
+                                  },
+                                  "tags": {}
+                                }
+                              ]
+                            }
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "guild_id",
+                          "value": {
+                            "test_value_tag": "Integer",
+                            "content": {
+                              "value": "0",
+                              "original_string": "0"
+                            }
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "flags",
+                          "value": {
+                            "test_value_tag": "Flag",
+                            "content": [
+                              "NONE"
+                            ]
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "first_login",
+                          "value": {
+                            "test_value_tag": "Bool",
+                            "content": false
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "pet_display_id",
+                          "value": {
+                            "test_value_tag": "Integer",
+                            "content": {
+                              "value": "0",
+                              "original_string": "0"
+                            }
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "pet_level",
+                          "value": {
+                            "test_value_tag": "Level",
+                            "content": {
+                              "value": "0",
+                              "original_string": "0"
+                            }
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "pet_family",
+                          "value": {
+                            "test_value_tag": "Enum",
+                            "content": {
+                              "value": "0",
+                              "original_string": "NONE"
+                            }
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "equipment",
+                          "value": {
+                            "test_value_tag": "ArrayOfSubObject",
+                            "content": {
+                              "type_name": "CharacterGear",
+                              "members": [
+                                [
+                                  {
+                                    "variable_name": "equipment_display_id",
+                                    "value": {
+                                      "test_value_tag": "Integer",
+                                      "content": {
+                                        "value": "0",
+                                        "original_string": "0"
+                                      }
+                                    },
+                                    "tags": {}
+                                  },
+                                  {
+                                    "variable_name": "inventory_type",
+                                    "value": {
+                                      "test_value_tag": "Enum",
+                                      "content": {
+                                        "value": "0",
+                                        "original_string": "NON_EQUIP"
+                                      }
+                                    },
+                                    "tags": {}
+                                  }
+                                ],
+                                [
+                                  {
+                                    "variable_name": "equipment_display_id",
+                                    "value": {
+                                      "test_value_tag": "Integer",
+                                      "content": {
+                                        "value": "0",
+                                        "original_string": "0"
+                                      }
+                                    },
+                                    "tags": {}
+                                  },
+                                  {
+                                    "variable_name": "inventory_type",
+                                    "value": {
+                                      "test_value_tag": "Enum",
+                                      "content": {
+                                        "value": "0",
+                                        "original_string": "NON_EQUIP"
+                                      }
+                                    },
+                                    "tags": {}
+                                  }
+                                ],
+                                [
+                                  {
+                                    "variable_name": "equipment_display_id",
+                                    "value": {
+                                      "test_value_tag": "Integer",
+                                      "content": {
+                                        "value": "0",
+                                        "original_string": "0"
+                                      }
+                                    },
+                                    "tags": {}
+                                  },
+                                  {
+                                    "variable_name": "inventory_type",
+                                    "value": {
+                                      "test_value_tag": "Enum",
+                                      "content": {
+                                        "value": "0",
+                                        "original_string": "NON_EQUIP"
+                                      }
+                                    },
+                                    "tags": {}
+                                  }
+                                ],
+                                [
+                                  {
+                                    "variable_name": "equipment_display_id",
+                                    "value": {
+                                      "test_value_tag": "Integer",
+                                      "content": {
+                                        "value": "9891",
+                                        "original_string": "9891"
+                                      }
+                                    },
+                                    "tags": {}
+                                  },
+                                  {
+                                    "variable_name": "inventory_type",
+                                    "value": {
+                                      "test_value_tag": "Enum",
+                                      "content": {
+                                        "value": "4",
+                                        "original_string": "BODY"
+                                      }
+                                    },
+                                    "tags": {}
+                                  }
+                                ],
+                                [
+                                  {
+                                    "variable_name": "equipment_display_id",
+                                    "value": {
+                                      "test_value_tag": "Integer",
+                                      "content": {
+                                        "value": "0",
+                                        "original_string": "0"
+                                      }
+                                    },
+                                    "tags": {}
+                                  },
+                                  {
+                                    "variable_name": "inventory_type",
+                                    "value": {
+                                      "test_value_tag": "Enum",
+                                      "content": {
+                                        "value": "0",
+                                        "original_string": "NON_EQUIP"
+                                      }
+                                    },
+                                    "tags": {}
+                                  }
+                                ],
+                                [
+                                  {
+                                    "variable_name": "equipment_display_id",
+                                    "value": {
+                                      "test_value_tag": "Integer",
+                                      "content": {
+                                        "value": "0",
+                                        "original_string": "0"
+                                      }
+                                    },
+                                    "tags": {}
+                                  },
+                                  {
+                                    "variable_name": "inventory_type",
+                                    "value": {
+                                      "test_value_tag": "Enum",
+                                      "content": {
+                                        "value": "0",
+                                        "original_string": "NON_EQUIP"
+                                      }
+                                    },
+                                    "tags": {}
+                                  }
+                                ],
+                                [
+                                  {
+                                    "variable_name": "equipment_display_id",
+                                    "value": {
+                                      "test_value_tag": "Integer",
+                                      "content": {
+                                        "value": "9892",
+                                        "original_string": "9892"
+                                      }
+                                    },
+                                    "tags": {}
+                                  },
+                                  {
+                                    "variable_name": "inventory_type",
+                                    "value": {
+                                      "test_value_tag": "Enum",
+                                      "content": {
+                                        "value": "7",
+                                        "original_string": "LEGS"
+                                      }
+                                    },
+                                    "tags": {}
+                                  }
+                                ],
+                                [
+                                  {
+                                    "variable_name": "equipment_display_id",
+                                    "value": {
+                                      "test_value_tag": "Integer",
+                                      "content": {
+                                        "value": "10141",
+                                        "original_string": "10141"
+                                      }
+                                    },
+                                    "tags": {}
+                                  },
+                                  {
+                                    "variable_name": "inventory_type",
+                                    "value": {
+                                      "test_value_tag": "Enum",
+                                      "content": {
+                                        "value": "8",
+                                        "original_string": "FEET"
+                                      }
+                                    },
+                                    "tags": {}
+                                  }
+                                ],
+                                [
+                                  {
+                                    "variable_name": "equipment_display_id",
+                                    "value": {
+                                      "test_value_tag": "Integer",
+                                      "content": {
+                                        "value": "0",
+                                        "original_string": "0"
+                                      }
+                                    },
+                                    "tags": {}
+                                  },
+                                  {
+                                    "variable_name": "inventory_type",
+                                    "value": {
+                                      "test_value_tag": "Enum",
+                                      "content": {
+                                        "value": "0",
+                                        "original_string": "NON_EQUIP"
+                                      }
+                                    },
+                                    "tags": {}
+                                  }
+                                ],
+                                [
+                                  {
+                                    "variable_name": "equipment_display_id",
+                                    "value": {
+                                      "test_value_tag": "Integer",
+                                      "content": {
+                                        "value": "0",
+                                        "original_string": "0"
+                                      }
+                                    },
+                                    "tags": {}
+                                  },
+                                  {
+                                    "variable_name": "inventory_type",
+                                    "value": {
+                                      "test_value_tag": "Enum",
+                                      "content": {
+                                        "value": "0",
+                                        "original_string": "NON_EQUIP"
+                                      }
+                                    },
+                                    "tags": {}
+                                  }
+                                ],
+                                [
+                                  {
+                                    "variable_name": "equipment_display_id",
+                                    "value": {
+                                      "test_value_tag": "Integer",
+                                      "content": {
+                                        "value": "0",
+                                        "original_string": "0"
+                                      }
+                                    },
+                                    "tags": {}
+                                  },
+                                  {
+                                    "variable_name": "inventory_type",
+                                    "value": {
+                                      "test_value_tag": "Enum",
+                                      "content": {
+                                        "value": "0",
+                                        "original_string": "NON_EQUIP"
+                                      }
+                                    },
+                                    "tags": {}
+                                  }
+                                ],
+                                [
+                                  {
+                                    "variable_name": "equipment_display_id",
+                                    "value": {
+                                      "test_value_tag": "Integer",
+                                      "content": {
+                                        "value": "0",
+                                        "original_string": "0"
+                                      }
+                                    },
+                                    "tags": {}
+                                  },
+                                  {
+                                    "variable_name": "inventory_type",
+                                    "value": {
+                                      "test_value_tag": "Enum",
+                                      "content": {
+                                        "value": "0",
+                                        "original_string": "NON_EQUIP"
+                                      }
+                                    },
+                                    "tags": {}
+                                  }
+                                ],
+                                [
+                                  {
+                                    "variable_name": "equipment_display_id",
+                                    "value": {
+                                      "test_value_tag": "Integer",
+                                      "content": {
+                                        "value": "0",
+                                        "original_string": "0"
+                                      }
+                                    },
+                                    "tags": {}
+                                  },
+                                  {
+                                    "variable_name": "inventory_type",
+                                    "value": {
+                                      "test_value_tag": "Enum",
+                                      "content": {
+                                        "value": "0",
+                                        "original_string": "NON_EQUIP"
+                                      }
+                                    },
+                                    "tags": {}
+                                  }
+                                ],
+                                [
+                                  {
+                                    "variable_name": "equipment_display_id",
+                                    "value": {
+                                      "test_value_tag": "Integer",
+                                      "content": {
+                                        "value": "0",
+                                        "original_string": "0"
+                                      }
+                                    },
+                                    "tags": {}
+                                  },
+                                  {
+                                    "variable_name": "inventory_type",
+                                    "value": {
+                                      "test_value_tag": "Enum",
+                                      "content": {
+                                        "value": "0",
+                                        "original_string": "NON_EQUIP"
+                                      }
+                                    },
+                                    "tags": {}
+                                  }
+                                ],
+                                [
+                                  {
+                                    "variable_name": "equipment_display_id",
+                                    "value": {
+                                      "test_value_tag": "Integer",
+                                      "content": {
+                                        "value": "0",
+                                        "original_string": "0"
+                                      }
+                                    },
+                                    "tags": {}
+                                  },
+                                  {
+                                    "variable_name": "inventory_type",
+                                    "value": {
+                                      "test_value_tag": "Enum",
+                                      "content": {
+                                        "value": "0",
+                                        "original_string": "NON_EQUIP"
+                                      }
+                                    },
+                                    "tags": {}
+                                  }
+                                ],
+                                [
+                                  {
+                                    "variable_name": "equipment_display_id",
+                                    "value": {
+                                      "test_value_tag": "Integer",
+                                      "content": {
+                                        "value": "1542",
+                                        "original_string": "1542"
+                                      }
+                                    },
+                                    "tags": {}
+                                  },
+                                  {
+                                    "variable_name": "inventory_type",
+                                    "value": {
+                                      "test_value_tag": "Enum",
+                                      "content": {
+                                        "value": "21",
+                                        "original_string": "WEAPON_MAIN_HAND"
+                                      }
+                                    },
+                                    "tags": {}
+                                  }
+                                ],
+                                [
+                                  {
+                                    "variable_name": "equipment_display_id",
+                                    "value": {
+                                      "test_value_tag": "Integer",
+                                      "content": {
+                                        "value": "18730",
+                                        "original_string": "18730"
+                                      }
+                                    },
+                                    "tags": {}
+                                  },
+                                  {
+                                    "variable_name": "inventory_type",
+                                    "value": {
+                                      "test_value_tag": "Enum",
+                                      "content": {
+                                        "value": "14",
+                                        "original_string": "SHIELD"
+                                      }
+                                    },
+                                    "tags": {}
+                                  }
+                                ],
+                                [
+                                  {
+                                    "variable_name": "equipment_display_id",
+                                    "value": {
+                                      "test_value_tag": "Integer",
+                                      "content": {
+                                        "value": "0",
+                                        "original_string": "0"
+                                      }
+                                    },
+                                    "tags": {}
+                                  },
+                                  {
+                                    "variable_name": "inventory_type",
+                                    "value": {
+                                      "test_value_tag": "Enum",
+                                      "content": {
+                                        "value": "0",
+                                        "original_string": "NON_EQUIP"
+                                      }
+                                    },
+                                    "tags": {}
+                                  }
+                                ],
+                                [
+                                  {
+                                    "variable_name": "equipment_display_id",
+                                    "value": {
+                                      "test_value_tag": "Integer",
+                                      "content": {
+                                        "value": "0",
+                                        "original_string": "0"
+                                      }
+                                    },
+                                    "tags": {}
+                                  },
+                                  {
+                                    "variable_name": "inventory_type",
+                                    "value": {
+                                      "test_value_tag": "Enum",
+                                      "content": {
+                                        "value": "0",
+                                        "original_string": "NON_EQUIP"
+                                      }
+                                    },
+                                    "tags": {}
+                                  }
+                                ]
+                              ],
+                              "size": {
+                                "array_size_tag": "Fixed",
+                                "size": "19"
+                              }
+                            }
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "first_bag_display_id",
+                          "value": {
+                            "test_value_tag": "Integer",
+                            "content": {
+                              "value": "6430",
+                              "original_string": "6430"
+                            }
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "first_bag_inventory_id",
+                          "value": {
+                            "test_value_tag": "Integer",
+                            "content": {
+                              "value": "18",
+                              "original_string": "18"
+                            }
+                          },
+                          "tags": {}
+                        }
+                      ],
+                      [
+                        {
+                          "variable_name": "guid",
+                          "value": {
+                            "test_value_tag": "Guid",
+                            "content": {
+                              "value": "10",
+                              "original_string": "10"
+                            }
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "name",
+                          "value": {
+                            "test_value_tag": "String",
+                            "content": "Asgh"
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "race",
+                          "value": {
+                            "test_value_tag": "Enum",
+                            "content": {
+                              "value": "4",
+                              "original_string": "NIGHT_ELF"
+                            }
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "class",
+                          "value": {
+                            "test_value_tag": "Enum",
+                            "content": {
+                              "value": "3",
+                              "original_string": "HUNTER"
+                            }
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "gender",
+                          "value": {
+                            "test_value_tag": "Enum",
+                            "content": {
+                              "value": "0",
+                              "original_string": "MALE"
+                            }
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "skin",
+                          "value": {
+                            "test_value_tag": "Integer",
+                            "content": {
+                              "value": "4",
+                              "original_string": "4"
+                            }
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "face",
+                          "value": {
+                            "test_value_tag": "Integer",
+                            "content": {
+                              "value": "5",
+                              "original_string": "5"
+                            }
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "hair_style",
+                          "value": {
+                            "test_value_tag": "Integer",
+                            "content": {
+                              "value": "1",
+                              "original_string": "1"
+                            }
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "hair_color",
+                          "value": {
+                            "test_value_tag": "Integer",
+                            "content": {
+                              "value": "5",
+                              "original_string": "5"
+                            }
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "facial_hair",
+                          "value": {
+                            "test_value_tag": "Integer",
+                            "content": {
+                              "value": "5",
+                              "original_string": "5"
+                            }
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "level",
+                          "value": {
+                            "test_value_tag": "Level",
+                            "content": {
+                              "value": "1",
+                              "original_string": "1"
+                            }
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "area",
+                          "value": {
+                            "test_value_tag": "Enum",
+                            "content": {
+                              "value": "141",
+                              "original_string": "TELDRASSIL"
+                            }
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "map",
+                          "value": {
+                            "test_value_tag": "Enum",
+                            "content": {
+                              "value": "1",
+                              "original_string": "KALIMDOR"
+                            }
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "position",
+                          "value": {
+                            "test_value_tag": "SubObject",
+                            "content": {
+                              "type_name": "Vector3d",
+                              "members": [
+                                {
+                                  "variable_name": "x",
+                                  "value": {
+                                    "test_value_tag": "FloatingPoint",
+                                    "content": {
+                                      "value": 10312.8,
+                                      "original_string": "10312.8"
+                                    }
+                                  },
+                                  "tags": {}
+                                },
+                                {
+                                  "variable_name": "y",
+                                  "value": {
+                                    "test_value_tag": "FloatingPoint",
+                                    "content": {
+                                      "value": 829.017,
+                                      "original_string": "829.017"
+                                    }
+                                  },
+                                  "tags": {}
+                                },
+                                {
+                                  "variable_name": "z",
+                                  "value": {
+                                    "test_value_tag": "FloatingPoint",
+                                    "content": {
+                                      "value": 1326.4,
+                                      "original_string": "1326.4"
+                                    }
+                                  },
+                                  "tags": {}
+                                }
+                              ]
+                            }
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "guild_id",
+                          "value": {
+                            "test_value_tag": "Integer",
+                            "content": {
+                              "value": "0",
+                              "original_string": "0"
+                            }
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "flags",
+                          "value": {
+                            "test_value_tag": "Flag",
+                            "content": [
+                              "NONE"
+                            ]
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "first_login",
+                          "value": {
+                            "test_value_tag": "Bool",
+                            "content": false
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "pet_display_id",
+                          "value": {
+                            "test_value_tag": "Integer",
+                            "content": {
+                              "value": "0",
+                              "original_string": "0"
+                            }
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "pet_level",
+                          "value": {
+                            "test_value_tag": "Level",
+                            "content": {
+                              "value": "0",
+                              "original_string": "0"
+                            }
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "pet_family",
+                          "value": {
+                            "test_value_tag": "Enum",
+                            "content": {
+                              "value": "0",
+                              "original_string": "NONE"
+                            }
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "equipment",
+                          "value": {
+                            "test_value_tag": "ArrayOfSubObject",
+                            "content": {
+                              "type_name": "CharacterGear",
+                              "members": [
+                                [
+                                  {
+                                    "variable_name": "equipment_display_id",
+                                    "value": {
+                                      "test_value_tag": "Integer",
+                                      "content": {
+                                        "value": "0",
+                                        "original_string": "0"
+                                      }
+                                    },
+                                    "tags": {}
+                                  },
+                                  {
+                                    "variable_name": "inventory_type",
+                                    "value": {
+                                      "test_value_tag": "Enum",
+                                      "content": {
+                                        "value": "0",
+                                        "original_string": "NON_EQUIP"
+                                      }
+                                    },
+                                    "tags": {}
+                                  }
+                                ],
+                                [
+                                  {
+                                    "variable_name": "equipment_display_id",
+                                    "value": {
+                                      "test_value_tag": "Integer",
+                                      "content": {
+                                        "value": "0",
+                                        "original_string": "0"
+                                      }
+                                    },
+                                    "tags": {}
+                                  },
+                                  {
+                                    "variable_name": "inventory_type",
+                                    "value": {
+                                      "test_value_tag": "Enum",
+                                      "content": {
+                                        "value": "0",
+                                        "original_string": "NON_EQUIP"
+                                      }
+                                    },
+                                    "tags": {}
+                                  }
+                                ],
+                                [
+                                  {
+                                    "variable_name": "equipment_display_id",
+                                    "value": {
+                                      "test_value_tag": "Integer",
+                                      "content": {
+                                        "value": "0",
+                                        "original_string": "0"
+                                      }
+                                    },
+                                    "tags": {}
+                                  },
+                                  {
+                                    "variable_name": "inventory_type",
+                                    "value": {
+                                      "test_value_tag": "Enum",
+                                      "content": {
+                                        "value": "0",
+                                        "original_string": "NON_EQUIP"
+                                      }
+                                    },
+                                    "tags": {}
+                                  }
+                                ],
+                                [
+                                  {
+                                    "variable_name": "equipment_display_id",
+                                    "value": {
+                                      "test_value_tag": "Integer",
+                                      "content": {
+                                        "value": "9976",
+                                        "original_string": "9976"
+                                      }
+                                    },
+                                    "tags": {}
+                                  },
+                                  {
+                                    "variable_name": "inventory_type",
+                                    "value": {
+                                      "test_value_tag": "Enum",
+                                      "content": {
+                                        "value": "4",
+                                        "original_string": "BODY"
+                                      }
+                                    },
+                                    "tags": {}
+                                  }
+                                ],
+                                [
+                                  {
+                                    "variable_name": "equipment_display_id",
+                                    "value": {
+                                      "test_value_tag": "Integer",
+                                      "content": {
+                                        "value": "0",
+                                        "original_string": "0"
+                                      }
+                                    },
+                                    "tags": {}
+                                  },
+                                  {
+                                    "variable_name": "inventory_type",
+                                    "value": {
+                                      "test_value_tag": "Enum",
+                                      "content": {
+                                        "value": "0",
+                                        "original_string": "NON_EQUIP"
+                                      }
+                                    },
+                                    "tags": {}
+                                  }
+                                ],
+                                [
+                                  {
+                                    "variable_name": "equipment_display_id",
+                                    "value": {
+                                      "test_value_tag": "Integer",
+                                      "content": {
+                                        "value": "0",
+                                        "original_string": "0"
+                                      }
+                                    },
+                                    "tags": {}
+                                  },
+                                  {
+                                    "variable_name": "inventory_type",
+                                    "value": {
+                                      "test_value_tag": "Enum",
+                                      "content": {
+                                        "value": "0",
+                                        "original_string": "NON_EQUIP"
+                                      }
+                                    },
+                                    "tags": {}
+                                  }
+                                ],
+                                [
+                                  {
+                                    "variable_name": "equipment_display_id",
+                                    "value": {
+                                      "test_value_tag": "Integer",
+                                      "content": {
+                                        "value": "9975",
+                                        "original_string": "9975"
+                                      }
+                                    },
+                                    "tags": {}
+                                  },
+                                  {
+                                    "variable_name": "inventory_type",
+                                    "value": {
+                                      "test_value_tag": "Enum",
+                                      "content": {
+                                        "value": "7",
+                                        "original_string": "LEGS"
+                                      }
+                                    },
+                                    "tags": {}
+                                  }
+                                ],
+                                [
+                                  {
+                                    "variable_name": "equipment_display_id",
+                                    "value": {
+                                      "test_value_tag": "Integer",
+                                      "content": {
+                                        "value": "9977",
+                                        "original_string": "9977"
+                                      }
+                                    },
+                                    "tags": {}
+                                  },
+                                  {
+                                    "variable_name": "inventory_type",
+                                    "value": {
+                                      "test_value_tag": "Enum",
+                                      "content": {
+                                        "value": "8",
+                                        "original_string": "FEET"
+                                      }
+                                    },
+                                    "tags": {}
+                                  }
+                                ],
+                                [
+                                  {
+                                    "variable_name": "equipment_display_id",
+                                    "value": {
+                                      "test_value_tag": "Integer",
+                                      "content": {
+                                        "value": "0",
+                                        "original_string": "0"
+                                      }
+                                    },
+                                    "tags": {}
+                                  },
+                                  {
+                                    "variable_name": "inventory_type",
+                                    "value": {
+                                      "test_value_tag": "Enum",
+                                      "content": {
+                                        "value": "0",
+                                        "original_string": "NON_EQUIP"
+                                      }
+                                    },
+                                    "tags": {}
+                                  }
+                                ],
+                                [
+                                  {
+                                    "variable_name": "equipment_display_id",
+                                    "value": {
+                                      "test_value_tag": "Integer",
+                                      "content": {
+                                        "value": "0",
+                                        "original_string": "0"
+                                      }
+                                    },
+                                    "tags": {}
+                                  },
+                                  {
+                                    "variable_name": "inventory_type",
+                                    "value": {
+                                      "test_value_tag": "Enum",
+                                      "content": {
+                                        "value": "0",
+                                        "original_string": "NON_EQUIP"
+                                      }
+                                    },
+                                    "tags": {}
+                                  }
+                                ],
+                                [
+                                  {
+                                    "variable_name": "equipment_display_id",
+                                    "value": {
+                                      "test_value_tag": "Integer",
+                                      "content": {
+                                        "value": "0",
+                                        "original_string": "0"
+                                      }
+                                    },
+                                    "tags": {}
+                                  },
+                                  {
+                                    "variable_name": "inventory_type",
+                                    "value": {
+                                      "test_value_tag": "Enum",
+                                      "content": {
+                                        "value": "0",
+                                        "original_string": "NON_EQUIP"
+                                      }
+                                    },
+                                    "tags": {}
+                                  }
+                                ],
+                                [
+                                  {
+                                    "variable_name": "equipment_display_id",
+                                    "value": {
+                                      "test_value_tag": "Integer",
+                                      "content": {
+                                        "value": "0",
+                                        "original_string": "0"
+                                      }
+                                    },
+                                    "tags": {}
+                                  },
+                                  {
+                                    "variable_name": "inventory_type",
+                                    "value": {
+                                      "test_value_tag": "Enum",
+                                      "content": {
+                                        "value": "0",
+                                        "original_string": "NON_EQUIP"
+                                      }
+                                    },
+                                    "tags": {}
+                                  }
+                                ],
+                                [
+                                  {
+                                    "variable_name": "equipment_display_id",
+                                    "value": {
+                                      "test_value_tag": "Integer",
+                                      "content": {
+                                        "value": "0",
+                                        "original_string": "0"
+                                      }
+                                    },
+                                    "tags": {}
+                                  },
+                                  {
+                                    "variable_name": "inventory_type",
+                                    "value": {
+                                      "test_value_tag": "Enum",
+                                      "content": {
+                                        "value": "0",
+                                        "original_string": "NON_EQUIP"
+                                      }
+                                    },
+                                    "tags": {}
+                                  }
+                                ],
+                                [
+                                  {
+                                    "variable_name": "equipment_display_id",
+                                    "value": {
+                                      "test_value_tag": "Integer",
+                                      "content": {
+                                        "value": "0",
+                                        "original_string": "0"
+                                      }
+                                    },
+                                    "tags": {}
+                                  },
+                                  {
+                                    "variable_name": "inventory_type",
+                                    "value": {
+                                      "test_value_tag": "Enum",
+                                      "content": {
+                                        "value": "0",
+                                        "original_string": "NON_EQUIP"
+                                      }
+                                    },
+                                    "tags": {}
+                                  }
+                                ],
+                                [
+                                  {
+                                    "variable_name": "equipment_display_id",
+                                    "value": {
+                                      "test_value_tag": "Integer",
+                                      "content": {
+                                        "value": "0",
+                                        "original_string": "0"
+                                      }
+                                    },
+                                    "tags": {}
+                                  },
+                                  {
+                                    "variable_name": "inventory_type",
+                                    "value": {
+                                      "test_value_tag": "Enum",
+                                      "content": {
+                                        "value": "0",
+                                        "original_string": "NON_EQUIP"
+                                      }
+                                    },
+                                    "tags": {}
+                                  }
+                                ],
+                                [
+                                  {
+                                    "variable_name": "equipment_display_id",
+                                    "value": {
+                                      "test_value_tag": "Integer",
+                                      "content": {
+                                        "value": "6442",
+                                        "original_string": "6442"
+                                      }
+                                    },
+                                    "tags": {}
+                                  },
+                                  {
+                                    "variable_name": "inventory_type",
+                                    "value": {
+                                      "test_value_tag": "Enum",
+                                      "content": {
+                                        "value": "13",
+                                        "original_string": "WEAPON"
+                                      }
+                                    },
+                                    "tags": {}
+                                  }
+                                ],
+                                [
+                                  {
+                                    "variable_name": "equipment_display_id",
+                                    "value": {
+                                      "test_value_tag": "Integer",
+                                      "content": {
+                                        "value": "0",
+                                        "original_string": "0"
+                                      }
+                                    },
+                                    "tags": {}
+                                  },
+                                  {
+                                    "variable_name": "inventory_type",
+                                    "value": {
+                                      "test_value_tag": "Enum",
+                                      "content": {
+                                        "value": "0",
+                                        "original_string": "NON_EQUIP"
+                                      }
+                                    },
+                                    "tags": {}
+                                  }
+                                ],
+                                [
+                                  {
+                                    "variable_name": "equipment_display_id",
+                                    "value": {
+                                      "test_value_tag": "Integer",
+                                      "content": {
+                                        "value": "8106",
+                                        "original_string": "8106"
+                                      }
+                                    },
+                                    "tags": {}
+                                  },
+                                  {
+                                    "variable_name": "inventory_type",
+                                    "value": {
+                                      "test_value_tag": "Enum",
+                                      "content": {
+                                        "value": "15",
+                                        "original_string": "RANGED"
+                                      }
+                                    },
+                                    "tags": {}
+                                  }
+                                ],
+                                [
+                                  {
+                                    "variable_name": "equipment_display_id",
+                                    "value": {
+                                      "test_value_tag": "Integer",
+                                      "content": {
+                                        "value": "0",
+                                        "original_string": "0"
+                                      }
+                                    },
+                                    "tags": {}
+                                  },
+                                  {
+                                    "variable_name": "inventory_type",
+                                    "value": {
+                                      "test_value_tag": "Enum",
+                                      "content": {
+                                        "value": "0",
+                                        "original_string": "NON_EQUIP"
+                                      }
+                                    },
+                                    "tags": {}
+                                  }
+                                ]
+                              ],
+                              "size": {
+                                "array_size_tag": "Fixed",
+                                "size": "19"
+                              }
+                            }
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "first_bag_display_id",
+                          "value": {
+                            "test_value_tag": "Integer",
+                            "content": {
+                              "value": "21328",
+                              "original_string": "21328"
+                            }
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "first_bag_inventory_id",
+                          "value": {
+                            "test_value_tag": "Integer",
+                            "content": {
+                              "value": "18",
+                              "original_string": "18"
+                            }
+                          },
+                          "tags": {}
+                        }
+                      ],
+                      [
+                        {
+                          "variable_name": "guid",
+                          "value": {
+                            "test_value_tag": "Guid",
+                            "content": {
+                              "value": "11",
+                              "original_string": "11"
+                            }
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "name",
+                          "value": {
+                            "test_value_tag": "String",
+                            "content": "Humwarr"
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "race",
+                          "value": {
+                            "test_value_tag": "Enum",
+                            "content": {
+                              "value": "1",
+                              "original_string": "HUMAN"
+                            }
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "class",
+                          "value": {
+                            "test_value_tag": "Enum",
+                            "content": {
+                              "value": "1",
+                              "original_string": "WARRIOR"
+                            }
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "gender",
+                          "value": {
+                            "test_value_tag": "Enum",
+                            "content": {
+                              "value": "1",
+                              "original_string": "FEMALE"
+                            }
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "skin",
+                          "value": {
+                            "test_value_tag": "Integer",
+                            "content": {
+                              "value": "6",
+                              "original_string": "6"
+                            }
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "face",
+                          "value": {
+                            "test_value_tag": "Integer",
+                            "content": {
+                              "value": "1",
+                              "original_string": "1"
+                            }
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "hair_style",
+                          "value": {
+                            "test_value_tag": "Integer",
+                            "content": {
+                              "value": "7",
+                              "original_string": "7"
+                            }
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "hair_color",
+                          "value": {
+                            "test_value_tag": "Integer",
+                            "content": {
+                              "value": "7",
+                              "original_string": "7"
+                            }
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "facial_hair",
+                          "value": {
+                            "test_value_tag": "Integer",
+                            "content": {
+                              "value": "5",
+                              "original_string": "5"
+                            }
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "level",
+                          "value": {
+                            "test_value_tag": "Level",
+                            "content": {
+                              "value": "1",
+                              "original_string": "1"
+                            }
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "area",
+                          "value": {
+                            "test_value_tag": "Enum",
+                            "content": {
+                              "value": "12",
+                              "original_string": "ELWYNN_FOREST"
+                            }
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "map",
+                          "value": {
+                            "test_value_tag": "Enum",
+                            "content": {
+                              "value": "0",
+                              "original_string": "EASTERN_KINGDOMS"
+                            }
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "position",
+                          "value": {
+                            "test_value_tag": "SubObject",
+                            "content": {
+                              "type_name": "Vector3d",
+                              "members": [
+                                {
+                                  "variable_name": "x",
+                                  "value": {
+                                    "test_value_tag": "FloatingPoint",
+                                    "content": {
+                                      "value": -8905.48,
+                                      "original_string": "-8905.48"
+                                    }
+                                  },
+                                  "tags": {}
+                                },
+                                {
+                                  "variable_name": "y",
+                                  "value": {
+                                    "test_value_tag": "FloatingPoint",
+                                    "content": {
+                                      "value": -122.153,
+                                      "original_string": "-122.153"
+                                    }
+                                  },
+                                  "tags": {}
+                                },
+                                {
+                                  "variable_name": "z",
+                                  "value": {
+                                    "test_value_tag": "FloatingPoint",
+                                    "content": {
+                                      "value": 82.086,
+                                      "original_string": "82.086"
+                                    }
+                                  },
+                                  "tags": {}
+                                }
+                              ]
+                            }
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "guild_id",
+                          "value": {
+                            "test_value_tag": "Integer",
+                            "content": {
+                              "value": "0",
+                              "original_string": "0"
+                            }
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "flags",
+                          "value": {
+                            "test_value_tag": "Flag",
+                            "content": [
+                              "NONE"
+                            ]
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "first_login",
+                          "value": {
+                            "test_value_tag": "Bool",
+                            "content": false
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "pet_display_id",
+                          "value": {
+                            "test_value_tag": "Integer",
+                            "content": {
+                              "value": "0",
+                              "original_string": "0"
+                            }
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "pet_level",
+                          "value": {
+                            "test_value_tag": "Level",
+                            "content": {
+                              "value": "0",
+                              "original_string": "0"
+                            }
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "pet_family",
+                          "value": {
+                            "test_value_tag": "Enum",
+                            "content": {
+                              "value": "0",
+                              "original_string": "NONE"
+                            }
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "equipment",
+                          "value": {
+                            "test_value_tag": "ArrayOfSubObject",
+                            "content": {
+                              "type_name": "CharacterGear",
+                              "members": [
+                                [
+                                  {
+                                    "variable_name": "equipment_display_id",
+                                    "value": {
+                                      "test_value_tag": "Integer",
+                                      "content": {
+                                        "value": "0",
+                                        "original_string": "0"
+                                      }
+                                    },
+                                    "tags": {}
+                                  },
+                                  {
+                                    "variable_name": "inventory_type",
+                                    "value": {
+                                      "test_value_tag": "Enum",
+                                      "content": {
+                                        "value": "0",
+                                        "original_string": "NON_EQUIP"
+                                      }
+                                    },
+                                    "tags": {}
+                                  }
+                                ],
+                                [
+                                  {
+                                    "variable_name": "equipment_display_id",
+                                    "value": {
+                                      "test_value_tag": "Integer",
+                                      "content": {
+                                        "value": "0",
+                                        "original_string": "0"
+                                      }
+                                    },
+                                    "tags": {}
+                                  },
+                                  {
+                                    "variable_name": "inventory_type",
+                                    "value": {
+                                      "test_value_tag": "Enum",
+                                      "content": {
+                                        "value": "0",
+                                        "original_string": "NON_EQUIP"
+                                      }
+                                    },
+                                    "tags": {}
+                                  }
+                                ],
+                                [
+                                  {
+                                    "variable_name": "equipment_display_id",
+                                    "value": {
+                                      "test_value_tag": "Integer",
+                                      "content": {
+                                        "value": "0",
+                                        "original_string": "0"
+                                      }
+                                    },
+                                    "tags": {}
+                                  },
+                                  {
+                                    "variable_name": "inventory_type",
+                                    "value": {
+                                      "test_value_tag": "Enum",
+                                      "content": {
+                                        "value": "0",
+                                        "original_string": "NON_EQUIP"
+                                      }
+                                    },
+                                    "tags": {}
+                                  }
+                                ],
+                                [
+                                  {
+                                    "variable_name": "equipment_display_id",
+                                    "value": {
+                                      "test_value_tag": "Integer",
+                                      "content": {
+                                        "value": "9891",
+                                        "original_string": "9891"
+                                      }
+                                    },
+                                    "tags": {}
+                                  },
+                                  {
+                                    "variable_name": "inventory_type",
+                                    "value": {
+                                      "test_value_tag": "Enum",
+                                      "content": {
+                                        "value": "4",
+                                        "original_string": "BODY"
+                                      }
+                                    },
+                                    "tags": {}
+                                  }
+                                ],
+                                [
+                                  {
+                                    "variable_name": "equipment_display_id",
+                                    "value": {
+                                      "test_value_tag": "Integer",
+                                      "content": {
+                                        "value": "0",
+                                        "original_string": "0"
+                                      }
+                                    },
+                                    "tags": {}
+                                  },
+                                  {
+                                    "variable_name": "inventory_type",
+                                    "value": {
+                                      "test_value_tag": "Enum",
+                                      "content": {
+                                        "value": "0",
+                                        "original_string": "NON_EQUIP"
+                                      }
+                                    },
+                                    "tags": {}
+                                  }
+                                ],
+                                [
+                                  {
+                                    "variable_name": "equipment_display_id",
+                                    "value": {
+                                      "test_value_tag": "Integer",
+                                      "content": {
+                                        "value": "0",
+                                        "original_string": "0"
+                                      }
+                                    },
+                                    "tags": {}
+                                  },
+                                  {
+                                    "variable_name": "inventory_type",
+                                    "value": {
+                                      "test_value_tag": "Enum",
+                                      "content": {
+                                        "value": "0",
+                                        "original_string": "NON_EQUIP"
+                                      }
+                                    },
+                                    "tags": {}
+                                  }
+                                ],
+                                [
+                                  {
+                                    "variable_name": "equipment_display_id",
+                                    "value": {
+                                      "test_value_tag": "Integer",
+                                      "content": {
+                                        "value": "9892",
+                                        "original_string": "9892"
+                                      }
+                                    },
+                                    "tags": {}
+                                  },
+                                  {
+                                    "variable_name": "inventory_type",
+                                    "value": {
+                                      "test_value_tag": "Enum",
+                                      "content": {
+                                        "value": "7",
+                                        "original_string": "LEGS"
+                                      }
+                                    },
+                                    "tags": {}
+                                  }
+                                ],
+                                [
+                                  {
+                                    "variable_name": "equipment_display_id",
+                                    "value": {
+                                      "test_value_tag": "Integer",
+                                      "content": {
+                                        "value": "10141",
+                                        "original_string": "10141"
+                                      }
+                                    },
+                                    "tags": {}
+                                  },
+                                  {
+                                    "variable_name": "inventory_type",
+                                    "value": {
+                                      "test_value_tag": "Enum",
+                                      "content": {
+                                        "value": "8",
+                                        "original_string": "FEET"
+                                      }
+                                    },
+                                    "tags": {}
+                                  }
+                                ],
+                                [
+                                  {
+                                    "variable_name": "equipment_display_id",
+                                    "value": {
+                                      "test_value_tag": "Integer",
+                                      "content": {
+                                        "value": "0",
+                                        "original_string": "0"
+                                      }
+                                    },
+                                    "tags": {}
+                                  },
+                                  {
+                                    "variable_name": "inventory_type",
+                                    "value": {
+                                      "test_value_tag": "Enum",
+                                      "content": {
+                                        "value": "0",
+                                        "original_string": "NON_EQUIP"
+                                      }
+                                    },
+                                    "tags": {}
+                                  }
+                                ],
+                                [
+                                  {
+                                    "variable_name": "equipment_display_id",
+                                    "value": {
+                                      "test_value_tag": "Integer",
+                                      "content": {
+                                        "value": "0",
+                                        "original_string": "0"
+                                      }
+                                    },
+                                    "tags": {}
+                                  },
+                                  {
+                                    "variable_name": "inventory_type",
+                                    "value": {
+                                      "test_value_tag": "Enum",
+                                      "content": {
+                                        "value": "0",
+                                        "original_string": "NON_EQUIP"
+                                      }
+                                    },
+                                    "tags": {}
+                                  }
+                                ],
+                                [
+                                  {
+                                    "variable_name": "equipment_display_id",
+                                    "value": {
+                                      "test_value_tag": "Integer",
+                                      "content": {
+                                        "value": "0",
+                                        "original_string": "0"
+                                      }
+                                    },
+                                    "tags": {}
+                                  },
+                                  {
+                                    "variable_name": "inventory_type",
+                                    "value": {
+                                      "test_value_tag": "Enum",
+                                      "content": {
+                                        "value": "0",
+                                        "original_string": "NON_EQUIP"
+                                      }
+                                    },
+                                    "tags": {}
+                                  }
+                                ],
+                                [
+                                  {
+                                    "variable_name": "equipment_display_id",
+                                    "value": {
+                                      "test_value_tag": "Integer",
+                                      "content": {
+                                        "value": "0",
+                                        "original_string": "0"
+                                      }
+                                    },
+                                    "tags": {}
+                                  },
+                                  {
+                                    "variable_name": "inventory_type",
+                                    "value": {
+                                      "test_value_tag": "Enum",
+                                      "content": {
+                                        "value": "0",
+                                        "original_string": "NON_EQUIP"
+                                      }
+                                    },
+                                    "tags": {}
+                                  }
+                                ],
+                                [
+                                  {
+                                    "variable_name": "equipment_display_id",
+                                    "value": {
+                                      "test_value_tag": "Integer",
+                                      "content": {
+                                        "value": "0",
+                                        "original_string": "0"
+                                      }
+                                    },
+                                    "tags": {}
+                                  },
+                                  {
+                                    "variable_name": "inventory_type",
+                                    "value": {
+                                      "test_value_tag": "Enum",
+                                      "content": {
+                                        "value": "0",
+                                        "original_string": "NON_EQUIP"
+                                      }
+                                    },
+                                    "tags": {}
+                                  }
+                                ],
+                                [
+                                  {
+                                    "variable_name": "equipment_display_id",
+                                    "value": {
+                                      "test_value_tag": "Integer",
+                                      "content": {
+                                        "value": "0",
+                                        "original_string": "0"
+                                      }
+                                    },
+                                    "tags": {}
+                                  },
+                                  {
+                                    "variable_name": "inventory_type",
+                                    "value": {
+                                      "test_value_tag": "Enum",
+                                      "content": {
+                                        "value": "0",
+                                        "original_string": "NON_EQUIP"
+                                      }
+                                    },
+                                    "tags": {}
+                                  }
+                                ],
+                                [
+                                  {
+                                    "variable_name": "equipment_display_id",
+                                    "value": {
+                                      "test_value_tag": "Integer",
+                                      "content": {
+                                        "value": "0",
+                                        "original_string": "0"
+                                      }
+                                    },
+                                    "tags": {}
+                                  },
+                                  {
+                                    "variable_name": "inventory_type",
+                                    "value": {
+                                      "test_value_tag": "Enum",
+                                      "content": {
+                                        "value": "0",
+                                        "original_string": "NON_EQUIP"
+                                      }
+                                    },
+                                    "tags": {}
+                                  }
+                                ],
+                                [
+                                  {
+                                    "variable_name": "equipment_display_id",
+                                    "value": {
+                                      "test_value_tag": "Integer",
+                                      "content": {
+                                        "value": "1542",
+                                        "original_string": "1542"
+                                      }
+                                    },
+                                    "tags": {}
+                                  },
+                                  {
+                                    "variable_name": "inventory_type",
+                                    "value": {
+                                      "test_value_tag": "Enum",
+                                      "content": {
+                                        "value": "21",
+                                        "original_string": "WEAPON_MAIN_HAND"
+                                      }
+                                    },
+                                    "tags": {}
+                                  }
+                                ],
+                                [
+                                  {
+                                    "variable_name": "equipment_display_id",
+                                    "value": {
+                                      "test_value_tag": "Integer",
+                                      "content": {
+                                        "value": "18730",
+                                        "original_string": "18730"
+                                      }
+                                    },
+                                    "tags": {}
+                                  },
+                                  {
+                                    "variable_name": "inventory_type",
+                                    "value": {
+                                      "test_value_tag": "Enum",
+                                      "content": {
+                                        "value": "14",
+                                        "original_string": "SHIELD"
+                                      }
+                                    },
+                                    "tags": {}
+                                  }
+                                ],
+                                [
+                                  {
+                                    "variable_name": "equipment_display_id",
+                                    "value": {
+                                      "test_value_tag": "Integer",
+                                      "content": {
+                                        "value": "0",
+                                        "original_string": "0"
+                                      }
+                                    },
+                                    "tags": {}
+                                  },
+                                  {
+                                    "variable_name": "inventory_type",
+                                    "value": {
+                                      "test_value_tag": "Enum",
+                                      "content": {
+                                        "value": "0",
+                                        "original_string": "NON_EQUIP"
+                                      }
+                                    },
+                                    "tags": {}
+                                  }
+                                ],
+                                [
+                                  {
+                                    "variable_name": "equipment_display_id",
+                                    "value": {
+                                      "test_value_tag": "Integer",
+                                      "content": {
+                                        "value": "0",
+                                        "original_string": "0"
+                                      }
+                                    },
+                                    "tags": {}
+                                  },
+                                  {
+                                    "variable_name": "inventory_type",
+                                    "value": {
+                                      "test_value_tag": "Enum",
+                                      "content": {
+                                        "value": "0",
+                                        "original_string": "NON_EQUIP"
+                                      }
+                                    },
+                                    "tags": {}
+                                  }
+                                ]
+                              ],
+                              "size": {
+                                "array_size_tag": "Fixed",
+                                "size": "19"
+                              }
+                            }
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "first_bag_display_id",
+                          "value": {
+                            "test_value_tag": "Integer",
+                            "content": {
+                              "value": "0",
+                              "original_string": "0"
+                            }
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "first_bag_inventory_id",
+                          "value": {
+                            "test_value_tag": "Integer",
+                            "content": {
+                              "value": "0",
+                              "original_string": "0"
+                            }
+                          },
+                          "tags": {}
+                        }
+                      ],
+                      [
+                        {
+                          "variable_name": "guid",
+                          "value": {
+                            "test_value_tag": "Guid",
+                            "content": {
+                              "value": "12",
+                              "original_string": "12"
+                            }
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "name",
+                          "value": {
+                            "test_value_tag": "String",
+                            "content": "Hummage"
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "race",
+                          "value": {
+                            "test_value_tag": "Enum",
+                            "content": {
+                              "value": "1",
+                              "original_string": "HUMAN"
+                            }
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "class",
+                          "value": {
+                            "test_value_tag": "Enum",
+                            "content": {
+                              "value": "8",
+                              "original_string": "MAGE"
+                            }
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "gender",
+                          "value": {
+                            "test_value_tag": "Enum",
+                            "content": {
+                              "value": "1",
+                              "original_string": "FEMALE"
+                            }
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "skin",
+                          "value": {
+                            "test_value_tag": "Integer",
+                            "content": {
+                              "value": "9",
+                              "original_string": "9"
+                            }
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "face",
+                          "value": {
+                            "test_value_tag": "Integer",
+                            "content": {
+                              "value": "1",
+                              "original_string": "1"
+                            }
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "hair_style",
+                          "value": {
+                            "test_value_tag": "Integer",
+                            "content": {
+                              "value": "13",
+                              "original_string": "13"
+                            }
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "hair_color",
+                          "value": {
+                            "test_value_tag": "Integer",
+                            "content": {
+                              "value": "0",
+                              "original_string": "0"
+                            }
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "facial_hair",
+                          "value": {
+                            "test_value_tag": "Integer",
+                            "content": {
+                              "value": "5",
+                              "original_string": "5"
+                            }
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "level",
+                          "value": {
+                            "test_value_tag": "Level",
+                            "content": {
+                              "value": "1",
+                              "original_string": "1"
+                            }
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "area",
+                          "value": {
+                            "test_value_tag": "Enum",
+                            "content": {
+                              "value": "12",
+                              "original_string": "ELWYNN_FOREST"
+                            }
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "map",
+                          "value": {
+                            "test_value_tag": "Enum",
+                            "content": {
+                              "value": "0",
+                              "original_string": "EASTERN_KINGDOMS"
+                            }
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "position",
+                          "value": {
+                            "test_value_tag": "SubObject",
+                            "content": {
+                              "type_name": "Vector3d",
+                              "members": [
+                                {
+                                  "variable_name": "x",
+                                  "value": {
+                                    "test_value_tag": "FloatingPoint",
+                                    "content": {
+                                      "value": -8886.58,
+                                      "original_string": "-8886.58"
+                                    }
+                                  },
+                                  "tags": {}
+                                },
+                                {
+                                  "variable_name": "y",
+                                  "value": {
+                                    "test_value_tag": "FloatingPoint",
+                                    "content": {
+                                      "value": -127.721,
+                                      "original_string": "-127.721"
+                                    }
+                                  },
+                                  "tags": {}
+                                },
+                                {
+                                  "variable_name": "z",
+                                  "value": {
+                                    "test_value_tag": "FloatingPoint",
+                                    "content": {
+                                      "value": 81.6242,
+                                      "original_string": "81.6242"
+                                    }
+                                  },
+                                  "tags": {}
+                                }
+                              ]
+                            }
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "guild_id",
+                          "value": {
+                            "test_value_tag": "Integer",
+                            "content": {
+                              "value": "0",
+                              "original_string": "0"
+                            }
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "flags",
+                          "value": {
+                            "test_value_tag": "Flag",
+                            "content": [
+                              "NONE"
+                            ]
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "first_login",
+                          "value": {
+                            "test_value_tag": "Bool",
+                            "content": false
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "pet_display_id",
+                          "value": {
+                            "test_value_tag": "Integer",
+                            "content": {
+                              "value": "0",
+                              "original_string": "0"
+                            }
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "pet_level",
+                          "value": {
+                            "test_value_tag": "Level",
+                            "content": {
+                              "value": "0",
+                              "original_string": "0"
+                            }
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "pet_family",
+                          "value": {
+                            "test_value_tag": "Enum",
+                            "content": {
+                              "value": "0",
+                              "original_string": "NONE"
+                            }
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "equipment",
+                          "value": {
+                            "test_value_tag": "ArrayOfSubObject",
+                            "content": {
+                              "type_name": "CharacterGear",
+                              "members": [
+                                [
+                                  {
+                                    "variable_name": "equipment_display_id",
+                                    "value": {
+                                      "test_value_tag": "Integer",
+                                      "content": {
+                                        "value": "0",
+                                        "original_string": "0"
+                                      }
+                                    },
+                                    "tags": {}
+                                  },
+                                  {
+                                    "variable_name": "inventory_type",
+                                    "value": {
+                                      "test_value_tag": "Enum",
+                                      "content": {
+                                        "value": "0",
+                                        "original_string": "NON_EQUIP"
+                                      }
+                                    },
+                                    "tags": {}
+                                  }
+                                ],
+                                [
+                                  {
+                                    "variable_name": "equipment_display_id",
+                                    "value": {
+                                      "test_value_tag": "Integer",
+                                      "content": {
+                                        "value": "0",
+                                        "original_string": "0"
+                                      }
+                                    },
+                                    "tags": {}
+                                  },
+                                  {
+                                    "variable_name": "inventory_type",
+                                    "value": {
+                                      "test_value_tag": "Enum",
+                                      "content": {
+                                        "value": "0",
+                                        "original_string": "NON_EQUIP"
+                                      }
+                                    },
+                                    "tags": {}
+                                  }
+                                ],
+                                [
+                                  {
+                                    "variable_name": "equipment_display_id",
+                                    "value": {
+                                      "test_value_tag": "Integer",
+                                      "content": {
+                                        "value": "0",
+                                        "original_string": "0"
+                                      }
+                                    },
+                                    "tags": {}
+                                  },
+                                  {
+                                    "variable_name": "inventory_type",
+                                    "value": {
+                                      "test_value_tag": "Enum",
+                                      "content": {
+                                        "value": "0",
+                                        "original_string": "NON_EQUIP"
+                                      }
+                                    },
+                                    "tags": {}
+                                  }
+                                ],
+                                [
+                                  {
+                                    "variable_name": "equipment_display_id",
+                                    "value": {
+                                      "test_value_tag": "Integer",
+                                      "content": {
+                                        "value": "2163",
+                                        "original_string": "2163"
+                                      }
+                                    },
+                                    "tags": {}
+                                  },
+                                  {
+                                    "variable_name": "inventory_type",
+                                    "value": {
+                                      "test_value_tag": "Enum",
+                                      "content": {
+                                        "value": "4",
+                                        "original_string": "BODY"
+                                      }
+                                    },
+                                    "tags": {}
+                                  }
+                                ],
+                                [
+                                  {
+                                    "variable_name": "equipment_display_id",
+                                    "value": {
+                                      "test_value_tag": "Integer",
+                                      "content": {
+                                        "value": "12647",
+                                        "original_string": "12647"
+                                      }
+                                    },
+                                    "tags": {}
+                                  },
+                                  {
+                                    "variable_name": "inventory_type",
+                                    "value": {
+                                      "test_value_tag": "Enum",
+                                      "content": {
+                                        "value": "20",
+                                        "original_string": "ROBE"
+                                      }
+                                    },
+                                    "tags": {}
+                                  }
+                                ],
+                                [
+                                  {
+                                    "variable_name": "equipment_display_id",
+                                    "value": {
+                                      "test_value_tag": "Integer",
+                                      "content": {
+                                        "value": "0",
+                                        "original_string": "0"
+                                      }
+                                    },
+                                    "tags": {}
+                                  },
+                                  {
+                                    "variable_name": "inventory_type",
+                                    "value": {
+                                      "test_value_tag": "Enum",
+                                      "content": {
+                                        "value": "0",
+                                        "original_string": "NON_EQUIP"
+                                      }
+                                    },
+                                    "tags": {}
+                                  }
+                                ],
+                                [
+                                  {
+                                    "variable_name": "equipment_display_id",
+                                    "value": {
+                                      "test_value_tag": "Integer",
+                                      "content": {
+                                        "value": "9924",
+                                        "original_string": "9924"
+                                      }
+                                    },
+                                    "tags": {}
+                                  },
+                                  {
+                                    "variable_name": "inventory_type",
+                                    "value": {
+                                      "test_value_tag": "Enum",
+                                      "content": {
+                                        "value": "7",
+                                        "original_string": "LEGS"
+                                      }
+                                    },
+                                    "tags": {}
+                                  }
+                                ],
+                                [
+                                  {
+                                    "variable_name": "equipment_display_id",
+                                    "value": {
+                                      "test_value_tag": "Integer",
+                                      "content": {
+                                        "value": "9929",
+                                        "original_string": "9929"
+                                      }
+                                    },
+                                    "tags": {}
+                                  },
+                                  {
+                                    "variable_name": "inventory_type",
+                                    "value": {
+                                      "test_value_tag": "Enum",
+                                      "content": {
+                                        "value": "8",
+                                        "original_string": "FEET"
+                                      }
+                                    },
+                                    "tags": {}
+                                  }
+                                ],
+                                [
+                                  {
+                                    "variable_name": "equipment_display_id",
+                                    "value": {
+                                      "test_value_tag": "Integer",
+                                      "content": {
+                                        "value": "0",
+                                        "original_string": "0"
+                                      }
+                                    },
+                                    "tags": {}
+                                  },
+                                  {
+                                    "variable_name": "inventory_type",
+                                    "value": {
+                                      "test_value_tag": "Enum",
+                                      "content": {
+                                        "value": "0",
+                                        "original_string": "NON_EQUIP"
+                                      }
+                                    },
+                                    "tags": {}
+                                  }
+                                ],
+                                [
+                                  {
+                                    "variable_name": "equipment_display_id",
+                                    "value": {
+                                      "test_value_tag": "Integer",
+                                      "content": {
+                                        "value": "0",
+                                        "original_string": "0"
+                                      }
+                                    },
+                                    "tags": {}
+                                  },
+                                  {
+                                    "variable_name": "inventory_type",
+                                    "value": {
+                                      "test_value_tag": "Enum",
+                                      "content": {
+                                        "value": "0",
+                                        "original_string": "NON_EQUIP"
+                                      }
+                                    },
+                                    "tags": {}
+                                  }
+                                ],
+                                [
+                                  {
+                                    "variable_name": "equipment_display_id",
+                                    "value": {
+                                      "test_value_tag": "Integer",
+                                      "content": {
+                                        "value": "0",
+                                        "original_string": "0"
+                                      }
+                                    },
+                                    "tags": {}
+                                  },
+                                  {
+                                    "variable_name": "inventory_type",
+                                    "value": {
+                                      "test_value_tag": "Enum",
+                                      "content": {
+                                        "value": "0",
+                                        "original_string": "NON_EQUIP"
+                                      }
+                                    },
+                                    "tags": {}
+                                  }
+                                ],
+                                [
+                                  {
+                                    "variable_name": "equipment_display_id",
+                                    "value": {
+                                      "test_value_tag": "Integer",
+                                      "content": {
+                                        "value": "0",
+                                        "original_string": "0"
+                                      }
+                                    },
+                                    "tags": {}
+                                  },
+                                  {
+                                    "variable_name": "inventory_type",
+                                    "value": {
+                                      "test_value_tag": "Enum",
+                                      "content": {
+                                        "value": "0",
+                                        "original_string": "NON_EQUIP"
+                                      }
+                                    },
+                                    "tags": {}
+                                  }
+                                ],
+                                [
+                                  {
+                                    "variable_name": "equipment_display_id",
+                                    "value": {
+                                      "test_value_tag": "Integer",
+                                      "content": {
+                                        "value": "0",
+                                        "original_string": "0"
+                                      }
+                                    },
+                                    "tags": {}
+                                  },
+                                  {
+                                    "variable_name": "inventory_type",
+                                    "value": {
+                                      "test_value_tag": "Enum",
+                                      "content": {
+                                        "value": "0",
+                                        "original_string": "NON_EQUIP"
+                                      }
+                                    },
+                                    "tags": {}
+                                  }
+                                ],
+                                [
+                                  {
+                                    "variable_name": "equipment_display_id",
+                                    "value": {
+                                      "test_value_tag": "Integer",
+                                      "content": {
+                                        "value": "0",
+                                        "original_string": "0"
+                                      }
+                                    },
+                                    "tags": {}
+                                  },
+                                  {
+                                    "variable_name": "inventory_type",
+                                    "value": {
+                                      "test_value_tag": "Enum",
+                                      "content": {
+                                        "value": "0",
+                                        "original_string": "NON_EQUIP"
+                                      }
+                                    },
+                                    "tags": {}
+                                  }
+                                ],
+                                [
+                                  {
+                                    "variable_name": "equipment_display_id",
+                                    "value": {
+                                      "test_value_tag": "Integer",
+                                      "content": {
+                                        "value": "0",
+                                        "original_string": "0"
+                                      }
+                                    },
+                                    "tags": {}
+                                  },
+                                  {
+                                    "variable_name": "inventory_type",
+                                    "value": {
+                                      "test_value_tag": "Enum",
+                                      "content": {
+                                        "value": "0",
+                                        "original_string": "NON_EQUIP"
+                                      }
+                                    },
+                                    "tags": {}
+                                  }
+                                ],
+                                [
+                                  {
+                                    "variable_name": "equipment_display_id",
+                                    "value": {
+                                      "test_value_tag": "Integer",
+                                      "content": {
+                                        "value": "472",
+                                        "original_string": "472"
+                                      }
+                                    },
+                                    "tags": {}
+                                  },
+                                  {
+                                    "variable_name": "inventory_type",
+                                    "value": {
+                                      "test_value_tag": "Enum",
+                                      "content": {
+                                        "value": "17",
+                                        "original_string": "TWO_HANDED_WEAPON"
+                                      }
+                                    },
+                                    "tags": {}
+                                  }
+                                ],
+                                [
+                                  {
+                                    "variable_name": "equipment_display_id",
+                                    "value": {
+                                      "test_value_tag": "Integer",
+                                      "content": {
+                                        "value": "0",
+                                        "original_string": "0"
+                                      }
+                                    },
+                                    "tags": {}
+                                  },
+                                  {
+                                    "variable_name": "inventory_type",
+                                    "value": {
+                                      "test_value_tag": "Enum",
+                                      "content": {
+                                        "value": "0",
+                                        "original_string": "NON_EQUIP"
+                                      }
+                                    },
+                                    "tags": {}
+                                  }
+                                ],
+                                [
+                                  {
+                                    "variable_name": "equipment_display_id",
+                                    "value": {
+                                      "test_value_tag": "Integer",
+                                      "content": {
+                                        "value": "0",
+                                        "original_string": "0"
+                                      }
+                                    },
+                                    "tags": {}
+                                  },
+                                  {
+                                    "variable_name": "inventory_type",
+                                    "value": {
+                                      "test_value_tag": "Enum",
+                                      "content": {
+                                        "value": "0",
+                                        "original_string": "NON_EQUIP"
+                                      }
+                                    },
+                                    "tags": {}
+                                  }
+                                ],
+                                [
+                                  {
+                                    "variable_name": "equipment_display_id",
+                                    "value": {
+                                      "test_value_tag": "Integer",
+                                      "content": {
+                                        "value": "0",
+                                        "original_string": "0"
+                                      }
+                                    },
+                                    "tags": {}
+                                  },
+                                  {
+                                    "variable_name": "inventory_type",
+                                    "value": {
+                                      "test_value_tag": "Enum",
+                                      "content": {
+                                        "value": "0",
+                                        "original_string": "NON_EQUIP"
+                                      }
+                                    },
+                                    "tags": {}
+                                  }
+                                ]
+                              ],
+                              "size": {
+                                "array_size_tag": "Fixed",
+                                "size": "19"
+                              }
+                            }
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "first_bag_display_id",
+                          "value": {
+                            "test_value_tag": "Integer",
+                            "content": {
+                              "value": "0",
+                              "original_string": "0"
+                            }
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "first_bag_inventory_id",
+                          "value": {
+                            "test_value_tag": "Integer",
+                            "content": {
+                              "value": "0",
+                              "original_string": "0"
+                            }
+                          },
+                          "tags": {}
+                        }
+                      ]
+                    ],
+                    "size": {
+                      "array_size_tag": "Variable",
+                      "size": "amount_of_characters"
+                    }
+                  }
+                },
+                "tags": {}
+              }
+            ],
+            "raw_bytes": [
+              3,
+              56,
+              59,
+              0,
+              5,
+              7,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              65,
+              97,
+              115,
+              0,
+              1,
+              4,
+              1,
+              1,
+              10,
+              10,
+              2,
+              3,
+              61,
+              22,
+              0,
+              0,
+              0,
+              195,
+              1,
+              0,
+              0,
+              0,
+              196,
+              125,
+              70,
+              102,
+              76,
+              124,
+              70,
+              228,
+              227,
+              138,
+              66,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              178,
+              38,
+              0,
+              0,
+              4,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              185,
+              38,
+              0,
+              0,
+              7,
+              187,
+              38,
+              0,
+              0,
+              8,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              114,
+              65,
+              0,
+              0,
+              25,
+              0,
+              0,
+              0,
+              0,
+              0,
+              30,
+              25,
+              0,
+              0,
+              18,
+              9,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              65,
+              115,
+              100,
+              102,
+              102,
+              0,
+              1,
+              1,
+              1,
+              1,
+              3,
+              3,
+              3,
+              0,
+              1,
+              239,
+              5,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              236,
+              214,
+              10,
+              198,
+              57,
+              4,
+              41,
+              68,
+              121,
+              41,
+              200,
+              66,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              163,
+              38,
+              0,
+              0,
+              4,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              164,
+              38,
+              0,
+              0,
+              7,
+              157,
+              39,
+              0,
+              0,
+              8,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              6,
+              6,
+              0,
+              0,
+              21,
+              42,
+              73,
+              0,
+              0,
+              14,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              30,
+              25,
+              0,
+              0,
+              18,
+              10,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              65,
+              115,
+              103,
+              104,
+              0,
+              4,
+              3,
+              0,
+              4,
+              5,
+              1,
+              5,
+              5,
+              1,
+              141,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              51,
+              35,
+              33,
+              70,
+              23,
+              65,
+              79,
+              68,
+              205,
+              204,
+              165,
+              68,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              248,
+              38,
+              0,
+              0,
+              4,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              247,
+              38,
+              0,
+              0,
+              7,
+              249,
+              38,
+              0,
+              0,
+              8,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              42,
+              25,
+              0,
+              0,
+              13,
+              0,
+              0,
+              0,
+              0,
+              0,
+              170,
+              31,
+              0,
+              0,
+              15,
+              0,
+              0,
+              0,
+              0,
+              0,
+              80,
+              83,
+              0,
+              0,
+              18,
+              11,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              72,
+              117,
+              109,
+              119,
+              97,
+              114,
+              114,
+              0,
+              1,
+              1,
+              1,
+              6,
+              1,
+              7,
+              7,
+              5,
+              1,
+              12,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              236,
+              37,
+              11,
+              198,
+              86,
+              78,
+              244,
+              194,
+              8,
+              44,
+              164,
+              66,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              163,
+              38,
+              0,
+              0,
+              4,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              164,
+              38,
+              0,
+              0,
+              7,
+              157,
+              39,
+              0,
+              0,
+              8,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              6,
+              6,
+              0,
+              0,
+              21,
+              42,
+              73,
+              0,
+              0,
+              14,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              12,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              72,
+              117,
+              109,
+              109,
+              97,
+              103,
+              101,
+              0,
+              1,
+              8,
+              1,
+              9,
+              1,
+              13,
+              0,
+              5,
+              1,
+              12,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              82,
+              218,
+              10,
+              198,
+              39,
+              113,
+              255,
+              194,
+              151,
+              63,
+              163,
+              66,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              115,
+              8,
+              0,
+              0,
+              4,
+              103,
+              49,
+              0,
+              0,
+              20,
+              0,
+              0,
+              0,
+              0,
+              0,
+              196,
+              38,
+              0,
+              0,
+              7,
+              201,
+              38,
+              0,
+              0,
+              8,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              216,
+              1,
+              0,
+              0,
+              17,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "tags": {
+              "version": {
+                "version_type_tag": "world",
+                "version_type": {
+                  "world_version_tag": "specific",
+                  "versions": [
+                    {
+                      "major": 1,
+                      "minor": 12,
+                      "patch": null,
+                      "build": null
+                    }
+                  ]
+                }
+              }
+            },
+            "file_info": {
+              "file_name": "wow_message_parser/wowm/world/character_screen/smsg_char_enum.wowm",
+              "start_position": 62,
+              "end_position": 917
             }
           }
         ],

@@ -114,6 +114,8 @@ async fn handle(mut stream: TcpStream, users: Arc<Mutex<HashMap<String, SrpServe
                         pet_level: Level::zero(),
                         pet_family: CreatureFamily::None,
                         equipment: [Default::default(); 19],
+                        first_bag_display_id: 0,
+                        first_bag_inventory_id: 0,
                     }],
                 }
                 .tokio_write_encrypted_server(&mut stream, encryption.encrypter())

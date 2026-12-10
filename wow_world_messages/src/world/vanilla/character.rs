@@ -31,8 +31,8 @@ use crate::vanilla::{
 ///     Level32 pet_level;
 ///     (u32)CreatureFamily pet_family;
 ///     CharacterGear[19] equipment;
-///     u32 first_bag_display_id = 0;
-///     u8 first_bag_inventory_id = 0;
+///     u32 first_bag_display_id;
+///     u8 first_bag_inventory_id;
 /// }
 /// ```
 #[derive(Debug, Clone, PartialEq, PartialOrd, Default)]
@@ -58,31 +58,8 @@ pub struct Character {
     pub pet_level: Level,
     pub pet_family: CreatureFamily,
     pub equipment: [CharacterGear; 19],
-}
-
-impl Character {
-    /// The field `first_bag_display_id` is constantly specified to be:
-    ///
-    /// | Format | Value |
-    /// | ------ | ----- |
-    /// | Decimal | `0` |
-    /// | Hex | `0x00` |
-    /// | Original | `0` |
-    ///
-    /// **This field is not in the Rust struct, but is written as this constant value.**
-    pub const FIRST_BAG_DISPLAY_ID_VALUE: u32 = 0x00;
-
-    /// The field `first_bag_inventory_id` is constantly specified to be:
-    ///
-    /// | Format | Value |
-    /// | ------ | ----- |
-    /// | Decimal | `0` |
-    /// | Hex | `0x00` |
-    /// | Original | `0` |
-    ///
-    /// **This field is not in the Rust struct, but is written as this constant value.**
-    pub const FIRST_BAG_INVENTORY_ID_VALUE: u8 = 0x00;
-
+    pub first_bag_display_id: u32,
+    pub first_bag_inventory_id: u8,
 }
 
 impl Character {
@@ -157,10 +134,10 @@ impl Character {
         }
 
         // first_bag_display_id: u32
-        w.write_all(&Self::FIRST_BAG_DISPLAY_ID_VALUE.to_le_bytes())?;
+        w.write_all(&self.first_bag_display_id.to_le_bytes())?;
 
         // first_bag_inventory_id: u8
-        w.write_all(&Self::FIRST_BAG_INVENTORY_ID_VALUE.to_le_bytes())?;
+        w.write_all(&self.first_bag_inventory_id.to_le_bytes())?;
 
         Ok(())
     }
@@ -241,12 +218,10 @@ impl Character {
         };
 
         // first_bag_display_id: u32
-        let _first_bag_display_id = crate::util::read_u32_le(&mut r)?;
-        // first_bag_display_id is expected to always be 0 (0)
+        let first_bag_display_id = crate::util::read_u32_le(&mut r)?;
 
         // first_bag_inventory_id: u8
-        let _first_bag_inventory_id = crate::util::read_u8_le(&mut r)?;
-        // first_bag_inventory_id is expected to always be 0 (0)
+        let first_bag_inventory_id = crate::util::read_u8_le(&mut r)?;
 
         Ok(Self {
             guid,
@@ -270,6 +245,8 @@ impl Character {
             pet_level,
             pet_family,
             equipment,
+            first_bag_display_id,
+            first_bag_inventory_id,
         })
     }
 

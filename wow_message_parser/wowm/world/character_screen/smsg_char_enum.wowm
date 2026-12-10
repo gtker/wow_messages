@@ -36,8 +36,8 @@ struct Character {
     Level32 pet_level;
     (u32)CreatureFamily pet_family;
     CharacterGear[19] equipment;
-    u32 first_bag_display_id = 0;
-    u8 first_bag_inventory_id = 0;
+    u32 first_bag_display_id;
+    u8 first_bag_inventory_id;
 }
 
 /// Response to [CMSG_CHAR_ENUM].
@@ -57,4 +57,860 @@ test SMSG_CHAR_ENUM {
     0x00, 0x03, /* size */
     0x3B, 0x00, /* opcode */
     0x00, /* amount_of_characters */
+]
+
+test SMSG_CHAR_ENUM {
+    amount_of_characters = 0;
+    characters = [
+        {
+            guid = 7;
+            name = "Aas";
+            race = HUMAN;
+            class = ROGUE;
+            gender = FEMALE;
+            skin = 1;
+            face = 10;
+            hair_style = 10;
+            hair_color = 2;
+            facial_hair = 3;
+            level = 61;
+            area = PROGRAMMER_ISLE;
+            map = DEVELOPMENT_LAND;
+            position = {
+                x = 16241.0;
+                y = 16147.1;
+                z = 69.4451;
+            };
+            guild_id = 0;
+            flags = NONE;
+            first_login = FALSE;
+            pet_display_id = 0;
+            pet_level = 0;
+            pet_family = NONE;
+            equipment = [
+                {
+                    equipment_display_id = 0;
+                    inventory_type = NON_EQUIP;
+                },
+                {
+                    equipment_display_id = 0;
+                    inventory_type = NON_EQUIP;
+                },
+                {
+                    equipment_display_id = 0;
+                    inventory_type = NON_EQUIP;
+                },
+                {
+                    equipment_display_id = 9906;
+                    inventory_type = BODY;
+                },
+                {
+                    equipment_display_id = 0;
+                    inventory_type = NON_EQUIP;
+                },
+                {
+                    equipment_display_id = 0;
+                    inventory_type = NON_EQUIP;
+                },
+                {
+                    equipment_display_id = 9913;
+                    inventory_type = LEGS;
+                },
+                {
+                    equipment_display_id = 9915;
+                    inventory_type = FEET;
+                },
+                {
+                    equipment_display_id = 0;
+                    inventory_type = NON_EQUIP;
+                },
+                {
+                    equipment_display_id = 0;
+                    inventory_type = NON_EQUIP;
+                },
+                {
+                    equipment_display_id = 0;
+                    inventory_type = NON_EQUIP;
+                },
+                {
+                    equipment_display_id = 0;
+                    inventory_type = NON_EQUIP;
+                },
+                {
+                    equipment_display_id = 0;
+                    inventory_type = NON_EQUIP;
+                },
+                {
+                    equipment_display_id = 0;
+                    inventory_type = NON_EQUIP;
+                },
+                {
+                    equipment_display_id = 0;
+                    inventory_type = NON_EQUIP;
+                },
+                {
+                    equipment_display_id = 0;
+                    inventory_type = NON_EQUIP;
+                },
+                {
+                    equipment_display_id = 0;
+                    inventory_type = NON_EQUIP;
+                },
+                {
+                    equipment_display_id = 16754;
+                    inventory_type = THROWN;
+                },
+                {
+                    equipment_display_id = 0;
+                    inventory_type = NON_EQUIP;
+                },
+            ];
+            first_bag_display_id = 6430;
+            first_bag_inventory_id = 18;
+        },
+        {
+            guid = 9;
+            name = "Asdff";
+            race = HUMAN;
+            class = WARRIOR;
+            gender = FEMALE;
+            skin = 1;
+            face = 3;
+            hair_style = 3;
+            hair_color = 3;
+            facial_hair = 0;
+            level = 1;
+            area = STORMWIND_CITY;
+            map = EASTERN_KINGDOMS;
+            position = {
+                x = -8885.73;
+                y = 676.066;
+                z = 100.081;
+            };
+            guild_id = 0;
+            flags = NONE;
+            first_login = FALSE;
+            pet_display_id = 0;
+            pet_level = 0;
+            pet_family = NONE;
+            equipment = [
+                {
+                    equipment_display_id = 0;
+                    inventory_type = NON_EQUIP;
+                },
+                {
+                    equipment_display_id = 0;
+                    inventory_type = NON_EQUIP;
+                },
+                {
+                    equipment_display_id = 0;
+                    inventory_type = NON_EQUIP;
+                },
+                {
+                    equipment_display_id = 9891;
+                    inventory_type = BODY;
+                },
+                {
+                    equipment_display_id = 0;
+                    inventory_type = NON_EQUIP;
+                },
+                {
+                    equipment_display_id = 0;
+                    inventory_type = NON_EQUIP;
+                },
+                {
+                    equipment_display_id = 9892;
+                    inventory_type = LEGS;
+                },
+                {
+                    equipment_display_id = 10141;
+                    inventory_type = FEET;
+                },
+                {
+                    equipment_display_id = 0;
+                    inventory_type = NON_EQUIP;
+                },
+                {
+                    equipment_display_id = 0;
+                    inventory_type = NON_EQUIP;
+                },
+                {
+                    equipment_display_id = 0;
+                    inventory_type = NON_EQUIP;
+                },
+                {
+                    equipment_display_id = 0;
+                    inventory_type = NON_EQUIP;
+                },
+                {
+                    equipment_display_id = 0;
+                    inventory_type = NON_EQUIP;
+                },
+                {
+                    equipment_display_id = 0;
+                    inventory_type = NON_EQUIP;
+                },
+                {
+                    equipment_display_id = 0;
+                    inventory_type = NON_EQUIP;
+                },
+                {
+                    equipment_display_id = 1542;
+                    inventory_type = WEAPON_MAIN_HAND;
+                },
+                {
+                    equipment_display_id = 18730;
+                    inventory_type = SHIELD;
+                },
+                {
+                    equipment_display_id = 0;
+                    inventory_type = NON_EQUIP;
+                },
+                {
+                    equipment_display_id = 0;
+                    inventory_type = NON_EQUIP;
+                },
+            ];
+            first_bag_display_id = 6430;
+            first_bag_inventory_id = 18;
+        },
+        {
+            guid = 10;
+            name = "Asgh";
+            race = NIGHT_ELF;
+            class = HUNTER;
+            gender = MALE;
+            skin = 4;
+            face = 5;
+            hair_style = 1;
+            hair_color = 5;
+            facial_hair = 5;
+            level = 1;
+            area = TELDRASSIL;
+            map = KALIMDOR;
+            position = {
+                x = 10312.8;
+                y = 829.017;
+                z = 1326.4;
+            };
+            guild_id = 0;
+            flags = NONE;
+            first_login = FALSE;
+            pet_display_id = 0;
+            pet_level = 0;
+            pet_family = NONE;
+            equipment = [
+                {
+                    equipment_display_id = 0;
+                    inventory_type = NON_EQUIP;
+                },
+                {
+                    equipment_display_id = 0;
+                    inventory_type = NON_EQUIP;
+                },
+                {
+                    equipment_display_id = 0;
+                    inventory_type = NON_EQUIP;
+                },
+                {
+                    equipment_display_id = 9976;
+                    inventory_type = BODY;
+                },
+                {
+                    equipment_display_id = 0;
+                    inventory_type = NON_EQUIP;
+                },
+                {
+                    equipment_display_id = 0;
+                    inventory_type = NON_EQUIP;
+                },
+                {
+                    equipment_display_id = 9975;
+                    inventory_type = LEGS;
+                },
+                {
+                    equipment_display_id = 9977;
+                    inventory_type = FEET;
+                },
+                {
+                    equipment_display_id = 0;
+                    inventory_type = NON_EQUIP;
+                },
+                {
+                    equipment_display_id = 0;
+                    inventory_type = NON_EQUIP;
+                },
+                {
+                    equipment_display_id = 0;
+                    inventory_type = NON_EQUIP;
+                },
+                {
+                    equipment_display_id = 0;
+                    inventory_type = NON_EQUIP;
+                },
+                {
+                    equipment_display_id = 0;
+                    inventory_type = NON_EQUIP;
+                },
+                {
+                    equipment_display_id = 0;
+                    inventory_type = NON_EQUIP;
+                },
+                {
+                    equipment_display_id = 0;
+                    inventory_type = NON_EQUIP;
+                },
+                {
+                    equipment_display_id = 6442;
+                    inventory_type = WEAPON;
+                },
+                {
+                    equipment_display_id = 0;
+                    inventory_type = NON_EQUIP;
+                },
+                {
+                    equipment_display_id = 8106;
+                    inventory_type = RANGED;
+                },
+                {
+                    equipment_display_id = 0;
+                    inventory_type = NON_EQUIP;
+                },
+            ];
+            first_bag_display_id = 21328;
+            first_bag_inventory_id = 18;
+        },
+        {
+            guid = 11;
+            name = "Humwarr";
+            race = HUMAN;
+            class = WARRIOR;
+            gender = FEMALE;
+            skin = 6;
+            face = 1;
+            hair_style = 7;
+            hair_color = 7;
+            facial_hair = 5;
+            level = 1;
+            area = ELWYNN_FOREST;
+            map = EASTERN_KINGDOMS;
+            position = {
+                x = -8905.48;
+                y = -122.153;
+                z = 82.086;
+            };
+            guild_id = 0;
+            flags = NONE;
+            first_login = FALSE;
+            pet_display_id = 0;
+            pet_level = 0;
+            pet_family = NONE;
+            equipment = [
+                {
+                    equipment_display_id = 0;
+                    inventory_type = NON_EQUIP;
+                },
+                {
+                    equipment_display_id = 0;
+                    inventory_type = NON_EQUIP;
+                },
+                {
+                    equipment_display_id = 0;
+                    inventory_type = NON_EQUIP;
+                },
+                {
+                    equipment_display_id = 9891;
+                    inventory_type = BODY;
+                },
+                {
+                    equipment_display_id = 0;
+                    inventory_type = NON_EQUIP;
+                },
+                {
+                    equipment_display_id = 0;
+                    inventory_type = NON_EQUIP;
+                },
+                {
+                    equipment_display_id = 9892;
+                    inventory_type = LEGS;
+                },
+                {
+                    equipment_display_id = 10141;
+                    inventory_type = FEET;
+                },
+                {
+                    equipment_display_id = 0;
+                    inventory_type = NON_EQUIP;
+                },
+                {
+                    equipment_display_id = 0;
+                    inventory_type = NON_EQUIP;
+                },
+                {
+                    equipment_display_id = 0;
+                    inventory_type = NON_EQUIP;
+                },
+                {
+                    equipment_display_id = 0;
+                    inventory_type = NON_EQUIP;
+                },
+                {
+                    equipment_display_id = 0;
+                    inventory_type = NON_EQUIP;
+                },
+                {
+                    equipment_display_id = 0;
+                    inventory_type = NON_EQUIP;
+                },
+                {
+                    equipment_display_id = 0;
+                    inventory_type = NON_EQUIP;
+                },
+                {
+                    equipment_display_id = 1542;
+                    inventory_type = WEAPON_MAIN_HAND;
+                },
+                {
+                    equipment_display_id = 18730;
+                    inventory_type = SHIELD;
+                },
+                {
+                    equipment_display_id = 0;
+                    inventory_type = NON_EQUIP;
+                },
+                {
+                    equipment_display_id = 0;
+                    inventory_type = NON_EQUIP;
+                },
+            ];
+            first_bag_display_id = 0;
+            first_bag_inventory_id = 0;
+        },
+        {
+            guid = 12;
+            name = "Hummage";
+            race = HUMAN;
+            class = MAGE;
+            gender = FEMALE;
+            skin = 9;
+            face = 1;
+            hair_style = 13;
+            hair_color = 0;
+            facial_hair = 5;
+            level = 1;
+            area = ELWYNN_FOREST;
+            map = EASTERN_KINGDOMS;
+            position = {
+                x = -8886.58;
+                y = -127.721;
+                z = 81.6242;
+            };
+            guild_id = 0;
+            flags = NONE;
+            first_login = FALSE;
+            pet_display_id = 0;
+            pet_level = 0;
+            pet_family = NONE;
+            equipment = [
+                {
+                    equipment_display_id = 0;
+                    inventory_type = NON_EQUIP;
+                },
+                {
+                    equipment_display_id = 0;
+                    inventory_type = NON_EQUIP;
+                },
+                {
+                    equipment_display_id = 0;
+                    inventory_type = NON_EQUIP;
+                },
+                {
+                    equipment_display_id = 2163;
+                    inventory_type = BODY;
+                },
+                {
+                    equipment_display_id = 12647;
+                    inventory_type = ROBE;
+                },
+                {
+                    equipment_display_id = 0;
+                    inventory_type = NON_EQUIP;
+                },
+                {
+                    equipment_display_id = 9924;
+                    inventory_type = LEGS;
+                },
+                {
+                    equipment_display_id = 9929;
+                    inventory_type = FEET;
+                },
+                {
+                    equipment_display_id = 0;
+                    inventory_type = NON_EQUIP;
+                },
+                {
+                    equipment_display_id = 0;
+                    inventory_type = NON_EQUIP;
+                },
+                {
+                    equipment_display_id = 0;
+                    inventory_type = NON_EQUIP;
+                },
+                {
+                    equipment_display_id = 0;
+                    inventory_type = NON_EQUIP;
+                },
+                {
+                    equipment_display_id = 0;
+                    inventory_type = NON_EQUIP;
+                },
+                {
+                    equipment_display_id = 0;
+                    inventory_type = NON_EQUIP;
+                },
+                {
+                    equipment_display_id = 0;
+                    inventory_type = NON_EQUIP;
+                },
+                {
+                    equipment_display_id = 472;
+                    inventory_type = TWO_HANDED_WEAPON;
+                },
+                {
+                    equipment_display_id = 0;
+                    inventory_type = NON_EQUIP;
+                },
+                {
+                    equipment_display_id = 0;
+                    inventory_type = NON_EQUIP;
+                },
+                {
+                    equipment_display_id = 0;
+                    inventory_type = NON_EQUIP;
+                },
+            ];
+            first_bag_display_id = 0;
+            first_bag_inventory_id = 0;
+        },
+    ];
+} [
+    3, 56, /* size */
+    59, 0, /* opcode (59) */
+    5, /* amount_of_characters: u8 */
+    7, 0, 0, 0, 0, 0, 0, 0, /* [0].Character.guid: Guid */
+    65, 97, 115, 0, /* [0].Character.name: CString */
+    1, /* [0].Character.race: Race HUMAN (1) */
+    4, /* [0].Character.class: Class ROGUE (4) */
+    1, /* [0].Character.gender: Gender FEMALE (1) */
+    1, /* [0].Character.skin: u8 */
+    10, /* [0].Character.face: u8 */
+    10, /* [0].Character.hair_style: u8 */
+    2, /* [0].Character.hair_color: u8 */
+    3, /* [0].Character.facial_hair: u8 */
+    61, /* [0].Character.level: Level */
+    22, 0, 0, 0, /* [0].Character.area: Area PROGRAMMER_ISLE (22) */
+    195, 1, 0, 0, /* [0].Character.map: Map DEVELOPMENT_LAND (451) */
+    0, 196, 125, 70, /* Vector3d.x: f32 */
+    102, 76, 124, 70, /* Vector3d.y: f32 */
+    228, 227, 138, 66, /* Vector3d.z: f32 */
+    0, 0, 0, 0, /* [0].Character.guild_id: u32 */
+    0, 0, 0, 0, /* [0].Character.flags: CharacterFlags  NONE (0) */
+    0, /* [0].Character.first_login: Bool */
+    0, 0, 0, 0, /* [0].Character.pet_display_id: u32 */
+    0, 0, 0, 0, /* [0].Character.pet_level: Level32 */
+    0, 0, 0, 0, /* [0].Character.pet_family: CreatureFamily NONE (0) */
+    0, 0, 0, 0, /* [0].Character[0].CharacterGear.equipment_display_id: u32 */
+    0, /* [0].Character[0].CharacterGear.inventory_type: InventoryType NON_EQUIP (0) */
+    0, 0, 0, 0, /* [0].Character[1].CharacterGear.equipment_display_id: u32 */
+    0, /* [0].Character[1].CharacterGear.inventory_type: InventoryType NON_EQUIP (0) */
+    0, 0, 0, 0, /* [0].Character[2].CharacterGear.equipment_display_id: u32 */
+    0, /* [0].Character[2].CharacterGear.inventory_type: InventoryType NON_EQUIP (0) */
+    178, 38, 0, 0, /* [0].Character[3].CharacterGear.equipment_display_id: u32 */
+    4, /* [0].Character[3].CharacterGear.inventory_type: InventoryType BODY (4) */
+    0, 0, 0, 0, /* [0].Character[4].CharacterGear.equipment_display_id: u32 */
+    0, /* [0].Character[4].CharacterGear.inventory_type: InventoryType NON_EQUIP (0) */
+    0, 0, 0, 0, /* [0].Character[5].CharacterGear.equipment_display_id: u32 */
+    0, /* [0].Character[5].CharacterGear.inventory_type: InventoryType NON_EQUIP (0) */
+    185, 38, 0, 0, /* [0].Character[6].CharacterGear.equipment_display_id: u32 */
+    7, /* [0].Character[6].CharacterGear.inventory_type: InventoryType LEGS (7) */
+    187, 38, 0, 0, /* [0].Character[7].CharacterGear.equipment_display_id: u32 */
+    8, /* [0].Character[7].CharacterGear.inventory_type: InventoryType FEET (8) */
+    0, 0, 0, 0, /* [0].Character[8].CharacterGear.equipment_display_id: u32 */
+    0, /* [0].Character[8].CharacterGear.inventory_type: InventoryType NON_EQUIP (0) */
+    0, 0, 0, 0, /* [0].Character[9].CharacterGear.equipment_display_id: u32 */
+    0, /* [0].Character[9].CharacterGear.inventory_type: InventoryType NON_EQUIP (0) */
+    0, 0, 0, 0, /* [0].Character[10].CharacterGear.equipment_display_id: u32 */
+    0, /* [0].Character[10].CharacterGear.inventory_type: InventoryType NON_EQUIP (0) */
+    0, 0, 0, 0, /* [0].Character[11].CharacterGear.equipment_display_id: u32 */
+    0, /* [0].Character[11].CharacterGear.inventory_type: InventoryType NON_EQUIP (0) */
+    0, 0, 0, 0, /* [0].Character[12].CharacterGear.equipment_display_id: u32 */
+    0, /* [0].Character[12].CharacterGear.inventory_type: InventoryType NON_EQUIP (0) */
+    0, 0, 0, 0, /* [0].Character[13].CharacterGear.equipment_display_id: u32 */
+    0, /* [0].Character[13].CharacterGear.inventory_type: InventoryType NON_EQUIP (0) */
+    0, 0, 0, 0, /* [0].Character[14].CharacterGear.equipment_display_id: u32 */
+    0, /* [0].Character[14].CharacterGear.inventory_type: InventoryType NON_EQUIP (0) */
+    0, 0, 0, 0, /* [0].Character[15].CharacterGear.equipment_display_id: u32 */
+    0, /* [0].Character[15].CharacterGear.inventory_type: InventoryType NON_EQUIP (0) */
+    0, 0, 0, 0, /* [0].Character[16].CharacterGear.equipment_display_id: u32 */
+    0, /* [0].Character[16].CharacterGear.inventory_type: InventoryType NON_EQUIP (0) */
+    114, 65, 0, 0, /* [0].Character[17].CharacterGear.equipment_display_id: u32 */
+    25, /* [0].Character[17].CharacterGear.inventory_type: InventoryType THROWN (25) */
+    0, 0, 0, 0, /* [0].Character[18].CharacterGear.equipment_display_id: u32 */
+    0, /* [0].Character[18].CharacterGear.inventory_type: InventoryType NON_EQUIP (0) */
+    /* [0].Character.equipment: CharacterGear[19] */
+    30, 25, 0, 0, /* [0].Character.first_bag_display_id: u32 */
+    18, /* [0].Character.first_bag_inventory_id: u8 */
+    9, 0, 0, 0, 0, 0, 0, 0, /* [1].Character.guid: Guid */
+    65, 115, 100, 102, 102, 0, /* [1].Character.name: CString */
+    1, /* [1].Character.race: Race HUMAN (1) */
+    1, /* [1].Character.class: Class WARRIOR (1) */
+    1, /* [1].Character.gender: Gender FEMALE (1) */
+    1, /* [1].Character.skin: u8 */
+    3, /* [1].Character.face: u8 */
+    3, /* [1].Character.hair_style: u8 */
+    3, /* [1].Character.hair_color: u8 */
+    0, /* [1].Character.facial_hair: u8 */
+    1, /* [1].Character.level: Level */
+    239, 5, 0, 0, /* [1].Character.area: Area STORMWIND_CITY (1519) */
+    0, 0, 0, 0, /* [1].Character.map: Map EASTERN_KINGDOMS (0) */
+    236, 214, 10, 198, /* Vector3d.x: f32 */
+    57, 4, 41, 68, /* Vector3d.y: f32 */
+    121, 41, 200, 66, /* Vector3d.z: f32 */
+    0, 0, 0, 0, /* [1].Character.guild_id: u32 */
+    0, 0, 0, 0, /* [1].Character.flags: CharacterFlags  NONE (0) */
+    0, /* [1].Character.first_login: Bool */
+    0, 0, 0, 0, /* [1].Character.pet_display_id: u32 */
+    0, 0, 0, 0, /* [1].Character.pet_level: Level32 */
+    0, 0, 0, 0, /* [1].Character.pet_family: CreatureFamily NONE (0) */
+    0, 0, 0, 0, /* [1].Character[0].CharacterGear.equipment_display_id: u32 */
+    0, /* [1].Character[0].CharacterGear.inventory_type: InventoryType NON_EQUIP (0) */
+    0, 0, 0, 0, /* [1].Character[1].CharacterGear.equipment_display_id: u32 */
+    0, /* [1].Character[1].CharacterGear.inventory_type: InventoryType NON_EQUIP (0) */
+    0, 0, 0, 0, /* [1].Character[2].CharacterGear.equipment_display_id: u32 */
+    0, /* [1].Character[2].CharacterGear.inventory_type: InventoryType NON_EQUIP (0) */
+    163, 38, 0, 0, /* [1].Character[3].CharacterGear.equipment_display_id: u32 */
+    4, /* [1].Character[3].CharacterGear.inventory_type: InventoryType BODY (4) */
+    0, 0, 0, 0, /* [1].Character[4].CharacterGear.equipment_display_id: u32 */
+    0, /* [1].Character[4].CharacterGear.inventory_type: InventoryType NON_EQUIP (0) */
+    0, 0, 0, 0, /* [1].Character[5].CharacterGear.equipment_display_id: u32 */
+    0, /* [1].Character[5].CharacterGear.inventory_type: InventoryType NON_EQUIP (0) */
+    164, 38, 0, 0, /* [1].Character[6].CharacterGear.equipment_display_id: u32 */
+    7, /* [1].Character[6].CharacterGear.inventory_type: InventoryType LEGS (7) */
+    157, 39, 0, 0, /* [1].Character[7].CharacterGear.equipment_display_id: u32 */
+    8, /* [1].Character[7].CharacterGear.inventory_type: InventoryType FEET (8) */
+    0, 0, 0, 0, /* [1].Character[8].CharacterGear.equipment_display_id: u32 */
+    0, /* [1].Character[8].CharacterGear.inventory_type: InventoryType NON_EQUIP (0) */
+    0, 0, 0, 0, /* [1].Character[9].CharacterGear.equipment_display_id: u32 */
+    0, /* [1].Character[9].CharacterGear.inventory_type: InventoryType NON_EQUIP (0) */
+    0, 0, 0, 0, /* [1].Character[10].CharacterGear.equipment_display_id: u32 */
+    0, /* [1].Character[10].CharacterGear.inventory_type: InventoryType NON_EQUIP (0) */
+    0, 0, 0, 0, /* [1].Character[11].CharacterGear.equipment_display_id: u32 */
+    0, /* [1].Character[11].CharacterGear.inventory_type: InventoryType NON_EQUIP (0) */
+    0, 0, 0, 0, /* [1].Character[12].CharacterGear.equipment_display_id: u32 */
+    0, /* [1].Character[12].CharacterGear.inventory_type: InventoryType NON_EQUIP (0) */
+    0, 0, 0, 0, /* [1].Character[13].CharacterGear.equipment_display_id: u32 */
+    0, /* [1].Character[13].CharacterGear.inventory_type: InventoryType NON_EQUIP (0) */
+    0, 0, 0, 0, /* [1].Character[14].CharacterGear.equipment_display_id: u32 */
+    0, /* [1].Character[14].CharacterGear.inventory_type: InventoryType NON_EQUIP (0) */
+    6, 6, 0, 0, /* [1].Character[15].CharacterGear.equipment_display_id: u32 */
+    21, /* [1].Character[15].CharacterGear.inventory_type: InventoryType WEAPON_MAIN_HAND (21) */
+    42, 73, 0, 0, /* [1].Character[16].CharacterGear.equipment_display_id: u32 */
+    14, /* [1].Character[16].CharacterGear.inventory_type: InventoryType SHIELD (14) */
+    0, 0, 0, 0, /* [1].Character[17].CharacterGear.equipment_display_id: u32 */
+    0, /* [1].Character[17].CharacterGear.inventory_type: InventoryType NON_EQUIP (0) */
+    0, 0, 0, 0, /* [1].Character[18].CharacterGear.equipment_display_id: u32 */
+    0, /* [1].Character[18].CharacterGear.inventory_type: InventoryType NON_EQUIP (0) */
+    /* [1].Character.equipment: CharacterGear[19] */
+    30, 25, 0, 0, /* [1].Character.first_bag_display_id: u32 */
+    18, /* [1].Character.first_bag_inventory_id: u8 */
+    10, 0, 0, 0, 0, 0, 0, 0, /* [2].Character.guid: Guid */
+    65, 115, 103, 104, 0, /* [2].Character.name: CString */
+    4, /* [2].Character.race: Race NIGHT_ELF (4) */
+    3, /* [2].Character.class: Class HUNTER (3) */
+    0, /* [2].Character.gender: Gender MALE (0) */
+    4, /* [2].Character.skin: u8 */
+    5, /* [2].Character.face: u8 */
+    1, /* [2].Character.hair_style: u8 */
+    5, /* [2].Character.hair_color: u8 */
+    5, /* [2].Character.facial_hair: u8 */
+    1, /* [2].Character.level: Level */
+    141, 0, 0, 0, /* [2].Character.area: Area TELDRASSIL (141) */
+    1, 0, 0, 0, /* [2].Character.map: Map KALIMDOR (1) */
+    51, 35, 33, 70, /* Vector3d.x: f32 */
+    23, 65, 79, 68, /* Vector3d.y: f32 */
+    205, 204, 165, 68, /* Vector3d.z: f32 */
+    0, 0, 0, 0, /* [2].Character.guild_id: u32 */
+    0, 0, 0, 0, /* [2].Character.flags: CharacterFlags  NONE (0) */
+    0, /* [2].Character.first_login: Bool */
+    0, 0, 0, 0, /* [2].Character.pet_display_id: u32 */
+    0, 0, 0, 0, /* [2].Character.pet_level: Level32 */
+    0, 0, 0, 0, /* [2].Character.pet_family: CreatureFamily NONE (0) */
+    0, 0, 0, 0, /* [2].Character[0].CharacterGear.equipment_display_id: u32 */
+    0, /* [2].Character[0].CharacterGear.inventory_type: InventoryType NON_EQUIP (0) */
+    0, 0, 0, 0, /* [2].Character[1].CharacterGear.equipment_display_id: u32 */
+    0, /* [2].Character[1].CharacterGear.inventory_type: InventoryType NON_EQUIP (0) */
+    0, 0, 0, 0, /* [2].Character[2].CharacterGear.equipment_display_id: u32 */
+    0, /* [2].Character[2].CharacterGear.inventory_type: InventoryType NON_EQUIP (0) */
+    248, 38, 0, 0, /* [2].Character[3].CharacterGear.equipment_display_id: u32 */
+    4, /* [2].Character[3].CharacterGear.inventory_type: InventoryType BODY (4) */
+    0, 0, 0, 0, /* [2].Character[4].CharacterGear.equipment_display_id: u32 */
+    0, /* [2].Character[4].CharacterGear.inventory_type: InventoryType NON_EQUIP (0) */
+    0, 0, 0, 0, /* [2].Character[5].CharacterGear.equipment_display_id: u32 */
+    0, /* [2].Character[5].CharacterGear.inventory_type: InventoryType NON_EQUIP (0) */
+    247, 38, 0, 0, /* [2].Character[6].CharacterGear.equipment_display_id: u32 */
+    7, /* [2].Character[6].CharacterGear.inventory_type: InventoryType LEGS (7) */
+    249, 38, 0, 0, /* [2].Character[7].CharacterGear.equipment_display_id: u32 */
+    8, /* [2].Character[7].CharacterGear.inventory_type: InventoryType FEET (8) */
+    0, 0, 0, 0, /* [2].Character[8].CharacterGear.equipment_display_id: u32 */
+    0, /* [2].Character[8].CharacterGear.inventory_type: InventoryType NON_EQUIP (0) */
+    0, 0, 0, 0, /* [2].Character[9].CharacterGear.equipment_display_id: u32 */
+    0, /* [2].Character[9].CharacterGear.inventory_type: InventoryType NON_EQUIP (0) */
+    0, 0, 0, 0, /* [2].Character[10].CharacterGear.equipment_display_id: u32 */
+    0, /* [2].Character[10].CharacterGear.inventory_type: InventoryType NON_EQUIP (0) */
+    0, 0, 0, 0, /* [2].Character[11].CharacterGear.equipment_display_id: u32 */
+    0, /* [2].Character[11].CharacterGear.inventory_type: InventoryType NON_EQUIP (0) */
+    0, 0, 0, 0, /* [2].Character[12].CharacterGear.equipment_display_id: u32 */
+    0, /* [2].Character[12].CharacterGear.inventory_type: InventoryType NON_EQUIP (0) */
+    0, 0, 0, 0, /* [2].Character[13].CharacterGear.equipment_display_id: u32 */
+    0, /* [2].Character[13].CharacterGear.inventory_type: InventoryType NON_EQUIP (0) */
+    0, 0, 0, 0, /* [2].Character[14].CharacterGear.equipment_display_id: u32 */
+    0, /* [2].Character[14].CharacterGear.inventory_type: InventoryType NON_EQUIP (0) */
+    42, 25, 0, 0, /* [2].Character[15].CharacterGear.equipment_display_id: u32 */
+    13, /* [2].Character[15].CharacterGear.inventory_type: InventoryType WEAPON (13) */
+    0, 0, 0, 0, /* [2].Character[16].CharacterGear.equipment_display_id: u32 */
+    0, /* [2].Character[16].CharacterGear.inventory_type: InventoryType NON_EQUIP (0) */
+    170, 31, 0, 0, /* [2].Character[17].CharacterGear.equipment_display_id: u32 */
+    15, /* [2].Character[17].CharacterGear.inventory_type: InventoryType RANGED (15) */
+    0, 0, 0, 0, /* [2].Character[18].CharacterGear.equipment_display_id: u32 */
+    0, /* [2].Character[18].CharacterGear.inventory_type: InventoryType NON_EQUIP (0) */
+    /* [2].Character.equipment: CharacterGear[19] */
+    80, 83, 0, 0, /* [2].Character.first_bag_display_id: u32 */
+    18, /* [2].Character.first_bag_inventory_id: u8 */
+    11, 0, 0, 0, 0, 0, 0, 0, /* [3].Character.guid: Guid */
+    72, 117, 109, 119, 97, 114, 114, 0, /* [3].Character.name: CString */
+    1, /* [3].Character.race: Race HUMAN (1) */
+    1, /* [3].Character.class: Class WARRIOR (1) */
+    1, /* [3].Character.gender: Gender FEMALE (1) */
+    6, /* [3].Character.skin: u8 */
+    1, /* [3].Character.face: u8 */
+    7, /* [3].Character.hair_style: u8 */
+    7, /* [3].Character.hair_color: u8 */
+    5, /* [3].Character.facial_hair: u8 */
+    1, /* [3].Character.level: Level */
+    12, 0, 0, 0, /* [3].Character.area: Area ELWYNN_FOREST (12) */
+    0, 0, 0, 0, /* [3].Character.map: Map EASTERN_KINGDOMS (0) */
+    236, 37, 11, 198, /* Vector3d.x: f32 */
+    86, 78, 244, 194, /* Vector3d.y: f32 */
+    8, 44, 164, 66, /* Vector3d.z: f32 */
+    0, 0, 0, 0, /* [3].Character.guild_id: u32 */
+    0, 0, 0, 0, /* [3].Character.flags: CharacterFlags  NONE (0) */
+    0, /* [3].Character.first_login: Bool */
+    0, 0, 0, 0, /* [3].Character.pet_display_id: u32 */
+    0, 0, 0, 0, /* [3].Character.pet_level: Level32 */
+    0, 0, 0, 0, /* [3].Character.pet_family: CreatureFamily NONE (0) */
+    0, 0, 0, 0, /* [3].Character[0].CharacterGear.equipment_display_id: u32 */
+    0, /* [3].Character[0].CharacterGear.inventory_type: InventoryType NON_EQUIP (0) */
+    0, 0, 0, 0, /* [3].Character[1].CharacterGear.equipment_display_id: u32 */
+    0, /* [3].Character[1].CharacterGear.inventory_type: InventoryType NON_EQUIP (0) */
+    0, 0, 0, 0, /* [3].Character[2].CharacterGear.equipment_display_id: u32 */
+    0, /* [3].Character[2].CharacterGear.inventory_type: InventoryType NON_EQUIP (0) */
+    163, 38, 0, 0, /* [3].Character[3].CharacterGear.equipment_display_id: u32 */
+    4, /* [3].Character[3].CharacterGear.inventory_type: InventoryType BODY (4) */
+    0, 0, 0, 0, /* [3].Character[4].CharacterGear.equipment_display_id: u32 */
+    0, /* [3].Character[4].CharacterGear.inventory_type: InventoryType NON_EQUIP (0) */
+    0, 0, 0, 0, /* [3].Character[5].CharacterGear.equipment_display_id: u32 */
+    0, /* [3].Character[5].CharacterGear.inventory_type: InventoryType NON_EQUIP (0) */
+    164, 38, 0, 0, /* [3].Character[6].CharacterGear.equipment_display_id: u32 */
+    7, /* [3].Character[6].CharacterGear.inventory_type: InventoryType LEGS (7) */
+    157, 39, 0, 0, /* [3].Character[7].CharacterGear.equipment_display_id: u32 */
+    8, /* [3].Character[7].CharacterGear.inventory_type: InventoryType FEET (8) */
+    0, 0, 0, 0, /* [3].Character[8].CharacterGear.equipment_display_id: u32 */
+    0, /* [3].Character[8].CharacterGear.inventory_type: InventoryType NON_EQUIP (0) */
+    0, 0, 0, 0, /* [3].Character[9].CharacterGear.equipment_display_id: u32 */
+    0, /* [3].Character[9].CharacterGear.inventory_type: InventoryType NON_EQUIP (0) */
+    0, 0, 0, 0, /* [3].Character[10].CharacterGear.equipment_display_id: u32 */
+    0, /* [3].Character[10].CharacterGear.inventory_type: InventoryType NON_EQUIP (0) */
+    0, 0, 0, 0, /* [3].Character[11].CharacterGear.equipment_display_id: u32 */
+    0, /* [3].Character[11].CharacterGear.inventory_type: InventoryType NON_EQUIP (0) */
+    0, 0, 0, 0, /* [3].Character[12].CharacterGear.equipment_display_id: u32 */
+    0, /* [3].Character[12].CharacterGear.inventory_type: InventoryType NON_EQUIP (0) */
+    0, 0, 0, 0, /* [3].Character[13].CharacterGear.equipment_display_id: u32 */
+    0, /* [3].Character[13].CharacterGear.inventory_type: InventoryType NON_EQUIP (0) */
+    0, 0, 0, 0, /* [3].Character[14].CharacterGear.equipment_display_id: u32 */
+    0, /* [3].Character[14].CharacterGear.inventory_type: InventoryType NON_EQUIP (0) */
+    6, 6, 0, 0, /* [3].Character[15].CharacterGear.equipment_display_id: u32 */
+    21, /* [3].Character[15].CharacterGear.inventory_type: InventoryType WEAPON_MAIN_HAND (21) */
+    42, 73, 0, 0, /* [3].Character[16].CharacterGear.equipment_display_id: u32 */
+    14, /* [3].Character[16].CharacterGear.inventory_type: InventoryType SHIELD (14) */
+    0, 0, 0, 0, /* [3].Character[17].CharacterGear.equipment_display_id: u32 */
+    0, /* [3].Character[17].CharacterGear.inventory_type: InventoryType NON_EQUIP (0) */
+    0, 0, 0, 0, /* [3].Character[18].CharacterGear.equipment_display_id: u32 */
+    0, /* [3].Character[18].CharacterGear.inventory_type: InventoryType NON_EQUIP (0) */
+    /* [3].Character.equipment: CharacterGear[19] */
+    0, 0, 0, 0, /* [3].Character.first_bag_display_id: u32 */
+    0, /* [3].Character.first_bag_inventory_id: u8 */
+    12, 0, 0, 0, 0, 0, 0, 0, /* [4].Character.guid: Guid */
+    72, 117, 109, 109, 97, 103, 101, 0, /* [4].Character.name: CString */
+    1, /* [4].Character.race: Race HUMAN (1) */
+    8, /* [4].Character.class: Class MAGE (8) */
+    1, /* [4].Character.gender: Gender FEMALE (1) */
+    9, /* [4].Character.skin: u8 */
+    1, /* [4].Character.face: u8 */
+    13, /* [4].Character.hair_style: u8 */
+    0, /* [4].Character.hair_color: u8 */
+    5, /* [4].Character.facial_hair: u8 */
+    1, /* [4].Character.level: Level */
+    12, 0, 0, 0, /* [4].Character.area: Area ELWYNN_FOREST (12) */
+    0, 0, 0, 0, /* [4].Character.map: Map EASTERN_KINGDOMS (0) */
+    82, 218, 10, 198, /* Vector3d.x: f32 */
+    39, 113, 255, 194, /* Vector3d.y: f32 */
+    151, 63, 163, 66, /* Vector3d.z: f32 */
+    0, 0, 0, 0, /* [4].Character.guild_id: u32 */
+    0, 0, 0, 0, /* [4].Character.flags: CharacterFlags  NONE (0) */
+    0, /* [4].Character.first_login: Bool */
+    0, 0, 0, 0, /* [4].Character.pet_display_id: u32 */
+    0, 0, 0, 0, /* [4].Character.pet_level: Level32 */
+    0, 0, 0, 0, /* [4].Character.pet_family: CreatureFamily NONE (0) */
+    0, 0, 0, 0, /* [4].Character[0].CharacterGear.equipment_display_id: u32 */
+    0, /* [4].Character[0].CharacterGear.inventory_type: InventoryType NON_EQUIP (0) */
+    0, 0, 0, 0, /* [4].Character[1].CharacterGear.equipment_display_id: u32 */
+    0, /* [4].Character[1].CharacterGear.inventory_type: InventoryType NON_EQUIP (0) */
+    0, 0, 0, 0, /* [4].Character[2].CharacterGear.equipment_display_id: u32 */
+    0, /* [4].Character[2].CharacterGear.inventory_type: InventoryType NON_EQUIP (0) */
+    115, 8, 0, 0, /* [4].Character[3].CharacterGear.equipment_display_id: u32 */
+    4, /* [4].Character[3].CharacterGear.inventory_type: InventoryType BODY (4) */
+    103, 49, 0, 0, /* [4].Character[4].CharacterGear.equipment_display_id: u32 */
+    20, /* [4].Character[4].CharacterGear.inventory_type: InventoryType ROBE (20) */
+    0, 0, 0, 0, /* [4].Character[5].CharacterGear.equipment_display_id: u32 */
+    0, /* [4].Character[5].CharacterGear.inventory_type: InventoryType NON_EQUIP (0) */
+    196, 38, 0, 0, /* [4].Character[6].CharacterGear.equipment_display_id: u32 */
+    7, /* [4].Character[6].CharacterGear.inventory_type: InventoryType LEGS (7) */
+    201, 38, 0, 0, /* [4].Character[7].CharacterGear.equipment_display_id: u32 */
+    8, /* [4].Character[7].CharacterGear.inventory_type: InventoryType FEET (8) */
+    0, 0, 0, 0, /* [4].Character[8].CharacterGear.equipment_display_id: u32 */
+    0, /* [4].Character[8].CharacterGear.inventory_type: InventoryType NON_EQUIP (0) */
+    0, 0, 0, 0, /* [4].Character[9].CharacterGear.equipment_display_id: u32 */
+    0, /* [4].Character[9].CharacterGear.inventory_type: InventoryType NON_EQUIP (0) */
+    0, 0, 0, 0, /* [4].Character[10].CharacterGear.equipment_display_id: u32 */
+    0, /* [4].Character[10].CharacterGear.inventory_type: InventoryType NON_EQUIP (0) */
+    0, 0, 0, 0, /* [4].Character[11].CharacterGear.equipment_display_id: u32 */
+    0, /* [4].Character[11].CharacterGear.inventory_type: InventoryType NON_EQUIP (0) */
+    0, 0, 0, 0, /* [4].Character[12].CharacterGear.equipment_display_id: u32 */
+    0, /* [4].Character[12].CharacterGear.inventory_type: InventoryType NON_EQUIP (0) */
+    0, 0, 0, 0, /* [4].Character[13].CharacterGear.equipment_display_id: u32 */
+    0, /* [4].Character[13].CharacterGear.inventory_type: InventoryType NON_EQUIP (0) */
+    0, 0, 0, 0, /* [4].Character[14].CharacterGear.equipment_display_id: u32 */
+    0, /* [4].Character[14].CharacterGear.inventory_type: InventoryType NON_EQUIP (0) */
+    216, 1, 0, 0, /* [4].Character[15].CharacterGear.equipment_display_id: u32 */
+    17, /* [4].Character[15].CharacterGear.inventory_type: InventoryType TWO_HANDED_WEAPON (17) */
+    0, 0, 0, 0, /* [4].Character[16].CharacterGear.equipment_display_id: u32 */
+    0, /* [4].Character[16].CharacterGear.inventory_type: InventoryType NON_EQUIP (0) */
+    0, 0, 0, 0, /* [4].Character[17].CharacterGear.equipment_display_id: u32 */
+    0, /* [4].Character[17].CharacterGear.inventory_type: InventoryType NON_EQUIP (0) */
+    0, 0, 0, 0, /* [4].Character[18].CharacterGear.equipment_display_id: u32 */
+    0, /* [4].Character[18].CharacterGear.inventory_type: InventoryType NON_EQUIP (0) */
+    /* [4].Character.equipment: CharacterGear[19] */
+    0, 0, 0, 0, /* [4].Character.first_bag_display_id: u32 */
+    0, /* [4].Character.first_bag_inventory_id: u8 */
+    /* characters: Character[amount_of_characters] */
 ]

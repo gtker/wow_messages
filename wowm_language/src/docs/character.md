@@ -28,8 +28,8 @@ struct Character {
     Level32 pet_level;
     (u32)CreatureFamily pet_family;
     CharacterGear[19] equipment;
-    u32 first_bag_display_id = 0;
-    u8 first_bag_inventory_id = 0;
+    u32 first_bag_display_id;
+    u8 first_bag_inventory_id;
 }
 ```
 ### Body
