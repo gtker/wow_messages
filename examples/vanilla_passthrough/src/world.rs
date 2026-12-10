@@ -1,5 +1,5 @@
 use crate::Users;
-use tokio::io::AsyncReadExt;
+use tokio::io::{AsyncReadExt, AsyncWriteExt};
 use tokio::net::{TcpListener, TcpStream};
 use wow_srp::normalized_string::NormalizedString;
 use wow_srp::vanilla_header::{DecrypterHalf, ProofSeed};
@@ -103,11 +103,20 @@ async fn passthrough(mut client: TcpStream, users: Users) -> Result<(), String> 
 
     let to_client = async {
         loop {
-            let m = read_server_message(&mut upstream_r, &mut client_dec).await?;
-            println!("S -> C {m}");
-            m.tokio_write_encrypted_server(&mut client_w, &mut server_enc)
-                .await
-                .map_err(|e| e.to_string())?;
+            let (m, mut bytes) = read_server_message(&mut upstream_r, &mut client_dec).await?;
+            match m {
+                ServerOpcodeMessage::SMSG_COMPRESSED_MOVES(_) => {
+                    println!("S -> C Directly SMSG_COMPRESED_MOVES");
+                    server_enc.encrypt(&mut bytes[0..4]);
+                    client_w.write_all(&bytes).await.unwrap();
+                }
+                _ => {
+                    println!("S -> C {m}");
+                    m.tokio_write_encrypted_server(&mut client_w, &mut server_enc)
+                        .await
+                        .map_err(|e| e.to_string())?;
+                }
+            }
         }
     };
 
@@ -151,7 +160,7 @@ async fn read_client_message<R: AsyncReadExt + Unpin + Send>(
 async fn read_server_message<R: AsyncReadExt + Unpin + Send>(
     mut r: R,
     d: &mut DecrypterHalf,
-) -> Result<ServerOpcodeMessage, String> {
+) -> Result<(ServerOpcodeMessage, Vec<u8>), String> {
     let mut header = [0_u8; 4];
     r.read_exact(&mut header)
         .await
@@ -173,6 +182,7 @@ async fn read_server_message<R: AsyncReadExt + Unpin + Send>(
     ServerOpcodeMessage::tokio_read_unencrypted(&frame[..])
         .await
         .map_err(|e| describe_failure("server", &e, &frame, 4))
+        .map(|a| (a, frame))
 }
 
 fn describe_failure(
