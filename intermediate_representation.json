@@ -601984,8 +601984,74 @@
             },
             "file_info": {
               "file_name": "wow_message_parser/wowm/world/login_logout/cmsg_update_account_data.wowm",
-              "start_position": 61,
-              "end_position": 71
+              "start_position": 47,
+              "end_position": 57
+            }
+          },
+          {
+            "subject": "CMSG_UPDATE_ACCOUNT_DATA",
+            "members": [
+              {
+                "variable_name": "data_type",
+                "value": {
+                  "test_value_tag": "Enum",
+                  "content": {
+                    "value": "6",
+                    "original_string": "PER_CHARACTER_LAYOUT_CACHE"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "compressed_data",
+                "value": {
+                  "test_value_tag": "Array",
+                  "content": {
+                    "values": [],
+                    "size": {
+                      "array_size_tag": "Endless"
+                    }
+                  }
+                },
+                "tags": {}
+              }
+            ],
+            "raw_bytes": [
+              0,
+              12,
+              11,
+              2,
+              0,
+              0,
+              6,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "tags": {
+              "version": {
+                "version_type_tag": "world",
+                "version_type": {
+                  "world_version_tag": "specific",
+                  "versions": [
+                    {
+                      "major": 1,
+                      "minor": 12,
+                      "patch": null,
+                      "build": null
+                    }
+                  ]
+                }
+              }
+            },
+            "file_info": {
+              "file_name": "wow_message_parser/wowm/world/login_logout/cmsg_update_account_data.wowm",
+              "start_position": 74,
+              "end_position": 84
             }
           },
           {
@@ -608367,8 +608433,8 @@
             },
             "file_info": {
               "file_name": "wow_message_parser/wowm/world/login_logout/cmsg_update_account_data.wowm",
-              "start_position": 73,
-              "end_position": 477
+              "start_position": 86,
+              "end_position": 490
             }
           }
         ],
@@ -608486,8 +608552,8 @@
         "tests": [],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/login_logout/cmsg_update_account_data.wowm",
-          "start_position": 48,
-          "end_position": 59
+          "start_position": 61,
+          "end_position": 72
         },
         "only_has_io_error": true,
         "has_manual_size_field": false,

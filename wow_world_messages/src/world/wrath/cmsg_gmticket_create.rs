@@ -231,9 +231,11 @@ impl crate::Message for CMSG_GMTICKET_CREATE {
         // compressed_data: u8[-]
         let decompressed_size: u32 = 1 * self.compressed_data.len() as u32;
         w.write_all(&decompressed_size.to_le_bytes())?;
-        let mut encoder = flate2::write::ZlibEncoder::new(w, flate2::Compression::default());
-        for i in self.compressed_data.iter() {
-            encoder.write_all(&i.to_le_bytes())?;
+        if decompressed_size != 0 {
+            let mut encoder = flate2::write::ZlibEncoder::new(w, flate2::Compression::default());
+            for i in self.compressed_data.iter() {
+                encoder.write_all(&i.to_le_bytes())?;
+            }
         }
 
         Ok(())

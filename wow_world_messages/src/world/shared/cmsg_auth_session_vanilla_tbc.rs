@@ -133,9 +133,11 @@ impl crate::Message for CMSG_AUTH_SESSION {
         // addon_info: AddonInfo[-]
         let decompressed_size: u32 = self.addon_info.iter().fold(0, |acc, x| acc + x.size()) as u32;
         w.write_all(&decompressed_size.to_le_bytes())?;
-        let mut encoder = flate2::write::ZlibEncoder::new(w, flate2::Compression::default());
-        for i in self.addon_info.iter() {
-            i.write_into_vec(&mut encoder)?;
+        if decompressed_size != 0 {
+            let mut encoder = flate2::write::ZlibEncoder::new(w, flate2::Compression::default());
+            for i in self.addon_info.iter() {
+                i.write_into_vec(&mut encoder)?;
+            }
         }
 
         Ok(())

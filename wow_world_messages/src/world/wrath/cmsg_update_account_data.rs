@@ -2,7 +2,7 @@ use crate::Message;
 use std::io::{Read, Write};
 
 /// Respond with [`SMSG_UPDATE_ACCOUNT_DATA_COMPLETE`](crate::wrath::SMSG_UPDATE_ACCOUNT_DATA_COMPLETE)
-/// Auto generated from the original `wowm` in file [`wow_message_parser/wowm/world/login_logout/cmsg_update_account_data.wowm:48`](https://github.com/gtker/wow_messages/tree/main/wow_message_parser/wowm/world/login_logout/cmsg_update_account_data.wowm#L48):
+/// Auto generated from the original `wowm` in file [`wow_message_parser/wowm/world/login_logout/cmsg_update_account_data.wowm:61`](https://github.com/gtker/wow_messages/tree/main/wow_message_parser/wowm/world/login_logout/cmsg_update_account_data.wowm#L61):
 /// ```text
 /// cmsg CMSG_UPDATE_ACCOUNT_DATA = 0x020B {
 ///     u32 data_type;
@@ -131,9 +131,11 @@ impl crate::Message for CMSG_UPDATE_ACCOUNT_DATA {
         // compressed_data: u8[-]
         let decompressed_size: u32 = 1 * self.compressed_data.len() as u32;
         w.write_all(&decompressed_size.to_le_bytes())?;
-        let mut encoder = flate2::write::ZlibEncoder::new(w, flate2::Compression::default());
-        for i in self.compressed_data.iter() {
-            encoder.write_all(&i.to_le_bytes())?;
+        if decompressed_size != 0 {
+            let mut encoder = flate2::write::ZlibEncoder::new(w, flate2::Compression::default());
+            for i in self.compressed_data.iter() {
+                encoder.write_all(&i.to_le_bytes())?;
+            }
         }
 
         Ok(())

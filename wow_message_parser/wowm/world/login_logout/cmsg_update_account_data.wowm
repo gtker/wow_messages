@@ -44,6 +44,19 @@ test CMSG_UPDATE_ACCOUNT_DATA {
     comment = "Actual message sent by client where the last 0xA3 byte of the Adler32 checksum of the compressed data is left out. This is a known bug in the client. The actual data is not affected only the ability to calculate the checksum.";
 }
 
+test CMSG_UPDATE_ACCOUNT_DATA {
+    data_type = PER_CHARACTER_LAYOUT_CACHE;
+    compressed_data = [];
+} [
+    0x00, 0x0C, /* size */
+    0x0B, 0x02, 0x00, 0x00, /* opcode */
+    0x06, 0x00, 0x00, 0x00, /* data_type */
+    0x00, 0x00, 0x00, 0x00, /* compressed_data */
+] {
+    versions = "1.12";
+}
+
+
 /// Respond with [SMSG_UPDATE_ACCOUNT_DATA_COMPLETE]
 cmsg CMSG_UPDATE_ACCOUNT_DATA = 0x020B {
     /// You can check this against the [CacheMask] to find out if this is character-specific data or account-wide data

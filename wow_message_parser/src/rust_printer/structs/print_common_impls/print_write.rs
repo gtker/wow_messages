@@ -53,6 +53,8 @@ pub(crate) fn print_write_field_array(
             "w.write_all(&decompressed_size.to_le_bytes()){postfix}?;"
         ));
 
+        s.open_curly("if decompressed_size != 0");
+
         s.wln(
             "let mut encoder = flate2::write::ZlibEncoder::new(w, flate2::Compression::default());",
         );
@@ -86,6 +88,10 @@ pub(crate) fn print_write_field_array(
             ArrayType::PackedGuid => s.wln("crate::util::write_packed_guid(i, &mut w)?;"),
         },
     );
+
+    if array.compressed() {
+        s.closing_curly(); // if decompressed_size != 0
+    }
 }
 
 pub(crate) fn print_write_field_integer(
