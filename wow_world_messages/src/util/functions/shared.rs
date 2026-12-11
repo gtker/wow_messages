@@ -60,19 +60,75 @@ pub(crate) fn write_addon_array(
 pub(crate) fn vector3d_to_packed(v: &Vector3d) -> i32 {
     let mut packed = 0;
 
-    packed |= (v.x / 0.25) as i32 & 0x7FF;
-    packed |= ((v.y / 0.25) as i32 & 0x7FF) << 11;
-    packed |= ((v.z / 0.25) as i32 & 0x3FF) << 22;
+    packed |= (v.x * 4.0).round() as i32 & 0x7FF;
+    packed |= ((v.y * 4.0).round() as i32 & 0x7FF) << 11;
+    packed |= ((v.z * 4.0).round() as i32 & 0x3FF) << 22;
 
     packed
 }
 
-pub(crate) const fn packed_to_vector3d(p: i32) -> Vector3d {
-    let x = ((p & 0x7FF) / 4) as f32;
-    let y = (((p >> 11) & 0x7FF) / 4) as f32;
-    let z = (((p >> 22) & 0x3FF) / 4) as f32;
+pub(crate) fn packed_to_vector3d(p: i32) -> Vector3d {
+    let x = ((p << 21) >> 21) as f32 * 0.25;
+    let y = ((p << 10) >> 21) as f32 * 0.25;
+    let z = (p >> 22) as f32 * 0.25;
 
     Vector3d { x, y, z }
+}
+
+#[cfg(test)]
+mod test {
+    use super::{packed_to_vector3d, vector3d_to_packed};
+    use wow_world_base::shared::vector3d_vanilla_tbc_wrath::Vector3d;
+
+    #[test]
+    fn packed_vector3d_is_signed_and_quarter_precision() {
+        let v = Vector3d {
+            x: -1.0,
+            y: 1.75,
+            z: -0.25,
+        };
+        let packed = vector3d_to_packed(&v);
+
+        // -4 & 0x7FF | 7 << 11 | (-1 & 0x3FF) << 22
+        assert_eq!(packed as u32, 0xFFC0_3FFC);
+        assert_eq!(packed_to_vector3d(packed), v);
+    }
+
+    #[test]
+    fn packed_vector3d_extremes_roundtrip() {
+        for v in [
+            Vector3d {
+                x: -256.0,
+                y: -256.0,
+                z: -128.0,
+            },
+            Vector3d {
+                x: 255.75,
+                y: 255.75,
+                z: 127.75,
+            },
+        ] {
+            assert_eq!(packed_to_vector3d(vector3d_to_packed(&v)), v);
+        }
+    }
+
+    #[test]
+    fn packed_vector3d_rounds_like_vmangos() {
+        let v = Vector3d {
+            x: 0.13,
+            y: -0.13,
+            z: 0.37,
+        };
+
+        assert_eq!(
+            packed_to_vector3d(vector3d_to_packed(&v)),
+            Vector3d {
+                x: 0.25,
+                y: -0.25,
+                z: 0.25,
+            }
+        );
+    }
 }
 
 pub(crate) fn read_monster_move_spline(
