@@ -5,7 +5,8 @@ use crate::tbc::{
     MovementFlags, MovementInfo, TransportInfo, Vector4d,
 };
 
-/// Auto generated from the original `wowm` in file [`wow_message_parser/wowm/world/movement/msg/msg_move_unroot.wowm:1`](https://github.com/gtker/wow_messages/tree/main/wow_message_parser/wowm/world/movement/msg/msg_move_unroot.wowm#L1):
+/// There does not appear to be a CMSG version of this MSG.
+/// Auto generated from the original `wowm` in file [`wow_message_parser/wowm/world/movement/msg/msg_move_unroot.wowm:2`](https://github.com/gtker/wow_messages/tree/main/wow_message_parser/wowm/world/movement/msg/msg_move_unroot.wowm#L2):
 /// ```text
 /// smsg MSG_MOVE_UNROOT_Server = 0x00ED {
 ///     PackedGuid player;

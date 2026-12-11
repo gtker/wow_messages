@@ -620,6 +620,8 @@ pub use crate::shared::msg_move_teleport_ack_client_vanilla_tbc_wrath::*;
 pub(crate) mod msg_move_teleport_ack_server;
 pub use msg_move_teleport_ack_server::*;
 pub use crate::shared::msg_move_time_skipped_server_vanilla_tbc_wrath::*;
+pub(crate) mod msg_move_unroot_server;
+pub use msg_move_unroot_server::*;
 pub(crate) mod msg_move_water_walk;
 pub use msg_move_water_walk::*;
 pub use crate::shared::msg_move_worldport_ack_vanilla_tbc_wrath::*;

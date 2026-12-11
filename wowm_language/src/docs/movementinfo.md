@@ -127,6 +127,7 @@ Used in:
 * [MSG_MOVE_STOP_TURN_Client](msg_move_stop_turn_client.md)
 * [MSG_MOVE_STOP_TURN_Server](msg_move_stop_turn_server.md)
 * [MSG_MOVE_TELEPORT_ACK_Server](msg_move_teleport_ack_server.md)
+* [MSG_MOVE_UNROOT_Server](msg_move_unroot_server.md)
 * [MSG_MOVE_WATER_WALK](msg_move_water_walk.md)
 
 ## Client Version 2.4.3

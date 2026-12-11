@@ -1,8 +1,36 @@
+/// There does not appear to be a CMSG version of this MSG.
 smsg MSG_MOVE_UNROOT_Server = 0x00ED {
     PackedGuid player;
     MovementInfo info;
 } {
-    versions = "2.4.3";
+    paste_versions = "1.12 2.4.3";
+}
+
+test MSG_MOVE_UNROOT_Server {
+    player = 12;
+    info = {
+        flags = JUMPING;
+        timestamp = 22880;
+        position = {
+            x = -8895.59;
+            y = -125.19;
+            z = 81.894;
+            orientation = 3.1926;
+        };
+        z_speed = 0.0;
+        cos_angle = -0.9986994;
+        sin_angle = -0.050985243;
+        xy_speed = 0.0;
+        fall_time = 0;
+    };
+} [
+    0x00, 0x30, /* size */
+    0xED, 0x00, /* opcode */
+    0x01, 0x0C, 0x00, 0x20, 0x00, 0x00, 0x60, 0x59, 0x00, 0x00, 0x5C, 0xFE, 0x0A, 0xC6, 0x48, 0x61,
+    0xFA, 0xC2, 0xBA, 0xC9, 0xA3, 0x42, 0x8F, 0x53, 0x4C, 0x40, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+    0x00, 0x00, 0xC4, 0xAA, 0x7F, 0xBF, 0xE7, 0xD5, 0x50, 0xBD, 0x00, 0x00, 0x00, 0x00,
+] {
+    versions = "1.12";
 }
 
 smsg MSG_MOVE_UNROOT_Server = 0x00ED {
