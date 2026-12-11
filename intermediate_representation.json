@@ -476770,6 +476770,987 @@
         },
         "sizes": {
           "constant_sized": false,
+          "minimum_size": 29,
+          "maximum_size": 85
+        },
+        "members": [
+          {
+            "struct_member_tag": "Definition",
+            "struct_member_content": {
+              "name": "player",
+              "data_type": {
+                "data_type_tag": "PackedGuid"
+              },
+              "constant_value": null,
+              "used_as_size_in": null,
+              "size_of_fields_before_size": null,
+              "used_in_if": false,
+              "tags": {}
+            }
+          },
+          {
+            "struct_member_tag": "Definition",
+            "struct_member_content": {
+              "name": "info",
+              "data_type": {
+                "data_type_tag": "Struct",
+                "struct_data": {
+                  "name": "MovementInfo",
+                  "object_type": {
+                    "container_type_tag": "Struct"
+                  },
+                  "sizes": {
+                    "constant_sized": false,
+                    "minimum_size": 28,
+                    "maximum_size": 76
+                  },
+                  "members": [
+                    {
+                      "struct_member_tag": "Definition",
+                      "struct_member_content": {
+                        "name": "flags",
+                        "data_type": {
+                          "data_type_tag": "Flag",
+                          "type_name": "MovementFlags",
+                          "integer_type": "U32",
+                          "tags": {
+                            "version": {
+                              "version_type_tag": "world",
+                              "version_type": {
+                                "world_version_tag": "specific",
+                                "versions": [
+                                  {
+                                    "major": 1,
+                                    "minor": 12,
+                                    "patch": null,
+                                    "build": null
+                                  }
+                                ]
+                              }
+                            }
+                          },
+                          "upcast": false
+                        },
+                        "constant_value": null,
+                        "used_as_size_in": null,
+                        "size_of_fields_before_size": null,
+                        "used_in_if": true,
+                        "tags": {}
+                      }
+                    },
+                    {
+                      "struct_member_tag": "Definition",
+                      "struct_member_content": {
+                        "name": "timestamp",
+                        "data_type": {
+                          "data_type_tag": "Integer",
+                          "integer_type": "U32"
+                        },
+                        "constant_value": null,
+                        "used_as_size_in": null,
+                        "size_of_fields_before_size": null,
+                        "used_in_if": false,
+                        "tags": {}
+                      }
+                    },
+                    {
+                      "struct_member_tag": "Definition",
+                      "struct_member_content": {
+                        "name": "position",
+                        "data_type": {
+                          "data_type_tag": "Struct",
+                          "struct_data": {
+                            "name": "Vector4d",
+                            "object_type": {
+                              "container_type_tag": "Struct"
+                            },
+                            "sizes": {
+                              "constant_sized": true,
+                              "minimum_size": 16,
+                              "maximum_size": 16
+                            },
+                            "members": [
+                              {
+                                "struct_member_tag": "Definition",
+                                "struct_member_content": {
+                                  "name": "x",
+                                  "data_type": {
+                                    "data_type_tag": "FloatingPoint"
+                                  },
+                                  "constant_value": null,
+                                  "used_as_size_in": null,
+                                  "size_of_fields_before_size": null,
+                                  "used_in_if": false,
+                                  "tags": {}
+                                }
+                              },
+                              {
+                                "struct_member_tag": "Definition",
+                                "struct_member_content": {
+                                  "name": "y",
+                                  "data_type": {
+                                    "data_type_tag": "FloatingPoint"
+                                  },
+                                  "constant_value": null,
+                                  "used_as_size_in": null,
+                                  "size_of_fields_before_size": null,
+                                  "used_in_if": false,
+                                  "tags": {}
+                                }
+                              },
+                              {
+                                "struct_member_tag": "Definition",
+                                "struct_member_content": {
+                                  "name": "z",
+                                  "data_type": {
+                                    "data_type_tag": "FloatingPoint"
+                                  },
+                                  "constant_value": null,
+                                  "used_as_size_in": null,
+                                  "size_of_fields_before_size": null,
+                                  "used_in_if": false,
+                                  "tags": {}
+                                }
+                              },
+                              {
+                                "struct_member_tag": "Definition",
+                                "struct_member_content": {
+                                  "name": "orientation",
+                                  "data_type": {
+                                    "data_type_tag": "FloatingPoint"
+                                  },
+                                  "constant_value": null,
+                                  "used_as_size_in": null,
+                                  "size_of_fields_before_size": null,
+                                  "used_in_if": false,
+                                  "tags": {}
+                                }
+                              }
+                            ],
+                            "tags": {
+                              "version": {
+                                "version_type_tag": "world",
+                                "version_type": {
+                                  "world_version_tag": "all"
+                                }
+                              }
+                            },
+                            "tests": [],
+                            "file_info": {
+                              "file_name": "wow_message_parser/wowm/world/vector.wowm",
+                              "start_position": 4,
+                              "end_position": 11
+                            },
+                            "only_has_io_error": true,
+                            "has_manual_size_field": false,
+                            "manual_size_subtraction": null,
+                            "prepared_objects": [
+                              {
+                                "name": "x",
+                                "is_elseif_flag": false,
+                                "enum_part_of_separate_statements": false
+                              },
+                              {
+                                "name": "y",
+                                "is_elseif_flag": false,
+                                "enum_part_of_separate_statements": false
+                              },
+                              {
+                                "name": "z",
+                                "is_elseif_flag": false,
+                                "enum_part_of_separate_statements": false
+                              },
+                              {
+                                "name": "orientation",
+                                "is_elseif_flag": false,
+                                "enum_part_of_separate_statements": false
+                              }
+                            ],
+                            "optional": null
+                          }
+                        },
+                        "constant_value": null,
+                        "used_as_size_in": null,
+                        "size_of_fields_before_size": null,
+                        "used_in_if": false,
+                        "tags": {}
+                      }
+                    },
+                    {
+                      "struct_member_tag": "IfStatement",
+                      "struct_member_content": {
+                        "variable_name": "flags",
+                        "values": [
+                          "ON_TRANSPORT"
+                        ],
+                        "members": [
+                          {
+                            "struct_member_tag": "Definition",
+                            "struct_member_content": {
+                              "name": "transport",
+                              "data_type": {
+                                "data_type_tag": "Struct",
+                                "struct_data": {
+                                  "name": "TransportInfo",
+                                  "object_type": {
+                                    "container_type_tag": "Struct"
+                                  },
+                                  "sizes": {
+                                    "constant_sized": true,
+                                    "minimum_size": 24,
+                                    "maximum_size": 24
+                                  },
+                                  "members": [
+                                    {
+                                      "struct_member_tag": "Definition",
+                                      "struct_member_content": {
+                                        "name": "guid",
+                                        "data_type": {
+                                          "data_type_tag": "Guid"
+                                        },
+                                        "constant_value": null,
+                                        "used_as_size_in": null,
+                                        "size_of_fields_before_size": null,
+                                        "used_in_if": false,
+                                        "tags": {}
+                                      }
+                                    },
+                                    {
+                                      "struct_member_tag": "Definition",
+                                      "struct_member_content": {
+                                        "name": "position",
+                                        "data_type": {
+                                          "data_type_tag": "Struct",
+                                          "struct_data": {
+                                            "name": "Vector4d",
+                                            "object_type": {
+                                              "container_type_tag": "Struct"
+                                            },
+                                            "sizes": {
+                                              "constant_sized": true,
+                                              "minimum_size": 16,
+                                              "maximum_size": 16
+                                            },
+                                            "members": [
+                                              {
+                                                "struct_member_tag": "Definition",
+                                                "struct_member_content": {
+                                                  "name": "x",
+                                                  "data_type": {
+                                                    "data_type_tag": "FloatingPoint"
+                                                  },
+                                                  "constant_value": null,
+                                                  "used_as_size_in": null,
+                                                  "size_of_fields_before_size": null,
+                                                  "used_in_if": false,
+                                                  "tags": {}
+                                                }
+                                              },
+                                              {
+                                                "struct_member_tag": "Definition",
+                                                "struct_member_content": {
+                                                  "name": "y",
+                                                  "data_type": {
+                                                    "data_type_tag": "FloatingPoint"
+                                                  },
+                                                  "constant_value": null,
+                                                  "used_as_size_in": null,
+                                                  "size_of_fields_before_size": null,
+                                                  "used_in_if": false,
+                                                  "tags": {}
+                                                }
+                                              },
+                                              {
+                                                "struct_member_tag": "Definition",
+                                                "struct_member_content": {
+                                                  "name": "z",
+                                                  "data_type": {
+                                                    "data_type_tag": "FloatingPoint"
+                                                  },
+                                                  "constant_value": null,
+                                                  "used_as_size_in": null,
+                                                  "size_of_fields_before_size": null,
+                                                  "used_in_if": false,
+                                                  "tags": {}
+                                                }
+                                              },
+                                              {
+                                                "struct_member_tag": "Definition",
+                                                "struct_member_content": {
+                                                  "name": "orientation",
+                                                  "data_type": {
+                                                    "data_type_tag": "FloatingPoint"
+                                                  },
+                                                  "constant_value": null,
+                                                  "used_as_size_in": null,
+                                                  "size_of_fields_before_size": null,
+                                                  "used_in_if": false,
+                                                  "tags": {}
+                                                }
+                                              }
+                                            ],
+                                            "tags": {
+                                              "version": {
+                                                "version_type_tag": "world",
+                                                "version_type": {
+                                                  "world_version_tag": "all"
+                                                }
+                                              }
+                                            },
+                                            "tests": [],
+                                            "file_info": {
+                                              "file_name": "wow_message_parser/wowm/world/vector.wowm",
+                                              "start_position": 4,
+                                              "end_position": 11
+                                            },
+                                            "only_has_io_error": true,
+                                            "has_manual_size_field": false,
+                                            "manual_size_subtraction": null,
+                                            "prepared_objects": [
+                                              {
+                                                "name": "x",
+                                                "is_elseif_flag": false,
+                                                "enum_part_of_separate_statements": false
+                                              },
+                                              {
+                                                "name": "y",
+                                                "is_elseif_flag": false,
+                                                "enum_part_of_separate_statements": false
+                                              },
+                                              {
+                                                "name": "z",
+                                                "is_elseif_flag": false,
+                                                "enum_part_of_separate_statements": false
+                                              },
+                                              {
+                                                "name": "orientation",
+                                                "is_elseif_flag": false,
+                                                "enum_part_of_separate_statements": false
+                                              }
+                                            ],
+                                            "optional": null
+                                          }
+                                        },
+                                        "constant_value": null,
+                                        "used_as_size_in": null,
+                                        "size_of_fields_before_size": null,
+                                        "used_in_if": false,
+                                        "tags": {}
+                                      }
+                                    }
+                                  ],
+                                  "tags": {
+                                    "version": {
+                                      "version_type_tag": "world",
+                                      "version_type": {
+                                        "world_version_tag": "specific",
+                                        "versions": [
+                                          {
+                                            "major": 1,
+                                            "minor": 12,
+                                            "patch": null,
+                                            "build": null
+                                          }
+                                        ]
+                                      }
+                                    }
+                                  },
+                                  "tests": [],
+                                  "file_info": {
+                                    "file_name": "wow_message_parser/wowm/world/movement/common_movement.wowm",
+                                    "start_position": 3,
+                                    "end_position": 8
+                                  },
+                                  "only_has_io_error": true,
+                                  "has_manual_size_field": false,
+                                  "manual_size_subtraction": null,
+                                  "prepared_objects": [
+                                    {
+                                      "name": "guid",
+                                      "is_elseif_flag": false,
+                                      "enum_part_of_separate_statements": false
+                                    },
+                                    {
+                                      "name": "position",
+                                      "is_elseif_flag": false,
+                                      "enum_part_of_separate_statements": false
+                                    }
+                                  ],
+                                  "optional": null
+                                }
+                              },
+                              "constant_value": null,
+                              "used_as_size_in": null,
+                              "size_of_fields_before_size": null,
+                              "used_in_if": false,
+                              "tags": {}
+                            }
+                          }
+                        ],
+                        "else_if_statements": [],
+                        "original_type": {
+                          "data_type_tag": "Flag",
+                          "type_name": "MovementFlags",
+                          "integer_type": "U32",
+                          "tags": {
+                            "version": {
+                              "version_type_tag": "world",
+                              "version_type": {
+                                "world_version_tag": "specific",
+                                "versions": [
+                                  {
+                                    "major": 1,
+                                    "minor": 12,
+                                    "patch": null,
+                                    "build": null
+                                  }
+                                ]
+                              }
+                            }
+                          },
+                          "upcast": false
+                        },
+                        "definer_type": "Flag",
+                        "part_of_separate_if_statement": false,
+                        "is_else_if_flag": false
+                      }
+                    },
+                    {
+                      "struct_member_tag": "IfStatement",
+                      "struct_member_content": {
+                        "variable_name": "flags",
+                        "values": [
+                          "SWIMMING"
+                        ],
+                        "members": [
+                          {
+                            "struct_member_tag": "Definition",
+                            "struct_member_content": {
+                              "name": "pitch",
+                              "data_type": {
+                                "data_type_tag": "FloatingPoint"
+                              },
+                              "constant_value": null,
+                              "used_as_size_in": null,
+                              "size_of_fields_before_size": null,
+                              "used_in_if": false,
+                              "tags": {}
+                            }
+                          }
+                        ],
+                        "else_if_statements": [],
+                        "original_type": {
+                          "data_type_tag": "Flag",
+                          "type_name": "MovementFlags",
+                          "integer_type": "U32",
+                          "tags": {
+                            "version": {
+                              "version_type_tag": "world",
+                              "version_type": {
+                                "world_version_tag": "specific",
+                                "versions": [
+                                  {
+                                    "major": 1,
+                                    "minor": 12,
+                                    "patch": null,
+                                    "build": null
+                                  }
+                                ]
+                              }
+                            }
+                          },
+                          "upcast": false
+                        },
+                        "definer_type": "Flag",
+                        "part_of_separate_if_statement": false,
+                        "is_else_if_flag": false
+                      }
+                    },
+                    {
+                      "struct_member_tag": "Definition",
+                      "struct_member_content": {
+                        "name": "fall_time",
+                        "data_type": {
+                          "data_type_tag": "FloatingPoint"
+                        },
+                        "constant_value": null,
+                        "used_as_size_in": null,
+                        "size_of_fields_before_size": null,
+                        "used_in_if": false,
+                        "tags": {}
+                      }
+                    },
+                    {
+                      "struct_member_tag": "IfStatement",
+                      "struct_member_content": {
+                        "variable_name": "flags",
+                        "values": [
+                          "JUMPING"
+                        ],
+                        "members": [
+                          {
+                            "struct_member_tag": "Definition",
+                            "struct_member_content": {
+                              "name": "z_speed",
+                              "data_type": {
+                                "data_type_tag": "FloatingPoint"
+                              },
+                              "constant_value": null,
+                              "used_as_size_in": null,
+                              "size_of_fields_before_size": null,
+                              "used_in_if": false,
+                              "tags": {}
+                            }
+                          },
+                          {
+                            "struct_member_tag": "Definition",
+                            "struct_member_content": {
+                              "name": "cos_angle",
+                              "data_type": {
+                                "data_type_tag": "FloatingPoint"
+                              },
+                              "constant_value": null,
+                              "used_as_size_in": null,
+                              "size_of_fields_before_size": null,
+                              "used_in_if": false,
+                              "tags": {}
+                            }
+                          },
+                          {
+                            "struct_member_tag": "Definition",
+                            "struct_member_content": {
+                              "name": "sin_angle",
+                              "data_type": {
+                                "data_type_tag": "FloatingPoint"
+                              },
+                              "constant_value": null,
+                              "used_as_size_in": null,
+                              "size_of_fields_before_size": null,
+                              "used_in_if": false,
+                              "tags": {}
+                            }
+                          },
+                          {
+                            "struct_member_tag": "Definition",
+                            "struct_member_content": {
+                              "name": "xy_speed",
+                              "data_type": {
+                                "data_type_tag": "FloatingPoint"
+                              },
+                              "constant_value": null,
+                              "used_as_size_in": null,
+                              "size_of_fields_before_size": null,
+                              "used_in_if": false,
+                              "tags": {}
+                            }
+                          }
+                        ],
+                        "else_if_statements": [],
+                        "original_type": {
+                          "data_type_tag": "Flag",
+                          "type_name": "MovementFlags",
+                          "integer_type": "U32",
+                          "tags": {
+                            "version": {
+                              "version_type_tag": "world",
+                              "version_type": {
+                                "world_version_tag": "specific",
+                                "versions": [
+                                  {
+                                    "major": 1,
+                                    "minor": 12,
+                                    "patch": null,
+                                    "build": null
+                                  }
+                                ]
+                              }
+                            }
+                          },
+                          "upcast": false
+                        },
+                        "definer_type": "Flag",
+                        "part_of_separate_if_statement": false,
+                        "is_else_if_flag": false
+                      }
+                    },
+                    {
+                      "struct_member_tag": "IfStatement",
+                      "struct_member_content": {
+                        "variable_name": "flags",
+                        "values": [
+                          "SPLINE_ELEVATION"
+                        ],
+                        "members": [
+                          {
+                            "struct_member_tag": "Definition",
+                            "struct_member_content": {
+                              "name": "spline_elevation",
+                              "data_type": {
+                                "data_type_tag": "FloatingPoint"
+                              },
+                              "constant_value": null,
+                              "used_as_size_in": null,
+                              "size_of_fields_before_size": null,
+                              "used_in_if": false,
+                              "tags": {}
+                            }
+                          }
+                        ],
+                        "else_if_statements": [],
+                        "original_type": {
+                          "data_type_tag": "Flag",
+                          "type_name": "MovementFlags",
+                          "integer_type": "U32",
+                          "tags": {
+                            "version": {
+                              "version_type_tag": "world",
+                              "version_type": {
+                                "world_version_tag": "specific",
+                                "versions": [
+                                  {
+                                    "major": 1,
+                                    "minor": 12,
+                                    "patch": null,
+                                    "build": null
+                                  }
+                                ]
+                              }
+                            }
+                          },
+                          "upcast": false
+                        },
+                        "definer_type": "Flag",
+                        "part_of_separate_if_statement": false,
+                        "is_else_if_flag": false
+                      }
+                    }
+                  ],
+                  "tags": {
+                    "version": {
+                      "version_type_tag": "world",
+                      "version_type": {
+                        "world_version_tag": "specific",
+                        "versions": [
+                          {
+                            "major": 1,
+                            "minor": 12,
+                            "patch": null,
+                            "build": null
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  "tests": [],
+                  "file_info": {
+                    "file_name": "wow_message_parser/wowm/world/movement/common_movement.wowm",
+                    "start_position": 35,
+                    "end_position": 57
+                  },
+                  "only_has_io_error": true,
+                  "has_manual_size_field": false,
+                  "manual_size_subtraction": null,
+                  "prepared_objects": [
+                    {
+                      "name": "flags",
+                      "enumerators": {
+                        "JUMPING": [
+                          {
+                            "name": "cos_angle",
+                            "is_elseif_flag": false,
+                            "enum_part_of_separate_statements": false
+                          },
+                          {
+                            "name": "sin_angle",
+                            "is_elseif_flag": false,
+                            "enum_part_of_separate_statements": false
+                          },
+                          {
+                            "name": "xy_speed",
+                            "is_elseif_flag": false,
+                            "enum_part_of_separate_statements": false
+                          },
+                          {
+                            "name": "z_speed",
+                            "is_elseif_flag": false,
+                            "enum_part_of_separate_statements": false
+                          }
+                        ],
+                        "ON_TRANSPORT": [
+                          {
+                            "name": "transport",
+                            "is_elseif_flag": false,
+                            "enum_part_of_separate_statements": false
+                          }
+                        ],
+                        "SPLINE_ELEVATION": [
+                          {
+                            "name": "spline_elevation",
+                            "is_elseif_flag": false,
+                            "enum_part_of_separate_statements": false
+                          }
+                        ],
+                        "SWIMMING": [
+                          {
+                            "name": "pitch",
+                            "is_elseif_flag": false,
+                            "enum_part_of_separate_statements": false
+                          }
+                        ]
+                      },
+                      "is_elseif_flag": false,
+                      "enum_part_of_separate_statements": false,
+                      "definer_type": "Flag"
+                    },
+                    {
+                      "name": "timestamp",
+                      "is_elseif_flag": false,
+                      "enum_part_of_separate_statements": false
+                    },
+                    {
+                      "name": "position",
+                      "is_elseif_flag": false,
+                      "enum_part_of_separate_statements": false
+                    },
+                    {
+                      "name": "fall_time",
+                      "is_elseif_flag": false,
+                      "enum_part_of_separate_statements": false
+                    }
+                  ],
+                  "optional": null
+                }
+              },
+              "constant_value": null,
+              "used_as_size_in": null,
+              "size_of_fields_before_size": null,
+              "used_in_if": false,
+              "tags": {}
+            }
+          }
+        ],
+        "tags": {
+          "comment": "There does not appear to be a CMSG version of this MSG.",
+          "version": {
+            "version_type_tag": "world",
+            "version_type": {
+              "world_version_tag": "specific",
+              "versions": [
+                {
+                  "major": 1,
+                  "minor": 12,
+                  "patch": null,
+                  "build": null
+                }
+              ]
+            }
+          }
+        },
+        "tests": [
+          {
+            "subject": "MSG_MOVE_ROOT_Server",
+            "members": [
+              {
+                "variable_name": "player",
+                "value": {
+                  "test_value_tag": "Guid",
+                  "content": {
+                    "value": "14",
+                    "original_string": "14"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "info",
+                "value": {
+                  "test_value_tag": "SubObject",
+                  "content": {
+                    "type_name": "MovementInfo",
+                    "members": [
+                      {
+                        "variable_name": "flags",
+                        "value": {
+                          "test_value_tag": "Flag",
+                          "content": [
+                            "ROOT"
+                          ]
+                        },
+                        "tags": {}
+                      },
+                      {
+                        "variable_name": "timestamp",
+                        "value": {
+                          "test_value_tag": "Integer",
+                          "content": {
+                            "value": "63256",
+                            "original_string": "63256"
+                          }
+                        },
+                        "tags": {}
+                      },
+                      {
+                        "variable_name": "position",
+                        "value": {
+                          "test_value_tag": "SubObject",
+                          "content": {
+                            "type_name": "Vector4d",
+                            "members": [
+                              {
+                                "variable_name": "x",
+                                "value": {
+                                  "test_value_tag": "FloatingPoint",
+                                  "content": {
+                                    "value": -8930.019,
+                                    "original_string": "-8930.019"
+                                  }
+                                },
+                                "tags": {}
+                              },
+                              {
+                                "variable_name": "y",
+                                "value": {
+                                  "test_value_tag": "FloatingPoint",
+                                  "content": {
+                                    "value": -127.29382,
+                                    "original_string": "-127.29382"
+                                  }
+                                },
+                                "tags": {}
+                              },
+                              {
+                                "variable_name": "z",
+                                "value": {
+                                  "test_value_tag": "FloatingPoint",
+                                  "content": {
+                                    "value": 82.05621,
+                                    "original_string": "82.05621"
+                                  }
+                                },
+                                "tags": {}
+                              },
+                              {
+                                "variable_name": "orientation",
+                                "value": {
+                                  "test_value_tag": "FloatingPoint",
+                                  "content": {
+                                    "value": 6.1363044,
+                                    "original_string": "6.1363044"
+                                  }
+                                },
+                                "tags": {}
+                              }
+                            ]
+                          }
+                        },
+                        "tags": {}
+                      },
+                      {
+                        "variable_name": "fall_time",
+                        "value": {
+                          "test_value_tag": "FloatingPoint",
+                          "content": {
+                            "value": 0.0,
+                            "original_string": "0"
+                          }
+                        },
+                        "tags": {}
+                      }
+                    ]
+                  }
+                },
+                "tags": {}
+              }
+            ],
+            "raw_bytes": [
+              0,
+              32,
+              236,
+              0,
+              1,
+              14,
+              0,
+              16,
+              0,
+              0,
+              24,
+              247,
+              0,
+              0,
+              19,
+              136,
+              11,
+              198,
+              112,
+              150,
+              254,
+              194,
+              200,
+              28,
+              164,
+              66,
+              155,
+              92,
+              196,
+              64,
+              0,
+              0,
+              0,
+              0
+            ],
+            "tags": {
+              "version": {
+                "version_type_tag": "world",
+                "version_type": {
+                  "world_version_tag": "specific",
+                  "versions": [
+                    {
+                      "major": 1,
+                      "minor": 12,
+                      "patch": null,
+                      "build": null
+                    }
+                  ]
+                }
+              }
+            },
+            "file_info": {
+              "file_name": "wow_message_parser/wowm/world/movement/msg/msg_move_root.wowm",
+              "start_position": 9,
+              "end_position": 30
+            }
+          }
+        ],
+        "file_info": {
+          "file_name": "wow_message_parser/wowm/world/movement/msg/msg_move_root.wowm",
+          "start_position": 2,
+          "end_position": 7
+        },
+        "only_has_io_error": true,
+        "has_manual_size_field": false,
+        "manual_size_subtraction": null,
+        "prepared_objects": [
+          {
+            "name": "player",
+            "is_elseif_flag": false,
+            "enum_part_of_separate_statements": false
+          },
+          {
+            "name": "info",
+            "is_elseif_flag": false,
+            "enum_part_of_separate_statements": false
+          }
+        ],
+        "optional": null
+      },
+      {
+        "name": "MSG_MOVE_ROOT_Server",
+        "object_type": {
+          "container_type_tag": "SMsg",
+          "opcode": 236
+        },
+        "sizes": {
+          "constant_sized": false,
           "minimum_size": 30,
           "maximum_size": 91
         },
@@ -477655,8 +478636,8 @@
         "tests": [],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/movement/msg/msg_move_root.wowm",
-          "start_position": 2,
-          "end_position": 7
+          "start_position": 34,
+          "end_position": 39
         },
         "only_has_io_error": true,
         "has_manual_size_field": false,
@@ -478923,8 +479904,8 @@
         "tests": [],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/movement/msg/msg_move_root.wowm",
-          "start_position": 10,
-          "end_position": 14
+          "start_position": 42,
+          "end_position": 46
         },
         "only_has_io_error": true,
         "has_manual_size_field": false,

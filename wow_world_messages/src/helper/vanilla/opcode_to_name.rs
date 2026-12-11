@@ -151,6 +151,7 @@ pub const fn opcode_to_name(opcode: u32) -> Option<&'static str> {
         0x00e9 => "CMSG_FORCE_MOVE_ROOT_ACK",
         0x00ea => "SMSG_FORCE_MOVE_UNROOT",
         0x00eb => "CMSG_FORCE_MOVE_UNROOT_ACK",
+        0x00ec => "MSG_MOVE_ROOT",
         0x00ee => "MSG_MOVE_HEARTBEAT",
         0x00ef => "SMSG_MOVE_KNOCK_BACK",
         0x00f0 => "CMSG_MOVE_KNOCK_BACK_ACK",

@@ -3,6 +3,38 @@ smsg MSG_MOVE_ROOT_Server = 0x00EC {
     PackedGuid player;
     MovementInfo info;
 } {
+    paste_versions = "1.12";
+}
+
+test MSG_MOVE_ROOT_Server {
+    player = 14;
+    info = {
+        flags = ROOT;
+        timestamp = 63256;
+        position = {
+            x = -8930.019;
+            y = -127.29382;
+            z = 82.05621;
+            orientation = 6.1363044;
+        };
+        fall_time = 0;
+    };
+} [
+    0x00, 0x20, /* size */
+    0xEC, 0x00, /* opcode */
+    0x01, 0x0E, /* player */
+    0x00, 0x10, 0x00, 0x00, 0x18, 0xF7, 0x00, 0x00, 0x13, 0x88, 0x0B, 0xC6, 0x70, 0x96,
+    0xFE, 0xC2, 0xC8, 0x1C, 0xA4, 0x42, 0x9B, 0x5C, 0xC4, 0x40, 0x00, 0x00, 0x00, 0x00,
+] {
+    versions = "1.12";
+}
+
+
+/// There does not appear to be a CMSG version of this MSG.
+smsg MSG_MOVE_ROOT_Server = 0x00EC {
+    PackedGuid player;
+    MovementInfo info;
+} {
     paste_versions = "2.4.3";
 }
 

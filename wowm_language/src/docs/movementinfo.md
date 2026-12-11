@@ -89,6 +89,7 @@ Used in:
 * [MSG_MOVE_HEARTBEAT_Server](msg_move_heartbeat_server.md)
 * [MSG_MOVE_JUMP_Client](msg_move_jump_client.md)
 * [MSG_MOVE_JUMP_Server](msg_move_jump_server.md)
+* [MSG_MOVE_ROOT_Server](msg_move_root_server.md)
 * [MSG_MOVE_SET_FACING_Client](msg_move_set_facing_client.md)
 * [MSG_MOVE_SET_FACING_Server](msg_move_set_facing_server.md)
 * [MSG_MOVE_SET_PITCH_Client](msg_move_set_pitch_client.md)

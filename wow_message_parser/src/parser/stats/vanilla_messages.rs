@@ -152,6 +152,7 @@ pub(crate) const DATA: &[Data] = &[
     Data::new("CMSG_FORCE_MOVE_ROOT_ACK", 0x0E9),
     Data::new("SMSG_FORCE_MOVE_UNROOT", 0x0EA),
     Data::new("CMSG_FORCE_MOVE_UNROOT_ACK", 0x0EB),
+    Data::new("MSG_MOVE_ROOT", 0x0EC),
     Data::new("MSG_MOVE_HEARTBEAT", 0x0EE),
     Data::new("SMSG_MOVE_KNOCK_BACK", 0x0EF),
     Data::new("CMSG_MOVE_KNOCK_BACK_ACK", 0x0F0),

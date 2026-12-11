@@ -1,0 +1,15 @@
+{
+  "name": "MoveRootServer",
+  "opcode": "msg_move_root_server",
+  "direction": "server",
+  "fields": [
+    {
+      "name": "player",
+      "type": "PackedGuid"
+    },
+    {
+      "name": "info",
+      "type": "MovementInfo"
+    }
+  ]
+}

@@ -186,7 +186,7 @@ fn print_missing_definitions(data: &[Data], version: MajorWorldVersion) {
 
     for d in data {
         if d.needs_work() {
-            println!("    {}: {}", d.name, d.reason().unwrap());
+            println!("    {}: {}", d.name, d.reason().unwrap_or_default());
         }
     }
 
