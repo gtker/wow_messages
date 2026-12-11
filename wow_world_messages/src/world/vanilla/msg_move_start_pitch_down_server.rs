@@ -21,7 +21,7 @@ pub struct MSG_MOVE_START_PITCH_DOWN_Server {
 impl crate::private::Sealed for MSG_MOVE_START_PITCH_DOWN_Server {}
 impl MSG_MOVE_START_PITCH_DOWN_Server {
     fn read_inner(mut r: &mut &[u8], body_size: u32) -> Result<Self, crate::errors::ParseErrorKind> {
-        if !(29..=86).contains(&body_size) {
+        if !(29..=85).contains(&body_size) {
             return Err(crate::errors::ParseErrorKind::InvalidSize);
         }
 
@@ -130,7 +130,7 @@ impl crate::Message for MSG_MOVE_START_PITCH_DOWN_Server {
         writeln!(s, "    /* position: Vector4d end */").unwrap();
         if let Some(if_statement) = &self.info.flags.get_on_transport() {
             writeln!(s, "    /* transport: TransportInfo start */").unwrap();
-            crate::util::write_bytes(&mut s, &mut bytes, crate::util::packed_guid_size(&if_statement.transport.guid), "guid", "            ");
+            crate::util::write_bytes(&mut s, &mut bytes, 8, "guid", "            ");
             writeln!(s, "    /* position: Vector4d start */").unwrap();
             crate::util::write_bytes(&mut s, &mut bytes, 4, "x", "                ");
             crate::util::write_bytes(&mut s, &mut bytes, 4, "y", "                ");

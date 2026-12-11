@@ -5231,12 +5231,8 @@
                       },
                       "fields": [
                         {
-                          "name": "transport_guid",
-                          "type": "PackedGuid"
-                        },
-                        {
-                          "name": "transport_position",
-                          "type": "Vector4d"
+                          "name": "transport",
+                          "type": "TransportInfo"
                         }
                       ]
                     }
@@ -8750,7 +8746,7 @@
       "fields": [
         {
           "name": "guid",
-          "type": "PackedGuid"
+          "type": "uint64"
         },
         {
           "name": "position",

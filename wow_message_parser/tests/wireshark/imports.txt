@@ -752,7 +752,6 @@ static int hf_woww_trainer_type;
 static int hf_woww_training_failure_reason;
 static int hf_woww_transfer_abort_reason;
 static int hf_woww_transport;
-static int hf_woww_transport_guid;
 static int hf_woww_transport_progress_in_ms;
 static int hf_woww_trigger_id;
 static int hf_woww_turn_rate;

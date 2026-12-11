@@ -2,7 +2,7 @@ use std::io::{Read, Write};
 
 use crate::Guid;
 use crate::vanilla::{
-    MovementFlags, SplineFlag, UpdateFlag, Vector3d, Vector4d,
+    MovementFlags, SplineFlag, TransportInfo, UpdateFlag, Vector3d, Vector4d,
 };
 
 /// Auto generated from the original `wowm` in file [`wow_message_parser/wowm/world/gameobject/smsg_update_object.wowm:83`](https://github.com/gtker/wow_messages/tree/main/wow_message_parser/wowm/world/gameobject/smsg_update_object.wowm#L83):
@@ -14,8 +14,7 @@ use crate::vanilla::{
 ///         u32 timestamp;
 ///         Vector4d living_position;
 ///         if (flags & ON_TRANSPORT) {
-///             PackedGuid transport_guid;
-///             Vector4d transport_position;
+///             TransportInfo transport;
 ///         }
 ///         if (flags & SWIMMING) {
 ///             f32 pitch;
@@ -106,11 +105,8 @@ impl MovementBlock {
                     crate::util::vanilla_tbc_wrath_vector4d_write_into_vec(&living_position, &mut w)?;
 
                     if let Some(if_statement) = &flags.on_transport {
-                        // transport_guid: PackedGuid
-                        crate::util::write_packed_guid(&if_statement.transport_guid, &mut w)?;
-
-                        // transport_position: Vector4d
-                        crate::util::vanilla_tbc_wrath_vector4d_write_into_vec(&if_statement.transport_position, &mut w)?;
+                        // transport: TransportInfo
+                        if_statement.transport.write_into_vec(&mut w)?;
 
                     }
 
@@ -269,15 +265,11 @@ impl MovementBlock {
             let living_position = crate::util::vanilla_tbc_wrath_vector4d_read(&mut r)?;
 
             let flags_on_transport = if flags.is_on_transport() {
-                // transport_guid: PackedGuid
-                let transport_guid = crate::util::read_packed_guid(&mut r)?;
-
-                // transport_position: Vector4d
-                let transport_position = crate::util::vanilla_tbc_wrath_vector4d_read(&mut r)?;
+                // transport: TransportInfo
+                let transport = TransportInfo::read(&mut r)?;
 
                 Some(MovementBlock_MovementFlags_OnTransport {
-                    transport_guid,
-                    transport_position,
+                    transport,
                 })
             }
             else {
@@ -2036,7 +2028,7 @@ impl MovementBlock_MovementFlags {
         }
         + {
             if let Some(s) = &self.on_transport {
-                s.size()
+                24
             } else {
                 0
             }
@@ -2088,15 +2080,7 @@ impl MovementBlock_MovementFlags_SplineEnabled {
 
 #[derive(Debug, Clone, Copy, PartialEq, PartialOrd, Default)]
 pub struct MovementBlock_MovementFlags_OnTransport {
-    pub transport_guid: Guid,
-    pub transport_position: Vector4d,
-}
-
-impl MovementBlock_MovementFlags_OnTransport {
-    pub(crate) const fn size(&self) -> usize {
-        crate::util::packed_guid_size(&self.transport_guid) // transport_guid: PackedGuid
-        + 16 // transport_position: Vector4d
-    }
+    pub transport: TransportInfo,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, PartialOrd, Default)]

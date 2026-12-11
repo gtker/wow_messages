@@ -40,29 +40,29 @@ If flags contains `ON_TRANSPORT`:
 
 | Offset | Size / Endianness | Type | Name | Comment |
 | ------ | ----------------- | ---- | ---- | ------- |
-| 0x18 | - / - | [TransportInfo](transportinfo.md) | transport |  |
+| 0x18 | 24 / - | [TransportInfo](transportinfo.md) | transport |  |
 
 If flags contains `SWIMMING`:
 
 | Offset | Size / Endianness | Type | Name | Comment |
 | ------ | ----------------- | ---- | ---- | ------- |
-| - | 4 / Little | f32 | pitch |  |
-| - | 4 / Little | f32 | fall_time |  |
+| 0x30 | 4 / Little | f32 | pitch |  |
+| 0x34 | 4 / Little | f32 | fall_time |  |
 
 If flags contains `JUMPING`:
 
 | Offset | Size / Endianness | Type | Name | Comment |
 | ------ | ----------------- | ---- | ---- | ------- |
-| - | 4 / Little | f32 | z_speed |  |
-| - | 4 / Little | f32 | cos_angle |  |
-| - | 4 / Little | f32 | sin_angle |  |
-| - | 4 / Little | f32 | xy_speed |  |
+| 0x38 | 4 / Little | f32 | z_speed |  |
+| 0x3C | 4 / Little | f32 | cos_angle |  |
+| 0x40 | 4 / Little | f32 | sin_angle |  |
+| 0x44 | 4 / Little | f32 | xy_speed |  |
 
 If flags contains `SPLINE_ELEVATION`:
 
 | Offset | Size / Endianness | Type | Name | Comment |
 | ------ | ----------------- | ---- | ---- | ------- |
-| - | 4 / Little | f32 | spline_elevation |  |
+| 0x48 | 4 / Little | f32 | spline_elevation |  |
 
 
 Used in:

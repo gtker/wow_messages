@@ -1,7 +1,7 @@
 #tag_all versions "1.12";
 
 struct TransportInfo {
-    PackedGuid guid;
+    Guid guid;
     Vector4d position;
 }
 

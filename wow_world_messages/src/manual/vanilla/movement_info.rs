@@ -2,7 +2,7 @@ use crate::vanilla::{
     MovementBlock_MovementFlags, MovementBlock_MovementFlags_Jumping,
     MovementBlock_MovementFlags_OnTransport, MovementBlock_MovementFlags_SplineElevation,
     MovementBlock_MovementFlags_SplineEnabled, MovementBlock_MovementFlags_Swimming,
-    MovementBlock_UpdateFlag_Living, MovementInfo,
+    MovementBlock_UpdateFlag_Living, MovementInfo, TransportInfo,
 };
 
 impl MovementInfo {
@@ -21,8 +21,10 @@ impl MovementInfo {
             self.flags
                 .get_on_transport()
                 .map(|t| MovementBlock_MovementFlags_OnTransport {
-                    transport_guid: t.transport.guid,
-                    transport_position: t.transport.position,
+                    transport: TransportInfo {
+                        guid: t.transport.guid,
+                        position: t.transport.position,
+                    },
                 });
 
         let jumping = self

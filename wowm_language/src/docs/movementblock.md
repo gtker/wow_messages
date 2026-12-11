@@ -13,8 +13,7 @@ struct MovementBlock {
         u32 timestamp;
         Vector4d living_position;
         if (flags & ON_TRANSPORT) {
-            PackedGuid transport_guid;
-            Vector4d transport_position;
+            TransportInfo transport;
         }
         if (flags & SWIMMING) {
             f32 pitch;

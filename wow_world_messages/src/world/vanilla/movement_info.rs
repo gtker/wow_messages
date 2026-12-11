@@ -29,7 +29,7 @@ use crate::vanilla::{
 ///     }
 /// }
 /// ```
-#[derive(Debug, Clone, PartialEq, PartialOrd, Default)]
+#[derive(Debug, Clone, Copy, PartialEq, PartialOrd, Default)]
 pub struct MovementInfo {
     pub flags: MovementInfo_MovementFlags,
     pub timestamp: u32,
@@ -189,7 +189,7 @@ impl MovementInfo {
     }
 }
 
-#[derive(Debug, Clone, PartialEq, PartialOrd, Default)]
+#[derive(Debug, Clone, Copy, PartialEq, PartialOrd, Default)]
 pub struct MovementInfo_MovementFlags {
     inner: u32,
     jumping: Option<MovementInfo_MovementFlags_Jumping>,
@@ -857,7 +857,7 @@ impl MovementInfo_MovementFlags {
         }
         + {
             if let Some(s) = &self.on_transport {
-                s.size()
+                24
             } else {
                 0
             }
@@ -885,15 +885,9 @@ pub struct MovementInfo_MovementFlags_Swimming {
     pub pitch: f32,
 }
 
-#[derive(Debug, Clone, PartialEq, PartialOrd, Default)]
+#[derive(Debug, Clone, Copy, PartialEq, PartialOrd, Default)]
 pub struct MovementInfo_MovementFlags_OnTransport {
     pub transport: TransportInfo,
-}
-
-impl MovementInfo_MovementFlags_OnTransport {
-    pub(crate) const fn size(&self) -> usize {
-        self.transport.size() // transport: TransportInfo
-    }
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, PartialOrd, Default)]

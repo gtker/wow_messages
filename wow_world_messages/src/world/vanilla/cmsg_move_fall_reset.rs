@@ -19,7 +19,7 @@ pub struct CMSG_MOVE_FALL_RESET {
 impl crate::private::Sealed for CMSG_MOVE_FALL_RESET {}
 impl CMSG_MOVE_FALL_RESET {
     fn read_inner(mut r: &mut &[u8], body_size: u32) -> Result<Self, crate::errors::ParseErrorKind> {
-        if !(28..=77).contains(&body_size) {
+        if !(28..=76).contains(&body_size) {
             return Err(crate::errors::ParseErrorKind::InvalidSize);
         }
 
@@ -122,7 +122,7 @@ impl crate::Message for CMSG_MOVE_FALL_RESET {
         writeln!(s, "    /* position: Vector4d end */").unwrap();
         if let Some(if_statement) = &self.info.flags.get_on_transport() {
             writeln!(s, "    /* transport: TransportInfo start */").unwrap();
-            crate::util::write_bytes(&mut s, &mut bytes, crate::util::packed_guid_size(&if_statement.transport.guid), "guid", "            ");
+            crate::util::write_bytes(&mut s, &mut bytes, 8, "guid", "            ");
             writeln!(s, "    /* position: Vector4d start */").unwrap();
             crate::util::write_bytes(&mut s, &mut bytes, 4, "x", "                ");
             crate::util::write_bytes(&mut s, &mut bytes, 4, "y", "                ");
