@@ -161,7 +161,14 @@ async fn read_client_message<R: AsyncReadExt + Unpin + Send>(
     if written != frame {
         let reparsed = ClientOpcodeMessage::tokio_read_unencrypted(&written[..]).await;
         return Err(identical_error(
-            "client", &m, &reparsed, &written, &frame, 6,
+            "client",
+            m.message_name(),
+            m.to_test_case_string(),
+            &m,
+            &reparsed,
+            &written,
+            &frame,
+            6,
         ));
     }
 
@@ -209,7 +216,14 @@ async fn read_server_message<R: AsyncReadExt + Unpin + Send>(
         if written != frame {
             let reparsed = ServerOpcodeMessage::tokio_read_unencrypted(&written[..]).await;
             return Err(identical_error(
-                "server", &m, &reparsed, &written, &frame, 4,
+                "server",
+                m.message_name(),
+                m.to_test_case_string(),
+                &m,
+                &reparsed,
+                &written,
+                &frame,
+                4,
             ));
         }
     }
@@ -220,6 +234,8 @@ async fn read_server_message<R: AsyncReadExt + Unpin + Send>(
 /// Describes a message that was written differently than it was read.
 fn identical_error(
     sender: &str,
+    name: &str,
+    test_case: Option<String>,
     m: &impl std::fmt::Debug,
     reparsed: &impl std::fmt::Debug,
     written: &[u8],
@@ -238,19 +254,15 @@ fn identical_error(
         .zip(written)
         .position(|(a, b)| a != b)
         .unwrap_or_else(|| original.len().min(written.len()));
-    let debug = format!("{m:?}");
-    let name = debug
-        .split(|c: char| !(c.is_alphanumeric() || c == '_'))
-        .next()
-        .unwrap_or("UNKNOWN");
+    let test_case = test_case.unwrap_or_else(|| wowm_test_named(name, original, header_length));
 
     format!(
-        "{sender} message {name} written differently than read, first difference at byte {first_difference}\nparsed original: {m:#?}\nparsed from written bytes: {reparsed:#?}\noriginal ({} bytes): {}\nwritten  ({} bytes): {}\nwowm test for original bytes:\n{}",
+        "{sender} message {name} written differently than read, first difference at byte {first_difference}\nparsed original: {m:#?}\nparsed from written bytes: {reparsed:#?}\noriginal ({} bytes): {}\nwritten  ({} bytes): {}\nwowm test for parsed original:\n{}",
         original.len(),
         hex(original),
         written.len(),
         hex(written),
-        wowm_test_named(name, original, header_length),
+        test_case,
     )
 }
 
