@@ -2799,6 +2799,440 @@
               "when": {
                 "op": "eq",
                 "field": "opcode",
+                "value": "MSG_MOVE_START_FORWARD"
+              },
+              "fields": [
+                {
+                  "name": "info",
+                  "type": "MovementInfo"
+                }
+              ]
+            },
+            {
+              "when": {
+                "op": "eq",
+                "field": "opcode",
+                "value": "MSG_MOVE_START_BACKWARD"
+              },
+              "fields": [
+                {
+                  "name": "info",
+                  "type": "MovementInfo"
+                }
+              ]
+            },
+            {
+              "when": {
+                "op": "eq",
+                "field": "opcode",
+                "value": "MSG_MOVE_STOP"
+              },
+              "fields": [
+                {
+                  "name": "info",
+                  "type": "MovementInfo"
+                }
+              ]
+            },
+            {
+              "when": {
+                "op": "eq",
+                "field": "opcode",
+                "value": "MSG_MOVE_START_STRAFE_LEFT"
+              },
+              "fields": [
+                {
+                  "name": "info",
+                  "type": "MovementInfo"
+                }
+              ]
+            },
+            {
+              "when": {
+                "op": "eq",
+                "field": "opcode",
+                "value": "MSG_MOVE_START_STRAFE_RIGHT"
+              },
+              "fields": [
+                {
+                  "name": "info",
+                  "type": "MovementInfo"
+                }
+              ]
+            },
+            {
+              "when": {
+                "op": "eq",
+                "field": "opcode",
+                "value": "MSG_MOVE_STOP_STRAFE"
+              },
+              "fields": [
+                {
+                  "name": "info",
+                  "type": "MovementInfo"
+                }
+              ]
+            },
+            {
+              "when": {
+                "op": "eq",
+                "field": "opcode",
+                "value": "MSG_MOVE_JUMP"
+              },
+              "fields": [
+                {
+                  "name": "info",
+                  "type": "MovementInfo"
+                }
+              ]
+            },
+            {
+              "when": {
+                "op": "eq",
+                "field": "opcode",
+                "value": "MSG_MOVE_START_TURN_LEFT"
+              },
+              "fields": [
+                {
+                  "name": "info",
+                  "type": "MovementInfo"
+                }
+              ]
+            },
+            {
+              "when": {
+                "op": "eq",
+                "field": "opcode",
+                "value": "MSG_MOVE_START_TURN_RIGHT"
+              },
+              "fields": [
+                {
+                  "name": "info",
+                  "type": "MovementInfo"
+                }
+              ]
+            },
+            {
+              "when": {
+                "op": "eq",
+                "field": "opcode",
+                "value": "MSG_MOVE_STOP_TURN"
+              },
+              "fields": [
+                {
+                  "name": "info",
+                  "type": "MovementInfo"
+                }
+              ]
+            },
+            {
+              "when": {
+                "op": "eq",
+                "field": "opcode",
+                "value": "MSG_MOVE_START_PITCH_UP"
+              },
+              "fields": [
+                {
+                  "name": "info",
+                  "type": "MovementInfo"
+                }
+              ]
+            },
+            {
+              "when": {
+                "op": "eq",
+                "field": "opcode",
+                "value": "MSG_MOVE_START_PITCH_DOWN"
+              },
+              "fields": [
+                {
+                  "name": "info",
+                  "type": "MovementInfo"
+                }
+              ]
+            },
+            {
+              "when": {
+                "op": "eq",
+                "field": "opcode",
+                "value": "MSG_MOVE_STOP_PITCH"
+              },
+              "fields": [
+                {
+                  "name": "info",
+                  "type": "MovementInfo"
+                }
+              ]
+            },
+            {
+              "when": {
+                "op": "eq",
+                "field": "opcode",
+                "value": "MSG_MOVE_SET_RUN_MODE"
+              },
+              "fields": [
+                {
+                  "name": "info",
+                  "type": "MovementInfo"
+                }
+              ]
+            },
+            {
+              "when": {
+                "op": "eq",
+                "field": "opcode",
+                "value": "MSG_MOVE_SET_WALK_MODE"
+              },
+              "fields": [
+                {
+                  "name": "info",
+                  "type": "MovementInfo"
+                }
+              ]
+            },
+            {
+              "when": {
+                "op": "eq",
+                "field": "opcode",
+                "value": "MSG_MOVE_FALL_LAND"
+              },
+              "fields": [
+                {
+                  "name": "info",
+                  "type": "MovementInfo"
+                }
+              ]
+            },
+            {
+              "when": {
+                "op": "eq",
+                "field": "opcode",
+                "value": "MSG_MOVE_START_SWIM"
+              },
+              "fields": [
+                {
+                  "name": "info",
+                  "type": "MovementInfo"
+                }
+              ]
+            },
+            {
+              "when": {
+                "op": "eq",
+                "field": "opcode",
+                "value": "MSG_MOVE_STOP_SWIM"
+              },
+              "fields": [
+                {
+                  "name": "info",
+                  "type": "MovementInfo"
+                }
+              ]
+            },
+            {
+              "when": {
+                "op": "eq",
+                "field": "opcode",
+                "value": "MSG_MOVE_SET_FACING"
+              },
+              "fields": [
+                {
+                  "name": "info",
+                  "type": "MovementInfo"
+                }
+              ]
+            },
+            {
+              "when": {
+                "op": "eq",
+                "field": "opcode",
+                "value": "MSG_MOVE_SET_PITCH"
+              },
+              "fields": [
+                {
+                  "name": "info",
+                  "type": "MovementInfo"
+                }
+              ]
+            },
+            {
+              "when": {
+                "op": "eq",
+                "field": "opcode",
+                "value": "MSG_MOVE_ROOT"
+              },
+              "fields": [
+                {
+                  "name": "info",
+                  "type": "MovementInfo"
+                }
+              ]
+            },
+            {
+              "when": {
+                "op": "eq",
+                "field": "opcode",
+                "value": "MSG_MOVE_UNROOT"
+              },
+              "fields": [
+                {
+                  "name": "info",
+                  "type": "MovementInfo"
+                }
+              ]
+            },
+            {
+              "when": {
+                "op": "eq",
+                "field": "opcode",
+                "value": "MSG_MOVE_HEARTBEAT"
+              },
+              "fields": [
+                {
+                  "name": "info",
+                  "type": "MovementInfo"
+                }
+              ]
+            },
+            {
+              "when": {
+                "op": "eq",
+                "field": "opcode",
+                "value": "MSG_MOVE_HOVER"
+              },
+              "fields": [
+                {
+                  "name": "info",
+                  "type": "MovementInfo"
+                }
+              ]
+            },
+            {
+              "when": {
+                "op": "eq",
+                "field": "opcode",
+                "value": "MSG_MOVE_FEATHER_FALL"
+              },
+              "fields": [
+                {
+                  "name": "info",
+                  "type": "MovementInfo"
+                }
+              ]
+            },
+            {
+              "when": {
+                "op": "eq",
+                "field": "opcode",
+                "value": "MSG_MOVE_WATER_WALK"
+              },
+              "fields": [
+                {
+                  "name": "info",
+                  "type": "MovementInfo"
+                }
+              ]
+            },
+            {
+              "when": {
+                "op": "eq",
+                "field": "opcode",
+                "value": "MSG_MOVE_SET_RUN_SPEED"
+              },
+              "fields": [
+                {
+                  "name": "info",
+                  "type": "MovementInfo"
+                }
+              ]
+            },
+            {
+              "when": {
+                "op": "eq",
+                "field": "opcode",
+                "value": "MSG_MOVE_SET_RUN_BACK_SPEED"
+              },
+              "fields": [
+                {
+                  "name": "info",
+                  "type": "MovementInfo"
+                }
+              ]
+            },
+            {
+              "when": {
+                "op": "eq",
+                "field": "opcode",
+                "value": "MSG_MOVE_SET_WALK_SPEED"
+              },
+              "fields": [
+                {
+                  "name": "info",
+                  "type": "MovementInfo"
+                }
+              ]
+            },
+            {
+              "when": {
+                "op": "eq",
+                "field": "opcode",
+                "value": "MSG_MOVE_SET_SWIM_SPEED"
+              },
+              "fields": [
+                {
+                  "name": "info",
+                  "type": "MovementInfo"
+                }
+              ]
+            },
+            {
+              "when": {
+                "op": "eq",
+                "field": "opcode",
+                "value": "MSG_MOVE_SET_SWIM_BACK_SPEED"
+              },
+              "fields": [
+                {
+                  "name": "info",
+                  "type": "MovementInfo"
+                }
+              ]
+            },
+            {
+              "when": {
+                "op": "eq",
+                "field": "opcode",
+                "value": "MSG_MOVE_SET_TURN_RATE"
+              },
+              "fields": [
+                {
+                  "name": "info",
+                  "type": "MovementInfo"
+                }
+              ]
+            },
+            {
+              "when": {
+                "op": "eq",
+                "field": "opcode",
+                "value": "MSG_MOVE_KNOCK_BACK"
+              },
+              "fields": [
+                {
+                  "name": "info",
+                  "type": "MovementInfo"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "if_chain",
+          "branches": [
+            {
+              "when": {
+                "op": "eq",
+                "field": "opcode",
                 "value": "SMSG_SPLINE_SET_RUN_SPEED"
               },
               "fields": [
@@ -2877,6 +3311,122 @@
               "when": {
                 "op": "eq",
                 "field": "opcode",
+                "value": "MSG_MOVE_SET_RUN_SPEED"
+              },
+              "fields": [
+                {
+                  "name": "speed",
+                  "type": "float"
+                }
+              ]
+            },
+            {
+              "when": {
+                "op": "eq",
+                "field": "opcode",
+                "value": "MSG_MOVE_SET_RUN_BACK_SPEED"
+              },
+              "fields": [
+                {
+                  "name": "speed",
+                  "type": "float"
+                }
+              ]
+            },
+            {
+              "when": {
+                "op": "eq",
+                "field": "opcode",
+                "value": "MSG_MOVE_SET_WALK_SPEED"
+              },
+              "fields": [
+                {
+                  "name": "speed",
+                  "type": "float"
+                }
+              ]
+            },
+            {
+              "when": {
+                "op": "eq",
+                "field": "opcode",
+                "value": "MSG_MOVE_SET_SWIM_SPEED"
+              },
+              "fields": [
+                {
+                  "name": "speed",
+                  "type": "float"
+                }
+              ]
+            },
+            {
+              "when": {
+                "op": "eq",
+                "field": "opcode",
+                "value": "MSG_MOVE_SET_SWIM_BACK_SPEED"
+              },
+              "fields": [
+                {
+                  "name": "speed",
+                  "type": "float"
+                }
+              ]
+            },
+            {
+              "when": {
+                "op": "eq",
+                "field": "opcode",
+                "value": "MSG_MOVE_SET_TURN_RATE"
+              },
+              "fields": [
+                {
+                  "name": "speed",
+                  "type": "float"
+                }
+              ]
+            },
+            {
+              "when": {
+                "op": "eq",
+                "field": "opcode",
+                "value": "MSG_MOVE_KNOCK_BACK"
+              },
+              "fields": [
+                {
+                  "name": "cos_angle",
+                  "type": "float"
+                },
+                {
+                  "name": "sin_angle",
+                  "type": "float"
+                },
+                {
+                  "name": "x_y_speed",
+                  "type": "float"
+                },
+                {
+                  "name": "z_speed",
+                  "type": "float"
+                }
+              ]
+            },
+            {
+              "when": {
+                "op": "eq",
+                "field": "opcode",
+                "value": "MSG_MOVE_TIME_SKIPPED"
+              },
+              "fields": [
+                {
+                  "name": "time_skipped",
+                  "type": "uint32"
+                }
+              ]
+            },
+            {
+              "when": {
+                "op": "eq",
+                "field": "opcode",
                 "value": "SMSG_MONSTER_MOVE"
               },
               "fields": [
@@ -2911,6 +3461,40 @@
       "kind": "enum",
       "underlying": "uint16",
       "values": {
+        "MSG_MOVE_FALL_LAND": 201,
+        "MSG_MOVE_FEATHER_FALL": 688,
+        "MSG_MOVE_HEARTBEAT": 238,
+        "MSG_MOVE_HOVER": 247,
+        "MSG_MOVE_JUMP": 187,
+        "MSG_MOVE_KNOCK_BACK": 241,
+        "MSG_MOVE_ROOT": 236,
+        "MSG_MOVE_SET_FACING": 218,
+        "MSG_MOVE_SET_PITCH": 219,
+        "MSG_MOVE_SET_RUN_BACK_SPEED": 207,
+        "MSG_MOVE_SET_RUN_MODE": 194,
+        "MSG_MOVE_SET_RUN_SPEED": 205,
+        "MSG_MOVE_SET_SWIM_BACK_SPEED": 213,
+        "MSG_MOVE_SET_SWIM_SPEED": 211,
+        "MSG_MOVE_SET_TURN_RATE": 216,
+        "MSG_MOVE_SET_WALK_MODE": 195,
+        "MSG_MOVE_SET_WALK_SPEED": 209,
+        "MSG_MOVE_START_BACKWARD": 182,
+        "MSG_MOVE_START_FORWARD": 181,
+        "MSG_MOVE_START_PITCH_DOWN": 192,
+        "MSG_MOVE_START_PITCH_UP": 191,
+        "MSG_MOVE_START_STRAFE_LEFT": 184,
+        "MSG_MOVE_START_STRAFE_RIGHT": 185,
+        "MSG_MOVE_START_SWIM": 202,
+        "MSG_MOVE_START_TURN_LEFT": 188,
+        "MSG_MOVE_START_TURN_RIGHT": 189,
+        "MSG_MOVE_STOP": 183,
+        "MSG_MOVE_STOP_PITCH": 193,
+        "MSG_MOVE_STOP_STRAFE": 186,
+        "MSG_MOVE_STOP_SWIM": 203,
+        "MSG_MOVE_STOP_TURN": 190,
+        "MSG_MOVE_TIME_SKIPPED": 793,
+        "MSG_MOVE_UNROOT": 237,
+        "MSG_MOVE_WATER_WALK": 689,
         "SMSG_MONSTER_MOVE": 221,
         "SMSG_MONSTER_MOVE_TRANSPORT": 686,
         "SMSG_SPLINE_MOVE_FEATHER_FALL": 773,

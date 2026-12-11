@@ -3951,13 +3951,96 @@
                     ptvcursor_add(ptv, hf_woww_size_struct, 1, ENC_LITTLE_ENDIAN);
                     ptvcursor_add_ret_uint(ptv, hf_woww_compressed_move_opcode, 2, ENC_LITTLE_ENDIAN, &opcode);
                     add_packed_guid(ptv, pinfo);
+                    if (opcode == COMPRESSED_MOVE_OPCODE_MSG_MOVE_START_FORWARD
+                     || opcode == COMPRESSED_MOVE_OPCODE_MSG_MOVE_START_BACKWARD
+                     || opcode == COMPRESSED_MOVE_OPCODE_MSG_MOVE_STOP
+                     || opcode == COMPRESSED_MOVE_OPCODE_MSG_MOVE_START_STRAFE_LEFT
+                     || opcode == COMPRESSED_MOVE_OPCODE_MSG_MOVE_START_STRAFE_RIGHT
+                     || opcode == COMPRESSED_MOVE_OPCODE_MSG_MOVE_STOP_STRAFE
+                     || opcode == COMPRESSED_MOVE_OPCODE_MSG_MOVE_JUMP
+                     || opcode == COMPRESSED_MOVE_OPCODE_MSG_MOVE_START_TURN_LEFT
+                     || opcode == COMPRESSED_MOVE_OPCODE_MSG_MOVE_START_TURN_RIGHT
+                     || opcode == COMPRESSED_MOVE_OPCODE_MSG_MOVE_STOP_TURN
+                     || opcode == COMPRESSED_MOVE_OPCODE_MSG_MOVE_START_PITCH_UP
+                     || opcode == COMPRESSED_MOVE_OPCODE_MSG_MOVE_START_PITCH_DOWN
+                     || opcode == COMPRESSED_MOVE_OPCODE_MSG_MOVE_STOP_PITCH
+                     || opcode == COMPRESSED_MOVE_OPCODE_MSG_MOVE_SET_RUN_MODE
+                     || opcode == COMPRESSED_MOVE_OPCODE_MSG_MOVE_SET_WALK_MODE
+                     || opcode == COMPRESSED_MOVE_OPCODE_MSG_MOVE_FALL_LAND
+                     || opcode == COMPRESSED_MOVE_OPCODE_MSG_MOVE_START_SWIM
+                     || opcode == COMPRESSED_MOVE_OPCODE_MSG_MOVE_STOP_SWIM
+                     || opcode == COMPRESSED_MOVE_OPCODE_MSG_MOVE_SET_FACING
+                     || opcode == COMPRESSED_MOVE_OPCODE_MSG_MOVE_SET_PITCH
+                     || opcode == COMPRESSED_MOVE_OPCODE_MSG_MOVE_ROOT
+                     || opcode == COMPRESSED_MOVE_OPCODE_MSG_MOVE_UNROOT
+                     || opcode == COMPRESSED_MOVE_OPCODE_MSG_MOVE_HEARTBEAT
+                     || opcode == COMPRESSED_MOVE_OPCODE_MSG_MOVE_HOVER
+                     || opcode == COMPRESSED_MOVE_OPCODE_MSG_MOVE_FEATHER_FALL
+                     || opcode == COMPRESSED_MOVE_OPCODE_MSG_MOVE_WATER_WALK
+                     || opcode == COMPRESSED_MOVE_OPCODE_MSG_MOVE_SET_RUN_SPEED
+                     || opcode == COMPRESSED_MOVE_OPCODE_MSG_MOVE_SET_RUN_BACK_SPEED
+                     || opcode == COMPRESSED_MOVE_OPCODE_MSG_MOVE_SET_WALK_SPEED
+                     || opcode == COMPRESSED_MOVE_OPCODE_MSG_MOVE_SET_SWIM_SPEED
+                     || opcode == COMPRESSED_MOVE_OPCODE_MSG_MOVE_SET_SWIM_BACK_SPEED
+                     || opcode == COMPRESSED_MOVE_OPCODE_MSG_MOVE_SET_TURN_RATE
+                     || opcode == COMPRESSED_MOVE_OPCODE_MSG_MOVE_KNOCK_BACK) {
+                        ptvcursor_add_text_with_subtree(ptv, SUBTREE_UNDEFINED_LENGTH, ett_message, "MovementInfo");
+                        ptvcursor_add_ret_uint(ptv, hf_woww_movement_flags, 4, ENC_LITTLE_ENDIAN, &flags);
+                        ptvcursor_add(ptv, hf_woww_timestamp, 4, ENC_LITTLE_ENDIAN);
+                        ptvcursor_add_text_with_subtree(ptv, SUBTREE_UNDEFINED_LENGTH, ett_message, "Vector4d");
+                        ptvcursor_add(ptv, hf_woww_x, 4, ENC_LITTLE_ENDIAN);
+                        ptvcursor_add(ptv, hf_woww_y, 4, ENC_LITTLE_ENDIAN);
+                        ptvcursor_add(ptv, hf_woww_z, 4, ENC_LITTLE_ENDIAN);
+                        ptvcursor_add(ptv, hf_woww_orientation, 4, ENC_LITTLE_ENDIAN);
+                        ptvcursor_pop_subtree(ptv);
+                        if (flags & MOVEMENT_FLAGS_ON_TRANSPORT) {
+                            ptvcursor_add_text_with_subtree(ptv, SUBTREE_UNDEFINED_LENGTH, ett_message, "TransportInfo");
+                            ptvcursor_add(ptv, hf_woww_guid, 8, ENC_LITTLE_ENDIAN);
+                            ptvcursor_add_text_with_subtree(ptv, SUBTREE_UNDEFINED_LENGTH, ett_message, "Vector4d");
+                            ptvcursor_add(ptv, hf_woww_x, 4, ENC_LITTLE_ENDIAN);
+                            ptvcursor_add(ptv, hf_woww_y, 4, ENC_LITTLE_ENDIAN);
+                            ptvcursor_add(ptv, hf_woww_z, 4, ENC_LITTLE_ENDIAN);
+                            ptvcursor_add(ptv, hf_woww_orientation, 4, ENC_LITTLE_ENDIAN);
+                            ptvcursor_pop_subtree(ptv);
+                            ptvcursor_pop_subtree(ptv);
+                        }
+                        if (flags & MOVEMENT_FLAGS_SWIMMING) {
+                            ptvcursor_add(ptv, hf_woww_pitch, 4, ENC_LITTLE_ENDIAN);
+                        }
+                        ptvcursor_add(ptv, hf_woww_fall_time, 4, ENC_LITTLE_ENDIAN);
+                        if (flags & MOVEMENT_FLAGS_JUMPING) {
+                            ptvcursor_add(ptv, hf_woww_z_speed, 4, ENC_LITTLE_ENDIAN);
+                            ptvcursor_add(ptv, hf_woww_cos_angle, 4, ENC_LITTLE_ENDIAN);
+                            ptvcursor_add(ptv, hf_woww_sin_angle, 4, ENC_LITTLE_ENDIAN);
+                            ptvcursor_add(ptv, hf_woww_xy_speed, 4, ENC_LITTLE_ENDIAN);
+                        }
+                        if (flags & MOVEMENT_FLAGS_SPLINE_ELEVATION) {
+                            ptvcursor_add(ptv, hf_woww_spline_elevation, 4, ENC_LITTLE_ENDIAN);
+                        }
+                        ptvcursor_pop_subtree(ptv);
+                    }
                     if (opcode == COMPRESSED_MOVE_OPCODE_SMSG_SPLINE_SET_RUN_SPEED
                      || opcode == COMPRESSED_MOVE_OPCODE_SMSG_SPLINE_SET_RUN_BACK_SPEED
                      || opcode == COMPRESSED_MOVE_OPCODE_SMSG_SPLINE_SET_SWIM_SPEED
                      || opcode == COMPRESSED_MOVE_OPCODE_SMSG_SPLINE_SET_WALK_SPEED
                      || opcode == COMPRESSED_MOVE_OPCODE_SMSG_SPLINE_SET_SWIM_BACK_SPEED
-                     || opcode == COMPRESSED_MOVE_OPCODE_SMSG_SPLINE_SET_TURN_RATE) {
+                     || opcode == COMPRESSED_MOVE_OPCODE_SMSG_SPLINE_SET_TURN_RATE
+                     || opcode == COMPRESSED_MOVE_OPCODE_MSG_MOVE_SET_RUN_SPEED
+                     || opcode == COMPRESSED_MOVE_OPCODE_MSG_MOVE_SET_RUN_BACK_SPEED
+                     || opcode == COMPRESSED_MOVE_OPCODE_MSG_MOVE_SET_WALK_SPEED
+                     || opcode == COMPRESSED_MOVE_OPCODE_MSG_MOVE_SET_SWIM_SPEED
+                     || opcode == COMPRESSED_MOVE_OPCODE_MSG_MOVE_SET_SWIM_BACK_SPEED
+                     || opcode == COMPRESSED_MOVE_OPCODE_MSG_MOVE_SET_TURN_RATE) {
                         ptvcursor_add(ptv, hf_woww_speed, 4, ENC_LITTLE_ENDIAN);
+                    }
+                    else if (opcode == COMPRESSED_MOVE_OPCODE_MSG_MOVE_KNOCK_BACK) {
+                        ptvcursor_add(ptv, hf_woww_cos_angle, 4, ENC_LITTLE_ENDIAN);
+                        ptvcursor_add(ptv, hf_woww_sin_angle, 4, ENC_LITTLE_ENDIAN);
+                        ptvcursor_add(ptv, hf_woww_x_y_speed, 4, ENC_LITTLE_ENDIAN);
+                        ptvcursor_add(ptv, hf_woww_z_speed, 4, ENC_LITTLE_ENDIAN);
+                    }
+                    else if (opcode == COMPRESSED_MOVE_OPCODE_MSG_MOVE_TIME_SKIPPED) {
+                        ptvcursor_add(ptv, hf_woww_time_skipped, 4, ENC_LITTLE_ENDIAN);
                     }
                     else if (opcode == COMPRESSED_MOVE_OPCODE_SMSG_MONSTER_MOVE) {
                         ptvcursor_add_text_with_subtree(ptv, SUBTREE_UNDEFINED_LENGTH, ett_message, "MonsterMove");

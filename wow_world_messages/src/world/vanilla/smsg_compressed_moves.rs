@@ -3,7 +3,7 @@ use std::io::{Read, Write};
 
 use crate::vanilla::CompressedMove;
 
-/// Auto generated from the original `wowm` in file [`wow_message_parser/wowm/world/movement/smsg/smsg_compressed_moves.wowm:66`](https://github.com/gtker/wow_messages/tree/main/wow_message_parser/wowm/world/movement/smsg/smsg_compressed_moves.wowm#L66):
+/// Auto generated from the original `wowm` in file [`wow_message_parser/wowm/world/movement/smsg/smsg_compressed_moves.wowm:148`](https://github.com/gtker/wow_messages/tree/main/wow_message_parser/wowm/world/movement/smsg/smsg_compressed_moves.wowm#L148):
 /// ```text
 /// smsg SMSG_COMPRESSED_MOVES = 0x02FB {
 ///     CompressedMove[-] moves;

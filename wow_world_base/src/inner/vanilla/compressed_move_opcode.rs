@@ -1,8 +1,41 @@
 /// Auto generated from the original `wowm` in file [`wow_message_parser/wowm/world/movement/smsg/smsg_compressed_moves.wowm:1`](https://github.com/gtker/wow_messages/tree/main/wow_message_parser/wowm/world/movement/smsg/smsg_compressed_moves.wowm#L1):
 /// ```text
 /// enum CompressedMoveOpcode : u16 {
+///     MSG_MOVE_START_FORWARD = 0x00B5;
+///     MSG_MOVE_START_BACKWARD = 0x00B6;
+///     MSG_MOVE_STOP = 0x00B7;
+///     MSG_MOVE_START_STRAFE_LEFT = 0x00B8;
+///     MSG_MOVE_START_STRAFE_RIGHT = 0x00B9;
+///     MSG_MOVE_STOP_STRAFE = 0x00BA;
+///     MSG_MOVE_JUMP = 0x00BB;
+///     MSG_MOVE_START_TURN_LEFT = 0x00BC;
+///     MSG_MOVE_START_TURN_RIGHT = 0x00BD;
+///     MSG_MOVE_STOP_TURN = 0x00BE;
+///     MSG_MOVE_START_PITCH_UP = 0x00BF;
+///     MSG_MOVE_START_PITCH_DOWN = 0x00C0;
+///     MSG_MOVE_STOP_PITCH = 0x00C1;
+///     MSG_MOVE_SET_RUN_MODE = 0x00C2;
+///     MSG_MOVE_SET_WALK_MODE = 0x00C3;
+///     MSG_MOVE_FALL_LAND = 0x00C9;
+///     MSG_MOVE_START_SWIM = 0x00CA;
+///     MSG_MOVE_STOP_SWIM = 0x00CB;
+///     MSG_MOVE_SET_RUN_SPEED = 0x00CD;
+///     MSG_MOVE_SET_RUN_BACK_SPEED = 0x00CF;
+///     MSG_MOVE_SET_WALK_SPEED = 0x00D1;
+///     MSG_MOVE_SET_SWIM_SPEED = 0x00D3;
+///     MSG_MOVE_SET_SWIM_BACK_SPEED = 0x00D5;
+///     MSG_MOVE_SET_TURN_RATE = 0x00D8;
+///     MSG_MOVE_SET_FACING = 0x00DA;
+///     MSG_MOVE_SET_PITCH = 0x00DB;
 ///     SMSG_MONSTER_MOVE = 0x00DD;
+///     MSG_MOVE_ROOT = 0x00EC;
+///     MSG_MOVE_UNROOT = 0x00ED;
+///     MSG_MOVE_HEARTBEAT = 0x00EE;
+///     MSG_MOVE_KNOCK_BACK = 0x00F1;
+///     MSG_MOVE_HOVER = 0x00F7;
 ///     SMSG_MONSTER_MOVE_TRANSPORT = 0x02AE;
+///     MSG_MOVE_FEATHER_FALL = 0x02B0;
+///     MSG_MOVE_WATER_WALK = 0x02B1;
 ///     SMSG_SPLINE_SET_RUN_SPEED = 0x02FE;
 ///     SMSG_SPLINE_SET_RUN_BACK_SPEED = 0x02FF;
 ///     SMSG_SPLINE_SET_SWIM_SPEED = 0x0300;
@@ -18,6 +51,7 @@
 ///     SMSG_SPLINE_MOVE_LAND_WALK = 0x030A;
 ///     SMSG_SPLINE_MOVE_SET_RUN_MODE = 0x030D;
 ///     SMSG_SPLINE_MOVE_SET_WALK_MODE = 0x030E;
+///     MSG_MOVE_TIME_SKIPPED = 0x0319;
 ///     SMSG_SPLINE_MOVE_ROOT = 0x031A;
 /// }
 /// ```
@@ -25,8 +59,41 @@
 #[cfg_attr(feature = "serde", derive(serde::Deserialize, serde::Serialize))]
 pub enum CompressedMoveOpcode {
     #[default]
+    MsgMoveStartForward,
+    MsgMoveStartBackward,
+    MsgMoveStop,
+    MsgMoveStartStrafeLeft,
+    MsgMoveStartStrafeRight,
+    MsgMoveStopStrafe,
+    MsgMoveJump,
+    MsgMoveStartTurnLeft,
+    MsgMoveStartTurnRight,
+    MsgMoveStopTurn,
+    MsgMoveStartPitchUp,
+    MsgMoveStartPitchDown,
+    MsgMoveStopPitch,
+    MsgMoveSetRunMode,
+    MsgMoveSetWalkMode,
+    MsgMoveFallLand,
+    MsgMoveStartSwim,
+    MsgMoveStopSwim,
+    MsgMoveSetRunSpeed,
+    MsgMoveSetRunBackSpeed,
+    MsgMoveSetWalkSpeed,
+    MsgMoveSetSwimSpeed,
+    MsgMoveSetSwimBackSpeed,
+    MsgMoveSetTurnRate,
+    MsgMoveSetFacing,
+    MsgMoveSetPitch,
     SmsgMonsterMove,
+    MsgMoveRoot,
+    MsgMoveUnroot,
+    MsgMoveHeartbeat,
+    MsgMoveKnockBack,
+    MsgMoveHover,
     SmsgMonsterMoveTransport,
+    MsgMoveFeatherFall,
+    MsgMoveWaterWalk,
     SmsgSplineSetRunSpeed,
     SmsgSplineSetRunBackSpeed,
     SmsgSplineSetSwimSpeed,
@@ -42,14 +109,48 @@ pub enum CompressedMoveOpcode {
     SmsgSplineMoveLandWalk,
     SmsgSplineMoveSetRunMode,
     SmsgSplineMoveSetWalkMode,
+    MsgMoveTimeSkipped,
     SmsgSplineMoveRoot,
 }
 
 impl CompressedMoveOpcode {
     pub const fn as_int(&self) -> u16 {
         match self {
+            Self::MsgMoveStartForward => 0xb5,
+            Self::MsgMoveStartBackward => 0xb6,
+            Self::MsgMoveStop => 0xb7,
+            Self::MsgMoveStartStrafeLeft => 0xb8,
+            Self::MsgMoveStartStrafeRight => 0xb9,
+            Self::MsgMoveStopStrafe => 0xba,
+            Self::MsgMoveJump => 0xbb,
+            Self::MsgMoveStartTurnLeft => 0xbc,
+            Self::MsgMoveStartTurnRight => 0xbd,
+            Self::MsgMoveStopTurn => 0xbe,
+            Self::MsgMoveStartPitchUp => 0xbf,
+            Self::MsgMoveStartPitchDown => 0xc0,
+            Self::MsgMoveStopPitch => 0xc1,
+            Self::MsgMoveSetRunMode => 0xc2,
+            Self::MsgMoveSetWalkMode => 0xc3,
+            Self::MsgMoveFallLand => 0xc9,
+            Self::MsgMoveStartSwim => 0xca,
+            Self::MsgMoveStopSwim => 0xcb,
+            Self::MsgMoveSetRunSpeed => 0xcd,
+            Self::MsgMoveSetRunBackSpeed => 0xcf,
+            Self::MsgMoveSetWalkSpeed => 0xd1,
+            Self::MsgMoveSetSwimSpeed => 0xd3,
+            Self::MsgMoveSetSwimBackSpeed => 0xd5,
+            Self::MsgMoveSetTurnRate => 0xd8,
+            Self::MsgMoveSetFacing => 0xda,
+            Self::MsgMoveSetPitch => 0xdb,
             Self::SmsgMonsterMove => 0xdd,
+            Self::MsgMoveRoot => 0xec,
+            Self::MsgMoveUnroot => 0xed,
+            Self::MsgMoveHeartbeat => 0xee,
+            Self::MsgMoveKnockBack => 0xf1,
+            Self::MsgMoveHover => 0xf7,
             Self::SmsgMonsterMoveTransport => 0x2ae,
+            Self::MsgMoveFeatherFall => 0x2b0,
+            Self::MsgMoveWaterWalk => 0x2b1,
             Self::SmsgSplineSetRunSpeed => 0x2fe,
             Self::SmsgSplineSetRunBackSpeed => 0x2ff,
             Self::SmsgSplineSetSwimSpeed => 0x300,
@@ -65,14 +166,48 @@ impl CompressedMoveOpcode {
             Self::SmsgSplineMoveLandWalk => 0x30a,
             Self::SmsgSplineMoveSetRunMode => 0x30d,
             Self::SmsgSplineMoveSetWalkMode => 0x30e,
+            Self::MsgMoveTimeSkipped => 0x319,
             Self::SmsgSplineMoveRoot => 0x31a,
         }
     }
 
-    pub const fn variants() -> [Self; 18] {
+    pub const fn variants() -> [Self; 52] {
         [
+            Self::MsgMoveStartForward,
+            Self::MsgMoveStartBackward,
+            Self::MsgMoveStop,
+            Self::MsgMoveStartStrafeLeft,
+            Self::MsgMoveStartStrafeRight,
+            Self::MsgMoveStopStrafe,
+            Self::MsgMoveJump,
+            Self::MsgMoveStartTurnLeft,
+            Self::MsgMoveStartTurnRight,
+            Self::MsgMoveStopTurn,
+            Self::MsgMoveStartPitchUp,
+            Self::MsgMoveStartPitchDown,
+            Self::MsgMoveStopPitch,
+            Self::MsgMoveSetRunMode,
+            Self::MsgMoveSetWalkMode,
+            Self::MsgMoveFallLand,
+            Self::MsgMoveStartSwim,
+            Self::MsgMoveStopSwim,
+            Self::MsgMoveSetRunSpeed,
+            Self::MsgMoveSetRunBackSpeed,
+            Self::MsgMoveSetWalkSpeed,
+            Self::MsgMoveSetSwimSpeed,
+            Self::MsgMoveSetSwimBackSpeed,
+            Self::MsgMoveSetTurnRate,
+            Self::MsgMoveSetFacing,
+            Self::MsgMoveSetPitch,
             Self::SmsgMonsterMove,
+            Self::MsgMoveRoot,
+            Self::MsgMoveUnroot,
+            Self::MsgMoveHeartbeat,
+            Self::MsgMoveKnockBack,
+            Self::MsgMoveHover,
             Self::SmsgMonsterMoveTransport,
+            Self::MsgMoveFeatherFall,
+            Self::MsgMoveWaterWalk,
             Self::SmsgSplineSetRunSpeed,
             Self::SmsgSplineSetRunBackSpeed,
             Self::SmsgSplineSetSwimSpeed,
@@ -88,14 +223,48 @@ impl CompressedMoveOpcode {
             Self::SmsgSplineMoveLandWalk,
             Self::SmsgSplineMoveSetRunMode,
             Self::SmsgSplineMoveSetWalkMode,
+            Self::MsgMoveTimeSkipped,
             Self::SmsgSplineMoveRoot,
         ]
     }
 
     pub const fn from_int(value: u16) -> Result<Self, crate::errors::EnumError> {
         match value {
+            181 => Ok(Self::MsgMoveStartForward),
+            182 => Ok(Self::MsgMoveStartBackward),
+            183 => Ok(Self::MsgMoveStop),
+            184 => Ok(Self::MsgMoveStartStrafeLeft),
+            185 => Ok(Self::MsgMoveStartStrafeRight),
+            186 => Ok(Self::MsgMoveStopStrafe),
+            187 => Ok(Self::MsgMoveJump),
+            188 => Ok(Self::MsgMoveStartTurnLeft),
+            189 => Ok(Self::MsgMoveStartTurnRight),
+            190 => Ok(Self::MsgMoveStopTurn),
+            191 => Ok(Self::MsgMoveStartPitchUp),
+            192 => Ok(Self::MsgMoveStartPitchDown),
+            193 => Ok(Self::MsgMoveStopPitch),
+            194 => Ok(Self::MsgMoveSetRunMode),
+            195 => Ok(Self::MsgMoveSetWalkMode),
+            201 => Ok(Self::MsgMoveFallLand),
+            202 => Ok(Self::MsgMoveStartSwim),
+            203 => Ok(Self::MsgMoveStopSwim),
+            205 => Ok(Self::MsgMoveSetRunSpeed),
+            207 => Ok(Self::MsgMoveSetRunBackSpeed),
+            209 => Ok(Self::MsgMoveSetWalkSpeed),
+            211 => Ok(Self::MsgMoveSetSwimSpeed),
+            213 => Ok(Self::MsgMoveSetSwimBackSpeed),
+            216 => Ok(Self::MsgMoveSetTurnRate),
+            218 => Ok(Self::MsgMoveSetFacing),
+            219 => Ok(Self::MsgMoveSetPitch),
             221 => Ok(Self::SmsgMonsterMove),
+            236 => Ok(Self::MsgMoveRoot),
+            237 => Ok(Self::MsgMoveUnroot),
+            238 => Ok(Self::MsgMoveHeartbeat),
+            241 => Ok(Self::MsgMoveKnockBack),
+            247 => Ok(Self::MsgMoveHover),
             686 => Ok(Self::SmsgMonsterMoveTransport),
+            688 => Ok(Self::MsgMoveFeatherFall),
+            689 => Ok(Self::MsgMoveWaterWalk),
             766 => Ok(Self::SmsgSplineSetRunSpeed),
             767 => Ok(Self::SmsgSplineSetRunBackSpeed),
             768 => Ok(Self::SmsgSplineSetSwimSpeed),
@@ -111,6 +280,7 @@ impl CompressedMoveOpcode {
             778 => Ok(Self::SmsgSplineMoveLandWalk),
             781 => Ok(Self::SmsgSplineMoveSetRunMode),
             782 => Ok(Self::SmsgSplineMoveSetWalkMode),
+            793 => Ok(Self::MsgMoveTimeSkipped),
             794 => Ok(Self::SmsgSplineMoveRoot),
             v => Err(crate::errors::EnumError::new(NAME, v as i128),)
         }
@@ -121,8 +291,41 @@ impl CompressedMoveOpcode {
 impl CompressedMoveOpcode {
     pub const fn as_test_case_value(&self) -> &'static str {
         match self {
+            Self::MsgMoveStartForward => "MSG_MOVE_START_FORWARD",
+            Self::MsgMoveStartBackward => "MSG_MOVE_START_BACKWARD",
+            Self::MsgMoveStop => "MSG_MOVE_STOP",
+            Self::MsgMoveStartStrafeLeft => "MSG_MOVE_START_STRAFE_LEFT",
+            Self::MsgMoveStartStrafeRight => "MSG_MOVE_START_STRAFE_RIGHT",
+            Self::MsgMoveStopStrafe => "MSG_MOVE_STOP_STRAFE",
+            Self::MsgMoveJump => "MSG_MOVE_JUMP",
+            Self::MsgMoveStartTurnLeft => "MSG_MOVE_START_TURN_LEFT",
+            Self::MsgMoveStartTurnRight => "MSG_MOVE_START_TURN_RIGHT",
+            Self::MsgMoveStopTurn => "MSG_MOVE_STOP_TURN",
+            Self::MsgMoveStartPitchUp => "MSG_MOVE_START_PITCH_UP",
+            Self::MsgMoveStartPitchDown => "MSG_MOVE_START_PITCH_DOWN",
+            Self::MsgMoveStopPitch => "MSG_MOVE_STOP_PITCH",
+            Self::MsgMoveSetRunMode => "MSG_MOVE_SET_RUN_MODE",
+            Self::MsgMoveSetWalkMode => "MSG_MOVE_SET_WALK_MODE",
+            Self::MsgMoveFallLand => "MSG_MOVE_FALL_LAND",
+            Self::MsgMoveStartSwim => "MSG_MOVE_START_SWIM",
+            Self::MsgMoveStopSwim => "MSG_MOVE_STOP_SWIM",
+            Self::MsgMoveSetRunSpeed => "MSG_MOVE_SET_RUN_SPEED",
+            Self::MsgMoveSetRunBackSpeed => "MSG_MOVE_SET_RUN_BACK_SPEED",
+            Self::MsgMoveSetWalkSpeed => "MSG_MOVE_SET_WALK_SPEED",
+            Self::MsgMoveSetSwimSpeed => "MSG_MOVE_SET_SWIM_SPEED",
+            Self::MsgMoveSetSwimBackSpeed => "MSG_MOVE_SET_SWIM_BACK_SPEED",
+            Self::MsgMoveSetTurnRate => "MSG_MOVE_SET_TURN_RATE",
+            Self::MsgMoveSetFacing => "MSG_MOVE_SET_FACING",
+            Self::MsgMoveSetPitch => "MSG_MOVE_SET_PITCH",
             Self::SmsgMonsterMove => "SMSG_MONSTER_MOVE",
+            Self::MsgMoveRoot => "MSG_MOVE_ROOT",
+            Self::MsgMoveUnroot => "MSG_MOVE_UNROOT",
+            Self::MsgMoveHeartbeat => "MSG_MOVE_HEARTBEAT",
+            Self::MsgMoveKnockBack => "MSG_MOVE_KNOCK_BACK",
+            Self::MsgMoveHover => "MSG_MOVE_HOVER",
             Self::SmsgMonsterMoveTransport => "SMSG_MONSTER_MOVE_TRANSPORT",
+            Self::MsgMoveFeatherFall => "MSG_MOVE_FEATHER_FALL",
+            Self::MsgMoveWaterWalk => "MSG_MOVE_WATER_WALK",
             Self::SmsgSplineSetRunSpeed => "SMSG_SPLINE_SET_RUN_SPEED",
             Self::SmsgSplineSetRunBackSpeed => "SMSG_SPLINE_SET_RUN_BACK_SPEED",
             Self::SmsgSplineSetSwimSpeed => "SMSG_SPLINE_SET_SWIM_SPEED",
@@ -138,6 +341,7 @@ impl CompressedMoveOpcode {
             Self::SmsgSplineMoveLandWalk => "SMSG_SPLINE_MOVE_LAND_WALK",
             Self::SmsgSplineMoveSetRunMode => "SMSG_SPLINE_MOVE_SET_RUN_MODE",
             Self::SmsgSplineMoveSetWalkMode => "SMSG_SPLINE_MOVE_SET_WALK_MODE",
+            Self::MsgMoveTimeSkipped => "MSG_MOVE_TIME_SKIPPED",
             Self::SmsgSplineMoveRoot => "SMSG_SPLINE_MOVE_ROOT",
         }
     }
@@ -149,8 +353,41 @@ const NAME: &str = "CompressedMoveOpcode";
 impl std::fmt::Display for CompressedMoveOpcode {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         f.write_str(match self {
+            Self::MsgMoveStartForward => "MsgMoveStartForward",
+            Self::MsgMoveStartBackward => "MsgMoveStartBackward",
+            Self::MsgMoveStop => "MsgMoveStop",
+            Self::MsgMoveStartStrafeLeft => "MsgMoveStartStrafeLeft",
+            Self::MsgMoveStartStrafeRight => "MsgMoveStartStrafeRight",
+            Self::MsgMoveStopStrafe => "MsgMoveStopStrafe",
+            Self::MsgMoveJump => "MsgMoveJump",
+            Self::MsgMoveStartTurnLeft => "MsgMoveStartTurnLeft",
+            Self::MsgMoveStartTurnRight => "MsgMoveStartTurnRight",
+            Self::MsgMoveStopTurn => "MsgMoveStopTurn",
+            Self::MsgMoveStartPitchUp => "MsgMoveStartPitchUp",
+            Self::MsgMoveStartPitchDown => "MsgMoveStartPitchDown",
+            Self::MsgMoveStopPitch => "MsgMoveStopPitch",
+            Self::MsgMoveSetRunMode => "MsgMoveSetRunMode",
+            Self::MsgMoveSetWalkMode => "MsgMoveSetWalkMode",
+            Self::MsgMoveFallLand => "MsgMoveFallLand",
+            Self::MsgMoveStartSwim => "MsgMoveStartSwim",
+            Self::MsgMoveStopSwim => "MsgMoveStopSwim",
+            Self::MsgMoveSetRunSpeed => "MsgMoveSetRunSpeed",
+            Self::MsgMoveSetRunBackSpeed => "MsgMoveSetRunBackSpeed",
+            Self::MsgMoveSetWalkSpeed => "MsgMoveSetWalkSpeed",
+            Self::MsgMoveSetSwimSpeed => "MsgMoveSetSwimSpeed",
+            Self::MsgMoveSetSwimBackSpeed => "MsgMoveSetSwimBackSpeed",
+            Self::MsgMoveSetTurnRate => "MsgMoveSetTurnRate",
+            Self::MsgMoveSetFacing => "MsgMoveSetFacing",
+            Self::MsgMoveSetPitch => "MsgMoveSetPitch",
             Self::SmsgMonsterMove => "SmsgMonsterMove",
+            Self::MsgMoveRoot => "MsgMoveRoot",
+            Self::MsgMoveUnroot => "MsgMoveUnroot",
+            Self::MsgMoveHeartbeat => "MsgMoveHeartbeat",
+            Self::MsgMoveKnockBack => "MsgMoveKnockBack",
+            Self::MsgMoveHover => "MsgMoveHover",
             Self::SmsgMonsterMoveTransport => "SmsgMonsterMoveTransport",
+            Self::MsgMoveFeatherFall => "MsgMoveFeatherFall",
+            Self::MsgMoveWaterWalk => "MsgMoveWaterWalk",
             Self::SmsgSplineSetRunSpeed => "SmsgSplineSetRunSpeed",
             Self::SmsgSplineSetRunBackSpeed => "SmsgSplineSetRunBackSpeed",
             Self::SmsgSplineSetSwimSpeed => "SmsgSplineSetSwimSpeed",
@@ -166,6 +403,7 @@ impl std::fmt::Display for CompressedMoveOpcode {
             Self::SmsgSplineMoveLandWalk => "SmsgSplineMoveLandWalk",
             Self::SmsgSplineMoveSetRunMode => "SmsgSplineMoveSetRunMode",
             Self::SmsgSplineMoveSetWalkMode => "SmsgSplineMoveSetWalkMode",
+            Self::MsgMoveTimeSkipped => "MsgMoveTimeSkipped",
             Self::SmsgSplineMoveRoot => "SmsgSplineMoveRoot",
         })
     }

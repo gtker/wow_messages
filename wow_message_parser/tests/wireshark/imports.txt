@@ -790,6 +790,7 @@ static int hf_woww_won;
 static int hf_woww_world_result;
 static int hf_woww_wrapped;
 static int hf_woww_x;
+static int hf_woww_x_y_speed;
 static int hf_woww_xy_speed;
 static int hf_woww_y;
 static int hf_woww_yesterday_honor;

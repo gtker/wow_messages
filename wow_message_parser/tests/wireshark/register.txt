@@ -4750,6 +4750,12 @@
                 NULL, HFILL
             }
         },
+        { &hf_woww_x_y_speed,
+            { "X Y Speed", "woww.x.y.speed",
+                FT_FLOAT, BASE_NONE, NULL, 0,
+                NULL, HFILL
+            }
+        },
         { &hf_woww_xy_speed,
             { "Xy Speed", "woww.xy.speed",
                 FT_FLOAT, BASE_NONE, NULL, 0,
