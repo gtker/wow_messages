@@ -68,16 +68,30 @@
       ]
     },
     {
-      "name": "spline_flags",
-      "type": "SplineFlag"
-    },
-    {
-      "name": "duration",
-      "type": "uint32"
-    },
-    {
-      "name": "splines",
-      "type": "MonsterMoveSplines"
+      "type": "if_chain",
+      "branches": [
+        {
+          "when": {
+            "op": "neq",
+            "field": "move_type",
+            "value": "STOP"
+          },
+          "fields": [
+            {
+              "name": "spline_flags",
+              "type": "SplineFlag"
+            },
+            {
+              "name": "duration",
+              "type": "uint32"
+            },
+            {
+              "name": "splines",
+              "type": "MonsterMoveSplines"
+            }
+          ]
+        }
+      ]
     }
   ]
 }

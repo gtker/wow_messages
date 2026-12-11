@@ -20,10 +20,11 @@ smsg SMSG_MONSTER_MOVE = 0x00DD {
     } else if (move_type == FACING_SPOT) {
         Vector3d position;
     }
-    /* TODO CORRECT_LAYOUT vmangos has STOP that does not include these for SMSG_COMPRESSED_MOVES */
-    SplineFlag spline_flags;
-    u32 duration;
-    MonsterMoveSplines splines;
+    if (move_type != STOP) {
+        SplineFlag spline_flags;
+        u32 duration;
+        MonsterMoveSplines splines;
+    }
 } {
     versions = "1.12 2";
 }
