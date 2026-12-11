@@ -5410,6 +5410,7 @@ pub enum ServerOpcodeMessage {
     SMSG_MOVE_NORMAL_FALL(Box<SMSG_MOVE_NORMAL_FALL>),
     SMSG_MOVE_SET_HOVER(Box<SMSG_MOVE_SET_HOVER>),
     SMSG_MOVE_UNSET_HOVER(Box<SMSG_MOVE_UNSET_HOVER>),
+    MSG_MOVE_HOVER(Box<MSG_MOVE_HOVER_Server>),
     SMSG_TRIGGER_CINEMATIC(SMSG_TRIGGER_CINEMATIC),
     SMSG_TUTORIAL_FLAGS(Box<SMSG_TUTORIAL_FLAGS>),
     SMSG_EMOTE(Box<SMSG_EMOTE>),
@@ -5768,6 +5769,7 @@ impl ServerOpcodeMessage {
             0x00F3 => Ok(Self::SMSG_MOVE_NORMAL_FALL(Box::new(<SMSG_MOVE_NORMAL_FALL as crate::Message>::read_body::<crate::traits::private::Internal>(&mut r, body_size).map_err(|a| a.opcode_convert())?))),
             0x00F4 => Ok(Self::SMSG_MOVE_SET_HOVER(Box::new(<SMSG_MOVE_SET_HOVER as crate::Message>::read_body::<crate::traits::private::Internal>(&mut r, body_size).map_err(|a| a.opcode_convert())?))),
             0x00F5 => Ok(Self::SMSG_MOVE_UNSET_HOVER(Box::new(<SMSG_MOVE_UNSET_HOVER as crate::Message>::read_body::<crate::traits::private::Internal>(&mut r, body_size).map_err(|a| a.opcode_convert())?))),
+            0x00F7 => Ok(Self::MSG_MOVE_HOVER(Box::new(<MSG_MOVE_HOVER_Server as crate::Message>::read_body::<crate::traits::private::Internal>(&mut r, body_size).map_err(|a| a.opcode_convert())?))),
             0x00FA => Ok(Self::SMSG_TRIGGER_CINEMATIC(<SMSG_TRIGGER_CINEMATIC as crate::Message>::read_body::<crate::traits::private::Internal>(&mut r, body_size).map_err(|a| a.opcode_convert())?)),
             0x00FD => Ok(Self::SMSG_TUTORIAL_FLAGS(Box::new(<SMSG_TUTORIAL_FLAGS as crate::Message>::read_body::<crate::traits::private::Internal>(&mut r, body_size).map_err(|a| a.opcode_convert())?))),
             0x0103 => Ok(Self::SMSG_EMOTE(Box::new(<SMSG_EMOTE as crate::Message>::read_body::<crate::traits::private::Internal>(&mut r, body_size).map_err(|a| a.opcode_convert())?))),
@@ -6194,6 +6196,7 @@ impl ServerOpcodeMessage {
             Self::SMSG_MOVE_NORMAL_FALL(c) => c.write_encrypted_server(w, e),
             Self::SMSG_MOVE_SET_HOVER(c) => c.write_encrypted_server(w, e),
             Self::SMSG_MOVE_UNSET_HOVER(c) => c.write_encrypted_server(w, e),
+            Self::MSG_MOVE_HOVER(c) => c.write_encrypted_server(w, e),
             Self::SMSG_TRIGGER_CINEMATIC(c) => c.write_encrypted_server(w, e),
             Self::SMSG_TUTORIAL_FLAGS(c) => c.write_encrypted_server(w, e),
             Self::SMSG_EMOTE(c) => c.write_encrypted_server(w, e),
@@ -6553,6 +6556,7 @@ impl ServerOpcodeMessage {
             Self::SMSG_MOVE_NORMAL_FALL(c) => c.write_unencrypted_server(w),
             Self::SMSG_MOVE_SET_HOVER(c) => c.write_unencrypted_server(w),
             Self::SMSG_MOVE_UNSET_HOVER(c) => c.write_unencrypted_server(w),
+            Self::MSG_MOVE_HOVER(c) => c.write_unencrypted_server(w),
             Self::SMSG_TRIGGER_CINEMATIC(c) => c.write_unencrypted_server(w),
             Self::SMSG_TUTORIAL_FLAGS(c) => c.write_unencrypted_server(w),
             Self::SMSG_EMOTE(c) => c.write_unencrypted_server(w),
@@ -6912,6 +6916,7 @@ impl ServerOpcodeMessage {
             Self::SMSG_MOVE_NORMAL_FALL(c) => c.tokio_write_encrypted_server(w, e).await,
             Self::SMSG_MOVE_SET_HOVER(c) => c.tokio_write_encrypted_server(w, e).await,
             Self::SMSG_MOVE_UNSET_HOVER(c) => c.tokio_write_encrypted_server(w, e).await,
+            Self::MSG_MOVE_HOVER(c) => c.tokio_write_encrypted_server(w, e).await,
             Self::SMSG_TRIGGER_CINEMATIC(c) => c.tokio_write_encrypted_server(w, e).await,
             Self::SMSG_TUTORIAL_FLAGS(c) => c.tokio_write_encrypted_server(w, e).await,
             Self::SMSG_EMOTE(c) => c.tokio_write_encrypted_server(w, e).await,
@@ -7271,6 +7276,7 @@ impl ServerOpcodeMessage {
             Self::SMSG_MOVE_NORMAL_FALL(c) => c.tokio_write_unencrypted_server(w).await,
             Self::SMSG_MOVE_SET_HOVER(c) => c.tokio_write_unencrypted_server(w).await,
             Self::SMSG_MOVE_UNSET_HOVER(c) => c.tokio_write_unencrypted_server(w).await,
+            Self::MSG_MOVE_HOVER(c) => c.tokio_write_unencrypted_server(w).await,
             Self::SMSG_TRIGGER_CINEMATIC(c) => c.tokio_write_unencrypted_server(w).await,
             Self::SMSG_TUTORIAL_FLAGS(c) => c.tokio_write_unencrypted_server(w).await,
             Self::SMSG_EMOTE(c) => c.tokio_write_unencrypted_server(w).await,
@@ -7630,6 +7636,7 @@ impl ServerOpcodeMessage {
             Self::SMSG_MOVE_NORMAL_FALL(c) => c.astd_write_encrypted_server(w, e).await,
             Self::SMSG_MOVE_SET_HOVER(c) => c.astd_write_encrypted_server(w, e).await,
             Self::SMSG_MOVE_UNSET_HOVER(c) => c.astd_write_encrypted_server(w, e).await,
+            Self::MSG_MOVE_HOVER(c) => c.astd_write_encrypted_server(w, e).await,
             Self::SMSG_TRIGGER_CINEMATIC(c) => c.astd_write_encrypted_server(w, e).await,
             Self::SMSG_TUTORIAL_FLAGS(c) => c.astd_write_encrypted_server(w, e).await,
             Self::SMSG_EMOTE(c) => c.astd_write_encrypted_server(w, e).await,
@@ -7989,6 +7996,7 @@ impl ServerOpcodeMessage {
             Self::SMSG_MOVE_NORMAL_FALL(c) => c.astd_write_unencrypted_server(w).await,
             Self::SMSG_MOVE_SET_HOVER(c) => c.astd_write_unencrypted_server(w).await,
             Self::SMSG_MOVE_UNSET_HOVER(c) => c.astd_write_unencrypted_server(w).await,
+            Self::MSG_MOVE_HOVER(c) => c.astd_write_unencrypted_server(w).await,
             Self::SMSG_TRIGGER_CINEMATIC(c) => c.astd_write_unencrypted_server(w).await,
             Self::SMSG_TUTORIAL_FLAGS(c) => c.astd_write_unencrypted_server(w).await,
             Self::SMSG_EMOTE(c) => c.astd_write_unencrypted_server(w).await,
@@ -8653,6 +8661,7 @@ impl ServerOpcodeMessage {
             Self::SMSG_MOVE_NORMAL_FALL(_) => "SMSG_MOVE_NORMAL_FALL",
             Self::SMSG_MOVE_SET_HOVER(_) => "SMSG_MOVE_SET_HOVER",
             Self::SMSG_MOVE_UNSET_HOVER(_) => "SMSG_MOVE_UNSET_HOVER",
+            Self::MSG_MOVE_HOVER(_) => "MSG_MOVE_HOVER_Server",
             Self::SMSG_TRIGGER_CINEMATIC(_) => "SMSG_TRIGGER_CINEMATIC",
             Self::SMSG_TUTORIAL_FLAGS(_) => "SMSG_TUTORIAL_FLAGS",
             Self::SMSG_EMOTE(_) => "SMSG_EMOTE",
@@ -9014,6 +9023,7 @@ impl std::fmt::Display for ServerOpcodeMessage {
             ServerOpcodeMessage::SMSG_MOVE_NORMAL_FALL(_) => "SMSG_MOVE_NORMAL_FALL",
             ServerOpcodeMessage::SMSG_MOVE_SET_HOVER(_) => "SMSG_MOVE_SET_HOVER",
             ServerOpcodeMessage::SMSG_MOVE_UNSET_HOVER(_) => "SMSG_MOVE_UNSET_HOVER",
+            ServerOpcodeMessage::MSG_MOVE_HOVER(_) => "MSG_MOVE_HOVER_Server",
             ServerOpcodeMessage::SMSG_TRIGGER_CINEMATIC(_) => "SMSG_TRIGGER_CINEMATIC",
             ServerOpcodeMessage::SMSG_TUTORIAL_FLAGS(_) => "SMSG_TUTORIAL_FLAGS",
             ServerOpcodeMessage::SMSG_EMOTE(_) => "SMSG_EMOTE",
@@ -9813,6 +9823,12 @@ impl From<SMSG_MOVE_SET_HOVER> for ServerOpcodeMessage {
 impl From<SMSG_MOVE_UNSET_HOVER> for ServerOpcodeMessage {
     fn from(c: SMSG_MOVE_UNSET_HOVER) -> Self {
         Self::SMSG_MOVE_UNSET_HOVER(Box::new(c))
+    }
+}
+
+impl From<MSG_MOVE_HOVER_Server> for ServerOpcodeMessage {
+    fn from(c: MSG_MOVE_HOVER_Server) -> Self {
+        Self::MSG_MOVE_HOVER(Box::new(c))
     }
 }
 

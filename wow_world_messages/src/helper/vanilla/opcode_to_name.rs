@@ -161,6 +161,7 @@ pub const fn opcode_to_name(opcode: u32) -> Option<&'static str> {
         0x00f4 => "SMSG_MOVE_SET_HOVER",
         0x00f5 => "SMSG_MOVE_UNSET_HOVER",
         0x00f6 => "CMSG_MOVE_HOVER_ACK",
+        0x00f7 => "MSG_MOVE_HOVER",
         0x00fa => "SMSG_TRIGGER_CINEMATIC",
         0x00fb => "CMSG_NEXT_CINEMATIC_CAMERA",
         0x00fc => "CMSG_COMPLETE_CINEMATIC",

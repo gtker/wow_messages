@@ -11,7 +11,6 @@ use super::*;
 #[derive(Debug, Clone, PartialEq)]
 pub enum ClientOpcodeMessage {
     MSG_MOVE_WORLDPORT_ACK,
-    MSG_MOVE_HOVER(Box<MSG_MOVE_HOVER>),
     MSG_PETITION_DECLINE(MSG_PETITION_DECLINE),
     MSG_TABARDVENDOR_ACTIVATE(MSG_TABARDVENDOR_ACTIVATE),
     MSG_QUEST_PUSH_RESULT(Box<MSG_QUEST_PUSH_RESULT>),
@@ -396,7 +395,6 @@ impl ClientOpcodeMessage {
     fn read_opcodes(opcode: u32, body_size: u32, mut r: &[u8]) -> Result<Self, crate::errors::ExpectedOpcodeError> {
         match opcode {
             0x00DC => crate::util::assert_empty(body_size, opcode, "MSG_MOVE_WORLDPORT_ACK").map(|_| Self::MSG_MOVE_WORLDPORT_ACK),
-            0x00F7 => Ok(Self::MSG_MOVE_HOVER(Box::new(<MSG_MOVE_HOVER as crate::Message>::read_body::<crate::traits::private::Internal>(&mut r, body_size).map_err(|a| a.opcode_convert())?))),
             0x01C2 => Ok(Self::MSG_PETITION_DECLINE(<MSG_PETITION_DECLINE as crate::Message>::read_body::<crate::traits::private::Internal>(&mut r, body_size).map_err(|a| a.opcode_convert())?)),
             0x01F2 => Ok(Self::MSG_TABARDVENDOR_ACTIVATE(<MSG_TABARDVENDOR_ACTIVATE as crate::Message>::read_body::<crate::traits::private::Internal>(&mut r, body_size).map_err(|a| a.opcode_convert())?)),
             0x0276 => Ok(Self::MSG_QUEST_PUSH_RESULT(Box::new(<MSG_QUEST_PUSH_RESULT as crate::Message>::read_body::<crate::traits::private::Internal>(&mut r, body_size).map_err(|a| a.opcode_convert())?))),
@@ -849,7 +847,6 @@ impl ClientOpcodeMessage {
     pub fn write_encrypted_client<W: std::io::Write>(&self, mut w: W, e: &mut EncrypterHalf) -> Result<(), std::io::Error> {
         match self {
             Self::MSG_MOVE_WORLDPORT_ACK => MSG_MOVE_WORLDPORT_ACK{}.write_encrypted_client(w, e),
-            Self::MSG_MOVE_HOVER(c) => c.write_encrypted_client(w, e),
             Self::MSG_PETITION_DECLINE(c) => c.write_encrypted_client(w, e),
             Self::MSG_TABARDVENDOR_ACTIVATE(c) => c.write_encrypted_client(w, e),
             Self::MSG_QUEST_PUSH_RESULT(c) => c.write_encrypted_client(w, e),
@@ -1235,7 +1232,6 @@ impl ClientOpcodeMessage {
     pub fn write_unencrypted_client<W: std::io::Write>(&self, mut w: W) -> Result<(), std::io::Error> {
         match self {
             Self::MSG_MOVE_WORLDPORT_ACK => MSG_MOVE_WORLDPORT_ACK{}.write_unencrypted_client(w),
-            Self::MSG_MOVE_HOVER(c) => c.write_unencrypted_client(w),
             Self::MSG_PETITION_DECLINE(c) => c.write_unencrypted_client(w),
             Self::MSG_TABARDVENDOR_ACTIVATE(c) => c.write_unencrypted_client(w),
             Self::MSG_QUEST_PUSH_RESULT(c) => c.write_unencrypted_client(w),
@@ -1621,7 +1617,6 @@ impl ClientOpcodeMessage {
     pub async fn tokio_write_encrypted_client<W: tokio::io::AsyncWriteExt + Unpin + Send>(&self, mut w: W, e: &mut EncrypterHalf) -> Result<(), std::io::Error> {
         match self {
             Self::MSG_MOVE_WORLDPORT_ACK => MSG_MOVE_WORLDPORT_ACK{}.tokio_write_encrypted_client(w, e).await,
-            Self::MSG_MOVE_HOVER(c) => c.tokio_write_encrypted_client(w, e).await,
             Self::MSG_PETITION_DECLINE(c) => c.tokio_write_encrypted_client(w, e).await,
             Self::MSG_TABARDVENDOR_ACTIVATE(c) => c.tokio_write_encrypted_client(w, e).await,
             Self::MSG_QUEST_PUSH_RESULT(c) => c.tokio_write_encrypted_client(w, e).await,
@@ -2007,7 +2002,6 @@ impl ClientOpcodeMessage {
     pub async fn tokio_write_unencrypted_client<W: tokio::io::AsyncWriteExt + Unpin + Send>(&self, mut w: W) -> Result<(), std::io::Error> {
         match self {
             Self::MSG_MOVE_WORLDPORT_ACK => MSG_MOVE_WORLDPORT_ACK{}.tokio_write_unencrypted_client(w).await,
-            Self::MSG_MOVE_HOVER(c) => c.tokio_write_unencrypted_client(w).await,
             Self::MSG_PETITION_DECLINE(c) => c.tokio_write_unencrypted_client(w).await,
             Self::MSG_TABARDVENDOR_ACTIVATE(c) => c.tokio_write_unencrypted_client(w).await,
             Self::MSG_QUEST_PUSH_RESULT(c) => c.tokio_write_unencrypted_client(w).await,
@@ -2393,7 +2387,6 @@ impl ClientOpcodeMessage {
     pub async fn astd_write_encrypted_client<W: async_std::io::WriteExt + Unpin + Send>(&self, mut w: W, e: &mut EncrypterHalf) -> Result<(), std::io::Error> {
         match self {
             Self::MSG_MOVE_WORLDPORT_ACK => MSG_MOVE_WORLDPORT_ACK{}.astd_write_encrypted_client(w, e).await,
-            Self::MSG_MOVE_HOVER(c) => c.astd_write_encrypted_client(w, e).await,
             Self::MSG_PETITION_DECLINE(c) => c.astd_write_encrypted_client(w, e).await,
             Self::MSG_TABARDVENDOR_ACTIVATE(c) => c.astd_write_encrypted_client(w, e).await,
             Self::MSG_QUEST_PUSH_RESULT(c) => c.astd_write_encrypted_client(w, e).await,
@@ -2779,7 +2772,6 @@ impl ClientOpcodeMessage {
     pub async fn astd_write_unencrypted_client<W: async_std::io::WriteExt + Unpin + Send>(&self, mut w: W) -> Result<(), std::io::Error> {
         match self {
             Self::MSG_MOVE_WORLDPORT_ACK => MSG_MOVE_WORLDPORT_ACK{}.astd_write_unencrypted_client(w).await,
-            Self::MSG_MOVE_HOVER(c) => c.astd_write_unencrypted_client(w).await,
             Self::MSG_PETITION_DECLINE(c) => c.astd_write_unencrypted_client(w).await,
             Self::MSG_TABARDVENDOR_ACTIVATE(c) => c.astd_write_unencrypted_client(w).await,
             Self::MSG_QUEST_PUSH_RESULT(c) => c.astd_write_unencrypted_client(w).await,
@@ -3198,7 +3190,6 @@ impl ClientOpcodeMessage {
     pub fn to_test_case_string(&self) -> Option<String> {
         match self {
             Self::MSG_MOVE_WORLDPORT_ACK => crate::Message::to_test_case_string(&MSG_MOVE_WORLDPORT_ACK{}),
-            Self::MSG_MOVE_HOVER(c) => crate::Message::to_test_case_string(c.as_ref()),
             Self::MSG_PETITION_DECLINE(c) => crate::Message::to_test_case_string(c),
             Self::MSG_TABARDVENDOR_ACTIVATE(c) => crate::Message::to_test_case_string(c),
             Self::MSG_QUEST_PUSH_RESULT(c) => crate::Message::to_test_case_string(c.as_ref()),
@@ -3555,7 +3546,6 @@ impl ClientOpcodeMessage {
     pub const fn message_name(&self) -> &'static str {
         match self {
             Self::MSG_MOVE_WORLDPORT_ACK => "MSG_MOVE_WORLDPORT_ACK",
-            Self::MSG_MOVE_HOVER(_) => "MSG_MOVE_HOVER",
             Self::MSG_PETITION_DECLINE(_) => "MSG_PETITION_DECLINE",
             Self::MSG_TABARDVENDOR_ACTIVATE(_) => "MSG_TABARDVENDOR_ACTIVATE",
             Self::MSG_QUEST_PUSH_RESULT(_) => "MSG_QUEST_PUSH_RESULT",
@@ -3943,7 +3933,6 @@ impl std::fmt::Display for ClientOpcodeMessage {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         f.write_str(match self {
             ClientOpcodeMessage::MSG_MOVE_WORLDPORT_ACK => "MSG_MOVE_WORLDPORT_ACK",
-            ClientOpcodeMessage::MSG_MOVE_HOVER(_) => "MSG_MOVE_HOVER",
             ClientOpcodeMessage::MSG_PETITION_DECLINE(_) => "MSG_PETITION_DECLINE",
             ClientOpcodeMessage::MSG_TABARDVENDOR_ACTIVATE(_) => "MSG_TABARDVENDOR_ACTIVATE",
             ClientOpcodeMessage::MSG_QUEST_PUSH_RESULT(_) => "MSG_QUEST_PUSH_RESULT",
@@ -4329,12 +4318,6 @@ impl std::fmt::Display for ClientOpcodeMessage {
 impl From<MSG_MOVE_WORLDPORT_ACK> for ClientOpcodeMessage {
     fn from(_: MSG_MOVE_WORLDPORT_ACK) -> Self {
         Self::MSG_MOVE_WORLDPORT_ACK
-    }
-}
-
-impl From<MSG_MOVE_HOVER> for ClientOpcodeMessage {
-    fn from(c: MSG_MOVE_HOVER) -> Self {
-        Self::MSG_MOVE_HOVER(Box::new(c))
     }
 }
 
@@ -6610,7 +6593,6 @@ impl From<CMSG_ACCEPT_LEVEL_GRANT> for ClientOpcodeMessage {
 #[derive(Debug, Clone, PartialEq)]
 pub enum ServerOpcodeMessage {
     MSG_MOVE_WORLDPORT_ACK,
-    MSG_MOVE_HOVER(Box<MSG_MOVE_HOVER>),
     MSG_PETITION_DECLINE(MSG_PETITION_DECLINE),
     MSG_TABARDVENDOR_ACTIVATE(MSG_TABARDVENDOR_ACTIVATE),
     MSG_QUEST_PUSH_RESULT(Box<MSG_QUEST_PUSH_RESULT>),
@@ -6702,6 +6684,7 @@ pub enum ServerOpcodeMessage {
     SMSG_MOVE_NORMAL_FALL(Box<SMSG_MOVE_NORMAL_FALL>),
     SMSG_MOVE_SET_HOVER(Box<SMSG_MOVE_SET_HOVER>),
     SMSG_MOVE_UNSET_HOVER(Box<SMSG_MOVE_UNSET_HOVER>),
+    MSG_MOVE_HOVER(Box<MSG_MOVE_HOVER_Server>),
     SMSG_TRIGGER_CINEMATIC(SMSG_TRIGGER_CINEMATIC),
     SMSG_TUTORIAL_FLAGS(Box<SMSG_TUTORIAL_FLAGS>),
     SMSG_EMOTE(Box<SMSG_EMOTE>),
@@ -7034,7 +7017,6 @@ impl ServerOpcodeMessage {
     fn read_opcodes(opcode: u16, body_size: u32, mut r: &[u8]) -> Result<Self, crate::errors::ExpectedOpcodeError> {
         match opcode {
             0x00DC => crate::util::assert_empty(body_size, opcode, "MSG_MOVE_WORLDPORT_ACK").map(|_| Self::MSG_MOVE_WORLDPORT_ACK),
-            0x00F7 => Ok(Self::MSG_MOVE_HOVER(Box::new(<MSG_MOVE_HOVER as crate::Message>::read_body::<crate::traits::private::Internal>(&mut r, body_size).map_err(|a| a.opcode_convert())?))),
             0x01C2 => Ok(Self::MSG_PETITION_DECLINE(<MSG_PETITION_DECLINE as crate::Message>::read_body::<crate::traits::private::Internal>(&mut r, body_size).map_err(|a| a.opcode_convert())?)),
             0x01F2 => Ok(Self::MSG_TABARDVENDOR_ACTIVATE(<MSG_TABARDVENDOR_ACTIVATE as crate::Message>::read_body::<crate::traits::private::Internal>(&mut r, body_size).map_err(|a| a.opcode_convert())?)),
             0x0276 => Ok(Self::MSG_QUEST_PUSH_RESULT(Box::new(<MSG_QUEST_PUSH_RESULT as crate::Message>::read_body::<crate::traits::private::Internal>(&mut r, body_size).map_err(|a| a.opcode_convert())?))),
@@ -7126,6 +7108,7 @@ impl ServerOpcodeMessage {
             0x00F3 => Ok(Self::SMSG_MOVE_NORMAL_FALL(Box::new(<SMSG_MOVE_NORMAL_FALL as crate::Message>::read_body::<crate::traits::private::Internal>(&mut r, body_size).map_err(|a| a.opcode_convert())?))),
             0x00F4 => Ok(Self::SMSG_MOVE_SET_HOVER(Box::new(<SMSG_MOVE_SET_HOVER as crate::Message>::read_body::<crate::traits::private::Internal>(&mut r, body_size).map_err(|a| a.opcode_convert())?))),
             0x00F5 => Ok(Self::SMSG_MOVE_UNSET_HOVER(Box::new(<SMSG_MOVE_UNSET_HOVER as crate::Message>::read_body::<crate::traits::private::Internal>(&mut r, body_size).map_err(|a| a.opcode_convert())?))),
+            0x00F7 => Ok(Self::MSG_MOVE_HOVER(Box::new(<MSG_MOVE_HOVER_Server as crate::Message>::read_body::<crate::traits::private::Internal>(&mut r, body_size).map_err(|a| a.opcode_convert())?))),
             0x00FA => Ok(Self::SMSG_TRIGGER_CINEMATIC(<SMSG_TRIGGER_CINEMATIC as crate::Message>::read_body::<crate::traits::private::Internal>(&mut r, body_size).map_err(|a| a.opcode_convert())?)),
             0x00FD => Ok(Self::SMSG_TUTORIAL_FLAGS(Box::new(<SMSG_TUTORIAL_FLAGS as crate::Message>::read_body::<crate::traits::private::Internal>(&mut r, body_size).map_err(|a| a.opcode_convert())?))),
             0x0103 => Ok(Self::SMSG_EMOTE(Box::new(<SMSG_EMOTE as crate::Message>::read_body::<crate::traits::private::Internal>(&mut r, body_size).map_err(|a| a.opcode_convert())?))),
@@ -7526,7 +7509,6 @@ impl ServerOpcodeMessage {
     pub fn write_encrypted_server<W: std::io::Write>(&self, mut w: W, e: &mut EncrypterHalf) -> Result<(), std::io::Error> {
         match self {
             Self::MSG_MOVE_WORLDPORT_ACK => MSG_MOVE_WORLDPORT_ACK{}.write_encrypted_server(w, e),
-            Self::MSG_MOVE_HOVER(c) => c.write_encrypted_server(w, e),
             Self::MSG_PETITION_DECLINE(c) => c.write_encrypted_server(w, e),
             Self::MSG_TABARDVENDOR_ACTIVATE(c) => c.write_encrypted_server(w, e),
             Self::MSG_QUEST_PUSH_RESULT(c) => c.write_encrypted_server(w, e),
@@ -7618,6 +7600,7 @@ impl ServerOpcodeMessage {
             Self::SMSG_MOVE_NORMAL_FALL(c) => c.write_encrypted_server(w, e),
             Self::SMSG_MOVE_SET_HOVER(c) => c.write_encrypted_server(w, e),
             Self::SMSG_MOVE_UNSET_HOVER(c) => c.write_encrypted_server(w, e),
+            Self::MSG_MOVE_HOVER(c) => c.write_encrypted_server(w, e),
             Self::SMSG_TRIGGER_CINEMATIC(c) => c.write_encrypted_server(w, e),
             Self::SMSG_TUTORIAL_FLAGS(c) => c.write_encrypted_server(w, e),
             Self::SMSG_EMOTE(c) => c.write_encrypted_server(w, e),
@@ -7951,7 +7934,6 @@ impl ServerOpcodeMessage {
     pub fn write_unencrypted_server<W: std::io::Write>(&self, mut w: W) -> Result<(), std::io::Error> {
         match self {
             Self::MSG_MOVE_WORLDPORT_ACK => MSG_MOVE_WORLDPORT_ACK{}.write_unencrypted_server(w),
-            Self::MSG_MOVE_HOVER(c) => c.write_unencrypted_server(w),
             Self::MSG_PETITION_DECLINE(c) => c.write_unencrypted_server(w),
             Self::MSG_TABARDVENDOR_ACTIVATE(c) => c.write_unencrypted_server(w),
             Self::MSG_QUEST_PUSH_RESULT(c) => c.write_unencrypted_server(w),
@@ -8043,6 +8025,7 @@ impl ServerOpcodeMessage {
             Self::SMSG_MOVE_NORMAL_FALL(c) => c.write_unencrypted_server(w),
             Self::SMSG_MOVE_SET_HOVER(c) => c.write_unencrypted_server(w),
             Self::SMSG_MOVE_UNSET_HOVER(c) => c.write_unencrypted_server(w),
+            Self::MSG_MOVE_HOVER(c) => c.write_unencrypted_server(w),
             Self::SMSG_TRIGGER_CINEMATIC(c) => c.write_unencrypted_server(w),
             Self::SMSG_TUTORIAL_FLAGS(c) => c.write_unencrypted_server(w),
             Self::SMSG_EMOTE(c) => c.write_unencrypted_server(w),
@@ -8376,7 +8359,6 @@ impl ServerOpcodeMessage {
     pub async fn tokio_write_encrypted_server<W: tokio::io::AsyncWriteExt + Unpin + Send>(&self, mut w: W, e: &mut EncrypterHalf) -> Result<(), std::io::Error> {
         match self {
             Self::MSG_MOVE_WORLDPORT_ACK => MSG_MOVE_WORLDPORT_ACK{}.tokio_write_encrypted_server(w, e).await,
-            Self::MSG_MOVE_HOVER(c) => c.tokio_write_encrypted_server(w, e).await,
             Self::MSG_PETITION_DECLINE(c) => c.tokio_write_encrypted_server(w, e).await,
             Self::MSG_TABARDVENDOR_ACTIVATE(c) => c.tokio_write_encrypted_server(w, e).await,
             Self::MSG_QUEST_PUSH_RESULT(c) => c.tokio_write_encrypted_server(w, e).await,
@@ -8468,6 +8450,7 @@ impl ServerOpcodeMessage {
             Self::SMSG_MOVE_NORMAL_FALL(c) => c.tokio_write_encrypted_server(w, e).await,
             Self::SMSG_MOVE_SET_HOVER(c) => c.tokio_write_encrypted_server(w, e).await,
             Self::SMSG_MOVE_UNSET_HOVER(c) => c.tokio_write_encrypted_server(w, e).await,
+            Self::MSG_MOVE_HOVER(c) => c.tokio_write_encrypted_server(w, e).await,
             Self::SMSG_TRIGGER_CINEMATIC(c) => c.tokio_write_encrypted_server(w, e).await,
             Self::SMSG_TUTORIAL_FLAGS(c) => c.tokio_write_encrypted_server(w, e).await,
             Self::SMSG_EMOTE(c) => c.tokio_write_encrypted_server(w, e).await,
@@ -8801,7 +8784,6 @@ impl ServerOpcodeMessage {
     pub async fn tokio_write_unencrypted_server<W: tokio::io::AsyncWriteExt + Unpin + Send>(&self, mut w: W) -> Result<(), std::io::Error> {
         match self {
             Self::MSG_MOVE_WORLDPORT_ACK => MSG_MOVE_WORLDPORT_ACK{}.tokio_write_unencrypted_server(w).await,
-            Self::MSG_MOVE_HOVER(c) => c.tokio_write_unencrypted_server(w).await,
             Self::MSG_PETITION_DECLINE(c) => c.tokio_write_unencrypted_server(w).await,
             Self::MSG_TABARDVENDOR_ACTIVATE(c) => c.tokio_write_unencrypted_server(w).await,
             Self::MSG_QUEST_PUSH_RESULT(c) => c.tokio_write_unencrypted_server(w).await,
@@ -8893,6 +8875,7 @@ impl ServerOpcodeMessage {
             Self::SMSG_MOVE_NORMAL_FALL(c) => c.tokio_write_unencrypted_server(w).await,
             Self::SMSG_MOVE_SET_HOVER(c) => c.tokio_write_unencrypted_server(w).await,
             Self::SMSG_MOVE_UNSET_HOVER(c) => c.tokio_write_unencrypted_server(w).await,
+            Self::MSG_MOVE_HOVER(c) => c.tokio_write_unencrypted_server(w).await,
             Self::SMSG_TRIGGER_CINEMATIC(c) => c.tokio_write_unencrypted_server(w).await,
             Self::SMSG_TUTORIAL_FLAGS(c) => c.tokio_write_unencrypted_server(w).await,
             Self::SMSG_EMOTE(c) => c.tokio_write_unencrypted_server(w).await,
@@ -9226,7 +9209,6 @@ impl ServerOpcodeMessage {
     pub async fn astd_write_encrypted_server<W: async_std::io::WriteExt + Unpin + Send>(&self, mut w: W, e: &mut EncrypterHalf) -> Result<(), std::io::Error> {
         match self {
             Self::MSG_MOVE_WORLDPORT_ACK => MSG_MOVE_WORLDPORT_ACK{}.astd_write_encrypted_server(w, e).await,
-            Self::MSG_MOVE_HOVER(c) => c.astd_write_encrypted_server(w, e).await,
             Self::MSG_PETITION_DECLINE(c) => c.astd_write_encrypted_server(w, e).await,
             Self::MSG_TABARDVENDOR_ACTIVATE(c) => c.astd_write_encrypted_server(w, e).await,
             Self::MSG_QUEST_PUSH_RESULT(c) => c.astd_write_encrypted_server(w, e).await,
@@ -9318,6 +9300,7 @@ impl ServerOpcodeMessage {
             Self::SMSG_MOVE_NORMAL_FALL(c) => c.astd_write_encrypted_server(w, e).await,
             Self::SMSG_MOVE_SET_HOVER(c) => c.astd_write_encrypted_server(w, e).await,
             Self::SMSG_MOVE_UNSET_HOVER(c) => c.astd_write_encrypted_server(w, e).await,
+            Self::MSG_MOVE_HOVER(c) => c.astd_write_encrypted_server(w, e).await,
             Self::SMSG_TRIGGER_CINEMATIC(c) => c.astd_write_encrypted_server(w, e).await,
             Self::SMSG_TUTORIAL_FLAGS(c) => c.astd_write_encrypted_server(w, e).await,
             Self::SMSG_EMOTE(c) => c.astd_write_encrypted_server(w, e).await,
@@ -9651,7 +9634,6 @@ impl ServerOpcodeMessage {
     pub async fn astd_write_unencrypted_server<W: async_std::io::WriteExt + Unpin + Send>(&self, mut w: W) -> Result<(), std::io::Error> {
         match self {
             Self::MSG_MOVE_WORLDPORT_ACK => MSG_MOVE_WORLDPORT_ACK{}.astd_write_unencrypted_server(w).await,
-            Self::MSG_MOVE_HOVER(c) => c.astd_write_unencrypted_server(w).await,
             Self::MSG_PETITION_DECLINE(c) => c.astd_write_unencrypted_server(w).await,
             Self::MSG_TABARDVENDOR_ACTIVATE(c) => c.astd_write_unencrypted_server(w).await,
             Self::MSG_QUEST_PUSH_RESULT(c) => c.astd_write_unencrypted_server(w).await,
@@ -9743,6 +9725,7 @@ impl ServerOpcodeMessage {
             Self::SMSG_MOVE_NORMAL_FALL(c) => c.astd_write_unencrypted_server(w).await,
             Self::SMSG_MOVE_SET_HOVER(c) => c.astd_write_unencrypted_server(w).await,
             Self::SMSG_MOVE_UNSET_HOVER(c) => c.astd_write_unencrypted_server(w).await,
+            Self::MSG_MOVE_HOVER(c) => c.astd_write_unencrypted_server(w).await,
             Self::SMSG_TRIGGER_CINEMATIC(c) => c.astd_write_unencrypted_server(w).await,
             Self::SMSG_TUTORIAL_FLAGS(c) => c.astd_write_unencrypted_server(w).await,
             Self::SMSG_EMOTE(c) => c.astd_write_unencrypted_server(w).await,
@@ -10076,7 +10059,6 @@ impl ServerOpcodeMessage {
     pub fn to_test_case_string(&self) -> Option<String> {
         match self {
             Self::MSG_MOVE_WORLDPORT_ACK => crate::Message::to_test_case_string(&MSG_MOVE_WORLDPORT_ACK{}),
-            Self::MSG_MOVE_HOVER(c) => crate::Message::to_test_case_string(c.as_ref()),
             Self::MSG_PETITION_DECLINE(c) => crate::Message::to_test_case_string(c),
             Self::MSG_TABARDVENDOR_ACTIVATE(c) => crate::Message::to_test_case_string(c),
             Self::MSG_QUEST_PUSH_RESULT(c) => crate::Message::to_test_case_string(c.as_ref()),
@@ -10164,6 +10146,7 @@ impl ServerOpcodeMessage {
             Self::SMSG_MOVE_NORMAL_FALL(c) => crate::Message::to_test_case_string(c.as_ref()),
             Self::SMSG_MOVE_SET_HOVER(c) => crate::Message::to_test_case_string(c.as_ref()),
             Self::SMSG_MOVE_UNSET_HOVER(c) => crate::Message::to_test_case_string(c.as_ref()),
+            Self::MSG_MOVE_HOVER(c) => crate::Message::to_test_case_string(c.as_ref()),
             Self::SMSG_TRIGGER_CINEMATIC(c) => crate::Message::to_test_case_string(c),
             Self::SMSG_EMOTE(c) => crate::Message::to_test_case_string(c.as_ref()),
             Self::SMSG_TEXT_EMOTE(c) => crate::Message::to_test_case_string(c.as_ref()),
@@ -10488,7 +10471,6 @@ impl ServerOpcodeMessage {
     pub const fn message_name(&self) -> &'static str {
         match self {
             Self::MSG_MOVE_WORLDPORT_ACK => "MSG_MOVE_WORLDPORT_ACK",
-            Self::MSG_MOVE_HOVER(_) => "MSG_MOVE_HOVER",
             Self::MSG_PETITION_DECLINE(_) => "MSG_PETITION_DECLINE",
             Self::MSG_TABARDVENDOR_ACTIVATE(_) => "MSG_TABARDVENDOR_ACTIVATE",
             Self::MSG_QUEST_PUSH_RESULT(_) => "MSG_QUEST_PUSH_RESULT",
@@ -10580,6 +10562,7 @@ impl ServerOpcodeMessage {
             Self::SMSG_MOVE_NORMAL_FALL(_) => "SMSG_MOVE_NORMAL_FALL",
             Self::SMSG_MOVE_SET_HOVER(_) => "SMSG_MOVE_SET_HOVER",
             Self::SMSG_MOVE_UNSET_HOVER(_) => "SMSG_MOVE_UNSET_HOVER",
+            Self::MSG_MOVE_HOVER(_) => "MSG_MOVE_HOVER_Server",
             Self::SMSG_TRIGGER_CINEMATIC(_) => "SMSG_TRIGGER_CINEMATIC",
             Self::SMSG_TUTORIAL_FLAGS(_) => "SMSG_TUTORIAL_FLAGS",
             Self::SMSG_EMOTE(_) => "SMSG_EMOTE",
@@ -10915,7 +10898,6 @@ impl std::fmt::Display for ServerOpcodeMessage {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         f.write_str(match self {
             ServerOpcodeMessage::MSG_MOVE_WORLDPORT_ACK => "MSG_MOVE_WORLDPORT_ACK",
-            ServerOpcodeMessage::MSG_MOVE_HOVER(_) => "MSG_MOVE_HOVER",
             ServerOpcodeMessage::MSG_PETITION_DECLINE(_) => "MSG_PETITION_DECLINE",
             ServerOpcodeMessage::MSG_TABARDVENDOR_ACTIVATE(_) => "MSG_TABARDVENDOR_ACTIVATE",
             ServerOpcodeMessage::MSG_QUEST_PUSH_RESULT(_) => "MSG_QUEST_PUSH_RESULT",
@@ -11007,6 +10989,7 @@ impl std::fmt::Display for ServerOpcodeMessage {
             ServerOpcodeMessage::SMSG_MOVE_NORMAL_FALL(_) => "SMSG_MOVE_NORMAL_FALL",
             ServerOpcodeMessage::SMSG_MOVE_SET_HOVER(_) => "SMSG_MOVE_SET_HOVER",
             ServerOpcodeMessage::SMSG_MOVE_UNSET_HOVER(_) => "SMSG_MOVE_UNSET_HOVER",
+            ServerOpcodeMessage::MSG_MOVE_HOVER(_) => "MSG_MOVE_HOVER_Server",
             ServerOpcodeMessage::SMSG_TRIGGER_CINEMATIC(_) => "SMSG_TRIGGER_CINEMATIC",
             ServerOpcodeMessage::SMSG_TUTORIAL_FLAGS(_) => "SMSG_TUTORIAL_FLAGS",
             ServerOpcodeMessage::SMSG_EMOTE(_) => "SMSG_EMOTE",
@@ -11340,12 +11323,6 @@ impl std::fmt::Display for ServerOpcodeMessage {
 impl From<MSG_MOVE_WORLDPORT_ACK> for ServerOpcodeMessage {
     fn from(_: MSG_MOVE_WORLDPORT_ACK) -> Self {
         Self::MSG_MOVE_WORLDPORT_ACK
-    }
-}
-
-impl From<MSG_MOVE_HOVER> for ServerOpcodeMessage {
-    fn from(c: MSG_MOVE_HOVER) -> Self {
-        Self::MSG_MOVE_HOVER(Box::new(c))
     }
 }
 
@@ -11892,6 +11869,12 @@ impl From<SMSG_MOVE_SET_HOVER> for ServerOpcodeMessage {
 impl From<SMSG_MOVE_UNSET_HOVER> for ServerOpcodeMessage {
     fn from(c: SMSG_MOVE_UNSET_HOVER) -> Self {
         Self::SMSG_MOVE_UNSET_HOVER(Box::new(c))
+    }
+}
+
+impl From<MSG_MOVE_HOVER_Server> for ServerOpcodeMessage {
+    fn from(c: MSG_MOVE_HOVER_Server) -> Self {
+        Self::MSG_MOVE_HOVER(Box::new(c))
     }
 }
 

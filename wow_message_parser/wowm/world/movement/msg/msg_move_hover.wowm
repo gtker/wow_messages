@@ -1,6 +1,35 @@
-msg MSG_MOVE_HOVER = 0x00F7 {
+/// There does not appear to be a CMSG version of this MSG.
+smsg MSG_MOVE_HOVER_Server = 0x00F7 {
     PackedGuid player;
     MovementInfo info;
 } {
-    paste_versions = "2.4.3 3.3.5";
+    paste_versions = "1.12 2.4.3 3.3.5";
 }
+
+test MSG_MOVE_HOVER_Server {
+    player = 12;
+    info = {
+        flags = JUMPING | HOVER | SAFE_FALL;
+        timestamp = 595139;
+        position = {
+            x = -8895.59;
+            y = -125.19;
+            z = 81.894;
+            orientation = 2.63497;
+        };
+        z_speed = -7.9555473;
+        cos_angle = -0.8743882;
+        sin_angle = 0.48522696;
+        xy_speed = 0.0;
+        fall_time = 0;
+    };
+} [
+    0x00, 0x30, /* size */
+    0xF7, 0x00, /* opcode */
+    0x01, 0x0C, 0x00, 0x20, 0x00, 0x60, 0xC3, 0x14, 0x09, 0x00, 0x5C, 0xFE, 0x0A, 0xC6, 0x48, 0x61,
+    0xFA, 0xC2, 0xBA, 0xC9, 0xA3, 0x42, 0x59, 0xA3, 0x28, 0x40, 0x00, 0x00, 0x00, 0x00, 0xD8, 0x93,
+    0xFE, 0xC0, 0xE8, 0xD7, 0x5F, 0xBF, 0xAB, 0x6F, 0xF8, 0x3E, 0x00, 0x00, 0x00, 0x00,
+] {
+    versions = "1.12";
+}
+
