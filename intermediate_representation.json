@@ -118651,10 +118651,98 @@
             "tags": {}
           },
           {
+            "name": "SMSG_SPLINE_SET_RUN_BACK_SPEED",
+            "value": {
+              "value": "767",
+              "original_string": "0x02FF"
+            },
+            "tags": {}
+          },
+          {
+            "name": "SMSG_SPLINE_SET_SWIM_SPEED",
+            "value": {
+              "value": "768",
+              "original_string": "0x0300"
+            },
+            "tags": {}
+          },
+          {
+            "name": "SMSG_SPLINE_SET_WALK_SPEED",
+            "value": {
+              "value": "769",
+              "original_string": "0x0301"
+            },
+            "tags": {}
+          },
+          {
+            "name": "SMSG_SPLINE_SET_SWIM_BACK_SPEED",
+            "value": {
+              "value": "770",
+              "original_string": "0x0302"
+            },
+            "tags": {}
+          },
+          {
+            "name": "SMSG_SPLINE_SET_TURN_RATE",
+            "value": {
+              "value": "771",
+              "original_string": "0x0303"
+            },
+            "tags": {}
+          },
+          {
             "name": "SMSG_SPLINE_MOVE_UNROOT",
             "value": {
               "value": "772",
               "original_string": "0x0304"
+            },
+            "tags": {}
+          },
+          {
+            "name": "SMSG_SPLINE_MOVE_FEATHER_FALL",
+            "value": {
+              "value": "773",
+              "original_string": "0x0305"
+            },
+            "tags": {}
+          },
+          {
+            "name": "SMSG_SPLINE_MOVE_NORMAL_FALL",
+            "value": {
+              "value": "774",
+              "original_string": "0x0306"
+            },
+            "tags": {}
+          },
+          {
+            "name": "SMSG_SPLINE_MOVE_SET_HOVER",
+            "value": {
+              "value": "775",
+              "original_string": "0x0307"
+            },
+            "tags": {}
+          },
+          {
+            "name": "SMSG_SPLINE_MOVE_UNSET_HOVER",
+            "value": {
+              "value": "776",
+              "original_string": "0x0308"
+            },
+            "tags": {}
+          },
+          {
+            "name": "SMSG_SPLINE_MOVE_WATER_WALK",
+            "value": {
+              "value": "777",
+              "original_string": "0x0309"
+            },
+            "tags": {}
+          },
+          {
+            "name": "SMSG_SPLINE_MOVE_LAND_WALK",
+            "value": {
+              "value": "778",
+              "original_string": "0x030A"
             },
             "tags": {}
           },
@@ -118671,6 +118759,14 @@
             "value": {
               "value": "782",
               "original_string": "0x030E"
+            },
+            "tags": {}
+          },
+          {
+            "name": "SMSG_SPLINE_MOVE_ROOT",
+            "value": {
+              "value": "794",
+              "original_string": "0x031A"
             },
             "tags": {}
           }
@@ -118701,7 +118797,7 @@
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/movement/smsg/smsg_compressed_moves.wowm",
           "start_position": 1,
-          "end_position": 10
+          "end_position": 22
         }
       },
       {
@@ -213824,8 +213920,8 @@
         "tests": [],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/movement/smsg/smsg_compressed_moves.wowm",
-          "start_position": 12,
-          "end_position": 30
+          "start_position": 24,
+          "end_position": 42
         },
         "only_has_io_error": false,
         "has_manual_size_field": false,
@@ -214017,7 +214113,12 @@
             "struct_member_content": {
               "variable_name": "opcode",
               "values": [
-                "SMSG_SPLINE_SET_RUN_SPEED"
+                "SMSG_SPLINE_SET_RUN_SPEED",
+                "SMSG_SPLINE_SET_RUN_BACK_SPEED",
+                "SMSG_SPLINE_SET_SWIM_SPEED",
+                "SMSG_SPLINE_SET_WALK_SPEED",
+                "SMSG_SPLINE_SET_SWIM_BACK_SPEED",
+                "SMSG_SPLINE_SET_TURN_RATE"
               ],
               "members": [
                 {
@@ -214031,7 +214132,9 @@
                     "used_as_size_in": null,
                     "size_of_fields_before_size": null,
                     "used_in_if": false,
-                    "tags": {}
+                    "tags": {
+                      "comment": "Turn rate is in radians per second."
+                    }
                   }
                 }
               ],
@@ -214637,8 +214740,8 @@
                             "tests": [],
                             "file_info": {
                               "file_name": "wow_message_parser/wowm/world/movement/smsg/smsg_compressed_moves.wowm",
-                              "start_position": 12,
-                              "end_position": 30
+                              "start_position": 24,
+                              "end_position": 42
                             },
                             "only_has_io_error": false,
                             "has_manual_size_field": false,
@@ -215403,8 +215506,8 @@
                             "tests": [],
                             "file_info": {
                               "file_name": "wow_message_parser/wowm/world/movement/smsg/smsg_compressed_moves.wowm",
-                              "start_position": 12,
-                              "end_position": 30
+                              "start_position": 24,
+                              "end_position": 42
                             },
                             "only_has_io_error": false,
                             "has_manual_size_field": false,
@@ -215602,8 +215705,8 @@
         "tests": [],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/movement/smsg/smsg_compressed_moves.wowm",
-          "start_position": 32,
-          "end_position": 46
+          "start_position": 44,
+          "end_position": 64
         },
         "only_has_io_error": false,
         "has_manual_size_field": true,
@@ -215636,7 +215739,42 @@
                   "enum_part_of_separate_statements": false
                 }
               ],
+              "SMSG_SPLINE_SET_RUN_BACK_SPEED": [
+                {
+                  "name": "speed",
+                  "is_elseif_flag": false,
+                  "enum_part_of_separate_statements": false
+                }
+              ],
               "SMSG_SPLINE_SET_RUN_SPEED": [
+                {
+                  "name": "speed",
+                  "is_elseif_flag": false,
+                  "enum_part_of_separate_statements": false
+                }
+              ],
+              "SMSG_SPLINE_SET_SWIM_BACK_SPEED": [
+                {
+                  "name": "speed",
+                  "is_elseif_flag": false,
+                  "enum_part_of_separate_statements": false
+                }
+              ],
+              "SMSG_SPLINE_SET_SWIM_SPEED": [
+                {
+                  "name": "speed",
+                  "is_elseif_flag": false,
+                  "enum_part_of_separate_statements": false
+                }
+              ],
+              "SMSG_SPLINE_SET_TURN_RATE": [
+                {
+                  "name": "speed",
+                  "is_elseif_flag": false,
+                  "enum_part_of_separate_statements": false
+                }
+              ],
+              "SMSG_SPLINE_SET_WALK_SPEED": [
                 {
                   "name": "speed",
                   "is_elseif_flag": false,
@@ -701504,7 +701642,12 @@
                         "struct_member_content": {
                           "variable_name": "opcode",
                           "values": [
-                            "SMSG_SPLINE_SET_RUN_SPEED"
+                            "SMSG_SPLINE_SET_RUN_SPEED",
+                            "SMSG_SPLINE_SET_RUN_BACK_SPEED",
+                            "SMSG_SPLINE_SET_SWIM_SPEED",
+                            "SMSG_SPLINE_SET_WALK_SPEED",
+                            "SMSG_SPLINE_SET_SWIM_BACK_SPEED",
+                            "SMSG_SPLINE_SET_TURN_RATE"
                           ],
                           "members": [
                             {
@@ -701518,7 +701661,9 @@
                                 "used_as_size_in": null,
                                 "size_of_fields_before_size": null,
                                 "used_in_if": false,
-                                "tags": {}
+                                "tags": {
+                                  "comment": "Turn rate is in radians per second."
+                                }
                               }
                             }
                           ],
@@ -702124,8 +702269,8 @@
                                         "tests": [],
                                         "file_info": {
                                           "file_name": "wow_message_parser/wowm/world/movement/smsg/smsg_compressed_moves.wowm",
-                                          "start_position": 12,
-                                          "end_position": 30
+                                          "start_position": 24,
+                                          "end_position": 42
                                         },
                                         "only_has_io_error": false,
                                         "has_manual_size_field": false,
@@ -702890,8 +703035,8 @@
                                         "tests": [],
                                         "file_info": {
                                           "file_name": "wow_message_parser/wowm/world/movement/smsg/smsg_compressed_moves.wowm",
-                                          "start_position": 12,
-                                          "end_position": 30
+                                          "start_position": 24,
+                                          "end_position": 42
                                         },
                                         "only_has_io_error": false,
                                         "has_manual_size_field": false,
@@ -703089,8 +703234,8 @@
                     "tests": [],
                     "file_info": {
                       "file_name": "wow_message_parser/wowm/world/movement/smsg/smsg_compressed_moves.wowm",
-                      "start_position": 32,
-                      "end_position": 46
+                      "start_position": 44,
+                      "end_position": 64
                     },
                     "only_has_io_error": false,
                     "has_manual_size_field": true,
@@ -703123,7 +703268,42 @@
                               "enum_part_of_separate_statements": false
                             }
                           ],
+                          "SMSG_SPLINE_SET_RUN_BACK_SPEED": [
+                            {
+                              "name": "speed",
+                              "is_elseif_flag": false,
+                              "enum_part_of_separate_statements": false
+                            }
+                          ],
                           "SMSG_SPLINE_SET_RUN_SPEED": [
+                            {
+                              "name": "speed",
+                              "is_elseif_flag": false,
+                              "enum_part_of_separate_statements": false
+                            }
+                          ],
+                          "SMSG_SPLINE_SET_SWIM_BACK_SPEED": [
+                            {
+                              "name": "speed",
+                              "is_elseif_flag": false,
+                              "enum_part_of_separate_statements": false
+                            }
+                          ],
+                          "SMSG_SPLINE_SET_SWIM_SPEED": [
+                            {
+                              "name": "speed",
+                              "is_elseif_flag": false,
+                              "enum_part_of_separate_statements": false
+                            }
+                          ],
+                          "SMSG_SPLINE_SET_TURN_RATE": [
+                            {
+                              "name": "speed",
+                              "is_elseif_flag": false,
+                              "enum_part_of_separate_statements": false
+                            }
+                          ],
+                          "SMSG_SPLINE_SET_WALK_SPEED": [
                             {
                               "name": "speed",
                               "is_elseif_flag": false,
@@ -703674,8 +703854,8 @@
         ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/movement/smsg/smsg_compressed_moves.wowm",
-          "start_position": 48,
-          "end_position": 53
+          "start_position": 66,
+          "end_position": 71
         },
         "only_has_io_error": false,
         "has_manual_size_field": false,

@@ -121,4 +121,3 @@ test SMSG_COMPRESSED_MOVES {
 ] {
     versions = "1.12";
 }
-

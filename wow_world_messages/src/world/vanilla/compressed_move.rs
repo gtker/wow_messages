@@ -5,13 +5,18 @@ use crate::vanilla::{
     CompressedMoveOpcode, MonsterMove, MonsterMoveType, SplineFlag, Vector3d,
 };
 
-/// Auto generated from the original `wowm` in file [`wow_message_parser/wowm/world/movement/smsg/smsg_compressed_moves.wowm:32`](https://github.com/gtker/wow_messages/tree/main/wow_message_parser/wowm/world/movement/smsg/smsg_compressed_moves.wowm#L32):
+/// Auto generated from the original `wowm` in file [`wow_message_parser/wowm/world/movement/smsg/smsg_compressed_moves.wowm:44`](https://github.com/gtker/wow_messages/tree/main/wow_message_parser/wowm/world/movement/smsg/smsg_compressed_moves.wowm#L44):
 /// ```text
 /// struct CompressedMove {
 ///     u8 size = self.size;
 ///     CompressedMoveOpcode opcode;
 ///     PackedGuid guid;
-///     if (opcode == SMSG_SPLINE_SET_RUN_SPEED) {
+///     if (opcode == SMSG_SPLINE_SET_RUN_SPEED
+///         || opcode == SMSG_SPLINE_SET_RUN_BACK_SPEED
+///         || opcode == SMSG_SPLINE_SET_SWIM_SPEED
+///         || opcode == SMSG_SPLINE_SET_WALK_SPEED
+///         || opcode == SMSG_SPLINE_SET_SWIM_BACK_SPEED
+///         || opcode == SMSG_SPLINE_SET_TURN_RATE) {
 ///         f32 speed;
 ///     }
 ///     else if (opcode == SMSG_MONSTER_MOVE) {
@@ -66,6 +71,41 @@ impl CompressedMove {
                 w.write_all(&speed.to_le_bytes())?;
 
             }
+            CompressedMove_CompressedMoveOpcode::SmsgSplineSetRunBackSpeed {
+                speed,
+            } => {
+                // speed: f32
+                w.write_all(&speed.to_le_bytes())?;
+
+            }
+            CompressedMove_CompressedMoveOpcode::SmsgSplineSetSwimSpeed {
+                speed,
+            } => {
+                // speed: f32
+                w.write_all(&speed.to_le_bytes())?;
+
+            }
+            CompressedMove_CompressedMoveOpcode::SmsgSplineSetWalkSpeed {
+                speed,
+            } => {
+                // speed: f32
+                w.write_all(&speed.to_le_bytes())?;
+
+            }
+            CompressedMove_CompressedMoveOpcode::SmsgSplineSetSwimBackSpeed {
+                speed,
+            } => {
+                // speed: f32
+                w.write_all(&speed.to_le_bytes())?;
+
+            }
+            CompressedMove_CompressedMoveOpcode::SmsgSplineSetTurnRate {
+                speed,
+            } => {
+                // speed: f32
+                w.write_all(&speed.to_le_bytes())?;
+
+            }
             _ => {}
         }
 
@@ -114,9 +154,56 @@ impl CompressedMove {
                     speed,
                 }
             }
+            CompressedMoveOpcode::SmsgSplineSetRunBackSpeed => {
+                // speed: f32
+                let speed = crate::util::read_f32_le(&mut r)?;
+
+                CompressedMove_CompressedMoveOpcode::SmsgSplineSetRunBackSpeed {
+                    speed,
+                }
+            }
+            CompressedMoveOpcode::SmsgSplineSetSwimSpeed => {
+                // speed: f32
+                let speed = crate::util::read_f32_le(&mut r)?;
+
+                CompressedMove_CompressedMoveOpcode::SmsgSplineSetSwimSpeed {
+                    speed,
+                }
+            }
+            CompressedMoveOpcode::SmsgSplineSetWalkSpeed => {
+                // speed: f32
+                let speed = crate::util::read_f32_le(&mut r)?;
+
+                CompressedMove_CompressedMoveOpcode::SmsgSplineSetWalkSpeed {
+                    speed,
+                }
+            }
+            CompressedMoveOpcode::SmsgSplineSetSwimBackSpeed => {
+                // speed: f32
+                let speed = crate::util::read_f32_le(&mut r)?;
+
+                CompressedMove_CompressedMoveOpcode::SmsgSplineSetSwimBackSpeed {
+                    speed,
+                }
+            }
+            CompressedMoveOpcode::SmsgSplineSetTurnRate => {
+                // speed: f32
+                let speed = crate::util::read_f32_le(&mut r)?;
+
+                CompressedMove_CompressedMoveOpcode::SmsgSplineSetTurnRate {
+                    speed,
+                }
+            }
             CompressedMoveOpcode::SmsgSplineMoveUnroot => CompressedMove_CompressedMoveOpcode::SmsgSplineMoveUnroot,
+            CompressedMoveOpcode::SmsgSplineMoveFeatherFall => CompressedMove_CompressedMoveOpcode::SmsgSplineMoveFeatherFall,
+            CompressedMoveOpcode::SmsgSplineMoveNormalFall => CompressedMove_CompressedMoveOpcode::SmsgSplineMoveNormalFall,
+            CompressedMoveOpcode::SmsgSplineMoveSetHover => CompressedMove_CompressedMoveOpcode::SmsgSplineMoveSetHover,
+            CompressedMoveOpcode::SmsgSplineMoveUnsetHover => CompressedMove_CompressedMoveOpcode::SmsgSplineMoveUnsetHover,
+            CompressedMoveOpcode::SmsgSplineMoveWaterWalk => CompressedMove_CompressedMoveOpcode::SmsgSplineMoveWaterWalk,
+            CompressedMoveOpcode::SmsgSplineMoveLandWalk => CompressedMove_CompressedMoveOpcode::SmsgSplineMoveLandWalk,
             CompressedMoveOpcode::SmsgSplineMoveSetRunMode => CompressedMove_CompressedMoveOpcode::SmsgSplineMoveSetRunMode,
             CompressedMoveOpcode::SmsgSplineMoveSetWalkMode => CompressedMove_CompressedMoveOpcode::SmsgSplineMoveSetWalkMode,
+            CompressedMoveOpcode::SmsgSplineMoveRoot => CompressedMove_CompressedMoveOpcode::SmsgSplineMoveRoot,
         };
 
         Ok(Self {
@@ -147,9 +234,31 @@ pub enum CompressedMove_CompressedMoveOpcode {
     SmsgSplineSetRunSpeed {
         speed: f32,
     },
+    SmsgSplineSetRunBackSpeed {
+        speed: f32,
+    },
+    SmsgSplineSetSwimSpeed {
+        speed: f32,
+    },
+    SmsgSplineSetWalkSpeed {
+        speed: f32,
+    },
+    SmsgSplineSetSwimBackSpeed {
+        speed: f32,
+    },
+    SmsgSplineSetTurnRate {
+        speed: f32,
+    },
     SmsgSplineMoveUnroot,
+    SmsgSplineMoveFeatherFall,
+    SmsgSplineMoveNormalFall,
+    SmsgSplineMoveSetHover,
+    SmsgSplineMoveUnsetHover,
+    SmsgSplineMoveWaterWalk,
+    SmsgSplineMoveLandWalk,
     SmsgSplineMoveSetRunMode,
     SmsgSplineMoveSetWalkMode,
+    SmsgSplineMoveRoot,
 }
 
 impl Default for CompressedMove_CompressedMoveOpcode {
@@ -165,9 +274,21 @@ impl CompressedMove_CompressedMoveOpcode {
             Self::SmsgMonsterMove { .. } => 221,
             Self::SmsgMonsterMoveTransport { .. } => 686,
             Self::SmsgSplineSetRunSpeed { .. } => 766,
+            Self::SmsgSplineSetRunBackSpeed { .. } => 767,
+            Self::SmsgSplineSetSwimSpeed { .. } => 768,
+            Self::SmsgSplineSetWalkSpeed { .. } => 769,
+            Self::SmsgSplineSetSwimBackSpeed { .. } => 770,
+            Self::SmsgSplineSetTurnRate { .. } => 771,
             Self::SmsgSplineMoveUnroot => 772,
+            Self::SmsgSplineMoveFeatherFall => 773,
+            Self::SmsgSplineMoveNormalFall => 774,
+            Self::SmsgSplineMoveSetHover => 775,
+            Self::SmsgSplineMoveUnsetHover => 776,
+            Self::SmsgSplineMoveWaterWalk => 777,
+            Self::SmsgSplineMoveLandWalk => 778,
             Self::SmsgSplineMoveSetRunMode => 781,
             Self::SmsgSplineMoveSetWalkMode => 782,
+            Self::SmsgSplineMoveRoot => 794,
         }
     }
 
@@ -179,9 +300,21 @@ impl std::fmt::Display for CompressedMove_CompressedMoveOpcode {
             Self::SmsgMonsterMove{ .. } => f.write_str("SmsgMonsterMove"),
             Self::SmsgMonsterMoveTransport{ .. } => f.write_str("SmsgMonsterMoveTransport"),
             Self::SmsgSplineSetRunSpeed{ .. } => f.write_str("SmsgSplineSetRunSpeed"),
+            Self::SmsgSplineSetRunBackSpeed{ .. } => f.write_str("SmsgSplineSetRunBackSpeed"),
+            Self::SmsgSplineSetSwimSpeed{ .. } => f.write_str("SmsgSplineSetSwimSpeed"),
+            Self::SmsgSplineSetWalkSpeed{ .. } => f.write_str("SmsgSplineSetWalkSpeed"),
+            Self::SmsgSplineSetSwimBackSpeed{ .. } => f.write_str("SmsgSplineSetSwimBackSpeed"),
+            Self::SmsgSplineSetTurnRate{ .. } => f.write_str("SmsgSplineSetTurnRate"),
             Self::SmsgSplineMoveUnroot => f.write_str("SmsgSplineMoveUnroot"),
+            Self::SmsgSplineMoveFeatherFall => f.write_str("SmsgSplineMoveFeatherFall"),
+            Self::SmsgSplineMoveNormalFall => f.write_str("SmsgSplineMoveNormalFall"),
+            Self::SmsgSplineMoveSetHover => f.write_str("SmsgSplineMoveSetHover"),
+            Self::SmsgSplineMoveUnsetHover => f.write_str("SmsgSplineMoveUnsetHover"),
+            Self::SmsgSplineMoveWaterWalk => f.write_str("SmsgSplineMoveWaterWalk"),
+            Self::SmsgSplineMoveLandWalk => f.write_str("SmsgSplineMoveLandWalk"),
             Self::SmsgSplineMoveSetRunMode => f.write_str("SmsgSplineMoveSetRunMode"),
             Self::SmsgSplineMoveSetWalkMode => f.write_str("SmsgSplineMoveSetWalkMode"),
+            Self::SmsgSplineMoveRoot => f.write_str("SmsgSplineMoveRoot"),
         }
     }
 }
@@ -204,6 +337,36 @@ impl CompressedMove_CompressedMoveOpcode {
                 + crate::util::packed_guid_size(&transport) // transport: PackedGuid
             }
             Self::SmsgSplineSetRunSpeed {
+                ..
+            } => {
+                2
+                + 4 // speed: f32
+            }
+            Self::SmsgSplineSetRunBackSpeed {
+                ..
+            } => {
+                2
+                + 4 // speed: f32
+            }
+            Self::SmsgSplineSetSwimSpeed {
+                ..
+            } => {
+                2
+                + 4 // speed: f32
+            }
+            Self::SmsgSplineSetWalkSpeed {
+                ..
+            } => {
+                2
+                + 4 // speed: f32
+            }
+            Self::SmsgSplineSetSwimBackSpeed {
+                ..
+            } => {
+                2
+                + 4 // speed: f32
+            }
+            Self::SmsgSplineSetTurnRate {
                 ..
             } => {
                 2

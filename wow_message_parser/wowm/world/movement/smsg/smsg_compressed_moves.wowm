@@ -2,9 +2,21 @@ enum CompressedMoveOpcode : u16 {
     SMSG_MONSTER_MOVE = 0x00DD;
     SMSG_MONSTER_MOVE_TRANSPORT = 0x02AE;
     SMSG_SPLINE_SET_RUN_SPEED = 0x02FE;
+    SMSG_SPLINE_SET_RUN_BACK_SPEED = 0x02FF;
+    SMSG_SPLINE_SET_SWIM_SPEED = 0x0300;
+    SMSG_SPLINE_SET_WALK_SPEED = 0x0301;
+    SMSG_SPLINE_SET_SWIM_BACK_SPEED = 0x0302;
+    SMSG_SPLINE_SET_TURN_RATE = 0x0303;
     SMSG_SPLINE_MOVE_UNROOT = 0x0304;
+    SMSG_SPLINE_MOVE_FEATHER_FALL = 0x0305;
+    SMSG_SPLINE_MOVE_NORMAL_FALL = 0x0306;
+    SMSG_SPLINE_MOVE_SET_HOVER = 0x0307;
+    SMSG_SPLINE_MOVE_UNSET_HOVER = 0x0308;
+    SMSG_SPLINE_MOVE_WATER_WALK = 0x0309;
+    SMSG_SPLINE_MOVE_LAND_WALK = 0x030A;
     SMSG_SPLINE_MOVE_SET_RUN_MODE = 0x030D;
     SMSG_SPLINE_MOVE_SET_WALK_MODE = 0x030E;
+    SMSG_SPLINE_MOVE_ROOT = 0x031A;
 } {
      versions = "1.12";
 }
@@ -33,7 +45,13 @@ struct CompressedMove {
     u8 size = self.size;
     CompressedMoveOpcode opcode;
     PackedGuid guid;
-    if (opcode == SMSG_SPLINE_SET_RUN_SPEED) {
+    if (opcode == SMSG_SPLINE_SET_RUN_SPEED
+        || opcode == SMSG_SPLINE_SET_RUN_BACK_SPEED
+        || opcode == SMSG_SPLINE_SET_SWIM_SPEED
+        || opcode == SMSG_SPLINE_SET_WALK_SPEED
+        || opcode == SMSG_SPLINE_SET_SWIM_BACK_SPEED
+        || opcode == SMSG_SPLINE_SET_TURN_RATE) {
+        /// Turn rate is in radians per second.
         f32 speed;
     } else if (opcode == SMSG_MONSTER_MOVE) {
         MonsterMove monster_move;
