@@ -11,8 +11,8 @@ use std::io::{Read, Write};
 ///         CString name2;
 ///         CString name3;
 ///         CString name4;
-///         CString name5;
-///         u32[6] raw_data;
+///         CString icon_name;
+///         u32[24] raw_data;
 ///     }
 /// }
 /// ```
@@ -26,7 +26,7 @@ pub struct SMSG_GAMEOBJECT_QUERY_RESPONSE {
 impl crate::private::Sealed for SMSG_GAMEOBJECT_QUERY_RESPONSE {}
 impl SMSG_GAMEOBJECT_QUERY_RESPONSE {
     fn read_inner(mut r: &mut &[u8], body_size: u32) -> Result<Self, crate::errors::ParseErrorKind> {
-        if !(4..=20516).contains(&body_size) {
+        if !(4..=20588).contains(&body_size) {
             return Err(crate::errors::ParseErrorKind::InvalidSize);
         }
 
@@ -68,15 +68,15 @@ impl SMSG_GAMEOBJECT_QUERY_RESPONSE {
                 String::from_utf8(name4)?
             };
 
-            // name5: CString
-            let name5 = {
-                let name5 = crate::util::read_c_string_to_vec(&mut r)?;
-                String::from_utf8(name5)?
+            // icon_name: CString
+            let icon_name = {
+                let icon_name = crate::util::read_c_string_to_vec(&mut r)?;
+                String::from_utf8(icon_name)?
             };
 
-            // raw_data: u32[6]
+            // raw_data: u32[24]
             let raw_data = {
-                let mut raw_data = [u32::default(); 6];
+                let mut raw_data = [u32::default(); 24];
                 for i in raw_data.iter_mut() {
                     *i = crate::util::read_u32_le(&mut r)?;
                 }
@@ -90,7 +90,7 @@ impl SMSG_GAMEOBJECT_QUERY_RESPONSE {
                 name2,
                 name3,
                 name4,
-                name5,
+                icon_name,
                 raw_data,
             })
         } else {
@@ -111,65 +111,6 @@ impl crate::Message for SMSG_GAMEOBJECT_QUERY_RESPONSE {
     #[cfg(feature = "print-testcase")]
     fn message_name(&self) -> &'static str {
         "SMSG_GAMEOBJECT_QUERY_RESPONSE"
-    }
-
-    #[cfg(feature = "print-testcase")]
-    fn to_test_case_string(&self) -> Option<String> {
-        use std::fmt::Write;
-        use crate::traits::Message;
-
-        let mut s = String::new();
-
-        writeln!(s, "test SMSG_GAMEOBJECT_QUERY_RESPONSE {{").unwrap();
-        // Members
-        writeln!(s, "    entry_id = {};", self.entry_id).unwrap();
-        if let Some(found) = &self.found {
-            writeln!(s, "    info_type = {};", found.info_type).unwrap();
-            writeln!(s, "    display_id = {};", found.display_id).unwrap();
-            writeln!(s, "    name1 = \"{}\";", found.name1).unwrap();
-            writeln!(s, "    name2 = \"{}\";", found.name2).unwrap();
-            writeln!(s, "    name3 = \"{}\";", found.name3).unwrap();
-            writeln!(s, "    name4 = \"{}\";", found.name4).unwrap();
-            writeln!(s, "    name5 = \"{}\";", found.name5).unwrap();
-            writeln!(s, "    raw_data = [").unwrap();
-            for v in found.raw_data.as_slice() {
-                write!(s, "{v:#04X}, ").unwrap();
-            }
-            writeln!(s, "    ];").unwrap();
-        }
-
-        writeln!(s, "}} [").unwrap();
-
-        let [a, b] = (u16::try_from(self.size() + 2).unwrap()).to_be_bytes();
-        writeln!(s, "    {a:#04X}, {b:#04X}, /* size */").unwrap();
-        let [a, b] = 95_u16.to_le_bytes();
-        writeln!(s, "    {a:#04X}, {b:#04X}, /* opcode */").unwrap();
-        let mut bytes: Vec<u8> = Vec::new();
-        self.write_into_vec(&mut bytes).unwrap();
-        let mut bytes = bytes.into_iter();
-
-        crate::util::write_bytes(&mut s, &mut bytes, 4, "entry_id", "    ");
-        if let Some(found) = &self.found {
-            crate::util::write_bytes(&mut s, &mut bytes, 4, "info_type", "    ");
-            crate::util::write_bytes(&mut s, &mut bytes, 4, "display_id", "    ");
-            crate::util::write_bytes(&mut s, &mut bytes, found.name1.len() + 1, "name1", "    ");
-            crate::util::write_bytes(&mut s, &mut bytes, found.name2.len() + 1, "name2", "    ");
-            crate::util::write_bytes(&mut s, &mut bytes, found.name3.len() + 1, "name3", "    ");
-            crate::util::write_bytes(&mut s, &mut bytes, found.name4.len() + 1, "name4", "    ");
-            crate::util::write_bytes(&mut s, &mut bytes, found.name5.len() + 1, "name5", "    ");
-            writeln!(s, "    /* raw_data: u32[6] start */").unwrap();
-            for (i, v) in found.raw_data.iter().enumerate() {
-                crate::util::write_bytes(&mut s, &mut bytes, 4, &format!("raw_data {i}"), "    ");
-            }
-            writeln!(s, "    /* raw_data: u32[6] end */").unwrap();
-        }
-
-
-        writeln!(s, "] {{").unwrap();
-        writeln!(s, "    versions = \"{}\";", std::env::var("WOWM_TEST_CASE_WORLD_VERSION").unwrap_or("1.12".to_string())).unwrap();
-        writeln!(s, "}}\n").unwrap();
-
-        Some(s)
     }
 
     fn size_without_header(&self) -> u32 {
@@ -216,14 +157,14 @@ impl crate::Message for SMSG_GAMEOBJECT_QUERY_RESPONSE {
             // Null terminator
             w.write_all(&[0])?;
 
-            // name5: CString
+            // icon_name: CString
             // TODO: Guard against strings that are already null-terminated
-            assert_ne!(v.name5.as_bytes().iter().next_back(), Some(&0_u8), "String `name5` must not be null-terminated.");
-            w.write_all(v.name5.as_bytes())?;
+            assert_ne!(v.icon_name.as_bytes().iter().next_back(), Some(&0_u8), "String `icon_name` must not be null-terminated.");
+            w.write_all(v.icon_name.as_bytes())?;
             // Null terminator
             w.write_all(&[0])?;
 
-            // raw_data: u32[6]
+            // raw_data: u32[24]
             for i in v.raw_data.iter() {
                 w.write_all(&i.to_le_bytes())?;
             }
@@ -252,12 +193,116 @@ impl SMSG_GAMEOBJECT_QUERY_RESPONSE {
             + found.name2.len() + 1 // name2: CString
             + found.name3.len() + 1 // name3: CString
             + found.name4.len() + 1 // name4: CString
-            + found.name5.len() + 1 // name5: CString
-            + 24 // raw_data: u32[6]
+            + found.icon_name.len() + 1 // icon_name: CString
+            + 96 // raw_data: u32[24]
         } else {
             0
         }
     }
+}
+
+#[cfg(test)]
+mod test {
+    #![allow(clippy::missing_const_for_fn)]
+    use super::SMSG_GAMEOBJECT_QUERY_RESPONSE;
+    use super::*;
+    use super::super::*;
+    use crate::vanilla::opcodes::ServerOpcodeMessage;
+    use crate::vanilla::{ClientMessage, ServerMessage};
+
+    const HEADER_SIZE: usize = 2 + 2;
+    const RAW0: [u8; 135] = [ 0x00, 0x85, 0x5F, 0x00, 0x40, 0x30, 0x00, 0x00, 0x05,
+         0x00, 0x00, 0x00, 0x82, 0x01, 0x00, 0x00, 0x53, 0x74, 0x61, 0x72, 0x62,
+         0x72, 0x65, 0x65, 0x7A, 0x65, 0x20, 0x56, 0x69, 0x6C, 0x6C, 0x61, 0x67,
+         0x65, 0x00, 0x00, 0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00, 0x01, 0x00,
+         0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+         0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+         0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+         0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+         0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+         0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+         0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+         0x00, 0x00, 0x00, 0x00, 0x00, 0x00, ];
+
+    pub(crate) fn expected0() -> SMSG_GAMEOBJECT_QUERY_RESPONSE {
+        SMSG_GAMEOBJECT_QUERY_RESPONSE {
+            entry_id: 0x3040,
+            found: Some(SMSG_GAMEOBJECT_QUERY_RESPONSE_found {
+                info_type: 0x5,
+                display_id: 0x182,
+                name1: String::from("Starbreeze Village"),
+                name2: String::from(""),
+                name3: String::from(""),
+                name4: String::from(""),
+                icon_name: String::from(""),
+                raw_data: [ 0x01, 0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+                     0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+                     0x00, 0x00, 0x00, 0x00, 0x00, ],
+            })
+        }
+
+    }
+
+    // Generated from `wow_message_parser/wowm/world/queries/smsg_gameobject_query_response.wowm` line 18.
+    #[cfg(feature = "sync")]
+    #[cfg_attr(feature = "sync", test)]
+    fn smsg_gameobject_query_response0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::read_unencrypted(&mut std::io::Cursor::new(&RAW0)).unwrap();
+        let t = match t {
+            ServerOpcodeMessage::SMSG_GAMEOBJECT_QUERY_RESPONSE(t) => t,
+            opcode => panic!("incorrect opcode. Expected SMSG_GAMEOBJECT_QUERY_RESPONSE, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(t.size() + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.write_unencrypted_server(&mut std::io::Cursor::new(&mut dest)).unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+    // Generated from `wow_message_parser/wowm/world/queries/smsg_gameobject_query_response.wowm` line 18.
+    #[cfg(feature = "tokio")]
+    #[cfg_attr(feature = "tokio", tokio::test)]
+    async fn tokio_smsg_gameobject_query_response0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::tokio_read_unencrypted(&mut std::io::Cursor::new(&RAW0)).await.unwrap();
+        let t = match t {
+            ServerOpcodeMessage::SMSG_GAMEOBJECT_QUERY_RESPONSE(t) => t,
+            opcode => panic!("incorrect opcode. Expected SMSG_GAMEOBJECT_QUERY_RESPONSE, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(t.size() + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.tokio_write_unencrypted_server(&mut std::io::Cursor::new(&mut dest)).await.unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+    // Generated from `wow_message_parser/wowm/world/queries/smsg_gameobject_query_response.wowm` line 18.
+    #[cfg(feature = "async-std")]
+    #[cfg_attr(feature = "async-std", async_std::test)]
+    async fn astd_smsg_gameobject_query_response0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::astd_read_unencrypted(&mut async_std::io::Cursor::new(&RAW0)).await.unwrap();
+        let t = match t {
+            ServerOpcodeMessage::SMSG_GAMEOBJECT_QUERY_RESPONSE(t) => t,
+            opcode => panic!("incorrect opcode. Expected SMSG_GAMEOBJECT_QUERY_RESPONSE, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(t.size() + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.astd_write_unencrypted_server(&mut async_std::io::Cursor::new(&mut dest)).await.unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Hash, PartialOrd, Ord, Default)]
@@ -268,7 +313,7 @@ pub struct SMSG_GAMEOBJECT_QUERY_RESPONSE_found {
     pub name2: String,
     pub name3: String,
     pub name4: String,
-    pub name5: String,
-    pub raw_data: [u32; 6],
+    pub icon_name: String,
+    pub raw_data: [u32; 24],
 }
 

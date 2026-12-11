@@ -8,10 +8,65 @@ smsg SMSG_GAMEOBJECT_QUERY_RESPONSE = 0x005F {
         CString name2;
         CString name3;
         CString name4;
-        CString name5;
-        u32[6] raw_data;
+        CString icon_name;
+        u32[24] raw_data;
     }
 } {
+    versions = "1.12";
+}
+
+test SMSG_GAMEOBJECT_QUERY_RESPONSE {
+    entry_id = 12352;
+    info_type = 5;
+    display_id = 386;
+    name1 = "Starbreeze Village";
+    name2 = "";
+    name3 = "";
+    name4 = "";
+    icon_name = "";
+    raw_data = [
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+    ];
+} [
+    0x00, 0x85, /* size */
+    0x5F, 0x00, /* opcode */
+    64, 48, 0, 0, /* entry_id: u32 */
+    /* Optional found */
+    5, 0, 0, 0, /* info_type: u32 */
+    130, 1, 0, 0, /* display_id: u32 */
+    83, 116, 97, 114, 98, 114, 101, 101, 122, 101, 32, 86, 105, 108, 108, 97, 103, 101, 0, /* name1: CString */
+    0, /* name2: CString */
+    0, /* name3: CString */
+    0, /* name4: CString */
+    0, /* icon_name: CString */
+    1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, /* raw_data: u32[24] */
+] {
     versions = "1.12";
 }
 
@@ -28,7 +83,7 @@ smsg SMSG_GAMEOBJECT_QUERY_RESPONSE = 0x005F {
         CString icon_name;
         CString cast_bar_caption;
         CString unknown;
-        u32[6] raw_data;
+        u32[24] raw_data;
         f32 gameobject_size;
     }
 } {
@@ -48,7 +103,7 @@ smsg SMSG_GAMEOBJECT_QUERY_RESPONSE = 0x005F {
         CString icon_name;
         CString cast_bar_caption;
         CString unknown;
-        u32[6] raw_data;
+        u32[24] raw_data;
         f32 gameobject_size;
         u32[6] gameobject_quest_items;
     }

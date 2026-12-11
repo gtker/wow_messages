@@ -303297,7 +303297,7 @@
         "sizes": {
           "constant_sized": false,
           "minimum_size": 4,
-          "maximum_size": 20516
+          "maximum_size": 20588
         },
         "members": [
           {
@@ -303334,7 +303334,283 @@
             }
           }
         },
-        "tests": [],
+        "tests": [
+          {
+            "subject": "SMSG_GAMEOBJECT_QUERY_RESPONSE",
+            "members": [
+              {
+                "variable_name": "entry_id",
+                "value": {
+                  "test_value_tag": "Integer",
+                  "content": {
+                    "value": "12352",
+                    "original_string": "12352"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "info_type",
+                "value": {
+                  "test_value_tag": "Integer",
+                  "content": {
+                    "value": "5",
+                    "original_string": "5"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "display_id",
+                "value": {
+                  "test_value_tag": "Integer",
+                  "content": {
+                    "value": "386",
+                    "original_string": "386"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "name1",
+                "value": {
+                  "test_value_tag": "String",
+                  "content": "Starbreeze Village"
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "name2",
+                "value": {
+                  "test_value_tag": "String",
+                  "content": ""
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "name3",
+                "value": {
+                  "test_value_tag": "String",
+                  "content": ""
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "name4",
+                "value": {
+                  "test_value_tag": "String",
+                  "content": ""
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "icon_name",
+                "value": {
+                  "test_value_tag": "String",
+                  "content": ""
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "raw_data",
+                "value": {
+                  "test_value_tag": "Array",
+                  "content": {
+                    "values": [
+                      "1",
+                      "1",
+                      "0",
+                      "0",
+                      "0",
+                      "0",
+                      "0",
+                      "0",
+                      "0",
+                      "0",
+                      "0",
+                      "0",
+                      "0",
+                      "0",
+                      "0",
+                      "0",
+                      "0",
+                      "0",
+                      "0",
+                      "0",
+                      "0",
+                      "0",
+                      "0",
+                      "0"
+                    ],
+                    "size": {
+                      "array_size_tag": "Fixed",
+                      "size": "24"
+                    }
+                  }
+                },
+                "tags": {}
+              }
+            ],
+            "raw_bytes": [
+              0,
+              133,
+              95,
+              0,
+              64,
+              48,
+              0,
+              0,
+              5,
+              0,
+              0,
+              0,
+              130,
+              1,
+              0,
+              0,
+              83,
+              116,
+              97,
+              114,
+              98,
+              114,
+              101,
+              101,
+              122,
+              101,
+              32,
+              86,
+              105,
+              108,
+              108,
+              97,
+              103,
+              101,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "tags": {
+              "version": {
+                "version_type_tag": "world",
+                "version_type": {
+                  "world_version_tag": "specific",
+                  "versions": [
+                    {
+                      "major": 1,
+                      "minor": 12,
+                      "patch": null,
+                      "build": null
+                    }
+                  ]
+                }
+              }
+            },
+            "file_info": {
+              "file_name": "wow_message_parser/wowm/world/queries/smsg_gameobject_query_response.wowm",
+              "start_position": 18,
+              "end_position": 71
+            }
+          }
+        ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/queries/smsg_gameobject_query_response.wowm",
           "start_position": 1,
@@ -303442,7 +303718,7 @@
             {
               "struct_member_tag": "Definition",
               "struct_member_content": {
-                "name": "name5",
+                "name": "icon_name",
                 "data_type": {
                   "data_type_tag": "CString"
                 },
@@ -303465,7 +303741,7 @@
                   },
                   "size": {
                     "array_size_tag": "Fixed",
-                    "size": "6"
+                    "size": "24"
                   },
                   "compressed": false
                 },
@@ -303509,7 +303785,7 @@
               "enum_part_of_separate_statements": false
             },
             {
-              "name": "name5",
+              "name": "icon_name",
               "is_elseif_flag": false,
               "enum_part_of_separate_statements": false
             },
@@ -303530,7 +303806,7 @@
         "sizes": {
           "constant_sized": false,
           "minimum_size": 4,
-          "maximum_size": 28712
+          "maximum_size": 28784
         },
         "members": [
           {
@@ -303570,8 +303846,8 @@
         "tests": [],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/queries/smsg_gameobject_query_response.wowm",
-          "start_position": 18,
-          "end_position": 36
+          "start_position": 73,
+          "end_position": 91
         },
         "only_has_io_error": false,
         "has_manual_size_field": false,
@@ -303726,7 +304002,7 @@
                   },
                   "size": {
                     "array_size_tag": "Fixed",
-                    "size": "6"
+                    "size": "24"
                   },
                   "compressed": false
                 },
@@ -303820,7 +304096,7 @@
         "sizes": {
           "constant_sized": false,
           "minimum_size": 4,
-          "maximum_size": 28736
+          "maximum_size": 28808
         },
         "members": [
           {
@@ -303860,8 +304136,8 @@
         "tests": [],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/queries/smsg_gameobject_query_response.wowm",
-          "start_position": 38,
-          "end_position": 57
+          "start_position": 93,
+          "end_position": 112
         },
         "only_has_io_error": false,
         "has_manual_size_field": false,
@@ -304016,7 +304292,7 @@
                   },
                   "size": {
                     "array_size_tag": "Fixed",
-                    "size": "6"
+                    "size": "24"
                   },
                   "compressed": false
                 },

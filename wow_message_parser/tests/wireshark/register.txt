@@ -2002,6 +2002,12 @@
                 NULL, HFILL
             }
         },
+        { &hf_woww_icon_name,
+            { "Icon Name", "woww.icon.name",
+                FT_STRINGZ, BASE_NONE, NULL, 0,
+                NULL, HFILL
+            }
+        },
         { &hf_woww_id,
             { "Id", "woww.id",
                 FT_UINT32, BASE_HEX_DEC, NULL, 0,

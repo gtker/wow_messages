@@ -1,6 +1,6 @@
 use std::io::{Read, Write};
 
-/// Auto generated from the original `wowm` in file [`wow_message_parser/wowm/world/queries/smsg_gameobject_query_response.wowm:18`](https://github.com/gtker/wow_messages/tree/main/wow_message_parser/wowm/world/queries/smsg_gameobject_query_response.wowm#L18):
+/// Auto generated from the original `wowm` in file [`wow_message_parser/wowm/world/queries/smsg_gameobject_query_response.wowm:73`](https://github.com/gtker/wow_messages/tree/main/wow_message_parser/wowm/world/queries/smsg_gameobject_query_response.wowm#L73):
 /// ```text
 /// smsg SMSG_GAMEOBJECT_QUERY_RESPONSE = 0x005F {
 ///     u32 entry_id;
@@ -14,7 +14,7 @@ use std::io::{Read, Write};
 ///         CString icon_name;
 ///         CString cast_bar_caption;
 ///         CString unknown;
-///         u32[6] raw_data;
+///         u32[24] raw_data;
 ///         f32 gameobject_size;
 ///     }
 /// }
@@ -29,7 +29,7 @@ pub struct SMSG_GAMEOBJECT_QUERY_RESPONSE {
 impl crate::private::Sealed for SMSG_GAMEOBJECT_QUERY_RESPONSE {}
 impl SMSG_GAMEOBJECT_QUERY_RESPONSE {
     fn read_inner(mut r: &mut &[u8], body_size: u32) -> Result<Self, crate::errors::ParseErrorKind> {
-        if !(4..=28712).contains(&body_size) {
+        if !(4..=28784).contains(&body_size) {
             return Err(crate::errors::ParseErrorKind::InvalidSize);
         }
 
@@ -89,9 +89,9 @@ impl SMSG_GAMEOBJECT_QUERY_RESPONSE {
                 String::from_utf8(unknown)?
             };
 
-            // raw_data: u32[6]
+            // raw_data: u32[24]
             let raw_data = {
-                let mut raw_data = [u32::default(); 6];
+                let mut raw_data = [u32::default(); 24];
                 for i in raw_data.iter_mut() {
                     *i = crate::util::read_u32_le(&mut r)?;
                 }
@@ -183,11 +183,11 @@ impl crate::Message for SMSG_GAMEOBJECT_QUERY_RESPONSE {
             crate::util::write_bytes(&mut s, &mut bytes, found.icon_name.len() + 1, "icon_name", "    ");
             crate::util::write_bytes(&mut s, &mut bytes, found.cast_bar_caption.len() + 1, "cast_bar_caption", "    ");
             crate::util::write_bytes(&mut s, &mut bytes, found.unknown.len() + 1, "unknown", "    ");
-            writeln!(s, "    /* raw_data: u32[6] start */").unwrap();
+            writeln!(s, "    /* raw_data: u32[24] start */").unwrap();
             for (i, v) in found.raw_data.iter().enumerate() {
                 crate::util::write_bytes(&mut s, &mut bytes, 4, &format!("raw_data {i}"), "    ");
             }
-            writeln!(s, "    /* raw_data: u32[6] end */").unwrap();
+            writeln!(s, "    /* raw_data: u32[24] end */").unwrap();
             crate::util::write_bytes(&mut s, &mut bytes, 4, "gameobject_size", "    ");
         }
 
@@ -264,7 +264,7 @@ impl crate::Message for SMSG_GAMEOBJECT_QUERY_RESPONSE {
             // Null terminator
             w.write_all(&[0])?;
 
-            // raw_data: u32[6]
+            // raw_data: u32[24]
             for i in v.raw_data.iter() {
                 w.write_all(&i.to_le_bytes())?;
             }
@@ -299,7 +299,7 @@ impl SMSG_GAMEOBJECT_QUERY_RESPONSE {
             + found.icon_name.len() + 1 // icon_name: CString
             + found.cast_bar_caption.len() + 1 // cast_bar_caption: CString
             + found.unknown.len() + 1 // unknown: CString
-            + 24 // raw_data: u32[6]
+            + 96 // raw_data: u32[24]
             + 4 // gameobject_size: f32
         } else {
             0
@@ -318,7 +318,7 @@ pub struct SMSG_GAMEOBJECT_QUERY_RESPONSE_found {
     pub icon_name: String,
     pub cast_bar_caption: String,
     pub unknown: String,
-    pub raw_data: [u32; 6],
+    pub raw_data: [u32; 24],
     pub gameobject_size: f32,
 }
 

@@ -4623,8 +4623,8 @@
                 add_cstring(ptv, &hf_woww_name);
                 add_cstring(ptv, &hf_woww_name);
                 add_cstring(ptv, &hf_woww_name);
-                add_cstring(ptv, &hf_woww_name);
-                for (uint32_t i1 = 0; i1 < 6; ++i1) {
+                add_cstring(ptv, &hf_woww_icon_name);
+                for (uint32_t i1 = 0; i1 < 24; ++i1) {
                     ptvcursor_add(ptv, hf_woww_raw_data, 4, ENC_LITTLE_ENDIAN);
                 }
             }

@@ -8278,7 +8278,6 @@ impl ServerOpcodeMessage {
             Self::SMSG_GUILD_QUERY_RESPONSE(c) => crate::Message::to_test_case_string(c.as_ref()),
             Self::SMSG_PAGE_TEXT_QUERY_RESPONSE(c) => crate::Message::to_test_case_string(c.as_ref()),
             Self::SMSG_QUEST_QUERY_RESPONSE(c) => crate::Message::to_test_case_string(c.as_ref()),
-            Self::SMSG_GAMEOBJECT_QUERY_RESPONSE(c) => crate::Message::to_test_case_string(c.as_ref()),
             Self::SMSG_WHO(c) => crate::Message::to_test_case_string(c.as_ref()),
             Self::SMSG_WHOIS(c) => crate::Message::to_test_case_string(c.as_ref()),
             Self::SMSG_FRIEND_LIST(c) => crate::Message::to_test_case_string(c.as_ref()),

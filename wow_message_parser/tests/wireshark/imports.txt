@@ -332,6 +332,7 @@ static int hf_woww_honor_points;
 static int hf_woww_honorable_kills;
 static int hf_woww_horizontal_speed;
 static int hf_woww_icon;
+static int hf_woww_icon_name;
 static int hf_woww_id;
 static int hf_woww_ignore_corpse_reclaim_delay;
 static int hf_woww_ignored;
