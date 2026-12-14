@@ -65,6 +65,10 @@ pub(crate) fn intermediate_representation() -> PathBuf {
     workspace_directory().join("intermediate_representation.json")
 }
 
+pub(crate) fn intermediate_representation_flatbuffer() -> PathBuf {
+    workspace_directory().join("ir-fbs.bin")
+}
+
 pub(crate) fn ember_directory() -> PathBuf {
     workspace_directory().join("ember_output")
 }

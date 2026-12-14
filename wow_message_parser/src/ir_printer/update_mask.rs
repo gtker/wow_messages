@@ -10,11 +10,11 @@ use crate::rust_printer::{
 
 #[derive(Serialize, Debug)]
 pub(crate) struct IrUpdateMaskMember {
-    object_type: UpdateMaskObjectType,
-    name: &'static str,
-    offset: i32,
-    size: i32,
-    data_type: IrUpdateMaskType,
+    pub(super) object_type: UpdateMaskObjectType,
+    pub(super) name: &'static str,
+    pub(super) offset: i32,
+    pub(super) size: i32,
+    pub(super) data_type: IrUpdateMaskType,
 }
 
 impl IrUpdateMaskMember {

@@ -73,9 +73,9 @@ impl IrDefinerUsage {
 
 #[derive(Debug, Serialize)]
 pub(crate) struct IrDefinerField {
-    name: String,
-    value: IrIntegerEnumValue,
-    tags: IrTags,
+    pub(super) name: String,
+    pub(super) value: IrIntegerEnumValue,
+    pub(super) tags: IrTags,
 }
 
 impl IrDefinerField {
@@ -92,20 +92,20 @@ impl IrDefinerField {
 }
 
 #[derive(Serialize, Debug, Ord, PartialOrd, Eq, PartialEq)]
-struct ObjectUsedIn {
-    object_name: String,
-    definer_usage: IrDefinerUsage,
+pub(crate) struct ObjectUsedIn {
+    pub(super) object_name: String,
+    pub(super) definer_usage: IrDefinerUsage,
 }
 
 #[derive(Serialize, Debug)]
 pub(crate) struct IrDefiner {
-    name: String,
-    definer_type: IrDefinerType,
-    enumerators: Vec<IrDefinerField>,
-    integer_type: IrIntegerType,
-    tags: IrTags,
-    objects_used_in: BTreeSet<ObjectUsedIn>,
-    file_info: IrFileInfo,
+    pub(super) name: String,
+    pub(super) definer_type: IrDefinerType,
+    pub(super) enumerators: Vec<IrDefinerField>,
+    pub(super) integer_type: IrIntegerType,
+    pub(super) tags: IrTags,
+    pub(super) objects_used_in: BTreeSet<ObjectUsedIn>,
+    pub(super) file_info: IrFileInfo,
 }
 
 impl IrDefiner {

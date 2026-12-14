@@ -1,5 +1,8 @@
 mod container;
 mod definer;
+mod flatbuffer_writer;
+#[allow(warnings)]
+mod flatbuffers;
 mod update_mask;
 
 use crate::file_info::FileInfo;
@@ -19,7 +22,7 @@ use crate::parser::types::tags::{MemberTags, ObjectTags};
 use crate::parser::types::ty::Type;
 use crate::parser::types::version::{AllVersions, LoginVersion, MajorWorldVersion, WorldVersion};
 use crate::parser::types::IntegerType;
-use crate::path_utils::intermediate_representation;
+use crate::path_utils::{intermediate_representation, intermediate_representation_flatbuffer};
 use crate::rust_printer::{tbc_fields, vanilla_fields, wrath_fields};
 
 #[derive(Serialize, Clone, Debug)]
@@ -476,10 +479,21 @@ fn create_integer_type_information() -> BTreeMap<IrIntegerType, IntegerTypeInfor
     v
 }
 
-pub(crate) fn write_intermediate_representation(o: &Objects) {
+pub(crate) fn write_intermediate_representation(o: &Objects, write_flatbuffer_data: bool) {
     let o = IrObjects::from_regular_objects(o);
 
     let json = serde_json::to_string_pretty(&o).unwrap();
 
     overwrite_if_not_same_contents(&json, &intermediate_representation());
+
+    if !write_flatbuffer_data {
+        return;
+    }
+
+    let flatbuffer = flatbuffer_writer::ir_to_flatbuffer(&o);
+    let path = intermediate_representation_flatbuffer();
+    if std::fs::read(&path).ok().as_deref() != Some(flatbuffer.as_slice()) {
+        std::fs::write(&path, flatbuffer)
+            .unwrap_or_else(|e| panic!("unable to write {}: {e}", path.display()));
+    }
 }

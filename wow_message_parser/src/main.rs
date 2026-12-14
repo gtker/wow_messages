@@ -1,4 +1,3 @@
-#![forbid(unsafe_code)]
 #![warn(
     clippy::approx_constant,
     clippy::bool_to_int_with_if,
@@ -117,14 +116,16 @@ const CONTAINER_SELF_SIZE_FIELD: &str = "self.size";
 const GITHUB_REPO_URL: &str = "https://github.com/gtker/wow_messages";
 
 fn main() {
+    let write_flatbuffer_data = std::env::args().any(|a| a == "--write-flatbuffer-data");
+
     let base = std::thread::spawn(base_printer::print_base);
 
-    load_and_print_wowm_files();
+    load_and_print_wowm_files(write_flatbuffer_data);
 
     base.join().unwrap();
 }
 
-fn load_and_print_wowm_files() {
+fn load_and_print_wowm_files(write_flatbuffer_data: bool) {
     let o = parse_objects_in_directory(&wowm_directory());
 
     wireshark_printer::print_wireshark(&o);
@@ -137,7 +138,7 @@ fn load_and_print_wowm_files() {
 
     write_world_opcodes(&o);
 
-    write_intermediate_representation(&o);
+    write_intermediate_representation(&o, write_flatbuffer_data);
 
     write_ember_schema(&o);
 

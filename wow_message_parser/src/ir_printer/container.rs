@@ -125,9 +125,9 @@ impl IrContainerType {
 
 #[derive(Clone, Debug, Serialize)]
 pub(crate) struct IrSizes {
-    constant_sized: bool,
-    minimum_size: u32,
-    maximum_size: u32,
+    pub(super) constant_sized: bool,
+    pub(super) minimum_size: u32,
+    pub(super) maximum_size: u32,
 }
 
 fn i128_to_u32(v: i128) -> u32 {
@@ -152,13 +152,13 @@ impl IrSizes {
 
 #[derive(Clone, Debug, Serialize)]
 pub(crate) struct IrPreparedObject {
-    name: String,
+    pub(super) name: String,
     #[serde(skip_serializing_if = "Option::is_none")]
-    enumerators: Option<BTreeMap<String, Vec<IrPreparedObject>>>,
-    is_elseif_flag: bool,
-    enum_part_of_separate_statements: bool,
+    pub(super) enumerators: Option<BTreeMap<String, Vec<IrPreparedObject>>>,
+    pub(super) is_elseif_flag: bool,
+    pub(super) enum_part_of_separate_statements: bool,
     #[serde(skip_serializing_if = "Option::is_none")]
-    definer_type: Option<IrDefinerType>,
+    pub(super) definer_type: Option<IrDefinerType>,
 }
 
 pub(crate) fn rust_object_to_prepared_objects(members: &[RustMember]) -> Vec<IrPreparedObject> {
@@ -221,34 +221,34 @@ pub(crate) fn rust_object_to_prepared_objects(members: &[RustMember]) -> Vec<IrP
 
 #[derive(Clone, Debug, Serialize)]
 pub(crate) struct IrContainer {
-    name: String,
-    object_type: IrContainerType,
-    sizes: IrSizes,
-    members: Vec<IrStructMember>,
-    tags: IrTags,
-    tests: Vec<IrTestCase>,
-    file_info: IrFileInfo,
-    only_has_io_error: bool,
-    has_manual_size_field: bool,
-    manual_size_subtraction: Option<u16>,
-    prepared_objects: Vec<IrPreparedObject>,
-    optional: Option<IrOptionalStatement>,
+    pub(super) name: String,
+    pub(super) object_type: IrContainerType,
+    pub(super) sizes: IrSizes,
+    pub(super) members: Vec<IrStructMember>,
+    pub(super) tags: IrTags,
+    pub(super) tests: Vec<IrTestCase>,
+    pub(super) file_info: IrFileInfo,
+    pub(super) only_has_io_error: bool,
+    pub(super) has_manual_size_field: bool,
+    pub(super) manual_size_subtraction: Option<u16>,
+    pub(super) prepared_objects: Vec<IrPreparedObject>,
+    pub(super) optional: Option<IrOptionalStatement>,
 }
 
 #[derive(Debug, Serialize)]
 pub(crate) struct IrUpdateMaskStruct {
-    name: String,
-    sizes: IrSizes,
-    members: Vec<Vec<IrUpdateMaskMember>>,
-    tags: IrTags,
-    file_info: IrFileInfo,
+    pub(super) name: String,
+    pub(super) sizes: IrSizes,
+    pub(super) members: Vec<Vec<IrUpdateMaskMember>>,
+    pub(super) tags: IrTags,
+    pub(super) file_info: IrFileInfo,
 }
 
 #[derive(Clone, Debug, Serialize)]
 pub(crate) struct IrUpdateMaskMember {
-    member: IrStructMemberDefinition,
-    offset: i32,
-    size: i32,
+    pub(super) member: IrStructMemberDefinition,
+    pub(super) offset: i32,
+    pub(super) size: i32,
 }
 
 impl IrUpdateMaskMember {
@@ -263,9 +263,9 @@ impl IrUpdateMaskMember {
 
 #[derive(Clone, Debug, Serialize)]
 pub(crate) struct IrOptionalStatement {
-    name: String,
-    members: Vec<IrStructMember>,
-    prepared_objects: Vec<IrPreparedObject>,
+    pub(super) name: String,
+    pub(super) members: Vec<IrStructMember>,
+    pub(super) prepared_objects: Vec<IrPreparedObject>,
 }
 
 impl IrOptionalStatement {
@@ -325,14 +325,14 @@ fn values_from_equation(v: &Equation, definer: &Definer) -> Vec<String> {
 
 #[derive(Clone, Debug, Serialize)]
 pub(crate) struct IrIfStatement {
-    variable_name: String,
-    values: Vec<String>,
-    members: Vec<IrStructMember>,
-    else_if_statements: Vec<IrIfStatement>,
-    original_type: IrType,
-    definer_type: IrDefinerType,
-    part_of_separate_if_statement: bool,
-    is_else_if_flag: bool,
+    pub(super) variable_name: String,
+    pub(super) values: Vec<String>,
+    pub(super) members: Vec<IrStructMember>,
+    pub(super) else_if_statements: Vec<IrIfStatement>,
+    pub(super) original_type: IrType,
+    pub(super) definer_type: IrDefinerType,
+    pub(super) part_of_separate_if_statement: bool,
+    pub(super) is_else_if_flag: bool,
 }
 
 impl IrIfStatement {
@@ -396,13 +396,13 @@ impl IrIfStatement {
 
 #[derive(Clone, Debug, Serialize)]
 pub(crate) struct IrStructMemberDefinition {
-    name: String,
-    data_type: IrType,
-    constant_value: Option<IrIntegerEnumValue>,
-    used_as_size_in: Option<String>,
-    size_of_fields_before_size: Option<u8>,
-    used_in_if: bool,
-    tags: IrTags,
+    pub(super) name: String,
+    pub(super) data_type: IrType,
+    pub(super) constant_value: Option<IrIntegerEnumValue>,
+    pub(super) used_as_size_in: Option<String>,
+    pub(super) size_of_fields_before_size: Option<u8>,
+    pub(super) used_in_if: bool,
+    pub(super) tags: IrTags,
 }
 
 impl IrStructMemberDefinition {
@@ -554,9 +554,9 @@ impl IrType {
 
 #[derive(Clone, Debug, Serialize)]
 pub(crate) struct IrArray {
-    inner_type: IrArrayType,
-    size: IrArraySize,
-    compressed: bool,
+    pub(super) inner_type: IrArrayType,
+    pub(super) size: IrArraySize,
+    pub(super) compressed: bool,
 }
 
 impl IrArray {
@@ -632,11 +632,11 @@ impl IrIntegerEnumValue {
 
 #[derive(Clone, Debug, Serialize)]
 pub(crate) struct IrTestCase {
-    subject: String,
-    members: Vec<IrTestCaseMember>,
-    raw_bytes: Vec<u8>,
-    tags: IrTags,
-    file_info: IrFileInfo,
+    pub(super) subject: String,
+    pub(super) members: Vec<IrTestCaseMember>,
+    pub(super) raw_bytes: Vec<u8>,
+    pub(super) tags: IrTags,
+    pub(super) file_info: IrFileInfo,
 }
 
 impl IrTestCase {
@@ -663,9 +663,9 @@ impl IrTestCase {
 
 #[derive(Clone, Debug, Serialize)]
 pub(crate) struct IrTestCaseMember {
-    variable_name: String,
-    value: IrTestValue,
-    tags: IrTags,
+    pub(super) variable_name: String,
+    pub(super) value: IrTestValue,
+    pub(super) tags: IrTags,
 }
 
 impl IrTestCaseMember {
@@ -680,9 +680,9 @@ impl IrTestCaseMember {
 
 #[derive(Clone, Debug, Serialize)]
 pub(crate) struct IrTestUpdateMaskValue {
-    update_mask_type: IrUpdateMaskType,
-    update_mask_name: String,
-    update_mask_value: String,
+    pub(super) update_mask_type: IrUpdateMaskType,
+    pub(super) update_mask_name: String,
+    pub(super) update_mask_value: String,
 }
 
 impl IrTestUpdateMaskValue {
