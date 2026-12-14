@@ -1,0 +1,709 @@
+namespace wow_messages;
+file_identifier "WOWM";
+
+enum DefinerType:ubyte {
+  Enum,
+  Flag,
+}
+
+enum DefinerUsage:ubyte {
+  RegularUse,
+  InIfStatement,
+}
+
+enum IntegerType:ubyte {
+  U8,
+  I8,
+  U16,
+  U32,
+  U64,
+  I16,
+  I32,
+  I64,
+  U48,
+}
+
+enum UpdateMaskObjectType:ubyte {
+  Object,
+  Item,
+  Unit,
+  Player,
+  Container,
+  GameObject,
+  DynamicObject,
+  Corpse,
+}
+
+union ArraySizeKind {
+  Fixed:ArraySizeFixed,
+  Variable:ArraySizeVariable,
+  Endless:ArraySizeEndless,
+}
+
+table ArraySize {
+  kind:ArraySizeKind;
+}
+
+table ArraySizeEndless {
+}
+
+table ArraySizeFixed {
+  size:string;
+}
+
+table ArraySizeVariable {
+  size:string;
+}
+
+union ArrayTypeKind {
+  Integer:ArrayTypeInteger,
+  Struct:Container,
+  CString:ArrayTypeCString,
+  Guid:ArrayTypeGuid,
+  PackedGuid:ArrayTypePackedGuid,
+  Spell:ArrayTypeSpell,
+}
+
+table ArrayType {
+  kind:ArrayTypeKind;
+}
+
+table ArrayTypeCString {
+}
+
+table ArrayTypeGuid {
+}
+
+table ArrayTypeInteger {
+  integer_type:IntegerType;
+}
+
+table ArrayTypePackedGuid {
+}
+
+table ArrayTypeSpell {
+}
+
+table ByteType {
+  name:string;
+  inner_type:ByteTypeInnerType;
+}
+
+union ByteTypeInnerTypeKind {
+  Byte:ByteTypeInnerTypeByte,
+  Definer:ByteTypeInnerTypeDefiner,
+}
+
+table ByteTypeInnerType {
+  kind:ByteTypeInnerTypeKind;
+}
+
+table ByteTypeInnerTypeByte {
+}
+
+table ByteTypeInnerTypeDefiner {
+  byte_type:string;
+}
+
+table Container {
+  name:string;
+  object_type:ObjectType;
+  has_manual_size_field:bool;
+  manual_size_subtraction:ushort;
+  sizes:Sizes;
+  file_info:FileInfo;
+  only_has_io_error:bool;
+  tags:ObjectTags;
+  members:[StructMember];
+  tests:[TestCase];
+  optional:OptionalMembers;
+  prepared_objects:[PreparedObject];
+}
+
+union DataTypeKind {
+  Integer:DataTypeInteger,
+  Bool:DataTypeBool,
+  Population:DataTypePopulation,
+  DateTime:DataTypeDateTime,
+  PackedGuid:DataTypePackedGuid,
+  Guid:DataTypeGuid,
+  NamedGuid:DataTypeNamedGuid,
+  FloatingPoint:DataTypeFloatingPoint,
+  CString:DataTypeCString,
+  SizedCString:DataTypeSizedCString,
+  String:DataTypeString,
+  Spell:DataTypeSpell,
+  Spell16:DataTypeSpell16,
+  Item:DataTypeItem,
+  Array:DataTypeArray,
+  Enum:DataTypeEnum,
+  Flag:DataTypeFlag,
+  Struct:Container,
+  UpdateMask:DataTypeUpdateMask,
+  AuraMask:DataTypeAuraMask,
+  MonsterMoveSpline:DataTypeMonsterMoveSpline,
+  AchievementDoneArray:DataTypeAchievementDoneArray,
+  AchievementInProgressArray:DataTypeAchievementInProgressArray,
+  EnchantMask:DataTypeEnchantMask,
+  InspectTalentGearMask:DataTypeInspectTalentGearMask,
+  Gold:DataTypeGold,
+  Level:DataTypeLevel,
+  Level16:DataTypeLevel16,
+  Level32:DataTypeLevel32,
+  VariableItemRandomProperty:DataTypeVariableItemRandomProperty,
+  AddonArray:DataTypeAddonArray,
+  IpAddress:DataTypeIpAddress,
+  Seconds:DataTypeSeconds,
+  Milliseconds:DataTypeMilliseconds,
+  CacheMask:DataTypeCacheMask,
+}
+
+table DataType {
+  kind:DataTypeKind;
+}
+
+table DataTypeAchievementDoneArray {
+}
+
+table DataTypeAchievementInProgressArray {
+}
+
+table DataTypeAddonArray {
+}
+
+table DataTypeArray {
+  inner_type:ArrayType;
+  size:ArraySize;
+  compressed:bool;
+}
+
+table DataTypeAuraMask {
+}
+
+table DataTypeBool {
+  integer_type:IntegerType;
+}
+
+table DataTypeCString {
+}
+
+table DataTypeCacheMask {
+}
+
+table DataTypeDateTime {
+}
+
+table DataTypeEnchantMask {
+}
+
+table DataTypeEnum {
+  type_name:string;
+  integer_type:IntegerType;
+  tags:ObjectTags;
+  upcast:bool;
+}
+
+table DataTypeFlag {
+  type_name:string;
+  integer_type:IntegerType;
+  tags:ObjectTags;
+  upcast:bool;
+}
+
+table DataTypeFloatingPoint {
+}
+
+table DataTypeGold {
+}
+
+table DataTypeGuid {
+}
+
+table DataTypeInspectTalentGearMask {
+}
+
+table DataTypeInteger {
+  integer_type:IntegerType;
+}
+
+table DataTypeIpAddress {
+}
+
+table DataTypeItem {
+}
+
+table DataTypeLevel {
+}
+
+table DataTypeLevel16 {
+}
+
+table DataTypeLevel32 {
+}
+
+table DataTypeMilliseconds {
+}
+
+table DataTypeMonsterMoveSpline {
+}
+
+table DataTypeNamedGuid {
+}
+
+table DataTypePackedGuid {
+}
+
+table DataTypePopulation {
+}
+
+table DataTypeSeconds {
+}
+
+table DataTypeSizedCString {
+}
+
+table DataTypeSpell {
+}
+
+table DataTypeSpell16 {
+}
+
+table DataTypeString {
+}
+
+table DataTypeUpdateMask {
+}
+
+table DataTypeVariableItemRandomProperty {
+}
+
+table Definer {
+  name:string;
+  definer_type:DefinerType;
+  objects_used_in:[DefinerUsedIn];
+  enumerators:[Enumerator];
+  integer_type:IntegerType;
+  tags:ObjectTags;
+  file_info:FileInfo;
+}
+
+table DefinerUsedIn {
+  object_name:string;
+  usage:DefinerUsage;
+}
+
+table Definition {
+  name:string;
+  data_type:DataType;
+  constant_value:Value;
+  size_of_fields_before_size:ubyte;
+  used_as_size_in:string;
+  used_in_if:bool;
+  tags:MemberTags;
+}
+
+table Enumerator {
+  name:string;
+  value:Value;
+  tags:MemberTags;
+}
+
+table FileInfo {
+  file_name:string;
+  start_position:uint;
+  end_position:uint;
+}
+
+table FloatingPointValue {
+  value:double;
+  original_string:string;
+}
+
+table IfStatement {
+  variable_name:string;
+  definer_type:DefinerType;
+  values:[string];
+  members:[StructMember];
+  else_if_statements:[IfStatement];
+  original_type:DataType;
+  part_of_separate_if_statement:bool;
+  is_else_if_flag:bool;
+}
+
+table LoginVersionOpcodesEntry {
+  key:string (key);
+  value:ubyte;
+}
+
+union LoginVersionsKind {
+  Specific:LoginVersionsSpecific,
+  All:LoginVersionsAll,
+}
+
+table LoginVersions {
+  kind:LoginVersionsKind;
+}
+
+table LoginVersionsAll {
+}
+
+table LoginVersionsSpecific {
+  versions:[ubyte];
+}
+
+table MemberTags {
+  comment:string;
+  display:string;
+  maximum_length:string;
+  valid_range:MemberTagsValidRange;
+}
+
+table MemberTagsValidRange {
+  start:string;
+  end:string;
+}
+
+table MonsterMoveSplinePoint {
+  x:float;
+  y:float;
+  z:float;
+}
+
+table ObjectTags {
+  version:ObjectVersions;
+  comment:string;
+  unimplemented:bool;
+  compressed:bool;
+  non_network_type:bool;
+  used_in_update_mask:bool;
+  from_dbc_file:string;
+}
+
+union ObjectTypeKind {
+  Struct:ObjectTypeStruct,
+  CLogin:ObjectTypeCLogin,
+  SLogin:ObjectTypeSLogin,
+  Msg:ObjectTypeMsg,
+  CMsg:ObjectTypeCMsg,
+  SMsg:ObjectTypeSMsg,
+}
+
+table ObjectType {
+  kind:ObjectTypeKind;
+}
+
+table ObjectTypeCLogin {
+  opcode:ushort;
+}
+
+table ObjectTypeCMsg {
+  opcode:ushort;
+}
+
+table ObjectTypeMsg {
+  opcode:ushort;
+}
+
+table ObjectTypeSLogin {
+  opcode:ushort;
+}
+
+table ObjectTypeSMsg {
+  opcode:ushort;
+}
+
+table ObjectTypeStruct {
+}
+
+union ObjectVersionsKind {
+  Login:LoginVersions,
+  World:WorldVersions,
+}
+
+table ObjectVersions {
+  kind:ObjectVersionsKind;
+}
+
+table Objects {
+  enums:[Definer];
+  flags:[Definer];
+  structs:[Container];
+  messages:[Container];
+}
+
+table OptionalMembers {
+  name:string;
+  members:[StructMember];
+  prepared_objects:[PreparedObject];
+}
+
+table PreparedObject {
+  name:string;
+  is_else_if_flag:bool;
+  enum_part_of_separate_statements:bool;
+  enumerators:[PreparedObjectEnumeratorsEntry];
+  definer_type:DefinerType;
+}
+
+table PreparedObjectEnumeratorsEntry {
+  key:string (key);
+  value:PreparedObjectEnumeratorsValueList;
+}
+
+table PreparedObjectEnumeratorsValueList {
+  items:[PreparedObject];
+}
+
+table SchemaVersion {
+  major:uint;
+  minor:uint;
+  patch:uint;
+}
+
+table Sizes {
+  constant_sized:bool;
+  minimum_size:uint;
+  maximum_size:uint;
+}
+
+union StructMemberKind {
+  Definition:Definition,
+  IfStatement:IfStatement,
+}
+
+table StructMember {
+  kind:StructMemberKind;
+}
+
+table TestCase {
+  subject:string;
+  members:[TestCaseMember];
+  raw_bytes:[ubyte];
+  tags:ObjectTags;
+  file_info:FileInfo;
+}
+
+table TestCaseMember {
+  variable_name:string;
+  value:TestCaseValue;
+  tags:MemberTags;
+}
+
+table TestCaseMemberList {
+  items:[TestCaseMember];
+}
+
+union TestCaseValueKind {
+  Integer:Value,
+  Bool:TestCaseValueBool,
+  Population:TestCaseValuePopulation,
+  DateTime:Value,
+  Guid:Value,
+  FloatingPoint:FloatingPointValue,
+  Array:TestCaseValueArray,
+  String:TestCaseValueString,
+  Flag:TestCaseValueFlag,
+  Enum:Value,
+  SubObject:TestCaseValueSubObject,
+  ArrayOfSubObject:TestCaseValueArrayOfSubObject,
+  UpdateMask:TestCaseValueUpdateMask,
+  IpAddress:Value,
+  Seconds:Value,
+  Milliseconds:Value,
+  Gold:Value,
+  Level:Value,
+  MonsterMoveSpline:TestCaseValueMonsterMoveSpline,
+}
+
+table TestCaseValue {
+  kind:TestCaseValueKind;
+}
+
+table TestCaseValueArray {
+  values:[string];
+  size:ArraySize;
+}
+
+table TestCaseValueArrayOfSubObject {
+  type_name:string;
+  members:[TestCaseMemberList];
+  size:ArraySize;
+}
+
+table TestCaseValueBool {
+  content:bool;
+}
+
+table TestCaseValueFlag {
+  content:[string];
+}
+
+table TestCaseValueMonsterMoveSpline {
+  content:[MonsterMoveSplinePoint];
+}
+
+table TestCaseValuePopulation {
+  content:float;
+}
+
+table TestCaseValueString {
+  content:string;
+}
+
+table TestCaseValueSubObject {
+  type_name:string;
+  members:[TestCaseMember];
+}
+
+table TestCaseValueUpdateMask {
+  content:[UpdateMaskValue];
+}
+
+table TwoShortType {
+  name:string;
+  inner_type:TwoShortTypeInnerType;
+}
+
+union TwoShortTypeInnerTypeKind {
+  Short:TwoShortTypeInnerTypeShort,
+  Definer:TwoShortTypeInnerTypeDefiner,
+}
+
+table TwoShortTypeInnerType {
+  kind:TwoShortTypeInnerTypeKind;
+}
+
+table TwoShortTypeInnerTypeDefiner {
+  two_short_type:string;
+}
+
+table TwoShortTypeInnerTypeShort {
+}
+
+table UpdateMask {
+  object_type:UpdateMaskObjectType;
+  name:string;
+  offset:ushort;
+  size:ushort;
+  data_type:UpdateMaskDataType;
+}
+
+union UpdateMaskDataTypeKind {
+  Guid:UpdateMaskDataTypeGuid,
+  Int:UpdateMaskDataTypeInt,
+  Float:UpdateMaskDataTypeFloat,
+  TwoShort:UpdateMaskDataTypeTwoShort,
+  GuidArrayUsingEnum:UpdateMaskDataTypeGuidArrayUsingEnum,
+  ArrayOfStruct:UpdateMaskDataTypeArrayOfStruct,
+  Bytes:UpdateMaskDataTypeBytes,
+  ArrayOfInteger:UpdateMaskDataTypeArrayOfInteger,
+}
+
+table UpdateMaskDataType {
+  kind:UpdateMaskDataTypeKind;
+}
+
+table UpdateMaskDataTypeArrayOfInteger {
+  integer_type:IntegerType;
+  definer:Definer;
+  variable_name:string;
+  index_origin:uint;
+  size:int;
+}
+
+table UpdateMaskDataTypeArrayOfStruct {
+  update_mask_struct:UpdateMaskStruct;
+  size:int;
+  variable_name:string;
+}
+
+table UpdateMaskDataTypeBytes {
+  first:ByteType;
+  second:ByteType;
+  third:ByteType;
+  fourth:ByteType;
+}
+
+table UpdateMaskDataTypeFloat {
+}
+
+table UpdateMaskDataTypeGuid {
+}
+
+table UpdateMaskDataTypeGuidArrayUsingEnum {
+  definer:Definer;
+  variable_name:string;
+}
+
+table UpdateMaskDataTypeInt {
+}
+
+table UpdateMaskDataTypeTwoShort {
+  first:TwoShortType;
+  second:TwoShortType;
+}
+
+table UpdateMaskStruct {
+  name:string;
+  sizes:Sizes;
+  file_info:FileInfo;
+  tags:ObjectTags;
+  members:[UpdateMaskStructMemberList];
+}
+
+table UpdateMaskStructMember {
+  member:Definition;
+  offset:int;
+  size:int;
+}
+
+table UpdateMaskStructMemberList {
+  items:[UpdateMaskStructMember];
+}
+
+table UpdateMaskValue {
+  type:UpdateMaskObjectType;
+  name:string;
+  value:string;
+}
+
+table Value {
+  integer:string;
+  original_string:string;
+}
+
+table WorldVersion {
+  major:ubyte;
+  minor:ubyte;
+  patch:ubyte;
+  build:ushort;
+}
+
+union WorldVersionsKind {
+  Specific:WorldVersionsSpecific,
+  All:WorldVersionsAll,
+}
+
+table WorldVersions {
+  kind:WorldVersionsKind;
+}
+
+table WorldVersionsAll {
+}
+
+table WorldVersionsSpecific {
+  versions:[WorldVersion];
+}
+
+table WowMessagesSchema {
+  version:SchemaVersion;
+  world:Objects;
+  distinct_login_versions_other_than_all:[ubyte];
+  login_version_opcodes:[LoginVersionOpcodesEntry];
+  login:Objects;
+  vanilla_update_mask:[UpdateMask];
+  tbc_update_mask:[UpdateMask];
+  wrath_update_mask:[UpdateMask];
+}
+
+root_type WowMessagesSchema;

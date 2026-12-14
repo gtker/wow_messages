@@ -2,84 +2,47 @@ syntax = "proto3";
 
 package wow_messages;
 
-enum DefinerType {
-  DEFINERTYPE_UNSPECIFIED = 0;
-  DEFINERTYPE_ENUM = 1;
-  DEFINERTYPE_FLAG = 2;
-}
+option go_package = "github.com/gtker/wow_messages;wow_messages";
+option java_multiple_files = true;
 
-enum DefinerUsage {
-  DEFINERUSAGE_UNSPECIFIED = 0;
-  DEFINERUSAGE_REGULARUSE = 1;
-  DEFINERUSAGE_INIFSTATEMENT = 2;
+enum DefinerType {
+  DEFINER_TYPE_UNSPECIFIED = 0;
+  DEFINER_TYPE_ENUM = 1;
+  DEFINER_TYPE_FLAG = 2;
 }
 
 enum IntegerType {
-  INTEGERTYPE_UNSPECIFIED = 0;
-  INTEGERTYPE_U8 = 1;
-  INTEGERTYPE_I8 = 2;
-  INTEGERTYPE_U16 = 3;
-  INTEGERTYPE_U32 = 4;
-  INTEGERTYPE_U64 = 5;
-  INTEGERTYPE_I16 = 6;
-  INTEGERTYPE_I32 = 7;
-  INTEGERTYPE_I64 = 8;
-  INTEGERTYPE_U48 = 9;
-}
-
-enum TestCaseValueUpdateMaskContentItemUpdateMaskTypeEnum {
-  TESTCASEVALUEUPDATEMASKCONTENTITEMUPDATEMASKTYPEENUM_UNSPECIFIED = 0;
-  TESTCASEVALUEUPDATEMASKCONTENTITEMUPDATEMASKTYPEENUM_OBJECT = 1;
-  TESTCASEVALUEUPDATEMASKCONTENTITEMUPDATEMASKTYPEENUM_ITEM = 2;
-  TESTCASEVALUEUPDATEMASKCONTENTITEMUPDATEMASKTYPEENUM_UNIT = 3;
-  TESTCASEVALUEUPDATEMASKCONTENTITEMUPDATEMASKTYPEENUM_PLAYER = 4;
-  TESTCASEVALUEUPDATEMASKCONTENTITEMUPDATEMASKTYPEENUM_CONTAINER = 5;
-  TESTCASEVALUEUPDATEMASKCONTENTITEMUPDATEMASKTYPEENUM_GAMEOBJECT = 6;
-  TESTCASEVALUEUPDATEMASKCONTENTITEMUPDATEMASKTYPEENUM_DYNAMICOBJECT = 7;
-  TESTCASEVALUEUPDATEMASKCONTENTITEMUPDATEMASKTYPEENUM_CORPSE = 8;
-}
-
-enum UpdateMaskObjectTypeEnum {
-  UPDATEMASKOBJECTTYPEENUM_UNSPECIFIED = 0;
-  UPDATEMASKOBJECTTYPEENUM_OBJECT = 1;
-  UPDATEMASKOBJECTTYPEENUM_ITEM = 2;
-  UPDATEMASKOBJECTTYPEENUM_UNIT = 3;
-  UPDATEMASKOBJECTTYPEENUM_PLAYER = 4;
-  UPDATEMASKOBJECTTYPEENUM_CONTAINER = 5;
-  UPDATEMASKOBJECTTYPEENUM_GAMEOBJECT = 6;
-  UPDATEMASKOBJECTTYPEENUM_DYNAMICOBJECT = 7;
-  UPDATEMASKOBJECTTYPEENUM_CORPSE = 8;
+  INTEGER_TYPE_UNSPECIFIED = 0;
+  INTEGER_TYPE_U8 = 1;
+  INTEGER_TYPE_I8 = 2;
+  INTEGER_TYPE_U16 = 3;
+  INTEGER_TYPE_U32 = 4;
+  INTEGER_TYPE_U64 = 5;
+  INTEGER_TYPE_I16 = 6;
+  INTEGER_TYPE_I32 = 7;
+  INTEGER_TYPE_I64 = 8;
+  INTEGER_TYPE_U48 = 9;
 }
 
 message ArraySize {
-  string array_size_tag = 1;
   oneof kind {
-    ArraySizeFixed fixed = 2;
-    ArraySizeVariable variable = 3;
-    ArraySizeEndless endless = 4;
+    string fixed = 1;
+    string variable = 2;
+    ArraySizeEndless endless = 3;
   }
 }
 
 message ArraySizeEndless {
 }
 
-message ArraySizeFixed {
-  string size = 1;
-}
-
-message ArraySizeVariable {
-  string size = 1;
-}
-
 message ArrayType {
-  string array_type_tag = 1;
   oneof kind {
-    ArrayTypeInteger integer = 2;
-    ArrayTypeStruct struct = 3;
-    ArrayTypeCString cstring = 4;
-    ArrayTypeGuid guid = 5;
-    ArrayTypePackedGuid packed_guid = 6;
-    ArrayTypeSpell spell = 7;
+    IntegerType integer = 1;
+    Container struct = 2;
+    ArrayTypeCString cstring = 3;
+    ArrayTypeGuid guid = 4;
+    ArrayTypePackedGuid packed_guid = 5;
+    ArrayTypeSpell spell = 6;
   }
 }
 
@@ -89,18 +52,10 @@ message ArrayTypeCString {
 message ArrayTypeGuid {
 }
 
-message ArrayTypeInteger {
-  IntegerType integer_type = 1;
-}
-
 message ArrayTypePackedGuid {
 }
 
 message ArrayTypeSpell {
-}
-
-message ArrayTypeStruct {
-  Container struct_data = 1;
 }
 
 message ByteType {
@@ -109,18 +64,13 @@ message ByteType {
 }
 
 message ByteTypeInnerType {
-  string byte_type_tag = 1;
   oneof kind {
-    ByteTypeInnerTypeByte byte = 2;
-    ByteTypeInnerTypeDefiner definer = 3;
+    ByteTypeInnerTypeByte byte = 1;
+    string definer = 2;
   }
 }
 
 message ByteTypeInnerTypeByte {
-}
-
-message ByteTypeInnerTypeDefiner {
-  string byte_type = 1;
 }
 
 message Container {
@@ -134,48 +84,47 @@ message Container {
   ObjectTags tags = 8;
   repeated StructMember members = 9;
   repeated TestCase tests = 10;
-  OptionalMembers optional_field = 11;
+  OptionalMembers optional = 11;
   repeated PreparedObject prepared_objects = 12;
 }
 
 message DataType {
-  string data_type_tag = 1;
   oneof kind {
-    DataTypeInteger integer = 2;
-    DataTypeBool bool_field = 3;
-    DataTypePopulation population = 4;
-    DataTypeDateTime date_time = 5;
-    DataTypePackedGuid packed_guid = 6;
-    DataTypeGuid guid = 7;
-    DataTypeNamedGuid named_guid = 8;
-    DataTypeFloatingPoint floating_point = 9;
-    DataTypeCString cstring = 10;
-    DataTypeSizedCString sized_cstring = 11;
-    DataTypeString string_field = 12;
-    DataTypeSpell spell = 13;
-    DataTypeSpell16 spell16 = 14;
-    DataTypeItem item = 15;
-    DataTypeArray array = 16;
-    DataTypeEnum enum_field = 17;
-    DataTypeFlag flag = 18;
-    DataTypeStruct struct = 19;
-    DataTypeUpdateMask update_mask = 20;
-    DataTypeAuraMask aura_mask = 21;
-    DataTypeMonsterMoveSpline monster_move_spline = 22;
-    DataTypeAchievementDoneArray achievement_done_array = 23;
-    DataTypeAchievementInProgressArray achievement_in_progress_array = 24;
-    DataTypeEnchantMask enchant_mask = 25;
-    DataTypeInspectTalentGearMask inspect_talent_gear_mask = 26;
-    DataTypeGold gold = 27;
-    DataTypeLevel level = 28;
-    DataTypeLevel16 level16 = 29;
-    DataTypeLevel32 level32 = 30;
-    DataTypeVariableItemRandomProperty variable_item_random_property = 31;
-    DataTypeAddonArray addon_array = 32;
-    DataTypeIpAddress ip_address = 33;
-    DataTypeSeconds seconds = 34;
-    DataTypeMilliseconds milliseconds = 35;
-    DataTypeCacheMask cache_mask = 36;
+    IntegerType integer = 1;
+    IntegerType bool = 2;
+    DataTypePopulation population = 3;
+    DataTypeDateTime date_time = 4;
+    DataTypePackedGuid packed_guid = 5;
+    DataTypeGuid guid = 6;
+    DataTypeNamedGuid named_guid = 7;
+    DataTypeFloatingPoint floating_point = 8;
+    DataTypeCString cstring = 9;
+    DataTypeSizedCString sized_cstring = 10;
+    DataTypeString string = 11;
+    DataTypeSpell spell = 12;
+    DataTypeSpell16 spell16 = 13;
+    DataTypeItem item = 14;
+    DataTypeArray array = 15;
+    DataTypeEnum enum = 16;
+    DataTypeFlag flag = 17;
+    Container struct = 18;
+    DataTypeUpdateMask update_mask = 19;
+    DataTypeAuraMask aura_mask = 20;
+    DataTypeMonsterMoveSpline monster_move_spline = 21;
+    DataTypeAchievementDoneArray achievement_done_array = 22;
+    DataTypeAchievementInProgressArray achievement_in_progress_array = 23;
+    DataTypeEnchantMask enchant_mask = 24;
+    DataTypeInspectTalentGearMask inspect_talent_gear_mask = 25;
+    DataTypeGold gold = 26;
+    DataTypeLevel level = 27;
+    DataTypeLevel16 level16 = 28;
+    DataTypeLevel32 level32 = 29;
+    DataTypeVariableItemRandomProperty variable_item_random_property = 30;
+    DataTypeAddonArray addon_array = 31;
+    DataTypeIpAddress ip_address = 32;
+    DataTypeSeconds seconds = 33;
+    DataTypeMilliseconds milliseconds = 34;
+    DataTypeCacheMask cache_mask = 35;
   }
 }
 
@@ -195,10 +144,6 @@ message DataTypeArray {
 }
 
 message DataTypeAuraMask {
-}
-
-message DataTypeBool {
-  IntegerType integer_type = 1;
 }
 
 message DataTypeCString {
@@ -237,10 +182,6 @@ message DataTypeGuid {
 }
 
 message DataTypeInspectTalentGearMask {
-}
-
-message DataTypeInteger {
-  IntegerType integer_type = 1;
 }
 
 message DataTypeIpAddress {
@@ -288,10 +229,6 @@ message DataTypeSpell16 {
 message DataTypeString {
 }
 
-message DataTypeStruct {
-  Container struct_data = 1;
-}
-
 message DataTypeUpdateMask {
 }
 
@@ -301,16 +238,22 @@ message DataTypeVariableItemRandomProperty {
 message Definer {
   string name = 1;
   DefinerType definer_type = 2;
-  repeated DefinerObjectsUsedInItem objects_used_in = 3;
+  repeated DefinerUsedIn objects_used_in = 3;
   repeated Enumerator enumerators = 4;
   IntegerType integer_type = 5;
   ObjectTags tags = 6;
   FileInfo file_info = 7;
 }
 
-message DefinerObjectsUsedInItem {
+message DefinerUsedIn {
+  enum Usage {
+    USAGE_UNSPECIFIED = 0;
+    USAGE_REGULAR_USE = 1;
+    USAGE_IN_IF_STATEMENT = 2;
+  }
+
   string object_name = 1;
-  DefinerUsage definer_usage = 2;
+  Usage definer_usage = 2;
 }
 
 message Definition {
@@ -352,10 +295,9 @@ message IfStatement {
 }
 
 message LoginVersions {
-  string login_version_tag = 1;
   oneof kind {
-    LoginVersionsSpecific specific = 2;
-    LoginVersionsAll all = 3;
+    LoginVersionsSpecific specific = 1;
+    LoginVersionsAll all = 2;
   }
 }
 
@@ -374,8 +316,14 @@ message MemberTags {
 }
 
 message MemberTagsValidRange {
-  string from = 1;
-  string to_field = 2;
+  string start = 1;
+  string end = 2;
+}
+
+message MonsterMoveSplinePoint {
+  float x = 1;
+  float y = 2;
+  float z = 3;
 }
 
 message ObjectTags {
@@ -385,17 +333,17 @@ message ObjectTags {
   optional bool compressed = 4;
   optional bool non_network_type = 5;
   optional bool used_in_update_mask = 6;
+  optional string from_dbc_file = 7;
 }
 
 message ObjectType {
-  string container_type_tag = 1;
   oneof kind {
-    ObjectTypeStruct struct = 2;
-    ObjectTypeCLogin clogin = 3;
-    ObjectTypeSLogin slogin = 4;
-    ObjectTypeMsg msg = 5;
-    ObjectTypeCMsg cmsg = 6;
-    ObjectTypeSMsg smsg = 7;
+    ObjectTypeStruct struct = 1;
+    ObjectTypeCLogin clogin = 2;
+    ObjectTypeSLogin slogin = 3;
+    ObjectTypeMsg msg = 4;
+    ObjectTypeCMsg cmsg = 5;
+    ObjectTypeSMsg smsg = 6;
   }
 }
 
@@ -423,19 +371,10 @@ message ObjectTypeStruct {
 }
 
 message ObjectVersions {
-  string version_type_tag = 1;
   oneof kind {
-    ObjectVersionsLogin login = 2;
-    ObjectVersionsWorld world = 3;
+    LoginVersions login = 1;
+    WorldVersions world = 2;
   }
-}
-
-message ObjectVersionsLogin {
-  LoginVersions version_type = 1;
-}
-
-message ObjectVersionsWorld {
-  WorldVersions version_type = 1;
 }
 
 message Objects {
@@ -476,25 +415,16 @@ message Sizes {
 }
 
 message StructMember {
-  string struct_member_tag = 1;
   oneof kind {
-    StructMemberDefinition definition = 2;
-    StructMemberIfStatement if_statement = 3;
+    Definition definition = 1;
+    IfStatement if_statement = 2;
   }
-}
-
-message StructMemberDefinition {
-  Definition struct_member_content = 1;
-}
-
-message StructMemberIfStatement {
-  IfStatement struct_member_content = 1;
 }
 
 message TestCase {
   string subject = 1;
   repeated TestCaseMember members = 2;
-  repeated uint32 raw_bytes = 3;
+  bytes raw_bytes = 3;
   ObjectTags tags = 4;
   FileInfo file_info = 5;
 }
@@ -505,137 +435,60 @@ message TestCaseMember {
   MemberTags tags = 3;
 }
 
+message TestCaseMemberList {
+  repeated TestCaseMember items = 1;
+}
+
 message TestCaseValue {
-  string test_value_tag = 1;
   oneof kind {
-    TestCaseValueInteger integer = 2;
-    TestCaseValueBool bool_field = 3;
-    TestCaseValuePopulation population = 4;
-    TestCaseValueDateTime date_time = 5;
-    TestCaseValueGuid guid = 6;
-    TestCaseValueFloatingPoint floating_point = 7;
-    TestCaseValueArray array = 8;
-    TestCaseValueString string_field = 9;
-    TestCaseValueFlag flag = 10;
-    TestCaseValueEnum enum_field = 11;
-    TestCaseValueSubObject sub_object = 12;
-    TestCaseValueArrayOfSubObject array_of_sub_object = 13;
-    TestCaseValueUpdateMask update_mask = 14;
-    TestCaseValueIpAddress ip_address = 15;
-    TestCaseValueSeconds seconds = 16;
-    TestCaseValueMilliseconds milliseconds = 17;
-    TestCaseValueGold gold = 18;
-    TestCaseValueLevel level = 19;
-    TestCaseValueMonsterMoveSpline monster_move_spline = 20;
+    Value integer = 1;
+    bool bool = 2;
+    float population = 3;
+    Value date_time = 4;
+    Value guid = 5;
+    FloatingPointValue floating_point = 6;
+    TestCaseValueArray array = 7;
+    string string = 8;
+    TestCaseValueFlag flag = 9;
+    Value enum = 10;
+    TestCaseValueSubObject sub_object = 11;
+    TestCaseValueArrayOfSubObject array_of_sub_object = 12;
+    TestCaseValueUpdateMask update_mask = 13;
+    Value ip_address = 14;
+    Value seconds = 15;
+    Value milliseconds = 16;
+    Value gold = 17;
+    Value level = 18;
+    TestCaseValueMonsterMoveSpline monster_move_spline = 19;
   }
 }
 
 message TestCaseValueArray {
-  TestCaseValueArrayContent content = 1;
-}
-
-message TestCaseValueArrayContent {
   repeated string values = 1;
   ArraySize size = 2;
 }
 
 message TestCaseValueArrayOfSubObject {
-  TestCaseValueArrayOfSubObjectContent content = 1;
-}
-
-message TestCaseValueArrayOfSubObjectContent {
   string type_name = 1;
-  repeated TestCaseValueArrayOfSubObjectContentMembersItemList members = 2;
+  repeated TestCaseMemberList members = 2;
   ArraySize size = 3;
-}
-
-message TestCaseValueArrayOfSubObjectContentMembersItemList {
-  repeated TestCaseMember items = 1;
-}
-
-message TestCaseValueBool {
-  bool content = 1;
-}
-
-message TestCaseValueDateTime {
-  Value content = 1;
-}
-
-message TestCaseValueEnum {
-  Value content = 1;
 }
 
 message TestCaseValueFlag {
   repeated string content = 1;
 }
 
-message TestCaseValueFloatingPoint {
-  FloatingPointValue content = 1;
-}
-
-message TestCaseValueGold {
-  Value content = 1;
-}
-
-message TestCaseValueGuid {
-  Value content = 1;
-}
-
-message TestCaseValueInteger {
-  Value content = 1;
-}
-
-message TestCaseValueIpAddress {
-  Value content = 1;
-}
-
-message TestCaseValueLevel {
-  Value content = 1;
-}
-
-message TestCaseValueMilliseconds {
-  Value content = 1;
-}
-
 message TestCaseValueMonsterMoveSpline {
-  repeated TestCaseValueMonsterMoveSplineContentItem content = 1;
-}
-
-message TestCaseValueMonsterMoveSplineContentItem {
-  float x = 1;
-  float y = 2;
-  float z = 3;
-}
-
-message TestCaseValuePopulation {
-  float content = 1;
-}
-
-message TestCaseValueSeconds {
-  Value content = 1;
-}
-
-message TestCaseValueString {
-  string content = 1;
+  repeated MonsterMoveSplinePoint content = 1;
 }
 
 message TestCaseValueSubObject {
-  TestCaseValueSubObjectContent content = 1;
-}
-
-message TestCaseValueSubObjectContent {
   string type_name = 1;
   repeated TestCaseMember members = 2;
 }
 
 message TestCaseValueUpdateMask {
-  repeated TestCaseValueUpdateMaskContentItem content = 1;
-}
-
-message TestCaseValueUpdateMaskContentItem {
-  TestCaseValueUpdateMaskContentItemUpdateMaskTypeEnum update_mask_type = 1;
-  string update_mask_name = 2;
-  string update_mask_value = 3;
+  repeated UpdateMaskValue content = 1;
 }
 
 message TwoShortType {
@@ -644,22 +497,29 @@ message TwoShortType {
 }
 
 message TwoShortTypeInnerType {
-  string two_short_type_tag = 1;
   oneof kind {
-    TwoShortTypeInnerTypeShort short = 2;
-    TwoShortTypeInnerTypeDefiner definer = 3;
+    TwoShortTypeInnerTypeShort short = 1;
+    string definer = 2;
   }
-}
-
-message TwoShortTypeInnerTypeDefiner {
-  string two_short_type = 1;
 }
 
 message TwoShortTypeInnerTypeShort {
 }
 
 message UpdateMask {
-  UpdateMaskObjectTypeEnum object_type = 1;
+  enum Type {
+    TYPE_UNSPECIFIED = 0;
+    TYPE_OBJECT = 1;
+    TYPE_ITEM = 2;
+    TYPE_UNIT = 3;
+    TYPE_PLAYER = 4;
+    TYPE_CONTAINER = 5;
+    TYPE_GAME_OBJECT = 6;
+    TYPE_DYNAMIC_OBJECT = 7;
+    TYPE_CORPSE = 8;
+  }
+
+  Type object_type = 1;
   string name = 2;
   uint32 offset = 3;
   uint32 size = 4;
@@ -667,33 +527,33 @@ message UpdateMask {
 }
 
 message UpdateMaskDataType {
-  string update_mask_type_tag = 1;
   oneof kind {
-    UpdateMaskDataTypeGuid guid = 2;
-    UpdateMaskDataTypeInt int_field = 3;
-    UpdateMaskDataTypeFloat float_field = 4;
-    UpdateMaskDataTypeTwoShort two_short = 5;
-    UpdateMaskDataTypeGuidArrayUsingEnum guid_array_using_enum = 6;
-    UpdateMaskDataTypeArrayOfStruct array_of_struct = 7;
-    UpdateMaskDataTypeBytes bytes_field = 8;
+    UpdateMaskDataTypeGuid guid = 1;
+    UpdateMaskDataTypeInt int = 2;
+    UpdateMaskDataTypeFloat float = 3;
+    UpdateMaskDataTypeTwoShort two_short = 4;
+    UpdateMaskDataTypeGuidArrayUsingEnum guid_array_using_enum = 5;
+    UpdateMaskDataTypeArrayOfStruct array_of_struct = 6;
+    UpdateMaskDataTypeBytes bytes = 7;
+    UpdateMaskDataTypeArrayOfInteger array_of_integer = 8;
   }
 }
 
-message UpdateMaskDataTypeArrayOfStruct {
-  UpdateMaskDataTypeArrayOfStructContent content = 1;
+message UpdateMaskDataTypeArrayOfInteger {
+  IntegerType integer_type = 1;
+  Definer definer = 2;
+  string variable_name = 3;
+  uint32 index_origin = 4;
+  int32 size = 5;
 }
 
-message UpdateMaskDataTypeArrayOfStructContent {
+message UpdateMaskDataTypeArrayOfStruct {
   UpdateMaskStruct update_mask_struct = 1;
   int32 size = 2;
   string variable_name = 3;
 }
 
 message UpdateMaskDataTypeBytes {
-  UpdateMaskDataTypeBytesContent content = 1;
-}
-
-message UpdateMaskDataTypeBytesContent {
   ByteType first = 1;
   ByteType second = 2;
   ByteType third = 3;
@@ -707,10 +567,6 @@ message UpdateMaskDataTypeGuid {
 }
 
 message UpdateMaskDataTypeGuidArrayUsingEnum {
-  UpdateMaskDataTypeGuidArrayUsingEnumContent content = 1;
-}
-
-message UpdateMaskDataTypeGuidArrayUsingEnumContent {
   Definer definer = 1;
   string variable_name = 2;
 }
@@ -719,10 +575,6 @@ message UpdateMaskDataTypeInt {
 }
 
 message UpdateMaskDataTypeTwoShort {
-  UpdateMaskDataTypeTwoShortContent content = 1;
-}
-
-message UpdateMaskDataTypeTwoShortContent {
   TwoShortType first = 1;
   TwoShortType second = 2;
 }
@@ -732,17 +584,23 @@ message UpdateMaskStruct {
   Sizes sizes = 2;
   FileInfo file_info = 3;
   ObjectTags tags = 4;
-  repeated UpdateMaskStructMembersItemList members = 5;
+  repeated UpdateMaskStructMemberList members = 5;
 }
 
-message UpdateMaskStructMembersItemItem {
+message UpdateMaskStructMember {
   Definition member = 1;
   int32 offset = 2;
   int32 size = 3;
 }
 
-message UpdateMaskStructMembersItemList {
-  repeated UpdateMaskStructMembersItemItem items = 1;
+message UpdateMaskStructMemberList {
+  repeated UpdateMaskStructMember items = 1;
+}
+
+message UpdateMaskValue {
+  UpdateMask.Type update_mask_type = 1;
+  string update_mask_name = 2;
+  string update_mask_value = 3;
 }
 
 message Value {
@@ -758,10 +616,9 @@ message WorldVersion {
 }
 
 message WorldVersions {
-  string world_version_tag = 1;
   oneof kind {
-    WorldVersionsSpecific specific = 2;
-    WorldVersionsAll all = 3;
+    WorldVersionsSpecific specific = 1;
+    WorldVersionsAll all = 2;
   }
 }
 
@@ -775,16 +632,10 @@ message WorldVersionsSpecific {
 message WowMessagesSchema {
   SchemaVersion version = 1;
   Objects world = 2;
-  map<string, WowMessagesSchemaIntegerTypeInformationValue> integer_type_information = 3;
-  repeated uint32 distinct_login_versions_other_than_all = 4;
-  map<string, uint32> login_version_opcodes = 5;
-  Objects login = 6;
-  repeated UpdateMask vanilla_update_mask = 7;
-  repeated UpdateMask tbc_update_mask = 8;
-  repeated UpdateMask wrath_update_mask = 9;
-}
-
-message WowMessagesSchemaIntegerTypeInformationValue {
-  uint32 size = 1;
-  uint32 bits = 2;
+  repeated uint32 distinct_login_versions_other_than_all = 3;
+  map<string, uint32> login_version_opcodes = 4;
+  Objects login = 5;
+  repeated UpdateMask vanilla_update_mask = 6;
+  repeated UpdateMask tbc_update_mask = 7;
+  repeated UpdateMask wrath_update_mask = 8;
 }
