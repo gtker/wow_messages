@@ -1612,7 +1612,7 @@ impl MovementInfo_MovementFlags {
         }
         + {
             if let Some(s) = &self.swimming {
-                10
+                4
             } else {
                 0
             }

@@ -76,26 +76,42 @@ impl RustType {
             RustType::Enum {
                 int_ty,
                 enumerators,
+                is_elseif,
                 ..
+            } => {
+                let mut size = None;
+
+                for enumerator in enumerators {
+                    let i = enumerator.is_constant()?;
+                    match size {
+                        None => size = Some(i),
+                        Some(size) if size != i => return None,
+                        Some(_) => {}
+                    }
+                }
+
+                // Else if enums are not sent over the wire, only their contents are.
+                let int_size = if *is_elseif {
+                    0
+                } else {
+                    int_ty.sizes().is_constant().unwrap()
+                };
+
+                Some(size.unwrap_or(0) + int_size)
             }
-            | RustType::Flag {
+            RustType::Flag {
                 int_ty,
                 enumerators,
                 ..
             } => {
-                let mut size = 0;
-
+                // Flag enumerators are independent of each other, so any members make the size vary.
                 for enumerator in enumerators {
-                    if let Some(i) = enumerator.is_constant() {
-                        if i > size {
-                            size = i;
-                        }
-                    } else {
+                    if enumerator.is_constant()? != 0 {
                         return None;
                     }
                 }
 
-                Some(size + int_ty.sizes().is_constant().unwrap())
+                Some(int_ty.sizes().is_constant().unwrap())
             }
             RustType::Struct { sizes, .. } => sizes.is_constant(),
             _ => self.to_type().sizes().is_constant(),

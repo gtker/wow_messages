@@ -1435,7 +1435,7 @@ impl MovementBlock_SplineFlag {
         4 // inner
         + {
             if let Some(s) = &self.final_angle {
-                16
+                s.size()
             } else {
                 0
             }
@@ -2778,7 +2778,7 @@ impl MovementBlock_MovementFlags {
         }
         + {
             if let Some(s) = &self.swimming {
-                10
+                4
             } else {
                 0
             }
