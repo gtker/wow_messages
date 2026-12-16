@@ -290,6 +290,11 @@ impl ParsedContainer {
             largest_sizes = else_if_sizes;
         }
 
+        // A flag else only applies to the remaining enumerators, so it is possible that no branch is taken.
+        if statement.equation().definer_type() == DefinerType::Flag {
+            smallest_sizes = Sizes::new();
+        }
+
         let mut sizes = Sizes::new();
         sizes.set_minimum(smallest_sizes.minimum());
         sizes.set_maximum(largest_sizes.maximum());

@@ -1,0 +1,294 @@
+use std::io::{Read, Write};
+
+use crate::vanilla::FlagElseBaseProbeFlags;
+
+/// Auto generated from the original `wowm` in file [`wow_message_parser/tests/impl_levels.wowm:307`](https://github.com/gtker/wow_messages/tree/main/wow_message_parser/tests/impl_levels.wowm#L307):
+/// ```text
+/// smsg FlagElseBaseProbe = 0xF106 {
+///     FlagElseBaseProbeFlags flags;
+///     if (flags & SELECTED) {
+///         u32 selected;
+///     }
+///     else {
+///         u16 fallback;
+///     }
+/// }
+/// ```
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord, Default)]
+pub struct FlagElseBaseProbe {
+    pub flags: FlagElseBaseProbe_FlagElseBaseProbeFlags,
+}
+
+impl crate::private::Sealed for FlagElseBaseProbe {}
+impl FlagElseBaseProbe {
+    fn read_inner(mut r: &mut &[u8], body_size: u32) -> Result<Self, crate::errors::ParseErrorKind> {
+        if !(1..=5).contains(&body_size) {
+            return Err(crate::errors::ParseErrorKind::InvalidSize);
+        }
+
+        // flags: FlagElseBaseProbeFlags
+        let flags = FlagElseBaseProbeFlags::new(crate::util::read_u8_le(&mut r)?);
+
+        let flags_selected = if flags.is_selected() {
+            // selected: u32
+            let selected = crate::util::read_u32_le(&mut r)?;
+
+            Some(FlagElseBaseProbe_FlagElseBaseProbeFlags_Selected::Selected {
+                selected,
+            })
+        }
+        else if flags.is_other() {
+            // fallback: u16
+            let fallback = crate::util::read_u16_le(&mut r)?;
+
+            Some(FlagElseBaseProbe_FlagElseBaseProbeFlags_Selected::Other {
+                fallback,
+            })
+        }
+        else {
+            None
+        };
+
+        let flags = FlagElseBaseProbe_FlagElseBaseProbeFlags {
+            inner: flags.as_int(),
+            selected: flags_selected,
+        };
+
+        Ok(Self {
+            flags,
+        })
+    }
+
+}
+
+impl crate::Message for FlagElseBaseProbe {
+    const OPCODE: u32 = 0xf106;
+
+    #[cfg(feature = "print-testcase")]
+    fn message_name(&self) -> &'static str {
+        "FlagElseBaseProbe"
+    }
+
+    #[cfg(feature = "print-testcase")]
+    fn to_test_case_string(&self) -> Option<String> {
+        use std::fmt::Write;
+        use crate::traits::Message;
+
+        let mut s = String::new();
+
+        writeln!(s, "test FlagElseBaseProbe {{").unwrap();
+        // Members
+        writeln!(s, "    flags = {};", FlagElseBaseProbeFlags::new(self.flags.as_int()).as_test_case_value()).unwrap();
+        if let Some(if_statement) = &self.flags.get_selected() {
+            match if_statement {
+                crate::vanilla::FlagElseBaseProbe_FlagElseBaseProbeFlags_Selected::Selected {
+                    selected,
+                } => {
+                    writeln!(s, "    selected = {};", selected).unwrap();
+                }
+                crate::vanilla::FlagElseBaseProbe_FlagElseBaseProbeFlags_Selected::Other {
+                    fallback,
+                } => {
+                    writeln!(s, "    fallback = {};", fallback).unwrap();
+                }
+            }
+        }
+
+
+        writeln!(s, "}} [").unwrap();
+
+        let [a, b] = (u16::try_from(self.size() + 2).unwrap()).to_be_bytes();
+        writeln!(s, "    {a:#04X}, {b:#04X}, /* size */").unwrap();
+        let [a, b] = 61702_u16.to_le_bytes();
+        writeln!(s, "    {a:#04X}, {b:#04X}, /* opcode */").unwrap();
+        let mut bytes: Vec<u8> = Vec::new();
+        self.write_into_vec(&mut bytes).unwrap();
+        let mut bytes = bytes.into_iter();
+
+        crate::util::write_bytes(&mut s, &mut bytes, 1, "flags", "    ");
+        if let Some(if_statement) = &self.flags.get_selected() {
+            match if_statement {
+                crate::vanilla::FlagElseBaseProbe_FlagElseBaseProbeFlags_Selected::Selected {
+                    selected,
+                } => {
+                    crate::util::write_bytes(&mut s, &mut bytes, 4, "selected", "    ");
+                }
+                crate::vanilla::FlagElseBaseProbe_FlagElseBaseProbeFlags_Selected::Other {
+                    fallback,
+                } => {
+                    crate::util::write_bytes(&mut s, &mut bytes, 2, "fallback", "    ");
+                }
+            }
+        }
+
+
+
+        writeln!(s, "] {{").unwrap();
+        writeln!(s, "    versions = \"{}\";", std::env::var("WOWM_TEST_CASE_WORLD_VERSION").unwrap_or("1.12".to_string())).unwrap();
+        writeln!(s, "}}\n").unwrap();
+
+        Some(s)
+    }
+
+    fn size_without_header(&self) -> u32 {
+        self.size() as u32
+    }
+
+    fn write_into_vec(&self, mut w: impl Write) -> Result<(), std::io::Error> {
+        // flags: FlagElseBaseProbeFlags
+        w.write_all(&(self.flags.as_int().to_le_bytes()))?;
+
+        if let Some(if_statement) = &self.flags.selected {
+            match if_statement {
+                FlagElseBaseProbe_FlagElseBaseProbeFlags_Selected::Selected {
+                    selected,
+                } => {
+                    // selected: u32
+                    w.write_all(&selected.to_le_bytes())?;
+
+                }
+                FlagElseBaseProbe_FlagElseBaseProbeFlags_Selected::Other {
+                    fallback,
+                } => {
+                    // fallback: u16
+                    w.write_all(&fallback.to_le_bytes())?;
+
+                }
+            }
+        }
+
+        Ok(())
+    }
+
+    fn read_body<S: crate::private::Sealed>(r: &mut &[u8], body_size: u32) -> Result<Self, crate::errors::ParseError> {
+        Self::read_inner(r, body_size).map_err(|a| crate::errors::ParseError::new(61702, "FlagElseBaseProbe", body_size, a))
+    }
+
+}
+
+#[cfg(feature = "vanilla")]
+impl crate::vanilla::ServerMessage for FlagElseBaseProbe {}
+
+impl FlagElseBaseProbe {
+    pub(crate) const fn size(&self) -> usize {
+        self.flags.size() // flags: FlagElseBaseProbe_FlagElseBaseProbeFlags
+    }
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord)]
+pub enum FlagElseBaseProbe_FlagElseBaseProbeFlags_Selected {
+    Selected {
+        selected: u32,
+    },
+    Other {
+        fallback: u16,
+    },
+}
+
+impl FlagElseBaseProbe_FlagElseBaseProbeFlags_Selected {
+    pub(crate) const fn as_int(&self) -> u8 {
+        match self {
+            Self::Selected { .. } => 1,
+            Self::Other { .. } => 2,
+        }
+    }
+
+}
+
+impl std::fmt::Display for FlagElseBaseProbe_FlagElseBaseProbeFlags_Selected {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        match self {
+            Self::Selected{ .. } => f.write_str("Selected"),
+            Self::Other{ .. } => f.write_str("Other"),
+        }
+    }
+}
+
+impl FlagElseBaseProbe_FlagElseBaseProbeFlags_Selected {
+    pub(crate) const fn size(&self) -> usize {
+        match self {
+            Self::Selected {
+                ..
+            } => {
+                // Not an actual enum sent over the wire
+                4 // selected: u32
+            }
+            Self::Other {
+                ..
+            } => {
+                // Not an actual enum sent over the wire
+                2 // fallback: u16
+            }
+        }
+    }
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord, Default)]
+pub struct FlagElseBaseProbe_FlagElseBaseProbeFlags {
+    inner: u8,
+    selected: Option<FlagElseBaseProbe_FlagElseBaseProbeFlags_Selected>,
+}
+
+impl FlagElseBaseProbe_FlagElseBaseProbeFlags {
+    pub const fn new(inner: u8, selected: Option<FlagElseBaseProbe_FlagElseBaseProbeFlags_Selected>,) -> Self {
+        Self {
+            inner,
+            selected, 
+        }
+    }
+
+    pub const fn empty() -> Self {
+        Self {
+            inner: 0,
+            selected: None,
+        }
+    }
+
+    pub const fn is_empty(&self) -> bool {
+        self.inner == 0
+        && self.selected.is_none()
+    }
+
+    pub const fn new_selected(selected: FlagElseBaseProbe_FlagElseBaseProbeFlags_Selected) -> Self {
+        Self {
+            inner: selected.as_int(),
+            selected: Some(selected),
+        }
+    }
+
+    #[allow(clippy::missing_const_for_fn)] // false positive
+    pub fn set_selected(mut self, selected: FlagElseBaseProbe_FlagElseBaseProbeFlags_Selected) -> Self {
+        self.inner |= selected.as_int();
+        self.selected = Some(selected);
+        self
+    }
+
+    pub const fn get_selected(&self) -> Option<&FlagElseBaseProbe_FlagElseBaseProbeFlags_Selected> {
+        self.selected.as_ref()
+    }
+
+    #[allow(clippy::missing_const_for_fn)] // false positive
+    pub fn clear_selected(mut self) -> Self {
+        self.inner &= FlagElseBaseProbeFlags::SELECTED.reverse_bits();
+        self.selected = None;
+        self
+    }
+
+    pub(crate) const fn as_int(&self) -> u8 {
+        self.inner
+    }
+
+}
+impl FlagElseBaseProbe_FlagElseBaseProbeFlags {
+    pub(crate) const fn size(&self) -> usize {
+        1 // inner
+        + {
+            if let Some(s) = &self.selected {
+                s.size()
+            } else {
+                0
+            }
+        }
+    }
+}
+

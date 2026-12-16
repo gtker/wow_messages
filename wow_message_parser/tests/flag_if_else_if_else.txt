@@ -1,0 +1,329 @@
+use std::io::{Read, Write};
+
+use crate::vanilla::FlagElseIfElseFlags;
+
+/// Auto generated from the original `wowm` in file [`wow_message_parser/tests/impl_levels.wowm:325`](https://github.com/gtker/wow_messages/tree/main/wow_message_parser/tests/impl_levels.wowm#L325):
+/// ```text
+/// struct FlagElseIfElse {
+///     FlagElseIfElseFlags flags;
+///     if (flags & A) {
+///         u8 a;
+///     }
+///     else if (flags & B) {
+///         u16 b;
+///     }
+///     else {
+///         u32 rest;
+///     }
+///     if (flags & E) {
+///         u8 e;
+///     }
+/// }
+/// ```
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord, Default)]
+pub struct FlagElseIfElse {
+    pub flags: FlagElseIfElse_FlagElseIfElseFlags,
+}
+
+impl FlagElseIfElse {
+    pub(crate) fn write_into_vec(&self, mut w: impl Write) -> Result<(), std::io::Error> {
+        // flags: FlagElseIfElseFlags
+        w.write_all(&(self.flags.as_int().to_le_bytes()))?;
+
+        if let Some(if_statement) = &self.flags.a {
+            match if_statement {
+                FlagElseIfElse_FlagElseIfElseFlags_A::A {
+                    a,
+                } => {
+                    // a: u8
+                    w.write_all(&a.to_le_bytes())?;
+
+                }
+                FlagElseIfElse_FlagElseIfElseFlags_A::B {
+                    b,
+                } => {
+                    // b: u16
+                    w.write_all(&b.to_le_bytes())?;
+
+                }
+                FlagElseIfElse_FlagElseIfElseFlags_A::C {
+                    rest,
+                } => {
+                    // rest: u32
+                    w.write_all(&rest.to_le_bytes())?;
+
+                }
+                FlagElseIfElse_FlagElseIfElseFlags_A::D {
+                    rest,
+                } => {
+                    // rest: u32
+                    w.write_all(&rest.to_le_bytes())?;
+
+                }
+            }
+        }
+
+        if let Some(if_statement) = &self.flags.e {
+            // e: u8
+            w.write_all(&if_statement.e.to_le_bytes())?;
+
+        }
+
+        Ok(())
+    }
+}
+
+impl FlagElseIfElse {
+    pub(crate) fn read<R: std::io::Read>(mut r: R) -> Result<Self, std::io::Error> {
+        // flags: FlagElseIfElseFlags
+        let flags = FlagElseIfElseFlags::new(crate::util::read_u8_le(&mut r)?);
+
+        let flags_a = if flags.is_a() {
+            // a: u8
+            let a = crate::util::read_u8_le(&mut r)?;
+
+            Some(FlagElseIfElse_FlagElseIfElseFlags_A::A {
+                a,
+            })
+        }
+        else if flags.is_b() {
+            // b: u16
+            let b = crate::util::read_u16_le(&mut r)?;
+
+            Some(FlagElseIfElse_FlagElseIfElseFlags_A::B {
+                b,
+            })
+        }
+        else if flags.is_c() {
+            // rest: u32
+            let rest = crate::util::read_u32_le(&mut r)?;
+
+            Some(FlagElseIfElse_FlagElseIfElseFlags_A::C {
+                rest,
+            })
+        }
+        else if flags.is_d() {
+            // rest: u32
+            let rest = crate::util::read_u32_le(&mut r)?;
+
+            Some(FlagElseIfElse_FlagElseIfElseFlags_A::D {
+                rest,
+            })
+        }
+        else {
+            None
+        };
+
+        let flags_e = if flags.is_e() {
+            // e: u8
+            let e = crate::util::read_u8_le(&mut r)?;
+
+            Some(FlagElseIfElse_FlagElseIfElseFlags_E {
+                e,
+            })
+        }
+        else {
+            None
+        };
+
+        let flags = FlagElseIfElse_FlagElseIfElseFlags {
+            inner: flags.as_int(),
+            a: flags_a,
+            e: flags_e,
+        };
+
+        Ok(Self {
+            flags,
+        })
+    }
+
+}
+
+impl FlagElseIfElse {
+    pub(crate) const fn size(&self) -> usize {
+        self.flags.size() // flags: FlagElseIfElse_FlagElseIfElseFlags
+    }
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord)]
+pub enum FlagElseIfElse_FlagElseIfElseFlags_A {
+    A {
+        a: u8,
+    },
+    B {
+        b: u16,
+    },
+    C {
+        rest: u32,
+    },
+    D {
+        rest: u32,
+    },
+}
+
+impl FlagElseIfElse_FlagElseIfElseFlags_A {
+    pub(crate) const fn as_int(&self) -> u8 {
+        match self {
+            Self::A { .. } => 1,
+            Self::B { .. } => 2,
+            Self::C { .. } => 4,
+            Self::D { .. } => 8,
+        }
+    }
+
+}
+
+impl std::fmt::Display for FlagElseIfElse_FlagElseIfElseFlags_A {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        match self {
+            Self::A{ .. } => f.write_str("A"),
+            Self::B{ .. } => f.write_str("B"),
+            Self::C{ .. } => f.write_str("C"),
+            Self::D{ .. } => f.write_str("D"),
+        }
+    }
+}
+
+impl FlagElseIfElse_FlagElseIfElseFlags_A {
+    pub(crate) const fn size(&self) -> usize {
+        match self {
+            Self::A {
+                ..
+            } => {
+                // Not an actual enum sent over the wire
+                1 // a: u8
+            }
+            Self::B {
+                ..
+            } => {
+                // Not an actual enum sent over the wire
+                2 // b: u16
+            }
+            Self::C {
+                ..
+            } => {
+                // Not an actual enum sent over the wire
+                4 // rest: u32
+            }
+            Self::D {
+                ..
+            } => {
+                // Not an actual enum sent over the wire
+                4 // rest: u32
+            }
+        }
+    }
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord, Default)]
+pub struct FlagElseIfElse_FlagElseIfElseFlags {
+    inner: u8,
+    a: Option<FlagElseIfElse_FlagElseIfElseFlags_A>,
+    e: Option<FlagElseIfElse_FlagElseIfElseFlags_E>,
+}
+
+impl FlagElseIfElse_FlagElseIfElseFlags {
+    pub const fn new(inner: u8, a: Option<FlagElseIfElse_FlagElseIfElseFlags_A>,e: Option<FlagElseIfElse_FlagElseIfElseFlags_E>,) -> Self {
+        Self {
+            inner,
+            a, 
+            e, 
+        }
+    }
+
+    pub const fn empty() -> Self {
+        Self {
+            inner: 0,
+            a: None,
+            e: None,
+        }
+    }
+
+    pub const fn is_empty(&self) -> bool {
+        self.inner == 0
+        && self.a.is_none()
+        && self.e.is_none()
+    }
+
+    pub const fn new_a(a: FlagElseIfElse_FlagElseIfElseFlags_A) -> Self {
+        Self {
+            inner: a.as_int(),
+            a: Some(a),
+            e: None,
+        }
+    }
+
+    #[allow(clippy::missing_const_for_fn)] // false positive
+    pub fn set_a(mut self, a: FlagElseIfElse_FlagElseIfElseFlags_A) -> Self {
+        self.inner |= a.as_int();
+        self.a = Some(a);
+        self
+    }
+
+    pub const fn get_a(&self) -> Option<&FlagElseIfElse_FlagElseIfElseFlags_A> {
+        self.a.as_ref()
+    }
+
+    #[allow(clippy::missing_const_for_fn)] // false positive
+    pub fn clear_a(mut self) -> Self {
+        self.inner &= FlagElseIfElseFlags::A.reverse_bits();
+        self.a = None;
+        self
+    }
+
+    pub const fn new_e(e: FlagElseIfElse_FlagElseIfElseFlags_E) -> Self {
+        Self {
+            inner: FlagElseIfElseFlags::E,
+            a: None,
+            e: Some(e),
+        }
+    }
+
+    #[allow(clippy::missing_const_for_fn)] // false positive
+    pub fn set_e(mut self, e: FlagElseIfElse_FlagElseIfElseFlags_E) -> Self {
+        self.inner |= FlagElseIfElseFlags::E;
+        self.e = Some(e);
+        self
+    }
+
+    pub const fn get_e(&self) -> Option<&FlagElseIfElse_FlagElseIfElseFlags_E> {
+        self.e.as_ref()
+    }
+
+    #[allow(clippy::missing_const_for_fn)] // false positive
+    pub fn clear_e(mut self) -> Self {
+        self.inner &= FlagElseIfElseFlags::E.reverse_bits();
+        self.e = None;
+        self
+    }
+
+    pub(crate) const fn as_int(&self) -> u8 {
+        self.inner
+    }
+
+}
+impl FlagElseIfElse_FlagElseIfElseFlags {
+    pub(crate) const fn size(&self) -> usize {
+        1 // inner
+        + {
+            if let Some(s) = &self.a {
+                s.size()
+            } else {
+                0
+            }
+        }
+        + {
+            if let Some(s) = &self.e {
+                1
+            } else {
+                0
+            }
+        }
+    }
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord, Default)]
+pub struct FlagElseIfElse_FlagElseIfElseFlags_E {
+    pub e: u8,
+}
+

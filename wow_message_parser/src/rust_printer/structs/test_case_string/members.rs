@@ -75,19 +75,20 @@ pub(crate) fn print_if_statement_flag(
         variable = statement.variable_name(),
         variant = &statement.flag_get_enumerator().to_lowercase(),
     ));
-    if statement.else_ifs().is_empty() {
+    let rd = e
+        .rust_object()
+        .rust_definer_with_variable_name_and_enumerator(
+            statement.variable_name(),
+            &statement.flag_get_enumerator(),
+        );
+    // An else if chain, including a flag else, is an enum of the enumerators in the chain.
+    if rd.definer_type() != DefinerType::Enum {
         let variable_prefix = "if_statement.";
         for m in statement.members() {
             print_function(s, e, m, variable_prefix, prefix);
         }
     } else {
         s.open_curly("match if_statement");
-        let rd = e
-            .rust_object()
-            .rust_definer_with_variable_name_and_enumerator(
-                statement.variable_name(),
-                &statement.flag_get_enumerator(),
-            );
 
         for enumerator in rd.enumerators() {
             let import_path = e.get_import_path_from_world();

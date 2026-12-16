@@ -298,3 +298,40 @@ struct BugSeparateIfDoubleWrite {
 		u8 two;
 	}
 }
+
+flag FlagElseBaseProbeFlags : u8 {
+    SELECTED = 1;
+    OTHER = 2;
+}
+
+smsg FlagElseBaseProbe = 0xF106 {
+    FlagElseBaseProbeFlags flags;
+    if (flags & SELECTED) {
+        u32 selected;
+    } else {
+        u16 fallback;
+    }
+}
+
+flag FlagElseIfElseFlags : u8 {
+    NONE = 0;
+    A = 1;
+    B = 2;
+    C = 4;
+    D = 8;
+    E = 16;
+}
+
+struct FlagElseIfElse {
+    FlagElseIfElseFlags flags;
+    if (flags & A) {
+        u8 a;
+    } else if (flags & B) {
+        u16 b;
+    } else {
+        u32 rest;
+    }
+    if (flags & E) {
+        u8 e;
+    }
+}

@@ -555,13 +555,15 @@ fn print_read_if_statement_flag(
             statement.variable_name(),
             &statement.flag_get_enumerator(),
         );
-    let new_ty_name = if statement.is_elseif_flag() {
+    // An else if chain, including a flag else, is an enum of the enumerators in the chain.
+    let is_elseif_chain = rd.definer_type() == DefinerType::Enum;
+    let new_ty_name = if is_elseif_chain {
         rd.ty_name().to_string()
     } else {
         get_new_flag_type_name(rd.ty_name(), &statement.flag_get_enumerator_rust_name())
     };
 
-    if statement.else_ifs().is_empty() {
+    if !is_elseif_chain {
         s.open_curly(format!("Some({new_ty_name}",));
     } else {
         s.open_curly(format!(
@@ -578,35 +580,32 @@ fn print_read_if_statement_flag(
     s.closing_curly_with(")"); // Some(
     s.closing_curly(); // if
 
-    for elseif in statement.else_ifs() {
+    let main_enumerator = statement.flag_get_enumerator();
+    let elseif_enumerators = rd
+        .enumerators()
+        .iter()
+        .filter(|a| is_elseif_chain && a.name() != main_enumerator);
+    for enumerator in elseif_enumerators {
         s.open_curly(format!(
             "else if {var_name}.is_{enumerator_name}()",
-            var_name = elseif.variable_name(),
-            enumerator_name = elseif.flag_get_enumerator().to_lowercase(),
+            var_name = statement.variable_name(),
+            enumerator_name = enumerator.name().to_lowercase(),
         ));
 
-        for m in elseif.members() {
+        for m in enumerator.original_fields() {
             print_read_field(s, e, o, m, prefix, postfix, "let ");
         }
 
         print_read_final_flag(
             s,
             &e.rust_object()
-                .rust_definers_in_enumerator(&elseif.flag_get_enumerator()),
+                .rust_definers_in_enumerator(enumerator.name()),
         );
 
         s.open_curly(format!(
             "Some({new_ty_name}::{enumerator}",
-            enumerator = elseif.flag_get_enumerator_rust_name(),
+            enumerator = enumerator.rust_name(),
         ));
-
-        let rd = e
-            .rust_object()
-            .rust_definer_with_variable_name_and_enumerator(
-                elseif.variable_name(),
-                &elseif.flag_get_enumerator(),
-            );
-        let enumerator = rd.get_enumerator(&elseif.flag_get_enumerator());
 
         for m in enumerator.members_in_struct() {
             s.wln(m.struct_initialization_string());

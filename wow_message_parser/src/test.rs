@@ -561,3 +561,29 @@ fn incorrect_name_in_index() {
         OPCODE_HAS_INCORRECT_NAME,
     );
 }
+
+#[test]
+fn flag_if_else() {
+    let o = get_all_impl_items();
+
+    let d = o
+        .all_containers()
+        .find(|a| a.name() == "FlagElseBaseProbe")
+        .unwrap();
+    let s = print_struct(d, &o);
+
+    tcheck(&s, "flag_if_else");
+}
+
+#[test]
+fn flag_if_else_if_else() {
+    let o = get_all_impl_items();
+
+    let d = o
+        .all_containers()
+        .find(|a| a.name() == "FlagElseIfElse")
+        .unwrap();
+    let s = print_struct(d, &o);
+
+    tcheck(&s, "flag_if_else_if_else");
+}
