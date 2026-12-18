@@ -8335,7 +8335,6 @@ impl ServerOpcodeMessage {
             Self::SMSG_PET_NAME_INVALID => crate::Message::to_test_case_string(&SMSG_PET_NAME_INVALID{}),
             Self::SMSG_PET_SPELLS(c) => crate::Message::to_test_case_string(c.as_ref()),
             Self::SMSG_PET_MODE(c) => crate::Message::to_test_case_string(c.as_ref()),
-            Self::SMSG_QUESTGIVER_STATUS(c) => crate::Message::to_test_case_string(c.as_ref()),
             Self::SMSG_QUESTGIVER_QUEST_LIST(c) => crate::Message::to_test_case_string(c.as_ref()),
             Self::SMSG_QUESTGIVER_REQUEST_ITEMS(c) => crate::Message::to_test_case_string(c.as_ref()),
             Self::SMSG_QUESTGIVER_QUEST_INVALID(c) => crate::Message::to_test_case_string(c),

@@ -5,3 +5,15 @@ smsg SMSG_QUESTGIVER_STATUS = 0x0183 {
     (u32)QuestGiverStatus status;
 }
 
+
+test SMSG_QUESTGIVER_STATUS {
+    guid = 17379390975830472774;
+    status = AVAILABLE;
+} [
+    0x00, 0x0E, /* size */
+    0x83, 0x01, /* opcode */
+    0x46, 0x38, 0x01, 0x37, 0x03, 0x00, 0x30, 0xF1, /* guid */
+    0x05, 0x00, 0x00, 0x00, /* status */
+] {
+    versions = "1.12";
+}

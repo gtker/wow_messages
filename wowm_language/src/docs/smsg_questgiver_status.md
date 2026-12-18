@@ -29,6 +29,16 @@ SMSG have a header of 4 bytes.
 | 0x04 | 8 / Little | [Guid](../types/packed-guid.md) | guid |  |
 | 0x0C | 4 / - | [QuestGiverStatus](questgiverstatus.md) | status |  |
 
+### Examples
+
+#### Example 1
+
+```c
+0, 14, // size
+131, 1, // opcode (387)
+70, 56, 1, 55, 3, 0, 48, 241, // guid: Guid
+5, 0, 0, 0, // status: QuestGiverStatus AVAILABLE (5)
+```
 ## Client Version 2.4.3
 
 ### Wowm Representation
