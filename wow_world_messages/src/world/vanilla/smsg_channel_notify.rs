@@ -300,271 +300,6 @@ impl crate::Message for SMSG_CHANNEL_NOTIFY {
         "SMSG_CHANNEL_NOTIFY"
     }
 
-    #[cfg(feature = "print-testcase")]
-    fn to_test_case_string(&self) -> Option<String> {
-        use std::fmt::Write;
-        use crate::traits::Message;
-
-        let mut s = String::new();
-
-        writeln!(s, "test SMSG_CHANNEL_NOTIFY {{").unwrap();
-        // Members
-        writeln!(s, "    notify_type = {};", ChatNotify::try_from(self.notify_type.as_int()).unwrap().as_test_case_value()).unwrap();
-        writeln!(s, "    channel_name = \"{}\";", self.channel_name).unwrap();
-        match &self.notify_type {
-            crate::vanilla::SMSG_CHANNEL_NOTIFY_ChatNotify::JoinedNotice {
-                player,
-            } => {
-                writeln!(s, "    player = {};", player.guid()).unwrap();
-            }
-            crate::vanilla::SMSG_CHANNEL_NOTIFY_ChatNotify::LeftNotice {
-                player,
-            } => {
-                writeln!(s, "    player = {};", player.guid()).unwrap();
-            }
-            crate::vanilla::SMSG_CHANNEL_NOTIFY_ChatNotify::YouJoinedNotice {
-                channel_flags,
-                channel_id,
-            } => {
-                writeln!(s, "    channel_flags = {};", channel_flags.as_test_case_value()).unwrap();
-                writeln!(s, "    channel_id = {};", channel_id).unwrap();
-            }
-            crate::vanilla::SMSG_CHANNEL_NOTIFY_ChatNotify::PasswordChangedNotice {
-                player,
-            } => {
-                writeln!(s, "    player = {};", player.guid()).unwrap();
-            }
-            crate::vanilla::SMSG_CHANNEL_NOTIFY_ChatNotify::OwnerChangedNotice {
-                player,
-            } => {
-                writeln!(s, "    player = {};", player.guid()).unwrap();
-            }
-            crate::vanilla::SMSG_CHANNEL_NOTIFY_ChatNotify::PlayerNotFoundNotice {
-                player_name,
-            } => {
-                writeln!(s, "    player_name = \"{}\";", player_name).unwrap();
-            }
-            crate::vanilla::SMSG_CHANNEL_NOTIFY_ChatNotify::ChannelOwnerNotice {
-                owner_name,
-            } => {
-                writeln!(s, "    owner_name = \"{}\";", owner_name).unwrap();
-            }
-            crate::vanilla::SMSG_CHANNEL_NOTIFY_ChatNotify::ModeChangeNotice {
-                changed_player,
-                new_flags,
-                old_flags,
-            } => {
-                writeln!(s, "    changed_player = {};", changed_player.guid()).unwrap();
-                writeln!(s, "    old_flags = {};", old_flags.as_test_case_value()).unwrap();
-                writeln!(s, "    new_flags = {};", new_flags.as_test_case_value()).unwrap();
-            }
-            crate::vanilla::SMSG_CHANNEL_NOTIFY_ChatNotify::AnnouncementsOnNotice {
-                player,
-            } => {
-                writeln!(s, "    player = {};", player.guid()).unwrap();
-            }
-            crate::vanilla::SMSG_CHANNEL_NOTIFY_ChatNotify::AnnouncementsOffNotice {
-                player,
-            } => {
-                writeln!(s, "    player = {};", player.guid()).unwrap();
-            }
-            crate::vanilla::SMSG_CHANNEL_NOTIFY_ChatNotify::ModerationOnNotice {
-                player,
-            } => {
-                writeln!(s, "    player = {};", player.guid()).unwrap();
-            }
-            crate::vanilla::SMSG_CHANNEL_NOTIFY_ChatNotify::ModerationOffNotice {
-                player,
-            } => {
-                writeln!(s, "    player = {};", player.guid()).unwrap();
-            }
-            crate::vanilla::SMSG_CHANNEL_NOTIFY_ChatNotify::PlayerKickedNotice {
-                source,
-                target,
-            } => {
-                writeln!(s, "    target = {};", target.guid()).unwrap();
-                writeln!(s, "    source = {};", source.guid()).unwrap();
-            }
-            crate::vanilla::SMSG_CHANNEL_NOTIFY_ChatNotify::PlayerBannedNotice {
-                source,
-                target,
-            } => {
-                writeln!(s, "    target = {};", target.guid()).unwrap();
-                writeln!(s, "    source = {};", source.guid()).unwrap();
-            }
-            crate::vanilla::SMSG_CHANNEL_NOTIFY_ChatNotify::PlayerUnbannedNotice {
-                source,
-                target,
-            } => {
-                writeln!(s, "    target = {};", target.guid()).unwrap();
-                writeln!(s, "    source = {};", source.guid()).unwrap();
-            }
-            crate::vanilla::SMSG_CHANNEL_NOTIFY_ChatNotify::PlayerNotBannedNotice {
-                player_name,
-            } => {
-                writeln!(s, "    player_name = \"{}\";", player_name).unwrap();
-            }
-            crate::vanilla::SMSG_CHANNEL_NOTIFY_ChatNotify::PlayerAlreadyMemberNotice {
-                player,
-            } => {
-                writeln!(s, "    player = {};", player.guid()).unwrap();
-            }
-            crate::vanilla::SMSG_CHANNEL_NOTIFY_ChatNotify::InviteNotice {
-                player,
-            } => {
-                writeln!(s, "    player = {};", player.guid()).unwrap();
-            }
-            crate::vanilla::SMSG_CHANNEL_NOTIFY_ChatNotify::PlayerInvitedNotice {
-                player_name,
-            } => {
-                writeln!(s, "    player_name = \"{}\";", player_name).unwrap();
-            }
-            crate::vanilla::SMSG_CHANNEL_NOTIFY_ChatNotify::PlayerInviteBannedNotice {
-                player_name,
-            } => {
-                writeln!(s, "    player_name = \"{}\";", player_name).unwrap();
-            }
-            _ => {}
-        }
-
-
-        writeln!(s, "}} [").unwrap();
-
-        let [a, b] = (u16::try_from(self.size() + 2).unwrap()).to_be_bytes();
-        writeln!(s, "    {a:#04X}, {b:#04X}, /* size */").unwrap();
-        let [a, b] = 153_u16.to_le_bytes();
-        writeln!(s, "    {a:#04X}, {b:#04X}, /* opcode */").unwrap();
-        let mut bytes: Vec<u8> = Vec::new();
-        self.write_into_vec(&mut bytes).unwrap();
-        let mut bytes = bytes.into_iter();
-
-        crate::util::write_bytes(&mut s, &mut bytes, 1, "notify_type", "    ");
-        crate::util::write_bytes(&mut s, &mut bytes, self.channel_name.len() + 1, "channel_name", "    ");
-        match &self.notify_type {
-            crate::vanilla::SMSG_CHANNEL_NOTIFY_ChatNotify::JoinedNotice {
-                player,
-            } => {
-                crate::util::write_bytes(&mut s, &mut bytes, 8, "player", "    ");
-            }
-            crate::vanilla::SMSG_CHANNEL_NOTIFY_ChatNotify::LeftNotice {
-                player,
-            } => {
-                crate::util::write_bytes(&mut s, &mut bytes, 8, "player", "    ");
-            }
-            crate::vanilla::SMSG_CHANNEL_NOTIFY_ChatNotify::YouJoinedNotice {
-                channel_flags,
-                channel_id,
-            } => {
-                crate::util::write_bytes(&mut s, &mut bytes, 4, "channel_flags", "    ");
-                crate::util::write_bytes(&mut s, &mut bytes, 4, "channel_id", "    ");
-            }
-            crate::vanilla::SMSG_CHANNEL_NOTIFY_ChatNotify::PasswordChangedNotice {
-                player,
-            } => {
-                crate::util::write_bytes(&mut s, &mut bytes, 8, "player", "    ");
-            }
-            crate::vanilla::SMSG_CHANNEL_NOTIFY_ChatNotify::OwnerChangedNotice {
-                player,
-            } => {
-                crate::util::write_bytes(&mut s, &mut bytes, 8, "player", "    ");
-            }
-            crate::vanilla::SMSG_CHANNEL_NOTIFY_ChatNotify::PlayerNotFoundNotice {
-                player_name,
-            } => {
-                crate::util::write_bytes(&mut s, &mut bytes, player_name.len() + 1, "player_name", "    ");
-            }
-            crate::vanilla::SMSG_CHANNEL_NOTIFY_ChatNotify::ChannelOwnerNotice {
-                owner_name,
-            } => {
-                crate::util::write_bytes(&mut s, &mut bytes, owner_name.len() + 1, "owner_name", "    ");
-            }
-            crate::vanilla::SMSG_CHANNEL_NOTIFY_ChatNotify::ModeChangeNotice {
-                changed_player,
-                new_flags,
-                old_flags,
-            } => {
-                crate::util::write_bytes(&mut s, &mut bytes, 8, "changed_player", "    ");
-                crate::util::write_bytes(&mut s, &mut bytes, 1, "old_flags", "    ");
-                crate::util::write_bytes(&mut s, &mut bytes, 1, "new_flags", "    ");
-            }
-            crate::vanilla::SMSG_CHANNEL_NOTIFY_ChatNotify::AnnouncementsOnNotice {
-                player,
-            } => {
-                crate::util::write_bytes(&mut s, &mut bytes, 8, "player", "    ");
-            }
-            crate::vanilla::SMSG_CHANNEL_NOTIFY_ChatNotify::AnnouncementsOffNotice {
-                player,
-            } => {
-                crate::util::write_bytes(&mut s, &mut bytes, 8, "player", "    ");
-            }
-            crate::vanilla::SMSG_CHANNEL_NOTIFY_ChatNotify::ModerationOnNotice {
-                player,
-            } => {
-                crate::util::write_bytes(&mut s, &mut bytes, 8, "player", "    ");
-            }
-            crate::vanilla::SMSG_CHANNEL_NOTIFY_ChatNotify::ModerationOffNotice {
-                player,
-            } => {
-                crate::util::write_bytes(&mut s, &mut bytes, 8, "player", "    ");
-            }
-            crate::vanilla::SMSG_CHANNEL_NOTIFY_ChatNotify::PlayerKickedNotice {
-                source,
-                target,
-            } => {
-                crate::util::write_bytes(&mut s, &mut bytes, 8, "target", "    ");
-                crate::util::write_bytes(&mut s, &mut bytes, 8, "source", "    ");
-            }
-            crate::vanilla::SMSG_CHANNEL_NOTIFY_ChatNotify::PlayerBannedNotice {
-                source,
-                target,
-            } => {
-                crate::util::write_bytes(&mut s, &mut bytes, 8, "target", "    ");
-                crate::util::write_bytes(&mut s, &mut bytes, 8, "source", "    ");
-            }
-            crate::vanilla::SMSG_CHANNEL_NOTIFY_ChatNotify::PlayerUnbannedNotice {
-                source,
-                target,
-            } => {
-                crate::util::write_bytes(&mut s, &mut bytes, 8, "target", "    ");
-                crate::util::write_bytes(&mut s, &mut bytes, 8, "source", "    ");
-            }
-            crate::vanilla::SMSG_CHANNEL_NOTIFY_ChatNotify::PlayerNotBannedNotice {
-                player_name,
-            } => {
-                crate::util::write_bytes(&mut s, &mut bytes, player_name.len() + 1, "player_name", "    ");
-            }
-            crate::vanilla::SMSG_CHANNEL_NOTIFY_ChatNotify::PlayerAlreadyMemberNotice {
-                player,
-            } => {
-                crate::util::write_bytes(&mut s, &mut bytes, 8, "player", "    ");
-            }
-            crate::vanilla::SMSG_CHANNEL_NOTIFY_ChatNotify::InviteNotice {
-                player,
-            } => {
-                crate::util::write_bytes(&mut s, &mut bytes, 8, "player", "    ");
-            }
-            crate::vanilla::SMSG_CHANNEL_NOTIFY_ChatNotify::PlayerInvitedNotice {
-                player_name,
-            } => {
-                crate::util::write_bytes(&mut s, &mut bytes, player_name.len() + 1, "player_name", "    ");
-            }
-            crate::vanilla::SMSG_CHANNEL_NOTIFY_ChatNotify::PlayerInviteBannedNotice {
-                player_name,
-            } => {
-                crate::util::write_bytes(&mut s, &mut bytes, player_name.len() + 1, "player_name", "    ");
-            }
-            _ => {}
-        }
-
-
-
-        writeln!(s, "] {{").unwrap();
-        writeln!(s, "    versions = \"{}\";", std::env::var("WOWM_TEST_CASE_WORLD_VERSION").unwrap_or("1.12".to_string())).unwrap();
-        writeln!(s, "}}\n").unwrap();
-
-        Some(s)
-    }
-
     fn size_without_header(&self) -> u32 {
         self.size() as u32
     }
@@ -1087,5 +822,97 @@ impl SMSG_CHANNEL_NOTIFY_ChatNotify {
             _ => 1,
         }
     }
+}
+
+#[cfg(test)]
+mod test {
+    #![allow(clippy::missing_const_for_fn)]
+    use super::SMSG_CHANNEL_NOTIFY;
+    use super::*;
+    use super::super::*;
+    use crate::vanilla::opcodes::ServerOpcodeMessage;
+    use crate::Guid;
+    use crate::vanilla::{ClientMessage, ServerMessage};
+
+    const HEADER_SIZE: usize = 2 + 2;
+    const RAW0: [u8; 37] = [ 0x00, 0x23, 0x99, 0x00, 0x02, 0x47, 0x65, 0x6E, 0x65,
+         0x72, 0x61, 0x6C, 0x20, 0x2D, 0x20, 0x45, 0x6C, 0x77, 0x79, 0x6E, 0x6E,
+         0x20, 0x46, 0x6F, 0x72, 0x65, 0x73, 0x74, 0x00, 0x18, 0x00, 0x00, 0x00,
+         0x00, 0x00, 0x00, 0x00, ];
+
+    pub(crate) fn expected0() -> SMSG_CHANNEL_NOTIFY {
+        SMSG_CHANNEL_NOTIFY {
+            notify_type: SMSG_CHANNEL_NOTIFY_ChatNotify::YouJoinedNotice {
+                channel_flags: ChannelFlags::empty()
+                    .set_not_lfg()
+                    .set_general()
+                    ,
+                channel_id: 0x0,
+            },
+            channel_name: String::from("General - Elwynn Forest"),
+        }
+
+    }
+
+    // Generated from `wow_message_parser/wowm/world/chat/smsg_channel_notify.wowm` line 239.
+    #[cfg(feature = "sync")]
+    #[cfg_attr(feature = "sync", test)]
+    fn smsg_channel_notify0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::read_unencrypted(&mut std::io::Cursor::new(&RAW0)).unwrap();
+        let t = match t {
+            ServerOpcodeMessage::SMSG_CHANNEL_NOTIFY(t) => t,
+            opcode => panic!("incorrect opcode. Expected SMSG_CHANNEL_NOTIFY, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(t.size() + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.write_unencrypted_server(&mut std::io::Cursor::new(&mut dest)).unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+    // Generated from `wow_message_parser/wowm/world/chat/smsg_channel_notify.wowm` line 239.
+    #[cfg(feature = "tokio")]
+    #[cfg_attr(feature = "tokio", tokio::test)]
+    async fn tokio_smsg_channel_notify0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::tokio_read_unencrypted(&mut std::io::Cursor::new(&RAW0)).await.unwrap();
+        let t = match t {
+            ServerOpcodeMessage::SMSG_CHANNEL_NOTIFY(t) => t,
+            opcode => panic!("incorrect opcode. Expected SMSG_CHANNEL_NOTIFY, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(t.size() + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.tokio_write_unencrypted_server(&mut std::io::Cursor::new(&mut dest)).await.unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+    // Generated from `wow_message_parser/wowm/world/chat/smsg_channel_notify.wowm` line 239.
+    #[cfg(feature = "async-std")]
+    #[cfg_attr(feature = "async-std", async_std::test)]
+    async fn astd_smsg_channel_notify0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::astd_read_unencrypted(&mut async_std::io::Cursor::new(&RAW0)).await.unwrap();
+        let t = match t {
+            ServerOpcodeMessage::SMSG_CHANNEL_NOTIFY(t) => t,
+            opcode => panic!("incorrect opcode. Expected SMSG_CHANNEL_NOTIFY, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(t.size() + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.astd_write_unencrypted_server(&mut async_std::io::Cursor::new(&mut dest)).await.unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
 }
 

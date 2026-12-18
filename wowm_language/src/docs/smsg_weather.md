@@ -33,6 +33,18 @@ SMSG have a header of 4 bytes.
 | 0x0C | 4 / Little | u32 | sound_id |  |
 | 0x10 | 1 / - | [WeatherChangeType](weatherchangetype.md) | change |  |
 
+### Examples
+
+#### Example 1
+
+```c
+0, 15, // size
+244, 2, // opcode (756)
+0, 0, 0, 0, // weather_type: WeatherType FINE (0)
+0, 0, 0, 0, // grade: f32
+0, 0, 0, 0, // sound_id: u32
+0, // change: WeatherChangeType SMOOTH (0)
+```
 ## Client Version 2.4.3
 
 ### Wowm Representation

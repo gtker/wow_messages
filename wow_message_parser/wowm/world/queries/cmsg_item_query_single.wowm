@@ -10,3 +10,15 @@ cmsg CMSG_ITEM_QUERY_SINGLE = 0x56 {
 } {
     versions = "2.4.3 3";
 }
+
+test CMSG_ITEM_QUERY_SINGLE {
+    item = 117;
+    guid = 4611686018427387917;
+} [
+    0x00, 0x10, /* size */
+    0x56, 0x00, 0x00, 0x00, /* opcode */
+    0x75, 0x00, 0x00, 0x00, /* item */
+    0x0D, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x40, /* guid */
+] {
+    versions = "1.12";
+}

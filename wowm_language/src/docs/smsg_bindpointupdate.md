@@ -33,6 +33,19 @@ SMSG have a header of 4 bytes.
 | 0x10 | 4 / - | [Map](map.md) | map |  |
 | 0x14 | 4 / - | [Area](area.md) | area |  |
 
+### Examples
+
+#### Example 1
+
+```c
+0, 22, // size
+85, 1, // opcode (341)
+205, 215, 11, 198, // Vector3d.x: f32
+53, 126, 4, 195, // Vector3d.y: f32
+249, 15, 167, 66, // Vector3d.z: f32
+0, 0, 0, 0, // map: Map EASTERN_KINGDOMS (0)
+12, 0, 0, 0, // area: Area ELWYNN_FOREST (12)
+```
 ## Client Version 2.4.3
 
 Inform the client of a their hearthstone location.

@@ -53,52 +53,6 @@ impl crate::Message for SMSG_BINDPOINTUPDATE {
         "SMSG_BINDPOINTUPDATE"
     }
 
-    #[cfg(feature = "print-testcase")]
-    fn to_test_case_string(&self) -> Option<String> {
-        use std::fmt::Write;
-        use crate::traits::Message;
-
-        let mut s = String::new();
-
-        writeln!(s, "test SMSG_BINDPOINTUPDATE {{").unwrap();
-        // Members
-        // position: Vector3d
-        writeln!(s, "    position = {{").unwrap();
-        // Members
-        writeln!(s, "        x = {};", if self.position.x.to_string().contains('.') { self.position.x.to_string() } else { format!("{}.0", self.position.x) }).unwrap();
-        writeln!(s, "        y = {};", if self.position.y.to_string().contains('.') { self.position.y.to_string() } else { format!("{}.0", self.position.y) }).unwrap();
-        writeln!(s, "        z = {};", if self.position.z.to_string().contains('.') { self.position.z.to_string() } else { format!("{}.0", self.position.z) }).unwrap();
-
-        writeln!(s, "    }};").unwrap();
-        writeln!(s, "    map = {};", self.map.as_test_case_value()).unwrap();
-        writeln!(s, "    area = {};", self.area.as_test_case_value()).unwrap();
-
-        writeln!(s, "}} [").unwrap();
-
-        let [a, b] = 22_u16.to_be_bytes();
-        writeln!(s, "    {a:#04X}, {b:#04X}, /* size */").unwrap();
-        let [a, b] = 341_u16.to_le_bytes();
-        writeln!(s, "    {a:#04X}, {b:#04X}, /* opcode */").unwrap();
-        let mut bytes: Vec<u8> = Vec::new();
-        self.write_into_vec(&mut bytes).unwrap();
-        let mut bytes = bytes.into_iter();
-
-        writeln!(s, "    /* position: Vector3d start */").unwrap();
-        crate::util::write_bytes(&mut s, &mut bytes, 4, "x", "        ");
-        crate::util::write_bytes(&mut s, &mut bytes, 4, "y", "        ");
-        crate::util::write_bytes(&mut s, &mut bytes, 4, "z", "        ");
-        writeln!(s, "    /* position: Vector3d end */").unwrap();
-        crate::util::write_bytes(&mut s, &mut bytes, 4, "map", "    ");
-        crate::util::write_bytes(&mut s, &mut bytes, 4, "area", "    ");
-
-
-        writeln!(s, "] {{").unwrap();
-        writeln!(s, "    versions = \"{}\";", std::env::var("WOWM_TEST_CASE_WORLD_VERSION").unwrap_or("1.12".to_string())).unwrap();
-        writeln!(s, "}}\n").unwrap();
-
-        Some(s)
-    }
-
     fn size_without_header(&self) -> u32 {
         20
     }
@@ -124,4 +78,93 @@ impl crate::Message for SMSG_BINDPOINTUPDATE {
 
 #[cfg(feature = "vanilla")]
 impl crate::vanilla::ServerMessage for SMSG_BINDPOINTUPDATE {}
+
+#[cfg(test)]
+mod test {
+    #![allow(clippy::missing_const_for_fn)]
+    use super::SMSG_BINDPOINTUPDATE;
+    use super::*;
+    use super::super::*;
+    use crate::vanilla::opcodes::ServerOpcodeMessage;
+    use crate::vanilla::{ClientMessage, ServerMessage};
+
+    const HEADER_SIZE: usize = 2 + 2;
+    const RAW0: [u8; 24] = [ 0x00, 0x16, 0x55, 0x01, 0xCD, 0xD7, 0x0B, 0xC6, 0x35,
+         0x7E, 0x04, 0xC3, 0xF9, 0x0F, 0xA7, 0x42, 0x00, 0x00, 0x00, 0x00, 0x0C,
+         0x00, 0x00, 0x00, ];
+
+    pub(crate) fn expected0() -> SMSG_BINDPOINTUPDATE {
+        SMSG_BINDPOINTUPDATE {
+            position: Vector3d {
+                x: -8949.95_f32,
+                y: -132.493_f32,
+                z: 83.5312_f32,
+            },
+            map: Map::EasternKingdoms,
+            area: Area::ElwynnForest,
+        }
+
+    }
+
+    // Generated from `wow_message_parser/wowm/world/movement/smsg/smsg_bindpointupdate.wowm` line 11.
+    #[cfg(feature = "sync")]
+    #[cfg_attr(feature = "sync", test)]
+    fn smsg_bindpointupdate0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::read_unencrypted(&mut std::io::Cursor::new(&RAW0)).unwrap();
+        let t = match t {
+            ServerOpcodeMessage::SMSG_BINDPOINTUPDATE(t) => t,
+            opcode => panic!("incorrect opcode. Expected SMSG_BINDPOINTUPDATE, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(20 + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.write_unencrypted_server(&mut std::io::Cursor::new(&mut dest)).unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+    // Generated from `wow_message_parser/wowm/world/movement/smsg/smsg_bindpointupdate.wowm` line 11.
+    #[cfg(feature = "tokio")]
+    #[cfg_attr(feature = "tokio", tokio::test)]
+    async fn tokio_smsg_bindpointupdate0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::tokio_read_unencrypted(&mut std::io::Cursor::new(&RAW0)).await.unwrap();
+        let t = match t {
+            ServerOpcodeMessage::SMSG_BINDPOINTUPDATE(t) => t,
+            opcode => panic!("incorrect opcode. Expected SMSG_BINDPOINTUPDATE, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(20 + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.tokio_write_unencrypted_server(&mut std::io::Cursor::new(&mut dest)).await.unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+    // Generated from `wow_message_parser/wowm/world/movement/smsg/smsg_bindpointupdate.wowm` line 11.
+    #[cfg(feature = "async-std")]
+    #[cfg_attr(feature = "async-std", async_std::test)]
+    async fn astd_smsg_bindpointupdate0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::astd_read_unencrypted(&mut async_std::io::Cursor::new(&RAW0)).await.unwrap();
+        let t = match t {
+            ServerOpcodeMessage::SMSG_BINDPOINTUPDATE(t) => t,
+            opcode => panic!("incorrect opcode. Expected SMSG_BINDPOINTUPDATE, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(20 + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.astd_write_unencrypted_server(&mut async_std::io::Cursor::new(&mut dest)).await.unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+}
 

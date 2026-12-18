@@ -6,3 +6,15 @@ smsg SMSG_SET_PROFICIENCY = 0x0127 {
 }
 
 
+
+test SMSG_SET_PROFICIENCY {
+    class = WEAPON;
+    item_sub_class_mask = 128;
+} [
+    0x00, 0x07, /* size */
+    0x27, 0x01, /* opcode */
+    0x02, /* class */
+    0x80, 0x00, 0x00, 0x00, /* item_sub_class_mask */
+] {
+    versions = "1.12";
+}

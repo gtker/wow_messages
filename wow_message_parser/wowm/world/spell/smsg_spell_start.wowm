@@ -54,3 +54,27 @@ smsg SMSG_SPELL_START = 0x0131 {
 } {
     versions = "3.3.5";
 }
+
+test SMSG_SPELL_START {
+    cast_item = 4611686018427387917;
+    caster = 1;
+    spell = 433;
+    flags = UNKNOWN2;
+    timer = 0;
+    targets = {
+        target_flags = SELF;
+    };
+} [
+    0x00, 0x13, /* size */
+    0x31, 0x01, /* opcode */
+    0x81, 0x0D, 0x40, /* cast_item */
+    0x01, 0x01, /* caster */
+    0xB1, 0x01, 0x00, 0x00, /* spell */
+    0x02, 0x00, /* flags */
+    0x00, 0x00, 0x00, 0x00, /* timer */
+    /* targets: SpellCastTargets start */
+        0x00, 0x00, /* target_flags */
+    /* targets: SpellCastTargets end */
+] {
+    versions = "1.12";
+}

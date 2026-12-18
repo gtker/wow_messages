@@ -1,8 +1,6 @@
 use std::io::{Read, Write};
 
-use crate::vanilla::{
-    Map, RaidInfo,
-};
+use crate::vanilla::RaidInfo;
 
 /// Auto generated from the original `wowm` in file [`wow_message_parser/wowm/world/raid/smsg_raid_instance_info.wowm:9`](https://github.com/gtker/wow_messages/tree/main/wow_message_parser/wowm/world/raid/smsg_raid_instance_info.wowm#L9):
 /// ```text
@@ -56,59 +54,6 @@ impl crate::Message for SMSG_RAID_INSTANCE_INFO {
         "SMSG_RAID_INSTANCE_INFO"
     }
 
-    #[cfg(feature = "print-testcase")]
-    fn to_test_case_string(&self) -> Option<String> {
-        use std::fmt::Write;
-        use crate::traits::Message;
-
-        let mut s = String::new();
-
-        writeln!(s, "test SMSG_RAID_INSTANCE_INFO {{").unwrap();
-        // Members
-        writeln!(s, "    amount_of_raid_infos = {};", self.raid_infos.len()).unwrap();
-        writeln!(s, "    raid_infos = [").unwrap();
-        for v in self.raid_infos.as_slice() {
-            writeln!(s, "        {{").unwrap();
-            // Members
-            writeln!(s, "            map = {};", v.map.as_test_case_value()).unwrap();
-            writeln!(s, "            reset_time = {};", v.reset_time).unwrap();
-            writeln!(s, "            instance_id = {};", v.instance_id).unwrap();
-
-            writeln!(s, "        }},").unwrap();
-        }
-        writeln!(s, "    ];").unwrap();
-
-        writeln!(s, "}} [").unwrap();
-
-        let [a, b] = (u16::try_from(self.size() + 2).unwrap()).to_be_bytes();
-        writeln!(s, "    {a:#04X}, {b:#04X}, /* size */").unwrap();
-        let [a, b] = 716_u16.to_le_bytes();
-        writeln!(s, "    {a:#04X}, {b:#04X}, /* opcode */").unwrap();
-        let mut bytes: Vec<u8> = Vec::new();
-        self.write_into_vec(&mut bytes).unwrap();
-        let mut bytes = bytes.into_iter();
-
-        crate::util::write_bytes(&mut s, &mut bytes, 4, "amount_of_raid_infos", "    ");
-        if !self.raid_infos.is_empty() {
-            writeln!(s, "    /* raid_infos: RaidInfo[amount_of_raid_infos] start */").unwrap();
-            for (i, v) in self.raid_infos.iter().enumerate() {
-                writeln!(s, "    /* raid_infos: RaidInfo[amount_of_raid_infos] {i} start */").unwrap();
-                crate::util::write_bytes(&mut s, &mut bytes, 4, "map", "        ");
-                crate::util::write_bytes(&mut s, &mut bytes, 4, "reset_time", "        ");
-                crate::util::write_bytes(&mut s, &mut bytes, 4, "instance_id", "        ");
-                writeln!(s, "    /* raid_infos: RaidInfo[amount_of_raid_infos] {i} end */").unwrap();
-            }
-            writeln!(s, "    /* raid_infos: RaidInfo[amount_of_raid_infos] end */").unwrap();
-        }
-
-
-        writeln!(s, "] {{").unwrap();
-        writeln!(s, "    versions = \"{}\";", std::env::var("WOWM_TEST_CASE_WORLD_VERSION").unwrap_or("1.12".to_string())).unwrap();
-        writeln!(s, "}}\n").unwrap();
-
-        Some(s)
-    }
-
     fn size_without_header(&self) -> u32 {
         self.size() as u32
     }
@@ -139,5 +84,86 @@ impl SMSG_RAID_INSTANCE_INFO {
         4 // amount_of_raid_infos: u32
         + self.raid_infos.len() * 12 // raid_infos: RaidInfo[amount_of_raid_infos]
     }
+}
+
+#[cfg(test)]
+mod test {
+    #![allow(clippy::missing_const_for_fn)]
+    use super::SMSG_RAID_INSTANCE_INFO;
+    use super::*;
+    use super::super::*;
+    use crate::vanilla::opcodes::ServerOpcodeMessage;
+    use crate::vanilla::{ClientMessage, ServerMessage};
+
+    const HEADER_SIZE: usize = 2 + 2;
+    const RAW0: [u8; 8] = [ 0x00, 0x06, 0xCC, 0x02, 0x00, 0x00, 0x00, 0x00, ];
+
+    pub(crate) fn expected0() -> SMSG_RAID_INSTANCE_INFO {
+        SMSG_RAID_INSTANCE_INFO {
+            raid_infos: vec![ ],
+        }
+
+    }
+
+    // Generated from `wow_message_parser/wowm/world/raid/smsg_raid_instance_info.wowm` line 39.
+    #[cfg(feature = "sync")]
+    #[cfg_attr(feature = "sync", test)]
+    fn smsg_raid_instance_info0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::read_unencrypted(&mut std::io::Cursor::new(&RAW0)).unwrap();
+        let t = match t {
+            ServerOpcodeMessage::SMSG_RAID_INSTANCE_INFO(t) => t,
+            opcode => panic!("incorrect opcode. Expected SMSG_RAID_INSTANCE_INFO, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(t.size() + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.write_unencrypted_server(&mut std::io::Cursor::new(&mut dest)).unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+    // Generated from `wow_message_parser/wowm/world/raid/smsg_raid_instance_info.wowm` line 39.
+    #[cfg(feature = "tokio")]
+    #[cfg_attr(feature = "tokio", tokio::test)]
+    async fn tokio_smsg_raid_instance_info0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::tokio_read_unencrypted(&mut std::io::Cursor::new(&RAW0)).await.unwrap();
+        let t = match t {
+            ServerOpcodeMessage::SMSG_RAID_INSTANCE_INFO(t) => t,
+            opcode => panic!("incorrect opcode. Expected SMSG_RAID_INSTANCE_INFO, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(t.size() + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.tokio_write_unencrypted_server(&mut std::io::Cursor::new(&mut dest)).await.unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+    // Generated from `wow_message_parser/wowm/world/raid/smsg_raid_instance_info.wowm` line 39.
+    #[cfg(feature = "async-std")]
+    #[cfg_attr(feature = "async-std", async_std::test)]
+    async fn astd_smsg_raid_instance_info0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::astd_read_unencrypted(&mut async_std::io::Cursor::new(&RAW0)).await.unwrap();
+        let t = match t {
+            ServerOpcodeMessage::SMSG_RAID_INSTANCE_INFO(t) => t,
+            opcode => panic!("incorrect opcode. Expected SMSG_RAID_INSTANCE_INFO, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(t.size() + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.astd_write_unencrypted_server(&mut async_std::io::Cursor::new(&mut dest)).await.unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
 }
 

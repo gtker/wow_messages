@@ -18,3 +18,15 @@ smsg SMSG_MEETINGSTONE_SETQUEUE = 0x0295 {
     paste_versions = "1.12 2.4.3";
 }
 
+
+test SMSG_MEETINGSTONE_SETQUEUE {
+    area = NONE;
+    status = NONE;
+} [
+    0x00, 0x07, /* size */
+    0x95, 0x02, /* opcode */
+    0x00, 0x00, 0x00, 0x00, /* area */
+    0x05, /* status */
+] {
+    versions = "1.12";
+}

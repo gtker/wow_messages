@@ -187,307 +187,6 @@ impl crate::Message for SMSG_MONSTER_MOVE {
         "SMSG_MONSTER_MOVE"
     }
 
-    #[cfg(feature = "print-testcase")]
-    fn to_test_case_string(&self) -> Option<String> {
-        use std::fmt::Write;
-        use crate::traits::Message;
-
-        let mut s = String::new();
-
-        writeln!(s, "test SMSG_MONSTER_MOVE {{").unwrap();
-        // Members
-        writeln!(s, "    guid = {};", self.guid.guid()).unwrap();
-        // spline_point: Vector3d
-        writeln!(s, "    spline_point = {{").unwrap();
-        // Members
-        writeln!(s, "        x = {};", if self.spline_point.x.to_string().contains('.') { self.spline_point.x.to_string() } else { format!("{}.0", self.spline_point.x) }).unwrap();
-        writeln!(s, "        y = {};", if self.spline_point.y.to_string().contains('.') { self.spline_point.y.to_string() } else { format!("{}.0", self.spline_point.y) }).unwrap();
-        writeln!(s, "        z = {};", if self.spline_point.z.to_string().contains('.') { self.spline_point.z.to_string() } else { format!("{}.0", self.spline_point.z) }).unwrap();
-
-        writeln!(s, "    }};").unwrap();
-        writeln!(s, "    spline_id = {};", self.spline_id).unwrap();
-        writeln!(s, "    move_type = {};", MonsterMoveType::try_from(self.move_type.as_int()).unwrap().as_test_case_value()).unwrap();
-        match &self.move_type {
-            crate::shared::smsg_monster_move_vanilla_tbc::SMSG_MONSTER_MOVE_MonsterMoveType::Normal {
-                duration,
-                spline_flags,
-                splines,
-            } => {
-            }
-            crate::shared::smsg_monster_move_vanilla_tbc::SMSG_MONSTER_MOVE_MonsterMoveType::FacingSpot {
-                duration,
-                position,
-                spline_flags,
-                splines,
-            } => {
-                // position: Vector3d
-                writeln!(s, "    position = {{").unwrap();
-                // Members
-                writeln!(s, "        x = {};", if position.x.to_string().contains('.') { position.x.to_string() } else { format!("{}.0", position.x) }).unwrap();
-                writeln!(s, "        y = {};", if position.y.to_string().contains('.') { position.y.to_string() } else { format!("{}.0", position.y) }).unwrap();
-                writeln!(s, "        z = {};", if position.z.to_string().contains('.') { position.z.to_string() } else { format!("{}.0", position.z) }).unwrap();
-
-                writeln!(s, "    }};").unwrap();
-            }
-            crate::shared::smsg_monster_move_vanilla_tbc::SMSG_MONSTER_MOVE_MonsterMoveType::FacingTarget {
-                duration,
-                spline_flags,
-                splines,
-                target,
-            } => {
-                writeln!(s, "    target = {};", target.guid()).unwrap();
-            }
-            crate::shared::smsg_monster_move_vanilla_tbc::SMSG_MONSTER_MOVE_MonsterMoveType::FacingAngle {
-                angle,
-                duration,
-                spline_flags,
-                splines,
-            } => {
-                writeln!(s, "    angle = {};", if angle.to_string().contains('.') { angle.to_string() } else { format!("{}.0", angle) }).unwrap();
-            }
-            _ => {}
-        }
-
-        match &self.move_type {
-            crate::shared::smsg_monster_move_vanilla_tbc::SMSG_MONSTER_MOVE_MonsterMoveType::Normal {
-                duration,
-                spline_flags,
-                splines,
-            } => {
-                writeln!(s, "    spline_flags = {};", spline_flags.as_test_case_value()).unwrap();
-                writeln!(s, "    duration = {};", duration).unwrap();
-                writeln!(s, "    splines = [").unwrap();
-                for v in splines.as_slice() {
-                    writeln!(s, "        {{").unwrap();
-                    writeln!(s, "            x = {};", if v.x.to_string().contains('.') { v.x.to_string() } else { format!("{}.0", v.x) }).unwrap();
-                    writeln!(s, "            y = {};", if v.y.to_string().contains('.') { v.y.to_string() } else { format!("{}.0", v.y) }).unwrap();
-                    writeln!(s, "            z = {};", if v.z.to_string().contains('.') { v.z.to_string() } else { format!("{}.0", v.z) }).unwrap();
-                    writeln!(s, "        }},").unwrap();
-                }
-
-                writeln!(s, "    ];").unwrap();
-            }
-            crate::shared::smsg_monster_move_vanilla_tbc::SMSG_MONSTER_MOVE_MonsterMoveType::FacingSpot {
-                duration,
-                position,
-                spline_flags,
-                splines,
-            } => {
-                writeln!(s, "    spline_flags = {};", spline_flags.as_test_case_value()).unwrap();
-                writeln!(s, "    duration = {};", duration).unwrap();
-                writeln!(s, "    splines = [").unwrap();
-                for v in splines.as_slice() {
-                    writeln!(s, "        {{").unwrap();
-                    writeln!(s, "            x = {};", if v.x.to_string().contains('.') { v.x.to_string() } else { format!("{}.0", v.x) }).unwrap();
-                    writeln!(s, "            y = {};", if v.y.to_string().contains('.') { v.y.to_string() } else { format!("{}.0", v.y) }).unwrap();
-                    writeln!(s, "            z = {};", if v.z.to_string().contains('.') { v.z.to_string() } else { format!("{}.0", v.z) }).unwrap();
-                    writeln!(s, "        }},").unwrap();
-                }
-
-                writeln!(s, "    ];").unwrap();
-            }
-            crate::shared::smsg_monster_move_vanilla_tbc::SMSG_MONSTER_MOVE_MonsterMoveType::FacingTarget {
-                duration,
-                spline_flags,
-                splines,
-                target,
-            } => {
-                writeln!(s, "    spline_flags = {};", spline_flags.as_test_case_value()).unwrap();
-                writeln!(s, "    duration = {};", duration).unwrap();
-                writeln!(s, "    splines = [").unwrap();
-                for v in splines.as_slice() {
-                    writeln!(s, "        {{").unwrap();
-                    writeln!(s, "            x = {};", if v.x.to_string().contains('.') { v.x.to_string() } else { format!("{}.0", v.x) }).unwrap();
-                    writeln!(s, "            y = {};", if v.y.to_string().contains('.') { v.y.to_string() } else { format!("{}.0", v.y) }).unwrap();
-                    writeln!(s, "            z = {};", if v.z.to_string().contains('.') { v.z.to_string() } else { format!("{}.0", v.z) }).unwrap();
-                    writeln!(s, "        }},").unwrap();
-                }
-
-                writeln!(s, "    ];").unwrap();
-            }
-            crate::shared::smsg_monster_move_vanilla_tbc::SMSG_MONSTER_MOVE_MonsterMoveType::FacingAngle {
-                angle,
-                duration,
-                spline_flags,
-                splines,
-            } => {
-                writeln!(s, "    spline_flags = {};", spline_flags.as_test_case_value()).unwrap();
-                writeln!(s, "    duration = {};", duration).unwrap();
-                writeln!(s, "    splines = [").unwrap();
-                for v in splines.as_slice() {
-                    writeln!(s, "        {{").unwrap();
-                    writeln!(s, "            x = {};", if v.x.to_string().contains('.') { v.x.to_string() } else { format!("{}.0", v.x) }).unwrap();
-                    writeln!(s, "            y = {};", if v.y.to_string().contains('.') { v.y.to_string() } else { format!("{}.0", v.y) }).unwrap();
-                    writeln!(s, "            z = {};", if v.z.to_string().contains('.') { v.z.to_string() } else { format!("{}.0", v.z) }).unwrap();
-                    writeln!(s, "        }},").unwrap();
-                }
-
-                writeln!(s, "    ];").unwrap();
-            }
-            _ => {}
-        }
-
-
-        writeln!(s, "}} [").unwrap();
-
-        let [a, b] = (u16::try_from(self.size() + 2).unwrap()).to_be_bytes();
-        writeln!(s, "    {a:#04X}, {b:#04X}, /* size */").unwrap();
-        let [a, b] = 221_u16.to_le_bytes();
-        writeln!(s, "    {a:#04X}, {b:#04X}, /* opcode */").unwrap();
-        let mut bytes: Vec<u8> = Vec::new();
-        self.write_into_vec(&mut bytes).unwrap();
-        let mut bytes = bytes.into_iter();
-
-        crate::util::write_bytes(&mut s, &mut bytes, crate::util::packed_guid_size(&self.guid), "guid", "    ");
-        writeln!(s, "    /* spline_point: Vector3d start */").unwrap();
-        crate::util::write_bytes(&mut s, &mut bytes, 4, "x", "        ");
-        crate::util::write_bytes(&mut s, &mut bytes, 4, "y", "        ");
-        crate::util::write_bytes(&mut s, &mut bytes, 4, "z", "        ");
-        writeln!(s, "    /* spline_point: Vector3d end */").unwrap();
-        crate::util::write_bytes(&mut s, &mut bytes, 4, "spline_id", "    ");
-        crate::util::write_bytes(&mut s, &mut bytes, 1, "move_type", "    ");
-        match &self.move_type {
-            crate::shared::smsg_monster_move_vanilla_tbc::SMSG_MONSTER_MOVE_MonsterMoveType::Normal {
-                duration,
-                spline_flags,
-                splines,
-            } => {
-            }
-            crate::shared::smsg_monster_move_vanilla_tbc::SMSG_MONSTER_MOVE_MonsterMoveType::FacingSpot {
-                duration,
-                position,
-                spline_flags,
-                splines,
-            } => {
-                writeln!(s, "    /* position: Vector3d start */").unwrap();
-                crate::util::write_bytes(&mut s, &mut bytes, 4, "x", "        ");
-                crate::util::write_bytes(&mut s, &mut bytes, 4, "y", "        ");
-                crate::util::write_bytes(&mut s, &mut bytes, 4, "z", "        ");
-                writeln!(s, "    /* position: Vector3d end */").unwrap();
-            }
-            crate::shared::smsg_monster_move_vanilla_tbc::SMSG_MONSTER_MOVE_MonsterMoveType::FacingTarget {
-                duration,
-                spline_flags,
-                splines,
-                target,
-            } => {
-                crate::util::write_bytes(&mut s, &mut bytes, 8, "target", "    ");
-            }
-            crate::shared::smsg_monster_move_vanilla_tbc::SMSG_MONSTER_MOVE_MonsterMoveType::FacingAngle {
-                angle,
-                duration,
-                spline_flags,
-                splines,
-            } => {
-                crate::util::write_bytes(&mut s, &mut bytes, 4, "angle", "    ");
-            }
-            _ => {}
-        }
-
-        match &self.move_type {
-            crate::shared::smsg_monster_move_vanilla_tbc::SMSG_MONSTER_MOVE_MonsterMoveType::Normal {
-                duration,
-                spline_flags,
-                splines,
-            } => {
-                crate::util::write_bytes(&mut s, &mut bytes, 4, "spline_flags", "    ");
-                crate::util::write_bytes(&mut s, &mut bytes, 4, "duration", "    ");
-                crate::util::write_bytes(&mut s, &mut bytes, 4, "splines_length", "    ");
-                if !splines.is_empty() {
-                    writeln!(s, "    /* splines: MonsterMoveSplines start */").unwrap();
-                    let mut v = splines.iter();
-                    let _ = v.next().unwrap();
-                    crate::util::write_bytes(&mut s, &mut bytes, 4, "splines_x", "    ");
-                    crate::util::write_bytes(&mut s, &mut bytes, 4, "splines_y", "    ");
-                    crate::util::write_bytes(&mut s, &mut bytes, 4, "splines_z", "    ");
-                    for v in v {
-                        crate::util::write_bytes(&mut s, &mut bytes, 4, "splines_packed", "    ");
-                    }
-
-                    writeln!(s, "    /* splines: MonsterMoveSplines end */").unwrap();
-                }
-            }
-            crate::shared::smsg_monster_move_vanilla_tbc::SMSG_MONSTER_MOVE_MonsterMoveType::FacingSpot {
-                duration,
-                position,
-                spline_flags,
-                splines,
-            } => {
-                crate::util::write_bytes(&mut s, &mut bytes, 4, "spline_flags", "    ");
-                crate::util::write_bytes(&mut s, &mut bytes, 4, "duration", "    ");
-                crate::util::write_bytes(&mut s, &mut bytes, 4, "splines_length", "    ");
-                if !splines.is_empty() {
-                    writeln!(s, "    /* splines: MonsterMoveSplines start */").unwrap();
-                    let mut v = splines.iter();
-                    let _ = v.next().unwrap();
-                    crate::util::write_bytes(&mut s, &mut bytes, 4, "splines_x", "    ");
-                    crate::util::write_bytes(&mut s, &mut bytes, 4, "splines_y", "    ");
-                    crate::util::write_bytes(&mut s, &mut bytes, 4, "splines_z", "    ");
-                    for v in v {
-                        crate::util::write_bytes(&mut s, &mut bytes, 4, "splines_packed", "    ");
-                    }
-
-                    writeln!(s, "    /* splines: MonsterMoveSplines end */").unwrap();
-                }
-            }
-            crate::shared::smsg_monster_move_vanilla_tbc::SMSG_MONSTER_MOVE_MonsterMoveType::FacingTarget {
-                duration,
-                spline_flags,
-                splines,
-                target,
-            } => {
-                crate::util::write_bytes(&mut s, &mut bytes, 4, "spline_flags", "    ");
-                crate::util::write_bytes(&mut s, &mut bytes, 4, "duration", "    ");
-                crate::util::write_bytes(&mut s, &mut bytes, 4, "splines_length", "    ");
-                if !splines.is_empty() {
-                    writeln!(s, "    /* splines: MonsterMoveSplines start */").unwrap();
-                    let mut v = splines.iter();
-                    let _ = v.next().unwrap();
-                    crate::util::write_bytes(&mut s, &mut bytes, 4, "splines_x", "    ");
-                    crate::util::write_bytes(&mut s, &mut bytes, 4, "splines_y", "    ");
-                    crate::util::write_bytes(&mut s, &mut bytes, 4, "splines_z", "    ");
-                    for v in v {
-                        crate::util::write_bytes(&mut s, &mut bytes, 4, "splines_packed", "    ");
-                    }
-
-                    writeln!(s, "    /* splines: MonsterMoveSplines end */").unwrap();
-                }
-            }
-            crate::shared::smsg_monster_move_vanilla_tbc::SMSG_MONSTER_MOVE_MonsterMoveType::FacingAngle {
-                angle,
-                duration,
-                spline_flags,
-                splines,
-            } => {
-                crate::util::write_bytes(&mut s, &mut bytes, 4, "spline_flags", "    ");
-                crate::util::write_bytes(&mut s, &mut bytes, 4, "duration", "    ");
-                crate::util::write_bytes(&mut s, &mut bytes, 4, "splines_length", "    ");
-                if !splines.is_empty() {
-                    writeln!(s, "    /* splines: MonsterMoveSplines start */").unwrap();
-                    let mut v = splines.iter();
-                    let _ = v.next().unwrap();
-                    crate::util::write_bytes(&mut s, &mut bytes, 4, "splines_x", "    ");
-                    crate::util::write_bytes(&mut s, &mut bytes, 4, "splines_y", "    ");
-                    crate::util::write_bytes(&mut s, &mut bytes, 4, "splines_z", "    ");
-                    for v in v {
-                        crate::util::write_bytes(&mut s, &mut bytes, 4, "splines_packed", "    ");
-                    }
-
-                    writeln!(s, "    /* splines: MonsterMoveSplines end */").unwrap();
-                }
-            }
-            _ => {}
-        }
-
-
-
-        writeln!(s, "] {{").unwrap();
-        writeln!(s, "    versions = \"{}\";", std::env::var("WOWM_TEST_CASE_WORLD_VERSION").unwrap_or("1.12 2".to_string())).unwrap();
-        writeln!(s, "}}\n").unwrap();
-
-        Some(s)
-    }
-
     fn size_without_header(&self) -> u32 {
         self.size() as u32
     }
@@ -741,5 +440,255 @@ impl SMSG_MONSTER_MOVE_MonsterMoveType {
             _ => 1,
         }
     }
+}
+
+#[cfg(all(feature = "vanilla", test))]
+mod test_vanilla {
+    #![allow(clippy::missing_const_for_fn)]
+    use super::SMSG_MONSTER_MOVE;
+    use super::*;
+    use super::super::*;
+    use crate::vanilla::opcodes::ServerOpcodeMessage;
+    use crate::Guid;
+    use crate::vanilla::{ClientMessage, ServerMessage};
+
+    const HEADER_SIZE: usize = 2 + 2;
+    const RAW0: [u8; 69] = [ 0x00, 0x43, 0xDD, 0x00, 0xDF, 0x86, 0x39, 0x01, 0xFC,
+         0x2B, 0x30, 0xF1, 0x48, 0x1A, 0x0C, 0xC6, 0x71, 0x3D, 0x4B, 0xC3, 0x9D,
+         0xF8, 0x96, 0x42, 0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+         0xB1, 0x34, 0x00, 0x00, 0x05, 0x00, 0x00, 0x00, 0xD7, 0xD0, 0x0B, 0xC6,
+         0x66, 0xA6, 0x57, 0xC3, 0x04, 0x52, 0x9E, 0x42, 0x2F, 0x00, 0x3F, 0x02,
+         0x14, 0x90, 0xFF, 0x00, 0x0E, 0xB8, 0x7F, 0x00, 0x07, 0xD8, 0x3F, 0x00, ];
+
+    pub(crate) fn expected0() -> SMSG_MONSTER_MOVE {
+        SMSG_MONSTER_MOVE {
+            guid: Guid::new(0xF130002BFC013986),
+            spline_point: Vector3d {
+                x: -8966.57_f32,
+                y: -203.24_f32,
+                z: 75.48557_f32,
+            },
+            spline_id: 0x1,
+            move_type: SMSG_MONSTER_MOVE_MonsterMoveType::Normal {
+                duration: 0x34B1,
+                spline_flags: SplineFlag::empty()
+                    ,
+                splines: vec![
+                    Vector3d {
+                        x: -8948.21,
+                        y: -215.65,
+                        z: 79.16019,
+                    },
+                    Vector3d {
+                        x: 11.75,
+                        y: -8.0,
+                        z: 2.0,
+                    },
+                    Vector3d {
+                        x: 5.0,
+                        y: -3.5,
+                        z: 0.75,
+                    },
+                    Vector3d {
+                        x: 3.5,
+                        y: -2.25,
+                        z: 0.25,
+                    },
+                    Vector3d {
+                        x: 1.75,
+                        y: -1.25,
+                        z: 0.0,
+                    },
+                ],
+            },
+        }
+
+    }
+
+    // Generated from `wow_message_parser/wowm/world/movement/smsg/smsg_monster_move.wowm` line 63.
+    #[cfg(feature = "sync")]
+    #[cfg_attr(feature = "sync", test)]
+    fn smsg_monster_move0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::read_unencrypted(&mut std::io::Cursor::new(&RAW0)).unwrap();
+        let t = match t {
+            ServerOpcodeMessage::SMSG_MONSTER_MOVE(t) => t,
+            opcode => panic!("incorrect opcode. Expected SMSG_MONSTER_MOVE, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(t.size() + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.write_unencrypted_server(&mut std::io::Cursor::new(&mut dest)).unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+    // Generated from `wow_message_parser/wowm/world/movement/smsg/smsg_monster_move.wowm` line 63.
+    #[cfg(feature = "tokio")]
+    #[cfg_attr(feature = "tokio", tokio::test)]
+    async fn tokio_smsg_monster_move0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::tokio_read_unencrypted(&mut std::io::Cursor::new(&RAW0)).await.unwrap();
+        let t = match t {
+            ServerOpcodeMessage::SMSG_MONSTER_MOVE(t) => t,
+            opcode => panic!("incorrect opcode. Expected SMSG_MONSTER_MOVE, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(t.size() + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.tokio_write_unencrypted_server(&mut std::io::Cursor::new(&mut dest)).await.unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+    // Generated from `wow_message_parser/wowm/world/movement/smsg/smsg_monster_move.wowm` line 63.
+    #[cfg(feature = "async-std")]
+    #[cfg_attr(feature = "async-std", async_std::test)]
+    async fn astd_smsg_monster_move0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::astd_read_unencrypted(&mut async_std::io::Cursor::new(&RAW0)).await.unwrap();
+        let t = match t {
+            ServerOpcodeMessage::SMSG_MONSTER_MOVE(t) => t,
+            opcode => panic!("incorrect opcode. Expected SMSG_MONSTER_MOVE, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(t.size() + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.astd_write_unencrypted_server(&mut async_std::io::Cursor::new(&mut dest)).await.unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+}
+
+#[cfg(all(feature = "tbc", test))]
+mod test_tbc {
+    #![allow(clippy::missing_const_for_fn)]
+    use super::SMSG_MONSTER_MOVE;
+    use super::*;
+    use super::super::*;
+    use crate::tbc::opcodes::ServerOpcodeMessage;
+    use crate::Guid;
+    use crate::tbc::{ClientMessage, ServerMessage};
+
+    const HEADER_SIZE: usize = 2 + 2;
+    const RAW0: [u8; 69] = [ 0x00, 0x43, 0xDD, 0x00, 0xDF, 0x86, 0x39, 0x01, 0xFC,
+         0x2B, 0x30, 0xF1, 0x48, 0x1A, 0x0C, 0xC6, 0x71, 0x3D, 0x4B, 0xC3, 0x9D,
+         0xF8, 0x96, 0x42, 0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+         0xB1, 0x34, 0x00, 0x00, 0x05, 0x00, 0x00, 0x00, 0xD7, 0xD0, 0x0B, 0xC6,
+         0x66, 0xA6, 0x57, 0xC3, 0x04, 0x52, 0x9E, 0x42, 0x2F, 0x00, 0x3F, 0x02,
+         0x14, 0x90, 0xFF, 0x00, 0x0E, 0xB8, 0x7F, 0x00, 0x07, 0xD8, 0x3F, 0x00, ];
+
+    pub(crate) fn expected0() -> SMSG_MONSTER_MOVE {
+        SMSG_MONSTER_MOVE {
+            guid: Guid::new(0xF130002BFC013986),
+            spline_point: Vector3d {
+                x: -8966.57_f32,
+                y: -203.24_f32,
+                z: 75.48557_f32,
+            },
+            spline_id: 0x1,
+            move_type: SMSG_MONSTER_MOVE_MonsterMoveType::Normal {
+                duration: 0x34B1,
+                spline_flags: SplineFlag::empty()
+                    ,
+                splines: vec![
+                    Vector3d {
+                        x: -8948.21,
+                        y: -215.65,
+                        z: 79.16019,
+                    },
+                    Vector3d {
+                        x: 11.75,
+                        y: -8.0,
+                        z: 2.0,
+                    },
+                    Vector3d {
+                        x: 5.0,
+                        y: -3.5,
+                        z: 0.75,
+                    },
+                    Vector3d {
+                        x: 3.5,
+                        y: -2.25,
+                        z: 0.25,
+                    },
+                    Vector3d {
+                        x: 1.75,
+                        y: -1.25,
+                        z: 0.0,
+                    },
+                ],
+            },
+        }
+
+    }
+
+    // Generated from `wow_message_parser/wowm/world/movement/smsg/smsg_monster_move.wowm` line 63.
+    #[cfg(feature = "sync")]
+    #[cfg_attr(feature = "sync", test)]
+    fn smsg_monster_move0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::read_unencrypted(&mut std::io::Cursor::new(&RAW0)).unwrap();
+        let t = match t {
+            ServerOpcodeMessage::SMSG_MONSTER_MOVE(t) => t,
+            opcode => panic!("incorrect opcode. Expected SMSG_MONSTER_MOVE, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(t.size() + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.write_unencrypted_server(&mut std::io::Cursor::new(&mut dest)).unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+    // Generated from `wow_message_parser/wowm/world/movement/smsg/smsg_monster_move.wowm` line 63.
+    #[cfg(feature = "tokio")]
+    #[cfg_attr(feature = "tokio", tokio::test)]
+    async fn tokio_smsg_monster_move0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::tokio_read_unencrypted(&mut std::io::Cursor::new(&RAW0)).await.unwrap();
+        let t = match t {
+            ServerOpcodeMessage::SMSG_MONSTER_MOVE(t) => t,
+            opcode => panic!("incorrect opcode. Expected SMSG_MONSTER_MOVE, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(t.size() + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.tokio_write_unencrypted_server(&mut std::io::Cursor::new(&mut dest)).await.unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+    // Generated from `wow_message_parser/wowm/world/movement/smsg/smsg_monster_move.wowm` line 63.
+    #[cfg(feature = "async-std")]
+    #[cfg_attr(feature = "async-std", async_std::test)]
+    async fn astd_smsg_monster_move0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::astd_read_unencrypted(&mut async_std::io::Cursor::new(&RAW0)).await.unwrap();
+        let t = match t {
+            ServerOpcodeMessage::SMSG_MONSTER_MOVE(t) => t,
+            opcode => panic!("incorrect opcode. Expected SMSG_MONSTER_MOVE, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(t.size() + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.astd_write_unencrypted_server(&mut async_std::io::Cursor::new(&mut dest)).await.unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
 }
 

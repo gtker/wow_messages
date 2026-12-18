@@ -29,6 +29,16 @@ SMSG have a header of 4 bytes.
 | 0x04 | 4 / Little | u32 | amount_of_raid_infos |  |
 | 0x08 | ? / - | [RaidInfo](raidinfo.md)[amount_of_raid_infos] | raid_infos |  |
 
+### Examples
+
+#### Example 1
+
+```c
+0, 6, // size
+204, 2, // opcode (716)
+0, 0, 0, 0, // amount_of_raid_infos: u32
+// raid_infos: RaidInfo[amount_of_raid_infos]
+```
 ## Client Version 2.4.3
 
 ### Wowm Representation

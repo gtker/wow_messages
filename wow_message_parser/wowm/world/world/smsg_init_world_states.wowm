@@ -18,3 +18,1333 @@ smsg SMSG_INIT_WORLD_STATES = 0x02C2 {
 }
 
 
+
+test SMSG_INIT_WORLD_STATES {
+    map = EASTERN_KINGDOMS;
+    area = ELWYNN_FOREST;
+    amount_of_states = 164;
+    states = [
+        {
+            state = 1966;
+            value = 1;
+        },
+        {
+            state = 1330;
+            value = 1;
+        },
+        {
+            state = 1329;
+            value = 0;
+        },
+        {
+            state = 1326;
+            value = 0;
+        },
+        {
+            state = 1785;
+            value = 0;
+        },
+        {
+            state = 1779;
+            value = 0;
+        },
+        {
+            state = 1777;
+            value = 0;
+        },
+        {
+            state = 1774;
+            value = 0;
+        },
+        {
+            state = 1773;
+            value = 0;
+        },
+        {
+            state = 1393;
+            value = 0;
+        },
+        {
+            state = 1392;
+            value = 0;
+        },
+        {
+            state = 1383;
+            value = 1;
+        },
+        {
+            state = 1382;
+            value = 1;
+        },
+        {
+            state = 1360;
+            value = 1;
+        },
+        {
+            state = 1348;
+            value = 0;
+        },
+        {
+            state = 1334;
+            value = 0;
+        },
+        {
+            state = 1333;
+            value = 1;
+        },
+        {
+            state = 966;
+            value = 0;
+        },
+        {
+            state = 964;
+            value = 0;
+        },
+        {
+            state = 962;
+            value = 0;
+        },
+        {
+            state = 1960;
+            value = 0;
+        },
+        {
+            state = 1955;
+            value = 9999;
+        },
+        {
+            state = 1396;
+            value = 0;
+        },
+        {
+            state = 1395;
+            value = 0;
+        },
+        {
+            state = 1394;
+            value = 0;
+        },
+        {
+            state = 1391;
+            value = 0;
+        },
+        {
+            state = 1390;
+            value = 0;
+        },
+        {
+            state = 1389;
+            value = 0;
+        },
+        {
+            state = 1388;
+            value = 0;
+        },
+        {
+            state = 1387;
+            value = 0;
+        },
+        {
+            state = 1386;
+            value = 1;
+        },
+        {
+            state = 1385;
+            value = 1;
+        },
+        {
+            state = 1384;
+            value = 1;
+        },
+        {
+            state = 1381;
+            value = 0;
+        },
+        {
+            state = 1380;
+            value = 0;
+        },
+        {
+            state = 1379;
+            value = 0;
+        },
+        {
+            state = 1378;
+            value = 0;
+        },
+        {
+            state = 1377;
+            value = 0;
+        },
+        {
+            state = 1376;
+            value = 0;
+        },
+        {
+            state = 1375;
+            value = 0;
+        },
+        {
+            state = 1374;
+            value = 0;
+        },
+        {
+            state = 1373;
+            value = 0;
+        },
+        {
+            state = 1372;
+            value = 0;
+        },
+        {
+            state = 1371;
+            value = 0;
+        },
+        {
+            state = 1370;
+            value = 0;
+        },
+        {
+            state = 1369;
+            value = 0;
+        },
+        {
+            state = 1368;
+            value = 0;
+        },
+        {
+            state = 1367;
+            value = 0;
+        },
+        {
+            state = 1366;
+            value = 0;
+        },
+        {
+            state = 1365;
+            value = 0;
+        },
+        {
+            state = 1364;
+            value = 1;
+        },
+        {
+            state = 1363;
+            value = 1;
+        },
+        {
+            state = 1362;
+            value = 1;
+        },
+        {
+            state = 1361;
+            value = 1;
+        },
+        {
+            state = 1359;
+            value = 0;
+        },
+        {
+            state = 1358;
+            value = 0;
+        },
+        {
+            state = 1357;
+            value = 1;
+        },
+        {
+            state = 1356;
+            value = 0;
+        },
+        {
+            state = 1355;
+            value = 0;
+        },
+        {
+            state = 1349;
+            value = 0;
+        },
+        {
+            state = 1347;
+            value = 1;
+        },
+        {
+            state = 1346;
+            value = 0;
+        },
+        {
+            state = 1344;
+            value = 0;
+        },
+        {
+            state = 1343;
+            value = 0;
+        },
+        {
+            state = 1342;
+            value = 0;
+        },
+        {
+            state = 1341;
+            value = 0;
+        },
+        {
+            state = 1340;
+            value = 0;
+        },
+        {
+            state = 1339;
+            value = 0;
+        },
+        {
+            state = 1338;
+            value = 1;
+        },
+        {
+            state = 1337;
+            value = 0;
+        },
+        {
+            state = 1336;
+            value = 0;
+        },
+        {
+            state = 1335;
+            value = 0;
+        },
+        {
+            state = 1332;
+            value = 0;
+        },
+        {
+            state = 1331;
+            value = 0;
+        },
+        {
+            state = 1328;
+            value = 0;
+        },
+        {
+            state = 1327;
+            value = 0;
+        },
+        {
+            state = 1325;
+            value = 1;
+        },
+        {
+            state = 1302;
+            value = 1;
+        },
+        {
+            state = 1301;
+            value = 0;
+        },
+        {
+            state = 950;
+            value = 0;
+        },
+        {
+            state = 1861;
+            value = 2;
+        },
+        {
+            state = 1846;
+            value = 1;
+        },
+        {
+            state = 1845;
+            value = 1;
+        },
+        {
+            state = 1844;
+            value = 1;
+        },
+        {
+            state = 1843;
+            value = 1;
+        },
+        {
+            state = 1842;
+            value = 1;
+        },
+        {
+            state = 1794;
+            value = 0;
+        },
+        {
+            state = 1793;
+            value = 0;
+        },
+        {
+            state = 1792;
+            value = 0;
+        },
+        {
+            state = 1790;
+            value = 0;
+        },
+        {
+            state = 1789;
+            value = 0;
+        },
+        {
+            state = 1788;
+            value = 0;
+        },
+        {
+            state = 1787;
+            value = 0;
+        },
+        {
+            state = 1784;
+            value = 0;
+        },
+        {
+            state = 1783;
+            value = 0;
+        },
+        {
+            state = 1782;
+            value = 0;
+        },
+        {
+            state = 1780;
+            value = 2000;
+        },
+        {
+            state = 1778;
+            value = 0;
+        },
+        {
+            state = 1776;
+            value = 0;
+        },
+        {
+            state = 1775;
+            value = 0;
+        },
+        {
+            state = 1772;
+            value = 0;
+        },
+        {
+            state = 1770;
+            value = 0;
+        },
+        {
+            state = 1769;
+            value = 0;
+        },
+        {
+            state = 1768;
+            value = 0;
+        },
+        {
+            state = 1767;
+            value = 0;
+        },
+        {
+            state = 1304;
+            value = 0;
+        },
+        {
+            state = 1303;
+            value = 0;
+        },
+        {
+            state = 1795;
+            value = 0;
+        },
+        {
+            state = 0;
+            value = 0;
+        },
+        {
+            state = 2002;
+            value = 0;
+        },
+        {
+            state = 2003;
+            value = 28000;
+        },
+        {
+            state = 2005;
+            value = 0;
+        },
+        {
+            state = 2006;
+            value = 22000;
+        },
+        {
+            state = 2011;
+            value = 0;
+        },
+        {
+            state = 2012;
+            value = 24000;
+        },
+        {
+            state = 2008;
+            value = 0;
+        },
+        {
+            state = 2009;
+            value = 18000;
+        },
+        {
+            state = 2057;
+            value = 0;
+        },
+        {
+            state = 2058;
+            value = 20000;
+        },
+        {
+            state = 2021;
+            value = 0;
+        },
+        {
+            state = 2020;
+            value = 96000;
+        },
+        {
+            state = 2047;
+            value = 0;
+        },
+        {
+            state = 2048;
+            value = 33000;
+        },
+        {
+            state = 2050;
+            value = 0;
+        },
+        {
+            state = 2051;
+            value = 19000;
+        },
+        {
+            state = 2060;
+            value = 0;
+        },
+        {
+            state = 2061;
+            value = 180000;
+        },
+        {
+            state = 2066;
+            value = 0;
+        },
+        {
+            state = 2067;
+            value = 60000;
+        },
+        {
+            state = 2063;
+            value = 0;
+        },
+        {
+            state = 2064;
+            value = 110000;
+        },
+        {
+            state = 2073;
+            value = 0;
+        },
+        {
+            state = 2074;
+            value = 60000;
+        },
+        {
+            state = 2098;
+            value = 0;
+        },
+        {
+            state = 2099;
+            value = 20000;
+        },
+        {
+            state = 2095;
+            value = 0;
+        },
+        {
+            state = 2096;
+            value = 10000;
+        },
+        {
+            state = 2092;
+            value = 0;
+        },
+        {
+            state = 2093;
+            value = 14000;
+        },
+        {
+            state = 2105;
+            value = 0;
+        },
+        {
+            state = 2106;
+            value = 10000;
+        },
+        {
+            state = 2076;
+            value = 0;
+        },
+        {
+            state = 2077;
+            value = 800000;
+        },
+        {
+            state = 2079;
+            value = 0;
+        },
+        {
+            state = 2080;
+            value = 250000;
+        },
+        {
+            state = 2082;
+            value = 0;
+        },
+        {
+            state = 2083;
+            value = 600000;
+        },
+        {
+            state = 2085;
+            value = 0;
+        },
+        {
+            state = 2086;
+            value = 250000;
+        },
+        {
+            state = 1997;
+            value = 0;
+        },
+        {
+            state = 2018;
+            value = 0;
+        },
+        {
+            state = 1998;
+            value = 90000;
+        },
+        {
+            state = 2053;
+            value = 0;
+        },
+        {
+            state = 2054;
+            value = 0;
+        },
+        {
+            state = 2055;
+            value = 26000;
+        },
+        {
+            state = 2069;
+            value = 0;
+        },
+        {
+            state = 2070;
+            value = 0;
+        },
+        {
+            state = 2071;
+            value = 80000;
+        },
+        {
+            state = 2101;
+            value = 0;
+        },
+        {
+            state = 2102;
+            value = 0;
+        },
+        {
+            state = 2103;
+            value = 17000;
+        },
+        {
+            state = 2088;
+            value = 0;
+        },
+        {
+            state = 2089;
+            value = 0;
+        },
+        {
+            state = 2090;
+            value = 400000;
+        },
+    ];
+} [
+    0x05, 0x2C, /* size */
+    0xC2, 0x02, /* opcode */
+    0x00, 0x00, 0x00, 0x00, /* map */
+    0x0C, 0x00, 0x00, 0x00, /* area */
+    0xA4, 0x00, /* amount_of_states */
+    /* states: WorldState[amount_of_states] start */
+    /* states: WorldState[amount_of_states] 0 start */
+        0xAE, 0x07, 0x00, 0x00, /* state */
+        0x01, 0x00, 0x00, 0x00, /* value */
+    /* states: WorldState[amount_of_states] 0 end */
+    /* states: WorldState[amount_of_states] 1 start */
+        0x32, 0x05, 0x00, 0x00, /* state */
+        0x01, 0x00, 0x00, 0x00, /* value */
+    /* states: WorldState[amount_of_states] 1 end */
+    /* states: WorldState[amount_of_states] 2 start */
+        0x31, 0x05, 0x00, 0x00, /* state */
+        0x00, 0x00, 0x00, 0x00, /* value */
+    /* states: WorldState[amount_of_states] 2 end */
+    /* states: WorldState[amount_of_states] 3 start */
+        0x2E, 0x05, 0x00, 0x00, /* state */
+        0x00, 0x00, 0x00, 0x00, /* value */
+    /* states: WorldState[amount_of_states] 3 end */
+    /* states: WorldState[amount_of_states] 4 start */
+        0xF9, 0x06, 0x00, 0x00, /* state */
+        0x00, 0x00, 0x00, 0x00, /* value */
+    /* states: WorldState[amount_of_states] 4 end */
+    /* states: WorldState[amount_of_states] 5 start */
+        0xF3, 0x06, 0x00, 0x00, /* state */
+        0x00, 0x00, 0x00, 0x00, /* value */
+    /* states: WorldState[amount_of_states] 5 end */
+    /* states: WorldState[amount_of_states] 6 start */
+        0xF1, 0x06, 0x00, 0x00, /* state */
+        0x00, 0x00, 0x00, 0x00, /* value */
+    /* states: WorldState[amount_of_states] 6 end */
+    /* states: WorldState[amount_of_states] 7 start */
+        0xEE, 0x06, 0x00, 0x00, /* state */
+        0x00, 0x00, 0x00, 0x00, /* value */
+    /* states: WorldState[amount_of_states] 7 end */
+    /* states: WorldState[amount_of_states] 8 start */
+        0xED, 0x06, 0x00, 0x00, /* state */
+        0x00, 0x00, 0x00, 0x00, /* value */
+    /* states: WorldState[amount_of_states] 8 end */
+    /* states: WorldState[amount_of_states] 9 start */
+        0x71, 0x05, 0x00, 0x00, /* state */
+        0x00, 0x00, 0x00, 0x00, /* value */
+    /* states: WorldState[amount_of_states] 9 end */
+    /* states: WorldState[amount_of_states] 10 start */
+        0x70, 0x05, 0x00, 0x00, /* state */
+        0x00, 0x00, 0x00, 0x00, /* value */
+    /* states: WorldState[amount_of_states] 10 end */
+    /* states: WorldState[amount_of_states] 11 start */
+        0x67, 0x05, 0x00, 0x00, /* state */
+        0x01, 0x00, 0x00, 0x00, /* value */
+    /* states: WorldState[amount_of_states] 11 end */
+    /* states: WorldState[amount_of_states] 12 start */
+        0x66, 0x05, 0x00, 0x00, /* state */
+        0x01, 0x00, 0x00, 0x00, /* value */
+    /* states: WorldState[amount_of_states] 12 end */
+    /* states: WorldState[amount_of_states] 13 start */
+        0x50, 0x05, 0x00, 0x00, /* state */
+        0x01, 0x00, 0x00, 0x00, /* value */
+    /* states: WorldState[amount_of_states] 13 end */
+    /* states: WorldState[amount_of_states] 14 start */
+        0x44, 0x05, 0x00, 0x00, /* state */
+        0x00, 0x00, 0x00, 0x00, /* value */
+    /* states: WorldState[amount_of_states] 14 end */
+    /* states: WorldState[amount_of_states] 15 start */
+        0x36, 0x05, 0x00, 0x00, /* state */
+        0x00, 0x00, 0x00, 0x00, /* value */
+    /* states: WorldState[amount_of_states] 15 end */
+    /* states: WorldState[amount_of_states] 16 start */
+        0x35, 0x05, 0x00, 0x00, /* state */
+        0x01, 0x00, 0x00, 0x00, /* value */
+    /* states: WorldState[amount_of_states] 16 end */
+    /* states: WorldState[amount_of_states] 17 start */
+        0xC6, 0x03, 0x00, 0x00, /* state */
+        0x00, 0x00, 0x00, 0x00, /* value */
+    /* states: WorldState[amount_of_states] 17 end */
+    /* states: WorldState[amount_of_states] 18 start */
+        0xC4, 0x03, 0x00, 0x00, /* state */
+        0x00, 0x00, 0x00, 0x00, /* value */
+    /* states: WorldState[amount_of_states] 18 end */
+    /* states: WorldState[amount_of_states] 19 start */
+        0xC2, 0x03, 0x00, 0x00, /* state */
+        0x00, 0x00, 0x00, 0x00, /* value */
+    /* states: WorldState[amount_of_states] 19 end */
+    /* states: WorldState[amount_of_states] 20 start */
+        0xA8, 0x07, 0x00, 0x00, /* state */
+        0x00, 0x00, 0x00, 0x00, /* value */
+    /* states: WorldState[amount_of_states] 20 end */
+    /* states: WorldState[amount_of_states] 21 start */
+        0xA3, 0x07, 0x00, 0x00, /* state */
+        0x0F, 0x27, 0x00, 0x00, /* value */
+    /* states: WorldState[amount_of_states] 21 end */
+    /* states: WorldState[amount_of_states] 22 start */
+        0x74, 0x05, 0x00, 0x00, /* state */
+        0x00, 0x00, 0x00, 0x00, /* value */
+    /* states: WorldState[amount_of_states] 22 end */
+    /* states: WorldState[amount_of_states] 23 start */
+        0x73, 0x05, 0x00, 0x00, /* state */
+        0x00, 0x00, 0x00, 0x00, /* value */
+    /* states: WorldState[amount_of_states] 23 end */
+    /* states: WorldState[amount_of_states] 24 start */
+        0x72, 0x05, 0x00, 0x00, /* state */
+        0x00, 0x00, 0x00, 0x00, /* value */
+    /* states: WorldState[amount_of_states] 24 end */
+    /* states: WorldState[amount_of_states] 25 start */
+        0x6F, 0x05, 0x00, 0x00, /* state */
+        0x00, 0x00, 0x00, 0x00, /* value */
+    /* states: WorldState[amount_of_states] 25 end */
+    /* states: WorldState[amount_of_states] 26 start */
+        0x6E, 0x05, 0x00, 0x00, /* state */
+        0x00, 0x00, 0x00, 0x00, /* value */
+    /* states: WorldState[amount_of_states] 26 end */
+    /* states: WorldState[amount_of_states] 27 start */
+        0x6D, 0x05, 0x00, 0x00, /* state */
+        0x00, 0x00, 0x00, 0x00, /* value */
+    /* states: WorldState[amount_of_states] 27 end */
+    /* states: WorldState[amount_of_states] 28 start */
+        0x6C, 0x05, 0x00, 0x00, /* state */
+        0x00, 0x00, 0x00, 0x00, /* value */
+    /* states: WorldState[amount_of_states] 28 end */
+    /* states: WorldState[amount_of_states] 29 start */
+        0x6B, 0x05, 0x00, 0x00, /* state */
+        0x00, 0x00, 0x00, 0x00, /* value */
+    /* states: WorldState[amount_of_states] 29 end */
+    /* states: WorldState[amount_of_states] 30 start */
+        0x6A, 0x05, 0x00, 0x00, /* state */
+        0x01, 0x00, 0x00, 0x00, /* value */
+    /* states: WorldState[amount_of_states] 30 end */
+    /* states: WorldState[amount_of_states] 31 start */
+        0x69, 0x05, 0x00, 0x00, /* state */
+        0x01, 0x00, 0x00, 0x00, /* value */
+    /* states: WorldState[amount_of_states] 31 end */
+    /* states: WorldState[amount_of_states] 32 start */
+        0x68, 0x05, 0x00, 0x00, /* state */
+        0x01, 0x00, 0x00, 0x00, /* value */
+    /* states: WorldState[amount_of_states] 32 end */
+    /* states: WorldState[amount_of_states] 33 start */
+        0x65, 0x05, 0x00, 0x00, /* state */
+        0x00, 0x00, 0x00, 0x00, /* value */
+    /* states: WorldState[amount_of_states] 33 end */
+    /* states: WorldState[amount_of_states] 34 start */
+        0x64, 0x05, 0x00, 0x00, /* state */
+        0x00, 0x00, 0x00, 0x00, /* value */
+    /* states: WorldState[amount_of_states] 34 end */
+    /* states: WorldState[amount_of_states] 35 start */
+        0x63, 0x05, 0x00, 0x00, /* state */
+        0x00, 0x00, 0x00, 0x00, /* value */
+    /* states: WorldState[amount_of_states] 35 end */
+    /* states: WorldState[amount_of_states] 36 start */
+        0x62, 0x05, 0x00, 0x00, /* state */
+        0x00, 0x00, 0x00, 0x00, /* value */
+    /* states: WorldState[amount_of_states] 36 end */
+    /* states: WorldState[amount_of_states] 37 start */
+        0x61, 0x05, 0x00, 0x00, /* state */
+        0x00, 0x00, 0x00, 0x00, /* value */
+    /* states: WorldState[amount_of_states] 37 end */
+    /* states: WorldState[amount_of_states] 38 start */
+        0x60, 0x05, 0x00, 0x00, /* state */
+        0x00, 0x00, 0x00, 0x00, /* value */
+    /* states: WorldState[amount_of_states] 38 end */
+    /* states: WorldState[amount_of_states] 39 start */
+        0x5F, 0x05, 0x00, 0x00, /* state */
+        0x00, 0x00, 0x00, 0x00, /* value */
+    /* states: WorldState[amount_of_states] 39 end */
+    /* states: WorldState[amount_of_states] 40 start */
+        0x5E, 0x05, 0x00, 0x00, /* state */
+        0x00, 0x00, 0x00, 0x00, /* value */
+    /* states: WorldState[amount_of_states] 40 end */
+    /* states: WorldState[amount_of_states] 41 start */
+        0x5D, 0x05, 0x00, 0x00, /* state */
+        0x00, 0x00, 0x00, 0x00, /* value */
+    /* states: WorldState[amount_of_states] 41 end */
+    /* states: WorldState[amount_of_states] 42 start */
+        0x5C, 0x05, 0x00, 0x00, /* state */
+        0x00, 0x00, 0x00, 0x00, /* value */
+    /* states: WorldState[amount_of_states] 42 end */
+    /* states: WorldState[amount_of_states] 43 start */
+        0x5B, 0x05, 0x00, 0x00, /* state */
+        0x00, 0x00, 0x00, 0x00, /* value */
+    /* states: WorldState[amount_of_states] 43 end */
+    /* states: WorldState[amount_of_states] 44 start */
+        0x5A, 0x05, 0x00, 0x00, /* state */
+        0x00, 0x00, 0x00, 0x00, /* value */
+    /* states: WorldState[amount_of_states] 44 end */
+    /* states: WorldState[amount_of_states] 45 start */
+        0x59, 0x05, 0x00, 0x00, /* state */
+        0x00, 0x00, 0x00, 0x00, /* value */
+    /* states: WorldState[amount_of_states] 45 end */
+    /* states: WorldState[amount_of_states] 46 start */
+        0x58, 0x05, 0x00, 0x00, /* state */
+        0x00, 0x00, 0x00, 0x00, /* value */
+    /* states: WorldState[amount_of_states] 46 end */
+    /* states: WorldState[amount_of_states] 47 start */
+        0x57, 0x05, 0x00, 0x00, /* state */
+        0x00, 0x00, 0x00, 0x00, /* value */
+    /* states: WorldState[amount_of_states] 47 end */
+    /* states: WorldState[amount_of_states] 48 start */
+        0x56, 0x05, 0x00, 0x00, /* state */
+        0x00, 0x00, 0x00, 0x00, /* value */
+    /* states: WorldState[amount_of_states] 48 end */
+    /* states: WorldState[amount_of_states] 49 start */
+        0x55, 0x05, 0x00, 0x00, /* state */
+        0x00, 0x00, 0x00, 0x00, /* value */
+    /* states: WorldState[amount_of_states] 49 end */
+    /* states: WorldState[amount_of_states] 50 start */
+        0x54, 0x05, 0x00, 0x00, /* state */
+        0x01, 0x00, 0x00, 0x00, /* value */
+    /* states: WorldState[amount_of_states] 50 end */
+    /* states: WorldState[amount_of_states] 51 start */
+        0x53, 0x05, 0x00, 0x00, /* state */
+        0x01, 0x00, 0x00, 0x00, /* value */
+    /* states: WorldState[amount_of_states] 51 end */
+    /* states: WorldState[amount_of_states] 52 start */
+        0x52, 0x05, 0x00, 0x00, /* state */
+        0x01, 0x00, 0x00, 0x00, /* value */
+    /* states: WorldState[amount_of_states] 52 end */
+    /* states: WorldState[amount_of_states] 53 start */
+        0x51, 0x05, 0x00, 0x00, /* state */
+        0x01, 0x00, 0x00, 0x00, /* value */
+    /* states: WorldState[amount_of_states] 53 end */
+    /* states: WorldState[amount_of_states] 54 start */
+        0x4F, 0x05, 0x00, 0x00, /* state */
+        0x00, 0x00, 0x00, 0x00, /* value */
+    /* states: WorldState[amount_of_states] 54 end */
+    /* states: WorldState[amount_of_states] 55 start */
+        0x4E, 0x05, 0x00, 0x00, /* state */
+        0x00, 0x00, 0x00, 0x00, /* value */
+    /* states: WorldState[amount_of_states] 55 end */
+    /* states: WorldState[amount_of_states] 56 start */
+        0x4D, 0x05, 0x00, 0x00, /* state */
+        0x01, 0x00, 0x00, 0x00, /* value */
+    /* states: WorldState[amount_of_states] 56 end */
+    /* states: WorldState[amount_of_states] 57 start */
+        0x4C, 0x05, 0x00, 0x00, /* state */
+        0x00, 0x00, 0x00, 0x00, /* value */
+    /* states: WorldState[amount_of_states] 57 end */
+    /* states: WorldState[amount_of_states] 58 start */
+        0x4B, 0x05, 0x00, 0x00, /* state */
+        0x00, 0x00, 0x00, 0x00, /* value */
+    /* states: WorldState[amount_of_states] 58 end */
+    /* states: WorldState[amount_of_states] 59 start */
+        0x45, 0x05, 0x00, 0x00, /* state */
+        0x00, 0x00, 0x00, 0x00, /* value */
+    /* states: WorldState[amount_of_states] 59 end */
+    /* states: WorldState[amount_of_states] 60 start */
+        0x43, 0x05, 0x00, 0x00, /* state */
+        0x01, 0x00, 0x00, 0x00, /* value */
+    /* states: WorldState[amount_of_states] 60 end */
+    /* states: WorldState[amount_of_states] 61 start */
+        0x42, 0x05, 0x00, 0x00, /* state */
+        0x00, 0x00, 0x00, 0x00, /* value */
+    /* states: WorldState[amount_of_states] 61 end */
+    /* states: WorldState[amount_of_states] 62 start */
+        0x40, 0x05, 0x00, 0x00, /* state */
+        0x00, 0x00, 0x00, 0x00, /* value */
+    /* states: WorldState[amount_of_states] 62 end */
+    /* states: WorldState[amount_of_states] 63 start */
+        0x3F, 0x05, 0x00, 0x00, /* state */
+        0x00, 0x00, 0x00, 0x00, /* value */
+    /* states: WorldState[amount_of_states] 63 end */
+    /* states: WorldState[amount_of_states] 64 start */
+        0x3E, 0x05, 0x00, 0x00, /* state */
+        0x00, 0x00, 0x00, 0x00, /* value */
+    /* states: WorldState[amount_of_states] 64 end */
+    /* states: WorldState[amount_of_states] 65 start */
+        0x3D, 0x05, 0x00, 0x00, /* state */
+        0x00, 0x00, 0x00, 0x00, /* value */
+    /* states: WorldState[amount_of_states] 65 end */
+    /* states: WorldState[amount_of_states] 66 start */
+        0x3C, 0x05, 0x00, 0x00, /* state */
+        0x00, 0x00, 0x00, 0x00, /* value */
+    /* states: WorldState[amount_of_states] 66 end */
+    /* states: WorldState[amount_of_states] 67 start */
+        0x3B, 0x05, 0x00, 0x00, /* state */
+        0x00, 0x00, 0x00, 0x00, /* value */
+    /* states: WorldState[amount_of_states] 67 end */
+    /* states: WorldState[amount_of_states] 68 start */
+        0x3A, 0x05, 0x00, 0x00, /* state */
+        0x01, 0x00, 0x00, 0x00, /* value */
+    /* states: WorldState[amount_of_states] 68 end */
+    /* states: WorldState[amount_of_states] 69 start */
+        0x39, 0x05, 0x00, 0x00, /* state */
+        0x00, 0x00, 0x00, 0x00, /* value */
+    /* states: WorldState[amount_of_states] 69 end */
+    /* states: WorldState[amount_of_states] 70 start */
+        0x38, 0x05, 0x00, 0x00, /* state */
+        0x00, 0x00, 0x00, 0x00, /* value */
+    /* states: WorldState[amount_of_states] 70 end */
+    /* states: WorldState[amount_of_states] 71 start */
+        0x37, 0x05, 0x00, 0x00, /* state */
+        0x00, 0x00, 0x00, 0x00, /* value */
+    /* states: WorldState[amount_of_states] 71 end */
+    /* states: WorldState[amount_of_states] 72 start */
+        0x34, 0x05, 0x00, 0x00, /* state */
+        0x00, 0x00, 0x00, 0x00, /* value */
+    /* states: WorldState[amount_of_states] 72 end */
+    /* states: WorldState[amount_of_states] 73 start */
+        0x33, 0x05, 0x00, 0x00, /* state */
+        0x00, 0x00, 0x00, 0x00, /* value */
+    /* states: WorldState[amount_of_states] 73 end */
+    /* states: WorldState[amount_of_states] 74 start */
+        0x30, 0x05, 0x00, 0x00, /* state */
+        0x00, 0x00, 0x00, 0x00, /* value */
+    /* states: WorldState[amount_of_states] 74 end */
+    /* states: WorldState[amount_of_states] 75 start */
+        0x2F, 0x05, 0x00, 0x00, /* state */
+        0x00, 0x00, 0x00, 0x00, /* value */
+    /* states: WorldState[amount_of_states] 75 end */
+    /* states: WorldState[amount_of_states] 76 start */
+        0x2D, 0x05, 0x00, 0x00, /* state */
+        0x01, 0x00, 0x00, 0x00, /* value */
+    /* states: WorldState[amount_of_states] 76 end */
+    /* states: WorldState[amount_of_states] 77 start */
+        0x16, 0x05, 0x00, 0x00, /* state */
+        0x01, 0x00, 0x00, 0x00, /* value */
+    /* states: WorldState[amount_of_states] 77 end */
+    /* states: WorldState[amount_of_states] 78 start */
+        0x15, 0x05, 0x00, 0x00, /* state */
+        0x00, 0x00, 0x00, 0x00, /* value */
+    /* states: WorldState[amount_of_states] 78 end */
+    /* states: WorldState[amount_of_states] 79 start */
+        0xB6, 0x03, 0x00, 0x00, /* state */
+        0x00, 0x00, 0x00, 0x00, /* value */
+    /* states: WorldState[amount_of_states] 79 end */
+    /* states: WorldState[amount_of_states] 80 start */
+        0x45, 0x07, 0x00, 0x00, /* state */
+        0x02, 0x00, 0x00, 0x00, /* value */
+    /* states: WorldState[amount_of_states] 80 end */
+    /* states: WorldState[amount_of_states] 81 start */
+        0x36, 0x07, 0x00, 0x00, /* state */
+        0x01, 0x00, 0x00, 0x00, /* value */
+    /* states: WorldState[amount_of_states] 81 end */
+    /* states: WorldState[amount_of_states] 82 start */
+        0x35, 0x07, 0x00, 0x00, /* state */
+        0x01, 0x00, 0x00, 0x00, /* value */
+    /* states: WorldState[amount_of_states] 82 end */
+    /* states: WorldState[amount_of_states] 83 start */
+        0x34, 0x07, 0x00, 0x00, /* state */
+        0x01, 0x00, 0x00, 0x00, /* value */
+    /* states: WorldState[amount_of_states] 83 end */
+    /* states: WorldState[amount_of_states] 84 start */
+        0x33, 0x07, 0x00, 0x00, /* state */
+        0x01, 0x00, 0x00, 0x00, /* value */
+    /* states: WorldState[amount_of_states] 84 end */
+    /* states: WorldState[amount_of_states] 85 start */
+        0x32, 0x07, 0x00, 0x00, /* state */
+        0x01, 0x00, 0x00, 0x00, /* value */
+    /* states: WorldState[amount_of_states] 85 end */
+    /* states: WorldState[amount_of_states] 86 start */
+        0x02, 0x07, 0x00, 0x00, /* state */
+        0x00, 0x00, 0x00, 0x00, /* value */
+    /* states: WorldState[amount_of_states] 86 end */
+    /* states: WorldState[amount_of_states] 87 start */
+        0x01, 0x07, 0x00, 0x00, /* state */
+        0x00, 0x00, 0x00, 0x00, /* value */
+    /* states: WorldState[amount_of_states] 87 end */
+    /* states: WorldState[amount_of_states] 88 start */
+        0x00, 0x07, 0x00, 0x00, /* state */
+        0x00, 0x00, 0x00, 0x00, /* value */
+    /* states: WorldState[amount_of_states] 88 end */
+    /* states: WorldState[amount_of_states] 89 start */
+        0xFE, 0x06, 0x00, 0x00, /* state */
+        0x00, 0x00, 0x00, 0x00, /* value */
+    /* states: WorldState[amount_of_states] 89 end */
+    /* states: WorldState[amount_of_states] 90 start */
+        0xFD, 0x06, 0x00, 0x00, /* state */
+        0x00, 0x00, 0x00, 0x00, /* value */
+    /* states: WorldState[amount_of_states] 90 end */
+    /* states: WorldState[amount_of_states] 91 start */
+        0xFC, 0x06, 0x00, 0x00, /* state */
+        0x00, 0x00, 0x00, 0x00, /* value */
+    /* states: WorldState[amount_of_states] 91 end */
+    /* states: WorldState[amount_of_states] 92 start */
+        0xFB, 0x06, 0x00, 0x00, /* state */
+        0x00, 0x00, 0x00, 0x00, /* value */
+    /* states: WorldState[amount_of_states] 92 end */
+    /* states: WorldState[amount_of_states] 93 start */
+        0xF8, 0x06, 0x00, 0x00, /* state */
+        0x00, 0x00, 0x00, 0x00, /* value */
+    /* states: WorldState[amount_of_states] 93 end */
+    /* states: WorldState[amount_of_states] 94 start */
+        0xF7, 0x06, 0x00, 0x00, /* state */
+        0x00, 0x00, 0x00, 0x00, /* value */
+    /* states: WorldState[amount_of_states] 94 end */
+    /* states: WorldState[amount_of_states] 95 start */
+        0xF6, 0x06, 0x00, 0x00, /* state */
+        0x00, 0x00, 0x00, 0x00, /* value */
+    /* states: WorldState[amount_of_states] 95 end */
+    /* states: WorldState[amount_of_states] 96 start */
+        0xF4, 0x06, 0x00, 0x00, /* state */
+        0xD0, 0x07, 0x00, 0x00, /* value */
+    /* states: WorldState[amount_of_states] 96 end */
+    /* states: WorldState[amount_of_states] 97 start */
+        0xF2, 0x06, 0x00, 0x00, /* state */
+        0x00, 0x00, 0x00, 0x00, /* value */
+    /* states: WorldState[amount_of_states] 97 end */
+    /* states: WorldState[amount_of_states] 98 start */
+        0xF0, 0x06, 0x00, 0x00, /* state */
+        0x00, 0x00, 0x00, 0x00, /* value */
+    /* states: WorldState[amount_of_states] 98 end */
+    /* states: WorldState[amount_of_states] 99 start */
+        0xEF, 0x06, 0x00, 0x00, /* state */
+        0x00, 0x00, 0x00, 0x00, /* value */
+    /* states: WorldState[amount_of_states] 99 end */
+    /* states: WorldState[amount_of_states] 100 start */
+        0xEC, 0x06, 0x00, 0x00, /* state */
+        0x00, 0x00, 0x00, 0x00, /* value */
+    /* states: WorldState[amount_of_states] 100 end */
+    /* states: WorldState[amount_of_states] 101 start */
+        0xEA, 0x06, 0x00, 0x00, /* state */
+        0x00, 0x00, 0x00, 0x00, /* value */
+    /* states: WorldState[amount_of_states] 101 end */
+    /* states: WorldState[amount_of_states] 102 start */
+        0xE9, 0x06, 0x00, 0x00, /* state */
+        0x00, 0x00, 0x00, 0x00, /* value */
+    /* states: WorldState[amount_of_states] 102 end */
+    /* states: WorldState[amount_of_states] 103 start */
+        0xE8, 0x06, 0x00, 0x00, /* state */
+        0x00, 0x00, 0x00, 0x00, /* value */
+    /* states: WorldState[amount_of_states] 103 end */
+    /* states: WorldState[amount_of_states] 104 start */
+        0xE7, 0x06, 0x00, 0x00, /* state */
+        0x00, 0x00, 0x00, 0x00, /* value */
+    /* states: WorldState[amount_of_states] 104 end */
+    /* states: WorldState[amount_of_states] 105 start */
+        0x18, 0x05, 0x00, 0x00, /* state */
+        0x00, 0x00, 0x00, 0x00, /* value */
+    /* states: WorldState[amount_of_states] 105 end */
+    /* states: WorldState[amount_of_states] 106 start */
+        0x17, 0x05, 0x00, 0x00, /* state */
+        0x00, 0x00, 0x00, 0x00, /* value */
+    /* states: WorldState[amount_of_states] 106 end */
+    /* states: WorldState[amount_of_states] 107 start */
+        0x03, 0x07, 0x00, 0x00, /* state */
+        0x00, 0x00, 0x00, 0x00, /* value */
+    /* states: WorldState[amount_of_states] 107 end */
+    /* states: WorldState[amount_of_states] 108 start */
+        0x00, 0x00, 0x00, 0x00, /* state */
+        0x00, 0x00, 0x00, 0x00, /* value */
+    /* states: WorldState[amount_of_states] 108 end */
+    /* states: WorldState[amount_of_states] 109 start */
+        0xD2, 0x07, 0x00, 0x00, /* state */
+        0x00, 0x00, 0x00, 0x00, /* value */
+    /* states: WorldState[amount_of_states] 109 end */
+    /* states: WorldState[amount_of_states] 110 start */
+        0xD3, 0x07, 0x00, 0x00, /* state */
+        0x60, 0x6D, 0x00, 0x00, /* value */
+    /* states: WorldState[amount_of_states] 110 end */
+    /* states: WorldState[amount_of_states] 111 start */
+        0xD5, 0x07, 0x00, 0x00, /* state */
+        0x00, 0x00, 0x00, 0x00, /* value */
+    /* states: WorldState[amount_of_states] 111 end */
+    /* states: WorldState[amount_of_states] 112 start */
+        0xD6, 0x07, 0x00, 0x00, /* state */
+        0xF0, 0x55, 0x00, 0x00, /* value */
+    /* states: WorldState[amount_of_states] 112 end */
+    /* states: WorldState[amount_of_states] 113 start */
+        0xDB, 0x07, 0x00, 0x00, /* state */
+        0x00, 0x00, 0x00, 0x00, /* value */
+    /* states: WorldState[amount_of_states] 113 end */
+    /* states: WorldState[amount_of_states] 114 start */
+        0xDC, 0x07, 0x00, 0x00, /* state */
+        0xC0, 0x5D, 0x00, 0x00, /* value */
+    /* states: WorldState[amount_of_states] 114 end */
+    /* states: WorldState[amount_of_states] 115 start */
+        0xD8, 0x07, 0x00, 0x00, /* state */
+        0x00, 0x00, 0x00, 0x00, /* value */
+    /* states: WorldState[amount_of_states] 115 end */
+    /* states: WorldState[amount_of_states] 116 start */
+        0xD9, 0x07, 0x00, 0x00, /* state */
+        0x50, 0x46, 0x00, 0x00, /* value */
+    /* states: WorldState[amount_of_states] 116 end */
+    /* states: WorldState[amount_of_states] 117 start */
+        0x09, 0x08, 0x00, 0x00, /* state */
+        0x00, 0x00, 0x00, 0x00, /* value */
+    /* states: WorldState[amount_of_states] 117 end */
+    /* states: WorldState[amount_of_states] 118 start */
+        0x0A, 0x08, 0x00, 0x00, /* state */
+        0x20, 0x4E, 0x00, 0x00, /* value */
+    /* states: WorldState[amount_of_states] 118 end */
+    /* states: WorldState[amount_of_states] 119 start */
+        0xE5, 0x07, 0x00, 0x00, /* state */
+        0x00, 0x00, 0x00, 0x00, /* value */
+    /* states: WorldState[amount_of_states] 119 end */
+    /* states: WorldState[amount_of_states] 120 start */
+        0xE4, 0x07, 0x00, 0x00, /* state */
+        0x00, 0x77, 0x01, 0x00, /* value */
+    /* states: WorldState[amount_of_states] 120 end */
+    /* states: WorldState[amount_of_states] 121 start */
+        0xFF, 0x07, 0x00, 0x00, /* state */
+        0x00, 0x00, 0x00, 0x00, /* value */
+    /* states: WorldState[amount_of_states] 121 end */
+    /* states: WorldState[amount_of_states] 122 start */
+        0x00, 0x08, 0x00, 0x00, /* state */
+        0xE8, 0x80, 0x00, 0x00, /* value */
+    /* states: WorldState[amount_of_states] 122 end */
+    /* states: WorldState[amount_of_states] 123 start */
+        0x02, 0x08, 0x00, 0x00, /* state */
+        0x00, 0x00, 0x00, 0x00, /* value */
+    /* states: WorldState[amount_of_states] 123 end */
+    /* states: WorldState[amount_of_states] 124 start */
+        0x03, 0x08, 0x00, 0x00, /* state */
+        0x38, 0x4A, 0x00, 0x00, /* value */
+    /* states: WorldState[amount_of_states] 124 end */
+    /* states: WorldState[amount_of_states] 125 start */
+        0x0C, 0x08, 0x00, 0x00, /* state */
+        0x00, 0x00, 0x00, 0x00, /* value */
+    /* states: WorldState[amount_of_states] 125 end */
+    /* states: WorldState[amount_of_states] 126 start */
+        0x0D, 0x08, 0x00, 0x00, /* state */
+        0x20, 0xBF, 0x02, 0x00, /* value */
+    /* states: WorldState[amount_of_states] 126 end */
+    /* states: WorldState[amount_of_states] 127 start */
+        0x12, 0x08, 0x00, 0x00, /* state */
+        0x00, 0x00, 0x00, 0x00, /* value */
+    /* states: WorldState[amount_of_states] 127 end */
+    /* states: WorldState[amount_of_states] 128 start */
+        0x13, 0x08, 0x00, 0x00, /* state */
+        0x60, 0xEA, 0x00, 0x00, /* value */
+    /* states: WorldState[amount_of_states] 128 end */
+    /* states: WorldState[amount_of_states] 129 start */
+        0x0F, 0x08, 0x00, 0x00, /* state */
+        0x00, 0x00, 0x00, 0x00, /* value */
+    /* states: WorldState[amount_of_states] 129 end */
+    /* states: WorldState[amount_of_states] 130 start */
+        0x10, 0x08, 0x00, 0x00, /* state */
+        0xB0, 0xAD, 0x01, 0x00, /* value */
+    /* states: WorldState[amount_of_states] 130 end */
+    /* states: WorldState[amount_of_states] 131 start */
+        0x19, 0x08, 0x00, 0x00, /* state */
+        0x00, 0x00, 0x00, 0x00, /* value */
+    /* states: WorldState[amount_of_states] 131 end */
+    /* states: WorldState[amount_of_states] 132 start */
+        0x1A, 0x08, 0x00, 0x00, /* state */
+        0x60, 0xEA, 0x00, 0x00, /* value */
+    /* states: WorldState[amount_of_states] 132 end */
+    /* states: WorldState[amount_of_states] 133 start */
+        0x32, 0x08, 0x00, 0x00, /* state */
+        0x00, 0x00, 0x00, 0x00, /* value */
+    /* states: WorldState[amount_of_states] 133 end */
+    /* states: WorldState[amount_of_states] 134 start */
+        0x33, 0x08, 0x00, 0x00, /* state */
+        0x20, 0x4E, 0x00, 0x00, /* value */
+    /* states: WorldState[amount_of_states] 134 end */
+    /* states: WorldState[amount_of_states] 135 start */
+        0x2F, 0x08, 0x00, 0x00, /* state */
+        0x00, 0x00, 0x00, 0x00, /* value */
+    /* states: WorldState[amount_of_states] 135 end */
+    /* states: WorldState[amount_of_states] 136 start */
+        0x30, 0x08, 0x00, 0x00, /* state */
+        0x10, 0x27, 0x00, 0x00, /* value */
+    /* states: WorldState[amount_of_states] 136 end */
+    /* states: WorldState[amount_of_states] 137 start */
+        0x2C, 0x08, 0x00, 0x00, /* state */
+        0x00, 0x00, 0x00, 0x00, /* value */
+    /* states: WorldState[amount_of_states] 137 end */
+    /* states: WorldState[amount_of_states] 138 start */
+        0x2D, 0x08, 0x00, 0x00, /* state */
+        0xB0, 0x36, 0x00, 0x00, /* value */
+    /* states: WorldState[amount_of_states] 138 end */
+    /* states: WorldState[amount_of_states] 139 start */
+        0x39, 0x08, 0x00, 0x00, /* state */
+        0x00, 0x00, 0x00, 0x00, /* value */
+    /* states: WorldState[amount_of_states] 139 end */
+    /* states: WorldState[amount_of_states] 140 start */
+        0x3A, 0x08, 0x00, 0x00, /* state */
+        0x10, 0x27, 0x00, 0x00, /* value */
+    /* states: WorldState[amount_of_states] 140 end */
+    /* states: WorldState[amount_of_states] 141 start */
+        0x1C, 0x08, 0x00, 0x00, /* state */
+        0x00, 0x00, 0x00, 0x00, /* value */
+    /* states: WorldState[amount_of_states] 141 end */
+    /* states: WorldState[amount_of_states] 142 start */
+        0x1D, 0x08, 0x00, 0x00, /* state */
+        0x00, 0x35, 0x0C, 0x00, /* value */
+    /* states: WorldState[amount_of_states] 142 end */
+    /* states: WorldState[amount_of_states] 143 start */
+        0x1F, 0x08, 0x00, 0x00, /* state */
+        0x00, 0x00, 0x00, 0x00, /* value */
+    /* states: WorldState[amount_of_states] 143 end */
+    /* states: WorldState[amount_of_states] 144 start */
+        0x20, 0x08, 0x00, 0x00, /* state */
+        0x90, 0xD0, 0x03, 0x00, /* value */
+    /* states: WorldState[amount_of_states] 144 end */
+    /* states: WorldState[amount_of_states] 145 start */
+        0x22, 0x08, 0x00, 0x00, /* state */
+        0x00, 0x00, 0x00, 0x00, /* value */
+    /* states: WorldState[amount_of_states] 145 end */
+    /* states: WorldState[amount_of_states] 146 start */
+        0x23, 0x08, 0x00, 0x00, /* state */
+        0xC0, 0x27, 0x09, 0x00, /* value */
+    /* states: WorldState[amount_of_states] 146 end */
+    /* states: WorldState[amount_of_states] 147 start */
+        0x25, 0x08, 0x00, 0x00, /* state */
+        0x00, 0x00, 0x00, 0x00, /* value */
+    /* states: WorldState[amount_of_states] 147 end */
+    /* states: WorldState[amount_of_states] 148 start */
+        0x26, 0x08, 0x00, 0x00, /* state */
+        0x90, 0xD0, 0x03, 0x00, /* value */
+    /* states: WorldState[amount_of_states] 148 end */
+    /* states: WorldState[amount_of_states] 149 start */
+        0xCD, 0x07, 0x00, 0x00, /* state */
+        0x00, 0x00, 0x00, 0x00, /* value */
+    /* states: WorldState[amount_of_states] 149 end */
+    /* states: WorldState[amount_of_states] 150 start */
+        0xE2, 0x07, 0x00, 0x00, /* state */
+        0x00, 0x00, 0x00, 0x00, /* value */
+    /* states: WorldState[amount_of_states] 150 end */
+    /* states: WorldState[amount_of_states] 151 start */
+        0xCE, 0x07, 0x00, 0x00, /* state */
+        0x90, 0x5F, 0x01, 0x00, /* value */
+    /* states: WorldState[amount_of_states] 151 end */
+    /* states: WorldState[amount_of_states] 152 start */
+        0x05, 0x08, 0x00, 0x00, /* state */
+        0x00, 0x00, 0x00, 0x00, /* value */
+    /* states: WorldState[amount_of_states] 152 end */
+    /* states: WorldState[amount_of_states] 153 start */
+        0x06, 0x08, 0x00, 0x00, /* state */
+        0x00, 0x00, 0x00, 0x00, /* value */
+    /* states: WorldState[amount_of_states] 153 end */
+    /* states: WorldState[amount_of_states] 154 start */
+        0x07, 0x08, 0x00, 0x00, /* state */
+        0x90, 0x65, 0x00, 0x00, /* value */
+    /* states: WorldState[amount_of_states] 154 end */
+    /* states: WorldState[amount_of_states] 155 start */
+        0x15, 0x08, 0x00, 0x00, /* state */
+        0x00, 0x00, 0x00, 0x00, /* value */
+    /* states: WorldState[amount_of_states] 155 end */
+    /* states: WorldState[amount_of_states] 156 start */
+        0x16, 0x08, 0x00, 0x00, /* state */
+        0x00, 0x00, 0x00, 0x00, /* value */
+    /* states: WorldState[amount_of_states] 156 end */
+    /* states: WorldState[amount_of_states] 157 start */
+        0x17, 0x08, 0x00, 0x00, /* state */
+        0x80, 0x38, 0x01, 0x00, /* value */
+    /* states: WorldState[amount_of_states] 157 end */
+    /* states: WorldState[amount_of_states] 158 start */
+        0x35, 0x08, 0x00, 0x00, /* state */
+        0x00, 0x00, 0x00, 0x00, /* value */
+    /* states: WorldState[amount_of_states] 158 end */
+    /* states: WorldState[amount_of_states] 159 start */
+        0x36, 0x08, 0x00, 0x00, /* state */
+        0x00, 0x00, 0x00, 0x00, /* value */
+    /* states: WorldState[amount_of_states] 159 end */
+    /* states: WorldState[amount_of_states] 160 start */
+        0x37, 0x08, 0x00, 0x00, /* state */
+        0x68, 0x42, 0x00, 0x00, /* value */
+    /* states: WorldState[amount_of_states] 160 end */
+    /* states: WorldState[amount_of_states] 161 start */
+        0x28, 0x08, 0x00, 0x00, /* state */
+        0x00, 0x00, 0x00, 0x00, /* value */
+    /* states: WorldState[amount_of_states] 161 end */
+    /* states: WorldState[amount_of_states] 162 start */
+        0x29, 0x08, 0x00, 0x00, /* state */
+        0x00, 0x00, 0x00, 0x00, /* value */
+    /* states: WorldState[amount_of_states] 162 end */
+    /* states: WorldState[amount_of_states] 163 start */
+        0x2A, 0x08, 0x00, 0x00, /* state */
+        0x80, 0x1A, 0x06, 0x00, /* value */
+    /* states: WorldState[amount_of_states] 163 end */
+    /* states: WorldState[amount_of_states] end */
+] {
+    versions = "1.12";
+}

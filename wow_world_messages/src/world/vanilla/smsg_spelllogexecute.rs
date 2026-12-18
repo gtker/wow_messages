@@ -1,9 +1,7 @@
 use std::io::{Read, Write};
 
 use crate::Guid;
-use crate::vanilla::{
-    Power, SpellEffect, SpellLog,
-};
+use crate::vanilla::SpellLog;
 
 /// Auto generated from the original `wowm` in file [`wow_message_parser/wowm/world/spell/smsg_spelllogexecute.wowm:1`](https://github.com/gtker/wow_messages/tree/main/wow_message_parser/wowm/world/spell/smsg_spelllogexecute.wowm#L1):
 /// ```text
@@ -69,550 +67,6 @@ impl crate::Message for SMSG_SPELLLOGEXECUTE {
         "SMSG_SPELLLOGEXECUTE"
     }
 
-    #[cfg(feature = "print-testcase")]
-    fn to_test_case_string(&self) -> Option<String> {
-        use std::fmt::Write;
-        use crate::traits::Message;
-
-        let mut s = String::new();
-
-        writeln!(s, "test SMSG_SPELLLOGEXECUTE {{").unwrap();
-        // Members
-        writeln!(s, "    caster = {};", self.caster.guid()).unwrap();
-        writeln!(s, "    spell = {};", self.spell).unwrap();
-        writeln!(s, "    amount_of_effects = {};", self.logs.len()).unwrap();
-        writeln!(s, "    logs = [").unwrap();
-        for v in self.logs.as_slice() {
-            writeln!(s, "        {{").unwrap();
-            // Members
-            writeln!(s, "            effect = {};", SpellEffect::try_from(v.as_int()).unwrap().as_test_case_value()).unwrap();
-            match &v {
-                crate::vanilla::SpellLog::Instakill {
-                    target7,
-                } => {
-                    writeln!(s, "            target7 = {};", target7.guid()).unwrap();
-                }
-                crate::vanilla::SpellLog::PowerDrain {
-                    amount,
-                    multiplier,
-                    power,
-                    target1,
-                } => {
-                    writeln!(s, "            target1 = {};", target1.guid()).unwrap();
-                    writeln!(s, "            amount = {};", amount).unwrap();
-                    writeln!(s, "            power = {};", power.as_test_case_value()).unwrap();
-                    writeln!(s, "            multiplier = {};", if multiplier.to_string().contains('.') { multiplier.to_string() } else { format!("{}.0", multiplier) }).unwrap();
-                }
-                crate::vanilla::SpellLog::Heal {
-                    heal_amount,
-                    heal_critical,
-                    target2,
-                } => {
-                    writeln!(s, "            target2 = {};", target2.guid()).unwrap();
-                    writeln!(s, "            heal_amount = {};", heal_amount).unwrap();
-                    writeln!(s, "            heal_critical = {};", heal_critical).unwrap();
-                }
-                crate::vanilla::SpellLog::Resurrect {
-                    target7,
-                } => {
-                    writeln!(s, "            target7 = {};", target7.guid()).unwrap();
-                }
-                crate::vanilla::SpellLog::AddExtraAttacks {
-                    extra_attacks,
-                    target4,
-                } => {
-                    writeln!(s, "            target4 = {};", target4.guid()).unwrap();
-                    writeln!(s, "            extra_attacks = {};", extra_attacks).unwrap();
-                }
-                crate::vanilla::SpellLog::CreateItem {
-                    item,
-                } => {
-                    writeln!(s, "            item = {};", item).unwrap();
-                }
-                crate::vanilla::SpellLog::Summon {
-                    target7,
-                } => {
-                    writeln!(s, "            target7 = {};", target7.guid()).unwrap();
-                }
-                crate::vanilla::SpellLog::Energize {
-                    energize_amount,
-                    energize_power,
-                    target3,
-                } => {
-                    writeln!(s, "            target3 = {};", target3.guid()).unwrap();
-                    writeln!(s, "            energize_amount = {};", energize_amount).unwrap();
-                    writeln!(s, "            energize_power = {};", energize_power).unwrap();
-                }
-                crate::vanilla::SpellLog::OpenLock {
-                    target7,
-                } => {
-                    writeln!(s, "            target7 = {};", target7.guid()).unwrap();
-                }
-                crate::vanilla::SpellLog::Dispel {
-                    target7,
-                } => {
-                    writeln!(s, "            target7 = {};", target7.guid()).unwrap();
-                }
-                crate::vanilla::SpellLog::SummonWild {
-                    target7,
-                } => {
-                    writeln!(s, "            target7 = {};", target7.guid()).unwrap();
-                }
-                crate::vanilla::SpellLog::SummonGuardian {
-                    target7,
-                } => {
-                    writeln!(s, "            target7 = {};", target7.guid()).unwrap();
-                }
-                crate::vanilla::SpellLog::TransDoor {
-                    target7,
-                } => {
-                    writeln!(s, "            target7 = {};", target7.guid()).unwrap();
-                }
-                crate::vanilla::SpellLog::SummonPet {
-                    target7,
-                } => {
-                    writeln!(s, "            target7 = {};", target7.guid()).unwrap();
-                }
-                crate::vanilla::SpellLog::OpenLockItem {
-                    target7,
-                } => {
-                    writeln!(s, "            target7 = {};", target7.guid()).unwrap();
-                }
-                crate::vanilla::SpellLog::Threat {
-                    target7,
-                } => {
-                    writeln!(s, "            target7 = {};", target7.guid()).unwrap();
-                }
-                crate::vanilla::SpellLog::HealMaxHealth {
-                    heal_amount,
-                    heal_critical,
-                    target2,
-                } => {
-                    writeln!(s, "            target2 = {};", target2.guid()).unwrap();
-                    writeln!(s, "            heal_amount = {};", heal_amount).unwrap();
-                    writeln!(s, "            heal_critical = {};", heal_critical).unwrap();
-                }
-                crate::vanilla::SpellLog::InterruptCast {
-                    interrupted_spell,
-                    target5,
-                } => {
-                    writeln!(s, "            target5 = {};", target5.guid()).unwrap();
-                    writeln!(s, "            interrupted_spell = {};", interrupted_spell).unwrap();
-                }
-                crate::vanilla::SpellLog::Distract {
-                    target7,
-                } => {
-                    writeln!(s, "            target7 = {};", target7.guid()).unwrap();
-                }
-                crate::vanilla::SpellLog::SummonPossessed {
-                    target7,
-                } => {
-                    writeln!(s, "            target7 = {};", target7.guid()).unwrap();
-                }
-                crate::vanilla::SpellLog::SummonTotem {
-                    target7,
-                } => {
-                    writeln!(s, "            target7 = {};", target7.guid()).unwrap();
-                }
-                crate::vanilla::SpellLog::SummonObjectWild {
-                    target7,
-                } => {
-                    writeln!(s, "            target7 = {};", target7.guid()).unwrap();
-                }
-                crate::vanilla::SpellLog::Sanctuary {
-                    target7,
-                } => {
-                    writeln!(s, "            target7 = {};", target7.guid()).unwrap();
-                }
-                crate::vanilla::SpellLog::SummonTotemSlot1 {
-                    target7,
-                } => {
-                    writeln!(s, "            target7 = {};", target7.guid()).unwrap();
-                }
-                crate::vanilla::SpellLog::SummonTotemSlot2 {
-                    target7,
-                } => {
-                    writeln!(s, "            target7 = {};", target7.guid()).unwrap();
-                }
-                crate::vanilla::SpellLog::SummonTotemSlot3 {
-                    target7,
-                } => {
-                    writeln!(s, "            target7 = {};", target7.guid()).unwrap();
-                }
-                crate::vanilla::SpellLog::SummonTotemSlot4 {
-                    target7,
-                } => {
-                    writeln!(s, "            target7 = {};", target7.guid()).unwrap();
-                }
-                crate::vanilla::SpellLog::ThreatAll {
-                    target7,
-                } => {
-                    writeln!(s, "            target7 = {};", target7.guid()).unwrap();
-                }
-                crate::vanilla::SpellLog::SummonCritter {
-                    target7,
-                } => {
-                    writeln!(s, "            target7 = {};", target7.guid()).unwrap();
-                }
-                crate::vanilla::SpellLog::FeedPet {
-                    feed_pet_item,
-                } => {
-                    writeln!(s, "            feed_pet_item = {};", feed_pet_item).unwrap();
-                }
-                crate::vanilla::SpellLog::DismissPet {
-                    target7,
-                } => {
-                    writeln!(s, "            target7 = {};", target7.guid()).unwrap();
-                }
-                crate::vanilla::SpellLog::SummonObjectSlot1 {
-                    target7,
-                } => {
-                    writeln!(s, "            target7 = {};", target7.guid()).unwrap();
-                }
-                crate::vanilla::SpellLog::SummonObjectSlot2 {
-                    target7,
-                } => {
-                    writeln!(s, "            target7 = {};", target7.guid()).unwrap();
-                }
-                crate::vanilla::SpellLog::SummonObjectSlot3 {
-                    target7,
-                } => {
-                    writeln!(s, "            target7 = {};", target7.guid()).unwrap();
-                }
-                crate::vanilla::SpellLog::SummonObjectSlot4 {
-                    target7,
-                } => {
-                    writeln!(s, "            target7 = {};", target7.guid()).unwrap();
-                }
-                crate::vanilla::SpellLog::DispelMechanic {
-                    target7,
-                } => {
-                    writeln!(s, "            target7 = {};", target7.guid()).unwrap();
-                }
-                crate::vanilla::SpellLog::DurabilityDamage {
-                    item_to_damage,
-                    target6,
-                    unknown5,
-                } => {
-                    writeln!(s, "            target6 = {};", target6.guid()).unwrap();
-                    writeln!(s, "            item_to_damage = {};", item_to_damage).unwrap();
-                    writeln!(s, "            unknown5 = {};", unknown5).unwrap();
-                }
-                crate::vanilla::SpellLog::SummonDemon {
-                    target7,
-                } => {
-                    writeln!(s, "            target7 = {};", target7.guid()).unwrap();
-                }
-                crate::vanilla::SpellLog::ResurrectNew {
-                    target7,
-                } => {
-                    writeln!(s, "            target7 = {};", target7.guid()).unwrap();
-                }
-                crate::vanilla::SpellLog::AttackMe {
-                    target7,
-                } => {
-                    writeln!(s, "            target7 = {};", target7.guid()).unwrap();
-                }
-                crate::vanilla::SpellLog::SkinPlayerCorpse {
-                    target7,
-                } => {
-                    writeln!(s, "            target7 = {};", target7.guid()).unwrap();
-                }
-                crate::vanilla::SpellLog::ModifyThreatPercent {
-                    target7,
-                } => {
-                    writeln!(s, "            target7 = {};", target7.guid()).unwrap();
-                }
-                crate::vanilla::SpellLog::Unknown126 {
-                    target7,
-                } => {
-                    writeln!(s, "            target7 = {};", target7.guid()).unwrap();
-                }
-                _ => {}
-            }
-
-
-            writeln!(s, "        }},").unwrap();
-        }
-        writeln!(s, "    ];").unwrap();
-
-        writeln!(s, "}} [").unwrap();
-
-        let [a, b] = (u16::try_from(self.size() + 2).unwrap()).to_be_bytes();
-        writeln!(s, "    {a:#04X}, {b:#04X}, /* size */").unwrap();
-        let [a, b] = 588_u16.to_le_bytes();
-        writeln!(s, "    {a:#04X}, {b:#04X}, /* opcode */").unwrap();
-        let mut bytes: Vec<u8> = Vec::new();
-        self.write_into_vec(&mut bytes).unwrap();
-        let mut bytes = bytes.into_iter();
-
-        crate::util::write_bytes(&mut s, &mut bytes, crate::util::packed_guid_size(&self.caster), "caster", "    ");
-        crate::util::write_bytes(&mut s, &mut bytes, 4, "spell", "    ");
-        crate::util::write_bytes(&mut s, &mut bytes, 4, "amount_of_effects", "    ");
-        if !self.logs.is_empty() {
-            writeln!(s, "    /* logs: SpellLog[amount_of_effects] start */").unwrap();
-            for (i, v) in self.logs.iter().enumerate() {
-                writeln!(s, "    /* logs: SpellLog[amount_of_effects] {i} start */").unwrap();
-                crate::util::write_bytes(&mut s, &mut bytes, 4, "effect", "        ");
-                crate::util::write_bytes(&mut s, &mut bytes, 4, "amount_of_logs", "        ");
-                match &v {
-                    crate::vanilla::SpellLog::Instakill {
-                        target7,
-                    } => {
-                        crate::util::write_bytes(&mut s, &mut bytes, 8, "target7", "        ");
-                    }
-                    crate::vanilla::SpellLog::PowerDrain {
-                        amount,
-                        multiplier,
-                        power,
-                        target1,
-                    } => {
-                        crate::util::write_bytes(&mut s, &mut bytes, 8, "target1", "        ");
-                        crate::util::write_bytes(&mut s, &mut bytes, 4, "amount", "        ");
-                        crate::util::write_bytes(&mut s, &mut bytes, 4, "power", "        ");
-                        crate::util::write_bytes(&mut s, &mut bytes, 4, "multiplier", "        ");
-                    }
-                    crate::vanilla::SpellLog::Heal {
-                        heal_amount,
-                        heal_critical,
-                        target2,
-                    } => {
-                        crate::util::write_bytes(&mut s, &mut bytes, 8, "target2", "        ");
-                        crate::util::write_bytes(&mut s, &mut bytes, 4, "heal_amount", "        ");
-                        crate::util::write_bytes(&mut s, &mut bytes, 4, "heal_critical", "        ");
-                    }
-                    crate::vanilla::SpellLog::Resurrect {
-                        target7,
-                    } => {
-                        crate::util::write_bytes(&mut s, &mut bytes, 8, "target7", "        ");
-                    }
-                    crate::vanilla::SpellLog::AddExtraAttacks {
-                        extra_attacks,
-                        target4,
-                    } => {
-                        crate::util::write_bytes(&mut s, &mut bytes, 8, "target4", "        ");
-                        crate::util::write_bytes(&mut s, &mut bytes, 4, "extra_attacks", "        ");
-                    }
-                    crate::vanilla::SpellLog::CreateItem {
-                        item,
-                    } => {
-                        crate::util::write_bytes(&mut s, &mut bytes, 4, "item", "        ");
-                    }
-                    crate::vanilla::SpellLog::Summon {
-                        target7,
-                    } => {
-                        crate::util::write_bytes(&mut s, &mut bytes, 8, "target7", "        ");
-                    }
-                    crate::vanilla::SpellLog::Energize {
-                        energize_amount,
-                        energize_power,
-                        target3,
-                    } => {
-                        crate::util::write_bytes(&mut s, &mut bytes, 8, "target3", "        ");
-                        crate::util::write_bytes(&mut s, &mut bytes, 4, "energize_amount", "        ");
-                        crate::util::write_bytes(&mut s, &mut bytes, 4, "energize_power", "        ");
-                    }
-                    crate::vanilla::SpellLog::OpenLock {
-                        target7,
-                    } => {
-                        crate::util::write_bytes(&mut s, &mut bytes, 8, "target7", "        ");
-                    }
-                    crate::vanilla::SpellLog::Dispel {
-                        target7,
-                    } => {
-                        crate::util::write_bytes(&mut s, &mut bytes, 8, "target7", "        ");
-                    }
-                    crate::vanilla::SpellLog::SummonWild {
-                        target7,
-                    } => {
-                        crate::util::write_bytes(&mut s, &mut bytes, 8, "target7", "        ");
-                    }
-                    crate::vanilla::SpellLog::SummonGuardian {
-                        target7,
-                    } => {
-                        crate::util::write_bytes(&mut s, &mut bytes, 8, "target7", "        ");
-                    }
-                    crate::vanilla::SpellLog::TransDoor {
-                        target7,
-                    } => {
-                        crate::util::write_bytes(&mut s, &mut bytes, 8, "target7", "        ");
-                    }
-                    crate::vanilla::SpellLog::SummonPet {
-                        target7,
-                    } => {
-                        crate::util::write_bytes(&mut s, &mut bytes, 8, "target7", "        ");
-                    }
-                    crate::vanilla::SpellLog::OpenLockItem {
-                        target7,
-                    } => {
-                        crate::util::write_bytes(&mut s, &mut bytes, 8, "target7", "        ");
-                    }
-                    crate::vanilla::SpellLog::Threat {
-                        target7,
-                    } => {
-                        crate::util::write_bytes(&mut s, &mut bytes, 8, "target7", "        ");
-                    }
-                    crate::vanilla::SpellLog::HealMaxHealth {
-                        heal_amount,
-                        heal_critical,
-                        target2,
-                    } => {
-                        crate::util::write_bytes(&mut s, &mut bytes, 8, "target2", "        ");
-                        crate::util::write_bytes(&mut s, &mut bytes, 4, "heal_amount", "        ");
-                        crate::util::write_bytes(&mut s, &mut bytes, 4, "heal_critical", "        ");
-                    }
-                    crate::vanilla::SpellLog::InterruptCast {
-                        interrupted_spell,
-                        target5,
-                    } => {
-                        crate::util::write_bytes(&mut s, &mut bytes, 8, "target5", "        ");
-                        crate::util::write_bytes(&mut s, &mut bytes, 4, "interrupted_spell", "        ");
-                    }
-                    crate::vanilla::SpellLog::Distract {
-                        target7,
-                    } => {
-                        crate::util::write_bytes(&mut s, &mut bytes, 8, "target7", "        ");
-                    }
-                    crate::vanilla::SpellLog::SummonPossessed {
-                        target7,
-                    } => {
-                        crate::util::write_bytes(&mut s, &mut bytes, 8, "target7", "        ");
-                    }
-                    crate::vanilla::SpellLog::SummonTotem {
-                        target7,
-                    } => {
-                        crate::util::write_bytes(&mut s, &mut bytes, 8, "target7", "        ");
-                    }
-                    crate::vanilla::SpellLog::SummonObjectWild {
-                        target7,
-                    } => {
-                        crate::util::write_bytes(&mut s, &mut bytes, 8, "target7", "        ");
-                    }
-                    crate::vanilla::SpellLog::Sanctuary {
-                        target7,
-                    } => {
-                        crate::util::write_bytes(&mut s, &mut bytes, 8, "target7", "        ");
-                    }
-                    crate::vanilla::SpellLog::SummonTotemSlot1 {
-                        target7,
-                    } => {
-                        crate::util::write_bytes(&mut s, &mut bytes, 8, "target7", "        ");
-                    }
-                    crate::vanilla::SpellLog::SummonTotemSlot2 {
-                        target7,
-                    } => {
-                        crate::util::write_bytes(&mut s, &mut bytes, 8, "target7", "        ");
-                    }
-                    crate::vanilla::SpellLog::SummonTotemSlot3 {
-                        target7,
-                    } => {
-                        crate::util::write_bytes(&mut s, &mut bytes, 8, "target7", "        ");
-                    }
-                    crate::vanilla::SpellLog::SummonTotemSlot4 {
-                        target7,
-                    } => {
-                        crate::util::write_bytes(&mut s, &mut bytes, 8, "target7", "        ");
-                    }
-                    crate::vanilla::SpellLog::ThreatAll {
-                        target7,
-                    } => {
-                        crate::util::write_bytes(&mut s, &mut bytes, 8, "target7", "        ");
-                    }
-                    crate::vanilla::SpellLog::SummonCritter {
-                        target7,
-                    } => {
-                        crate::util::write_bytes(&mut s, &mut bytes, 8, "target7", "        ");
-                    }
-                    crate::vanilla::SpellLog::FeedPet {
-                        feed_pet_item,
-                    } => {
-                        crate::util::write_bytes(&mut s, &mut bytes, 4, "feed_pet_item", "        ");
-                    }
-                    crate::vanilla::SpellLog::DismissPet {
-                        target7,
-                    } => {
-                        crate::util::write_bytes(&mut s, &mut bytes, 8, "target7", "        ");
-                    }
-                    crate::vanilla::SpellLog::SummonObjectSlot1 {
-                        target7,
-                    } => {
-                        crate::util::write_bytes(&mut s, &mut bytes, 8, "target7", "        ");
-                    }
-                    crate::vanilla::SpellLog::SummonObjectSlot2 {
-                        target7,
-                    } => {
-                        crate::util::write_bytes(&mut s, &mut bytes, 8, "target7", "        ");
-                    }
-                    crate::vanilla::SpellLog::SummonObjectSlot3 {
-                        target7,
-                    } => {
-                        crate::util::write_bytes(&mut s, &mut bytes, 8, "target7", "        ");
-                    }
-                    crate::vanilla::SpellLog::SummonObjectSlot4 {
-                        target7,
-                    } => {
-                        crate::util::write_bytes(&mut s, &mut bytes, 8, "target7", "        ");
-                    }
-                    crate::vanilla::SpellLog::DispelMechanic {
-                        target7,
-                    } => {
-                        crate::util::write_bytes(&mut s, &mut bytes, 8, "target7", "        ");
-                    }
-                    crate::vanilla::SpellLog::DurabilityDamage {
-                        item_to_damage,
-                        target6,
-                        unknown5,
-                    } => {
-                        crate::util::write_bytes(&mut s, &mut bytes, 8, "target6", "        ");
-                        crate::util::write_bytes(&mut s, &mut bytes, 4, "item_to_damage", "        ");
-                        crate::util::write_bytes(&mut s, &mut bytes, 4, "unknown5", "        ");
-                    }
-                    crate::vanilla::SpellLog::SummonDemon {
-                        target7,
-                    } => {
-                        crate::util::write_bytes(&mut s, &mut bytes, 8, "target7", "        ");
-                    }
-                    crate::vanilla::SpellLog::ResurrectNew {
-                        target7,
-                    } => {
-                        crate::util::write_bytes(&mut s, &mut bytes, 8, "target7", "        ");
-                    }
-                    crate::vanilla::SpellLog::AttackMe {
-                        target7,
-                    } => {
-                        crate::util::write_bytes(&mut s, &mut bytes, 8, "target7", "        ");
-                    }
-                    crate::vanilla::SpellLog::SkinPlayerCorpse {
-                        target7,
-                    } => {
-                        crate::util::write_bytes(&mut s, &mut bytes, 8, "target7", "        ");
-                    }
-                    crate::vanilla::SpellLog::ModifyThreatPercent {
-                        target7,
-                    } => {
-                        crate::util::write_bytes(&mut s, &mut bytes, 8, "target7", "        ");
-                    }
-                    crate::vanilla::SpellLog::Unknown126 {
-                        target7,
-                    } => {
-                        crate::util::write_bytes(&mut s, &mut bytes, 8, "target7", "        ");
-                    }
-                    _ => {}
-                }
-
-                writeln!(s, "    /* logs: SpellLog[amount_of_effects] {i} end */").unwrap();
-            }
-            writeln!(s, "    /* logs: SpellLog[amount_of_effects] end */").unwrap();
-        }
-
-
-        writeln!(s, "] {{").unwrap();
-        writeln!(s, "    versions = \"{}\";", std::env::var("WOWM_TEST_CASE_WORLD_VERSION").unwrap_or("1.12".to_string())).unwrap();
-        writeln!(s, "}}\n").unwrap();
-
-        Some(s)
-    }
-
     fn size_without_header(&self) -> u32 {
         self.size() as u32
     }
@@ -651,5 +105,96 @@ impl SMSG_SPELLLOGEXECUTE {
         + 4 // amount_of_effects: u32
         + self.logs.iter().fold(0, |acc, x| acc + x.size()) // logs: SpellLog[amount_of_effects]
     }
+}
+
+#[cfg(test)]
+mod test {
+    #![allow(clippy::missing_const_for_fn)]
+    use super::SMSG_SPELLLOGEXECUTE;
+    use super::*;
+    use super::super::*;
+    use crate::vanilla::opcodes::ServerOpcodeMessage;
+    use crate::Guid;
+    use crate::vanilla::{ClientMessage, ServerMessage};
+
+    const HEADER_SIZE: usize = 2 + 2;
+    const RAW0: [u8; 36] = [ 0x00, 0x22, 0x4C, 0x02, 0xDF, 0x5D, 0x38, 0x01, 0xE5,
+         0x18, 0x30, 0xF1, 0xA3, 0x2E, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00, 0x1C,
+         0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x01, 0x00,
+         0x00, 0x40, 0xF1, ];
+
+    pub(crate) fn expected0() -> SMSG_SPELLLOGEXECUTE {
+        SMSG_SPELLLOGEXECUTE {
+            caster: Guid::new(0xF1300018E501385D),
+            spell: 0x2EA3,
+            logs: vec![
+                SpellLog::Summon {
+                    target7: Guid::new(0xF140000001000001),
+                }
+,            ],
+        }
+
+    }
+
+    // Generated from `wow_message_parser/wowm/world/spell/smsg_spelllogexecute.wowm` line 656.
+    #[cfg(feature = "sync")]
+    #[cfg_attr(feature = "sync", test)]
+    fn smsg_spelllogexecute0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::read_unencrypted(&mut std::io::Cursor::new(&RAW0)).unwrap();
+        let t = match t {
+            ServerOpcodeMessage::SMSG_SPELLLOGEXECUTE(t) => t,
+            opcode => panic!("incorrect opcode. Expected SMSG_SPELLLOGEXECUTE, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(t.size() + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.write_unencrypted_server(&mut std::io::Cursor::new(&mut dest)).unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+    // Generated from `wow_message_parser/wowm/world/spell/smsg_spelllogexecute.wowm` line 656.
+    #[cfg(feature = "tokio")]
+    #[cfg_attr(feature = "tokio", tokio::test)]
+    async fn tokio_smsg_spelllogexecute0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::tokio_read_unencrypted(&mut std::io::Cursor::new(&RAW0)).await.unwrap();
+        let t = match t {
+            ServerOpcodeMessage::SMSG_SPELLLOGEXECUTE(t) => t,
+            opcode => panic!("incorrect opcode. Expected SMSG_SPELLLOGEXECUTE, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(t.size() + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.tokio_write_unencrypted_server(&mut std::io::Cursor::new(&mut dest)).await.unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+    // Generated from `wow_message_parser/wowm/world/spell/smsg_spelllogexecute.wowm` line 656.
+    #[cfg(feature = "async-std")]
+    #[cfg_attr(feature = "async-std", async_std::test)]
+    async fn astd_smsg_spelllogexecute0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::astd_read_unencrypted(&mut async_std::io::Cursor::new(&RAW0)).await.unwrap();
+        let t = match t {
+            ServerOpcodeMessage::SMSG_SPELLLOGEXECUTE(t) => t,
+            opcode => panic!("incorrect opcode. Expected SMSG_SPELLLOGEXECUTE, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(t.size() + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.astd_write_unencrypted_server(&mut async_std::io::Cursor::new(&mut dest)).await.unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
 }
 

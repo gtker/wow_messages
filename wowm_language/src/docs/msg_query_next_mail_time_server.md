@@ -29,6 +29,15 @@ SMSG have a header of 4 bytes.
 | ------ | ----------------- | ---- | ---- | ------- |
 | 0x04 | 4 / Little | f32 | unread_mails | mangoszero sets 0 if has unread mail, -86400.0f (0xC7A8C000) if not<br/>vmangos sets 0 if has unread mail, -1.0f if not<br/>cmangos has the behavior of mangoszero except when there are unread mails. This is TODO. |
 
+### Examples
+
+#### Example 1
+
+```c
+0, 6, // size
+132, 2, // opcode (644)
+0, 192, 168, 199, // unread_mails: f32
+```
 ## Client Version 2.4.3, Client Version 3
 
 ### Wowm Representation

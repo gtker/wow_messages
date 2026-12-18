@@ -87,3 +87,37 @@ smsg SMSG_SPELL_GO = 0x0132 {
 } {
     versions = "3.3.5";
 }
+
+test SMSG_SPELL_GO {
+    cast_item = 1;
+    caster = 1;
+    spell = 836;
+    flags = UNKNOWN9;
+    amount_of_hits = 1;
+    hits = [ 0x000001,     ];
+    amount_of_misses = 0;
+    misses = [
+    ];
+    targets = {
+        target_flags = UNIT;
+        unit_target = 1;
+    };
+} [
+    0x00, 0x1A, /* size */
+    0x32, 0x01, /* opcode */
+    0x01, 0x01, /* cast_item */
+    0x01, 0x01, /* caster */
+    0x44, 0x03, 0x00, 0x00, /* spell */
+    0x00, 0x01, /* flags */
+    0x01, /* amount_of_hits */
+    /* hits: Guid[amount_of_hits] start */
+    0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, /* hits 0 */
+    /* hits: Guid[amount_of_hits] end */
+    0x00, /* amount_of_misses */
+    /* targets: SpellCastTargets start */
+        0x02, 0x00, /* target_flags */
+        0x01, 0x01, /* unit_target */
+    /* targets: SpellCastTargets end */
+] {
+    versions = "1.12";
+}

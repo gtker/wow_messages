@@ -1,7 +1,16 @@
-#tag_all versions "1 2";
-
 smsg SMSG_SET_REST_START = 0x021E {
     /// cmangos/mangoszero: unknown, may be rest state time or experience
     u32 unknown1;
+} {
+    versions = "1 2";
 }
 
+test SMSG_SET_REST_START {
+    unknown1 = 0;
+} [
+    0x00, 0x06, /* size */
+    0x1E, 0x02, /* opcode */
+    0x00, 0x00, 0x00, 0x00, /* unknown1 */
+] {
+    versions = "1.12";
+}

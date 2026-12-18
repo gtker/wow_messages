@@ -652,3 +652,30 @@ struct SpellLog {
 
 
 
+
+test SMSG_SPELLLOGEXECUTE {
+    caster = 17379391068944021597;
+    spell = 11939;
+    amount_of_effects = 1;
+    logs = [
+        {
+            effect = SUMMON;
+            target7 = 17383894561666891777;
+        },
+    ];
+} [
+    0x00, 0x22, /* size */
+    0x4C, 0x02, /* opcode */
+    0xDF, 0x5D, 0x38, 0x01, 0xE5, 0x18, 0x30, 0xF1, /* caster */
+    0xA3, 0x2E, 0x00, 0x00, /* spell */
+    0x01, 0x00, 0x00, 0x00, /* amount_of_effects */
+    /* logs: SpellLog[amount_of_effects] start */
+    /* logs: SpellLog[amount_of_effects] 0 start */
+        0x1C, 0x00, 0x00, 0x00, /* effect */
+        0x01, 0x00, 0x00, 0x00, /* amount_of_logs */
+        0x01, 0x00, 0x00, 0x01, 0x00, 0x00, 0x40, 0xF1, /* target7 */
+    /* logs: SpellLog[amount_of_effects] 0 end */
+    /* logs: SpellLog[amount_of_effects] end */
+] {
+    versions = "1.12";
+}

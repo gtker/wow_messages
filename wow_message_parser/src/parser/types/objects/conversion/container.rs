@@ -642,7 +642,13 @@ fn convert_parsed_test_case_value_to_test_case_value(
                     let size =
                         parsed_array_to_array(c, array.clone(), containers, definers, c.tags())
                             .size();
-                    TestValue::IntegerArray { values: v, size }
+                    if array.ty() == &ParsedArrayType::Guid
+                        || array.ty() == &ParsedArrayType::PackedGuid
+                    {
+                        TestValue::GuidArray { values: v, size }
+                    } else {
+                        TestValue::IntegerArray { values: v, size }
+                    }
                 }
             }
         }

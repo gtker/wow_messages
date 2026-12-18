@@ -97,79 +97,6 @@ impl crate::Message for SMSG_GMTICKET_GETTICKET {
         "SMSG_GMTICKET_GETTICKET"
     }
 
-    #[cfg(feature = "print-testcase")]
-    fn to_test_case_string(&self) -> Option<String> {
-        use std::fmt::Write;
-        use crate::traits::Message;
-
-        let mut s = String::new();
-
-        writeln!(s, "test SMSG_GMTICKET_GETTICKET {{").unwrap();
-        // Members
-        writeln!(s, "    status = {};", GmTicketStatus::try_from(self.as_int()).unwrap().as_test_case_value()).unwrap();
-        match &self {
-            crate::vanilla::SMSG_GMTICKET_GETTICKET::HasText {
-                days_since_last_updated,
-                days_since_oldest_ticket_creation,
-                days_since_ticket_creation,
-                escalation_status,
-                read_by_gm,
-                text,
-                ticket_type,
-            } => {
-                writeln!(s, "    text = \"{}\";", text).unwrap();
-                writeln!(s, "    ticket_type = {};", ticket_type.as_test_case_value()).unwrap();
-                writeln!(s, "    days_since_ticket_creation = {};", if days_since_ticket_creation.to_string().contains('.') { days_since_ticket_creation.to_string() } else { format!("{}.0", days_since_ticket_creation) }).unwrap();
-                writeln!(s, "    days_since_oldest_ticket_creation = {};", if days_since_oldest_ticket_creation.to_string().contains('.') { days_since_oldest_ticket_creation.to_string() } else { format!("{}.0", days_since_oldest_ticket_creation) }).unwrap();
-                writeln!(s, "    days_since_last_updated = {};", if days_since_last_updated.to_string().contains('.') { days_since_last_updated.to_string() } else { format!("{}.0", days_since_last_updated) }).unwrap();
-                writeln!(s, "    escalation_status = {};", escalation_status.as_test_case_value()).unwrap();
-                writeln!(s, "    read_by_gm = {};", if *read_by_gm { "TRUE" } else { "FALSE" }).unwrap();
-            }
-            _ => {}
-        }
-
-
-        writeln!(s, "}} [").unwrap();
-
-        let [a, b] = (u16::try_from(self.size() + 2).unwrap()).to_be_bytes();
-        writeln!(s, "    {a:#04X}, {b:#04X}, /* size */").unwrap();
-        let [a, b] = 530_u16.to_le_bytes();
-        writeln!(s, "    {a:#04X}, {b:#04X}, /* opcode */").unwrap();
-        let mut bytes: Vec<u8> = Vec::new();
-        self.write_into_vec(&mut bytes).unwrap();
-        let mut bytes = bytes.into_iter();
-
-        crate::util::write_bytes(&mut s, &mut bytes, 4, "status", "    ");
-        match &self {
-            crate::vanilla::SMSG_GMTICKET_GETTICKET::HasText {
-                days_since_last_updated,
-                days_since_oldest_ticket_creation,
-                days_since_ticket_creation,
-                escalation_status,
-                read_by_gm,
-                text,
-                ticket_type,
-            } => {
-                crate::util::write_bytes(&mut s, &mut bytes, text.len() + 1, "text", "    ");
-                crate::util::write_bytes(&mut s, &mut bytes, 1, "ticket_type", "    ");
-                crate::util::write_bytes(&mut s, &mut bytes, 4, "days_since_ticket_creation", "    ");
-                crate::util::write_bytes(&mut s, &mut bytes, 4, "days_since_oldest_ticket_creation", "    ");
-                crate::util::write_bytes(&mut s, &mut bytes, 4, "days_since_last_updated", "    ");
-                crate::util::write_bytes(&mut s, &mut bytes, 1, "escalation_status", "    ");
-                crate::util::write_bytes(&mut s, &mut bytes, 1, "read_by_gm", "    ");
-            }
-            _ => {}
-        }
-
-
-
-        writeln!(s, "] {{").unwrap();
-        writeln!(s, "    versions = \"{}\";", std::env::var("WOWM_TEST_CASE_WORLD_VERSION").unwrap_or("1.12".to_string())).unwrap();
-        writeln!(s, "}}\n").unwrap();
-
-        Some(s)
-    }
-
     fn size_without_header(&self) -> u32 {
         self.size() as u32
     }
@@ -276,5 +203,83 @@ impl std::fmt::Display for SMSG_GMTICKET_GETTICKET {
             Self::Default => f.write_str("Default"),
         }
     }
+}
+
+#[cfg(test)]
+mod test {
+    #![allow(clippy::missing_const_for_fn)]
+    use super::SMSG_GMTICKET_GETTICKET;
+    use super::*;
+    use super::super::*;
+    use crate::vanilla::opcodes::ServerOpcodeMessage;
+    use crate::vanilla::{ClientMessage, ServerMessage};
+
+    const HEADER_SIZE: usize = 2 + 2;
+    const RAW0: [u8; 8] = [ 0x00, 0x06, 0x12, 0x02, 0x0A, 0x00, 0x00, 0x00, ];
+
+    pub(crate) fn expected0() -> SMSG_GMTICKET_GETTICKET {
+        SMSG_GMTICKET_GETTICKET::Default
+    }
+
+    // Generated from `wow_message_parser/wowm/world/gamemaster/smsg_gmticket_getticket.wowm` line 46.
+    #[cfg(feature = "sync")]
+    #[cfg_attr(feature = "sync", test)]
+    fn smsg_gmticket_getticket0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::read_unencrypted(&mut std::io::Cursor::new(&RAW0)).unwrap();
+        let t = match t {
+            ServerOpcodeMessage::SMSG_GMTICKET_GETTICKET(t) => t,
+            opcode => panic!("incorrect opcode. Expected SMSG_GMTICKET_GETTICKET, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(t.size() + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.write_unencrypted_server(&mut std::io::Cursor::new(&mut dest)).unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+    // Generated from `wow_message_parser/wowm/world/gamemaster/smsg_gmticket_getticket.wowm` line 46.
+    #[cfg(feature = "tokio")]
+    #[cfg_attr(feature = "tokio", tokio::test)]
+    async fn tokio_smsg_gmticket_getticket0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::tokio_read_unencrypted(&mut std::io::Cursor::new(&RAW0)).await.unwrap();
+        let t = match t {
+            ServerOpcodeMessage::SMSG_GMTICKET_GETTICKET(t) => t,
+            opcode => panic!("incorrect opcode. Expected SMSG_GMTICKET_GETTICKET, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(t.size() + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.tokio_write_unencrypted_server(&mut std::io::Cursor::new(&mut dest)).await.unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+    // Generated from `wow_message_parser/wowm/world/gamemaster/smsg_gmticket_getticket.wowm` line 46.
+    #[cfg(feature = "async-std")]
+    #[cfg_attr(feature = "async-std", async_std::test)]
+    async fn astd_smsg_gmticket_getticket0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::astd_read_unencrypted(&mut async_std::io::Cursor::new(&RAW0)).await.unwrap();
+        let t = match t {
+            ServerOpcodeMessage::SMSG_GMTICKET_GETTICKET(t) => t,
+            opcode => panic!("incorrect opcode. Expected SMSG_GMTICKET_GETTICKET, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(t.size() + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.astd_write_unencrypted_server(&mut async_std::io::Cursor::new(&mut dest)).await.unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
 }
 

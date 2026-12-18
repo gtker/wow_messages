@@ -29,6 +29,16 @@ SMSG have a header of 4 bytes.
 | 0x04 | 4 / - | [Area](area.md) | area |  |
 | 0x08 | 1 / - | [MeetingStoneStatus](meetingstonestatus.md) | status |  |
 
+### Examples
+
+#### Example 1
+
+```c
+0, 7, // size
+149, 2, // opcode (661)
+0, 0, 0, 0, // area: Area NONE (0)
+5, // status: MeetingStoneStatus NONE (5)
+```
 ## Client Version 2.4.3
 
 ### Wowm Representation

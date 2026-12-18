@@ -1,6 +1,15 @@
-#tag_all versions "1.12 2 3";
-
 smsg SMSG_STANDSTATE_UPDATE = 0x029D {
     UnitStandState state;
+} {
+    versions = "1.12 2 3";
 }
 
+test SMSG_STANDSTATE_UPDATE {
+    state = SIT;
+} [
+    0x00, 0x03, /* size */
+    0x9D, 0x02, /* opcode */
+    0x01, /* state */
+] {
+    versions = "1.12";
+}

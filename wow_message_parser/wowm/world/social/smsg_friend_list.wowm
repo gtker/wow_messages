@@ -1,12 +1,13 @@
-#tag_all versions "1.12";
-
 enum FriendStatus : u8 {
     OFFLINE = 0;
     ONLINE = 1;
     AFK = 2;
     UNKNOWN3 = 3;
     DND = 4;
+} {
+    versions = "1.12";
 }
+
 
 struct Friend {
     Guid guid;
@@ -16,10 +17,25 @@ struct Friend {
         Level32 level;
         (u32)Class class;
     }
+} {
+    versions = "1.12";
 }
 
 smsg SMSG_FRIEND_LIST = 0x0067 {
     u8 amount_of_friends;
     Friend[amount_of_friends] friends;
+} {
+    versions = "1.12";
 }
 
+test SMSG_FRIEND_LIST {
+    amount_of_friends = 0;
+    friends = [
+    ];
+} [
+    0x00, 0x03, /* size */
+    0x67, 0x00, /* opcode */
+    0x00, /* amount_of_friends */
+] {
+    versions = "1.12";
+}

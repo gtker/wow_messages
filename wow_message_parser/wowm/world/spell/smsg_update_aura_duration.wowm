@@ -1,7 +1,18 @@
-#tag_all versions "1.12 2";
-
 smsg SMSG_UPDATE_AURA_DURATION = 0x0137 {
     u8 aura_slot;
     u32 aura_duration;
+} {
+    versions = "1.12 2";
 }
 
+test SMSG_UPDATE_AURA_DURATION {
+    aura_slot = 1;
+    aura_duration = 18000;
+} [
+    0x00, 0x07, /* size */
+    0x37, 0x01, /* opcode */
+    0x01, /* aura_slot */
+    0x50, 0x46, 0x00, 0x00, /* aura_duration */
+] {
+    versions = "1.12";
+}

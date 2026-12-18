@@ -2,8 +2,7 @@ use std::io::{Read, Write};
 
 use crate::Guid;
 use crate::vanilla::{
-    CastFlags, SpellCastTargetFlags, SpellCastTargets, SpellMiss, SpellMissInfo, 
-    Vector3d,
+    CastFlags, SpellCastTargets, SpellMiss,
 };
 
 /// Auto generated from the original `wowm` in file [`wow_message_parser/wowm/world/spell/smsg_spell_go.wowm:1`](https://github.com/gtker/wow_messages/tree/main/wow_message_parser/wowm/world/spell/smsg_spell_go.wowm#L1):
@@ -122,242 +121,6 @@ impl crate::Message for SMSG_SPELL_GO {
     #[cfg(feature = "print-testcase")]
     fn message_name(&self) -> &'static str {
         "SMSG_SPELL_GO"
-    }
-
-    #[cfg(feature = "print-testcase")]
-    fn to_test_case_string(&self) -> Option<String> {
-        use std::fmt::Write;
-        use crate::traits::Message;
-
-        let mut s = String::new();
-
-        writeln!(s, "test SMSG_SPELL_GO {{").unwrap();
-        // Members
-        writeln!(s, "    cast_item = {};", self.cast_item.guid()).unwrap();
-        writeln!(s, "    caster = {};", self.caster.guid()).unwrap();
-        writeln!(s, "    spell = {};", self.spell).unwrap();
-        writeln!(s, "    flags = {};", CastFlags::new(self.flags.as_int()).as_test_case_value()).unwrap();
-        writeln!(s, "    amount_of_hits = {};", self.hits.len()).unwrap();
-        writeln!(s, "    hits = [").unwrap();
-        for v in self.hits.as_slice() {
-            write!(s, "{v:#08X}, ").unwrap();
-        }
-        writeln!(s, "    ];").unwrap();
-        writeln!(s, "    amount_of_misses = {};", self.misses.len()).unwrap();
-        writeln!(s, "    misses = [").unwrap();
-        for v in self.misses.as_slice() {
-            writeln!(s, "        {{").unwrap();
-            // Members
-            writeln!(s, "            target = {};", v.target.guid()).unwrap();
-            writeln!(s, "            miss_info = {};", v.miss_info.as_test_case_value()).unwrap();
-
-            writeln!(s, "        }},").unwrap();
-        }
-        writeln!(s, "    ];").unwrap();
-        // targets: SpellCastTargets
-        writeln!(s, "    targets = {{").unwrap();
-        // Members
-        writeln!(s, "        target_flags = {};", SpellCastTargetFlags::new(self.targets.target_flags.as_int()).as_test_case_value()).unwrap();
-        if let Some(if_statement) = &self.targets.target_flags.get_unit() {
-            writeln!(s, "        unit_target = {};", if_statement.unit_target.guid()).unwrap();
-        }
-
-        if let Some(if_statement) = &self.targets.target_flags.get_gameobject() {
-            match if_statement {
-                crate::vanilla::SpellCastTargets_SpellCastTargetFlags_Gameobject::Gameobject {
-                    gameobject,
-                } => {
-                    writeln!(s, "        gameobject = {};", gameobject.guid()).unwrap();
-                }
-                crate::vanilla::SpellCastTargets_SpellCastTargetFlags_Gameobject::ObjectUnk {
-                    object_unk,
-                } => {
-                    writeln!(s, "        object_unk = {};", object_unk.guid()).unwrap();
-                }
-            }
-        }
-
-        if let Some(if_statement) = &self.targets.target_flags.get_item() {
-            match if_statement {
-                crate::vanilla::SpellCastTargets_SpellCastTargetFlags_Item::Item {
-                    item,
-                } => {
-                    writeln!(s, "        item = {};", item.guid()).unwrap();
-                }
-                crate::vanilla::SpellCastTargets_SpellCastTargetFlags_Item::TradeItem {
-                    trade_item,
-                } => {
-                    writeln!(s, "        trade_item = {};", trade_item.guid()).unwrap();
-                }
-            }
-        }
-
-        if let Some(if_statement) = &self.targets.target_flags.get_source_location() {
-            // source: Vector3d
-            writeln!(s, "        source = {{").unwrap();
-            // Members
-            writeln!(s, "            x = {};", if if_statement.source.x.to_string().contains('.') { if_statement.source.x.to_string() } else { format!("{}.0", if_statement.source.x) }).unwrap();
-            writeln!(s, "            y = {};", if if_statement.source.y.to_string().contains('.') { if_statement.source.y.to_string() } else { format!("{}.0", if_statement.source.y) }).unwrap();
-            writeln!(s, "            z = {};", if if_statement.source.z.to_string().contains('.') { if_statement.source.z.to_string() } else { format!("{}.0", if_statement.source.z) }).unwrap();
-
-            writeln!(s, "        }};").unwrap();
-        }
-
-        if let Some(if_statement) = &self.targets.target_flags.get_dest_location() {
-            // destination: Vector3d
-            writeln!(s, "        destination = {{").unwrap();
-            // Members
-            writeln!(s, "            x = {};", if if_statement.destination.x.to_string().contains('.') { if_statement.destination.x.to_string() } else { format!("{}.0", if_statement.destination.x) }).unwrap();
-            writeln!(s, "            y = {};", if if_statement.destination.y.to_string().contains('.') { if_statement.destination.y.to_string() } else { format!("{}.0", if_statement.destination.y) }).unwrap();
-            writeln!(s, "            z = {};", if if_statement.destination.z.to_string().contains('.') { if_statement.destination.z.to_string() } else { format!("{}.0", if_statement.destination.z) }).unwrap();
-
-            writeln!(s, "        }};").unwrap();
-        }
-
-        if let Some(if_statement) = &self.targets.target_flags.get_string() {
-            writeln!(s, "        target_string = \"{}\";", if_statement.target_string).unwrap();
-        }
-
-        if let Some(if_statement) = &self.targets.target_flags.get_corpse() {
-            match if_statement {
-                crate::vanilla::SpellCastTargets_SpellCastTargetFlags_Corpse::Corpse {
-                    corpse,
-                } => {
-                    writeln!(s, "        corpse = {};", corpse.guid()).unwrap();
-                }
-                crate::vanilla::SpellCastTargets_SpellCastTargetFlags_Corpse::PvpCorpse {
-                    pvp_corpse,
-                } => {
-                    writeln!(s, "        pvp_corpse = {};", pvp_corpse.guid()).unwrap();
-                }
-            }
-        }
-
-
-        writeln!(s, "    }};").unwrap();
-        if let Some(if_statement) = &self.flags.get_ammo() {
-            writeln!(s, "    ammo_display_id = {};", if_statement.ammo_display_id).unwrap();
-            writeln!(s, "    ammo_inventory_type = {};", if_statement.ammo_inventory_type).unwrap();
-        }
-
-
-        writeln!(s, "}} [").unwrap();
-
-        let [a, b] = (u16::try_from(self.size() + 2).unwrap()).to_be_bytes();
-        writeln!(s, "    {a:#04X}, {b:#04X}, /* size */").unwrap();
-        let [a, b] = 306_u16.to_le_bytes();
-        writeln!(s, "    {a:#04X}, {b:#04X}, /* opcode */").unwrap();
-        let mut bytes: Vec<u8> = Vec::new();
-        self.write_into_vec(&mut bytes).unwrap();
-        let mut bytes = bytes.into_iter();
-
-        crate::util::write_bytes(&mut s, &mut bytes, crate::util::packed_guid_size(&self.cast_item), "cast_item", "    ");
-        crate::util::write_bytes(&mut s, &mut bytes, crate::util::packed_guid_size(&self.caster), "caster", "    ");
-        crate::util::write_bytes(&mut s, &mut bytes, 4, "spell", "    ");
-        crate::util::write_bytes(&mut s, &mut bytes, 2, "flags", "    ");
-        crate::util::write_bytes(&mut s, &mut bytes, 1, "amount_of_hits", "    ");
-        if !self.hits.is_empty() {
-            writeln!(s, "    /* hits: Guid[amount_of_hits] start */").unwrap();
-            for (i, v) in self.hits.iter().enumerate() {
-                crate::util::write_bytes(&mut s, &mut bytes, 8, &format!("hits {i}"), "    ");
-            }
-            writeln!(s, "    /* hits: Guid[amount_of_hits] end */").unwrap();
-        }
-        crate::util::write_bytes(&mut s, &mut bytes, 1, "amount_of_misses", "    ");
-        if !self.misses.is_empty() {
-            writeln!(s, "    /* misses: SpellMiss[amount_of_misses] start */").unwrap();
-            for (i, v) in self.misses.iter().enumerate() {
-                writeln!(s, "    /* misses: SpellMiss[amount_of_misses] {i} start */").unwrap();
-                crate::util::write_bytes(&mut s, &mut bytes, 8, "target", "        ");
-                crate::util::write_bytes(&mut s, &mut bytes, 1, "miss_info", "        ");
-                writeln!(s, "    /* misses: SpellMiss[amount_of_misses] {i} end */").unwrap();
-            }
-            writeln!(s, "    /* misses: SpellMiss[amount_of_misses] end */").unwrap();
-        }
-        writeln!(s, "    /* targets: SpellCastTargets start */").unwrap();
-        crate::util::write_bytes(&mut s, &mut bytes, 2, "target_flags", "        ");
-        if let Some(if_statement) = &self.targets.target_flags.get_unit() {
-            crate::util::write_bytes(&mut s, &mut bytes, crate::util::packed_guid_size(&if_statement.unit_target), "unit_target", "        ");
-        }
-
-        if let Some(if_statement) = &self.targets.target_flags.get_gameobject() {
-            match if_statement {
-                crate::vanilla::SpellCastTargets_SpellCastTargetFlags_Gameobject::Gameobject {
-                    gameobject,
-                } => {
-                    crate::util::write_bytes(&mut s, &mut bytes, crate::util::packed_guid_size(&gameobject), "gameobject", "        ");
-                }
-                crate::vanilla::SpellCastTargets_SpellCastTargetFlags_Gameobject::ObjectUnk {
-                    object_unk,
-                } => {
-                    crate::util::write_bytes(&mut s, &mut bytes, crate::util::packed_guid_size(&object_unk), "object_unk", "        ");
-                }
-            }
-        }
-
-        if let Some(if_statement) = &self.targets.target_flags.get_item() {
-            match if_statement {
-                crate::vanilla::SpellCastTargets_SpellCastTargetFlags_Item::Item {
-                    item,
-                } => {
-                    crate::util::write_bytes(&mut s, &mut bytes, crate::util::packed_guid_size(&item), "item", "        ");
-                }
-                crate::vanilla::SpellCastTargets_SpellCastTargetFlags_Item::TradeItem {
-                    trade_item,
-                } => {
-                    crate::util::write_bytes(&mut s, &mut bytes, crate::util::packed_guid_size(&trade_item), "trade_item", "        ");
-                }
-            }
-        }
-
-        if let Some(if_statement) = &self.targets.target_flags.get_source_location() {
-            writeln!(s, "    /* source: Vector3d start */").unwrap();
-            crate::util::write_bytes(&mut s, &mut bytes, 4, "x", "            ");
-            crate::util::write_bytes(&mut s, &mut bytes, 4, "y", "            ");
-            crate::util::write_bytes(&mut s, &mut bytes, 4, "z", "            ");
-            writeln!(s, "    /* source: Vector3d end */").unwrap();
-        }
-
-        if let Some(if_statement) = &self.targets.target_flags.get_dest_location() {
-            writeln!(s, "    /* destination: Vector3d start */").unwrap();
-            crate::util::write_bytes(&mut s, &mut bytes, 4, "x", "            ");
-            crate::util::write_bytes(&mut s, &mut bytes, 4, "y", "            ");
-            crate::util::write_bytes(&mut s, &mut bytes, 4, "z", "            ");
-            writeln!(s, "    /* destination: Vector3d end */").unwrap();
-        }
-
-        if let Some(if_statement) = &self.targets.target_flags.get_string() {
-            crate::util::write_bytes(&mut s, &mut bytes, if_statement.target_string.len() + 1, "target_string", "        ");
-        }
-
-        if let Some(if_statement) = &self.targets.target_flags.get_corpse() {
-            match if_statement {
-                crate::vanilla::SpellCastTargets_SpellCastTargetFlags_Corpse::Corpse {
-                    corpse,
-                } => {
-                    crate::util::write_bytes(&mut s, &mut bytes, crate::util::packed_guid_size(&corpse), "corpse", "        ");
-                }
-                crate::vanilla::SpellCastTargets_SpellCastTargetFlags_Corpse::PvpCorpse {
-                    pvp_corpse,
-                } => {
-                    crate::util::write_bytes(&mut s, &mut bytes, crate::util::packed_guid_size(&pvp_corpse), "pvp_corpse", "        ");
-                }
-            }
-        }
-
-        writeln!(s, "    /* targets: SpellCastTargets end */").unwrap();
-        if let Some(if_statement) = &self.flags.get_ammo() {
-            crate::util::write_bytes(&mut s, &mut bytes, 4, "ammo_display_id", "    ");
-            crate::util::write_bytes(&mut s, &mut bytes, 4, "ammo_inventory_type", "    ");
-        }
-
-
-
-        writeln!(s, "] {{").unwrap();
-        writeln!(s, "    versions = \"{}\";", std::env::var("WOWM_TEST_CASE_WORLD_VERSION").unwrap_or("1.12".to_string())).unwrap();
-        writeln!(s, "}}\n").unwrap();
-
-        Some(s)
     }
 
     fn size_without_header(&self) -> u32 {
@@ -688,5 +451,103 @@ impl SMSG_SPELL_GO_CastFlags {
 pub struct SMSG_SPELL_GO_CastFlags_Ammo {
     pub ammo_display_id: u32,
     pub ammo_inventory_type: u32,
+}
+
+#[cfg(test)]
+mod test {
+    #![allow(clippy::missing_const_for_fn)]
+    use super::SMSG_SPELL_GO;
+    use super::*;
+    use super::super::*;
+    use crate::vanilla::opcodes::ServerOpcodeMessage;
+    use crate::Guid;
+    use crate::vanilla::{ClientMessage, ServerMessage};
+
+    const HEADER_SIZE: usize = 2 + 2;
+    const RAW0: [u8; 28] = [ 0x00, 0x1A, 0x32, 0x01, 0x01, 0x01, 0x01, 0x01, 0x44,
+         0x03, 0x00, 0x00, 0x00, 0x01, 0x01, 0x01, 0x00, 0x00, 0x00, 0x00, 0x00,
+         0x00, 0x00, 0x00, 0x02, 0x00, 0x01, 0x01, ];
+
+    pub(crate) fn expected0() -> SMSG_SPELL_GO {
+        SMSG_SPELL_GO {
+            cast_item: Guid::new(0x1),
+            caster: Guid::new(0x1),
+            spell: 0x344,
+            flags: SMSG_SPELL_GO_CastFlags::empty()
+                .set_unknown9()
+                ,
+            hits: vec![ Guid::new(0x01), ],
+            misses: vec![ ],
+            targets: SpellCastTargets {
+                target_flags: SpellCastTargets_SpellCastTargetFlags::empty()
+                    .set_unit(SpellCastTargets_SpellCastTargetFlags_Unit {
+                        unit_target: Guid::new(0x1),
+                    })
+                    ,
+            },
+        }
+
+    }
+
+    // Generated from `wow_message_parser/wowm/world/spell/smsg_spell_go.wowm` line 91.
+    #[cfg(feature = "sync")]
+    #[cfg_attr(feature = "sync", test)]
+    fn smsg_spell_go0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::read_unencrypted(&mut std::io::Cursor::new(&RAW0)).unwrap();
+        let t = match t {
+            ServerOpcodeMessage::SMSG_SPELL_GO(t) => t,
+            opcode => panic!("incorrect opcode. Expected SMSG_SPELL_GO, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(t.size() + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.write_unencrypted_server(&mut std::io::Cursor::new(&mut dest)).unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+    // Generated from `wow_message_parser/wowm/world/spell/smsg_spell_go.wowm` line 91.
+    #[cfg(feature = "tokio")]
+    #[cfg_attr(feature = "tokio", tokio::test)]
+    async fn tokio_smsg_spell_go0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::tokio_read_unencrypted(&mut std::io::Cursor::new(&RAW0)).await.unwrap();
+        let t = match t {
+            ServerOpcodeMessage::SMSG_SPELL_GO(t) => t,
+            opcode => panic!("incorrect opcode. Expected SMSG_SPELL_GO, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(t.size() + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.tokio_write_unencrypted_server(&mut std::io::Cursor::new(&mut dest)).await.unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+    // Generated from `wow_message_parser/wowm/world/spell/smsg_spell_go.wowm` line 91.
+    #[cfg(feature = "async-std")]
+    #[cfg_attr(feature = "async-std", async_std::test)]
+    async fn astd_smsg_spell_go0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::astd_read_unencrypted(&mut async_std::io::Cursor::new(&RAW0)).await.unwrap();
+        let t = match t {
+            ServerOpcodeMessage::SMSG_SPELL_GO(t) => t,
+            opcode => panic!("incorrect opcode. Expected SMSG_SPELL_GO, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(t.size() + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.astd_write_unencrypted_server(&mut async_std::io::Cursor::new(&mut dest)).await.unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
 }
 

@@ -35,3 +35,15 @@ struct RaidInfo {
     versions = "3.3.5";
 }
 
+
+test SMSG_RAID_INSTANCE_INFO {
+    amount_of_raid_infos = 0;
+    raid_infos = [
+    ];
+} [
+    0x00, 0x06, /* size */
+    0xCC, 0x02, /* opcode */
+    0x00, 0x00, 0x00, 0x00, /* amount_of_raid_infos */
+] {
+    versions = "1.12";
+}

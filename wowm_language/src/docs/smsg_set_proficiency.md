@@ -29,6 +29,16 @@ SMSG have a header of 4 bytes.
 | 0x04 | 1 / - | [ItemClass](itemclass.md) | class |  |
 | 0x05 | 4 / Little | u32 | item_sub_class_mask |  |
 
+### Examples
+
+#### Example 1
+
+```c
+0, 7, // size
+39, 1, // opcode (295)
+2, // class: ItemClass WEAPON (2)
+128, 0, 0, 0, // item_sub_class_mask: u32
+```
 ## Client Version 2.4.3
 
 ### Wowm Representation

@@ -7,3 +7,25 @@ smsg SMSG_BINDPOINTUPDATE = 0x0155 {
     paste_versions = "1.12 2.4.3 3.3.5";
 }
 
+
+test SMSG_BINDPOINTUPDATE {
+    position = {
+        x = -8949.95;
+        y = -132.493;
+        z = 83.5312;
+    };
+    map = EASTERN_KINGDOMS;
+    area = ELWYNN_FOREST;
+} [
+    0x00, 0x16, /* size */
+    0x55, 0x01, /* opcode */
+    /* position: Vector3d start */
+        0xCD, 0xD7, 0x0B, 0xC6, /* x */
+        0x35, 0x7E, 0x04, 0xC3, /* y */
+        0xF9, 0x0F, 0xA7, 0x42, /* z */
+    /* position: Vector3d end */
+    0x00, 0x00, 0x00, 0x00, /* map */
+    0x0C, 0x00, 0x00, 0x00, /* area */
+] {
+    versions = "1.12";
+}

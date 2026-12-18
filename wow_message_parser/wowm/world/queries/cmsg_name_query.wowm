@@ -1,6 +1,15 @@
-#tag_all versions "1.12 2 3";
-
 cmsg CMSG_NAME_QUERY = 0x50 {
     Guid guid;
+} {
+    versions = "1.12 2 3";
 }
 
+test CMSG_NAME_QUERY {
+    guid = 1;
+} [
+    0x00, 0x0C, /* size */
+    0x50, 0x00, 0x00, 0x00, /* opcode */
+    0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, /* guid */
+] {
+    versions = "1.12";
+}

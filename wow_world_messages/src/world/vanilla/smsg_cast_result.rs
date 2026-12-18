@@ -4,7 +4,7 @@ use crate::vanilla::{
     Area, CastFailureReason, SimpleSpellCastResult,
 };
 
-/// Auto generated from the original `wowm` in file [`wow_message_parser/wowm/world/spell/smsg_cast_result.wowm:303`](https://github.com/gtker/wow_messages/tree/main/wow_message_parser/wowm/world/spell/smsg_cast_result.wowm#L303):
+/// Auto generated from the original `wowm` in file [`wow_message_parser/wowm/world/spell/smsg_cast_result.wowm:305`](https://github.com/gtker/wow_messages/tree/main/wow_message_parser/wowm/world/spell/smsg_cast_result.wowm#L305):
 /// ```text
 /// smsg SMSG_CAST_RESULT = 0x0130 {
 ///     Spell spell;
@@ -277,137 +277,6 @@ impl crate::Message for SMSG_CAST_RESULT {
     #[cfg(feature = "print-testcase")]
     fn message_name(&self) -> &'static str {
         "SMSG_CAST_RESULT"
-    }
-
-    #[cfg(feature = "print-testcase")]
-    fn to_test_case_string(&self) -> Option<String> {
-        use std::fmt::Write;
-        use crate::traits::Message;
-
-        let mut s = String::new();
-
-        writeln!(s, "test SMSG_CAST_RESULT {{").unwrap();
-        // Members
-        writeln!(s, "    spell = {};", self.spell).unwrap();
-        writeln!(s, "    result = {};", SimpleSpellCastResult::try_from(self.result.as_int()).unwrap().as_test_case_value()).unwrap();
-        match &self.result {
-            crate::vanilla::SMSG_CAST_RESULT_SimpleSpellCastResult::Failure {
-                reason,
-            } => {
-                writeln!(s, "    reason = {};", CastFailureReason::try_from(reason.as_int()).unwrap().as_test_case_value()).unwrap();
-                match &reason {
-                    crate::vanilla::SMSG_CAST_RESULT_CastFailureReason::EquippedItemClass {
-                        equipped_item_class,
-                        equipped_item_subclass_mask,
-                    } => {
-                        writeln!(s, "    equipped_item_class = {};", equipped_item_class).unwrap();
-                        writeln!(s, "    equipped_item_subclass_mask = {};", equipped_item_subclass_mask).unwrap();
-                    }
-                    crate::vanilla::SMSG_CAST_RESULT_CastFailureReason::EquippedItemClassMainhand {
-                        equipped_item_class,
-                        equipped_item_subclass_mask,
-                    } => {
-                        writeln!(s, "    equipped_item_class = {};", equipped_item_class).unwrap();
-                        writeln!(s, "    equipped_item_subclass_mask = {};", equipped_item_subclass_mask).unwrap();
-                    }
-                    crate::vanilla::SMSG_CAST_RESULT_CastFailureReason::EquippedItemClassOffhand {
-                        equipped_item_class,
-                        equipped_item_subclass_mask,
-                    } => {
-                        writeln!(s, "    equipped_item_class = {};", equipped_item_class).unwrap();
-                        writeln!(s, "    equipped_item_subclass_mask = {};", equipped_item_subclass_mask).unwrap();
-                    }
-                    crate::vanilla::SMSG_CAST_RESULT_CastFailureReason::NotReady {
-                        spell_on_permanent_cooldown,
-                    } => {
-                        writeln!(s, "    spell_on_permanent_cooldown = {};", if *spell_on_permanent_cooldown { "TRUE" } else { "FALSE" }).unwrap();
-                    }
-                    crate::vanilla::SMSG_CAST_RESULT_CastFailureReason::RequiresArea {
-                        area,
-                    } => {
-                        writeln!(s, "    area = {};", area.as_test_case_value()).unwrap();
-                    }
-                    crate::vanilla::SMSG_CAST_RESULT_CastFailureReason::RequiresSpellFocus {
-                        required_spell_focus,
-                    } => {
-                        writeln!(s, "    required_spell_focus = {};", required_spell_focus).unwrap();
-                    }
-                    _ => {}
-                }
-
-            }
-            _ => {}
-        }
-
-
-        writeln!(s, "}} [").unwrap();
-
-        let [a, b] = (u16::try_from(self.size() + 2).unwrap()).to_be_bytes();
-        writeln!(s, "    {a:#04X}, {b:#04X}, /* size */").unwrap();
-        let [a, b] = 304_u16.to_le_bytes();
-        writeln!(s, "    {a:#04X}, {b:#04X}, /* opcode */").unwrap();
-        let mut bytes: Vec<u8> = Vec::new();
-        self.write_into_vec(&mut bytes).unwrap();
-        let mut bytes = bytes.into_iter();
-
-        crate::util::write_bytes(&mut s, &mut bytes, 4, "spell", "    ");
-        crate::util::write_bytes(&mut s, &mut bytes, 1, "result", "    ");
-        match &self.result {
-            crate::vanilla::SMSG_CAST_RESULT_SimpleSpellCastResult::Failure {
-                reason,
-            } => {
-                crate::util::write_bytes(&mut s, &mut bytes, 1, "reason", "    ");
-                match &reason {
-                    crate::vanilla::SMSG_CAST_RESULT_CastFailureReason::EquippedItemClass {
-                        equipped_item_class,
-                        equipped_item_subclass_mask,
-                    } => {
-                        crate::util::write_bytes(&mut s, &mut bytes, 4, "equipped_item_class", "    ");
-                        crate::util::write_bytes(&mut s, &mut bytes, 4, "equipped_item_subclass_mask", "    ");
-                    }
-                    crate::vanilla::SMSG_CAST_RESULT_CastFailureReason::EquippedItemClassMainhand {
-                        equipped_item_class,
-                        equipped_item_subclass_mask,
-                    } => {
-                        crate::util::write_bytes(&mut s, &mut bytes, 4, "equipped_item_class", "    ");
-                        crate::util::write_bytes(&mut s, &mut bytes, 4, "equipped_item_subclass_mask", "    ");
-                    }
-                    crate::vanilla::SMSG_CAST_RESULT_CastFailureReason::EquippedItemClassOffhand {
-                        equipped_item_class,
-                        equipped_item_subclass_mask,
-                    } => {
-                        crate::util::write_bytes(&mut s, &mut bytes, 4, "equipped_item_class", "    ");
-                        crate::util::write_bytes(&mut s, &mut bytes, 4, "equipped_item_subclass_mask", "    ");
-                    }
-                    crate::vanilla::SMSG_CAST_RESULT_CastFailureReason::NotReady {
-                        spell_on_permanent_cooldown,
-                    } => {
-                        crate::util::write_bytes(&mut s, &mut bytes, 4, "spell_on_permanent_cooldown", "    ");
-                    }
-                    crate::vanilla::SMSG_CAST_RESULT_CastFailureReason::RequiresArea {
-                        area,
-                    } => {
-                        crate::util::write_bytes(&mut s, &mut bytes, 4, "area", "    ");
-                    }
-                    crate::vanilla::SMSG_CAST_RESULT_CastFailureReason::RequiresSpellFocus {
-                        required_spell_focus,
-                    } => {
-                        crate::util::write_bytes(&mut s, &mut bytes, 4, "required_spell_focus", "    ");
-                    }
-                    _ => {}
-                }
-
-            }
-            _ => {}
-        }
-
-
-
-        writeln!(s, "] {{").unwrap();
-        writeln!(s, "    versions = \"{}\";", std::env::var("WOWM_TEST_CASE_WORLD_VERSION").unwrap_or("1.12".to_string())).unwrap();
-        writeln!(s, "}}\n").unwrap();
-
-        Some(s)
     }
 
     fn size_without_header(&self) -> u32 {
@@ -1081,5 +950,87 @@ impl SMSG_CAST_RESULT_SimpleSpellCastResult {
             _ => 1,
         }
     }
+}
+
+#[cfg(test)]
+mod test {
+    #![allow(clippy::missing_const_for_fn)]
+    use super::SMSG_CAST_RESULT;
+    use super::*;
+    use super::super::*;
+    use crate::vanilla::opcodes::ServerOpcodeMessage;
+    use crate::vanilla::{ClientMessage, ServerMessage};
+
+    const HEADER_SIZE: usize = 2 + 2;
+    const RAW0: [u8; 9] = [ 0x00, 0x07, 0x30, 0x01, 0xB1, 0x01, 0x00, 0x00, 0x00, ];
+
+    pub(crate) fn expected0() -> SMSG_CAST_RESULT {
+        SMSG_CAST_RESULT {
+            spell: 0x1B1,
+            result: SMSG_CAST_RESULT_SimpleSpellCastResult::Success,
+        }
+
+    }
+
+    // Generated from `wow_message_parser/wowm/world/spell/smsg_cast_result.wowm` line 327.
+    #[cfg(feature = "sync")]
+    #[cfg_attr(feature = "sync", test)]
+    fn smsg_cast_result0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::read_unencrypted(&mut std::io::Cursor::new(&RAW0)).unwrap();
+        let t = match t {
+            ServerOpcodeMessage::SMSG_CAST_RESULT(t) => t,
+            opcode => panic!("incorrect opcode. Expected SMSG_CAST_RESULT, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(t.size() + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.write_unencrypted_server(&mut std::io::Cursor::new(&mut dest)).unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+    // Generated from `wow_message_parser/wowm/world/spell/smsg_cast_result.wowm` line 327.
+    #[cfg(feature = "tokio")]
+    #[cfg_attr(feature = "tokio", tokio::test)]
+    async fn tokio_smsg_cast_result0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::tokio_read_unencrypted(&mut std::io::Cursor::new(&RAW0)).await.unwrap();
+        let t = match t {
+            ServerOpcodeMessage::SMSG_CAST_RESULT(t) => t,
+            opcode => panic!("incorrect opcode. Expected SMSG_CAST_RESULT, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(t.size() + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.tokio_write_unencrypted_server(&mut std::io::Cursor::new(&mut dest)).await.unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+    // Generated from `wow_message_parser/wowm/world/spell/smsg_cast_result.wowm` line 327.
+    #[cfg(feature = "async-std")]
+    #[cfg_attr(feature = "async-std", async_std::test)]
+    async fn astd_smsg_cast_result0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::astd_read_unencrypted(&mut async_std::io::Cursor::new(&RAW0)).await.unwrap();
+        let t = match t {
+            ServerOpcodeMessage::SMSG_CAST_RESULT(t) => t,
+            opcode => panic!("incorrect opcode. Expected SMSG_CAST_RESULT, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(t.size() + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.astd_write_unencrypted_server(&mut async_std::io::Cursor::new(&mut dest)).await.unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
 }
 

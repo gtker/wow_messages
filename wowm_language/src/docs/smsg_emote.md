@@ -29,6 +29,16 @@ SMSG have a header of 4 bytes.
 | 0x04 | 4 / - | [Emote](emote.md) | emote |  |
 | 0x08 | 8 / Little | [Guid](../types/packed-guid.md) | guid |  |
 
+### Examples
+
+#### Example 1
+
+```c
+0, 14, // size
+3, 1, // opcode (259)
+7, 0, 0, 0, // emote: Emote ONESHOT_EAT (7)
+1, 0, 0, 0, 0, 0, 0, 0, // guid: Guid
+```
 ## Client Version 2.4.3
 
 ### Wowm Representation

@@ -1,4 +1,11 @@
-#tag_all versions "1 2 3";
+smsg SMSG_CANCEL_COMBAT = 0x014E {} {
+    versions = "1 2 3";
+}
 
-smsg SMSG_CANCEL_COMBAT = 0x014E {}
-
+test SMSG_CANCEL_COMBAT {
+} [
+    0x00, 0x02, /* size */
+    0x4E, 0x01, /* opcode */
+] {
+    versions = "1.12";
+}

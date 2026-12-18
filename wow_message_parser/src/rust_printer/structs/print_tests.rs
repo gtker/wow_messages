@@ -434,6 +434,20 @@ fn print_value(
             s.dec_indent();
             s.wln_no_indent(" ],");
         }
+        TestValue::GuidArray { values, size } => {
+            match size {
+                ArraySize::Fixed(_) => s.w_no_indent("["),
+                ArraySize::Variable(_) | ArraySize::Endless => s.w_no_indent("vec!["),
+            }
+            s.inc_indent();
+
+            for value in values {
+                s.w_break_at(format!(" Guid::new({value:#04X}),"));
+            }
+
+            s.dec_indent();
+            s.wln_no_indent(" ],");
+        }
         TestValue::StringArray { values, size } => {
             match size {
                 ArraySize::Fixed(_) => s.w_no_indent("["),
@@ -659,7 +673,9 @@ fn print_value(
 
                 let field_name = if f.ty() == UpdateMaskObjectType::Container
                     && f.name().starts_with("SLOT_")
-                    && f.name()[5..].parse::<u8>().is_ok_and(|slot| (1..=36).contains(&slot))
+                    && f.name()[5..]
+                        .parse::<u8>()
+                        .is_ok_and(|slot| (1..=36).contains(&slot))
                 {
                     "SLOT"
                 } else {

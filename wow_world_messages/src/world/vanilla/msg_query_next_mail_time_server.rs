@@ -40,37 +40,6 @@ impl crate::Message for MSG_QUERY_NEXT_MAIL_TIME_Server {
         "MSG_QUERY_NEXT_MAIL_TIME_Server"
     }
 
-    #[cfg(feature = "print-testcase")]
-    fn to_test_case_string(&self) -> Option<String> {
-        use std::fmt::Write;
-        use crate::traits::Message;
-
-        let mut s = String::new();
-
-        writeln!(s, "test MSG_QUERY_NEXT_MAIL_TIME_Server {{").unwrap();
-        // Members
-        writeln!(s, "    unread_mails = {};", if self.unread_mails.to_string().contains('.') { self.unread_mails.to_string() } else { format!("{}.0", self.unread_mails) }).unwrap();
-
-        writeln!(s, "}} [").unwrap();
-
-        let [a, b] = 6_u16.to_be_bytes();
-        writeln!(s, "    {a:#04X}, {b:#04X}, /* size */").unwrap();
-        let [a, b] = 644_u16.to_le_bytes();
-        writeln!(s, "    {a:#04X}, {b:#04X}, /* opcode */").unwrap();
-        let mut bytes: Vec<u8> = Vec::new();
-        self.write_into_vec(&mut bytes).unwrap();
-        let mut bytes = bytes.into_iter();
-
-        crate::util::write_bytes(&mut s, &mut bytes, 4, "unread_mails", "    ");
-
-
-        writeln!(s, "] {{").unwrap();
-        writeln!(s, "    versions = \"{}\";", std::env::var("WOWM_TEST_CASE_WORLD_VERSION").unwrap_or("1.12".to_string())).unwrap();
-        writeln!(s, "}}\n").unwrap();
-
-        Some(s)
-    }
-
     fn size_without_header(&self) -> u32 {
         4
     }
@@ -90,4 +59,85 @@ impl crate::Message for MSG_QUERY_NEXT_MAIL_TIME_Server {
 
 #[cfg(feature = "vanilla")]
 impl crate::vanilla::ServerMessage for MSG_QUERY_NEXT_MAIL_TIME_Server {}
+
+#[cfg(test)]
+mod test {
+    #![allow(clippy::missing_const_for_fn)]
+    use super::MSG_QUERY_NEXT_MAIL_TIME_Server;
+    use super::*;
+    use super::super::*;
+    use crate::vanilla::opcodes::ServerOpcodeMessage;
+    use crate::vanilla::{ClientMessage, ServerMessage};
+
+    const HEADER_SIZE: usize = 2 + 2;
+    const RAW0: [u8; 8] = [ 0x00, 0x06, 0x84, 0x02, 0x00, 0xC0, 0xA8, 0xC7, ];
+
+    pub(crate) fn expected0() -> MSG_QUERY_NEXT_MAIL_TIME_Server {
+        MSG_QUERY_NEXT_MAIL_TIME_Server {
+            unread_mails: -86400_f32,
+        }
+
+    }
+
+    // Generated from `wow_message_parser/wowm/world/queries/msg_query_next_mail_time_server.wowm` line 45.
+    #[cfg(feature = "sync")]
+    #[cfg_attr(feature = "sync", test)]
+    fn msg_query_next_mail_time_server0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::read_unencrypted(&mut std::io::Cursor::new(&RAW0)).unwrap();
+        let t = match t {
+            ServerOpcodeMessage::MSG_QUERY_NEXT_MAIL_TIME(t) => t,
+            opcode => panic!("incorrect opcode. Expected MSG_QUERY_NEXT_MAIL_TIME, got {opcode:#?}"),
+        };
+
+        assert_eq!(&t, &expected);
+        assert_eq!(4 + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.write_unencrypted_server(&mut std::io::Cursor::new(&mut dest)).unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+    // Generated from `wow_message_parser/wowm/world/queries/msg_query_next_mail_time_server.wowm` line 45.
+    #[cfg(feature = "tokio")]
+    #[cfg_attr(feature = "tokio", tokio::test)]
+    async fn tokio_msg_query_next_mail_time_server0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::tokio_read_unencrypted(&mut std::io::Cursor::new(&RAW0)).await.unwrap();
+        let t = match t {
+            ServerOpcodeMessage::MSG_QUERY_NEXT_MAIL_TIME(t) => t,
+            opcode => panic!("incorrect opcode. Expected MSG_QUERY_NEXT_MAIL_TIME, got {opcode:#?}"),
+        };
+
+        assert_eq!(&t, &expected);
+        assert_eq!(4 + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.tokio_write_unencrypted_server(&mut std::io::Cursor::new(&mut dest)).await.unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+    // Generated from `wow_message_parser/wowm/world/queries/msg_query_next_mail_time_server.wowm` line 45.
+    #[cfg(feature = "async-std")]
+    #[cfg_attr(feature = "async-std", async_std::test)]
+    async fn astd_msg_query_next_mail_time_server0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::astd_read_unencrypted(&mut async_std::io::Cursor::new(&RAW0)).await.unwrap();
+        let t = match t {
+            ServerOpcodeMessage::MSG_QUERY_NEXT_MAIL_TIME(t) => t,
+            opcode => panic!("incorrect opcode. Expected MSG_QUERY_NEXT_MAIL_TIME, got {opcode:#?}"),
+        };
+
+        assert_eq!(&t, &expected);
+        assert_eq!(4 + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.astd_write_unencrypted_server(&mut async_std::io::Cursor::new(&mut dest)).await.unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+}
 

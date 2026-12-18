@@ -141,6 +141,10 @@ pub(crate) enum TestValue {
         values: Vec<usize>,
         size: ArraySize,
     },
+    GuidArray {
+        values: Vec<usize>,
+        size: ArraySize,
+    },
     StringArray {
         values: Vec<String>,
         size: ArraySize,

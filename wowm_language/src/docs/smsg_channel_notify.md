@@ -119,6 +119,18 @@ is equal to `PLAYER_UNBANNED_NOTICE`:
 | - | 8 / Little | [Guid](../types/packed-guid.md) | target |  |
 | - | 8 / Little | [Guid](../types/packed-guid.md) | source |  |
 
+### Examples
+
+#### Example 1
+
+```c
+0, 35, // size
+153, 0, // opcode (153)
+2, // notify_type: ChatNotify YOU_JOINED_NOTICE (0x02)
+71, 101, 110, 101, 114, 97, 108, 32, 45, 32, 69, 108, 119, 121, 110, 110, 32, 70, 111, 114, 101, 115, 116, 0, // channel_name: CString
+24, 0, 0, 0, // channel_flags: ChannelFlags  NOT_LFG| GENERAL (24)
+0, 0, 0, 0, // channel_id: u32
+```
 ## Client Version 2.4.3, Client Version 3
 
 ### Wowm Representation

@@ -59,3 +59,68 @@ smsg SMSG_MONSTER_MOVE = 0x00DD {
     versions = "3.3.5";
 }
 
+
+test SMSG_MONSTER_MOVE {
+    guid = 17379391150934276486;
+    spline_point = {
+        x = -8966.57;
+        y = -203.24;
+        z = 75.48557;
+    };
+    spline_id = 1;
+    move_type = NORMAL;
+    spline_flags = NONE;
+    duration = 13489;
+    splines = [
+        {
+            x = -8948.21;
+            y = -215.65;
+            z = 79.16019;
+        },
+        {
+            x = 11.75;
+            y = -8.0;
+            z = 2.0;
+        },
+        {
+            x = 5.0;
+            y = -3.5;
+            z = 0.75;
+        },
+        {
+            x = 3.5;
+            y = -2.25;
+            z = 0.25;
+        },
+        {
+            x = 1.75;
+            y = -1.25;
+            z = 0.0;
+        },
+    ];
+} [
+    0x00, 0x43, /* size */
+    0xDD, 0x00, /* opcode */
+    0xDF, 0x86, 0x39, 0x01, 0xFC, 0x2B, 0x30, 0xF1, /* guid */
+    /* spline_point: Vector3d start */
+        0x48, 0x1A, 0x0C, 0xC6, /* x */
+        0x71, 0x3D, 0x4B, 0xC3, /* y */
+        0x9D, 0xF8, 0x96, 0x42, /* z */
+    /* spline_point: Vector3d end */
+    0x01, 0x00, 0x00, 0x00, /* spline_id */
+    0x00, /* move_type */
+    0x00, 0x00, 0x00, 0x00, /* spline_flags */
+    0xB1, 0x34, 0x00, 0x00, /* duration */
+    0x05, 0x00, 0x00, 0x00, /* splines_length */
+    /* splines: MonsterMoveSplines start */
+    0xD7, 0xD0, 0x0B, 0xC6, /* splines_x */
+    0x66, 0xA6, 0x57, 0xC3, /* splines_y */
+    0x04, 0x52, 0x9E, 0x42, /* splines_z */
+    0x2F, 0x00, 0x3F, 0x02, /* splines_packed */
+    0x14, 0x90, 0xFF, 0x00, /* splines_packed */
+    0x0E, 0xB8, 0x7F, 0x00, /* splines_packed */
+    0x07, 0xD8, 0x3F, 0x00, /* splines_packed */
+    /* splines: MonsterMoveSplines end */
+] {
+    versions = "1.12";
+}

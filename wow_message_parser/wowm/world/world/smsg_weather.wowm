@@ -74,3 +74,19 @@ smsg SMSG_WEATHER = 0x02F4 {
 } {
     versions = "3.3.5";
 }
+
+test SMSG_WEATHER {
+    weather_type = FINE;
+    grade = 0.0;
+    sound_id = 0;
+    change = SMOOTH;
+} [
+    0x00, 0x0F, /* size */
+    0xF4, 0x02, /* opcode */
+    0x00, 0x00, 0x00, 0x00, /* weather_type */
+    0x00, 0x00, 0x00, 0x00, /* grade */
+    0x00, 0x00, 0x00, 0x00, /* sound_id */
+    0x00, /* change */
+] {
+    versions = "1.12";
+}

@@ -4,3 +4,15 @@ smsg SMSG_EMOTE = 0x0103 {
 } {
     paste_versions = "1.12 2.4.3 3.3.5";
 }
+
+test SMSG_EMOTE {
+    emote = ONESHOT_EAT;
+    guid = 1;
+} [
+    0x00, 0x0E, /* size */
+    0x03, 0x01, /* opcode */
+    0x07, 0x00, 0x00, 0x00, /* emote */
+    0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, /* guid */
+] {
+    versions = "1.12";
+}

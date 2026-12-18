@@ -1,6 +1,15 @@
-#tag_all versions "1 2 3";
-
 smsg SMSG_UPDATE_INSTANCE_OWNERSHIP = 0x032B {
     Bool32 player_is_saved_to_a_raid;
+} {
+    versions = "1 2 3";
 }
 
+test SMSG_UPDATE_INSTANCE_OWNERSHIP {
+    player_is_saved_to_a_raid = FALSE;
+} [
+    0x00, 0x06, /* size */
+    0x2B, 0x03, /* opcode */
+    0x00, 0x00, 0x00, 0x00, /* player_is_saved_to_a_raid */
+] {
+    versions = "1.12";
+}

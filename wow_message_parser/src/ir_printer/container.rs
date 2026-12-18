@@ -823,6 +823,10 @@ impl IrTestValue {
                 values: values.clone(),
                 size: IrArraySize::from_array_size(size.clone()),
             },
+            TestValue::GuidArray { values, size } => Self::Array {
+                values: values.iter().map(|a| a.to_string()).collect(),
+                size: IrArraySize::from_array_size(size.clone()),
+            },
         }
     }
 }

@@ -1,12 +1,8 @@
 use std::io::{Read, Write};
 
-use crate::Guid;
-use crate::shared::level_vanilla_tbc_wrath::Level;
-use crate::vanilla::{
-    Area, Class, Friend, FriendStatus,
-};
+use crate::vanilla::Friend;
 
-/// Auto generated from the original `wowm` in file [`wow_message_parser/wowm/world/social/smsg_friend_list.wowm:21`](https://github.com/gtker/wow_messages/tree/main/wow_message_parser/wowm/world/social/smsg_friend_list.wowm#L21):
+/// Auto generated from the original `wowm` in file [`wow_message_parser/wowm/world/social/smsg_friend_list.wowm:24`](https://github.com/gtker/wow_messages/tree/main/wow_message_parser/wowm/world/social/smsg_friend_list.wowm#L24):
 /// ```text
 /// smsg SMSG_FRIEND_LIST = 0x0067 {
 ///     u8 amount_of_friends;
@@ -52,137 +48,6 @@ impl crate::Message for SMSG_FRIEND_LIST {
         "SMSG_FRIEND_LIST"
     }
 
-    #[cfg(feature = "print-testcase")]
-    fn to_test_case_string(&self) -> Option<String> {
-        use std::fmt::Write;
-        use crate::traits::Message;
-
-        let mut s = String::new();
-
-        writeln!(s, "test SMSG_FRIEND_LIST {{").unwrap();
-        // Members
-        writeln!(s, "    amount_of_friends = {};", self.friends.len()).unwrap();
-        writeln!(s, "    friends = [").unwrap();
-        for v in self.friends.as_slice() {
-            writeln!(s, "        {{").unwrap();
-            // Members
-            writeln!(s, "            guid = {};", v.guid.guid()).unwrap();
-            writeln!(s, "            status = {};", FriendStatus::try_from(v.status.as_int()).unwrap().as_test_case_value()).unwrap();
-            match &v.status {
-                crate::vanilla::Friend_FriendStatus::Online {
-                    area,
-                    class,
-                    level,
-                } => {
-                    writeln!(s, "            area = {};", area.as_test_case_value()).unwrap();
-                    writeln!(s, "            level = {};", level.as_int()).unwrap();
-                    writeln!(s, "            class = {};", class.as_test_case_value()).unwrap();
-                }
-                crate::vanilla::Friend_FriendStatus::Afk {
-                    area,
-                    class,
-                    level,
-                } => {
-                    writeln!(s, "            area = {};", area.as_test_case_value()).unwrap();
-                    writeln!(s, "            level = {};", level.as_int()).unwrap();
-                    writeln!(s, "            class = {};", class.as_test_case_value()).unwrap();
-                }
-                crate::vanilla::Friend_FriendStatus::Unknown3 {
-                    area,
-                    class,
-                    level,
-                } => {
-                    writeln!(s, "            area = {};", area.as_test_case_value()).unwrap();
-                    writeln!(s, "            level = {};", level.as_int()).unwrap();
-                    writeln!(s, "            class = {};", class.as_test_case_value()).unwrap();
-                }
-                crate::vanilla::Friend_FriendStatus::Dnd {
-                    area,
-                    class,
-                    level,
-                } => {
-                    writeln!(s, "            area = {};", area.as_test_case_value()).unwrap();
-                    writeln!(s, "            level = {};", level.as_int()).unwrap();
-                    writeln!(s, "            class = {};", class.as_test_case_value()).unwrap();
-                }
-                _ => {}
-            }
-
-
-            writeln!(s, "        }},").unwrap();
-        }
-        writeln!(s, "    ];").unwrap();
-
-        writeln!(s, "}} [").unwrap();
-
-        let [a, b] = (u16::try_from(self.size() + 2).unwrap()).to_be_bytes();
-        writeln!(s, "    {a:#04X}, {b:#04X}, /* size */").unwrap();
-        let [a, b] = 103_u16.to_le_bytes();
-        writeln!(s, "    {a:#04X}, {b:#04X}, /* opcode */").unwrap();
-        let mut bytes: Vec<u8> = Vec::new();
-        self.write_into_vec(&mut bytes).unwrap();
-        let mut bytes = bytes.into_iter();
-
-        crate::util::write_bytes(&mut s, &mut bytes, 1, "amount_of_friends", "    ");
-        if !self.friends.is_empty() {
-            writeln!(s, "    /* friends: Friend[amount_of_friends] start */").unwrap();
-            for (i, v) in self.friends.iter().enumerate() {
-                writeln!(s, "    /* friends: Friend[amount_of_friends] {i} start */").unwrap();
-                crate::util::write_bytes(&mut s, &mut bytes, 8, "guid", "        ");
-                crate::util::write_bytes(&mut s, &mut bytes, 1, "status", "        ");
-                match &v.status {
-                    crate::vanilla::Friend_FriendStatus::Online {
-                        area,
-                        class,
-                        level,
-                    } => {
-                        crate::util::write_bytes(&mut s, &mut bytes, 4, "area", "        ");
-                        crate::util::write_bytes(&mut s, &mut bytes, 4, "level", "        ");
-                        crate::util::write_bytes(&mut s, &mut bytes, 4, "class", "        ");
-                    }
-                    crate::vanilla::Friend_FriendStatus::Afk {
-                        area,
-                        class,
-                        level,
-                    } => {
-                        crate::util::write_bytes(&mut s, &mut bytes, 4, "area", "        ");
-                        crate::util::write_bytes(&mut s, &mut bytes, 4, "level", "        ");
-                        crate::util::write_bytes(&mut s, &mut bytes, 4, "class", "        ");
-                    }
-                    crate::vanilla::Friend_FriendStatus::Unknown3 {
-                        area,
-                        class,
-                        level,
-                    } => {
-                        crate::util::write_bytes(&mut s, &mut bytes, 4, "area", "        ");
-                        crate::util::write_bytes(&mut s, &mut bytes, 4, "level", "        ");
-                        crate::util::write_bytes(&mut s, &mut bytes, 4, "class", "        ");
-                    }
-                    crate::vanilla::Friend_FriendStatus::Dnd {
-                        area,
-                        class,
-                        level,
-                    } => {
-                        crate::util::write_bytes(&mut s, &mut bytes, 4, "area", "        ");
-                        crate::util::write_bytes(&mut s, &mut bytes, 4, "level", "        ");
-                        crate::util::write_bytes(&mut s, &mut bytes, 4, "class", "        ");
-                    }
-                    _ => {}
-                }
-
-                writeln!(s, "    /* friends: Friend[amount_of_friends] {i} end */").unwrap();
-            }
-            writeln!(s, "    /* friends: Friend[amount_of_friends] end */").unwrap();
-        }
-
-
-        writeln!(s, "] {{").unwrap();
-        writeln!(s, "    versions = \"{}\";", std::env::var("WOWM_TEST_CASE_WORLD_VERSION").unwrap_or("1.12".to_string())).unwrap();
-        writeln!(s, "}}\n").unwrap();
-
-        Some(s)
-    }
-
     fn size_without_header(&self) -> u32 {
         self.size() as u32
     }
@@ -213,5 +78,87 @@ impl SMSG_FRIEND_LIST {
         1 // amount_of_friends: u8
         + self.friends.iter().fold(0, |acc, x| acc + x.size()) // friends: Friend[amount_of_friends]
     }
+}
+
+#[cfg(test)]
+mod test {
+    #![allow(clippy::missing_const_for_fn)]
+    use super::SMSG_FRIEND_LIST;
+    use super::*;
+    use super::super::*;
+    use crate::vanilla::opcodes::ServerOpcodeMessage;
+    use crate::Guid;
+    use crate::vanilla::{ClientMessage, ServerMessage};
+
+    const HEADER_SIZE: usize = 2 + 2;
+    const RAW0: [u8; 5] = [ 0x00, 0x03, 0x67, 0x00, 0x00, ];
+
+    pub(crate) fn expected0() -> SMSG_FRIEND_LIST {
+        SMSG_FRIEND_LIST {
+            friends: vec![ ],
+        }
+
+    }
+
+    // Generated from `wow_message_parser/wowm/world/social/smsg_friend_list.wowm` line 31.
+    #[cfg(feature = "sync")]
+    #[cfg_attr(feature = "sync", test)]
+    fn smsg_friend_list0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::read_unencrypted(&mut std::io::Cursor::new(&RAW0)).unwrap();
+        let t = match t {
+            ServerOpcodeMessage::SMSG_FRIEND_LIST(t) => t,
+            opcode => panic!("incorrect opcode. Expected SMSG_FRIEND_LIST, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(t.size() + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.write_unencrypted_server(&mut std::io::Cursor::new(&mut dest)).unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+    // Generated from `wow_message_parser/wowm/world/social/smsg_friend_list.wowm` line 31.
+    #[cfg(feature = "tokio")]
+    #[cfg_attr(feature = "tokio", tokio::test)]
+    async fn tokio_smsg_friend_list0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::tokio_read_unencrypted(&mut std::io::Cursor::new(&RAW0)).await.unwrap();
+        let t = match t {
+            ServerOpcodeMessage::SMSG_FRIEND_LIST(t) => t,
+            opcode => panic!("incorrect opcode. Expected SMSG_FRIEND_LIST, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(t.size() + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.tokio_write_unencrypted_server(&mut std::io::Cursor::new(&mut dest)).await.unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+    // Generated from `wow_message_parser/wowm/world/social/smsg_friend_list.wowm` line 31.
+    #[cfg(feature = "async-std")]
+    #[cfg_attr(feature = "async-std", async_std::test)]
+    async fn astd_smsg_friend_list0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::astd_read_unencrypted(&mut async_std::io::Cursor::new(&RAW0)).await.unwrap();
+        let t = match t {
+            ServerOpcodeMessage::SMSG_FRIEND_LIST(t) => t,
+            opcode => panic!("incorrect opcode. Expected SMSG_FRIEND_LIST, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(t.size() + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.astd_write_unencrypted_server(&mut async_std::io::Cursor::new(&mut dest)).await.unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
 }
 

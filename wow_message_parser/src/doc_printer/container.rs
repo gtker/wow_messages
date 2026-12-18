@@ -123,6 +123,26 @@ fn print_container_example_array(
     }
 }
 
+fn print_container_example_integer_definition(
+    s: &mut Writer,
+    d: &StructMemberDefinition,
+    bytes: &mut Iter<u8>,
+    values: &mut HashMap<String, i128>,
+    t: &IntegerType,
+) -> i128 {
+    let bytes = bytes.take(t.size() as usize).cloned().collect::<Vec<u8>>();
+
+    let value = bytes.clone();
+    let value = get_integer_value(t, value.as_slice());
+    values.insert(d.name().to_string(), value);
+
+    for b in bytes {
+        s.w(format!("{b}, "));
+    }
+
+    value
+}
+
 fn print_container_example_definition(
     s: &mut Writer,
     d: &StructMemberDefinition,
@@ -140,15 +160,7 @@ fn print_container_example_definition(
 
     match d.ty() {
         Type::Integer(t) => {
-            let bytes = bytes.take(t.size() as usize).cloned().collect::<Vec<u8>>();
-
-            let value = bytes.clone();
-            let value = get_integer_value(t, value.as_slice());
-            values.insert(d.name().to_string(), value);
-
-            for b in bytes {
-                s.w(format!("{b}, "));
-            }
+            print_container_example_integer_definition(s, d, bytes, values, t);
         }
         Type::PackedGuid => {
             let mask = bytes.next().unwrap();
@@ -266,7 +278,21 @@ fn print_container_example_definition(
             s.w(format!("{b}, "));
         }
         Type::MonsterMoveSplines => {
-            unimplemented!("monster move spline doc printer")
+            let amount_of_splines =
+                print_container_example_integer_definition(s, d, bytes, values, &IntegerType::U32);
+            s.wln_no_indent(" // amount_of_splines");
+
+            print_container_example_integer_definition(s, d, bytes, values, &IntegerType::U32);
+            s.wln_no_indent(" // Last member x");
+            print_container_example_integer_definition(s, d, bytes, values, &IntegerType::U32);
+            s.wln_no_indent(" // Last member y");
+            print_container_example_integer_definition(s, d, bytes, values, &IntegerType::U32);
+            s.wln_no_indent(" // Last member z");
+
+            for _ in 0..(amount_of_splines - 1) {
+                print_container_example_integer_definition(s, d, bytes, values, &IntegerType::U32);
+                s.wln_no_indent(" // Packed offset");
+            }
         }
         Type::AchievementDoneArray | Type::AchievementInProgressArray => {
             unimplemented!("-1 delimited achievement arrays")
@@ -371,8 +397,18 @@ fn print_container_example_member(
                             }
                         }
                     }
-                    Equation::NotEquals { .. } => {
-                        unimplemented!("examples for not equals")
+                    Equation::NotEquals { value } => {
+                        let eq_value = definer_ty
+                            .fields()
+                            .iter()
+                            .find(|a| value == a.name())
+                            .unwrap()
+                            .value()
+                            .int();
+
+                        if eq_value != enum_value {
+                            set = true;
+                        }
                     }
                 }
                 set

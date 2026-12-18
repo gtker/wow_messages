@@ -86,3 +86,183 @@ smsg SMSG_ADDON_INFO = 0x2EF {
     paste_versions = "2.4.3 3.3.5";
 }
 
+
+test SMSG_ADDON_INFO {
+    addons = [
+        {
+            addon_type = BLIZZARD;
+            info_block = AVAILABLE;
+            key_version = ZERO;
+            update_available_flag = 0;
+            url_info = UNAVAILABLE;
+        },
+        {
+            addon_type = BLIZZARD;
+            info_block = AVAILABLE;
+            key_version = ZERO;
+            update_available_flag = 0;
+            url_info = UNAVAILABLE;
+        },
+        {
+            addon_type = BLIZZARD;
+            info_block = AVAILABLE;
+            key_version = ZERO;
+            update_available_flag = 0;
+            url_info = UNAVAILABLE;
+        },
+        {
+            addon_type = BLIZZARD;
+            info_block = AVAILABLE;
+            key_version = ZERO;
+            update_available_flag = 0;
+            url_info = UNAVAILABLE;
+        },
+        {
+            addon_type = BLIZZARD;
+            info_block = AVAILABLE;
+            key_version = ZERO;
+            update_available_flag = 0;
+            url_info = UNAVAILABLE;
+        },
+        {
+            addon_type = BLIZZARD;
+            info_block = AVAILABLE;
+            key_version = ZERO;
+            update_available_flag = 0;
+            url_info = UNAVAILABLE;
+        },
+        {
+            addon_type = BLIZZARD;
+            info_block = AVAILABLE;
+            key_version = ZERO;
+            update_available_flag = 0;
+            url_info = UNAVAILABLE;
+        },
+        {
+            addon_type = BLIZZARD;
+            info_block = AVAILABLE;
+            key_version = ZERO;
+            update_available_flag = 0;
+            url_info = UNAVAILABLE;
+        },
+        {
+            addon_type = BLIZZARD;
+            info_block = AVAILABLE;
+            key_version = ZERO;
+            update_available_flag = 0;
+            url_info = UNAVAILABLE;
+        },
+        {
+            addon_type = BLIZZARD;
+            info_block = AVAILABLE;
+            key_version = ZERO;
+            update_available_flag = 0;
+            url_info = UNAVAILABLE;
+        },
+        {
+            addon_type = BLIZZARD;
+            info_block = AVAILABLE;
+            key_version = ZERO;
+            update_available_flag = 0;
+            url_info = UNAVAILABLE;
+        },
+        {
+            addon_type = BLIZZARD;
+            info_block = AVAILABLE;
+            key_version = ZERO;
+            update_available_flag = 0;
+            url_info = UNAVAILABLE;
+        },
+    ];
+} [
+    0x00, 0x62, /* size */
+    0xEF, 0x02, /* opcode */
+    /* addons: Addon[-] start */
+    /* addons: Addon[-] 0 start */
+        0x02, /* addon_type */
+        0x01, /* info_block */
+        0x00, /* key_version */
+        0x00, 0x00, 0x00, 0x00, /* update_available_flag */
+        0x00, /* url_info */
+    /* addons: Addon[-] 0 end */
+    /* addons: Addon[-] 1 start */
+        0x02, /* addon_type */
+        0x01, /* info_block */
+        0x00, /* key_version */
+        0x00, 0x00, 0x00, 0x00, /* update_available_flag */
+        0x00, /* url_info */
+    /* addons: Addon[-] 1 end */
+    /* addons: Addon[-] 2 start */
+        0x02, /* addon_type */
+        0x01, /* info_block */
+        0x00, /* key_version */
+        0x00, 0x00, 0x00, 0x00, /* update_available_flag */
+        0x00, /* url_info */
+    /* addons: Addon[-] 2 end */
+    /* addons: Addon[-] 3 start */
+        0x02, /* addon_type */
+        0x01, /* info_block */
+        0x00, /* key_version */
+        0x00, 0x00, 0x00, 0x00, /* update_available_flag */
+        0x00, /* url_info */
+    /* addons: Addon[-] 3 end */
+    /* addons: Addon[-] 4 start */
+        0x02, /* addon_type */
+        0x01, /* info_block */
+        0x00, /* key_version */
+        0x00, 0x00, 0x00, 0x00, /* update_available_flag */
+        0x00, /* url_info */
+    /* addons: Addon[-] 4 end */
+    /* addons: Addon[-] 5 start */
+        0x02, /* addon_type */
+        0x01, /* info_block */
+        0x00, /* key_version */
+        0x00, 0x00, 0x00, 0x00, /* update_available_flag */
+        0x00, /* url_info */
+    /* addons: Addon[-] 5 end */
+    /* addons: Addon[-] 6 start */
+        0x02, /* addon_type */
+        0x01, /* info_block */
+        0x00, /* key_version */
+        0x00, 0x00, 0x00, 0x00, /* update_available_flag */
+        0x00, /* url_info */
+    /* addons: Addon[-] 6 end */
+    /* addons: Addon[-] 7 start */
+        0x02, /* addon_type */
+        0x01, /* info_block */
+        0x00, /* key_version */
+        0x00, 0x00, 0x00, 0x00, /* update_available_flag */
+        0x00, /* url_info */
+    /* addons: Addon[-] 7 end */
+    /* addons: Addon[-] 8 start */
+        0x02, /* addon_type */
+        0x01, /* info_block */
+        0x00, /* key_version */
+        0x00, 0x00, 0x00, 0x00, /* update_available_flag */
+        0x00, /* url_info */
+    /* addons: Addon[-] 8 end */
+    /* addons: Addon[-] 9 start */
+        0x02, /* addon_type */
+        0x01, /* info_block */
+        0x00, /* key_version */
+        0x00, 0x00, 0x00, 0x00, /* update_available_flag */
+        0x00, /* url_info */
+    /* addons: Addon[-] 9 end */
+    /* addons: Addon[-] 10 start */
+        0x02, /* addon_type */
+        0x01, /* info_block */
+        0x00, /* key_version */
+        0x00, 0x00, 0x00, 0x00, /* update_available_flag */
+        0x00, /* url_info */
+    /* addons: Addon[-] 10 end */
+    /* addons: Addon[-] 11 start */
+        0x02, /* addon_type */
+        0x01, /* info_block */
+        0x00, /* key_version */
+        0x00, 0x00, 0x00, 0x00, /* update_available_flag */
+        0x00, /* url_info */
+    /* addons: Addon[-] 11 end */
+    /* addons: Addon[-] end */
+] {
+    versions = "1.12";
+}

@@ -42,3 +42,13 @@ smsg SMSG_GMTICKET_GETTICKET = 0x0212 {
     versions = "3";
 }
 
+
+test SMSG_GMTICKET_GETTICKET {
+    status = DEFAULT;
+} [
+    0x00, 0x06, /* size */
+    0x12, 0x02, /* opcode */
+    0x0A, 0x00, 0x00, 0x00, /* status */
+] {
+    versions = "1.12";
+}

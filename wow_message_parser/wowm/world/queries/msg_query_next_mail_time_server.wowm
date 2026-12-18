@@ -41,3 +41,13 @@ smsg MSG_QUERY_NEXT_MAIL_TIME_Server = 0x0284 {
 } {
     versions = "2.4.3 3";
 }
+
+test MSG_QUERY_NEXT_MAIL_TIME_Server {
+    unread_mails = -86400.0;
+} [
+    0x00, 0x06, /* size */
+    0x84, 0x02, /* opcode */
+    0x00, 0xC0, 0xA8, 0xC7, /* unread_mails */
+] {
+    versions = "1.12";
+}

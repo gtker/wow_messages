@@ -1,4 +1,11 @@
-#tag_all versions "1 2 3";
+smsg SMSG_ATTACKSWING_NOTINRANGE = 0x0145 {} {
+    versions = "1 2 3";
+}
 
-smsg SMSG_ATTACKSWING_NOTINRANGE = 0x0145 {}
-
+test SMSG_ATTACKSWING_NOTINRANGE {
+} [
+    0x00, 0x02, /* size */
+    0x45, 0x01, /* opcode */
+] {
+    versions = "1.12";
+}

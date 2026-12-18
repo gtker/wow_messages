@@ -48,6 +48,15 @@ If status is equal to `HAS_TEXT`:
 | - | 1 / - | [GmTicketEscalationStatus](gmticketescalationstatus.md) | escalation_status |  |
 | - | 1 / - | Bool | read_by_gm |  |
 
+### Examples
+
+#### Example 1
+
+```c
+0, 6, // size
+18, 2, // opcode (530)
+10, 0, 0, 0, // status: GmTicketStatus DEFAULT (0x0A)
+```
 ## Client Version 2.4.3
 
 ### Wowm Representation

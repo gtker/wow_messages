@@ -73,6 +73,31 @@ If move_type is not equal to `STOP`:
 | - | 4 / Little | u32 | duration |  |
 | - | - / - | [MonsterMoveSpline](../types/monster-move-spline.md) | splines |  |
 
+### Examples
+
+#### Example 1
+
+```c
+0, 67, // size
+221, 0, // opcode (221)
+223, 134, 57, 1, 252, 43, 48, 241, // guid: PackedGuid
+72, 26, 12, 198, // Vector3d.x: f32
+113, 61, 75, 195, // Vector3d.y: f32
+157, 248, 150, 66, // Vector3d.z: f32
+1, 0, 0, 0, // spline_id: u32
+0, // move_type: MonsterMoveType NORMAL (0)
+0, 0, 0, 0, // spline_flags: SplineFlag  NONE (0)
+177, 52, 0, 0, // duration: u32
+5, 0, 0, 0,  // amount_of_splines
+215, 208, 11, 198,  // Last member x
+102, 166, 87, 195,  // Last member y
+4, 82, 158, 66,  // Last member z
+47, 0, 63, 2,  // Packed offset
+20, 144, 255, 0,  // Packed offset
+14, 184, 127, 0,  // Packed offset
+7, 216, 63, 0,  // Packed offset
+// splines: MonsterMoveSplines
+```
 ## Client Version 3.3.5
 
 ### Wowm Representation

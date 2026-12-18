@@ -48,6 +48,20 @@ If flags contains `AMMO`:
 | - | 4 / Little | u32 | ammo_display_id |  |
 | - | 4 / Little | u32 | ammo_inventory_type |  |
 
+### Examples
+
+#### Example 1
+
+```c
+0, 19, // size
+49, 1, // opcode (305)
+129, 13, 64, // cast_item: PackedGuid
+1, 1, // caster: PackedGuid
+177, 1, 0, 0, // spell: Spell
+2, 0, // flags: CastFlags  UNKNOWN2 (2)
+0, 0, 0, 0, // timer: u32
+0, 0, // SpellCastTargets.target_flags: SpellCastTargetFlags  SELF (0)
+```
 ## Client Version 2.4.3
 
 ### Wowm Representation

@@ -27,6 +27,75 @@ SMSG have a header of 4 bytes.
 | ------ | ----------------- | ---- | ---- | ------- |
 | 0x04 | ? / - | [Addon](addon.md)[-] | addons |  |
 
+### Examples
+
+#### Example 1
+
+```c
+0, 98, // size
+239, 2, // opcode (751)
+2, // [0].Addon.addon_type: AddonType BLIZZARD (2)
+1, // [0].Addon.info_block: InfoBlock AVAILABLE (1)
+0, // [0].Addon.key_version: KeyVersion ZERO (0)
+0, 0, 0, 0, // [0].Addon.update_available_flag: u32
+0, // [0].Addon.url_info: UrlInfo UNAVAILABLE (0)
+2, // [1].Addon.addon_type: AddonType BLIZZARD (2)
+1, // [1].Addon.info_block: InfoBlock AVAILABLE (1)
+0, // [1].Addon.key_version: KeyVersion ZERO (0)
+0, 0, 0, 0, // [1].Addon.update_available_flag: u32
+0, // [1].Addon.url_info: UrlInfo UNAVAILABLE (0)
+2, // [2].Addon.addon_type: AddonType BLIZZARD (2)
+1, // [2].Addon.info_block: InfoBlock AVAILABLE (1)
+0, // [2].Addon.key_version: KeyVersion ZERO (0)
+0, 0, 0, 0, // [2].Addon.update_available_flag: u32
+0, // [2].Addon.url_info: UrlInfo UNAVAILABLE (0)
+2, // [3].Addon.addon_type: AddonType BLIZZARD (2)
+1, // [3].Addon.info_block: InfoBlock AVAILABLE (1)
+0, // [3].Addon.key_version: KeyVersion ZERO (0)
+0, 0, 0, 0, // [3].Addon.update_available_flag: u32
+0, // [3].Addon.url_info: UrlInfo UNAVAILABLE (0)
+2, // [4].Addon.addon_type: AddonType BLIZZARD (2)
+1, // [4].Addon.info_block: InfoBlock AVAILABLE (1)
+0, // [4].Addon.key_version: KeyVersion ZERO (0)
+0, 0, 0, 0, // [4].Addon.update_available_flag: u32
+0, // [4].Addon.url_info: UrlInfo UNAVAILABLE (0)
+2, // [5].Addon.addon_type: AddonType BLIZZARD (2)
+1, // [5].Addon.info_block: InfoBlock AVAILABLE (1)
+0, // [5].Addon.key_version: KeyVersion ZERO (0)
+0, 0, 0, 0, // [5].Addon.update_available_flag: u32
+0, // [5].Addon.url_info: UrlInfo UNAVAILABLE (0)
+2, // [6].Addon.addon_type: AddonType BLIZZARD (2)
+1, // [6].Addon.info_block: InfoBlock AVAILABLE (1)
+0, // [6].Addon.key_version: KeyVersion ZERO (0)
+0, 0, 0, 0, // [6].Addon.update_available_flag: u32
+0, // [6].Addon.url_info: UrlInfo UNAVAILABLE (0)
+2, // [7].Addon.addon_type: AddonType BLIZZARD (2)
+1, // [7].Addon.info_block: InfoBlock AVAILABLE (1)
+0, // [7].Addon.key_version: KeyVersion ZERO (0)
+0, 0, 0, 0, // [7].Addon.update_available_flag: u32
+0, // [7].Addon.url_info: UrlInfo UNAVAILABLE (0)
+2, // [8].Addon.addon_type: AddonType BLIZZARD (2)
+1, // [8].Addon.info_block: InfoBlock AVAILABLE (1)
+0, // [8].Addon.key_version: KeyVersion ZERO (0)
+0, 0, 0, 0, // [8].Addon.update_available_flag: u32
+0, // [8].Addon.url_info: UrlInfo UNAVAILABLE (0)
+2, // [9].Addon.addon_type: AddonType BLIZZARD (2)
+1, // [9].Addon.info_block: InfoBlock AVAILABLE (1)
+0, // [9].Addon.key_version: KeyVersion ZERO (0)
+0, 0, 0, 0, // [9].Addon.update_available_flag: u32
+0, // [9].Addon.url_info: UrlInfo UNAVAILABLE (0)
+2, // [10].Addon.addon_type: AddonType BLIZZARD (2)
+1, // [10].Addon.info_block: InfoBlock AVAILABLE (1)
+0, // [10].Addon.key_version: KeyVersion ZERO (0)
+0, 0, 0, 0, // [10].Addon.update_available_flag: u32
+0, // [10].Addon.url_info: UrlInfo UNAVAILABLE (0)
+2, // [11].Addon.addon_type: AddonType BLIZZARD (2)
+1, // [11].Addon.info_block: InfoBlock AVAILABLE (1)
+0, // [11].Addon.key_version: KeyVersion ZERO (0)
+0, 0, 0, 0, // [11].Addon.update_available_flag: u32
+0, // [11].Addon.url_info: UrlInfo UNAVAILABLE (0)
+// addons: Addon[-]
+```
 ## Client Version 2.4.3
 
 Banned addons are not properly implemented in the wowm. Sending any number other than 0 means that the packet is incomplete and thus invalid

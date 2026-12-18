@@ -1,8 +1,6 @@
 use std::io::{Read, Write};
 
-use crate::vanilla::{
-    Addon, AddonType, InfoBlock, KeyVersion, UrlInfo,
-};
+use crate::vanilla::Addon;
 
 /// Auto generated from the original `wowm` in file [`wow_message_parser/wowm/world/login_logout/smsg_addon_info.wowm:58`](https://github.com/gtker/wow_messages/tree/main/wow_message_parser/wowm/world/login_logout/smsg_addon_info.wowm#L58):
 /// ```text
@@ -51,231 +49,6 @@ impl crate::Message for SMSG_ADDON_INFO {
         "SMSG_ADDON_INFO"
     }
 
-    #[cfg(feature = "print-testcase")]
-    fn to_test_case_string(&self) -> Option<String> {
-        use std::fmt::Write;
-        use crate::traits::Message;
-
-        let mut s = String::new();
-
-        writeln!(s, "test SMSG_ADDON_INFO {{").unwrap();
-        // Members
-        writeln!(s, "    addons = [").unwrap();
-        for v in self.addons.as_slice() {
-            writeln!(s, "        {{").unwrap();
-            // Members
-            writeln!(s, "            addon_type = {};", v.addon_type.as_test_case_value()).unwrap();
-            writeln!(s, "            info_block = {};", InfoBlock::try_from(v.info_block.as_int()).unwrap().as_test_case_value()).unwrap();
-            match &v.info_block {
-                crate::vanilla::Addon_InfoBlock::Available {
-                    key_version,
-                    update_available_flag,
-                } => {
-                    writeln!(s, "            key_version = {};", KeyVersion::try_from(key_version.as_int()).unwrap().as_test_case_value()).unwrap();
-                    match &key_version {
-                        crate::vanilla::Addon_KeyVersion::One {
-                            public_key,
-                        } => {
-                            writeln!(s, "            public_key = [").unwrap();
-                            for v in public_key.as_slice() {
-                                write!(s, "{v:#04X}, ").unwrap();
-                            }
-                            writeln!(s, "            ];").unwrap();
-                        }
-                        crate::vanilla::Addon_KeyVersion::Two {
-                            public_key,
-                        } => {
-                            writeln!(s, "            public_key = [").unwrap();
-                            for v in public_key.as_slice() {
-                                write!(s, "{v:#04X}, ").unwrap();
-                            }
-                            writeln!(s, "            ];").unwrap();
-                        }
-                        crate::vanilla::Addon_KeyVersion::Three {
-                            public_key,
-                        } => {
-                            writeln!(s, "            public_key = [").unwrap();
-                            for v in public_key.as_slice() {
-                                write!(s, "{v:#04X}, ").unwrap();
-                            }
-                            writeln!(s, "            ];").unwrap();
-                        }
-                        crate::vanilla::Addon_KeyVersion::Four {
-                            public_key,
-                        } => {
-                            writeln!(s, "            public_key = [").unwrap();
-                            for v in public_key.as_slice() {
-                                write!(s, "{v:#04X}, ").unwrap();
-                            }
-                            writeln!(s, "            ];").unwrap();
-                        }
-                        crate::vanilla::Addon_KeyVersion::Five {
-                            public_key,
-                        } => {
-                            writeln!(s, "            public_key = [").unwrap();
-                            for v in public_key.as_slice() {
-                                write!(s, "{v:#04X}, ").unwrap();
-                            }
-                            writeln!(s, "            ];").unwrap();
-                        }
-                        crate::vanilla::Addon_KeyVersion::Six {
-                            public_key,
-                        } => {
-                            writeln!(s, "            public_key = [").unwrap();
-                            for v in public_key.as_slice() {
-                                write!(s, "{v:#04X}, ").unwrap();
-                            }
-                            writeln!(s, "            ];").unwrap();
-                        }
-                        crate::vanilla::Addon_KeyVersion::Seven {
-                            public_key,
-                        } => {
-                            writeln!(s, "            public_key = [").unwrap();
-                            for v in public_key.as_slice() {
-                                write!(s, "{v:#04X}, ").unwrap();
-                            }
-                            writeln!(s, "            ];").unwrap();
-                        }
-                        crate::vanilla::Addon_KeyVersion::Eight {
-                            public_key,
-                        } => {
-                            writeln!(s, "            public_key = [").unwrap();
-                            for v in public_key.as_slice() {
-                                write!(s, "{v:#04X}, ").unwrap();
-                            }
-                            writeln!(s, "            ];").unwrap();
-                        }
-                        crate::vanilla::Addon_KeyVersion::Nine {
-                            public_key,
-                        } => {
-                            writeln!(s, "            public_key = [").unwrap();
-                            for v in public_key.as_slice() {
-                                write!(s, "{v:#04X}, ").unwrap();
-                            }
-                            writeln!(s, "            ];").unwrap();
-                        }
-                        _ => {}
-                    }
-
-                    writeln!(s, "            update_available_flag = {};", update_available_flag).unwrap();
-                }
-                _ => {}
-            }
-
-            writeln!(s, "            url_info = {};", UrlInfo::try_from(v.url_info.as_int()).unwrap().as_test_case_value()).unwrap();
-            match &v.url_info {
-                crate::vanilla::Addon_UrlInfo::Available {
-                    url,
-                } => {
-                    writeln!(s, "            url = \"{}\";", url).unwrap();
-                }
-                _ => {}
-            }
-
-
-            writeln!(s, "        }},").unwrap();
-        }
-        writeln!(s, "    ];").unwrap();
-
-        writeln!(s, "}} [").unwrap();
-
-        let [a, b] = (u16::try_from(self.size() + 2).unwrap()).to_be_bytes();
-        writeln!(s, "    {a:#04X}, {b:#04X}, /* size */").unwrap();
-        let [a, b] = 751_u16.to_le_bytes();
-        writeln!(s, "    {a:#04X}, {b:#04X}, /* opcode */").unwrap();
-        let mut bytes: Vec<u8> = Vec::new();
-        self.write_into_vec(&mut bytes).unwrap();
-        let mut bytes = bytes.into_iter();
-
-        if !self.addons.is_empty() {
-            writeln!(s, "    /* addons: Addon[-] start */").unwrap();
-            for (i, v) in self.addons.iter().enumerate() {
-                writeln!(s, "    /* addons: Addon[-] {i} start */").unwrap();
-                crate::util::write_bytes(&mut s, &mut bytes, 1, "addon_type", "        ");
-                crate::util::write_bytes(&mut s, &mut bytes, 1, "info_block", "        ");
-                match &v.info_block {
-                    crate::vanilla::Addon_InfoBlock::Available {
-                        key_version,
-                        update_available_flag,
-                    } => {
-                        crate::util::write_bytes(&mut s, &mut bytes, 1, "key_version", "        ");
-                        match &key_version {
-                            crate::vanilla::Addon_KeyVersion::One {
-                                public_key,
-                            } => {
-                                crate::util::write_bytes(&mut s, &mut bytes, public_key.len(), "public_key", "        ");
-                            }
-                            crate::vanilla::Addon_KeyVersion::Two {
-                                public_key,
-                            } => {
-                                crate::util::write_bytes(&mut s, &mut bytes, public_key.len(), "public_key", "        ");
-                            }
-                            crate::vanilla::Addon_KeyVersion::Three {
-                                public_key,
-                            } => {
-                                crate::util::write_bytes(&mut s, &mut bytes, public_key.len(), "public_key", "        ");
-                            }
-                            crate::vanilla::Addon_KeyVersion::Four {
-                                public_key,
-                            } => {
-                                crate::util::write_bytes(&mut s, &mut bytes, public_key.len(), "public_key", "        ");
-                            }
-                            crate::vanilla::Addon_KeyVersion::Five {
-                                public_key,
-                            } => {
-                                crate::util::write_bytes(&mut s, &mut bytes, public_key.len(), "public_key", "        ");
-                            }
-                            crate::vanilla::Addon_KeyVersion::Six {
-                                public_key,
-                            } => {
-                                crate::util::write_bytes(&mut s, &mut bytes, public_key.len(), "public_key", "        ");
-                            }
-                            crate::vanilla::Addon_KeyVersion::Seven {
-                                public_key,
-                            } => {
-                                crate::util::write_bytes(&mut s, &mut bytes, public_key.len(), "public_key", "        ");
-                            }
-                            crate::vanilla::Addon_KeyVersion::Eight {
-                                public_key,
-                            } => {
-                                crate::util::write_bytes(&mut s, &mut bytes, public_key.len(), "public_key", "        ");
-                            }
-                            crate::vanilla::Addon_KeyVersion::Nine {
-                                public_key,
-                            } => {
-                                crate::util::write_bytes(&mut s, &mut bytes, public_key.len(), "public_key", "        ");
-                            }
-                            _ => {}
-                        }
-
-                        crate::util::write_bytes(&mut s, &mut bytes, 4, "update_available_flag", "        ");
-                    }
-                    _ => {}
-                }
-
-                crate::util::write_bytes(&mut s, &mut bytes, 1, "url_info", "        ");
-                match &v.url_info {
-                    crate::vanilla::Addon_UrlInfo::Available {
-                        url,
-                    } => {
-                        crate::util::write_bytes(&mut s, &mut bytes, url.len() + 1, "url", "        ");
-                    }
-                    _ => {}
-                }
-
-                writeln!(s, "    /* addons: Addon[-] {i} end */").unwrap();
-            }
-            writeln!(s, "    /* addons: Addon[-] end */").unwrap();
-        }
-
-
-        writeln!(s, "] {{").unwrap();
-        writeln!(s, "    versions = \"{}\";", std::env::var("WOWM_TEST_CASE_WORLD_VERSION").unwrap_or("1.12".to_string())).unwrap();
-        writeln!(s, "}}\n").unwrap();
-
-        Some(s)
-    }
-
     fn size_without_header(&self) -> u32 {
         self.size() as u32
     }
@@ -302,5 +75,191 @@ impl SMSG_ADDON_INFO {
     pub(crate) fn size(&self) -> usize {
         self.addons.iter().fold(0, |acc, x| acc + x.size()) // addons: Addon[-]
     }
+}
+
+#[cfg(test)]
+mod test {
+    #![allow(clippy::missing_const_for_fn)]
+    use super::SMSG_ADDON_INFO;
+    use super::*;
+    use super::super::*;
+    use crate::vanilla::opcodes::ServerOpcodeMessage;
+    use crate::vanilla::{ClientMessage, ServerMessage};
+
+    const HEADER_SIZE: usize = 2 + 2;
+    const RAW0: [u8; 100] = [ 0x00, 0x62, 0xEF, 0x02, 0x02, 0x01, 0x00, 0x00, 0x00,
+         0x00, 0x00, 0x00, 0x02, 0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x02,
+         0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x02, 0x01, 0x00, 0x00, 0x00,
+         0x00, 0x00, 0x00, 0x02, 0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x02,
+         0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x02, 0x01, 0x00, 0x00, 0x00,
+         0x00, 0x00, 0x00, 0x02, 0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x02,
+         0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x02, 0x01, 0x00, 0x00, 0x00,
+         0x00, 0x00, 0x00, 0x02, 0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x02,
+         0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, ];
+
+    pub(crate) fn expected0() -> SMSG_ADDON_INFO {
+        SMSG_ADDON_INFO {
+            addons: vec![
+                Addon {
+                    addon_type: AddonType::Blizzard,
+                    info_block: Addon_InfoBlock::Available {
+                        key_version: Addon_KeyVersion::Zero,
+                        update_available_flag: 0x0,
+                    },
+                    url_info: Addon_UrlInfo::Unavailable,
+                },
+                Addon {
+                    addon_type: AddonType::Blizzard,
+                    info_block: Addon_InfoBlock::Available {
+                        key_version: Addon_KeyVersion::Zero,
+                        update_available_flag: 0x0,
+                    },
+                    url_info: Addon_UrlInfo::Unavailable,
+                },
+                Addon {
+                    addon_type: AddonType::Blizzard,
+                    info_block: Addon_InfoBlock::Available {
+                        key_version: Addon_KeyVersion::Zero,
+                        update_available_flag: 0x0,
+                    },
+                    url_info: Addon_UrlInfo::Unavailable,
+                },
+                Addon {
+                    addon_type: AddonType::Blizzard,
+                    info_block: Addon_InfoBlock::Available {
+                        key_version: Addon_KeyVersion::Zero,
+                        update_available_flag: 0x0,
+                    },
+                    url_info: Addon_UrlInfo::Unavailable,
+                },
+                Addon {
+                    addon_type: AddonType::Blizzard,
+                    info_block: Addon_InfoBlock::Available {
+                        key_version: Addon_KeyVersion::Zero,
+                        update_available_flag: 0x0,
+                    },
+                    url_info: Addon_UrlInfo::Unavailable,
+                },
+                Addon {
+                    addon_type: AddonType::Blizzard,
+                    info_block: Addon_InfoBlock::Available {
+                        key_version: Addon_KeyVersion::Zero,
+                        update_available_flag: 0x0,
+                    },
+                    url_info: Addon_UrlInfo::Unavailable,
+                },
+                Addon {
+                    addon_type: AddonType::Blizzard,
+                    info_block: Addon_InfoBlock::Available {
+                        key_version: Addon_KeyVersion::Zero,
+                        update_available_flag: 0x0,
+                    },
+                    url_info: Addon_UrlInfo::Unavailable,
+                },
+                Addon {
+                    addon_type: AddonType::Blizzard,
+                    info_block: Addon_InfoBlock::Available {
+                        key_version: Addon_KeyVersion::Zero,
+                        update_available_flag: 0x0,
+                    },
+                    url_info: Addon_UrlInfo::Unavailable,
+                },
+                Addon {
+                    addon_type: AddonType::Blizzard,
+                    info_block: Addon_InfoBlock::Available {
+                        key_version: Addon_KeyVersion::Zero,
+                        update_available_flag: 0x0,
+                    },
+                    url_info: Addon_UrlInfo::Unavailable,
+                },
+                Addon {
+                    addon_type: AddonType::Blizzard,
+                    info_block: Addon_InfoBlock::Available {
+                        key_version: Addon_KeyVersion::Zero,
+                        update_available_flag: 0x0,
+                    },
+                    url_info: Addon_UrlInfo::Unavailable,
+                },
+                Addon {
+                    addon_type: AddonType::Blizzard,
+                    info_block: Addon_InfoBlock::Available {
+                        key_version: Addon_KeyVersion::Zero,
+                        update_available_flag: 0x0,
+                    },
+                    url_info: Addon_UrlInfo::Unavailable,
+                },
+                Addon {
+                    addon_type: AddonType::Blizzard,
+                    info_block: Addon_InfoBlock::Available {
+                        key_version: Addon_KeyVersion::Zero,
+                        update_available_flag: 0x0,
+                    },
+                    url_info: Addon_UrlInfo::Unavailable,
+                },
+            ],
+        }
+
+    }
+
+    // Generated from `wow_message_parser/wowm/world/login_logout/smsg_addon_info.wowm` line 90.
+    #[cfg(feature = "sync")]
+    #[cfg_attr(feature = "sync", test)]
+    fn smsg_addon_info0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::read_unencrypted(&mut std::io::Cursor::new(&RAW0)).unwrap();
+        let t = match t {
+            ServerOpcodeMessage::SMSG_ADDON_INFO(t) => t,
+            opcode => panic!("incorrect opcode. Expected SMSG_ADDON_INFO, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(t.size() + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.write_unencrypted_server(&mut std::io::Cursor::new(&mut dest)).unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+    // Generated from `wow_message_parser/wowm/world/login_logout/smsg_addon_info.wowm` line 90.
+    #[cfg(feature = "tokio")]
+    #[cfg_attr(feature = "tokio", tokio::test)]
+    async fn tokio_smsg_addon_info0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::tokio_read_unencrypted(&mut std::io::Cursor::new(&RAW0)).await.unwrap();
+        let t = match t {
+            ServerOpcodeMessage::SMSG_ADDON_INFO(t) => t,
+            opcode => panic!("incorrect opcode. Expected SMSG_ADDON_INFO, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(t.size() + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.tokio_write_unencrypted_server(&mut std::io::Cursor::new(&mut dest)).await.unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+    // Generated from `wow_message_parser/wowm/world/login_logout/smsg_addon_info.wowm` line 90.
+    #[cfg(feature = "async-std")]
+    #[cfg_attr(feature = "async-std", async_std::test)]
+    async fn astd_smsg_addon_info0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::astd_read_unencrypted(&mut async_std::io::Cursor::new(&RAW0)).await.unwrap();
+        let t = match t {
+            ServerOpcodeMessage::SMSG_ADDON_INFO(t) => t,
+            opcode => panic!("incorrect opcode. Expected SMSG_ADDON_INFO, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(t.size() + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.astd_write_unencrypted_server(&mut async_std::io::Cursor::new(&mut dest)).await.unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
 }
 

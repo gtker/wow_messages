@@ -1,7 +1,18 @@
-#tag_all versions "1 2 3";
-
 smsg SMSG_PARTYKILLLOG = 0x01F5 {
     Guid player_with_killing_blow;
     Guid victim;
+} {
+    versions = "1 2 3";
 }
 
+test SMSG_PARTYKILLLOG {
+    player_with_killing_blow = 1;
+    victim = 17379390974119196747;
+} [
+    0x00, 0x12, /* size */
+    0xF5, 0x01, /* opcode */
+    0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, /* player_with_killing_blow */
+    0x4B, 0x38, 0x01, 0xD1, 0x02, 0x00, 0x30, 0xF1, /* victim */
+] {
+    versions = "1.12";
+}

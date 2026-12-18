@@ -1,8 +1,19 @@
-#tag_all versions "1 2 3";
-
 smsg SMSG_PLAY_SPELL_VISUAL = 0x01F3 {
     Guid guid;
     /// mangoszero/mangosone: index from SpellVisualKit.dbc. Set to 0xB3 when buying spells.
     u32 spell_art_kit;
+} {
+    versions = "1 2 3";
 }
 
+test SMSG_PLAY_SPELL_VISUAL {
+    guid = 1;
+    spell_art_kit = 406;
+} [
+    0x00, 0x0E, /* size */
+    0xF3, 0x01, /* opcode */
+    0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, /* guid */
+    0x96, 0x01, 0x00, 0x00, /* spell_art_kit */
+] {
+    versions = "1.12";
+}
