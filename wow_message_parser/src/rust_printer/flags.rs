@@ -34,6 +34,7 @@ fn common_impls(s: &mut Writer, e: &Definer, o: &Objects) {
         s.bodyn(format!("impl {name}", name = e.name()), |s| {
             s.wln("#[allow(clippy::missing_const_for_fn)]");
             s.funcn_pub("as_test_case_value(&self)", "String", |s| {
+                s.wln("use std::fmt::Write;");
                 s.wln("let mut s = String::new();");
                 s.wln("let mut first = true;");
 
@@ -44,12 +45,14 @@ fn common_impls(s: &mut Writer, e: &Definer, o: &Objects) {
                         "if self.is_empty()".to_string()
                     };
                     s.body(conditional, |s| {
-                        s.wln("use std::fmt::Write;");
                         s.body("if !first", |s| s.wln("write!(s, \" | \").unwrap();"));
                         s.wln(format!("write!(s, \"{}\").unwrap();", field.name()));
                         s.wln("first = false;");
                     });
                 }
+                s.body("if first", |s| {
+                    s.wln("write!(s, \"NONE\").unwrap();");
+                });
 
                 s.wln("s");
             });

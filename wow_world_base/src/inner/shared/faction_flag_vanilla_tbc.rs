@@ -21,10 +21,10 @@ pub struct FactionFlag {
 impl FactionFlag {
     #[allow(clippy::missing_const_for_fn)]
     pub fn as_test_case_value(&self) -> String {
+        use std::fmt::Write;
         let mut s = String::new();
         let mut first = true;
         if self.is_visible() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -32,7 +32,6 @@ impl FactionFlag {
             first = false;
         }
         if self.is_at_war() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -40,7 +39,6 @@ impl FactionFlag {
             first = false;
         }
         if self.is_hidden() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -48,7 +46,6 @@ impl FactionFlag {
             first = false;
         }
         if self.is_invisible_forced() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -56,7 +53,6 @@ impl FactionFlag {
             first = false;
         }
         if self.is_peace_forced() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -64,7 +60,6 @@ impl FactionFlag {
             first = false;
         }
         if self.is_inactive() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -72,12 +67,14 @@ impl FactionFlag {
             first = false;
         }
         if self.is_rival() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
             write!(s, "RIVAL").unwrap();
             first = false;
+        }
+        if first {
+            write!(s, "NONE").unwrap();
         }
         s
     }

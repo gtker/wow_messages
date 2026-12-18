@@ -46,10 +46,10 @@ pub struct ItemFlag2 {
 impl ItemFlag2 {
     #[allow(clippy::missing_const_for_fn)]
     pub fn as_test_case_value(&self) -> String {
+        use std::fmt::Write;
         let mut s = String::new();
         let mut first = true;
         if self.is_faction_horde() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -57,7 +57,6 @@ impl ItemFlag2 {
             first = false;
         }
         if self.is_faction_alliance() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -65,7 +64,6 @@ impl ItemFlag2 {
             first = false;
         }
         if self.is_dont_ignore_buy_price() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -73,7 +71,6 @@ impl ItemFlag2 {
             first = false;
         }
         if self.is_classify_as_caster() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -81,7 +78,6 @@ impl ItemFlag2 {
             first = false;
         }
         if self.is_classify_as_physical() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -89,7 +85,6 @@ impl ItemFlag2 {
             first = false;
         }
         if self.is_everyone_can_roll_need() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -97,7 +92,6 @@ impl ItemFlag2 {
             first = false;
         }
         if self.is_no_trade_bind_on_acquire() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -105,7 +99,6 @@ impl ItemFlag2 {
             first = false;
         }
         if self.is_can_trade_bind_on_acquire() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -113,7 +106,6 @@ impl ItemFlag2 {
             first = false;
         }
         if self.is_can_only_roll_greed() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -121,7 +113,6 @@ impl ItemFlag2 {
             first = false;
         }
         if self.is_caster_weapon() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -129,7 +120,6 @@ impl ItemFlag2 {
             first = false;
         }
         if self.is_delete_on_login() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -137,7 +127,6 @@ impl ItemFlag2 {
             first = false;
         }
         if self.is_internal_item() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -145,7 +134,6 @@ impl ItemFlag2 {
             first = false;
         }
         if self.is_no_vendor_value() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -153,7 +141,6 @@ impl ItemFlag2 {
             first = false;
         }
         if self.is_show_before_discovered() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -161,7 +148,6 @@ impl ItemFlag2 {
             first = false;
         }
         if self.is_override_gold_cost() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -169,7 +155,6 @@ impl ItemFlag2 {
             first = false;
         }
         if self.is_ignore_default_rated_bg_restrictions() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -177,7 +162,6 @@ impl ItemFlag2 {
             first = false;
         }
         if self.is_not_usable_in_rated_bg() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -185,7 +169,6 @@ impl ItemFlag2 {
             first = false;
         }
         if self.is_bnet_account_trade_ok() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -193,7 +176,6 @@ impl ItemFlag2 {
             first = false;
         }
         if self.is_confirm_before_use() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -201,7 +183,6 @@ impl ItemFlag2 {
             first = false;
         }
         if self.is_reevaluate_bonding_on_transform() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -209,7 +190,6 @@ impl ItemFlag2 {
             first = false;
         }
         if self.is_no_transform_on_charge_depletion() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -217,7 +197,6 @@ impl ItemFlag2 {
             first = false;
         }
         if self.is_no_alter_item_visual() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -225,7 +204,6 @@ impl ItemFlag2 {
             first = false;
         }
         if self.is_no_source_for_item_visual() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -233,7 +211,6 @@ impl ItemFlag2 {
             first = false;
         }
         if self.is_ignore_quality_for_item_visual_source() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -241,7 +218,6 @@ impl ItemFlag2 {
             first = false;
         }
         if self.is_no_durability() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -249,7 +225,6 @@ impl ItemFlag2 {
             first = false;
         }
         if self.is_role_tank() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -257,7 +232,6 @@ impl ItemFlag2 {
             first = false;
         }
         if self.is_role_healer() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -265,7 +239,6 @@ impl ItemFlag2 {
             first = false;
         }
         if self.is_role_damage() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -273,7 +246,6 @@ impl ItemFlag2 {
             first = false;
         }
         if self.is_can_drop_in_challenge_mode() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -281,7 +253,6 @@ impl ItemFlag2 {
             first = false;
         }
         if self.is_never_stack_in_loot_ui() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -289,7 +260,6 @@ impl ItemFlag2 {
             first = false;
         }
         if self.is_disenchant_to_loot_table() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -297,12 +267,14 @@ impl ItemFlag2 {
             first = false;
         }
         if self.is_used_in_a_tradeskill() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
             write!(s, "USED_IN_A_TRADESKILL").unwrap();
             first = false;
+        }
+        if first {
+            write!(s, "NONE").unwrap();
         }
         s
     }

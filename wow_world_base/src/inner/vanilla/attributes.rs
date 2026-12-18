@@ -49,10 +49,10 @@ pub struct Attributes {
 impl Attributes {
     #[allow(clippy::missing_const_for_fn)]
     pub fn as_test_case_value(&self) -> String {
+        use std::fmt::Write;
         let mut s = String::new();
         let mut first = true;
         if self.is_empty() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -60,7 +60,6 @@ impl Attributes {
             first = false;
         }
         if self.is_proc_failure_burns_charge() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -68,7 +67,6 @@ impl Attributes {
             first = false;
         }
         if self.is_uses_ranged_slot() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -76,7 +74,6 @@ impl Attributes {
             first = false;
         }
         if self.is_on_next_swing_no_damage() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -84,7 +81,6 @@ impl Attributes {
             first = false;
         }
         if self.is_need_exotic_ammo() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -92,7 +88,6 @@ impl Attributes {
             first = false;
         }
         if self.is_is_ability() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -100,7 +95,6 @@ impl Attributes {
             first = false;
         }
         if self.is_is_tradeskill() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -108,7 +102,6 @@ impl Attributes {
             first = false;
         }
         if self.is_passive() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -116,7 +109,6 @@ impl Attributes {
             first = false;
         }
         if self.is_do_not_display() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -124,7 +116,6 @@ impl Attributes {
             first = false;
         }
         if self.is_do_not_log() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -132,7 +123,6 @@ impl Attributes {
             first = false;
         }
         if self.is_held_item_only() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -140,7 +130,6 @@ impl Attributes {
             first = false;
         }
         if self.is_on_next_swing() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -148,7 +137,6 @@ impl Attributes {
             first = false;
         }
         if self.is_wearer_casts_proc_trigger() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -156,7 +144,6 @@ impl Attributes {
             first = false;
         }
         if self.is_daytime_only() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -164,7 +151,6 @@ impl Attributes {
             first = false;
         }
         if self.is_night_only() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -172,7 +158,6 @@ impl Attributes {
             first = false;
         }
         if self.is_only_indoors() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -180,7 +165,6 @@ impl Attributes {
             first = false;
         }
         if self.is_only_outdoors() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -188,7 +172,6 @@ impl Attributes {
             first = false;
         }
         if self.is_not_shapeshift() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -196,7 +179,6 @@ impl Attributes {
             first = false;
         }
         if self.is_only_stealthed() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -204,7 +186,6 @@ impl Attributes {
             first = false;
         }
         if self.is_do_not_sheath() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -212,7 +193,6 @@ impl Attributes {
             first = false;
         }
         if self.is_scales_with_creature_level() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -220,7 +200,6 @@ impl Attributes {
             first = false;
         }
         if self.is_cancels_auto_attack_combat() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -228,7 +207,6 @@ impl Attributes {
             first = false;
         }
         if self.is_no_active_defense() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -236,7 +214,6 @@ impl Attributes {
             first = false;
         }
         if self.is_track_target_in_cast_player_only() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -244,7 +221,6 @@ impl Attributes {
             first = false;
         }
         if self.is_allow_cast_while_dead() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -252,7 +228,6 @@ impl Attributes {
             first = false;
         }
         if self.is_allow_while_mounted() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -260,7 +235,6 @@ impl Attributes {
             first = false;
         }
         if self.is_cooldown_on_event() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -268,7 +242,6 @@ impl Attributes {
             first = false;
         }
         if self.is_aura_is_debuff() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -276,7 +249,6 @@ impl Attributes {
             first = false;
         }
         if self.is_allow_while_sitting() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -284,7 +256,6 @@ impl Attributes {
             first = false;
         }
         if self.is_not_in_combat_only_peaceful() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -292,7 +263,6 @@ impl Attributes {
             first = false;
         }
         if self.is_no_immunities() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -300,7 +270,6 @@ impl Attributes {
             first = false;
         }
         if self.is_heartbeat_resist() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -308,12 +277,14 @@ impl Attributes {
             first = false;
         }
         if self.is_no_aura_cancel() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
             write!(s, "NO_AURA_CANCEL").unwrap();
             first = false;
+        }
+        if first {
+            write!(s, "NONE").unwrap();
         }
         s
     }

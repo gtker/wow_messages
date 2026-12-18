@@ -29,10 +29,10 @@ pub struct AttributesEx4 {
 impl AttributesEx4 {
     #[allow(clippy::missing_const_for_fn)]
     pub fn as_test_case_value(&self) -> String {
+        use std::fmt::Write;
         let mut s = String::new();
         let mut first = true;
         if self.is_empty() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -40,7 +40,6 @@ impl AttributesEx4 {
             first = false;
         }
         if self.is_no_cast_log() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -48,7 +47,6 @@ impl AttributesEx4 {
             first = false;
         }
         if self.is_class_trigger_only_on_target() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -56,7 +54,6 @@ impl AttributesEx4 {
             first = false;
         }
         if self.is_aura_expires_offline() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -64,7 +61,6 @@ impl AttributesEx4 {
             first = false;
         }
         if self.is_no_helpful_threat() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -72,7 +68,6 @@ impl AttributesEx4 {
             first = false;
         }
         if self.is_no_harmful_threat() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -80,7 +75,6 @@ impl AttributesEx4 {
             first = false;
         }
         if self.is_allow_client_targeting() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -88,7 +82,6 @@ impl AttributesEx4 {
             first = false;
         }
         if self.is_cannot_be_stolen() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -96,7 +89,6 @@ impl AttributesEx4 {
             first = false;
         }
         if self.is_allow_cast_while_casting() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -104,7 +96,6 @@ impl AttributesEx4 {
             first = false;
         }
         if self.is_ignore_damage_taken_modifiers() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -112,7 +103,6 @@ impl AttributesEx4 {
             first = false;
         }
         if self.is_combat_feedback_when_usable() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -120,7 +110,6 @@ impl AttributesEx4 {
             first = false;
         }
         if self.is_weapon_speed_cost_scaling() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -128,12 +117,14 @@ impl AttributesEx4 {
             first = false;
         }
         if self.is_no_partial_immunity() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
             write!(s, "NO_PARTIAL_IMMUNITY").unwrap();
             first = false;
+        }
+        if first {
+            write!(s, "NONE").unwrap();
         }
         s
     }

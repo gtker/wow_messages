@@ -19,10 +19,10 @@ pub struct RelationType {
 impl RelationType {
     #[allow(clippy::missing_const_for_fn)]
     pub fn as_test_case_value(&self) -> String {
+        use std::fmt::Write;
         let mut s = String::new();
         let mut first = true;
         if self.is_empty() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -30,7 +30,6 @@ impl RelationType {
             first = false;
         }
         if self.is_friend() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -38,7 +37,6 @@ impl RelationType {
             first = false;
         }
         if self.is_ignored() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -46,7 +44,6 @@ impl RelationType {
             first = false;
         }
         if self.is_muted() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -54,12 +51,14 @@ impl RelationType {
             first = false;
         }
         if self.is_recruitafriend() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
             write!(s, "RECRUITAFRIEND").unwrap();
             first = false;
+        }
+        if first {
+            write!(s, "NONE").unwrap();
         }
         s
     }

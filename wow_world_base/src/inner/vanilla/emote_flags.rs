@@ -23,10 +23,10 @@ pub struct EmoteFlags {
 impl EmoteFlags {
     #[allow(clippy::missing_const_for_fn)]
     pub fn as_test_case_value(&self) -> String {
+        use std::fmt::Write;
         let mut s = String::new();
         let mut first = true;
         if self.is_talk() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -34,7 +34,6 @@ impl EmoteFlags {
             first = false;
         }
         if self.is_question() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -42,7 +41,6 @@ impl EmoteFlags {
             first = false;
         }
         if self.is_exclamation() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -50,7 +48,6 @@ impl EmoteFlags {
             first = false;
         }
         if self.is_shout() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -58,12 +55,14 @@ impl EmoteFlags {
             first = false;
         }
         if self.is_laugh() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
             write!(s, "LAUGH").unwrap();
             first = false;
+        }
+        if first {
+            write!(s, "NONE").unwrap();
         }
         s
     }

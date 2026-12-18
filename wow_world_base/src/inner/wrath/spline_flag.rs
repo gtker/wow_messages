@@ -39,10 +39,10 @@ pub struct SplineFlag {
 impl SplineFlag {
     #[allow(clippy::missing_const_for_fn)]
     pub fn as_test_case_value(&self) -> String {
+        use std::fmt::Write;
         let mut s = String::new();
         let mut first = true;
         if self.is_empty() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -50,7 +50,6 @@ impl SplineFlag {
             first = false;
         }
         if self.is_done() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -58,7 +57,6 @@ impl SplineFlag {
             first = false;
         }
         if self.is_falling() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -66,7 +64,6 @@ impl SplineFlag {
             first = false;
         }
         if self.is_no_spline() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -74,7 +71,6 @@ impl SplineFlag {
             first = false;
         }
         if self.is_parabolic() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -82,7 +78,6 @@ impl SplineFlag {
             first = false;
         }
         if self.is_walk_mode() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -90,7 +85,6 @@ impl SplineFlag {
             first = false;
         }
         if self.is_flying() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -98,7 +92,6 @@ impl SplineFlag {
             first = false;
         }
         if self.is_orientation_fixed() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -106,7 +99,6 @@ impl SplineFlag {
             first = false;
         }
         if self.is_final_point() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -114,7 +106,6 @@ impl SplineFlag {
             first = false;
         }
         if self.is_final_target() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -122,7 +113,6 @@ impl SplineFlag {
             first = false;
         }
         if self.is_final_angle() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -130,7 +120,6 @@ impl SplineFlag {
             first = false;
         }
         if self.is_catmullrom() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -138,7 +127,6 @@ impl SplineFlag {
             first = false;
         }
         if self.is_cyclic() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -146,7 +134,6 @@ impl SplineFlag {
             first = false;
         }
         if self.is_enter_cycle() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -154,7 +141,6 @@ impl SplineFlag {
             first = false;
         }
         if self.is_animation() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -162,7 +148,6 @@ impl SplineFlag {
             first = false;
         }
         if self.is_frozen() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -170,7 +155,6 @@ impl SplineFlag {
             first = false;
         }
         if self.is_transport_enter() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -178,7 +162,6 @@ impl SplineFlag {
             first = false;
         }
         if self.is_transport_exit() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -186,7 +169,6 @@ impl SplineFlag {
             first = false;
         }
         if self.is_unknown7() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -194,7 +176,6 @@ impl SplineFlag {
             first = false;
         }
         if self.is_unknown8() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -202,7 +183,6 @@ impl SplineFlag {
             first = false;
         }
         if self.is_orientation_inversed() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -210,7 +190,6 @@ impl SplineFlag {
             first = false;
         }
         if self.is_unknown10() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -218,7 +197,6 @@ impl SplineFlag {
             first = false;
         }
         if self.is_unknown11() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -226,7 +204,6 @@ impl SplineFlag {
             first = false;
         }
         if self.is_unknown12() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -234,12 +211,14 @@ impl SplineFlag {
             first = false;
         }
         if self.is_unknown13() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
             write!(s, "UNKNOWN13").unwrap();
             first = false;
+        }
+        if first {
+            write!(s, "NONE").unwrap();
         }
         s
     }

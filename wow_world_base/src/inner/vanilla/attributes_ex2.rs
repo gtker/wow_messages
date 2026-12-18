@@ -49,10 +49,10 @@ pub struct AttributesEx2 {
 impl AttributesEx2 {
     #[allow(clippy::missing_const_for_fn)]
     pub fn as_test_case_value(&self) -> String {
+        use std::fmt::Write;
         let mut s = String::new();
         let mut first = true;
         if self.is_empty() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -60,7 +60,6 @@ impl AttributesEx2 {
             first = false;
         }
         if self.is_allow_dead_target() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -68,7 +67,6 @@ impl AttributesEx2 {
             first = false;
         }
         if self.is_no_shapeshift_ui() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -76,7 +74,6 @@ impl AttributesEx2 {
             first = false;
         }
         if self.is_ignore_line_of_sight() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -84,7 +81,6 @@ impl AttributesEx2 {
             first = false;
         }
         if self.is_allow_low_level_buff() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -92,7 +88,6 @@ impl AttributesEx2 {
             first = false;
         }
         if self.is_use_shapeshift_bar() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -100,7 +95,6 @@ impl AttributesEx2 {
             first = false;
         }
         if self.is_auto_repeat() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -108,7 +102,6 @@ impl AttributesEx2 {
             first = false;
         }
         if self.is_cannot_cast_on_tapped() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -116,7 +109,6 @@ impl AttributesEx2 {
             first = false;
         }
         if self.is_do_not_report_spell_failure() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -124,7 +116,6 @@ impl AttributesEx2 {
             first = false;
         }
         if self.is_include_in_advanced_combat_log() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -132,7 +123,6 @@ impl AttributesEx2 {
             first = false;
         }
         if self.is_always_cast_as_unit() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -140,7 +130,6 @@ impl AttributesEx2 {
             first = false;
         }
         if self.is_special_taming_flag() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -148,7 +137,6 @@ impl AttributesEx2 {
             first = false;
         }
         if self.is_no_target_per_second_costs() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -156,7 +144,6 @@ impl AttributesEx2 {
             first = false;
         }
         if self.is_chain_from_caster() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -164,7 +151,6 @@ impl AttributesEx2 {
             first = false;
         }
         if self.is_enchant_own_item_only() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -172,7 +158,6 @@ impl AttributesEx2 {
             first = false;
         }
         if self.is_allow_while_invisible() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -180,7 +165,6 @@ impl AttributesEx2 {
             first = false;
         }
         if self.is_unk15() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -188,7 +172,6 @@ impl AttributesEx2 {
             first = false;
         }
         if self.is_no_active_pets() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -196,7 +179,6 @@ impl AttributesEx2 {
             first = false;
         }
         if self.is_do_not_reset_combat_timers() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -204,7 +186,6 @@ impl AttributesEx2 {
             first = false;
         }
         if self.is_req_dead_pet() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -212,7 +193,6 @@ impl AttributesEx2 {
             first = false;
         }
         if self.is_allow_while_not_shapeshifted() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -220,7 +200,6 @@ impl AttributesEx2 {
             first = false;
         }
         if self.is_initiate_combat_post_cast() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -228,7 +207,6 @@ impl AttributesEx2 {
             first = false;
         }
         if self.is_fail_on_all_targets_immune() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -236,7 +214,6 @@ impl AttributesEx2 {
             first = false;
         }
         if self.is_no_initial_threat() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -244,7 +221,6 @@ impl AttributesEx2 {
             first = false;
         }
         if self.is_proc_cooldown_on_failure() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -252,7 +228,6 @@ impl AttributesEx2 {
             first = false;
         }
         if self.is_item_cast_with_owner_skill() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -260,7 +235,6 @@ impl AttributesEx2 {
             first = false;
         }
         if self.is_dont_block_mana_regen() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -268,7 +242,6 @@ impl AttributesEx2 {
             first = false;
         }
         if self.is_no_school_immunities() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -276,7 +249,6 @@ impl AttributesEx2 {
             first = false;
         }
         if self.is_ignore_weaponskill() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -284,7 +256,6 @@ impl AttributesEx2 {
             first = false;
         }
         if self.is_not_an_action() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -292,7 +263,6 @@ impl AttributesEx2 {
             first = false;
         }
         if self.is_cant_crit() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -300,7 +270,6 @@ impl AttributesEx2 {
             first = false;
         }
         if self.is_active_threat() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -308,12 +277,14 @@ impl AttributesEx2 {
             first = false;
         }
         if self.is_retain_item_cast() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
             write!(s, "RETAIN_ITEM_CAST").unwrap();
             first = false;
+        }
+        if first {
+            write!(s, "NONE").unwrap();
         }
         s
     }

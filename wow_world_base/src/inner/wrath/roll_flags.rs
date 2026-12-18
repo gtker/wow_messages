@@ -18,10 +18,10 @@ pub struct RollFlags {
 impl RollFlags {
     #[allow(clippy::missing_const_for_fn)]
     pub fn as_test_case_value(&self) -> String {
+        use std::fmt::Write;
         let mut s = String::new();
         let mut first = true;
         if self.is_pass() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -29,7 +29,6 @@ impl RollFlags {
             first = false;
         }
         if self.is_need() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -37,7 +36,6 @@ impl RollFlags {
             first = false;
         }
         if self.is_greed() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -45,12 +43,14 @@ impl RollFlags {
             first = false;
         }
         if self.is_disenchant() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
             write!(s, "DISENCHANT").unwrap();
             first = false;
+        }
+        if first {
+            write!(s, "NONE").unwrap();
         }
         s
     }

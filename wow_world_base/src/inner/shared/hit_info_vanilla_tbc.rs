@@ -29,10 +29,10 @@ pub struct HitInfo {
 impl HitInfo {
     #[allow(clippy::missing_const_for_fn)]
     pub fn as_test_case_value(&self) -> String {
+        use std::fmt::Write;
         let mut s = String::new();
         let mut first = true;
         if self.is_empty() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -40,7 +40,6 @@ impl HitInfo {
             first = false;
         }
         if self.is_unk1() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -48,7 +47,6 @@ impl HitInfo {
             first = false;
         }
         if self.is_affects_victim() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -56,7 +54,6 @@ impl HitInfo {
             first = false;
         }
         if self.is_left_swing() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -64,7 +61,6 @@ impl HitInfo {
             first = false;
         }
         if self.is_early_critical_hit() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -72,7 +68,6 @@ impl HitInfo {
             first = false;
         }
         if self.is_miss() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -80,7 +75,6 @@ impl HitInfo {
             first = false;
         }
         if self.is_absorb() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -88,7 +82,6 @@ impl HitInfo {
             first = false;
         }
         if self.is_resist() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -96,7 +89,6 @@ impl HitInfo {
             first = false;
         }
         if self.is_critical_hit() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -104,7 +96,6 @@ impl HitInfo {
             first = false;
         }
         if self.is_unk9() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -112,7 +103,6 @@ impl HitInfo {
             first = false;
         }
         if self.is_unk10() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -120,7 +110,6 @@ impl HitInfo {
             first = false;
         }
         if self.is_glancing() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -128,7 +117,6 @@ impl HitInfo {
             first = false;
         }
         if self.is_crushing() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -136,7 +124,6 @@ impl HitInfo {
             first = false;
         }
         if self.is_no_action() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -144,12 +131,14 @@ impl HitInfo {
             first = false;
         }
         if self.is_swing_no_hit_sound() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
             write!(s, "SWING_NO_HIT_SOUND").unwrap();
             first = false;
+        }
+        if first {
+            write!(s, "NONE").unwrap();
         }
         s
     }

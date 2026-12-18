@@ -33,10 +33,10 @@ pub struct GameobjectCastFlags {
 impl GameobjectCastFlags {
     #[allow(clippy::missing_const_for_fn)]
     pub fn as_test_case_value(&self) -> String {
+        use std::fmt::Write;
         let mut s = String::new();
         let mut first = true;
         if self.is_lock_player_cast_anim() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -44,7 +44,6 @@ impl GameobjectCastFlags {
             first = false;
         }
         if self.is_unknown2() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -52,7 +51,6 @@ impl GameobjectCastFlags {
             first = false;
         }
         if self.is_unknown4() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -60,7 +58,6 @@ impl GameobjectCastFlags {
             first = false;
         }
         if self.is_unknown8() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -68,7 +65,6 @@ impl GameobjectCastFlags {
             first = false;
         }
         if self.is_unknown16() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -76,7 +72,6 @@ impl GameobjectCastFlags {
             first = false;
         }
         if self.is_ammo() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -84,7 +79,6 @@ impl GameobjectCastFlags {
             first = false;
         }
         if self.is_dest_location() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -92,7 +86,6 @@ impl GameobjectCastFlags {
             first = false;
         }
         if self.is_item_caster() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -100,7 +93,6 @@ impl GameobjectCastFlags {
             first = false;
         }
         if self.is_unk200() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -108,7 +100,6 @@ impl GameobjectCastFlags {
             first = false;
         }
         if self.is_extra_message() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -116,7 +107,6 @@ impl GameobjectCastFlags {
             first = false;
         }
         if self.is_power_update() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -124,7 +114,6 @@ impl GameobjectCastFlags {
             first = false;
         }
         if self.is_unk2000() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -132,7 +121,6 @@ impl GameobjectCastFlags {
             first = false;
         }
         if self.is_unk1000() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -140,7 +128,6 @@ impl GameobjectCastFlags {
             first = false;
         }
         if self.is_unk8000() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -148,7 +135,6 @@ impl GameobjectCastFlags {
             first = false;
         }
         if self.is_adjust_missile() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -156,7 +142,6 @@ impl GameobjectCastFlags {
             first = false;
         }
         if self.is_unk40000() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -164,7 +149,6 @@ impl GameobjectCastFlags {
             first = false;
         }
         if self.is_visual_chain() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -172,7 +156,6 @@ impl GameobjectCastFlags {
             first = false;
         }
         if self.is_rune_update() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -180,12 +163,14 @@ impl GameobjectCastFlags {
             first = false;
         }
         if self.is_unk400000() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
             write!(s, "UNK400000").unwrap();
             first = false;
+        }
+        if first {
+            write!(s, "NONE").unwrap();
         }
         s
     }

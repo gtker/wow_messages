@@ -32,10 +32,10 @@ pub struct SpellCastTargetFlags {
 impl SpellCastTargetFlags {
     #[allow(clippy::missing_const_for_fn)]
     pub fn as_test_case_value(&self) -> String {
+        use std::fmt::Write;
         let mut s = String::new();
         let mut first = true;
         if self.is_empty() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -43,7 +43,6 @@ impl SpellCastTargetFlags {
             first = false;
         }
         if self.is_unused1() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -51,7 +50,6 @@ impl SpellCastTargetFlags {
             first = false;
         }
         if self.is_unit() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -59,7 +57,6 @@ impl SpellCastTargetFlags {
             first = false;
         }
         if self.is_unit_raid() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -67,7 +64,6 @@ impl SpellCastTargetFlags {
             first = false;
         }
         if self.is_unit_party() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -75,7 +71,6 @@ impl SpellCastTargetFlags {
             first = false;
         }
         if self.is_item() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -83,7 +78,6 @@ impl SpellCastTargetFlags {
             first = false;
         }
         if self.is_source_location() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -91,7 +85,6 @@ impl SpellCastTargetFlags {
             first = false;
         }
         if self.is_dest_location() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -99,7 +92,6 @@ impl SpellCastTargetFlags {
             first = false;
         }
         if self.is_unit_enemy() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -107,7 +99,6 @@ impl SpellCastTargetFlags {
             first = false;
         }
         if self.is_unit_ally() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -115,7 +106,6 @@ impl SpellCastTargetFlags {
             first = false;
         }
         if self.is_corpse_enemy() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -123,7 +113,6 @@ impl SpellCastTargetFlags {
             first = false;
         }
         if self.is_unit_dead() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -131,7 +120,6 @@ impl SpellCastTargetFlags {
             first = false;
         }
         if self.is_gameobject() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -139,7 +127,6 @@ impl SpellCastTargetFlags {
             first = false;
         }
         if self.is_trade_item() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -147,7 +134,6 @@ impl SpellCastTargetFlags {
             first = false;
         }
         if self.is_string() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -155,7 +141,6 @@ impl SpellCastTargetFlags {
             first = false;
         }
         if self.is_locked() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -163,7 +148,6 @@ impl SpellCastTargetFlags {
             first = false;
         }
         if self.is_corpse_ally() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -171,12 +155,14 @@ impl SpellCastTargetFlags {
             first = false;
         }
         if self.is_unit_minipet() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
             write!(s, "UNIT_MINIPET").unwrap();
             first = false;
+        }
+        if first {
+            write!(s, "NONE").unwrap();
         }
         s
     }

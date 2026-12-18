@@ -28,10 +28,10 @@ pub struct AreaFlags {
 impl AreaFlags {
     #[allow(clippy::missing_const_for_fn)]
     pub fn as_test_case_value(&self) -> String {
+        use std::fmt::Write;
         let mut s = String::new();
         let mut first = true;
         if self.is_snow() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -39,7 +39,6 @@ impl AreaFlags {
             first = false;
         }
         if self.is_unk() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -47,7 +46,6 @@ impl AreaFlags {
             first = false;
         }
         if self.is_development() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -55,7 +53,6 @@ impl AreaFlags {
             first = false;
         }
         if self.is_unk2() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -63,7 +60,6 @@ impl AreaFlags {
             first = false;
         }
         if self.is_unk3() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -71,7 +67,6 @@ impl AreaFlags {
             first = false;
         }
         if self.is_city_slave() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -79,7 +74,6 @@ impl AreaFlags {
             first = false;
         }
         if self.is_city_allow_duels() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -87,7 +81,6 @@ impl AreaFlags {
             first = false;
         }
         if self.is_unk4() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -95,7 +88,6 @@ impl AreaFlags {
             first = false;
         }
         if self.is_city() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -103,12 +95,14 @@ impl AreaFlags {
             first = false;
         }
         if self.is_test() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
             write!(s, "TEST").unwrap();
             first = false;
+        }
+        if first {
+            write!(s, "NONE").unwrap();
         }
         s
     }

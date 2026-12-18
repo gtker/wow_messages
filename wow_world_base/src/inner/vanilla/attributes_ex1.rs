@@ -49,10 +49,10 @@ pub struct AttributesEx1 {
 impl AttributesEx1 {
     #[allow(clippy::missing_const_for_fn)]
     pub fn as_test_case_value(&self) -> String {
+        use std::fmt::Write;
         let mut s = String::new();
         let mut first = true;
         if self.is_empty() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -60,7 +60,6 @@ impl AttributesEx1 {
             first = false;
         }
         if self.is_dismiss_pet_first() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -68,7 +67,6 @@ impl AttributesEx1 {
             first = false;
         }
         if self.is_use_all_mana() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -76,7 +74,6 @@ impl AttributesEx1 {
             first = false;
         }
         if self.is_is_channeled() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -84,7 +81,6 @@ impl AttributesEx1 {
             first = false;
         }
         if self.is_no_redirection() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -92,7 +88,6 @@ impl AttributesEx1 {
             first = false;
         }
         if self.is_no_skill_increase() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -100,7 +95,6 @@ impl AttributesEx1 {
             first = false;
         }
         if self.is_allow_while_stealthed() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -108,7 +102,6 @@ impl AttributesEx1 {
             first = false;
         }
         if self.is_is_self_channeled() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -116,7 +109,6 @@ impl AttributesEx1 {
             first = false;
         }
         if self.is_no_reflection() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -124,7 +116,6 @@ impl AttributesEx1 {
             first = false;
         }
         if self.is_only_peaceful_targets() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -132,7 +123,6 @@ impl AttributesEx1 {
             first = false;
         }
         if self.is_initiates_combat_enables_auto_attack() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -140,7 +130,6 @@ impl AttributesEx1 {
             first = false;
         }
         if self.is_no_threat() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -148,7 +137,6 @@ impl AttributesEx1 {
             first = false;
         }
         if self.is_aura_unique() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -156,7 +144,6 @@ impl AttributesEx1 {
             first = false;
         }
         if self.is_failure_breaks_stealth() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -164,7 +151,6 @@ impl AttributesEx1 {
             first = false;
         }
         if self.is_toggle_farsight() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -172,7 +158,6 @@ impl AttributesEx1 {
             first = false;
         }
         if self.is_track_target_in_channel() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -180,7 +165,6 @@ impl AttributesEx1 {
             first = false;
         }
         if self.is_immunity_purges_effect() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -188,7 +172,6 @@ impl AttributesEx1 {
             first = false;
         }
         if self.is_immunity_to_hostile_and_friendly_effects() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -196,7 +179,6 @@ impl AttributesEx1 {
             first = false;
         }
         if self.is_no_autocast_ai() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -204,7 +186,6 @@ impl AttributesEx1 {
             first = false;
         }
         if self.is_prevents_anim() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -212,7 +193,6 @@ impl AttributesEx1 {
             first = false;
         }
         if self.is_exclude_caster() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -220,7 +200,6 @@ impl AttributesEx1 {
             first = false;
         }
         if self.is_finishing_move_damage() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -228,7 +207,6 @@ impl AttributesEx1 {
             first = false;
         }
         if self.is_threat_only_on_miss() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -236,7 +214,6 @@ impl AttributesEx1 {
             first = false;
         }
         if self.is_finishing_move_duration() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -244,7 +221,6 @@ impl AttributesEx1 {
             first = false;
         }
         if self.is_unk23() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -252,7 +228,6 @@ impl AttributesEx1 {
             first = false;
         }
         if self.is_special_skillup() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -260,7 +235,6 @@ impl AttributesEx1 {
             first = false;
         }
         if self.is_aura_stays_after_combat() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -268,7 +242,6 @@ impl AttributesEx1 {
             first = false;
         }
         if self.is_require_all_targets() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -276,7 +249,6 @@ impl AttributesEx1 {
             first = false;
         }
         if self.is_discount_power_on_miss() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -284,7 +256,6 @@ impl AttributesEx1 {
             first = false;
         }
         if self.is_no_aura_icon() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -292,7 +263,6 @@ impl AttributesEx1 {
             first = false;
         }
         if self.is_name_in_channel_bar() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -300,7 +270,6 @@ impl AttributesEx1 {
             first = false;
         }
         if self.is_combo_on_block() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -308,12 +277,14 @@ impl AttributesEx1 {
             first = false;
         }
         if self.is_cast_when_learned() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
             write!(s, "CAST_WHEN_LEARNED").unwrap();
             first = false;
+        }
+        if first {
+            write!(s, "NONE").unwrap();
         }
         s
     }

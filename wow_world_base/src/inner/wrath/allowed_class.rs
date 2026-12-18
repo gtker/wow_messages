@@ -25,10 +25,10 @@ pub struct AllowedClass {
 impl AllowedClass {
     #[allow(clippy::missing_const_for_fn)]
     pub fn as_test_case_value(&self) -> String {
+        use std::fmt::Write;
         let mut s = String::new();
         let mut first = true;
         if self.is_empty() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -36,7 +36,6 @@ impl AllowedClass {
             first = false;
         }
         if self.is_warrior() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -44,7 +43,6 @@ impl AllowedClass {
             first = false;
         }
         if self.is_paladin() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -52,7 +50,6 @@ impl AllowedClass {
             first = false;
         }
         if self.is_hunter() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -60,7 +57,6 @@ impl AllowedClass {
             first = false;
         }
         if self.is_rogue() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -68,7 +64,6 @@ impl AllowedClass {
             first = false;
         }
         if self.is_priest() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -76,7 +71,6 @@ impl AllowedClass {
             first = false;
         }
         if self.is_death_knight() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -84,7 +78,6 @@ impl AllowedClass {
             first = false;
         }
         if self.is_shaman() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -92,7 +85,6 @@ impl AllowedClass {
             first = false;
         }
         if self.is_mage() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -100,7 +92,6 @@ impl AllowedClass {
             first = false;
         }
         if self.is_warlock() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -108,12 +99,14 @@ impl AllowedClass {
             first = false;
         }
         if self.is_druid() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
             write!(s, "DRUID").unwrap();
             first = false;
+        }
+        if first {
+            write!(s, "NONE").unwrap();
         }
         s
     }

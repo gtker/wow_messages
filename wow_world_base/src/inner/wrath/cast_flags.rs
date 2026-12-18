@@ -47,10 +47,10 @@ pub struct CastFlags {
 impl CastFlags {
     #[allow(clippy::missing_const_for_fn)]
     pub fn as_test_case_value(&self) -> String {
+        use std::fmt::Write;
         let mut s = String::new();
         let mut first = true;
         if self.is_empty() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -58,7 +58,6 @@ impl CastFlags {
             first = false;
         }
         if self.is_pending() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -66,7 +65,6 @@ impl CastFlags {
             first = false;
         }
         if self.is_has_trajectory() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -74,7 +72,6 @@ impl CastFlags {
             first = false;
         }
         if self.is_unknown_3() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -82,7 +79,6 @@ impl CastFlags {
             first = false;
         }
         if self.is_unknown_4() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -90,7 +86,6 @@ impl CastFlags {
             first = false;
         }
         if self.is_unknown_5() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -98,7 +93,6 @@ impl CastFlags {
             first = false;
         }
         if self.is_ammo() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -106,7 +100,6 @@ impl CastFlags {
             first = false;
         }
         if self.is_unknown_7() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -114,7 +107,6 @@ impl CastFlags {
             first = false;
         }
         if self.is_unknown_8() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -122,7 +114,6 @@ impl CastFlags {
             first = false;
         }
         if self.is_unknown_9() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -130,7 +121,6 @@ impl CastFlags {
             first = false;
         }
         if self.is_unknown_10() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -138,7 +128,6 @@ impl CastFlags {
             first = false;
         }
         if self.is_unknown_11() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -146,7 +135,6 @@ impl CastFlags {
             first = false;
         }
         if self.is_power_left_self() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -154,7 +142,6 @@ impl CastFlags {
             first = false;
         }
         if self.is_unknown_13() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -162,7 +149,6 @@ impl CastFlags {
             first = false;
         }
         if self.is_unknown_14() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -170,7 +156,6 @@ impl CastFlags {
             first = false;
         }
         if self.is_unknown_15() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -178,7 +163,6 @@ impl CastFlags {
             first = false;
         }
         if self.is_unknown_16() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -186,7 +170,6 @@ impl CastFlags {
             first = false;
         }
         if self.is_unknown_17() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -194,7 +177,6 @@ impl CastFlags {
             first = false;
         }
         if self.is_adjust_missile() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -202,7 +184,6 @@ impl CastFlags {
             first = false;
         }
         if self.is_no_gcd() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -210,7 +191,6 @@ impl CastFlags {
             first = false;
         }
         if self.is_visual_chain() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -218,7 +198,6 @@ impl CastFlags {
             first = false;
         }
         if self.is_unknown_21() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -226,7 +205,6 @@ impl CastFlags {
             first = false;
         }
         if self.is_rune_list() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -234,7 +212,6 @@ impl CastFlags {
             first = false;
         }
         if self.is_unknown_23() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -242,7 +219,6 @@ impl CastFlags {
             first = false;
         }
         if self.is_unknown_24() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -250,7 +226,6 @@ impl CastFlags {
             first = false;
         }
         if self.is_unknown_25() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -258,7 +233,6 @@ impl CastFlags {
             first = false;
         }
         if self.is_unknown_26() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -266,7 +240,6 @@ impl CastFlags {
             first = false;
         }
         if self.is_immunity() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -274,7 +247,6 @@ impl CastFlags {
             first = false;
         }
         if self.is_unknown_28() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -282,7 +254,6 @@ impl CastFlags {
             first = false;
         }
         if self.is_unknown_29() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -290,7 +261,6 @@ impl CastFlags {
             first = false;
         }
         if self.is_unknown_30() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -298,7 +268,6 @@ impl CastFlags {
             first = false;
         }
         if self.is_heal_prediction() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -306,12 +275,14 @@ impl CastFlags {
             first = false;
         }
         if self.is_unknown_32() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
             write!(s, "UNKNOWN_32").unwrap();
             first = false;
+        }
+        if first {
+            write!(s, "NONE").unwrap();
         }
         s
     }

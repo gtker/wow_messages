@@ -31,10 +31,10 @@ pub struct ItemFlag {
 impl ItemFlag {
     #[allow(clippy::missing_const_for_fn)]
     pub fn as_test_case_value(&self) -> String {
+        use std::fmt::Write;
         let mut s = String::new();
         let mut first = true;
         if self.is_empty() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -42,7 +42,6 @@ impl ItemFlag {
             first = false;
         }
         if self.is_no_pickup() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -50,7 +49,6 @@ impl ItemFlag {
             first = false;
         }
         if self.is_conjured() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -58,7 +56,6 @@ impl ItemFlag {
             first = false;
         }
         if self.is_lootable() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -66,7 +63,6 @@ impl ItemFlag {
             first = false;
         }
         if self.is_deprecated() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -74,7 +70,6 @@ impl ItemFlag {
             first = false;
         }
         if self.is_indestructible() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -82,7 +77,6 @@ impl ItemFlag {
             first = false;
         }
         if self.is_player_cast() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -90,7 +84,6 @@ impl ItemFlag {
             first = false;
         }
         if self.is_no_equip_cooldown() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -98,7 +91,6 @@ impl ItemFlag {
             first = false;
         }
         if self.is_int_bonus_instead() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -106,7 +98,6 @@ impl ItemFlag {
             first = false;
         }
         if self.is_wrapper() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -114,7 +105,6 @@ impl ItemFlag {
             first = false;
         }
         if self.is_ignore_bag_space() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -122,7 +112,6 @@ impl ItemFlag {
             first = false;
         }
         if self.is_party_loot() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -130,7 +119,6 @@ impl ItemFlag {
             first = false;
         }
         if self.is_charter() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -138,7 +126,6 @@ impl ItemFlag {
             first = false;
         }
         if self.is_has_text() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -146,7 +133,6 @@ impl ItemFlag {
             first = false;
         }
         if self.is_no_disenchant() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -154,7 +140,6 @@ impl ItemFlag {
             first = false;
         }
         if self.is_real_duration() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -162,12 +147,14 @@ impl ItemFlag {
             first = false;
         }
         if self.is_no_creator() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
             write!(s, "NO_CREATOR").unwrap();
             first = false;
+        }
+        if first {
+            write!(s, "NONE").unwrap();
         }
         s
     }

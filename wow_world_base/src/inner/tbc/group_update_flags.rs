@@ -34,10 +34,10 @@ pub struct GroupUpdateFlags {
 impl GroupUpdateFlags {
     #[allow(clippy::missing_const_for_fn)]
     pub fn as_test_case_value(&self) -> String {
+        use std::fmt::Write;
         let mut s = String::new();
         let mut first = true;
         if self.is_empty() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -45,7 +45,6 @@ impl GroupUpdateFlags {
             first = false;
         }
         if self.is_status() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -53,7 +52,6 @@ impl GroupUpdateFlags {
             first = false;
         }
         if self.is_cur_hp() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -61,7 +59,6 @@ impl GroupUpdateFlags {
             first = false;
         }
         if self.is_max_hp() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -69,7 +66,6 @@ impl GroupUpdateFlags {
             first = false;
         }
         if self.is_power_type() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -77,7 +73,6 @@ impl GroupUpdateFlags {
             first = false;
         }
         if self.is_cur_power() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -85,7 +80,6 @@ impl GroupUpdateFlags {
             first = false;
         }
         if self.is_max_power() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -93,7 +87,6 @@ impl GroupUpdateFlags {
             first = false;
         }
         if self.is_level() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -101,7 +94,6 @@ impl GroupUpdateFlags {
             first = false;
         }
         if self.is_zone() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -109,7 +101,6 @@ impl GroupUpdateFlags {
             first = false;
         }
         if self.is_position() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -117,7 +108,6 @@ impl GroupUpdateFlags {
             first = false;
         }
         if self.is_auras() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -125,7 +115,6 @@ impl GroupUpdateFlags {
             first = false;
         }
         if self.is_pet_guid() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -133,7 +122,6 @@ impl GroupUpdateFlags {
             first = false;
         }
         if self.is_pet_name() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -141,7 +129,6 @@ impl GroupUpdateFlags {
             first = false;
         }
         if self.is_pet_model_id() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -149,7 +136,6 @@ impl GroupUpdateFlags {
             first = false;
         }
         if self.is_pet_cur_hp() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -157,7 +143,6 @@ impl GroupUpdateFlags {
             first = false;
         }
         if self.is_pet_max_hp() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -165,7 +150,6 @@ impl GroupUpdateFlags {
             first = false;
         }
         if self.is_pet_power_type() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -173,7 +157,6 @@ impl GroupUpdateFlags {
             first = false;
         }
         if self.is_pet_cur_power() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -181,7 +164,6 @@ impl GroupUpdateFlags {
             first = false;
         }
         if self.is_pet_max_power() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -189,12 +171,14 @@ impl GroupUpdateFlags {
             first = false;
         }
         if self.is_pet_auras() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
             write!(s, "PET_AURAS").unwrap();
             first = false;
+        }
+        if first {
+            write!(s, "NONE").unwrap();
         }
         s
     }

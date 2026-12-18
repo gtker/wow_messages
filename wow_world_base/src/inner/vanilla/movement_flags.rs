@@ -38,10 +38,10 @@ pub struct MovementFlags {
 impl MovementFlags {
     #[allow(clippy::missing_const_for_fn)]
     pub fn as_test_case_value(&self) -> String {
+        use std::fmt::Write;
         let mut s = String::new();
         let mut first = true;
         if self.is_empty() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -49,7 +49,6 @@ impl MovementFlags {
             first = false;
         }
         if self.is_forward() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -57,7 +56,6 @@ impl MovementFlags {
             first = false;
         }
         if self.is_backward() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -65,7 +63,6 @@ impl MovementFlags {
             first = false;
         }
         if self.is_strafe_left() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -73,7 +70,6 @@ impl MovementFlags {
             first = false;
         }
         if self.is_strafe_right() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -81,7 +77,6 @@ impl MovementFlags {
             first = false;
         }
         if self.is_turn_left() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -89,7 +84,6 @@ impl MovementFlags {
             first = false;
         }
         if self.is_turn_right() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -97,7 +91,6 @@ impl MovementFlags {
             first = false;
         }
         if self.is_pitch_up() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -105,7 +98,6 @@ impl MovementFlags {
             first = false;
         }
         if self.is_pitch_down() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -113,7 +105,6 @@ impl MovementFlags {
             first = false;
         }
         if self.is_walk_mode() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -121,7 +112,6 @@ impl MovementFlags {
             first = false;
         }
         if self.is_keep_swim_state() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -129,7 +119,6 @@ impl MovementFlags {
             first = false;
         }
         if self.is_fixed_z() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -137,7 +126,6 @@ impl MovementFlags {
             first = false;
         }
         if self.is_root() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -145,7 +133,6 @@ impl MovementFlags {
             first = false;
         }
         if self.is_jumping() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -153,7 +140,6 @@ impl MovementFlags {
             first = false;
         }
         if self.is_fallingfar() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -161,7 +147,6 @@ impl MovementFlags {
             first = false;
         }
         if self.is_swimming() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -169,7 +154,6 @@ impl MovementFlags {
             first = false;
         }
         if self.is_spline_enabled() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -177,7 +161,6 @@ impl MovementFlags {
             first = false;
         }
         if self.is_can_fly() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -185,7 +168,6 @@ impl MovementFlags {
             first = false;
         }
         if self.is_flying() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -193,7 +175,6 @@ impl MovementFlags {
             first = false;
         }
         if self.is_on_transport() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -201,7 +182,6 @@ impl MovementFlags {
             first = false;
         }
         if self.is_spline_elevation() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -209,7 +189,6 @@ impl MovementFlags {
             first = false;
         }
         if self.is_waterwalking() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -217,7 +196,6 @@ impl MovementFlags {
             first = false;
         }
         if self.is_safe_fall() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -225,12 +203,14 @@ impl MovementFlags {
             first = false;
         }
         if self.is_hover() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
             write!(s, "HOVER").unwrap();
             first = false;
+        }
+        if first {
+            write!(s, "NONE").unwrap();
         }
         s
     }

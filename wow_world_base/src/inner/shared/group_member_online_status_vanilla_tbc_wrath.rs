@@ -23,10 +23,10 @@ pub struct GroupMemberOnlineStatus {
 impl GroupMemberOnlineStatus {
     #[allow(clippy::missing_const_for_fn)]
     pub fn as_test_case_value(&self) -> String {
+        use std::fmt::Write;
         let mut s = String::new();
         let mut first = true;
         if self.is_empty() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -34,7 +34,6 @@ impl GroupMemberOnlineStatus {
             first = false;
         }
         if self.is_online() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -42,7 +41,6 @@ impl GroupMemberOnlineStatus {
             first = false;
         }
         if self.is_pvp() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -50,7 +48,6 @@ impl GroupMemberOnlineStatus {
             first = false;
         }
         if self.is_dead() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -58,7 +55,6 @@ impl GroupMemberOnlineStatus {
             first = false;
         }
         if self.is_ghost() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -66,7 +62,6 @@ impl GroupMemberOnlineStatus {
             first = false;
         }
         if self.is_pvp_ffa() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -74,7 +69,6 @@ impl GroupMemberOnlineStatus {
             first = false;
         }
         if self.is_zone_out() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -82,7 +76,6 @@ impl GroupMemberOnlineStatus {
             first = false;
         }
         if self.is_afk() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -90,12 +83,14 @@ impl GroupMemberOnlineStatus {
             first = false;
         }
         if self.is_dnd() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
             write!(s, "DND").unwrap();
             first = false;
+        }
+        if first {
+            write!(s, "NONE").unwrap();
         }
         s
     }

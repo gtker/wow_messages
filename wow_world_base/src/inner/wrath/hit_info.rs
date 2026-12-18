@@ -42,10 +42,10 @@ pub struct HitInfo {
 impl HitInfo {
     #[allow(clippy::missing_const_for_fn)]
     pub fn as_test_case_value(&self) -> String {
+        use std::fmt::Write;
         let mut s = String::new();
         let mut first = true;
         if self.is_empty() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -53,7 +53,6 @@ impl HitInfo {
             first = false;
         }
         if self.is_unk1() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -61,7 +60,6 @@ impl HitInfo {
             first = false;
         }
         if self.is_affects_victim() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -69,7 +67,6 @@ impl HitInfo {
             first = false;
         }
         if self.is_offhand() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -77,7 +74,6 @@ impl HitInfo {
             first = false;
         }
         if self.is_unk2() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -85,7 +81,6 @@ impl HitInfo {
             first = false;
         }
         if self.is_miss() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -93,7 +88,6 @@ impl HitInfo {
             first = false;
         }
         if self.is_full_absorb() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -101,7 +95,6 @@ impl HitInfo {
             first = false;
         }
         if self.is_partial_absorb() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -109,7 +102,6 @@ impl HitInfo {
             first = false;
         }
         if self.is_all_absorb() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -117,7 +109,6 @@ impl HitInfo {
             first = false;
         }
         if self.is_full_resist() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -125,7 +116,6 @@ impl HitInfo {
             first = false;
         }
         if self.is_partial_resist() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -133,7 +123,6 @@ impl HitInfo {
             first = false;
         }
         if self.is_all_resist() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -141,7 +130,6 @@ impl HitInfo {
             first = false;
         }
         if self.is_criticalhit() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -149,7 +137,6 @@ impl HitInfo {
             first = false;
         }
         if self.is_unk10() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -157,7 +144,6 @@ impl HitInfo {
             first = false;
         }
         if self.is_unk11() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -165,7 +151,6 @@ impl HitInfo {
             first = false;
         }
         if self.is_unk12() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -173,7 +158,6 @@ impl HitInfo {
             first = false;
         }
         if self.is_block() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -181,7 +165,6 @@ impl HitInfo {
             first = false;
         }
         if self.is_unk14() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -189,7 +172,6 @@ impl HitInfo {
             first = false;
         }
         if self.is_unk15() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -197,7 +179,6 @@ impl HitInfo {
             first = false;
         }
         if self.is_glancing() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -205,7 +186,6 @@ impl HitInfo {
             first = false;
         }
         if self.is_crushing() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -213,7 +193,6 @@ impl HitInfo {
             first = false;
         }
         if self.is_no_animation() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -221,7 +200,6 @@ impl HitInfo {
             first = false;
         }
         if self.is_unk19() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -229,7 +207,6 @@ impl HitInfo {
             first = false;
         }
         if self.is_unk20() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -237,7 +214,6 @@ impl HitInfo {
             first = false;
         }
         if self.is_swingnohitsound() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -245,7 +221,6 @@ impl HitInfo {
             first = false;
         }
         if self.is_unk22() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -253,7 +228,6 @@ impl HitInfo {
             first = false;
         }
         if self.is_rage_gain() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -261,12 +235,14 @@ impl HitInfo {
             first = false;
         }
         if self.is_fake_damage() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
             write!(s, "FAKE_DAMAGE").unwrap();
             first = false;
+        }
+        if first {
+            write!(s, "NONE").unwrap();
         }
         s
     }

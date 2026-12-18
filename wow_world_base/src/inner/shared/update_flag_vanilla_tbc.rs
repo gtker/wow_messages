@@ -22,10 +22,10 @@ pub struct UpdateFlag {
 impl UpdateFlag {
     #[allow(clippy::missing_const_for_fn)]
     pub fn as_test_case_value(&self) -> String {
+        use std::fmt::Write;
         let mut s = String::new();
         let mut first = true;
         if self.is_empty() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -33,7 +33,6 @@ impl UpdateFlag {
             first = false;
         }
         if self.is_self() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -41,7 +40,6 @@ impl UpdateFlag {
             first = false;
         }
         if self.is_transport() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -49,7 +47,6 @@ impl UpdateFlag {
             first = false;
         }
         if self.is_melee_attacking() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -57,7 +54,6 @@ impl UpdateFlag {
             first = false;
         }
         if self.is_high_guid() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -65,7 +61,6 @@ impl UpdateFlag {
             first = false;
         }
         if self.is_all() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -73,7 +68,6 @@ impl UpdateFlag {
             first = false;
         }
         if self.is_living() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -81,12 +75,14 @@ impl UpdateFlag {
             first = false;
         }
         if self.is_has_position() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
             write!(s, "HAS_POSITION").unwrap();
             first = false;
+        }
+        if first {
+            write!(s, "NONE").unwrap();
         }
         s
     }

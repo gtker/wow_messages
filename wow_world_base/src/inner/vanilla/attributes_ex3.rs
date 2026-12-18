@@ -49,10 +49,10 @@ pub struct AttributesEx3 {
 impl AttributesEx3 {
     #[allow(clippy::missing_const_for_fn)]
     pub fn as_test_case_value(&self) -> String {
+        use std::fmt::Write;
         let mut s = String::new();
         let mut first = true;
         if self.is_empty() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -60,7 +60,6 @@ impl AttributesEx3 {
             first = false;
         }
         if self.is_pvp_enabling() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -68,7 +67,6 @@ impl AttributesEx3 {
             first = false;
         }
         if self.is_no_proc_equip_requirement() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -76,7 +74,6 @@ impl AttributesEx3 {
             first = false;
         }
         if self.is_no_casting_bar_text() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -84,7 +81,6 @@ impl AttributesEx3 {
             first = false;
         }
         if self.is_completely_blocked() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -92,7 +88,6 @@ impl AttributesEx3 {
             first = false;
         }
         if self.is_no_res_timer() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -100,7 +95,6 @@ impl AttributesEx3 {
             first = false;
         }
         if self.is_no_durability_loss() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -108,7 +102,6 @@ impl AttributesEx3 {
             first = false;
         }
         if self.is_no_avoidance() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -116,7 +109,6 @@ impl AttributesEx3 {
             first = false;
         }
         if self.is_dot_stacking_rule() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -124,7 +116,6 @@ impl AttributesEx3 {
             first = false;
         }
         if self.is_only_on_player() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -132,7 +123,6 @@ impl AttributesEx3 {
             first = false;
         }
         if self.is_not_a_proc() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -140,7 +130,6 @@ impl AttributesEx3 {
             first = false;
         }
         if self.is_requires_main_hand_weapon() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -148,7 +137,6 @@ impl AttributesEx3 {
             first = false;
         }
         if self.is_only_battlegrounds() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -156,7 +144,6 @@ impl AttributesEx3 {
             first = false;
         }
         if self.is_only_on_ghosts() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -164,7 +151,6 @@ impl AttributesEx3 {
             first = false;
         }
         if self.is_hide_channel_bar() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -172,7 +158,6 @@ impl AttributesEx3 {
             first = false;
         }
         if self.is_hide_in_raid_filter() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -180,7 +165,6 @@ impl AttributesEx3 {
             first = false;
         }
         if self.is_normal_ranged_attack() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -188,7 +172,6 @@ impl AttributesEx3 {
             first = false;
         }
         if self.is_suppress_caster_procs() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -196,7 +179,6 @@ impl AttributesEx3 {
             first = false;
         }
         if self.is_suppress_target_procs() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -204,7 +186,6 @@ impl AttributesEx3 {
             first = false;
         }
         if self.is_always_hit() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -212,7 +193,6 @@ impl AttributesEx3 {
             first = false;
         }
         if self.is_instant_target_procs() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -220,7 +200,6 @@ impl AttributesEx3 {
             first = false;
         }
         if self.is_allow_aura_while_dead() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -228,7 +207,6 @@ impl AttributesEx3 {
             first = false;
         }
         if self.is_only_proc_outdoors() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -236,7 +214,6 @@ impl AttributesEx3 {
             first = false;
         }
         if self.is_casting_cancels_autorepeat() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -244,7 +221,6 @@ impl AttributesEx3 {
             first = false;
         }
         if self.is_no_damage_history() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -252,7 +228,6 @@ impl AttributesEx3 {
             first = false;
         }
         if self.is_requires_offhand_weapon() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -260,7 +235,6 @@ impl AttributesEx3 {
             first = false;
         }
         if self.is_treat_as_periodic() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -268,7 +242,6 @@ impl AttributesEx3 {
             first = false;
         }
         if self.is_can_proc_from_procs() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -276,7 +249,6 @@ impl AttributesEx3 {
             first = false;
         }
         if self.is_only_proc_on_caster() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -284,7 +256,6 @@ impl AttributesEx3 {
             first = false;
         }
         if self.is_ignore_caster_and_target_restrictions() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -292,7 +263,6 @@ impl AttributesEx3 {
             first = false;
         }
         if self.is_ignore_caster_modifiers() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -300,7 +270,6 @@ impl AttributesEx3 {
             first = false;
         }
         if self.is_do_not_display_range() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -308,12 +277,14 @@ impl AttributesEx3 {
             first = false;
         }
         if self.is_not_on_aoe_immune() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
             write!(s, "NOT_ON_AOE_IMMUNE").unwrap();
             first = false;
+        }
+        if first {
+            write!(s, "NONE").unwrap();
         }
         s
     }

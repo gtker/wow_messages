@@ -36,10 +36,10 @@ pub struct AllowedRace {
 impl AllowedRace {
     #[allow(clippy::missing_const_for_fn)]
     pub fn as_test_case_value(&self) -> String {
+        use std::fmt::Write;
         let mut s = String::new();
         let mut first = true;
         if self.is_empty() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -47,7 +47,6 @@ impl AllowedRace {
             first = false;
         }
         if self.is_human() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -55,7 +54,6 @@ impl AllowedRace {
             first = false;
         }
         if self.is_orc() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -63,7 +61,6 @@ impl AllowedRace {
             first = false;
         }
         if self.is_dwarf() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -71,7 +68,6 @@ impl AllowedRace {
             first = false;
         }
         if self.is_night_elf() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -79,7 +75,6 @@ impl AllowedRace {
             first = false;
         }
         if self.is_undead() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -87,7 +82,6 @@ impl AllowedRace {
             first = false;
         }
         if self.is_tauren() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -95,7 +89,6 @@ impl AllowedRace {
             first = false;
         }
         if self.is_gnome() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -103,7 +96,6 @@ impl AllowedRace {
             first = false;
         }
         if self.is_troll() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -111,7 +103,6 @@ impl AllowedRace {
             first = false;
         }
         if self.is_goblin() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -119,7 +110,6 @@ impl AllowedRace {
             first = false;
         }
         if self.is_bloodelf() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -127,7 +117,6 @@ impl AllowedRace {
             first = false;
         }
         if self.is_draenei() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -135,7 +124,6 @@ impl AllowedRace {
             first = false;
         }
         if self.is_fel_orc() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -143,7 +131,6 @@ impl AllowedRace {
             first = false;
         }
         if self.is_naga() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -151,7 +138,6 @@ impl AllowedRace {
             first = false;
         }
         if self.is_broken() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -159,7 +145,6 @@ impl AllowedRace {
             first = false;
         }
         if self.is_skeleton() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -167,7 +152,6 @@ impl AllowedRace {
             first = false;
         }
         if self.is_vrykul() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -175,7 +159,6 @@ impl AllowedRace {
             first = false;
         }
         if self.is_tuskarr() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -183,7 +166,6 @@ impl AllowedRace {
             first = false;
         }
         if self.is_forest_troll() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -191,7 +173,6 @@ impl AllowedRace {
             first = false;
         }
         if self.is_taunka() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -199,7 +180,6 @@ impl AllowedRace {
             first = false;
         }
         if self.is_northrend_skeleton() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -207,12 +187,14 @@ impl AllowedRace {
             first = false;
         }
         if self.is_ice_troll() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
             write!(s, "ICE_TROLL").unwrap();
             first = false;
+        }
+        if first {
+            write!(s, "NONE").unwrap();
         }
         s
     }

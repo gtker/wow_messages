@@ -24,10 +24,10 @@ pub struct AuraFlag {
 impl AuraFlag {
     #[allow(clippy::missing_const_for_fn)]
     pub fn as_test_case_value(&self) -> String {
+        use std::fmt::Write;
         let mut s = String::new();
         let mut first = true;
         if self.is_empty() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -35,7 +35,6 @@ impl AuraFlag {
             first = false;
         }
         if self.is_effect_1() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -43,7 +42,6 @@ impl AuraFlag {
             first = false;
         }
         if self.is_effect_2() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -51,7 +49,6 @@ impl AuraFlag {
             first = false;
         }
         if self.is_effect_3() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -59,7 +56,6 @@ impl AuraFlag {
             first = false;
         }
         if self.is_not_caster() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -67,7 +63,6 @@ impl AuraFlag {
             first = false;
         }
         if self.is_set() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -75,7 +70,6 @@ impl AuraFlag {
             first = false;
         }
         if self.is_cancellable() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -83,7 +77,6 @@ impl AuraFlag {
             first = false;
         }
         if self.is_duration() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -91,7 +84,6 @@ impl AuraFlag {
             first = false;
         }
         if self.is_hide() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -99,12 +91,14 @@ impl AuraFlag {
             first = false;
         }
         if self.is_negative() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
             write!(s, "NEGATIVE").unwrap();
             first = false;
+        }
+        if first {
+            write!(s, "NONE").unwrap();
         }
         s
     }

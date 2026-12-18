@@ -27,10 +27,10 @@ pub struct DefaultChannelFlags {
 impl DefaultChannelFlags {
     #[allow(clippy::missing_const_for_fn)]
     pub fn as_test_case_value(&self) -> String {
+        use std::fmt::Write;
         let mut s = String::new();
         let mut first = true;
         if self.is_empty() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -38,7 +38,6 @@ impl DefaultChannelFlags {
             first = false;
         }
         if self.is_initial() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -46,7 +45,6 @@ impl DefaultChannelFlags {
             first = false;
         }
         if self.is_zone_dependency() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -54,7 +52,6 @@ impl DefaultChannelFlags {
             first = false;
         }
         if self.is_global() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -62,7 +59,6 @@ impl DefaultChannelFlags {
             first = false;
         }
         if self.is_trade() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -70,7 +66,6 @@ impl DefaultChannelFlags {
             first = false;
         }
         if self.is_city_only() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -78,7 +73,6 @@ impl DefaultChannelFlags {
             first = false;
         }
         if self.is_city_only_2() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -86,7 +80,6 @@ impl DefaultChannelFlags {
             first = false;
         }
         if self.is_defence() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -94,12 +87,14 @@ impl DefaultChannelFlags {
             first = false;
         }
         if self.is_unselected() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
             write!(s, "UNSELECTED").unwrap();
             first = false;
+        }
+        if first {
+            write!(s, "NONE").unwrap();
         }
         s
     }

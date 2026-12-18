@@ -23,10 +23,10 @@ pub struct CharacterRaceFlags {
 impl CharacterRaceFlags {
     #[allow(clippy::missing_const_for_fn)]
     pub fn as_test_case_value(&self) -> String {
+        use std::fmt::Write;
         let mut s = String::new();
         let mut first = true;
         if self.is_empty() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -34,7 +34,6 @@ impl CharacterRaceFlags {
             first = false;
         }
         if self.is_not_playable() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -42,7 +41,6 @@ impl CharacterRaceFlags {
             first = false;
         }
         if self.is_bare_feet() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -50,7 +48,6 @@ impl CharacterRaceFlags {
             first = false;
         }
         if self.is_can_current_form_mount() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -58,12 +55,14 @@ impl CharacterRaceFlags {
             first = false;
         }
         if self.is_unknown2() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
             write!(s, "UNKNOWN2").unwrap();
             first = false;
+        }
+        if first {
+            write!(s, "NONE").unwrap();
         }
         s
     }

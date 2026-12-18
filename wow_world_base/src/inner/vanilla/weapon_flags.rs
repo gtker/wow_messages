@@ -22,10 +22,10 @@ pub struct WeaponFlags {
 impl WeaponFlags {
     #[allow(clippy::missing_const_for_fn)]
     pub fn as_test_case_value(&self) -> String {
+        use std::fmt::Write;
         let mut s = String::new();
         let mut first = true;
         if self.is_empty() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -33,7 +33,6 @@ impl WeaponFlags {
             first = false;
         }
         if self.is_sheathe_weapons_automatically() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -41,7 +40,6 @@ impl WeaponFlags {
             first = false;
         }
         if self.is_sheathe_weapons_automatically_2() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -49,12 +47,14 @@ impl WeaponFlags {
             first = false;
         }
         if self.is_unsheathe_weapons() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
             write!(s, "UNSHEATHE_WEAPONS").unwrap();
             first = false;
+        }
+        if first {
+            write!(s, "NONE").unwrap();
         }
         s
     }

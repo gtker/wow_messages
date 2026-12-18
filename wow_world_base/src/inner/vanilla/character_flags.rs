@@ -20,10 +20,10 @@ pub struct CharacterFlags {
 impl CharacterFlags {
     #[allow(clippy::missing_const_for_fn)]
     pub fn as_test_case_value(&self) -> String {
+        use std::fmt::Write;
         let mut s = String::new();
         let mut first = true;
         if self.is_empty() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -31,7 +31,6 @@ impl CharacterFlags {
             first = false;
         }
         if self.is_locked_for_transfer() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -39,7 +38,6 @@ impl CharacterFlags {
             first = false;
         }
         if self.is_hide_helm() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -47,7 +45,6 @@ impl CharacterFlags {
             first = false;
         }
         if self.is_hide_cloak() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -55,7 +52,6 @@ impl CharacterFlags {
             first = false;
         }
         if self.is_ghost() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -63,12 +59,14 @@ impl CharacterFlags {
             first = false;
         }
         if self.is_rename() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
             write!(s, "RENAME").unwrap();
             first = false;
+        }
+        if first {
+            write!(s, "NONE").unwrap();
         }
         s
     }

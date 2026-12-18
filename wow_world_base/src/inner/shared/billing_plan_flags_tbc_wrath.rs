@@ -23,10 +23,10 @@ pub struct BillingPlanFlags {
 impl BillingPlanFlags {
     #[allow(clippy::missing_const_for_fn)]
     pub fn as_test_case_value(&self) -> String {
+        use std::fmt::Write;
         let mut s = String::new();
         let mut first = true;
         if self.is_empty() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -34,7 +34,6 @@ impl BillingPlanFlags {
             first = false;
         }
         if self.is_unused() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -42,7 +41,6 @@ impl BillingPlanFlags {
             first = false;
         }
         if self.is_recurring_bill() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -50,7 +48,6 @@ impl BillingPlanFlags {
             first = false;
         }
         if self.is_free_trial() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -58,7 +55,6 @@ impl BillingPlanFlags {
             first = false;
         }
         if self.is_igr() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -66,7 +62,6 @@ impl BillingPlanFlags {
             first = false;
         }
         if self.is_usage() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -74,7 +69,6 @@ impl BillingPlanFlags {
             first = false;
         }
         if self.is_time_mixture() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -82,7 +76,6 @@ impl BillingPlanFlags {
             first = false;
         }
         if self.is_restricted() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -90,12 +83,14 @@ impl BillingPlanFlags {
             first = false;
         }
         if self.is_enable_cais() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
             write!(s, "ENABLE_CAIS").unwrap();
             first = false;
+        }
+        if first {
+            write!(s, "NONE").unwrap();
         }
         s
     }

@@ -24,10 +24,10 @@ pub struct CastFlags {
 impl CastFlags {
     #[allow(clippy::missing_const_for_fn)]
     pub fn as_test_case_value(&self) -> String {
+        use std::fmt::Write;
         let mut s = String::new();
         let mut first = true;
         if self.is_empty() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -35,7 +35,6 @@ impl CastFlags {
             first = false;
         }
         if self.is_hidden_combatlog() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -43,7 +42,6 @@ impl CastFlags {
             first = false;
         }
         if self.is_unknown2() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -51,7 +49,6 @@ impl CastFlags {
             first = false;
         }
         if self.is_unknown3() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -59,7 +56,6 @@ impl CastFlags {
             first = false;
         }
         if self.is_unknown4() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -67,7 +63,6 @@ impl CastFlags {
             first = false;
         }
         if self.is_unknown5() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -75,7 +70,6 @@ impl CastFlags {
             first = false;
         }
         if self.is_ammo() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -83,7 +77,6 @@ impl CastFlags {
             first = false;
         }
         if self.is_unknown7() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -91,7 +84,6 @@ impl CastFlags {
             first = false;
         }
         if self.is_unknown8() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -99,12 +91,14 @@ impl CastFlags {
             first = false;
         }
         if self.is_unknown9() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
             write!(s, "UNKNOWN9").unwrap();
             first = false;
+        }
+        if first {
+            write!(s, "NONE").unwrap();
         }
         s
     }

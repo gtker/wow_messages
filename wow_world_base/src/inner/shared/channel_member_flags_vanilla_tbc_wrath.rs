@@ -21,10 +21,10 @@ pub struct ChannelMemberFlags {
 impl ChannelMemberFlags {
     #[allow(clippy::missing_const_for_fn)]
     pub fn as_test_case_value(&self) -> String {
+        use std::fmt::Write;
         let mut s = String::new();
         let mut first = true;
         if self.is_empty() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -32,7 +32,6 @@ impl ChannelMemberFlags {
             first = false;
         }
         if self.is_owner() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -40,7 +39,6 @@ impl ChannelMemberFlags {
             first = false;
         }
         if self.is_moderator() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -48,7 +46,6 @@ impl ChannelMemberFlags {
             first = false;
         }
         if self.is_voiced() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -56,7 +53,6 @@ impl ChannelMemberFlags {
             first = false;
         }
         if self.is_muted() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -64,7 +60,6 @@ impl ChannelMemberFlags {
             first = false;
         }
         if self.is_custom() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -72,12 +67,14 @@ impl ChannelMemberFlags {
             first = false;
         }
         if self.is_microphone_mute() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
             write!(s, "MICROPHONE_MUTE").unwrap();
             first = false;
+        }
+        if first {
+            write!(s, "NONE").unwrap();
         }
         s
     }

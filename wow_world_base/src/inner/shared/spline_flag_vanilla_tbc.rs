@@ -47,10 +47,10 @@ pub struct SplineFlag {
 impl SplineFlag {
     #[allow(clippy::missing_const_for_fn)]
     pub fn as_test_case_value(&self) -> String {
+        use std::fmt::Write;
         let mut s = String::new();
         let mut first = true;
         if self.is_empty() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -58,7 +58,6 @@ impl SplineFlag {
             first = false;
         }
         if self.is_done() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -66,7 +65,6 @@ impl SplineFlag {
             first = false;
         }
         if self.is_falling() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -74,7 +72,6 @@ impl SplineFlag {
             first = false;
         }
         if self.is_unknown3() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -82,7 +79,6 @@ impl SplineFlag {
             first = false;
         }
         if self.is_unknown4() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -90,7 +86,6 @@ impl SplineFlag {
             first = false;
         }
         if self.is_unknown5() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -98,7 +93,6 @@ impl SplineFlag {
             first = false;
         }
         if self.is_unknown6() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -106,7 +100,6 @@ impl SplineFlag {
             first = false;
         }
         if self.is_unknown7() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -114,7 +107,6 @@ impl SplineFlag {
             first = false;
         }
         if self.is_unknown8() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -122,7 +114,6 @@ impl SplineFlag {
             first = false;
         }
         if self.is_run_mode() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -130,7 +121,6 @@ impl SplineFlag {
             first = false;
         }
         if self.is_flying() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -138,7 +128,6 @@ impl SplineFlag {
             first = false;
         }
         if self.is_no_spline() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -146,7 +135,6 @@ impl SplineFlag {
             first = false;
         }
         if self.is_unknown12() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -154,7 +142,6 @@ impl SplineFlag {
             first = false;
         }
         if self.is_unknown13() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -162,7 +149,6 @@ impl SplineFlag {
             first = false;
         }
         if self.is_unknown14() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -170,7 +156,6 @@ impl SplineFlag {
             first = false;
         }
         if self.is_unknown15() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -178,7 +163,6 @@ impl SplineFlag {
             first = false;
         }
         if self.is_unknown16() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -186,7 +170,6 @@ impl SplineFlag {
             first = false;
         }
         if self.is_final_point() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -194,7 +177,6 @@ impl SplineFlag {
             first = false;
         }
         if self.is_final_target() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -202,7 +184,6 @@ impl SplineFlag {
             first = false;
         }
         if self.is_final_angle() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -210,7 +191,6 @@ impl SplineFlag {
             first = false;
         }
         if self.is_unknown19() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -218,7 +198,6 @@ impl SplineFlag {
             first = false;
         }
         if self.is_cyclic() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -226,7 +205,6 @@ impl SplineFlag {
             first = false;
         }
         if self.is_enter_cycle() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -234,7 +212,6 @@ impl SplineFlag {
             first = false;
         }
         if self.is_frozen() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -242,7 +219,6 @@ impl SplineFlag {
             first = false;
         }
         if self.is_unknown23() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -250,7 +226,6 @@ impl SplineFlag {
             first = false;
         }
         if self.is_unknown24() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -258,7 +233,6 @@ impl SplineFlag {
             first = false;
         }
         if self.is_unknown25() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -266,7 +240,6 @@ impl SplineFlag {
             first = false;
         }
         if self.is_unknown26() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -274,7 +247,6 @@ impl SplineFlag {
             first = false;
         }
         if self.is_unknown27() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -282,7 +254,6 @@ impl SplineFlag {
             first = false;
         }
         if self.is_unknown28() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -290,7 +261,6 @@ impl SplineFlag {
             first = false;
         }
         if self.is_unknown29() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -298,7 +268,6 @@ impl SplineFlag {
             first = false;
         }
         if self.is_unknown30() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -306,12 +275,14 @@ impl SplineFlag {
             first = false;
         }
         if self.is_unknown31() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
             write!(s, "UNKNOWN31").unwrap();
             first = false;
+        }
+        if first {
+            write!(s, "NONE").unwrap();
         }
         s
     }

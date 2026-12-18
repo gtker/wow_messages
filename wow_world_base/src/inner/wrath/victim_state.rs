@@ -23,10 +23,10 @@ pub struct VictimState {
 impl VictimState {
     #[allow(clippy::missing_const_for_fn)]
     pub fn as_test_case_value(&self) -> String {
+        use std::fmt::Write;
         let mut s = String::new();
         let mut first = true;
         if self.is_empty() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -34,7 +34,6 @@ impl VictimState {
             first = false;
         }
         if self.is_hit() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -42,7 +41,6 @@ impl VictimState {
             first = false;
         }
         if self.is_dodge() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -50,7 +48,6 @@ impl VictimState {
             first = false;
         }
         if self.is_parry() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -58,7 +55,6 @@ impl VictimState {
             first = false;
         }
         if self.is_interrupt() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -66,7 +62,6 @@ impl VictimState {
             first = false;
         }
         if self.is_blocks() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -74,7 +69,6 @@ impl VictimState {
             first = false;
         }
         if self.is_evades() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -82,7 +76,6 @@ impl VictimState {
             first = false;
         }
         if self.is_is_immune() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
@@ -90,12 +83,14 @@ impl VictimState {
             first = false;
         }
         if self.is_deflects() {
-            use std::fmt::Write;
             if !first {
                 write!(s, " | ").unwrap();
             }
             write!(s, "DEFLECTS").unwrap();
             first = false;
+        }
+        if first {
+            write!(s, "NONE").unwrap();
         }
         s
     }
