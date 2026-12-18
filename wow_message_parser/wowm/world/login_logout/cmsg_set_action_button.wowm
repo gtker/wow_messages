@@ -6,3 +6,19 @@ cmsg CMSG_SET_ACTION_BUTTON = 0x0128 {
 } {
     versions = "1 2 3";
 }
+
+test CMSG_SET_ACTION_BUTTON {
+    button = 74;
+    action = 6673;
+    misc = 0;
+    action_type = 0;
+} [
+    0x00, 0x09, /* size */
+    0x28, 0x01, 0x00, 0x00, /* opcode */
+    0x4A, /* button */
+    0x11, 0x1A, /* action */
+    0x00, /* misc */
+    0x00, /* action_type */
+] {
+    versions = "1.12";
+}

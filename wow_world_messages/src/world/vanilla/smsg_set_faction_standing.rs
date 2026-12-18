@@ -54,57 +54,6 @@ impl crate::Message for SMSG_SET_FACTION_STANDING {
         "SMSG_SET_FACTION_STANDING"
     }
 
-    #[cfg(feature = "print-testcase")]
-    fn to_test_case_string(&self) -> Option<String> {
-        use std::fmt::Write;
-        use crate::traits::Message;
-
-        let mut s = String::new();
-
-        writeln!(s, "test SMSG_SET_FACTION_STANDING {{").unwrap();
-        // Members
-        writeln!(s, "    amount_of_faction_standings = {};", self.faction_standings.len()).unwrap();
-        writeln!(s, "    faction_standings = [").unwrap();
-        for v in self.faction_standings.as_slice() {
-            writeln!(s, "        {{").unwrap();
-            // Members
-            writeln!(s, "            reputation_id = {};", v.reputation_id).unwrap();
-            writeln!(s, "            standing = {};", v.standing).unwrap();
-
-            writeln!(s, "        }},").unwrap();
-        }
-        writeln!(s, "    ];").unwrap();
-
-        writeln!(s, "}} [").unwrap();
-
-        let [a, b] = (u16::try_from(self.size() + 2).unwrap()).to_be_bytes();
-        writeln!(s, "    {a:#04X}, {b:#04X}, /* size */").unwrap();
-        let [a, b] = 292_u16.to_le_bytes();
-        writeln!(s, "    {a:#04X}, {b:#04X}, /* opcode */").unwrap();
-        let mut bytes: Vec<u8> = Vec::new();
-        self.write_into_vec(&mut bytes).unwrap();
-        let mut bytes = bytes.into_iter();
-
-        crate::util::write_bytes(&mut s, &mut bytes, 4, "amount_of_faction_standings", "    ");
-        if !self.faction_standings.is_empty() {
-            writeln!(s, "    /* faction_standings: FactionStanding[amount_of_faction_standings] start */").unwrap();
-            for (i, v) in self.faction_standings.iter().enumerate() {
-                writeln!(s, "    /* faction_standings: FactionStanding[amount_of_faction_standings] {i} start */").unwrap();
-                crate::util::write_bytes(&mut s, &mut bytes, 4, "reputation_id", "        ");
-                crate::util::write_bytes(&mut s, &mut bytes, 4, "standing", "        ");
-                writeln!(s, "    /* faction_standings: FactionStanding[amount_of_faction_standings] {i} end */").unwrap();
-            }
-            writeln!(s, "    /* faction_standings: FactionStanding[amount_of_faction_standings] end */").unwrap();
-        }
-
-
-        writeln!(s, "] {{").unwrap();
-        writeln!(s, "    versions = \"{}\";", std::env::var("WOWM_TEST_CASE_WORLD_VERSION").unwrap_or("1.12".to_string())).unwrap();
-        writeln!(s, "}}\n").unwrap();
-
-        Some(s)
-    }
-
     fn size_without_header(&self) -> u32 {
         self.size() as u32
     }
@@ -135,5 +84,92 @@ impl SMSG_SET_FACTION_STANDING {
         4 // amount_of_faction_standings: u32
         + self.faction_standings.len() * 8 // faction_standings: FactionStanding[amount_of_faction_standings]
     }
+}
+
+#[cfg(test)]
+mod test {
+    #![allow(clippy::missing_const_for_fn)]
+    use super::SMSG_SET_FACTION_STANDING;
+    use super::*;
+    use super::super::*;
+    use crate::vanilla::opcodes::ServerOpcodeMessage;
+    use crate::vanilla::{ClientMessage, ServerMessage};
+
+    const HEADER_SIZE: usize = 2 + 2;
+    const RAW0: [u8; 16] = [ 0x00, 0x0E, 0x24, 0x01, 0x01, 0x00, 0x00, 0x00, 0x13,
+         0x00, 0x00, 0x00, 0x37, 0x00, 0x00, 0x00, ];
+
+    pub(crate) fn expected0() -> SMSG_SET_FACTION_STANDING {
+        SMSG_SET_FACTION_STANDING {
+            faction_standings: vec![
+                FactionStanding {
+                    reputation_id: 0x13,
+                    standing: 0x37,
+                },
+            ],
+        }
+
+    }
+
+    // Generated from `wow_message_parser/wowm/world/faction/smsg_set_faction_standing.wowm` line 35.
+    #[cfg(feature = "sync")]
+    #[cfg_attr(feature = "sync", test)]
+    fn smsg_set_faction_standing0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::read_unencrypted(&mut std::io::Cursor::new(&RAW0)).unwrap();
+        let t = match t {
+            ServerOpcodeMessage::SMSG_SET_FACTION_STANDING(t) => t,
+            opcode => panic!("incorrect opcode. Expected SMSG_SET_FACTION_STANDING, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(t.size() + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.write_unencrypted_server(&mut std::io::Cursor::new(&mut dest)).unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+    // Generated from `wow_message_parser/wowm/world/faction/smsg_set_faction_standing.wowm` line 35.
+    #[cfg(feature = "tokio")]
+    #[cfg_attr(feature = "tokio", tokio::test)]
+    async fn tokio_smsg_set_faction_standing0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::tokio_read_unencrypted(&mut std::io::Cursor::new(&RAW0)).await.unwrap();
+        let t = match t {
+            ServerOpcodeMessage::SMSG_SET_FACTION_STANDING(t) => t,
+            opcode => panic!("incorrect opcode. Expected SMSG_SET_FACTION_STANDING, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(t.size() + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.tokio_write_unencrypted_server(&mut std::io::Cursor::new(&mut dest)).await.unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+    // Generated from `wow_message_parser/wowm/world/faction/smsg_set_faction_standing.wowm` line 35.
+    #[cfg(feature = "async-std")]
+    #[cfg_attr(feature = "async-std", async_std::test)]
+    async fn astd_smsg_set_faction_standing0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::astd_read_unencrypted(&mut async_std::io::Cursor::new(&RAW0)).await.unwrap();
+        let t = match t {
+            ServerOpcodeMessage::SMSG_SET_FACTION_STANDING(t) => t,
+            opcode => panic!("incorrect opcode. Expected SMSG_SET_FACTION_STANDING, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(t.size() + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.astd_write_unencrypted_server(&mut async_std::io::Cursor::new(&mut dest)).await.unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
 }
 

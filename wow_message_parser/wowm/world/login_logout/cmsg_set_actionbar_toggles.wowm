@@ -1,7 +1,16 @@
-#tag_all versions "1 2 3";
-
 cmsg CMSG_SET_ACTIONBAR_TOGGLES = 0x02BF {
     /// Emulators set PLAYER_FIELD_BYTES[2] to this unless it's 0.
     u8 action_bar;
+} {
+    versions = "1 2 3";
 }
 
+test CMSG_SET_ACTIONBAR_TOGGLES {
+    action_bar = 0;
+} [
+    0x00, 0x05, /* size */
+    0xBF, 0x02, 0x00, 0x00, /* opcode */
+    0x00, /* action_bar */
+] {
+    versions = "1.12";
+}

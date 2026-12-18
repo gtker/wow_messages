@@ -1,7 +1,18 @@
-#tag_all versions "1 2 3";
-
 smsg SMSG_TRAINER_BUY_SUCCEEDED = 0x01B3 {
     Guid guid;
     Spell id;
+} {
+    versions = "1 2 3";
 }
 
+test SMSG_TRAINER_BUY_SUCCEEDED {
+    guid = 17379390977306867804;
+    id = 6674;
+} [
+    0x00, 0x0E, /* size */
+    0xB3, 0x01, /* opcode */
+    0x5C, 0x38, 0x01, 0x8F, 0x03, 0x00, 0x30, 0xF1, /* guid */
+    0x12, 0x1A, 0x00, 0x00, /* id */
+] {
+    versions = "1.12";
+}

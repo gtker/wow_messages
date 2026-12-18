@@ -140,6 +140,7 @@ mod test_vanilla {
     use super::*;
     use super::super::*;
     use crate::vanilla::opcodes::ServerOpcodeMessage;
+    use core::time::Duration;
     use crate::vanilla::{ClientMessage, ServerMessage};
 
     const HEADER_SIZE: usize = 2 + 2;
@@ -398,6 +399,7 @@ mod test_tbc {
     use super::*;
     use super::super::*;
     use crate::tbc::opcodes::ServerOpcodeMessage;
+    use core::time::Duration;
     use crate::tbc::{ClientMessage, ServerMessage};
 
     const HEADER_SIZE: usize = 2 + 2;

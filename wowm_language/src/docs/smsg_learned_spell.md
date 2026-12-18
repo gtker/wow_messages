@@ -27,6 +27,15 @@ SMSG have a header of 4 bytes.
 | ------ | ----------------- | ---- | ---- | ------- |
 | 0x04 | 4 / Little | Spell | id |  |
 
+### Examples
+
+#### Example 1
+
+```c
+0, 6, // size
+43, 1, // opcode (299)
+17, 26, 0, 0, // id: Spell
+```
 ## Client Version 2.4.3
 
 ### Wowm Representation

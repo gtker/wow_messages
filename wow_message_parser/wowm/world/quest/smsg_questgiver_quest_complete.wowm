@@ -37,3 +37,23 @@ smsg SMSG_QUESTGIVER_QUEST_COMPLETE = 0x0191 {
 } {
     versions = "3.3.5";
 }
+
+test SMSG_QUESTGIVER_QUEST_COMPLETE {
+    quest_id = 783;
+    unknown = 3;
+    experience_reward = 40;
+    money_reward = 0;
+    amount_of_item_rewards = 0;
+    item_rewards = [
+    ];
+} [
+    0x00, 0x16, /* size */
+    0x91, 0x01, /* opcode */
+    0x0F, 0x03, 0x00, 0x00, /* quest_id */
+    0x03, 0x00, 0x00, 0x00, /* unknown */
+    0x28, 0x00, 0x00, 0x00, /* experience_reward */
+    0x00, 0x00, 0x00, 0x00, /* money_reward */
+    0x00, 0x00, 0x00, 0x00, /* amount_of_item_rewards */
+] {
+    versions = "1.12";
+}

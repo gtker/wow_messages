@@ -1,7 +1,6 @@
 use std::io::{Read, Write};
 
 use crate::Guid;
-use crate::shared::gold_vanilla_tbc_wrath::Gold;
 use crate::vanilla::ListInventoryItem;
 
 /// if `amount_of_items` is 0 it is supposedly followed by a single u8 with 0 to say that vendor has no items.
@@ -57,69 +56,6 @@ impl crate::Message for SMSG_LIST_INVENTORY {
         "SMSG_LIST_INVENTORY"
     }
 
-    #[cfg(feature = "print-testcase")]
-    fn to_test_case_string(&self) -> Option<String> {
-        use std::fmt::Write;
-        use crate::traits::Message;
-
-        let mut s = String::new();
-
-        writeln!(s, "test SMSG_LIST_INVENTORY {{").unwrap();
-        // Members
-        writeln!(s, "    vendor = {};", self.vendor.guid()).unwrap();
-        writeln!(s, "    amount_of_items = {};", self.items.len()).unwrap();
-        writeln!(s, "    items = [").unwrap();
-        for v in self.items.as_slice() {
-            writeln!(s, "        {{").unwrap();
-            // Members
-            writeln!(s, "            item_stack_count = {};", v.item_stack_count).unwrap();
-            writeln!(s, "            item = {};", v.item).unwrap();
-            writeln!(s, "            item_display_id = {};", v.item_display_id).unwrap();
-            writeln!(s, "            max_items = {};", v.max_items).unwrap();
-            writeln!(s, "            price = {};", v.price.as_int()).unwrap();
-            writeln!(s, "            max_durability = {};", v.max_durability).unwrap();
-            writeln!(s, "            durability = {};", v.durability).unwrap();
-
-            writeln!(s, "        }},").unwrap();
-        }
-        writeln!(s, "    ];").unwrap();
-
-        writeln!(s, "}} [").unwrap();
-
-        let [a, b] = (u16::try_from(self.size() + 2).unwrap()).to_be_bytes();
-        writeln!(s, "    {a:#04X}, {b:#04X}, /* size */").unwrap();
-        let [a, b] = 415_u16.to_le_bytes();
-        writeln!(s, "    {a:#04X}, {b:#04X}, /* opcode */").unwrap();
-        let mut bytes: Vec<u8> = Vec::new();
-        self.write_into_vec(&mut bytes).unwrap();
-        let mut bytes = bytes.into_iter();
-
-        crate::util::write_bytes(&mut s, &mut bytes, 8, "vendor", "    ");
-        crate::util::write_bytes(&mut s, &mut bytes, 1, "amount_of_items", "    ");
-        if !self.items.is_empty() {
-            writeln!(s, "    /* items: ListInventoryItem[amount_of_items] start */").unwrap();
-            for (i, v) in self.items.iter().enumerate() {
-                writeln!(s, "    /* items: ListInventoryItem[amount_of_items] {i} start */").unwrap();
-                crate::util::write_bytes(&mut s, &mut bytes, 4, "item_stack_count", "        ");
-                crate::util::write_bytes(&mut s, &mut bytes, 4, "item", "        ");
-                crate::util::write_bytes(&mut s, &mut bytes, 4, "item_display_id", "        ");
-                crate::util::write_bytes(&mut s, &mut bytes, 4, "max_items", "        ");
-                crate::util::write_bytes(&mut s, &mut bytes, 4, "price", "        ");
-                crate::util::write_bytes(&mut s, &mut bytes, 4, "max_durability", "        ");
-                crate::util::write_bytes(&mut s, &mut bytes, 4, "durability", "        ");
-                writeln!(s, "    /* items: ListInventoryItem[amount_of_items] {i} end */").unwrap();
-            }
-            writeln!(s, "    /* items: ListInventoryItem[amount_of_items] end */").unwrap();
-        }
-
-
-        writeln!(s, "] {{").unwrap();
-        writeln!(s, "    versions = \"{}\";", std::env::var("WOWM_TEST_CASE_WORLD_VERSION").unwrap_or("1".to_string())).unwrap();
-        writeln!(s, "}}\n").unwrap();
-
-        Some(s)
-    }
-
     fn size_without_header(&self) -> u32 {
         self.size() as u32
     }
@@ -154,5 +90,180 @@ impl SMSG_LIST_INVENTORY {
         + 1 // amount_of_items: u8
         + self.items.len() * 28 // items: ListInventoryItem[amount_of_items]
     }
+}
+
+#[cfg(test)]
+mod test {
+    #![allow(clippy::missing_const_for_fn)]
+    use super::SMSG_LIST_INVENTORY;
+    use super::*;
+    use super::super::*;
+    use crate::vanilla::opcodes::ServerOpcodeMessage;
+    use crate::Guid;
+    use crate::vanilla::{ClientMessage, ServerMessage};
+
+    const HEADER_SIZE: usize = 2 + 2;
+    const RAW0: [u8; 237] = [ 0x00, 0xEB, 0x9F, 0x01, 0x50, 0x38, 0x01, 0xBD, 0x04,
+         0x00, 0x30, 0xF1, 0x08, 0x01, 0x00, 0x00, 0x00, 0x4B, 0x09, 0x00, 0x00,
+         0xA7, 0x08, 0x00, 0x00, 0xFF, 0xFF, 0xFF, 0xFF, 0x4B, 0x00, 0x00, 0x00,
+         0x37, 0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00, 0x02, 0x00, 0x00, 0x00,
+         0x4D, 0x09, 0x00, 0x00, 0xA9, 0x08, 0x00, 0x00, 0xFF, 0xFF, 0xFF, 0xFF,
+         0x4B, 0x00, 0x00, 0x00, 0x28, 0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00,
+         0x03, 0x00, 0x00, 0x00, 0x4C, 0x09, 0x00, 0x00, 0xF6, 0x1A, 0x00, 0x00,
+         0xFF, 0xFF, 0xFF, 0xFF, 0x25, 0x00, 0x00, 0x00, 0x12, 0x00, 0x00, 0x00,
+         0x01, 0x00, 0x00, 0x00, 0x04, 0x00, 0x00, 0x00, 0x4F, 0x09, 0x00, 0x00,
+         0xF7, 0x1A, 0x00, 0x00, 0xFF, 0xFF, 0xFF, 0xFF, 0x39, 0x00, 0x00, 0x00,
+         0x19, 0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00, 0x05, 0x00, 0x00, 0x00,
+         0x50, 0x09, 0x00, 0x00, 0xF8, 0x1A, 0x00, 0x00, 0xFF, 0xFF, 0xFF, 0xFF,
+         0x25, 0x00, 0x00, 0x00, 0x12, 0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00,
+         0x06, 0x00, 0x00, 0x00, 0x51, 0x09, 0x00, 0x00, 0xF9, 0x1A, 0x00, 0x00,
+         0xFF, 0xFF, 0xFF, 0xFF, 0x25, 0x00, 0x00, 0x00, 0x12, 0x00, 0x00, 0x00,
+         0x01, 0x00, 0x00, 0x00, 0x07, 0x00, 0x00, 0x00, 0x20, 0x43, 0x00, 0x00,
+         0x30, 0x48, 0x00, 0x00, 0xFF, 0xFF, 0xFF, 0xFF, 0x22, 0x00, 0x00, 0x00,
+         0x19, 0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00, 0x08, 0x00, 0x00, 0x00,
+         0x51, 0x08, 0x00, 0x00, 0xE6, 0x48, 0x00, 0x00, 0xFF, 0xFF, 0xFF, 0xFF,
+         0x4D, 0x00, 0x00, 0x00, 0x23, 0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00, ];
+
+    pub(crate) fn expected0() -> SMSG_LIST_INVENTORY {
+        SMSG_LIST_INVENTORY {
+            vendor: Guid::new(0xF1300004BD013850),
+            items: vec![
+                ListInventoryItem {
+                    item_stack_count: 0x1,
+                    item: 0x94B,
+                    item_display_id: 0x8A7,
+                    max_items: 0xFFFFFFFF,
+                    price: Gold::try_from(0x4B).unwrap(),
+                    max_durability: 0x37,
+                    durability: 0x1,
+                },
+                ListInventoryItem {
+                    item_stack_count: 0x2,
+                    item: 0x94D,
+                    item_display_id: 0x8A9,
+                    max_items: 0xFFFFFFFF,
+                    price: Gold::try_from(0x4B).unwrap(),
+                    max_durability: 0x28,
+                    durability: 0x1,
+                },
+                ListInventoryItem {
+                    item_stack_count: 0x3,
+                    item: 0x94C,
+                    item_display_id: 0x1AF6,
+                    max_items: 0xFFFFFFFF,
+                    price: Gold::try_from(0x25).unwrap(),
+                    max_durability: 0x12,
+                    durability: 0x1,
+                },
+                ListInventoryItem {
+                    item_stack_count: 0x4,
+                    item: 0x94F,
+                    item_display_id: 0x1AF7,
+                    max_items: 0xFFFFFFFF,
+                    price: Gold::try_from(0x39).unwrap(),
+                    max_durability: 0x19,
+                    durability: 0x1,
+                },
+                ListInventoryItem {
+                    item_stack_count: 0x5,
+                    item: 0x950,
+                    item_display_id: 0x1AF8,
+                    max_items: 0xFFFFFFFF,
+                    price: Gold::try_from(0x25).unwrap(),
+                    max_durability: 0x12,
+                    durability: 0x1,
+                },
+                ListInventoryItem {
+                    item_stack_count: 0x6,
+                    item: 0x951,
+                    item_display_id: 0x1AF9,
+                    max_items: 0xFFFFFFFF,
+                    price: Gold::try_from(0x25).unwrap(),
+                    max_durability: 0x12,
+                    durability: 0x1,
+                },
+                ListInventoryItem {
+                    item_stack_count: 0x7,
+                    item: 0x4320,
+                    item_display_id: 0x4830,
+                    max_items: 0xFFFFFFFF,
+                    price: Gold::try_from(0x22).unwrap(),
+                    max_durability: 0x19,
+                    durability: 0x1,
+                },
+                ListInventoryItem {
+                    item_stack_count: 0x8,
+                    item: 0x851,
+                    item_display_id: 0x48E6,
+                    max_items: 0xFFFFFFFF,
+                    price: Gold::try_from(0x4D).unwrap(),
+                    max_durability: 0x23,
+                    durability: 0x1,
+                },
+            ],
+        }
+
+    }
+
+    // Generated from `wow_message_parser/wowm/world/item/smsg_list_inventory.wowm` line 48.
+    #[cfg(feature = "sync")]
+    #[cfg_attr(feature = "sync", test)]
+    fn smsg_list_inventory0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::read_unencrypted(&mut std::io::Cursor::new(&RAW0)).unwrap();
+        let t = match t {
+            ServerOpcodeMessage::SMSG_LIST_INVENTORY(t) => t,
+            opcode => panic!("incorrect opcode. Expected SMSG_LIST_INVENTORY, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(t.size() + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.write_unencrypted_server(&mut std::io::Cursor::new(&mut dest)).unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+    // Generated from `wow_message_parser/wowm/world/item/smsg_list_inventory.wowm` line 48.
+    #[cfg(feature = "tokio")]
+    #[cfg_attr(feature = "tokio", tokio::test)]
+    async fn tokio_smsg_list_inventory0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::tokio_read_unencrypted(&mut std::io::Cursor::new(&RAW0)).await.unwrap();
+        let t = match t {
+            ServerOpcodeMessage::SMSG_LIST_INVENTORY(t) => t,
+            opcode => panic!("incorrect opcode. Expected SMSG_LIST_INVENTORY, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(t.size() + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.tokio_write_unencrypted_server(&mut std::io::Cursor::new(&mut dest)).await.unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+    // Generated from `wow_message_parser/wowm/world/item/smsg_list_inventory.wowm` line 48.
+    #[cfg(feature = "async-std")]
+    #[cfg_attr(feature = "async-std", async_std::test)]
+    async fn astd_smsg_list_inventory0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::astd_read_unencrypted(&mut async_std::io::Cursor::new(&RAW0)).await.unwrap();
+        let t = match t {
+            ServerOpcodeMessage::SMSG_LIST_INVENTORY(t) => t,
+            opcode => panic!("incorrect opcode. Expected SMSG_LIST_INVENTORY, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(t.size() + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.astd_write_unencrypted_server(&mut async_std::io::Cursor::new(&mut dest)).await.unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
 }
 

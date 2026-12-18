@@ -33,3 +33,15 @@ CMSG have a header of 6 bytes.
 | 0x09 | 1 / - | u8 | misc |  |
 | 0x0A | 1 / - | u8 | action_type |  |
 
+### Examples
+
+#### Example 1
+
+```c
+0, 9, // size
+40, 1, 0, 0, // opcode (296)
+74, // button: u8
+17, 26, // action: u16
+0, // misc: u8
+0, // action_type: u8
+```

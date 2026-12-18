@@ -56,3 +56,37 @@ smsg SMSG_GOSSIP_MESSAGE = 0x017D {
     paste_versions = "2.4 3.3.5";
 }
 
+
+test SMSG_GOSSIP_MESSAGE {
+    guid = 17379390965327935586;
+    title_text_id = 4938;
+    amount_of_gossip_items = 0;
+    gossips = [
+    ];
+    amount_of_quests = 1;
+    quests = [
+        {
+            quest_id = 783;
+            quest_icon = 4;
+            level = 1;
+            title = "A Threat Within";
+        },
+    ];
+} [
+    0x00, 0x32, /* size */
+    0x7D, 0x01, /* opcode */
+    0x62, 0x38, 0x01, 0xC5, 0x00, 0x00, 0x30, 0xF1, /* guid */
+    0x4A, 0x13, 0x00, 0x00, /* title_text_id */
+    0x00, 0x00, 0x00, 0x00, /* amount_of_gossip_items */
+    0x01, 0x00, 0x00, 0x00, /* amount_of_quests */
+    /* quests: QuestItem[amount_of_quests] start */
+    /* quests: QuestItem[amount_of_quests] 0 start */
+        0x0F, 0x03, 0x00, 0x00, /* quest_id */
+        0x04, 0x00, 0x00, 0x00, /* quest_icon */
+        0x01, 0x00, 0x00, 0x00, /* level */
+        0x41, 0x20, 0x54, 0x68, 0x72, 0x65, 0x61, 0x74, 0x20, 0x57, 0x69, 0x74, 0x68, 0x69, 0x6E, 0x00, /* title */
+    /* quests: QuestItem[amount_of_quests] 0 end */
+    /* quests: QuestItem[amount_of_quests] end */
+] {
+    versions = "1.12";
+}

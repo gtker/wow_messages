@@ -20,3 +20,15 @@ cmsg CMSG_GOSSIP_SELECT_OPTION = 0x017C {
 } {
     versions = "2 3";
 }
+
+test CMSG_GOSSIP_SELECT_OPTION {
+    guid = 17379390977306867804;
+    gossip_list_id = 0;
+} [
+    0x00, 0x10, /* size */
+    0x7C, 0x01, 0x00, 0x00, /* opcode */
+    0x5C, 0x38, 0x01, 0x8F, 0x03, 0x00, 0x30, 0xF1, /* guid */
+    0x00, 0x00, 0x00, 0x00, /* gossip_list_id */
+] {
+    versions = "1.12";
+}

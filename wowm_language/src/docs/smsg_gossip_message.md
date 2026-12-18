@@ -37,6 +37,24 @@ SMSG have a header of 4 bytes.
 | - | 4 / Little | u32 | amount_of_quests |  |
 | - | ? / - | [QuestItem](questitem.md)[amount_of_quests] | quests |  |
 
+### Examples
+
+#### Example 1
+
+```c
+0, 50, // size
+125, 1, // opcode (381)
+98, 56, 1, 197, 0, 0, 48, 241, // guid: Guid
+74, 19, 0, 0, // title_text_id: u32
+0, 0, 0, 0, // amount_of_gossip_items: u32
+// gossips: GossipItem[amount_of_gossip_items]
+1, 0, 0, 0, // amount_of_quests: u32
+15, 3, 0, 0, // [0].QuestItem.quest_id: u32
+4, 0, 0, 0, // [0].QuestItem.quest_icon: u32
+1, 0, 0, 0, // [0].QuestItem.level: Level32
+65, 32, 84, 104, 114, 101, 97, 116, 32, 87, 105, 116, 104, 105, 110, 0, // [0].QuestItem.title: CString
+// quests: QuestItem[amount_of_quests]
+```
 ## Client Version 2.4
 
 ### Wowm Representation

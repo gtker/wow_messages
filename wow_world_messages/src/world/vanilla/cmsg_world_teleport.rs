@@ -87,6 +87,7 @@ mod test {
     use super::*;
     use super::super::*;
     use crate::vanilla::opcodes::ClientOpcodeMessage;
+    use core::time::Duration;
     use crate::vanilla::{ClientMessage, ServerMessage};
 
     const HEADER_SIZE: usize = 2 + 4;

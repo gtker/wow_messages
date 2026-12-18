@@ -11,3 +11,13 @@ smsg SMSG_LEARNED_SPELL = 0x012B {
 } {
     versions = "3.3.5";
 }
+
+test SMSG_LEARNED_SPELL {
+    id = 6673;
+} [
+    0x00, 0x06, /* size */
+    0x2B, 0x01, /* opcode */
+    0x11, 0x1A, 0x00, 0x00, /* id */
+] {
+    versions = "1.12";
+}

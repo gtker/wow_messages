@@ -29,6 +29,18 @@ SMSG have a header of 4 bytes.
 | 0x04 | 4 / Little | u32 | amount_of_faction_standings |  |
 | 0x08 | ? / - | [FactionStanding](factionstanding.md)[amount_of_faction_standings] | faction_standings |  |
 
+### Examples
+
+#### Example 1
+
+```c
+0, 14, // size
+36, 1, // opcode (292)
+1, 0, 0, 0, // amount_of_faction_standings: u32
+19, 0, 0, 0, // [0].FactionStanding.reputation_id: u32
+55, 0, 0, 0, // [0].FactionStanding.standing: i32
+// faction_standings: FactionStanding[amount_of_faction_standings]
+```
 ## Client Version 2.4.3
 
 ### Wowm Representation

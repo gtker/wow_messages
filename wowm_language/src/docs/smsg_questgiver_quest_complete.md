@@ -37,6 +37,20 @@ SMSG have a header of 4 bytes.
 | 0x14 | 4 / Little | u32 | amount_of_item_rewards |  |
 | 0x18 | ? / - | [QuestItemReward](questitemreward.md)[amount_of_item_rewards] | item_rewards |  |
 
+### Examples
+
+#### Example 1
+
+```c
+0, 22, // size
+145, 1, // opcode (401)
+15, 3, 0, 0, // quest_id: u32
+3, 0, 0, 0, // unknown: u32
+40, 0, 0, 0, // experience_reward: u32
+0, 0, 0, 0, // money_reward: Gold
+0, 0, 0, 0, // amount_of_item_rewards: u32
+// item_rewards: QuestItemReward[amount_of_item_rewards]
+```
 ## Client Version 2.4.3
 
 ### Wowm Representation

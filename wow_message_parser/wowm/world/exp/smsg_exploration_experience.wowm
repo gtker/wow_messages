@@ -6,3 +6,15 @@ smsg SMSG_EXPLORATION_EXPERIENCE = 0x01F8 {
 }
 
 
+
+test SMSG_EXPLORATION_EXPERIENCE {
+    area = NORTHSHIRE_ABBEY;
+    experience = 0;
+} [
+    0x00, 0x0A, /* size */
+    0xF8, 0x01, /* opcode */
+    0x18, 0x00, 0x00, 0x00, /* area */
+    0x00, 0x00, 0x00, 0x00, /* experience */
+] {
+    versions = "1.12";
+}

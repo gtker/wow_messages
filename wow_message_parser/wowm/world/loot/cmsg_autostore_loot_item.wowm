@@ -1,6 +1,15 @@
-#tag_all versions "1 2 3";
-
 cmsg CMSG_AUTOSTORE_LOOT_ITEM = 0x0108 {
     u8 item_slot;
+} {
+    versions = "1 2 3";
 }
 
+test CMSG_AUTOSTORE_LOOT_ITEM {
+    item_slot = 0;
+} [
+    0x00, 0x05, /* size */
+    0x08, 0x01, 0x00, 0x00, /* opcode */
+    0x00, /* item_slot */
+] {
+    versions = "1.12";
+}

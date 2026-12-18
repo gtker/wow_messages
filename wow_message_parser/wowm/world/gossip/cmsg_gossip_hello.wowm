@@ -1,6 +1,15 @@
-#tag_all versions "1 2 3";
-
 cmsg CMSG_GOSSIP_HELLO = 0x017B {
     Guid guid;
+} {
+    versions = "1 2 3";
 }
 
+test CMSG_GOSSIP_HELLO {
+    guid = 17379390965327935586;
+} [
+    0x00, 0x0C, /* size */
+    0x7B, 0x01, 0x00, 0x00, /* opcode */
+    0x62, 0x38, 0x01, 0xC5, 0x00, 0x00, 0x30, 0xF1, /* guid */
+] {
+    versions = "1.12";
+}

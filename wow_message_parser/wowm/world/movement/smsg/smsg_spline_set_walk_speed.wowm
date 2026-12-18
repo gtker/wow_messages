@@ -1,7 +1,18 @@
-#tag_all versions "1.12 2 3";
-
 smsg SMSG_SPLINE_SET_WALK_SPEED = 0x0301 {
     PackedGuid guid;
     f32 speed;
+} {
+    versions = "1.12 2 3";
 }
 
+test SMSG_SPLINE_SET_WALK_SPEED {
+    guid = 17379391150934276343;
+    speed = 1.66667;
+} [
+    0x00, 0x0E, /* size */
+    0x01, 0x03, /* opcode */
+    0xDF, 0xF7, 0x38, 0x01, 0xFC, 0x2B, 0x30, 0xF1, /* guid */
+    0x71, 0x55, 0xD5, 0x3F, /* speed */
+] {
+    versions = "1.12";
+}

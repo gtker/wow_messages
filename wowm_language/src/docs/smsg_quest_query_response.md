@@ -77,6 +77,77 @@ SMSG have a header of 4 bytes.
 | - | 64 / - | [QuestObjective](questobjective.md)[4] | objectives |  |
 | - | ? / - | CString[4] | objective_texts |  |
 
+### Examples
+
+#### Example 1
+
+```c
+2, 234, // size
+93, 0, // opcode (93)
+15, 3, 0, 0, // quest_id: u32
+2, 0, 0, 0, // quest_method: u32
+1, 0, 0, 0, // quest_level: Level32
+9, 0, 0, 0, // zone_or_sort: u32
+0, 0, 0, 0, // quest_type: u32
+0, 0, 0, 0, // reputation_objective_faction: Faction NONE (0)
+0, 0, 0, 0, // reputation_objective_value: u32
+0, 0, 0, 0, // required_opposite_faction: Faction NONE (0)
+0, 0, 0, 0, // required_opposite_reputation_value: u32
+7, 0, 0, 0, // next_quest_in_chain: u32
+0, 0, 0, 0, // money_reward: Gold
+30, 0, 0, 0, // max_level_money_reward: Gold
+0, 0, 0, 0, // reward_spell: u32
+0, 0, 0, 0, // source_item_id: u32
+8, 0, 0, 0, // quest_flags: u32
+0, 0, 0, 0, // [0].QuestItemReward.item: Item
+0, 0, 0, 0, // [0].QuestItemReward.item_count: u32
+0, 0, 0, 0, // [1].QuestItemReward.item: Item
+0, 0, 0, 0, // [1].QuestItemReward.item_count: u32
+0, 0, 0, 0, // [2].QuestItemReward.item: Item
+0, 0, 0, 0, // [2].QuestItemReward.item_count: u32
+0, 0, 0, 0, // [3].QuestItemReward.item: Item
+0, 0, 0, 0, // [3].QuestItemReward.item_count: u32
+// rewards: QuestItemReward[4]
+0, 0, 0, 0, // [0].QuestItemReward.item: Item
+0, 0, 0, 0, // [0].QuestItemReward.item_count: u32
+0, 0, 0, 0, // [1].QuestItemReward.item: Item
+0, 0, 0, 0, // [1].QuestItemReward.item_count: u32
+0, 0, 0, 0, // [2].QuestItemReward.item: Item
+0, 0, 0, 0, // [2].QuestItemReward.item_count: u32
+0, 0, 0, 0, // [3].QuestItemReward.item: Item
+0, 0, 0, 0, // [3].QuestItemReward.item_count: u32
+0, 0, 0, 0, // [4].QuestItemReward.item: Item
+0, 0, 0, 0, // [4].QuestItemReward.item_count: u32
+0, 0, 0, 0, // [5].QuestItemReward.item: Item
+0, 0, 0, 0, // [5].QuestItemReward.item_count: u32
+// choice_rewards: QuestItemReward[6]
+0, 0, 0, 0, // point_map_id: u32
+0, 0, 0, 0, // Vector2d.x: f32
+0, 0, 0, 0, // Vector2d.y: f32
+0, 0, 0, 0, // point_opt: u32
+65, 32, 84, 104, 114, 101, 97, 116, 32, 87, 105, 116, 104, 105, 110, 0, // title: CString
+83, 112, 101, 97, 107, 32, 119, 105, 116, 104, 32, 77, 97, 114, 115, 104, 97, 108, 32, 77, 99, 66, 114, 105, 100, 101, 46, 0, // objective_text: CString
+73, 32, 104, 111, 112, 101, 32, 121, 111, 117, 32, 115, 116, 114, 97, 112, 112, 101, 100, 32, 121, 111, 117, 114, 32, 98, 101, 108, 116, 32, 111, 110, 32, 116, 105, 103, 104, 116, 44, 32, 121, 111, 117, 110, 103, 32, 36, 99, 44, 32, 98, 101, 99, 97, 117, 115, 101, 32, 116, 104, 101, 114, 101, 32, 105, 115, 32, 119, 111, 114, 107, 32, 116, 111, 32, 100, 111, 32, 104, 101, 114, 101, 32, 105, 110, 32, 78, 111, 114, 116, 104, 115, 104, 105, 114, 101, 46, 36, 66, 36, 66, 65, 110, 100, 32, 73, 32, 100, 111, 110, 39, 116, 32, 109, 101, 97, 110, 32, 102, 97, 114, 109, 105, 110, 103, 46, 36, 66, 36, 66, 84, 104, 101, 32, 83, 116, 111, 114, 109, 119, 105, 110, 100, 32, 103, 117, 97, 114, 100, 115, 32, 97, 114, 101, 32, 104, 97, 114, 100, 32, 112, 114, 101, 115, 115, 101, 100, 32, 116, 111, 32, 107, 101, 101, 112, 32, 116, 104, 101, 32, 112, 101, 97, 99, 101, 32, 104, 101, 114, 101, 44, 32, 119, 105, 116, 104, 32, 115, 111, 32, 109, 97, 110, 121, 32, 111, 102, 32, 117, 115, 32, 105, 110, 32, 100, 105, 115, 116, 97, 110, 116, 32, 108, 97, 110, 100, 115, 32, 97, 110, 100, 32, 115, 111, 32, 109, 97, 110, 121, 32, 116, 104, 114, 101, 97, 116, 115, 32, 112, 114, 101, 115, 115, 105, 110, 103, 32, 99, 108, 111, 115, 101, 46, 32, 32, 65, 110, 100, 32, 115, 111, 32, 119, 101, 39, 114, 101, 32, 101, 110, 108, 105, 115, 116, 105, 110, 103, 32, 116, 104, 101, 32, 97, 105, 100, 32, 111, 102, 32, 97, 110, 121, 111, 110, 101, 32, 119, 105, 108, 108, 105, 110, 103, 32, 116, 111, 32, 100, 101, 102, 101, 110, 100, 32, 116, 104, 101, 105, 114, 32, 104, 111, 109, 101, 46, 32, 32, 65, 110, 100, 32, 116, 104, 101, 105, 114, 32, 97, 108, 108, 105, 97, 110, 99, 101, 46, 36, 66, 36, 66, 73, 102, 32, 121, 111, 117, 39, 114, 101, 32, 104, 101, 114, 101, 32, 116, 111, 32, 97, 110, 115, 119, 101, 114, 32, 116, 104, 101, 32, 99, 97, 108, 108, 44, 32, 116, 104, 101, 110, 32, 115, 112, 101, 97, 107, 32, 119, 105, 116, 104, 32, 109, 121, 32, 115, 117, 112, 101, 114, 105, 111, 114, 44, 32, 77, 97, 114, 115, 104, 97, 108, 32, 77, 99, 66, 114, 105, 100, 101, 46, 32, 32, 72, 101, 39, 115, 32, 105, 110, 115, 105, 100, 101, 32, 116, 104, 101, 32, 97, 98, 98, 101, 121, 32, 98, 101, 104, 105, 110, 100, 32, 109, 101, 46, 0, // details: CString
+0, // end_text: CString
+0, 0, 0, 0, // [0].QuestObjective.creature_id: u32
+0, 0, 0, 0, // [0].QuestObjective.kill_count: u32
+0, 0, 0, 0, // [0].QuestObjective.required_item_id: u32
+0, 0, 0, 0, // [0].QuestObjective.required_item_count: u32
+0, 0, 0, 0, // [1].QuestObjective.creature_id: u32
+0, 0, 0, 0, // [1].QuestObjective.kill_count: u32
+0, 0, 0, 0, // [1].QuestObjective.required_item_id: u32
+0, 0, 0, 0, // [1].QuestObjective.required_item_count: u32
+0, 0, 0, 0, // [2].QuestObjective.creature_id: u32
+0, 0, 0, 0, // [2].QuestObjective.kill_count: u32
+0, 0, 0, 0, // [2].QuestObjective.required_item_id: u32
+0, 0, 0, 0, // [2].QuestObjective.required_item_count: u32
+0, 0, 0, 0, // [3].QuestObjective.creature_id: u32
+0, 0, 0, 0, // [3].QuestObjective.kill_count: u32
+0, 0, 0, 0, // [3].QuestObjective.required_item_id: u32
+0, 0, 0, 0, // [3].QuestObjective.required_item_count: u32
+// objectives: QuestObjective[4]
+0, 0, 0, 0, // objective_texts: CString[4]
+```
 ## Client Version 2.4.3
 
 ### Wowm Representation

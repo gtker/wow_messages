@@ -1,4 +1,11 @@
-#tag_all versions "1 2 3";
+cmsg CMSG_TUTORIAL_CLEAR = 0x00FF {} {
+    versions = "1 2 3";
+}
 
-cmsg CMSG_TUTORIAL_CLEAR = 0x00FF {}
-
+test CMSG_TUTORIAL_CLEAR {
+} [
+    0x00, 0x04, /* size */
+    0xFF, 0x00, 0x00, 0x00, /* opcode */
+] {
+    versions = "1.12";
+}

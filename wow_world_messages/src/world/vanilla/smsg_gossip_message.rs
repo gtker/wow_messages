@@ -1,7 +1,6 @@
 use std::io::{Read, Write};
 
 use crate::Guid;
-use crate::shared::level_vanilla_tbc_wrath::Level;
 use crate::vanilla::{
     GossipItem, QuestItem,
 };
@@ -92,91 +91,6 @@ impl crate::Message for SMSG_GOSSIP_MESSAGE {
         "SMSG_GOSSIP_MESSAGE"
     }
 
-    #[cfg(feature = "print-testcase")]
-    fn to_test_case_string(&self) -> Option<String> {
-        use std::fmt::Write;
-        use crate::traits::Message;
-
-        let mut s = String::new();
-
-        writeln!(s, "test SMSG_GOSSIP_MESSAGE {{").unwrap();
-        // Members
-        writeln!(s, "    guid = {};", self.guid.guid()).unwrap();
-        writeln!(s, "    title_text_id = {};", self.title_text_id).unwrap();
-        writeln!(s, "    amount_of_gossip_items = {};", self.gossips.len()).unwrap();
-        writeln!(s, "    gossips = [").unwrap();
-        for v in self.gossips.as_slice() {
-            writeln!(s, "        {{").unwrap();
-            // Members
-            writeln!(s, "            id = {};", v.id).unwrap();
-            writeln!(s, "            item_icon = {};", v.item_icon).unwrap();
-            writeln!(s, "            coded = {};", if v.coded { "TRUE" } else { "FALSE" }).unwrap();
-            writeln!(s, "            message = \"{}\";", v.message).unwrap();
-
-            writeln!(s, "        }},").unwrap();
-        }
-        writeln!(s, "    ];").unwrap();
-        writeln!(s, "    amount_of_quests = {};", self.quests.len()).unwrap();
-        writeln!(s, "    quests = [").unwrap();
-        for v in self.quests.as_slice() {
-            writeln!(s, "        {{").unwrap();
-            // Members
-            writeln!(s, "            quest_id = {};", v.quest_id).unwrap();
-            writeln!(s, "            quest_icon = {};", v.quest_icon).unwrap();
-            writeln!(s, "            level = {};", v.level.as_int()).unwrap();
-            writeln!(s, "            title = \"{}\";", v.title).unwrap();
-
-            writeln!(s, "        }},").unwrap();
-        }
-        writeln!(s, "    ];").unwrap();
-
-        writeln!(s, "}} [").unwrap();
-
-        let [a, b] = (u16::try_from(self.size() + 2).unwrap()).to_be_bytes();
-        writeln!(s, "    {a:#04X}, {b:#04X}, /* size */").unwrap();
-        let [a, b] = 381_u16.to_le_bytes();
-        writeln!(s, "    {a:#04X}, {b:#04X}, /* opcode */").unwrap();
-        let mut bytes: Vec<u8> = Vec::new();
-        self.write_into_vec(&mut bytes).unwrap();
-        let mut bytes = bytes.into_iter();
-
-        crate::util::write_bytes(&mut s, &mut bytes, 8, "guid", "    ");
-        crate::util::write_bytes(&mut s, &mut bytes, 4, "title_text_id", "    ");
-        crate::util::write_bytes(&mut s, &mut bytes, 4, "amount_of_gossip_items", "    ");
-        if !self.gossips.is_empty() {
-            writeln!(s, "    /* gossips: GossipItem[amount_of_gossip_items] start */").unwrap();
-            for (i, v) in self.gossips.iter().enumerate() {
-                writeln!(s, "    /* gossips: GossipItem[amount_of_gossip_items] {i} start */").unwrap();
-                crate::util::write_bytes(&mut s, &mut bytes, 4, "id", "        ");
-                crate::util::write_bytes(&mut s, &mut bytes, 1, "item_icon", "        ");
-                crate::util::write_bytes(&mut s, &mut bytes, 1, "coded", "        ");
-                crate::util::write_bytes(&mut s, &mut bytes, v.message.len() + 1, "message", "        ");
-                writeln!(s, "    /* gossips: GossipItem[amount_of_gossip_items] {i} end */").unwrap();
-            }
-            writeln!(s, "    /* gossips: GossipItem[amount_of_gossip_items] end */").unwrap();
-        }
-        crate::util::write_bytes(&mut s, &mut bytes, 4, "amount_of_quests", "    ");
-        if !self.quests.is_empty() {
-            writeln!(s, "    /* quests: QuestItem[amount_of_quests] start */").unwrap();
-            for (i, v) in self.quests.iter().enumerate() {
-                writeln!(s, "    /* quests: QuestItem[amount_of_quests] {i} start */").unwrap();
-                crate::util::write_bytes(&mut s, &mut bytes, 4, "quest_id", "        ");
-                crate::util::write_bytes(&mut s, &mut bytes, 4, "quest_icon", "        ");
-                crate::util::write_bytes(&mut s, &mut bytes, 4, "level", "        ");
-                crate::util::write_bytes(&mut s, &mut bytes, v.title.len() + 1, "title", "        ");
-                writeln!(s, "    /* quests: QuestItem[amount_of_quests] {i} end */").unwrap();
-            }
-            writeln!(s, "    /* quests: QuestItem[amount_of_quests] end */").unwrap();
-        }
-
-
-        writeln!(s, "] {{").unwrap();
-        writeln!(s, "    versions = \"{}\";", std::env::var("WOWM_TEST_CASE_WORLD_VERSION").unwrap_or("1.12".to_string())).unwrap();
-        writeln!(s, "}}\n").unwrap();
-
-        Some(s)
-    }
-
     fn size_without_header(&self) -> u32 {
         self.size() as u32
     }
@@ -225,5 +139,101 @@ impl SMSG_GOSSIP_MESSAGE {
         + 4 // amount_of_quests: u32
         + self.quests.iter().fold(0, |acc, x| acc + x.size()) // quests: QuestItem[amount_of_quests]
     }
+}
+
+#[cfg(test)]
+mod test {
+    #![allow(clippy::missing_const_for_fn)]
+    use super::SMSG_GOSSIP_MESSAGE;
+    use super::*;
+    use super::super::*;
+    use crate::vanilla::opcodes::ServerOpcodeMessage;
+    use crate::Guid;
+    use crate::vanilla::{ClientMessage, ServerMessage};
+
+    const HEADER_SIZE: usize = 2 + 2;
+    const RAW0: [u8; 52] = [ 0x00, 0x32, 0x7D, 0x01, 0x62, 0x38, 0x01, 0xC5, 0x00,
+         0x00, 0x30, 0xF1, 0x4A, 0x13, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x01,
+         0x00, 0x00, 0x00, 0x0F, 0x03, 0x00, 0x00, 0x04, 0x00, 0x00, 0x00, 0x01,
+         0x00, 0x00, 0x00, 0x41, 0x20, 0x54, 0x68, 0x72, 0x65, 0x61, 0x74, 0x20,
+         0x57, 0x69, 0x74, 0x68, 0x69, 0x6E, 0x00, ];
+
+    pub(crate) fn expected0() -> SMSG_GOSSIP_MESSAGE {
+        SMSG_GOSSIP_MESSAGE {
+            guid: Guid::new(0xF1300000C5013862),
+            title_text_id: 0x134A,
+            gossips: vec![ ],
+            quests: vec![
+                QuestItem {
+                    quest_id: 0x30F,
+                    quest_icon: 0x4,
+                    level: Level::try_from(0x1).unwrap(),
+                    title: String::from("A Threat Within"),
+                },
+            ],
+        }
+
+    }
+
+    // Generated from `wow_message_parser/wowm/world/gossip/smsg_gossip_message.wowm` line 60.
+    #[cfg(feature = "sync")]
+    #[cfg_attr(feature = "sync", test)]
+    fn smsg_gossip_message0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::read_unencrypted(&mut std::io::Cursor::new(&RAW0)).unwrap();
+        let t = match t {
+            ServerOpcodeMessage::SMSG_GOSSIP_MESSAGE(t) => t,
+            opcode => panic!("incorrect opcode. Expected SMSG_GOSSIP_MESSAGE, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(t.size() + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.write_unencrypted_server(&mut std::io::Cursor::new(&mut dest)).unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+    // Generated from `wow_message_parser/wowm/world/gossip/smsg_gossip_message.wowm` line 60.
+    #[cfg(feature = "tokio")]
+    #[cfg_attr(feature = "tokio", tokio::test)]
+    async fn tokio_smsg_gossip_message0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::tokio_read_unencrypted(&mut std::io::Cursor::new(&RAW0)).await.unwrap();
+        let t = match t {
+            ServerOpcodeMessage::SMSG_GOSSIP_MESSAGE(t) => t,
+            opcode => panic!("incorrect opcode. Expected SMSG_GOSSIP_MESSAGE, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(t.size() + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.tokio_write_unencrypted_server(&mut std::io::Cursor::new(&mut dest)).await.unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+    // Generated from `wow_message_parser/wowm/world/gossip/smsg_gossip_message.wowm` line 60.
+    #[cfg(feature = "async-std")]
+    #[cfg_attr(feature = "async-std", async_std::test)]
+    async fn astd_smsg_gossip_message0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::astd_read_unencrypted(&mut async_std::io::Cursor::new(&RAW0)).await.unwrap();
+        let t = match t {
+            ServerOpcodeMessage::SMSG_GOSSIP_MESSAGE(t) => t,
+            opcode => panic!("incorrect opcode. Expected SMSG_GOSSIP_MESSAGE, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(t.size() + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.astd_write_unencrypted_server(&mut async_std::io::Cursor::new(&mut dest)).await.unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
 }
 

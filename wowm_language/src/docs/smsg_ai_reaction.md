@@ -29,3 +29,13 @@ SMSG have a header of 4 bytes.
 | 0x04 | 8 / Little | [Guid](../types/packed-guid.md) | guid |  |
 | 0x0C | 4 / - | [AiReaction](aireaction.md) | reaction |  |
 
+### Examples
+
+#### Example 1
+
+```c
+0, 14, // size
+60, 1, // opcode (316)
+88, 56, 1, 43, 1, 0, 48, 241, // guid: Guid
+2, 0, 0, 0, // reaction: AiReaction HOSTILE (2)
+```

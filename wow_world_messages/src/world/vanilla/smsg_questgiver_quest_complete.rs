@@ -80,65 +80,6 @@ impl crate::Message for SMSG_QUESTGIVER_QUEST_COMPLETE {
         "SMSG_QUESTGIVER_QUEST_COMPLETE"
     }
 
-    #[cfg(feature = "print-testcase")]
-    fn to_test_case_string(&self) -> Option<String> {
-        use std::fmt::Write;
-        use crate::traits::Message;
-
-        let mut s = String::new();
-
-        writeln!(s, "test SMSG_QUESTGIVER_QUEST_COMPLETE {{").unwrap();
-        // Members
-        writeln!(s, "    quest_id = {};", self.quest_id).unwrap();
-        writeln!(s, "    unknown = {};", self.unknown).unwrap();
-        writeln!(s, "    experience_reward = {};", self.experience_reward).unwrap();
-        writeln!(s, "    money_reward = {};", self.money_reward.as_int()).unwrap();
-        writeln!(s, "    amount_of_item_rewards = {};", self.item_rewards.len()).unwrap();
-        writeln!(s, "    item_rewards = [").unwrap();
-        for v in self.item_rewards.as_slice() {
-            writeln!(s, "        {{").unwrap();
-            // Members
-            writeln!(s, "            item = {};", v.item).unwrap();
-            writeln!(s, "            item_count = {};", v.item_count).unwrap();
-
-            writeln!(s, "        }},").unwrap();
-        }
-        writeln!(s, "    ];").unwrap();
-
-        writeln!(s, "}} [").unwrap();
-
-        let [a, b] = (u16::try_from(self.size() + 2).unwrap()).to_be_bytes();
-        writeln!(s, "    {a:#04X}, {b:#04X}, /* size */").unwrap();
-        let [a, b] = 401_u16.to_le_bytes();
-        writeln!(s, "    {a:#04X}, {b:#04X}, /* opcode */").unwrap();
-        let mut bytes: Vec<u8> = Vec::new();
-        self.write_into_vec(&mut bytes).unwrap();
-        let mut bytes = bytes.into_iter();
-
-        crate::util::write_bytes(&mut s, &mut bytes, 4, "quest_id", "    ");
-        crate::util::write_bytes(&mut s, &mut bytes, 4, "unknown", "    ");
-        crate::util::write_bytes(&mut s, &mut bytes, 4, "experience_reward", "    ");
-        crate::util::write_bytes(&mut s, &mut bytes, 4, "money_reward", "    ");
-        crate::util::write_bytes(&mut s, &mut bytes, 4, "amount_of_item_rewards", "    ");
-        if !self.item_rewards.is_empty() {
-            writeln!(s, "    /* item_rewards: QuestItemReward[amount_of_item_rewards] start */").unwrap();
-            for (i, v) in self.item_rewards.iter().enumerate() {
-                writeln!(s, "    /* item_rewards: QuestItemReward[amount_of_item_rewards] {i} start */").unwrap();
-                crate::util::write_bytes(&mut s, &mut bytes, 4, "item", "        ");
-                crate::util::write_bytes(&mut s, &mut bytes, 4, "item_count", "        ");
-                writeln!(s, "    /* item_rewards: QuestItemReward[amount_of_item_rewards] {i} end */").unwrap();
-            }
-            writeln!(s, "    /* item_rewards: QuestItemReward[amount_of_item_rewards] end */").unwrap();
-        }
-
-
-        writeln!(s, "] {{").unwrap();
-        writeln!(s, "    versions = \"{}\";", std::env::var("WOWM_TEST_CASE_WORLD_VERSION").unwrap_or("1".to_string())).unwrap();
-        writeln!(s, "}}\n").unwrap();
-
-        Some(s)
-    }
-
     fn size_without_header(&self) -> u32 {
         self.size() as u32
     }
@@ -185,5 +126,92 @@ impl SMSG_QUESTGIVER_QUEST_COMPLETE {
         + 4 // amount_of_item_rewards: u32
         + self.item_rewards.len() * 8 // item_rewards: QuestItemReward[amount_of_item_rewards]
     }
+}
+
+#[cfg(test)]
+mod test {
+    #![allow(clippy::missing_const_for_fn)]
+    use super::SMSG_QUESTGIVER_QUEST_COMPLETE;
+    use super::*;
+    use super::super::*;
+    use crate::vanilla::opcodes::ServerOpcodeMessage;
+    use crate::vanilla::{ClientMessage, ServerMessage};
+
+    const HEADER_SIZE: usize = 2 + 2;
+    const RAW0: [u8; 24] = [ 0x00, 0x16, 0x91, 0x01, 0x0F, 0x03, 0x00, 0x00, 0x03,
+         0x00, 0x00, 0x00, 0x28, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+         0x00, 0x00, 0x00, ];
+
+    pub(crate) fn expected0() -> SMSG_QUESTGIVER_QUEST_COMPLETE {
+        SMSG_QUESTGIVER_QUEST_COMPLETE {
+            quest_id: 0x30F,
+            unknown: 0x3,
+            experience_reward: 0x28,
+            money_reward: Gold::try_from(0x0).unwrap(),
+            item_rewards: vec![ ],
+        }
+
+    }
+
+    // Generated from `wow_message_parser/wowm/world/quest/smsg_questgiver_quest_complete.wowm` line 41.
+    #[cfg(feature = "sync")]
+    #[cfg_attr(feature = "sync", test)]
+    fn smsg_questgiver_quest_complete0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::read_unencrypted(&mut std::io::Cursor::new(&RAW0)).unwrap();
+        let t = match t {
+            ServerOpcodeMessage::SMSG_QUESTGIVER_QUEST_COMPLETE(t) => t,
+            opcode => panic!("incorrect opcode. Expected SMSG_QUESTGIVER_QUEST_COMPLETE, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(t.size() + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.write_unencrypted_server(&mut std::io::Cursor::new(&mut dest)).unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+    // Generated from `wow_message_parser/wowm/world/quest/smsg_questgiver_quest_complete.wowm` line 41.
+    #[cfg(feature = "tokio")]
+    #[cfg_attr(feature = "tokio", tokio::test)]
+    async fn tokio_smsg_questgiver_quest_complete0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::tokio_read_unencrypted(&mut std::io::Cursor::new(&RAW0)).await.unwrap();
+        let t = match t {
+            ServerOpcodeMessage::SMSG_QUESTGIVER_QUEST_COMPLETE(t) => t,
+            opcode => panic!("incorrect opcode. Expected SMSG_QUESTGIVER_QUEST_COMPLETE, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(t.size() + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.tokio_write_unencrypted_server(&mut std::io::Cursor::new(&mut dest)).await.unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+    // Generated from `wow_message_parser/wowm/world/quest/smsg_questgiver_quest_complete.wowm` line 41.
+    #[cfg(feature = "async-std")]
+    #[cfg_attr(feature = "async-std", async_std::test)]
+    async fn astd_smsg_questgiver_quest_complete0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::astd_read_unencrypted(&mut async_std::io::Cursor::new(&RAW0)).await.unwrap();
+        let t = match t {
+            ServerOpcodeMessage::SMSG_QUESTGIVER_QUEST_COMPLETE(t) => t,
+            opcode => panic!("incorrect opcode. Expected SMSG_QUESTGIVER_QUEST_COMPLETE, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(t.size() + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.astd_write_unencrypted_server(&mut async_std::io::Cursor::new(&mut dest)).await.unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
 }
 

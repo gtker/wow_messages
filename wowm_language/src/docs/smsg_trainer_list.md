@@ -35,6 +35,64 @@ SMSG have a header of 4 bytes.
 | 0x14 | ? / - | [TrainerSpell](trainerspell.md)[amount_of_spells] | spells |  |
 | - | - / - | CString | greeting |  |
 
+### Examples
+
+#### Example 1
+
+```c
+0, 250, // size
+177, 1, // opcode (433)
+92, 56, 1, 143, 3, 0, 48, 241, // guid: Guid
+0, 0, 0, 0, // trainer_type: u32
+5, 0, 0, 0, // amount_of_spells: u32
+56, 12, 0, 0, // [0].TrainerSpell.spell: Spell
+1, // [0].TrainerSpell.state: TrainerSpellState RED (1)
+100, 0, 0, 0, // [0].TrainerSpell.spell_cost: u32
+0, 0, 0, 0, // [0].TrainerSpell.talent_point_cost: u32
+0, 0, 0, 0, // [0].TrainerSpell.first_rank: u32
+6, // [0].TrainerSpell.required_level: u8
+0, 0, 0, 0, // [0].TrainerSpell.required_skill: Skill NONE (0)
+0, 0, 0, 0, // [0].TrainerSpell.required_skill_value: u32
+0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, // [0].TrainerSpell.required_spells: u32[3]
+63, 5, 0, 0, // [1].TrainerSpell.spell: Spell
+1, // [1].TrainerSpell.state: TrainerSpellState RED (1)
+100, 0, 0, 0, // [1].TrainerSpell.spell_cost: u32
+0, 0, 0, 0, // [1].TrainerSpell.talent_point_cost: u32
+0, 0, 0, 0, // [1].TrainerSpell.first_rank: u32
+6, // [1].TrainerSpell.required_level: u8
+0, 0, 0, 0, // [1].TrainerSpell.required_skill: Skill NONE (0)
+0, 0, 0, 0, // [1].TrainerSpell.required_skill_value: u32
+0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, // [1].TrainerSpell.required_spells: u32[3]
+202, 6, 0, 0, // [2].TrainerSpell.spell: Spell
+1, // [2].TrainerSpell.state: TrainerSpellState RED (1)
+100, 0, 0, 0, // [2].TrainerSpell.spell_cost: u32
+0, 0, 0, 0, // [2].TrainerSpell.talent_point_cost: u32
+0, 0, 0, 0, // [2].TrainerSpell.first_rank: u32
+4, // [2].TrainerSpell.required_level: u8
+0, 0, 0, 0, // [2].TrainerSpell.required_skill: Skill NONE (0)
+0, 0, 0, 0, // [2].TrainerSpell.required_skill_value: u32
+0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, // [2].TrainerSpell.required_spells: u32[3]
+143, 5, 0, 0, // [3].TrainerSpell.spell: Spell
+1, // [3].TrainerSpell.state: TrainerSpellState RED (1)
+100, 0, 0, 0, // [3].TrainerSpell.spell_cost: u32
+0, 0, 0, 0, // [3].TrainerSpell.talent_point_cost: u32
+0, 0, 0, 0, // [3].TrainerSpell.first_rank: u32
+4, // [3].TrainerSpell.required_level: u8
+0, 0, 0, 0, // [3].TrainerSpell.required_skill: Skill NONE (0)
+0, 0, 0, 0, // [3].TrainerSpell.required_skill_value: u32
+0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, // [3].TrainerSpell.required_spells: u32[3]
+18, 26, 0, 0, // [4].TrainerSpell.spell: Spell
+0, // [4].TrainerSpell.state: TrainerSpellState GREEN (0)
+10, 0, 0, 0, // [4].TrainerSpell.spell_cost: u32
+0, 0, 0, 0, // [4].TrainerSpell.talent_point_cost: u32
+0, 0, 0, 0, // [4].TrainerSpell.first_rank: u32
+1, // [4].TrainerSpell.required_level: u8
+0, 0, 0, 0, // [4].TrainerSpell.required_skill: Skill NONE (0)
+0, 0, 0, 0, // [4].TrainerSpell.required_skill_value: u32
+0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, // [4].TrainerSpell.required_spells: u32[3]
+// spells: TrainerSpell[amount_of_spells]
+72, 101, 108, 108, 111, 44, 32, 119, 97, 114, 114, 105, 111, 114, 33, 32, 32, 82, 101, 97, 100, 121, 32, 102, 111, 114, 32, 115, 111, 109, 101, 32, 116, 114, 97, 105, 110, 105, 110, 103, 63, 0, // greeting: CString
+```
 ## Client Version 2.4.3
 
 ### Wowm Representation

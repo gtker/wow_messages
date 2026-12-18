@@ -1,6 +1,15 @@
-#tag_all versions "1 2 3";
-
 cmsg CMSG_LOOT_RELEASE = 0x015F {
     Guid guid;
+} {
+    versions = "1 2 3";
 }
 
+test CMSG_LOOT_RELEASE {
+    guid = 17379390967039211608;
+} [
+    0x00, 0x0C, /* size */
+    0x5F, 0x01, 0x00, 0x00, /* opcode */
+    0x58, 0x38, 0x01, 0x2B, 0x01, 0x00, 0x30, 0xF1, /* guid */
+] {
+    versions = "1.12";
+}

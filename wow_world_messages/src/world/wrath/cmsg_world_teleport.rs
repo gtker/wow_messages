@@ -97,6 +97,7 @@ mod test {
     use super::*;
     use super::super::*;
     use crate::wrath::opcodes::ClientOpcodeMessage;
+    use core::time::Duration;
     use crate::wrath::{ClientMessage, ServerMessage};
 
     const HEADER_SIZE: usize = 2 + 4;

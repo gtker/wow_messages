@@ -34,3 +34,158 @@ smsg SMSG_TRAINER_LIST = 0x01B1 {
 } {
     paste_versions = "1.12 2.4.3 3.3.5";
 }
+
+test SMSG_TRAINER_LIST {
+    guid = 17379390977306867804;
+    trainer_type = 0;
+    amount_of_spells = 5;
+    spells = [
+        {
+            spell = 3128;
+            state = RED;
+            spell_cost = 100;
+            talent_point_cost = 0;
+            first_rank = 0;
+            required_level = 6;
+            required_skill = NONE;
+            required_skill_value = 0;
+            required_spells = [
+0x00, 0x00, 0x00,             ];
+        },
+        {
+            spell = 1343;
+            state = RED;
+            spell_cost = 100;
+            talent_point_cost = 0;
+            first_rank = 0;
+            required_level = 6;
+            required_skill = NONE;
+            required_skill_value = 0;
+            required_spells = [
+0x00, 0x00, 0x00,             ];
+        },
+        {
+            spell = 1738;
+            state = RED;
+            spell_cost = 100;
+            talent_point_cost = 0;
+            first_rank = 0;
+            required_level = 4;
+            required_skill = NONE;
+            required_skill_value = 0;
+            required_spells = [
+0x00, 0x00, 0x00,             ];
+        },
+        {
+            spell = 1423;
+            state = RED;
+            spell_cost = 100;
+            talent_point_cost = 0;
+            first_rank = 0;
+            required_level = 4;
+            required_skill = NONE;
+            required_skill_value = 0;
+            required_spells = [
+0x00, 0x00, 0x00,             ];
+        },
+        {
+            spell = 6674;
+            state = GREEN;
+            spell_cost = 10;
+            talent_point_cost = 0;
+            first_rank = 0;
+            required_level = 1;
+            required_skill = NONE;
+            required_skill_value = 0;
+            required_spells = [
+0x00, 0x00, 0x00,             ];
+        },
+    ];
+    greeting = "Hello, warrior!  Ready for some training?";
+} [
+    0x00, 0xFA, /* size */
+    0xB1, 0x01, /* opcode */
+    0x5C, 0x38, 0x01, 0x8F, 0x03, 0x00, 0x30, 0xF1, /* guid */
+    0x00, 0x00, 0x00, 0x00, /* trainer_type */
+    0x05, 0x00, 0x00, 0x00, /* amount_of_spells */
+    /* spells: TrainerSpell[amount_of_spells] start */
+    /* spells: TrainerSpell[amount_of_spells] 0 start */
+        0x38, 0x0C, 0x00, 0x00, /* spell */
+        0x01, /* state */
+        0x64, 0x00, 0x00, 0x00, /* spell_cost */
+        0x00, 0x00, 0x00, 0x00, /* talent_point_cost */
+        0x00, 0x00, 0x00, 0x00, /* first_rank */
+        0x06, /* required_level */
+        0x00, 0x00, 0x00, 0x00, /* required_skill */
+        0x00, 0x00, 0x00, 0x00, /* required_skill_value */
+    /* required_spells: u32[3] start */
+        0x00, 0x00, 0x00, 0x00, /* required_spells 0 */
+        0x00, 0x00, 0x00, 0x00, /* required_spells 1 */
+        0x00, 0x00, 0x00, 0x00, /* required_spells 2 */
+    /* required_spells: u32[3] end */
+    /* spells: TrainerSpell[amount_of_spells] 0 end */
+    /* spells: TrainerSpell[amount_of_spells] 1 start */
+        0x3F, 0x05, 0x00, 0x00, /* spell */
+        0x01, /* state */
+        0x64, 0x00, 0x00, 0x00, /* spell_cost */
+        0x00, 0x00, 0x00, 0x00, /* talent_point_cost */
+        0x00, 0x00, 0x00, 0x00, /* first_rank */
+        0x06, /* required_level */
+        0x00, 0x00, 0x00, 0x00, /* required_skill */
+        0x00, 0x00, 0x00, 0x00, /* required_skill_value */
+    /* required_spells: u32[3] start */
+        0x00, 0x00, 0x00, 0x00, /* required_spells 0 */
+        0x00, 0x00, 0x00, 0x00, /* required_spells 1 */
+        0x00, 0x00, 0x00, 0x00, /* required_spells 2 */
+    /* required_spells: u32[3] end */
+    /* spells: TrainerSpell[amount_of_spells] 1 end */
+    /* spells: TrainerSpell[amount_of_spells] 2 start */
+        0xCA, 0x06, 0x00, 0x00, /* spell */
+        0x01, /* state */
+        0x64, 0x00, 0x00, 0x00, /* spell_cost */
+        0x00, 0x00, 0x00, 0x00, /* talent_point_cost */
+        0x00, 0x00, 0x00, 0x00, /* first_rank */
+        0x04, /* required_level */
+        0x00, 0x00, 0x00, 0x00, /* required_skill */
+        0x00, 0x00, 0x00, 0x00, /* required_skill_value */
+    /* required_spells: u32[3] start */
+        0x00, 0x00, 0x00, 0x00, /* required_spells 0 */
+        0x00, 0x00, 0x00, 0x00, /* required_spells 1 */
+        0x00, 0x00, 0x00, 0x00, /* required_spells 2 */
+    /* required_spells: u32[3] end */
+    /* spells: TrainerSpell[amount_of_spells] 2 end */
+    /* spells: TrainerSpell[amount_of_spells] 3 start */
+        0x8F, 0x05, 0x00, 0x00, /* spell */
+        0x01, /* state */
+        0x64, 0x00, 0x00, 0x00, /* spell_cost */
+        0x00, 0x00, 0x00, 0x00, /* talent_point_cost */
+        0x00, 0x00, 0x00, 0x00, /* first_rank */
+        0x04, /* required_level */
+        0x00, 0x00, 0x00, 0x00, /* required_skill */
+        0x00, 0x00, 0x00, 0x00, /* required_skill_value */
+    /* required_spells: u32[3] start */
+        0x00, 0x00, 0x00, 0x00, /* required_spells 0 */
+        0x00, 0x00, 0x00, 0x00, /* required_spells 1 */
+        0x00, 0x00, 0x00, 0x00, /* required_spells 2 */
+    /* required_spells: u32[3] end */
+    /* spells: TrainerSpell[amount_of_spells] 3 end */
+    /* spells: TrainerSpell[amount_of_spells] 4 start */
+        0x12, 0x1A, 0x00, 0x00, /* spell */
+        0x00, /* state */
+        0x0A, 0x00, 0x00, 0x00, /* spell_cost */
+        0x00, 0x00, 0x00, 0x00, /* talent_point_cost */
+        0x00, 0x00, 0x00, 0x00, /* first_rank */
+        0x01, /* required_level */
+        0x00, 0x00, 0x00, 0x00, /* required_skill */
+        0x00, 0x00, 0x00, 0x00, /* required_skill_value */
+    /* required_spells: u32[3] start */
+        0x00, 0x00, 0x00, 0x00, /* required_spells 0 */
+        0x00, 0x00, 0x00, 0x00, /* required_spells 1 */
+        0x00, 0x00, 0x00, 0x00, /* required_spells 2 */
+    /* required_spells: u32[3] end */
+    /* spells: TrainerSpell[amount_of_spells] 4 end */
+    /* spells: TrainerSpell[amount_of_spells] end */
+    0x48, 0x65, 0x6C, 0x6C, 0x6F, 0x2C, 0x20, 0x77, 0x61, 0x72, 0x72, 0x69, 0x6F, 0x72, 0x21, 0x20, 0x20, 0x52, 0x65, 0x61, 0x64, 0x79, 0x20, 0x66, 0x6F, 0x72, 0x20, 0x73, 0x6F, 0x6D, 0x65, 0x20, 0x74, 0x72, 0x61, 0x69, 0x6E, 0x69, 0x6E, 0x67, 0x3F, 0x00, /* greeting */
+] {
+    versions = "1.12";
+}

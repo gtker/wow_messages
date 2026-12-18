@@ -1,6 +1,15 @@
-#tag_all versions "1 2 3";
-
 cmsg CMSG_QUESTGIVER_HELLO = 0x0184 {
     Guid guid;
+} {
+    versions = "1 2 3";
 }
 
+test CMSG_QUESTGIVER_HELLO {
+    guid = 17379390975830472774;
+} [
+    0x00, 0x0C, /* size */
+    0x84, 0x01, 0x00, 0x00, /* opcode */
+    0x46, 0x38, 0x01, 0x37, 0x03, 0x00, 0x30, 0xF1, /* guid */
+] {
+    versions = "1.12";
+}

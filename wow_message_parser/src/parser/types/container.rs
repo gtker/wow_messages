@@ -521,6 +521,17 @@ impl Container {
         false
     }
 
+    pub(crate) fn contains_duration_transitively(&self) -> bool {
+        for d in self.all_definitions_transitively() {
+            match d.ty() {
+                Type::Milliseconds | Type::Seconds => return true,
+                _ => {}
+            }
+        }
+
+        false
+    }
+
     pub(crate) fn cfg_guard(&self) -> Option<String> {
         match self.tags().all_rust_versions() {
             AllRustVersions::World(l) => {

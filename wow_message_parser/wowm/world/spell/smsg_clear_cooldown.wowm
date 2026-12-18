@@ -1,7 +1,18 @@
-#tag_all versions "1 2 3";
-
 smsg SMSG_CLEAR_COOLDOWN = 0x01DE {
     Spell id;
     Guid target;
+} {
+    versions = "1 2 3";
 }
 
+test SMSG_CLEAR_COOLDOWN {
+    id = 8690;
+    target = 1;
+} [
+    0x00, 0x0E, /* size */
+    0xDE, 0x01, /* opcode */
+    0xF2, 0x21, 0x00, 0x00, /* id */
+    0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, /* target */
+] {
+    versions = "1.12";
+}

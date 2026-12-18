@@ -1,6 +1,16 @@
-#tag_all versions "1 2 3";
-
 /// Notify a looting player that an item has been taken.
 smsg SMSG_LOOT_REMOVED = 0x0162 {
     u8 slot;
+} {
+    versions = "1 2 3";
+}
+
+test SMSG_LOOT_REMOVED {
+    slot = 0;
+} [
+    0x00, 0x03, /* size */
+    0x62, 0x01, /* opcode */
+    0x00, /* slot */
+] {
+    versions = "1.12";
 }

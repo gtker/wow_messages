@@ -1,9 +1,7 @@
 use std::io::{Read, Write};
 
 use crate::Guid;
-use crate::vanilla::{
-    Skill, TrainerSpell, TrainerSpellState,
-};
+use crate::vanilla::TrainerSpell;
 
 /// Auto generated from the original `wowm` in file [`wow_message_parser/wowm/world/spell/smsg_trainer_list.wowm:28`](https://github.com/gtker/wow_messages/tree/main/wow_message_parser/wowm/world/spell/smsg_trainer_list.wowm#L28):
 /// ```text
@@ -78,85 +76,6 @@ impl crate::Message for SMSG_TRAINER_LIST {
         "SMSG_TRAINER_LIST"
     }
 
-    #[cfg(feature = "print-testcase")]
-    fn to_test_case_string(&self) -> Option<String> {
-        use std::fmt::Write;
-        use crate::traits::Message;
-
-        let mut s = String::new();
-
-        writeln!(s, "test SMSG_TRAINER_LIST {{").unwrap();
-        // Members
-        writeln!(s, "    guid = {};", self.guid.guid()).unwrap();
-        writeln!(s, "    trainer_type = {};", self.trainer_type).unwrap();
-        writeln!(s, "    amount_of_spells = {};", self.spells.len()).unwrap();
-        writeln!(s, "    spells = [").unwrap();
-        for v in self.spells.as_slice() {
-            writeln!(s, "        {{").unwrap();
-            // Members
-            writeln!(s, "            spell = {};", v.spell).unwrap();
-            writeln!(s, "            state = {};", v.state.as_test_case_value()).unwrap();
-            writeln!(s, "            spell_cost = {};", v.spell_cost).unwrap();
-            writeln!(s, "            talent_point_cost = {};", v.talent_point_cost).unwrap();
-            writeln!(s, "            first_rank = {};", v.first_rank).unwrap();
-            writeln!(s, "            required_level = {};", v.required_level).unwrap();
-            writeln!(s, "            required_skill = {};", v.required_skill.as_test_case_value()).unwrap();
-            writeln!(s, "            required_skill_value = {};", v.required_skill_value).unwrap();
-            writeln!(s, "            required_spells = [").unwrap();
-            for v in v.required_spells.as_slice() {
-                write!(s, "{v:#04X}, ").unwrap();
-            }
-            writeln!(s, "            ];").unwrap();
-
-            writeln!(s, "        }},").unwrap();
-        }
-        writeln!(s, "    ];").unwrap();
-        writeln!(s, "    greeting = \"{}\";", self.greeting).unwrap();
-
-        writeln!(s, "}} [").unwrap();
-
-        let [a, b] = (u16::try_from(self.size() + 2).unwrap()).to_be_bytes();
-        writeln!(s, "    {a:#04X}, {b:#04X}, /* size */").unwrap();
-        let [a, b] = 433_u16.to_le_bytes();
-        writeln!(s, "    {a:#04X}, {b:#04X}, /* opcode */").unwrap();
-        let mut bytes: Vec<u8> = Vec::new();
-        self.write_into_vec(&mut bytes).unwrap();
-        let mut bytes = bytes.into_iter();
-
-        crate::util::write_bytes(&mut s, &mut bytes, 8, "guid", "    ");
-        crate::util::write_bytes(&mut s, &mut bytes, 4, "trainer_type", "    ");
-        crate::util::write_bytes(&mut s, &mut bytes, 4, "amount_of_spells", "    ");
-        if !self.spells.is_empty() {
-            writeln!(s, "    /* spells: TrainerSpell[amount_of_spells] start */").unwrap();
-            for (i, v) in self.spells.iter().enumerate() {
-                writeln!(s, "    /* spells: TrainerSpell[amount_of_spells] {i} start */").unwrap();
-                crate::util::write_bytes(&mut s, &mut bytes, 4, "spell", "        ");
-                crate::util::write_bytes(&mut s, &mut bytes, 1, "state", "        ");
-                crate::util::write_bytes(&mut s, &mut bytes, 4, "spell_cost", "        ");
-                crate::util::write_bytes(&mut s, &mut bytes, 4, "talent_point_cost", "        ");
-                crate::util::write_bytes(&mut s, &mut bytes, 4, "first_rank", "        ");
-                crate::util::write_bytes(&mut s, &mut bytes, 1, "required_level", "        ");
-                crate::util::write_bytes(&mut s, &mut bytes, 4, "required_skill", "        ");
-                crate::util::write_bytes(&mut s, &mut bytes, 4, "required_skill_value", "        ");
-                writeln!(s, "    /* required_spells: u32[3] start */").unwrap();
-                for (i, v) in v.required_spells.iter().enumerate() {
-                    crate::util::write_bytes(&mut s, &mut bytes, 4, &format!("required_spells {i}"), "        ");
-                }
-                writeln!(s, "    /* required_spells: u32[3] end */").unwrap();
-                writeln!(s, "    /* spells: TrainerSpell[amount_of_spells] {i} end */").unwrap();
-            }
-            writeln!(s, "    /* spells: TrainerSpell[amount_of_spells] end */").unwrap();
-        }
-        crate::util::write_bytes(&mut s, &mut bytes, self.greeting.len() + 1, "greeting", "    ");
-
-
-        writeln!(s, "] {{").unwrap();
-        writeln!(s, "    versions = \"{}\";", std::env::var("WOWM_TEST_CASE_WORLD_VERSION").unwrap_or("1.12".to_string())).unwrap();
-        writeln!(s, "}}\n").unwrap();
-
-        Some(s)
-    }
-
     fn size_without_header(&self) -> u32 {
         self.size() as u32
     }
@@ -203,5 +122,167 @@ impl SMSG_TRAINER_LIST {
         + self.spells.len() * 38 // spells: TrainerSpell[amount_of_spells]
         + self.greeting.len() + 1 // greeting: CString
     }
+}
+
+#[cfg(test)]
+mod test {
+    #![allow(clippy::missing_const_for_fn)]
+    use super::SMSG_TRAINER_LIST;
+    use super::*;
+    use super::super::*;
+    use crate::vanilla::opcodes::ServerOpcodeMessage;
+    use crate::Guid;
+    use crate::vanilla::{ClientMessage, ServerMessage};
+
+    const HEADER_SIZE: usize = 2 + 2;
+    const RAW0: [u8; 252] = [ 0x00, 0xFA, 0xB1, 0x01, 0x5C, 0x38, 0x01, 0x8F, 0x03,
+         0x00, 0x30, 0xF1, 0x00, 0x00, 0x00, 0x00, 0x05, 0x00, 0x00, 0x00, 0x38,
+         0x0C, 0x00, 0x00, 0x01, 0x64, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+         0x00, 0x00, 0x00, 0x00, 0x06, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+         0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+         0x00, 0x3F, 0x05, 0x00, 0x00, 0x01, 0x64, 0x00, 0x00, 0x00, 0x00, 0x00,
+         0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x06, 0x00, 0x00, 0x00, 0x00, 0x00,
+         0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+         0x00, 0x00, 0x00, 0xCA, 0x06, 0x00, 0x00, 0x01, 0x64, 0x00, 0x00, 0x00,
+         0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x04, 0x00, 0x00, 0x00,
+         0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+         0x00, 0x00, 0x00, 0x00, 0x00, 0x8F, 0x05, 0x00, 0x00, 0x01, 0x64, 0x00,
+         0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x04, 0x00,
+         0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+         0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x12, 0x1A, 0x00, 0x00, 0x00,
+         0x0A, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+         0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+         0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x48, 0x65, 0x6C,
+         0x6C, 0x6F, 0x2C, 0x20, 0x77, 0x61, 0x72, 0x72, 0x69, 0x6F, 0x72, 0x21,
+         0x20, 0x20, 0x52, 0x65, 0x61, 0x64, 0x79, 0x20, 0x66, 0x6F, 0x72, 0x20,
+         0x73, 0x6F, 0x6D, 0x65, 0x20, 0x74, 0x72, 0x61, 0x69, 0x6E, 0x69, 0x6E,
+         0x67, 0x3F, 0x00, ];
+
+    pub(crate) fn expected0() -> SMSG_TRAINER_LIST {
+        SMSG_TRAINER_LIST {
+            guid: Guid::new(0xF13000038F01385C),
+            trainer_type: 0x0,
+            spells: vec![
+                TrainerSpell {
+                    spell: 0xC38,
+                    state: TrainerSpellState::Red,
+                    spell_cost: 0x64,
+                    talent_point_cost: 0x0,
+                    first_rank: 0x0,
+                    required_level: 0x6,
+                    required_skill: Skill::None,
+                    required_skill_value: 0x0,
+                    required_spells: [ 0x00, 0x00, 0x00, ],
+                },
+                TrainerSpell {
+                    spell: 0x53F,
+                    state: TrainerSpellState::Red,
+                    spell_cost: 0x64,
+                    talent_point_cost: 0x0,
+                    first_rank: 0x0,
+                    required_level: 0x6,
+                    required_skill: Skill::None,
+                    required_skill_value: 0x0,
+                    required_spells: [ 0x00, 0x00, 0x00, ],
+                },
+                TrainerSpell {
+                    spell: 0x6CA,
+                    state: TrainerSpellState::Red,
+                    spell_cost: 0x64,
+                    talent_point_cost: 0x0,
+                    first_rank: 0x0,
+                    required_level: 0x4,
+                    required_skill: Skill::None,
+                    required_skill_value: 0x0,
+                    required_spells: [ 0x00, 0x00, 0x00, ],
+                },
+                TrainerSpell {
+                    spell: 0x58F,
+                    state: TrainerSpellState::Red,
+                    spell_cost: 0x64,
+                    talent_point_cost: 0x0,
+                    first_rank: 0x0,
+                    required_level: 0x4,
+                    required_skill: Skill::None,
+                    required_skill_value: 0x0,
+                    required_spells: [ 0x00, 0x00, 0x00, ],
+                },
+                TrainerSpell {
+                    spell: 0x1A12,
+                    state: TrainerSpellState::Green,
+                    spell_cost: 0xA,
+                    talent_point_cost: 0x0,
+                    first_rank: 0x0,
+                    required_level: 0x1,
+                    required_skill: Skill::None,
+                    required_skill_value: 0x0,
+                    required_spells: [ 0x00, 0x00, 0x00, ],
+                },
+            ],
+            greeting: String::from("Hello, warrior!  Ready for some training?"),
+        }
+
+    }
+
+    // Generated from `wow_message_parser/wowm/world/spell/smsg_trainer_list.wowm` line 38.
+    #[cfg(feature = "sync")]
+    #[cfg_attr(feature = "sync", test)]
+    fn smsg_trainer_list0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::read_unencrypted(&mut std::io::Cursor::new(&RAW0)).unwrap();
+        let t = match t {
+            ServerOpcodeMessage::SMSG_TRAINER_LIST(t) => t,
+            opcode => panic!("incorrect opcode. Expected SMSG_TRAINER_LIST, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(t.size() + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.write_unencrypted_server(&mut std::io::Cursor::new(&mut dest)).unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+    // Generated from `wow_message_parser/wowm/world/spell/smsg_trainer_list.wowm` line 38.
+    #[cfg(feature = "tokio")]
+    #[cfg_attr(feature = "tokio", tokio::test)]
+    async fn tokio_smsg_trainer_list0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::tokio_read_unencrypted(&mut std::io::Cursor::new(&RAW0)).await.unwrap();
+        let t = match t {
+            ServerOpcodeMessage::SMSG_TRAINER_LIST(t) => t,
+            opcode => panic!("incorrect opcode. Expected SMSG_TRAINER_LIST, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(t.size() + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.tokio_write_unencrypted_server(&mut std::io::Cursor::new(&mut dest)).await.unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+    // Generated from `wow_message_parser/wowm/world/spell/smsg_trainer_list.wowm` line 38.
+    #[cfg(feature = "async-std")]
+    #[cfg_attr(feature = "async-std", async_std::test)]
+    async fn astd_smsg_trainer_list0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::astd_read_unencrypted(&mut async_std::io::Cursor::new(&RAW0)).await.unwrap();
+        let t = match t {
+            ServerOpcodeMessage::SMSG_TRAINER_LIST(t) => t,
+            opcode => panic!("incorrect opcode. Expected SMSG_TRAINER_LIST, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(t.size() + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.astd_write_unencrypted_server(&mut async_std::io::Cursor::new(&mut dest)).await.unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
 }
 

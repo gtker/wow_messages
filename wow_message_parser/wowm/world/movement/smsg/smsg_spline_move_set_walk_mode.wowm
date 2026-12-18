@@ -1,6 +1,15 @@
-#tag_all versions "1.12 2 3";
-
 smsg SMSG_SPLINE_MOVE_SET_WALK_MODE = 0x030E {
     PackedGuid guid;
+} {
+    versions = "1.12 2 3";
 }
 
+test SMSG_SPLINE_MOVE_SET_WALK_MODE {
+    guid = 17379391150934276486;
+} [
+    0x00, 0x0A, /* size */
+    0x0E, 0x03, /* opcode */
+    0xDF, 0x86, 0x39, 0x01, 0xFC, 0x2B, 0x30, 0xF1, /* guid */
+] {
+    versions = "1.12";
+}

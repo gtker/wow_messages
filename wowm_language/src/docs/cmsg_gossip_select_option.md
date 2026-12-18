@@ -38,6 +38,16 @@ Optionally the following fields can be present. This can only be detected by loo
 | ------ | ----------------- | ---- | ---- | ------- |
 | 0x12 | - / - | CString | code | vmangos: if (_player->PlayerTalkClass->GossipOptionCoded(gossipListId)) |
 
+### Examples
+
+#### Example 1
+
+```c
+0, 16, // size
+124, 1, 0, 0, // opcode (380)
+92, 56, 1, 143, 3, 0, 48, 241, // guid: Guid
+0, 0, 0, 0, // gossip_list_id: u32
+```
 ## Client Version 2, Client Version 3
 
 ### Wowm Representation

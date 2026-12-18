@@ -31,3 +31,25 @@ smsg SMSG_SET_FACTION_STANDING = 0x0124 {
 } {
     versions = "3.3.5";
 }
+
+test SMSG_SET_FACTION_STANDING {
+    amount_of_faction_standings = 1;
+    faction_standings = [
+        {
+            reputation_id = 19;
+            standing = 55;
+        },
+    ];
+} [
+    0x00, 0x0E, /* size */
+    0x24, 0x01, /* opcode */
+    0x01, 0x00, 0x00, 0x00, /* amount_of_faction_standings */
+    /* faction_standings: FactionStanding[amount_of_faction_standings] start */
+    /* faction_standings: FactionStanding[amount_of_faction_standings] 0 start */
+        0x13, 0x00, 0x00, 0x00, /* reputation_id */
+        0x37, 0x00, 0x00, 0x00, /* standing */
+    /* faction_standings: FactionStanding[amount_of_faction_standings] 0 end */
+    /* faction_standings: FactionStanding[amount_of_faction_standings] end */
+] {
+    versions = "1.12";
+}

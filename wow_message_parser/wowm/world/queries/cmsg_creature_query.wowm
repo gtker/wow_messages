@@ -1,7 +1,18 @@
-#tag_all versions "1 2 3";
-
 cmsg CMSG_CREATURE_QUERY = 0x60 {
     u32 creature;
     Guid guid;
+} {
+    versions = "1 2 3";
 }
 
+test CMSG_CREATURE_QUERY {
+    creature = 915;
+    guid = 17379390977373976690;
+} [
+    0x00, 0x10, /* size */
+    0x60, 0x00, 0x00, 0x00, /* opcode */
+    0x93, 0x03, 0x00, 0x00, /* creature */
+    0x72, 0x38, 0x01, 0x93, 0x03, 0x00, 0x30, 0xF1, /* guid */
+] {
+    versions = "1.12";
+}

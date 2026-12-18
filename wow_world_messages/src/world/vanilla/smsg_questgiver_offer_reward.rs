@@ -157,121 +157,6 @@ impl crate::Message for SMSG_QUESTGIVER_OFFER_REWARD {
         "SMSG_QUESTGIVER_OFFER_REWARD"
     }
 
-    #[cfg(feature = "print-testcase")]
-    fn to_test_case_string(&self) -> Option<String> {
-        use std::fmt::Write;
-        use crate::traits::Message;
-
-        let mut s = String::new();
-
-        writeln!(s, "test SMSG_QUESTGIVER_OFFER_REWARD {{").unwrap();
-        // Members
-        writeln!(s, "    npc = {};", self.npc.guid()).unwrap();
-        writeln!(s, "    quest_id = {};", self.quest_id).unwrap();
-        writeln!(s, "    title = \"{}\";", self.title).unwrap();
-        writeln!(s, "    offer_reward_text = \"{}\";", self.offer_reward_text).unwrap();
-        writeln!(s, "    auto_finish = {};", if self.auto_finish { "TRUE" } else { "FALSE" }).unwrap();
-        writeln!(s, "    amount_of_emotes = {};", self.emotes.len()).unwrap();
-        writeln!(s, "    emotes = [").unwrap();
-        for v in self.emotes.as_slice() {
-            writeln!(s, "        {{").unwrap();
-            // Members
-            writeln!(s, "            delay = {};", v.delay).unwrap();
-            writeln!(s, "            emote = {};", v.emote).unwrap();
-
-            writeln!(s, "        }},").unwrap();
-        }
-        writeln!(s, "    ];").unwrap();
-        writeln!(s, "    amount_of_choice_item_rewards = {};", self.choice_item_rewards.len()).unwrap();
-        writeln!(s, "    choice_item_rewards = [").unwrap();
-        for v in self.choice_item_rewards.as_slice() {
-            writeln!(s, "        {{").unwrap();
-            // Members
-            writeln!(s, "            item = {};", v.item).unwrap();
-            writeln!(s, "            item_count = {};", v.item_count).unwrap();
-            writeln!(s, "            item_display_id = {};", v.item_display_id).unwrap();
-
-            writeln!(s, "        }},").unwrap();
-        }
-        writeln!(s, "    ];").unwrap();
-        writeln!(s, "    amount_of_item_rewards = {};", self.item_rewards.len()).unwrap();
-        writeln!(s, "    item_rewards = [").unwrap();
-        for v in self.item_rewards.as_slice() {
-            writeln!(s, "        {{").unwrap();
-            // Members
-            writeln!(s, "            item = {};", v.item).unwrap();
-            writeln!(s, "            item_count = {};", v.item_count).unwrap();
-            writeln!(s, "            item_display_id = {};", v.item_display_id).unwrap();
-
-            writeln!(s, "        }},").unwrap();
-        }
-        writeln!(s, "    ];").unwrap();
-        writeln!(s, "    money_reward = {};", self.money_reward.as_int()).unwrap();
-        writeln!(s, "    reward_spell = {};", self.reward_spell).unwrap();
-        writeln!(s, "    reward_spell_cast = {};", self.reward_spell_cast).unwrap();
-
-        writeln!(s, "}} [").unwrap();
-
-        let [a, b] = (u16::try_from(self.size() + 2).unwrap()).to_be_bytes();
-        writeln!(s, "    {a:#04X}, {b:#04X}, /* size */").unwrap();
-        let [a, b] = 397_u16.to_le_bytes();
-        writeln!(s, "    {a:#04X}, {b:#04X}, /* opcode */").unwrap();
-        let mut bytes: Vec<u8> = Vec::new();
-        self.write_into_vec(&mut bytes).unwrap();
-        let mut bytes = bytes.into_iter();
-
-        crate::util::write_bytes(&mut s, &mut bytes, 8, "npc", "    ");
-        crate::util::write_bytes(&mut s, &mut bytes, 4, "quest_id", "    ");
-        crate::util::write_bytes(&mut s, &mut bytes, self.title.len() + 1, "title", "    ");
-        crate::util::write_bytes(&mut s, &mut bytes, self.offer_reward_text.len() + 1, "offer_reward_text", "    ");
-        crate::util::write_bytes(&mut s, &mut bytes, 4, "auto_finish", "    ");
-        crate::util::write_bytes(&mut s, &mut bytes, 4, "amount_of_emotes", "    ");
-        if !self.emotes.is_empty() {
-            writeln!(s, "    /* emotes: NpcTextUpdateEmote[amount_of_emotes] start */").unwrap();
-            for (i, v) in self.emotes.iter().enumerate() {
-                writeln!(s, "    /* emotes: NpcTextUpdateEmote[amount_of_emotes] {i} start */").unwrap();
-                crate::util::write_bytes(&mut s, &mut bytes, 4, "delay", "        ");
-                crate::util::write_bytes(&mut s, &mut bytes, 4, "emote", "        ");
-                writeln!(s, "    /* emotes: NpcTextUpdateEmote[amount_of_emotes] {i} end */").unwrap();
-            }
-            writeln!(s, "    /* emotes: NpcTextUpdateEmote[amount_of_emotes] end */").unwrap();
-        }
-        crate::util::write_bytes(&mut s, &mut bytes, 4, "amount_of_choice_item_rewards", "    ");
-        if !self.choice_item_rewards.is_empty() {
-            writeln!(s, "    /* choice_item_rewards: QuestItemRequirement[amount_of_choice_item_rewards] start */").unwrap();
-            for (i, v) in self.choice_item_rewards.iter().enumerate() {
-                writeln!(s, "    /* choice_item_rewards: QuestItemRequirement[amount_of_choice_item_rewards] {i} start */").unwrap();
-                crate::util::write_bytes(&mut s, &mut bytes, 4, "item", "        ");
-                crate::util::write_bytes(&mut s, &mut bytes, 4, "item_count", "        ");
-                crate::util::write_bytes(&mut s, &mut bytes, 4, "item_display_id", "        ");
-                writeln!(s, "    /* choice_item_rewards: QuestItemRequirement[amount_of_choice_item_rewards] {i} end */").unwrap();
-            }
-            writeln!(s, "    /* choice_item_rewards: QuestItemRequirement[amount_of_choice_item_rewards] end */").unwrap();
-        }
-        crate::util::write_bytes(&mut s, &mut bytes, 4, "amount_of_item_rewards", "    ");
-        if !self.item_rewards.is_empty() {
-            writeln!(s, "    /* item_rewards: QuestItemRequirement[amount_of_item_rewards] start */").unwrap();
-            for (i, v) in self.item_rewards.iter().enumerate() {
-                writeln!(s, "    /* item_rewards: QuestItemRequirement[amount_of_item_rewards] {i} start */").unwrap();
-                crate::util::write_bytes(&mut s, &mut bytes, 4, "item", "        ");
-                crate::util::write_bytes(&mut s, &mut bytes, 4, "item_count", "        ");
-                crate::util::write_bytes(&mut s, &mut bytes, 4, "item_display_id", "        ");
-                writeln!(s, "    /* item_rewards: QuestItemRequirement[amount_of_item_rewards] {i} end */").unwrap();
-            }
-            writeln!(s, "    /* item_rewards: QuestItemRequirement[amount_of_item_rewards] end */").unwrap();
-        }
-        crate::util::write_bytes(&mut s, &mut bytes, 4, "money_reward", "    ");
-        crate::util::write_bytes(&mut s, &mut bytes, 4, "reward_spell", "    ");
-        crate::util::write_bytes(&mut s, &mut bytes, 4, "reward_spell_cast", "    ");
-
-
-        writeln!(s, "] {{").unwrap();
-        writeln!(s, "    versions = \"{}\";", std::env::var("WOWM_TEST_CASE_WORLD_VERSION").unwrap_or("1.12".to_string())).unwrap();
-        writeln!(s, "}}\n").unwrap();
-
-        Some(s)
-    }
-
     fn size_without_header(&self) -> u32 {
         self.size() as u32
     }
@@ -362,5 +247,138 @@ impl SMSG_QUESTGIVER_OFFER_REWARD {
         + 4 // reward_spell: Spell
         + 4 // reward_spell_cast: Spell
     }
+}
+
+#[cfg(test)]
+mod test {
+    #![allow(clippy::missing_const_for_fn)]
+    use super::SMSG_QUESTGIVER_OFFER_REWARD;
+    use super::*;
+    use super::super::*;
+    use crate::vanilla::opcodes::ServerOpcodeMessage;
+    use crate::Guid;
+    use crate::vanilla::{ClientMessage, ServerMessage};
+
+    const HEADER_SIZE: usize = 2 + 2;
+    const RAW0: [u8; 432] = [ 0x01, 0xAE, 0x8D, 0x01, 0x62, 0x38, 0x01, 0xC5, 0x00,
+         0x00, 0x30, 0xF1, 0x0F, 0x03, 0x00, 0x00, 0x41, 0x20, 0x54, 0x68, 0x72,
+         0x65, 0x61, 0x74, 0x20, 0x57, 0x69, 0x74, 0x68, 0x69, 0x6E, 0x00, 0x41,
+         0x68, 0x2C, 0x20, 0x67, 0x6F, 0x6F, 0x64, 0x2E, 0x20, 0x20, 0x41, 0x6E,
+         0x6F, 0x74, 0x68, 0x65, 0x72, 0x20, 0x76, 0x6F, 0x6C, 0x75, 0x6E, 0x74,
+         0x65, 0x65, 0x72, 0x2E, 0x20, 0x20, 0x57, 0x65, 0x27, 0x72, 0x65, 0x20,
+         0x67, 0x65, 0x74, 0x74, 0x69, 0x6E, 0x67, 0x20, 0x61, 0x20, 0x6C, 0x6F,
+         0x74, 0x20, 0x6F, 0x66, 0x20, 0x79, 0x6F, 0x75, 0x20, 0x74, 0x68, 0x65,
+         0x73, 0x65, 0x20, 0x64, 0x61, 0x79, 0x73, 0x2E, 0x24, 0x42, 0x24, 0x42,
+         0x49, 0x20, 0x68, 0x6F, 0x70, 0x65, 0x20, 0x69, 0x74, 0x27, 0x73, 0x20,
+         0x65, 0x6E, 0x6F, 0x75, 0x67, 0x68, 0x2E, 0x24, 0x42, 0x24, 0x42, 0x54,
+         0x68, 0x65, 0x20, 0x68, 0x75, 0x6D, 0x61, 0x6E, 0x20, 0x6C, 0x61, 0x6E,
+         0x64, 0x73, 0x20, 0x61, 0x72, 0x65, 0x20, 0x74, 0x68, 0x72, 0x65, 0x61,
+         0x74, 0x65, 0x6E, 0x65, 0x64, 0x20, 0x66, 0x72, 0x6F, 0x6D, 0x20, 0x77,
+         0x69, 0x74, 0x68, 0x6F, 0x75, 0x74, 0x2C, 0x20, 0x61, 0x6E, 0x64, 0x20,
+         0x73, 0x6F, 0x20, 0x6D, 0x61, 0x6E, 0x79, 0x20, 0x6F, 0x66, 0x20, 0x6F,
+         0x75, 0x72, 0x20, 0x66, 0x6F, 0x72, 0x63, 0x65, 0x73, 0x20, 0x68, 0x61,
+         0x76, 0x65, 0x20, 0x62, 0x65, 0x65, 0x6E, 0x20, 0x6D, 0x61, 0x72, 0x73,
+         0x68, 0x61, 0x6C, 0x65, 0x64, 0x20, 0x61, 0x62, 0x72, 0x6F, 0x61, 0x64,
+         0x2E, 0x20, 0x20, 0x54, 0x68, 0x69, 0x73, 0x2C, 0x20, 0x69, 0x6E, 0x20,
+         0x74, 0x75, 0x72, 0x6E, 0x2C, 0x20, 0x6C, 0x65, 0x61, 0x76, 0x65, 0x73,
+         0x20, 0x72, 0x6F, 0x6F, 0x6D, 0x20, 0x66, 0x6F, 0x72, 0x20, 0x63, 0x6F,
+         0x72, 0x72, 0x75, 0x70, 0x74, 0x20, 0x61, 0x6E, 0x64, 0x20, 0x6C, 0x61,
+         0x77, 0x6C, 0x65, 0x73, 0x73, 0x20, 0x67, 0x72, 0x6F, 0x75, 0x70, 0x73,
+         0x20, 0x74, 0x6F, 0x20, 0x74, 0x68, 0x72, 0x69, 0x76, 0x65, 0x20, 0x77,
+         0x69, 0x74, 0x68, 0x69, 0x6E, 0x20, 0x6F, 0x75, 0x72, 0x20, 0x62, 0x6F,
+         0x72, 0x64, 0x65, 0x72, 0x73, 0x2E, 0x24, 0x42, 0x24, 0x42, 0x49, 0x74,
+         0x20, 0x69, 0x73, 0x20, 0x61, 0x20, 0x6D, 0x61, 0x6E, 0x79, 0x2D, 0x66,
+         0x72, 0x6F, 0x6E, 0x74, 0x65, 0x64, 0x20, 0x62, 0x61, 0x74, 0x74, 0x6C,
+         0x65, 0x20, 0x77, 0x65, 0x20, 0x77, 0x61, 0x67, 0x65, 0x2C, 0x20, 0x24,
+         0x4E, 0x2E, 0x20, 0x20, 0x47, 0x69, 0x72, 0x64, 0x20, 0x79, 0x6F, 0x75,
+         0x72, 0x73, 0x65, 0x6C, 0x66, 0x20, 0x66, 0x6F, 0x72, 0x20, 0x61, 0x20,
+         0x6C, 0x6F, 0x6E, 0x67, 0x20, 0x63, 0x61, 0x6D, 0x70, 0x61, 0x69, 0x67,
+         0x6E, 0x2E, 0x00, 0x01, 0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00, 0x00,
+         0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+         0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x08, 0x00, 0x00, 0x00, 0x00,
+         0x00, 0x00, 0x00, ];
+
+    pub(crate) fn expected0() -> SMSG_QUESTGIVER_OFFER_REWARD {
+        SMSG_QUESTGIVER_OFFER_REWARD {
+            npc: Guid::new(0xF1300000C5013862),
+            quest_id: 0x30F,
+            title: String::from("A Threat Within"),
+            offer_reward_text: String::from("Ah, good.  Another volunteer.  We're getting a lot of you these days.$B$BI hope it's enough.$B$BThe human lands are threatened from without, and so many of our forces have been marshaled abroad.  This, in turn, leaves room for corrupt and lawless groups to thrive within our borders.$B$BIt is a many-fronted battle we wage, $N.  Gird yourself for a long campaign."),
+            auto_finish: true, 
+            emotes: vec![
+                NpcTextUpdateEmote {
+                    delay: 0x0,
+                    emote: 0x1,
+                },
+            ],
+            choice_item_rewards: vec![ ],
+            item_rewards: vec![ ],
+            money_reward: Gold::try_from(0x0).unwrap(),
+            reward_spell: 0x8,
+            reward_spell_cast: 0x0,
+        }
+
+    }
+
+    // Generated from `wow_message_parser/wowm/world/quest/smsg_questgiver_offer_reward.wowm` line 90.
+    #[cfg(feature = "sync")]
+    #[cfg_attr(feature = "sync", test)]
+    fn smsg_questgiver_offer_reward0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::read_unencrypted(&mut std::io::Cursor::new(&RAW0)).unwrap();
+        let t = match t {
+            ServerOpcodeMessage::SMSG_QUESTGIVER_OFFER_REWARD(t) => t,
+            opcode => panic!("incorrect opcode. Expected SMSG_QUESTGIVER_OFFER_REWARD, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(t.size() + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.write_unencrypted_server(&mut std::io::Cursor::new(&mut dest)).unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+    // Generated from `wow_message_parser/wowm/world/quest/smsg_questgiver_offer_reward.wowm` line 90.
+    #[cfg(feature = "tokio")]
+    #[cfg_attr(feature = "tokio", tokio::test)]
+    async fn tokio_smsg_questgiver_offer_reward0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::tokio_read_unencrypted(&mut std::io::Cursor::new(&RAW0)).await.unwrap();
+        let t = match t {
+            ServerOpcodeMessage::SMSG_QUESTGIVER_OFFER_REWARD(t) => t,
+            opcode => panic!("incorrect opcode. Expected SMSG_QUESTGIVER_OFFER_REWARD, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(t.size() + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.tokio_write_unencrypted_server(&mut std::io::Cursor::new(&mut dest)).await.unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+    // Generated from `wow_message_parser/wowm/world/quest/smsg_questgiver_offer_reward.wowm` line 90.
+    #[cfg(feature = "async-std")]
+    #[cfg_attr(feature = "async-std", async_std::test)]
+    async fn astd_smsg_questgiver_offer_reward0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::astd_read_unencrypted(&mut async_std::io::Cursor::new(&RAW0)).await.unwrap();
+        let t = match t {
+            ServerOpcodeMessage::SMSG_QUESTGIVER_OFFER_REWARD(t) => t,
+            opcode => panic!("incorrect opcode. Expected SMSG_QUESTGIVER_OFFER_REWARD, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(t.size() + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.astd_write_unencrypted_server(&mut async_std::io::Cursor::new(&mut dest)).await.unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
 }
 

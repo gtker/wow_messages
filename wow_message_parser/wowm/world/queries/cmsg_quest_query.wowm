@@ -1,6 +1,15 @@
-#tag_all versions "1 2 3";
-
 cmsg CMSG_QUEST_QUERY = 0x5C {
     u32 quest_id;
+} {
+    versions = "1 2 3";
 }
 
+test CMSG_QUEST_QUERY {
+    quest_id = 783;
+} [
+    0x00, 0x08, /* size */
+    0x5C, 0x00, 0x00, 0x00, /* opcode */
+    0x0F, 0x03, 0x00, 0x00, /* quest_id */
+] {
+    versions = "1.12";
+}

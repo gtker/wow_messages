@@ -1,8 +1,19 @@
-#tag_all versions "1 2 3";
-
 smsg SMSG_LOOT_RELEASE_RESPONSE = 0x0161 {
     Guid guid;
     /// Set to 1 on mangoszero/vmangos/cmangos/azerothcraft/mangosone/mangostwo/arcemu
     u8 unknown1;
+} {
+    versions = "1 2 3";
 }
 
+test SMSG_LOOT_RELEASE_RESPONSE {
+    guid = 17379390967039211608;
+    unknown1 = 1;
+} [
+    0x00, 0x0B, /* size */
+    0x61, 0x01, /* opcode */
+    0x58, 0x38, 0x01, 0x2B, 0x01, 0x00, 0x30, 0xF1, /* guid */
+    0x01, /* unknown1 */
+] {
+    versions = "1.12";
+}

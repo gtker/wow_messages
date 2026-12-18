@@ -1,5 +1,3 @@
-#tag_all versions "1 2 3";
-
 enum AiReaction : u32 {
     /// pre-aggro (used in client packet handler)
     ALERT = 0;
@@ -11,10 +9,25 @@ enum AiReaction : u32 {
     AFRAID = 3;
     /// used on object destroy (NOT used in client packet handler)
     DESTROY = 4;
+} {
+    versions = "1 2 3";
 }
 
 smsg SMSG_AI_REACTION = 0x013C {
     Guid guid;
     AiReaction reaction;
+} {
+     versions = "1 2 3";
 }
 
+test SMSG_AI_REACTION {
+    guid = 17379390967039211608;
+    reaction = HOSTILE;
+} [
+    0x00, 0x0E, /* size */
+    0x3C, 0x01, /* opcode */
+    0x58, 0x38, 0x01, 0x2B, 0x01, 0x00, 0x30, 0xF1, /* guid */
+    0x02, 0x00, 0x00, 0x00, /* reaction */
+] {
+    versions = "1.12";
+}

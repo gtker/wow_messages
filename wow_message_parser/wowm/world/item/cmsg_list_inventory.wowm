@@ -1,6 +1,15 @@
-#tag_all versions "1 2 3";
-
 cmsg CMSG_LIST_INVENTORY = 0x019E {
     Guid guid;
+} {
+    versions = "1 2 3";
 }
 
+test CMSG_LIST_INVENTORY {
+    guid = 17379390982373587024;
+} [
+    0x00, 0x0C, /* size */
+    0x9E, 0x01, 0x00, 0x00, /* opcode */
+    0x50, 0x38, 0x01, 0xBD, 0x04, 0x00, 0x30, 0xF1, /* guid */
+] {
+    versions = "1.12";
+}

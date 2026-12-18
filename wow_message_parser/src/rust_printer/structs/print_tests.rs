@@ -157,6 +157,10 @@ fn print_includes(e: &Container, version: Version, s: &mut Writer) {
                 s.wln("use crate::Guid;");
             }
 
+            if e.contains_duration_transitively() {
+                s.wln("use core::time::Duration;");
+            }
+
             if e.contains_update_mask_transitively() {
                 s.wln(format!("use {import_path}::{{UpdateMask, UpdateContainer, UpdateItem, UpdateCorpse, UpdateGameObject, UpdateDynamicObject, UpdateUnit, UpdatePlayer}};"));
             }

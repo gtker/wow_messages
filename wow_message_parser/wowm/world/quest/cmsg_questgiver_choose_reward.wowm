@@ -1,8 +1,21 @@
-#tag_all versions "1 2 3";
-
 cmsg CMSG_QUESTGIVER_CHOOSE_REWARD = 0x018E {
     Guid guid;
     u32 quest_id;
     u32 reward;
+} {
+    versions = "1 2 3";
 }
 
+test CMSG_QUESTGIVER_CHOOSE_REWARD {
+    guid = 17379390965327935586;
+    quest_id = 783;
+    reward = 0;
+} [
+    0x00, 0x14, /* size */
+    0x8E, 0x01, 0x00, 0x00, /* opcode */
+    0x62, 0x38, 0x01, 0xC5, 0x00, 0x00, 0x30, 0xF1, /* guid */
+    0x0F, 0x03, 0x00, 0x00, /* quest_id */
+    0x00, 0x00, 0x00, 0x00, /* reward */
+] {
+    versions = "1.12";
+}

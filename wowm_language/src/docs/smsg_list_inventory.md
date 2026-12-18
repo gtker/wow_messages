@@ -33,6 +33,73 @@ SMSG have a header of 4 bytes.
 | 0x0C | 1 / - | u8 | amount_of_items | cmangos: 0 displays Vendor has no inventory |
 | 0x0D | ? / - | [ListInventoryItem](listinventoryitem.md)[amount_of_items] | items |  |
 
+### Examples
+
+#### Example 1
+
+```c
+0, 235, // size
+159, 1, // opcode (415)
+80, 56, 1, 189, 4, 0, 48, 241, // vendor: Guid
+8, // amount_of_items: u8
+1, 0, 0, 0, // [0].ListInventoryItem.item_stack_count: u32
+75, 9, 0, 0, // [0].ListInventoryItem.item: Item
+167, 8, 0, 0, // [0].ListInventoryItem.item_display_id: u32
+255, 255, 255, 255, // [0].ListInventoryItem.max_items: u32
+75, 0, 0, 0, // [0].ListInventoryItem.price: Gold
+55, 0, 0, 0, // [0].ListInventoryItem.max_durability: u32
+1, 0, 0, 0, // [0].ListInventoryItem.durability: u32
+2, 0, 0, 0, // [1].ListInventoryItem.item_stack_count: u32
+77, 9, 0, 0, // [1].ListInventoryItem.item: Item
+169, 8, 0, 0, // [1].ListInventoryItem.item_display_id: u32
+255, 255, 255, 255, // [1].ListInventoryItem.max_items: u32
+75, 0, 0, 0, // [1].ListInventoryItem.price: Gold
+40, 0, 0, 0, // [1].ListInventoryItem.max_durability: u32
+1, 0, 0, 0, // [1].ListInventoryItem.durability: u32
+3, 0, 0, 0, // [2].ListInventoryItem.item_stack_count: u32
+76, 9, 0, 0, // [2].ListInventoryItem.item: Item
+246, 26, 0, 0, // [2].ListInventoryItem.item_display_id: u32
+255, 255, 255, 255, // [2].ListInventoryItem.max_items: u32
+37, 0, 0, 0, // [2].ListInventoryItem.price: Gold
+18, 0, 0, 0, // [2].ListInventoryItem.max_durability: u32
+1, 0, 0, 0, // [2].ListInventoryItem.durability: u32
+4, 0, 0, 0, // [3].ListInventoryItem.item_stack_count: u32
+79, 9, 0, 0, // [3].ListInventoryItem.item: Item
+247, 26, 0, 0, // [3].ListInventoryItem.item_display_id: u32
+255, 255, 255, 255, // [3].ListInventoryItem.max_items: u32
+57, 0, 0, 0, // [3].ListInventoryItem.price: Gold
+25, 0, 0, 0, // [3].ListInventoryItem.max_durability: u32
+1, 0, 0, 0, // [3].ListInventoryItem.durability: u32
+5, 0, 0, 0, // [4].ListInventoryItem.item_stack_count: u32
+80, 9, 0, 0, // [4].ListInventoryItem.item: Item
+248, 26, 0, 0, // [4].ListInventoryItem.item_display_id: u32
+255, 255, 255, 255, // [4].ListInventoryItem.max_items: u32
+37, 0, 0, 0, // [4].ListInventoryItem.price: Gold
+18, 0, 0, 0, // [4].ListInventoryItem.max_durability: u32
+1, 0, 0, 0, // [4].ListInventoryItem.durability: u32
+6, 0, 0, 0, // [5].ListInventoryItem.item_stack_count: u32
+81, 9, 0, 0, // [5].ListInventoryItem.item: Item
+249, 26, 0, 0, // [5].ListInventoryItem.item_display_id: u32
+255, 255, 255, 255, // [5].ListInventoryItem.max_items: u32
+37, 0, 0, 0, // [5].ListInventoryItem.price: Gold
+18, 0, 0, 0, // [5].ListInventoryItem.max_durability: u32
+1, 0, 0, 0, // [5].ListInventoryItem.durability: u32
+7, 0, 0, 0, // [6].ListInventoryItem.item_stack_count: u32
+32, 67, 0, 0, // [6].ListInventoryItem.item: Item
+48, 72, 0, 0, // [6].ListInventoryItem.item_display_id: u32
+255, 255, 255, 255, // [6].ListInventoryItem.max_items: u32
+34, 0, 0, 0, // [6].ListInventoryItem.price: Gold
+25, 0, 0, 0, // [6].ListInventoryItem.max_durability: u32
+1, 0, 0, 0, // [6].ListInventoryItem.durability: u32
+8, 0, 0, 0, // [7].ListInventoryItem.item_stack_count: u32
+81, 8, 0, 0, // [7].ListInventoryItem.item: Item
+230, 72, 0, 0, // [7].ListInventoryItem.item_display_id: u32
+255, 255, 255, 255, // [7].ListInventoryItem.max_items: u32
+77, 0, 0, 0, // [7].ListInventoryItem.price: Gold
+35, 0, 0, 0, // [7].ListInventoryItem.max_durability: u32
+1, 0, 0, 0, // [7].ListInventoryItem.durability: u32
+// items: ListInventoryItem[amount_of_items]
+```
 ## Client Version 2.4.3, Client Version 3
 
 if `amount_of_items` is 0 it is supposedly followed by a single u8 with 0 to say that vendor has no items.

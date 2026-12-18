@@ -29,6 +29,16 @@ SMSG have a header of 4 bytes.
 | 0x04 | 4 / - | [Area](area.md) | area |  |
 | 0x08 | 4 / Little | u32 | experience |  |
 
+### Examples
+
+#### Example 1
+
+```c
+0, 10, // size
+248, 1, // opcode (504)
+24, 0, 0, 0, // area: Area NORTHSHIRE_ABBEY (24)
+0, 0, 0, 0, // experience: u32
+```
 ## Client Version 2.4.3
 
 ### Wowm Representation

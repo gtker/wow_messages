@@ -236,156 +236,6 @@ impl crate::Message for SMSG_QUEST_QUERY_RESPONSE {
         "SMSG_QUEST_QUERY_RESPONSE"
     }
 
-    #[cfg(feature = "print-testcase")]
-    fn to_test_case_string(&self) -> Option<String> {
-        use std::fmt::Write;
-        use crate::traits::Message;
-
-        let mut s = String::new();
-
-        writeln!(s, "test SMSG_QUEST_QUERY_RESPONSE {{").unwrap();
-        // Members
-        writeln!(s, "    quest_id = {};", self.quest_id).unwrap();
-        writeln!(s, "    quest_method = {};", self.quest_method).unwrap();
-        writeln!(s, "    quest_level = {};", self.quest_level.as_int()).unwrap();
-        writeln!(s, "    zone_or_sort = {};", self.zone_or_sort).unwrap();
-        writeln!(s, "    quest_type = {};", self.quest_type).unwrap();
-        writeln!(s, "    reputation_objective_faction = {};", self.reputation_objective_faction.as_test_case_value()).unwrap();
-        writeln!(s, "    reputation_objective_value = {};", self.reputation_objective_value).unwrap();
-        writeln!(s, "    required_opposite_faction = {};", self.required_opposite_faction.as_test_case_value()).unwrap();
-        writeln!(s, "    required_opposite_reputation_value = {};", self.required_opposite_reputation_value).unwrap();
-        writeln!(s, "    next_quest_in_chain = {};", self.next_quest_in_chain).unwrap();
-        writeln!(s, "    money_reward = {};", self.money_reward.as_int()).unwrap();
-        writeln!(s, "    max_level_money_reward = {};", self.max_level_money_reward.as_int()).unwrap();
-        writeln!(s, "    reward_spell = {};", self.reward_spell).unwrap();
-        writeln!(s, "    source_item_id = {};", self.source_item_id).unwrap();
-        writeln!(s, "    quest_flags = {};", self.quest_flags).unwrap();
-        writeln!(s, "    rewards = [").unwrap();
-        for v in self.rewards.as_slice() {
-            writeln!(s, "        {{").unwrap();
-            // Members
-            writeln!(s, "            item = {};", v.item).unwrap();
-            writeln!(s, "            item_count = {};", v.item_count).unwrap();
-
-            writeln!(s, "        }},").unwrap();
-        }
-        writeln!(s, "    ];").unwrap();
-        writeln!(s, "    choice_rewards = [").unwrap();
-        for v in self.choice_rewards.as_slice() {
-            writeln!(s, "        {{").unwrap();
-            // Members
-            writeln!(s, "            item = {};", v.item).unwrap();
-            writeln!(s, "            item_count = {};", v.item_count).unwrap();
-
-            writeln!(s, "        }},").unwrap();
-        }
-        writeln!(s, "    ];").unwrap();
-        writeln!(s, "    point_map_id = {};", self.point_map_id).unwrap();
-        // position: Vector2d
-        writeln!(s, "    position = {{").unwrap();
-        // Members
-        writeln!(s, "        x = {};", if self.position.x.to_string().contains('.') { self.position.x.to_string() } else { format!("{}.0", self.position.x) }).unwrap();
-        writeln!(s, "        y = {};", if self.position.y.to_string().contains('.') { self.position.y.to_string() } else { format!("{}.0", self.position.y) }).unwrap();
-
-        writeln!(s, "    }};").unwrap();
-        writeln!(s, "    point_opt = {};", self.point_opt).unwrap();
-        writeln!(s, "    title = \"{}\";", self.title).unwrap();
-        writeln!(s, "    objective_text = \"{}\";", self.objective_text).unwrap();
-        writeln!(s, "    details = \"{}\";", self.details).unwrap();
-        writeln!(s, "    end_text = \"{}\";", self.end_text).unwrap();
-        writeln!(s, "    objectives = [").unwrap();
-        for v in self.objectives.as_slice() {
-            writeln!(s, "        {{").unwrap();
-            // Members
-            writeln!(s, "            creature_id = {};", v.creature_id).unwrap();
-            writeln!(s, "            kill_count = {};", v.kill_count).unwrap();
-            writeln!(s, "            required_item_id = {};", v.required_item_id).unwrap();
-            writeln!(s, "            required_item_count = {};", v.required_item_count).unwrap();
-
-            writeln!(s, "        }},").unwrap();
-        }
-        writeln!(s, "    ];").unwrap();
-        writeln!(s, "    objective_texts = [").unwrap();
-        for v in self.objective_texts.as_slice() {
-            write!(s, "\"{v}\", ").unwrap();
-        }
-        writeln!(s, "    ];").unwrap();
-
-        writeln!(s, "}} [").unwrap();
-
-        let [a, b] = (u16::try_from(self.size() + 2).unwrap()).to_be_bytes();
-        writeln!(s, "    {a:#04X}, {b:#04X}, /* size */").unwrap();
-        let [a, b] = 93_u16.to_le_bytes();
-        writeln!(s, "    {a:#04X}, {b:#04X}, /* opcode */").unwrap();
-        let mut bytes: Vec<u8> = Vec::new();
-        self.write_into_vec(&mut bytes).unwrap();
-        let mut bytes = bytes.into_iter();
-
-        crate::util::write_bytes(&mut s, &mut bytes, 4, "quest_id", "    ");
-        crate::util::write_bytes(&mut s, &mut bytes, 4, "quest_method", "    ");
-        crate::util::write_bytes(&mut s, &mut bytes, 4, "quest_level", "    ");
-        crate::util::write_bytes(&mut s, &mut bytes, 4, "zone_or_sort", "    ");
-        crate::util::write_bytes(&mut s, &mut bytes, 4, "quest_type", "    ");
-        crate::util::write_bytes(&mut s, &mut bytes, 4, "reputation_objective_faction", "    ");
-        crate::util::write_bytes(&mut s, &mut bytes, 4, "reputation_objective_value", "    ");
-        crate::util::write_bytes(&mut s, &mut bytes, 4, "required_opposite_faction", "    ");
-        crate::util::write_bytes(&mut s, &mut bytes, 4, "required_opposite_reputation_value", "    ");
-        crate::util::write_bytes(&mut s, &mut bytes, 4, "next_quest_in_chain", "    ");
-        crate::util::write_bytes(&mut s, &mut bytes, 4, "money_reward", "    ");
-        crate::util::write_bytes(&mut s, &mut bytes, 4, "max_level_money_reward", "    ");
-        crate::util::write_bytes(&mut s, &mut bytes, 4, "reward_spell", "    ");
-        crate::util::write_bytes(&mut s, &mut bytes, 4, "source_item_id", "    ");
-        crate::util::write_bytes(&mut s, &mut bytes, 4, "quest_flags", "    ");
-        writeln!(s, "    /* rewards: QuestItemReward[4] start */").unwrap();
-        for (i, v) in self.rewards.iter().enumerate() {
-            writeln!(s, "    /* rewards: QuestItemReward[4] {i} start */").unwrap();
-            crate::util::write_bytes(&mut s, &mut bytes, 4, "item", "        ");
-            crate::util::write_bytes(&mut s, &mut bytes, 4, "item_count", "        ");
-            writeln!(s, "    /* rewards: QuestItemReward[4] {i} end */").unwrap();
-        }
-        writeln!(s, "    /* rewards: QuestItemReward[4] end */").unwrap();
-        writeln!(s, "    /* choice_rewards: QuestItemReward[6] start */").unwrap();
-        for (i, v) in self.choice_rewards.iter().enumerate() {
-            writeln!(s, "    /* choice_rewards: QuestItemReward[6] {i} start */").unwrap();
-            crate::util::write_bytes(&mut s, &mut bytes, 4, "item", "        ");
-            crate::util::write_bytes(&mut s, &mut bytes, 4, "item_count", "        ");
-            writeln!(s, "    /* choice_rewards: QuestItemReward[6] {i} end */").unwrap();
-        }
-        writeln!(s, "    /* choice_rewards: QuestItemReward[6] end */").unwrap();
-        crate::util::write_bytes(&mut s, &mut bytes, 4, "point_map_id", "    ");
-        writeln!(s, "    /* position: Vector2d start */").unwrap();
-        crate::util::write_bytes(&mut s, &mut bytes, 4, "x", "        ");
-        crate::util::write_bytes(&mut s, &mut bytes, 4, "y", "        ");
-        writeln!(s, "    /* position: Vector2d end */").unwrap();
-        crate::util::write_bytes(&mut s, &mut bytes, 4, "point_opt", "    ");
-        crate::util::write_bytes(&mut s, &mut bytes, self.title.len() + 1, "title", "    ");
-        crate::util::write_bytes(&mut s, &mut bytes, self.objective_text.len() + 1, "objective_text", "    ");
-        crate::util::write_bytes(&mut s, &mut bytes, self.details.len() + 1, "details", "    ");
-        crate::util::write_bytes(&mut s, &mut bytes, self.end_text.len() + 1, "end_text", "    ");
-        writeln!(s, "    /* objectives: QuestObjective[4] start */").unwrap();
-        for (i, v) in self.objectives.iter().enumerate() {
-            writeln!(s, "    /* objectives: QuestObjective[4] {i} start */").unwrap();
-            crate::util::write_bytes(&mut s, &mut bytes, 4, "creature_id", "        ");
-            crate::util::write_bytes(&mut s, &mut bytes, 4, "kill_count", "        ");
-            crate::util::write_bytes(&mut s, &mut bytes, 4, "required_item_id", "        ");
-            crate::util::write_bytes(&mut s, &mut bytes, 4, "required_item_count", "        ");
-            writeln!(s, "    /* objectives: QuestObjective[4] {i} end */").unwrap();
-        }
-        writeln!(s, "    /* objectives: QuestObjective[4] end */").unwrap();
-        writeln!(s, "    /* objective_texts: CString[4] start */").unwrap();
-        for (i, v) in self.objective_texts.iter().enumerate() {
-            crate::util::write_bytes(&mut s, &mut bytes, v.len() + 1, &format!("objective_texts {i}"), "    ");
-        }
-        writeln!(s, "    /* objective_texts: CString[4] end */").unwrap();
-
-
-        writeln!(s, "] {{").unwrap();
-        writeln!(s, "    versions = \"{}\";", std::env::var("WOWM_TEST_CASE_WORLD_VERSION").unwrap_or("1.12".to_string())).unwrap();
-        writeln!(s, "}}\n").unwrap();
-
-        Some(s)
-    }
-
     fn size_without_header(&self) -> u32 {
         self.size() as u32
     }
@@ -535,5 +385,243 @@ impl SMSG_QUEST_QUERY_RESPONSE {
         + 4 * 16 // objectives: QuestObjective[4]
         + self.objective_texts.iter().fold(0, |acc, x| acc + x.len() + 1) // objective_texts: CString[4]
     }
+}
+
+#[cfg(test)]
+mod test {
+    #![allow(clippy::missing_const_for_fn)]
+    use super::SMSG_QUEST_QUERY_RESPONSE;
+    use super::*;
+    use super::super::*;
+    use crate::vanilla::opcodes::ServerOpcodeMessage;
+    use crate::vanilla::{ClientMessage, ServerMessage};
+
+    const HEADER_SIZE: usize = 2 + 2;
+    const RAW0: [u8; 748] = [ 0x02, 0xEA, 0x5D, 0x00, 0x0F, 0x03, 0x00, 0x00, 0x02,
+         0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00, 0x09, 0x00, 0x00, 0x00, 0x00,
+         0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+         0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x07, 0x00, 0x00, 0x00, 0x00,
+         0x00, 0x00, 0x00, 0x1E, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+         0x00, 0x00, 0x00, 0x08, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+         0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+         0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+         0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+         0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+         0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+         0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+         0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+         0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x41, 0x20, 0x54, 0x68, 0x72,
+         0x65, 0x61, 0x74, 0x20, 0x57, 0x69, 0x74, 0x68, 0x69, 0x6E, 0x00, 0x53,
+         0x70, 0x65, 0x61, 0x6B, 0x20, 0x77, 0x69, 0x74, 0x68, 0x20, 0x4D, 0x61,
+         0x72, 0x73, 0x68, 0x61, 0x6C, 0x20, 0x4D, 0x63, 0x42, 0x72, 0x69, 0x64,
+         0x65, 0x2E, 0x00, 0x49, 0x20, 0x68, 0x6F, 0x70, 0x65, 0x20, 0x79, 0x6F,
+         0x75, 0x20, 0x73, 0x74, 0x72, 0x61, 0x70, 0x70, 0x65, 0x64, 0x20, 0x79,
+         0x6F, 0x75, 0x72, 0x20, 0x62, 0x65, 0x6C, 0x74, 0x20, 0x6F, 0x6E, 0x20,
+         0x74, 0x69, 0x67, 0x68, 0x74, 0x2C, 0x20, 0x79, 0x6F, 0x75, 0x6E, 0x67,
+         0x20, 0x24, 0x63, 0x2C, 0x20, 0x62, 0x65, 0x63, 0x61, 0x75, 0x73, 0x65,
+         0x20, 0x74, 0x68, 0x65, 0x72, 0x65, 0x20, 0x69, 0x73, 0x20, 0x77, 0x6F,
+         0x72, 0x6B, 0x20, 0x74, 0x6F, 0x20, 0x64, 0x6F, 0x20, 0x68, 0x65, 0x72,
+         0x65, 0x20, 0x69, 0x6E, 0x20, 0x4E, 0x6F, 0x72, 0x74, 0x68, 0x73, 0x68,
+         0x69, 0x72, 0x65, 0x2E, 0x24, 0x42, 0x24, 0x42, 0x41, 0x6E, 0x64, 0x20,
+         0x49, 0x20, 0x64, 0x6F, 0x6E, 0x27, 0x74, 0x20, 0x6D, 0x65, 0x61, 0x6E,
+         0x20, 0x66, 0x61, 0x72, 0x6D, 0x69, 0x6E, 0x67, 0x2E, 0x24, 0x42, 0x24,
+         0x42, 0x54, 0x68, 0x65, 0x20, 0x53, 0x74, 0x6F, 0x72, 0x6D, 0x77, 0x69,
+         0x6E, 0x64, 0x20, 0x67, 0x75, 0x61, 0x72, 0x64, 0x73, 0x20, 0x61, 0x72,
+         0x65, 0x20, 0x68, 0x61, 0x72, 0x64, 0x20, 0x70, 0x72, 0x65, 0x73, 0x73,
+         0x65, 0x64, 0x20, 0x74, 0x6F, 0x20, 0x6B, 0x65, 0x65, 0x70, 0x20, 0x74,
+         0x68, 0x65, 0x20, 0x70, 0x65, 0x61, 0x63, 0x65, 0x20, 0x68, 0x65, 0x72,
+         0x65, 0x2C, 0x20, 0x77, 0x69, 0x74, 0x68, 0x20, 0x73, 0x6F, 0x20, 0x6D,
+         0x61, 0x6E, 0x79, 0x20, 0x6F, 0x66, 0x20, 0x75, 0x73, 0x20, 0x69, 0x6E,
+         0x20, 0x64, 0x69, 0x73, 0x74, 0x61, 0x6E, 0x74, 0x20, 0x6C, 0x61, 0x6E,
+         0x64, 0x73, 0x20, 0x61, 0x6E, 0x64, 0x20, 0x73, 0x6F, 0x20, 0x6D, 0x61,
+         0x6E, 0x79, 0x20, 0x74, 0x68, 0x72, 0x65, 0x61, 0x74, 0x73, 0x20, 0x70,
+         0x72, 0x65, 0x73, 0x73, 0x69, 0x6E, 0x67, 0x20, 0x63, 0x6C, 0x6F, 0x73,
+         0x65, 0x2E, 0x20, 0x20, 0x41, 0x6E, 0x64, 0x20, 0x73, 0x6F, 0x20, 0x77,
+         0x65, 0x27, 0x72, 0x65, 0x20, 0x65, 0x6E, 0x6C, 0x69, 0x73, 0x74, 0x69,
+         0x6E, 0x67, 0x20, 0x74, 0x68, 0x65, 0x20, 0x61, 0x69, 0x64, 0x20, 0x6F,
+         0x66, 0x20, 0x61, 0x6E, 0x79, 0x6F, 0x6E, 0x65, 0x20, 0x77, 0x69, 0x6C,
+         0x6C, 0x69, 0x6E, 0x67, 0x20, 0x74, 0x6F, 0x20, 0x64, 0x65, 0x66, 0x65,
+         0x6E, 0x64, 0x20, 0x74, 0x68, 0x65, 0x69, 0x72, 0x20, 0x68, 0x6F, 0x6D,
+         0x65, 0x2E, 0x20, 0x20, 0x41, 0x6E, 0x64, 0x20, 0x74, 0x68, 0x65, 0x69,
+         0x72, 0x20, 0x61, 0x6C, 0x6C, 0x69, 0x61, 0x6E, 0x63, 0x65, 0x2E, 0x24,
+         0x42, 0x24, 0x42, 0x49, 0x66, 0x20, 0x79, 0x6F, 0x75, 0x27, 0x72, 0x65,
+         0x20, 0x68, 0x65, 0x72, 0x65, 0x20, 0x74, 0x6F, 0x20, 0x61, 0x6E, 0x73,
+         0x77, 0x65, 0x72, 0x20, 0x74, 0x68, 0x65, 0x20, 0x63, 0x61, 0x6C, 0x6C,
+         0x2C, 0x20, 0x74, 0x68, 0x65, 0x6E, 0x20, 0x73, 0x70, 0x65, 0x61, 0x6B,
+         0x20, 0x77, 0x69, 0x74, 0x68, 0x20, 0x6D, 0x79, 0x20, 0x73, 0x75, 0x70,
+         0x65, 0x72, 0x69, 0x6F, 0x72, 0x2C, 0x20, 0x4D, 0x61, 0x72, 0x73, 0x68,
+         0x61, 0x6C, 0x20, 0x4D, 0x63, 0x42, 0x72, 0x69, 0x64, 0x65, 0x2E, 0x20,
+         0x20, 0x48, 0x65, 0x27, 0x73, 0x20, 0x69, 0x6E, 0x73, 0x69, 0x64, 0x65,
+         0x20, 0x74, 0x68, 0x65, 0x20, 0x61, 0x62, 0x62, 0x65, 0x79, 0x20, 0x62,
+         0x65, 0x68, 0x69, 0x6E, 0x64, 0x20, 0x6D, 0x65, 0x2E, 0x00, 0x00, 0x00,
+         0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+         0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+         0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+         0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+         0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+         0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, ];
+
+    pub(crate) fn expected0() -> SMSG_QUEST_QUERY_RESPONSE {
+        SMSG_QUEST_QUERY_RESPONSE {
+            quest_id: 0x30F,
+            quest_method: 0x2,
+            quest_level: Level::try_from(0x1).unwrap(),
+            zone_or_sort: 0x9,
+            quest_type: 0x0,
+            reputation_objective_faction: Faction::None,
+            reputation_objective_value: 0x0,
+            required_opposite_faction: Faction::None,
+            required_opposite_reputation_value: 0x0,
+            next_quest_in_chain: 0x7,
+            money_reward: Gold::try_from(0x0).unwrap(),
+            max_level_money_reward: Gold::try_from(0x1E).unwrap(),
+            reward_spell: 0x0,
+            source_item_id: 0x0,
+            quest_flags: 0x8,
+            rewards: [
+                QuestItemReward {
+                    item: 0x0,
+                    item_count: 0x0,
+                },
+                QuestItemReward {
+                    item: 0x0,
+                    item_count: 0x0,
+                },
+                QuestItemReward {
+                    item: 0x0,
+                    item_count: 0x0,
+                },
+                QuestItemReward {
+                    item: 0x0,
+                    item_count: 0x0,
+                },
+            ],
+            choice_rewards: [
+                QuestItemReward {
+                    item: 0x0,
+                    item_count: 0x0,
+                },
+                QuestItemReward {
+                    item: 0x0,
+                    item_count: 0x0,
+                },
+                QuestItemReward {
+                    item: 0x0,
+                    item_count: 0x0,
+                },
+                QuestItemReward {
+                    item: 0x0,
+                    item_count: 0x0,
+                },
+                QuestItemReward {
+                    item: 0x0,
+                    item_count: 0x0,
+                },
+                QuestItemReward {
+                    item: 0x0,
+                    item_count: 0x0,
+                },
+            ],
+            point_map_id: 0x0,
+            position: Vector2d {
+                x: 0_f32,
+                y: 0_f32,
+            },
+            point_opt: 0x0,
+            title: String::from("A Threat Within"),
+            objective_text: String::from("Speak with Marshal McBride."),
+            details: String::from("I hope you strapped your belt on tight, young $c, because there is work to do here in Northshire.$B$BAnd I don't mean farming.$B$BThe Stormwind guards are hard pressed to keep the peace here, with so many of us in distant lands and so many threats pressing close.  And so we're enlisting the aid of anyone willing to defend their home.  And their alliance.$B$BIf you're here to answer the call, then speak with my superior, Marshal McBride.  He's inside the abbey behind me."),
+            end_text: String::from(""),
+            objectives: [
+                QuestObjective {
+                    creature_id: 0x0,
+                    kill_count: 0x0,
+                    required_item_id: 0x0,
+                    required_item_count: 0x0,
+                },
+                QuestObjective {
+                    creature_id: 0x0,
+                    kill_count: 0x0,
+                    required_item_id: 0x0,
+                    required_item_count: 0x0,
+                },
+                QuestObjective {
+                    creature_id: 0x0,
+                    kill_count: 0x0,
+                    required_item_id: 0x0,
+                    required_item_count: 0x0,
+                },
+                QuestObjective {
+                    creature_id: 0x0,
+                    kill_count: 0x0,
+                    required_item_id: 0x0,
+                    required_item_count: 0x0,
+                },
+            ],
+            objective_texts: [ "".to_string(), "".to_string(), "".to_string(), "".to_string(), ],
+        }
+
+    }
+
+    // Generated from `wow_message_parser/wowm/world/quest/smsg_quest_query_response.wowm` line 153.
+    #[cfg(feature = "sync")]
+    #[cfg_attr(feature = "sync", test)]
+    fn smsg_quest_query_response0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::read_unencrypted(&mut std::io::Cursor::new(&RAW0)).unwrap();
+        let t = match t {
+            ServerOpcodeMessage::SMSG_QUEST_QUERY_RESPONSE(t) => t,
+            opcode => panic!("incorrect opcode. Expected SMSG_QUEST_QUERY_RESPONSE, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(t.size() + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.write_unencrypted_server(&mut std::io::Cursor::new(&mut dest)).unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+    // Generated from `wow_message_parser/wowm/world/quest/smsg_quest_query_response.wowm` line 153.
+    #[cfg(feature = "tokio")]
+    #[cfg_attr(feature = "tokio", tokio::test)]
+    async fn tokio_smsg_quest_query_response0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::tokio_read_unencrypted(&mut std::io::Cursor::new(&RAW0)).await.unwrap();
+        let t = match t {
+            ServerOpcodeMessage::SMSG_QUEST_QUERY_RESPONSE(t) => t,
+            opcode => panic!("incorrect opcode. Expected SMSG_QUEST_QUERY_RESPONSE, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(t.size() + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.tokio_write_unencrypted_server(&mut std::io::Cursor::new(&mut dest)).await.unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+    // Generated from `wow_message_parser/wowm/world/quest/smsg_quest_query_response.wowm` line 153.
+    #[cfg(feature = "async-std")]
+    #[cfg_attr(feature = "async-std", async_std::test)]
+    async fn astd_smsg_quest_query_response0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::astd_read_unencrypted(&mut async_std::io::Cursor::new(&RAW0)).await.unwrap();
+        let t = match t {
+            ServerOpcodeMessage::SMSG_QUEST_QUERY_RESPONSE(t) => t,
+            opcode => panic!("incorrect opcode. Expected SMSG_QUEST_QUERY_RESPONSE, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(t.size() + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.astd_write_unencrypted_server(&mut async_std::io::Cursor::new(&mut dest)).await.unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
 }
 
