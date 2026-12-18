@@ -130,7 +130,7 @@ fn find_wowm_files(dir: &Path, files: &mut Vec<PathBuf>) {
 struct Object {
     keyword: String,
     name: String,
-    /// `#tag_all versions` of the file together with `versions` and `paste_versions` of the object.
+    /// `#tag_all versions`/`paste_versions` of the file together with `versions` and `paste_versions` of the object.
     versions: Vec<String>,
 }
 
@@ -171,7 +171,10 @@ fn parse_objects(contents: &str) -> Vec<Object> {
     for line in contents.lines() {
         if let Some(rest) = line.strip_prefix("#tag_all") {
             let rest = rest.trim_start();
-            if let Some(rest) = rest.strip_prefix("versions") {
+            if let Some(rest) = rest
+                .strip_prefix("versions")
+                .or_else(|| rest.strip_prefix("paste_versions"))
+            {
                 if let Some(v) = rest
                     .trim_start()
                     .strip_prefix('"')
@@ -271,5 +274,11 @@ test SMSG_A {
                 ("test", "SMSG_A", "1.12 1 2 3".to_string()),
             ]
         );
+
+        let objects = parse_objects(
+            "#tag_all paste_versions \"1.12 2.4.3 3.3.5\";\n\nsmsg SMSG_C = 0x03 {\n    u32 c;\n}\n",
+        );
+        assert_eq!(objects.len(), 1);
+        assert!(objects[0].covers_client_version());
     }
 }
