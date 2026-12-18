@@ -89,11 +89,10 @@ impl CMSG_JOIN_CHANNEL {
 #[cfg(test)]
 mod test {
     #![allow(clippy::missing_const_for_fn)]
-    use super::CMSG_JOIN_CHANNEL;
     use super::*;
     use super::super::*;
     use crate::vanilla::opcodes::ClientOpcodeMessage;
-    use crate::vanilla::{ClientMessage, ServerMessage};
+    use crate::vanilla::*;
 
     const HEADER_SIZE: usize = 2 + 4;
     const RAW0: [u8; 31] = [ 0x00, 0x1D, 0x97, 0x00, 0x00, 0x00, 0x47, 0x65, 0x6E,

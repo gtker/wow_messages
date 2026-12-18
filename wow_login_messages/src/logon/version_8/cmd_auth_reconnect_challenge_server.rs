@@ -372,7 +372,6 @@ impl std::fmt::Display for CMD_AUTH_RECONNECT_CHALLENGE_Server {
 #[cfg(test)]
 mod test {
     #![allow(clippy::missing_const_for_fn)]
-    use super::CMD_AUTH_RECONNECT_CHALLENGE_Server;
     use crate::all::*;
     use super::*;
     use super::super::*;

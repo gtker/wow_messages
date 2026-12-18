@@ -827,12 +827,11 @@ impl SMSG_CHANNEL_NOTIFY_ChatNotify {
 #[cfg(test)]
 mod test {
     #![allow(clippy::missing_const_for_fn)]
-    use super::SMSG_CHANNEL_NOTIFY;
     use super::*;
     use super::super::*;
     use crate::vanilla::opcodes::ServerOpcodeMessage;
     use crate::Guid;
-    use crate::vanilla::{ClientMessage, ServerMessage};
+    use crate::vanilla::*;
 
     const HEADER_SIZE: usize = 2 + 2;
     const RAW0: [u8; 37] = [ 0x00, 0x23, 0x99, 0x00, 0x02, 0x47, 0x65, 0x6E, 0x65,

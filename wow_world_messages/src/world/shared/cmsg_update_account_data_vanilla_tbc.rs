@@ -382,11 +382,10 @@ impl CMSG_UPDATE_ACCOUNT_DATA {
 #[cfg(all(feature = "vanilla", test))]
 mod test_vanilla {
     #![allow(clippy::missing_const_for_fn)]
-    use super::CMSG_UPDATE_ACCOUNT_DATA;
     use super::*;
     use super::super::*;
     use crate::vanilla::opcodes::ClientOpcodeMessage;
-    use crate::vanilla::{ClientMessage, ServerMessage};
+    use crate::vanilla::*;
 
     const HEADER_SIZE: usize = 2 + 4;
     const RAW0: [u8; 74] = [ 0x00, 0x48, 0x0B, 0x02, 0x00, 0x00, 0x06, 0x00, 0x00,
@@ -1301,11 +1300,10 @@ mod test_vanilla {
 #[cfg(all(feature = "tbc", test))]
 mod test_tbc {
     #![allow(clippy::missing_const_for_fn)]
-    use super::CMSG_UPDATE_ACCOUNT_DATA;
     use super::*;
     use super::super::*;
     use crate::tbc::opcodes::ClientOpcodeMessage;
-    use crate::tbc::{ClientMessage, ServerMessage};
+    use crate::tbc::*;
 
     const HEADER_SIZE: usize = 2 + 4;
     const RAW0: [u8; 74] = [ 0x00, 0x48, 0x0B, 0x02, 0x00, 0x00, 0x06, 0x00, 0x00,

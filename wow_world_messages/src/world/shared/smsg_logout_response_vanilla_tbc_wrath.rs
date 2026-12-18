@@ -79,11 +79,10 @@ impl crate::wrath::ServerMessage for SMSG_LOGOUT_RESPONSE {}
 #[cfg(all(feature = "vanilla", test))]
 mod test_vanilla {
     #![allow(clippy::missing_const_for_fn)]
-    use super::SMSG_LOGOUT_RESPONSE;
     use super::*;
     use super::super::*;
     use crate::vanilla::opcodes::ServerOpcodeMessage;
-    use crate::vanilla::{ClientMessage, ServerMessage};
+    use crate::vanilla::*;
 
     const HEADER_SIZE: usize = 2 + 2;
     const RAW0: [u8; 9] = [ 0x00, 0x07, 0x4C, 0x00, 0x00, 0x00, 0x00, 0x00, 0x01, ];
@@ -161,11 +160,10 @@ mod test_vanilla {
 #[cfg(all(feature = "tbc", test))]
 mod test_tbc {
     #![allow(clippy::missing_const_for_fn)]
-    use super::SMSG_LOGOUT_RESPONSE;
     use super::*;
     use super::super::*;
     use crate::tbc::opcodes::ServerOpcodeMessage;
-    use crate::tbc::{ClientMessage, ServerMessage};
+    use crate::tbc::*;
 
     const HEADER_SIZE: usize = 2 + 2;
     const RAW0: [u8; 9] = [ 0x00, 0x07, 0x4C, 0x00, 0x00, 0x00, 0x00, 0x00, 0x01, ];
@@ -243,11 +241,10 @@ mod test_tbc {
 #[cfg(all(feature = "wrath", test))]
 mod test_wrath {
     #![allow(clippy::missing_const_for_fn)]
-    use super::SMSG_LOGOUT_RESPONSE;
     use super::*;
     use super::super::*;
     use crate::wrath::opcodes::ServerOpcodeMessage;
-    use crate::wrath::{ClientMessage, ServerMessage};
+    use crate::wrath::*;
 
     const HEADER_SIZE: usize = 2 + 2;
     const RAW0: [u8; 9] = [ 0x00, 0x07, 0x4C, 0x00, 0x00, 0x00, 0x00, 0x00, 0x01, ];

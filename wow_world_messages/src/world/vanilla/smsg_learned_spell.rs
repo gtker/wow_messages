@@ -59,11 +59,10 @@ impl crate::vanilla::ServerMessage for SMSG_LEARNED_SPELL {}
 #[cfg(test)]
 mod test {
     #![allow(clippy::missing_const_for_fn)]
-    use super::SMSG_LEARNED_SPELL;
     use super::*;
     use super::super::*;
     use crate::vanilla::opcodes::ServerOpcodeMessage;
-    use crate::vanilla::{ClientMessage, ServerMessage};
+    use crate::vanilla::*;
 
     const HEADER_SIZE: usize = 2 + 2;
     const RAW0: [u8; 8] = [ 0x00, 0x06, 0x2B, 0x01, 0x11, 0x1A, 0x00, 0x00, ];

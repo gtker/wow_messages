@@ -98,12 +98,11 @@ impl SMSG_SPELL_FAILURE {
 #[cfg(test)]
 mod test {
     #![allow(clippy::missing_const_for_fn)]
-    use super::SMSG_SPELL_FAILURE;
     use super::*;
     use super::super::*;
     use crate::wrath::opcodes::ServerOpcodeMessage;
     use crate::Guid;
-    use crate::wrath::{ClientMessage, ServerMessage};
+    use crate::wrath::*;
 
     const HEADER_SIZE: usize = 2 + 2;
     const RAW0: [u8; 12] = [ 0x00, 0x0A, 0x33, 0x01, 0x01, 0x01, 0x00, 0x85, 0x00,

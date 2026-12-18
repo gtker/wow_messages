@@ -90,12 +90,11 @@ impl MSG_MOVE_TELEPORT_ACK_Server {
 #[cfg(test)]
 mod test {
     #![allow(clippy::missing_const_for_fn)]
-    use super::MSG_MOVE_TELEPORT_ACK_Server;
     use super::*;
     use super::super::*;
     use crate::vanilla::opcodes::ServerOpcodeMessage;
     use crate::Guid;
-    use crate::vanilla::{ClientMessage, ServerMessage};
+    use crate::vanilla::*;
 
     const HEADER_SIZE: usize = 2 + 2;
     const RAW0: [u8; 38] = [ 0x00, 0x24, 0xC7, 0x00, 0x01, 0x17, 0x00, 0x00, 0x00,

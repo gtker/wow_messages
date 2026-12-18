@@ -183,12 +183,11 @@ impl SMSG_LOG_XPGAIN_ExperienceAwardType {
 #[cfg(test)]
 mod test {
     #![allow(clippy::missing_const_for_fn)]
-    use super::SMSG_LOG_XPGAIN;
     use super::*;
     use super::super::*;
     use crate::wrath::opcodes::ServerOpcodeMessage;
     use crate::Guid;
-    use crate::wrath::{ClientMessage, ServerMessage};
+    use crate::wrath::*;
 
     const HEADER_SIZE: usize = 2 + 2;
     const RAW0: [u8; 26] = [ 0x00, 0x18, 0xD0, 0x01, 0x01, 0x00, 0x00, 0x00, 0x00,

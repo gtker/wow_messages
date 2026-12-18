@@ -117,12 +117,11 @@ impl CMSG_GOSSIP_SELECT_OPTION {
 #[cfg(test)]
 mod test {
     #![allow(clippy::missing_const_for_fn)]
-    use super::CMSG_GOSSIP_SELECT_OPTION;
     use super::*;
     use super::super::*;
     use crate::vanilla::opcodes::ClientOpcodeMessage;
     use crate::Guid;
-    use crate::vanilla::{ClientMessage, ServerMessage};
+    use crate::vanilla::*;
 
     const HEADER_SIZE: usize = 2 + 4;
     const RAW0: [u8; 18] = [ 0x00, 0x10, 0x7C, 0x01, 0x00, 0x00, 0x5C, 0x38, 0x01,

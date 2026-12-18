@@ -445,12 +445,11 @@ impl SMSG_MONSTER_MOVE_MonsterMoveType {
 #[cfg(all(feature = "vanilla", test))]
 mod test_vanilla {
     #![allow(clippy::missing_const_for_fn)]
-    use super::SMSG_MONSTER_MOVE;
     use super::*;
     use super::super::*;
     use crate::vanilla::opcodes::ServerOpcodeMessage;
     use crate::Guid;
-    use crate::vanilla::{ClientMessage, ServerMessage};
+    use crate::vanilla::*;
 
     const HEADER_SIZE: usize = 2 + 2;
     const RAW0: [u8; 69] = [ 0x00, 0x43, 0xDD, 0x00, 0xDF, 0x86, 0x39, 0x01, 0xFC,
@@ -570,12 +569,11 @@ mod test_vanilla {
 #[cfg(all(feature = "tbc", test))]
 mod test_tbc {
     #![allow(clippy::missing_const_for_fn)]
-    use super::SMSG_MONSTER_MOVE;
     use super::*;
     use super::super::*;
     use crate::tbc::opcodes::ServerOpcodeMessage;
     use crate::Guid;
-    use crate::tbc::{ClientMessage, ServerMessage};
+    use crate::tbc::*;
 
     const HEADER_SIZE: usize = 2 + 2;
     const RAW0: [u8; 69] = [ 0x00, 0x43, 0xDD, 0x00, 0xDF, 0x86, 0x39, 0x01, 0xFC,

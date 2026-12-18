@@ -89,11 +89,10 @@ impl SMSG_RAID_INSTANCE_INFO {
 #[cfg(test)]
 mod test {
     #![allow(clippy::missing_const_for_fn)]
-    use super::SMSG_RAID_INSTANCE_INFO;
     use super::*;
     use super::super::*;
     use crate::vanilla::opcodes::ServerOpcodeMessage;
-    use crate::vanilla::{ClientMessage, ServerMessage};
+    use crate::vanilla::*;
 
     const HEADER_SIZE: usize = 2 + 2;
     const RAW0: [u8; 8] = [ 0x00, 0x06, 0xCC, 0x02, 0x00, 0x00, 0x00, 0x00, ];

@@ -66,12 +66,11 @@ impl crate::tbc::ServerMessage for SMSG_DESTROY_OBJECT {}
 #[cfg(all(feature = "vanilla", test))]
 mod test_vanilla {
     #![allow(clippy::missing_const_for_fn)]
-    use super::SMSG_DESTROY_OBJECT;
     use super::*;
     use super::super::*;
     use crate::vanilla::opcodes::ServerOpcodeMessage;
     use crate::Guid;
-    use crate::vanilla::{ClientMessage, ServerMessage};
+    use crate::vanilla::*;
 
     const HEADER_SIZE: usize = 2 + 2;
     const RAW0: [u8; 12] = [ 0x00, 0x0A, 0xAA, 0x00, 0x06, 0x00, 0x00, 0x00, 0x00,
@@ -149,12 +148,11 @@ mod test_vanilla {
 #[cfg(all(feature = "tbc", test))]
 mod test_tbc {
     #![allow(clippy::missing_const_for_fn)]
-    use super::SMSG_DESTROY_OBJECT;
     use super::*;
     use super::super::*;
     use crate::tbc::opcodes::ServerOpcodeMessage;
     use crate::Guid;
-    use crate::tbc::{ClientMessage, ServerMessage};
+    use crate::tbc::*;
 
     const HEADER_SIZE: usize = 2 + 2;
     const RAW0: [u8; 12] = [ 0x00, 0x0A, 0xAA, 0x00, 0x06, 0x00, 0x00, 0x00, 0x00,

@@ -80,11 +80,10 @@ impl SMSG_ADDON_INFO {
 #[cfg(test)]
 mod test {
     #![allow(clippy::missing_const_for_fn)]
-    use super::SMSG_ADDON_INFO;
     use super::*;
     use super::super::*;
     use crate::vanilla::opcodes::ServerOpcodeMessage;
-    use crate::vanilla::{ClientMessage, ServerMessage};
+    use crate::vanilla::*;
 
     const HEADER_SIZE: usize = 2 + 2;
     const RAW0: [u8; 100] = [ 0x00, 0x62, 0xEF, 0x02, 0x02, 0x01, 0x00, 0x00, 0x00,

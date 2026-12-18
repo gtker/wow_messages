@@ -97,12 +97,11 @@ impl CMSG_USE_ITEM {
 #[cfg(test)]
 mod test {
     #![allow(clippy::missing_const_for_fn)]
-    use super::CMSG_USE_ITEM;
     use super::*;
     use super::super::*;
     use crate::vanilla::opcodes::ClientOpcodeMessage;
     use crate::Guid;
-    use crate::vanilla::{ClientMessage, ServerMessage};
+    use crate::vanilla::*;
 
     const HEADER_SIZE: usize = 2 + 4;
     const RAW0: [u8; 11] = [ 0x00, 0x09, 0xAB, 0x00, 0x00, 0x00, 0xFF, 0x18, 0x00,

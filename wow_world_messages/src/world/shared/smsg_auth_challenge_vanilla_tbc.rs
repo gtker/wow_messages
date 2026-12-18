@@ -65,11 +65,10 @@ impl crate::tbc::ServerMessage for SMSG_AUTH_CHALLENGE {}
 #[cfg(all(feature = "vanilla", test))]
 mod test_vanilla {
     #![allow(clippy::missing_const_for_fn)]
-    use super::SMSG_AUTH_CHALLENGE;
     use super::*;
     use super::super::*;
     use crate::vanilla::opcodes::ServerOpcodeMessage;
-    use crate::vanilla::{ClientMessage, ServerMessage};
+    use crate::vanilla::*;
 
     const HEADER_SIZE: usize = 2 + 2;
     const RAW0: [u8; 8] = [ 0x00, 0x06, 0xEC, 0x01, 0xEF, 0xBE, 0xAD, 0xDE, ];
@@ -146,11 +145,10 @@ mod test_vanilla {
 #[cfg(all(feature = "tbc", test))]
 mod test_tbc {
     #![allow(clippy::missing_const_for_fn)]
-    use super::SMSG_AUTH_CHALLENGE;
     use super::*;
     use super::super::*;
     use crate::tbc::opcodes::ServerOpcodeMessage;
-    use crate::tbc::{ClientMessage, ServerMessage};
+    use crate::tbc::*;
 
     const HEADER_SIZE: usize = 2 + 2;
     const RAW0: [u8; 8] = [ 0x00, 0x06, 0xEC, 0x01, 0xEF, 0xBE, 0xAD, 0xDE, ];

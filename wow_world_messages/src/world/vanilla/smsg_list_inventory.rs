@@ -95,12 +95,11 @@ impl SMSG_LIST_INVENTORY {
 #[cfg(test)]
 mod test {
     #![allow(clippy::missing_const_for_fn)]
-    use super::SMSG_LIST_INVENTORY;
     use super::*;
     use super::super::*;
     use crate::vanilla::opcodes::ServerOpcodeMessage;
     use crate::Guid;
-    use crate::vanilla::{ClientMessage, ServerMessage};
+    use crate::vanilla::*;
 
     const HEADER_SIZE: usize = 2 + 2;
     const RAW0: [u8; 237] = [ 0x00, 0xEB, 0x9F, 0x01, 0x50, 0x38, 0x01, 0xBD, 0x04,

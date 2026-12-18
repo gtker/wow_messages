@@ -341,11 +341,10 @@ impl CMSG_MESSAGECHAT_ChatType {
 #[cfg(test)]
 mod test {
     #![allow(clippy::missing_const_for_fn)]
-    use super::CMSG_MESSAGECHAT;
     use super::*;
     use super::super::*;
     use crate::vanilla::opcodes::ClientOpcodeMessage;
-    use crate::vanilla::{ClientMessage, ServerMessage};
+    use crate::vanilla::*;
 
     const HEADER_SIZE: usize = 2 + 4;
     const RAW0: [u8; 37] = [ 0x00, 0x23, 0x95, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,

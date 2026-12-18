@@ -167,12 +167,11 @@ impl SMSG_ATTACKERSTATEUPDATE {
 #[cfg(test)]
 mod test {
     #![allow(clippy::missing_const_for_fn)]
-    use super::SMSG_ATTACKERSTATEUPDATE;
     use super::*;
     use super::super::*;
     use crate::vanilla::opcodes::ServerOpcodeMessage;
     use crate::Guid;
-    use crate::vanilla::{ClientMessage, ServerMessage};
+    use crate::vanilla::*;
 
     const HEADER_SIZE: usize = 2 + 2;
     const RAW0: [u8; 53] = [ 0x00, 0x33, 0x4A, 0x01, 0x80, 0x00, 0x00, 0x00, 0x01,

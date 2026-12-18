@@ -77,12 +77,11 @@ impl crate::wrath::ServerMessage for SMSG_AI_REACTION {}
 #[cfg(all(feature = "vanilla", test))]
 mod test_vanilla {
     #![allow(clippy::missing_const_for_fn)]
-    use super::SMSG_AI_REACTION;
     use super::*;
     use super::super::*;
     use crate::vanilla::opcodes::ServerOpcodeMessage;
     use crate::Guid;
-    use crate::vanilla::{ClientMessage, ServerMessage};
+    use crate::vanilla::*;
 
     const HEADER_SIZE: usize = 2 + 2;
     const RAW0: [u8; 16] = [ 0x00, 0x0E, 0x3C, 0x01, 0x58, 0x38, 0x01, 0x2B, 0x01,
@@ -161,12 +160,11 @@ mod test_vanilla {
 #[cfg(all(feature = "tbc", test))]
 mod test_tbc {
     #![allow(clippy::missing_const_for_fn)]
-    use super::SMSG_AI_REACTION;
     use super::*;
     use super::super::*;
     use crate::tbc::opcodes::ServerOpcodeMessage;
     use crate::Guid;
-    use crate::tbc::{ClientMessage, ServerMessage};
+    use crate::tbc::*;
 
     const HEADER_SIZE: usize = 2 + 2;
     const RAW0: [u8; 16] = [ 0x00, 0x0E, 0x3C, 0x01, 0x58, 0x38, 0x01, 0x2B, 0x01,
@@ -245,12 +243,11 @@ mod test_tbc {
 #[cfg(all(feature = "wrath", test))]
 mod test_wrath {
     #![allow(clippy::missing_const_for_fn)]
-    use super::SMSG_AI_REACTION;
     use super::*;
     use super::super::*;
     use crate::wrath::opcodes::ServerOpcodeMessage;
     use crate::Guid;
-    use crate::wrath::{ClientMessage, ServerMessage};
+    use crate::wrath::*;
 
     const HEADER_SIZE: usize = 2 + 2;
     const RAW0: [u8; 16] = [ 0x00, 0x0E, 0x3C, 0x01, 0x58, 0x38, 0x01, 0x2B, 0x01,

@@ -13,9 +13,8 @@ use crate::rust_printer::rust_view::rust_type::RustType;
 use crate::rust_printer::writer::Writer;
 use crate::rust_printer::{
     get_new_flag_type_name, ByteInnerTy, ByteType, ImplType, UpdateMaskDataType,
-    UpdateMaskObjectType, CLIENT_MESSAGE_TRAIT_NAME, LOGIN_CLIENT_MESSAGE_ENUM_NAME,
-    LOGIN_SERVER_MESSAGE_ENUM_NAME, SERVER_MESSAGE_TRAIT_NAME, WORLD_CLIENT_MESSAGE_ENUM_NAME,
-    WORLD_SERVER_MESSAGE_ENUM_NAME,
+    UpdateMaskObjectType, LOGIN_CLIENT_MESSAGE_ENUM_NAME, LOGIN_SERVER_MESSAGE_ENUM_NAME,
+    WORLD_CLIENT_MESSAGE_ENUM_NAME, WORLD_SERVER_MESSAGE_ENUM_NAME,
 };
 
 pub(super) fn print_tests(s: &mut Writer, e: &Container, o: &Objects) {
@@ -133,8 +132,6 @@ pub(super) fn print_tests(s: &mut Writer, e: &Container, o: &Objects) {
 fn print_includes(e: &Container, version: Version, s: &mut Writer) {
     let import_path = get_import_path(version);
 
-    s.wln(format!("use super::{};", e.name()));
-
     match version {
         Version::Login(_) => {
             s.wln("use crate::all::*;");
@@ -161,17 +158,7 @@ fn print_includes(e: &Container, version: Version, s: &mut Writer) {
                 s.wln("use core::time::Duration;");
             }
 
-            if e.contains_update_mask_transitively() {
-                s.wln(format!("use {import_path}::{{UpdateMask, UpdateContainer, UpdateItem, UpdateCorpse, UpdateGameObject, UpdateDynamicObject, UpdateUnit, UpdatePlayer}};"));
-            }
-
-            if e.contains_aura_mask_transitively() {
-                s.wln(format!("use {import_path}::{{AuraMask}};"));
-            }
-
-            s.wln(format!(
-                "use {import_path}::{{{CLIENT_MESSAGE_TRAIT_NAME}, {SERVER_MESSAGE_TRAIT_NAME}}};",
-            ));
+            s.wln(format!("use {import_path}::*;",));
         }
         _ => {}
     }

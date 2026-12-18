@@ -71,11 +71,10 @@ impl crate::tbc::ServerMessage for SMSG_UPDATE_AURA_DURATION {}
 #[cfg(all(feature = "vanilla", test))]
 mod test_vanilla {
     #![allow(clippy::missing_const_for_fn)]
-    use super::SMSG_UPDATE_AURA_DURATION;
     use super::*;
     use super::super::*;
     use crate::vanilla::opcodes::ServerOpcodeMessage;
-    use crate::vanilla::{ClientMessage, ServerMessage};
+    use crate::vanilla::*;
 
     const HEADER_SIZE: usize = 2 + 2;
     const RAW0: [u8; 9] = [ 0x00, 0x07, 0x37, 0x01, 0x01, 0x50, 0x46, 0x00, 0x00, ];
@@ -153,11 +152,10 @@ mod test_vanilla {
 #[cfg(all(feature = "tbc", test))]
 mod test_tbc {
     #![allow(clippy::missing_const_for_fn)]
-    use super::SMSG_UPDATE_AURA_DURATION;
     use super::*;
     use super::super::*;
     use crate::tbc::opcodes::ServerOpcodeMessage;
-    use crate::tbc::{ClientMessage, ServerMessage};
+    use crate::tbc::*;
 
     const HEADER_SIZE: usize = 2 + 2;
     const RAW0: [u8; 9] = [ 0x00, 0x07, 0x37, 0x01, 0x01, 0x50, 0x46, 0x00, 0x00, ];

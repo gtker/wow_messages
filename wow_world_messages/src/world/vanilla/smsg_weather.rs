@@ -90,11 +90,10 @@ impl crate::vanilla::ServerMessage for SMSG_WEATHER {}
 #[cfg(test)]
 mod test {
     #![allow(clippy::missing_const_for_fn)]
-    use super::SMSG_WEATHER;
     use super::*;
     use super::super::*;
     use crate::vanilla::opcodes::ServerOpcodeMessage;
-    use crate::vanilla::{ClientMessage, ServerMessage};
+    use crate::vanilla::*;
 
     const HEADER_SIZE: usize = 2 + 2;
     const RAW0: [u8; 17] = [ 0x00, 0x0F, 0xF4, 0x02, 0x00, 0x00, 0x00, 0x00, 0x00,

@@ -390,11 +390,10 @@ impl SMSG_QUEST_QUERY_RESPONSE {
 #[cfg(test)]
 mod test {
     #![allow(clippy::missing_const_for_fn)]
-    use super::SMSG_QUEST_QUERY_RESPONSE;
     use super::*;
     use super::super::*;
     use crate::vanilla::opcodes::ServerOpcodeMessage;
-    use crate::vanilla::{ClientMessage, ServerMessage};
+    use crate::vanilla::*;
 
     const HEADER_SIZE: usize = 2 + 2;
     const RAW0: [u8; 748] = [ 0x02, 0xEA, 0x5D, 0x00, 0x0F, 0x03, 0x00, 0x00, 0x02,

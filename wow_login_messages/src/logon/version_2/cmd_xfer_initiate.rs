@@ -214,7 +214,6 @@ impl CMD_XFER_INITIATE {
 #[cfg(test)]
 mod test_version_2 {
     #![allow(clippy::missing_const_for_fn)]
-    use super::CMD_XFER_INITIATE;
     use crate::all::*;
     use super::*;
     use super::super::*;
@@ -300,7 +299,6 @@ mod test_version_2 {
 #[cfg(test)]
 mod test_version_3 {
     #![allow(clippy::missing_const_for_fn)]
-    use super::CMD_XFER_INITIATE;
     use crate::all::*;
     use super::*;
     use super::super::*;
@@ -386,7 +384,6 @@ mod test_version_3 {
 #[cfg(test)]
 mod test_version_5 {
     #![allow(clippy::missing_const_for_fn)]
-    use super::CMD_XFER_INITIATE;
     use crate::all::*;
     use super::*;
     use super::super::*;
@@ -472,7 +469,6 @@ mod test_version_5 {
 #[cfg(test)]
 mod test_version_6 {
     #![allow(clippy::missing_const_for_fn)]
-    use super::CMD_XFER_INITIATE;
     use crate::all::*;
     use super::*;
     use super::super::*;
@@ -558,7 +554,6 @@ mod test_version_6 {
 #[cfg(test)]
 mod test_version_7 {
     #![allow(clippy::missing_const_for_fn)]
-    use super::CMD_XFER_INITIATE;
     use crate::all::*;
     use super::*;
     use super::super::*;
@@ -644,7 +639,6 @@ mod test_version_7 {
 #[cfg(test)]
 mod test_version_8 {
     #![allow(clippy::missing_const_for_fn)]
-    use super::CMD_XFER_INITIATE;
     use crate::all::*;
     use super::*;
     use super::super::*;

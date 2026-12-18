@@ -258,13 +258,12 @@ impl SMSG_QUESTGIVER_QUEST_DETAILS {
 #[cfg(test)]
 mod test {
     #![allow(clippy::missing_const_for_fn)]
-    use super::SMSG_QUESTGIVER_QUEST_DETAILS;
     use super::*;
     use super::super::*;
     use crate::vanilla::opcodes::ServerOpcodeMessage;
     use crate::Guid;
     use core::time::Duration;
-    use crate::vanilla::{ClientMessage, ServerMessage};
+    use crate::vanilla::*;
 
     const HEADER_SIZE: usize = 2 + 2;
     const RAW0: [u8; 591] = [ 0x02, 0x4D, 0x88, 0x01, 0x46, 0x38, 0x01, 0x37, 0x03,

@@ -67,11 +67,10 @@ impl crate::vanilla::ServerMessage for SMSG_ACTION_BUTTONS {}
 #[cfg(test)]
 mod test {
     #![allow(clippy::missing_const_for_fn)]
-    use super::SMSG_ACTION_BUTTONS;
     use super::*;
     use super::super::*;
     use crate::vanilla::opcodes::ServerOpcodeMessage;
-    use crate::vanilla::{ClientMessage, ServerMessage};
+    use crate::vanilla::*;
 
     const HEADER_SIZE: usize = 2 + 2;
     const RAW0: [u8; 484] = [ 0x01, 0xE2, 0x29, 0x01, 0x00, 0x00, 0x00, 0x00, 0x00,

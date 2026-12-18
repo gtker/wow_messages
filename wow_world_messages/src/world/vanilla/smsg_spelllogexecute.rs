@@ -110,12 +110,11 @@ impl SMSG_SPELLLOGEXECUTE {
 #[cfg(test)]
 mod test {
     #![allow(clippy::missing_const_for_fn)]
-    use super::SMSG_SPELLLOGEXECUTE;
     use super::*;
     use super::super::*;
     use crate::vanilla::opcodes::ServerOpcodeMessage;
     use crate::Guid;
-    use crate::vanilla::{ClientMessage, ServerMessage};
+    use crate::vanilla::*;
 
     const HEADER_SIZE: usize = 2 + 2;
     const RAW0: [u8; 36] = [ 0x00, 0x22, 0x4C, 0x02, 0xDF, 0x5D, 0x38, 0x01, 0xE5,

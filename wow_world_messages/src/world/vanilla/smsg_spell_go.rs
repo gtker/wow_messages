@@ -456,12 +456,11 @@ pub struct SMSG_SPELL_GO_CastFlags_Ammo {
 #[cfg(test)]
 mod test {
     #![allow(clippy::missing_const_for_fn)]
-    use super::SMSG_SPELL_GO;
     use super::*;
     use super::super::*;
     use crate::vanilla::opcodes::ServerOpcodeMessage;
     use crate::Guid;
-    use crate::vanilla::{ClientMessage, ServerMessage};
+    use crate::vanilla::*;
 
     const HEADER_SIZE: usize = 2 + 2;
     const RAW0: [u8; 28] = [ 0x00, 0x1A, 0x32, 0x01, 0x01, 0x01, 0x01, 0x01, 0x44,

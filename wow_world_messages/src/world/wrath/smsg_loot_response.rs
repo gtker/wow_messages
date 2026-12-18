@@ -219,12 +219,11 @@ impl SMSG_LOOT_RESPONSE_LootMethod {
 #[cfg(test)]
 mod test {
     #![allow(clippy::missing_const_for_fn)]
-    use super::SMSG_LOOT_RESPONSE;
     use super::*;
     use super::super::*;
     use crate::wrath::opcodes::ServerOpcodeMessage;
     use crate::Guid;
-    use crate::wrath::{ClientMessage, ServerMessage};
+    use crate::wrath::*;
 
     const HEADER_SIZE: usize = 2 + 2;
     const RAW0: [u8; 40] = [ 0x00, 0x26, 0x60, 0x01, 0x01, 0x00, 0x00, 0x00, 0x00,

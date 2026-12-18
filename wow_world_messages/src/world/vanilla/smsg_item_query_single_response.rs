@@ -641,11 +641,10 @@ impl SMSG_ITEM_QUERY_SINGLE_RESPONSE {
 #[cfg(test)]
 mod test {
     #![allow(clippy::missing_const_for_fn)]
-    use super::SMSG_ITEM_QUERY_SINGLE_RESPONSE;
     use super::*;
     use super::super::*;
     use crate::vanilla::opcodes::ServerOpcodeMessage;
-    use crate::vanilla::{ClientMessage, ServerMessage};
+    use crate::vanilla::*;
 
     const HEADER_SIZE: usize = 2 + 2;
     const RAW0: [u8; 482] = [ 0x01, 0xE0, 0x58, 0x00, 0x3E, 0x1C, 0x00, 0x00, 0x02,

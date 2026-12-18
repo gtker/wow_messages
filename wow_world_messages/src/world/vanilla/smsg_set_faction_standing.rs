@@ -89,11 +89,10 @@ impl SMSG_SET_FACTION_STANDING {
 #[cfg(test)]
 mod test {
     #![allow(clippy::missing_const_for_fn)]
-    use super::SMSG_SET_FACTION_STANDING;
     use super::*;
     use super::super::*;
     use crate::vanilla::opcodes::ServerOpcodeMessage;
-    use crate::vanilla::{ClientMessage, ServerMessage};
+    use crate::vanilla::*;
 
     const HEADER_SIZE: usize = 2 + 2;
     const RAW0: [u8; 16] = [ 0x00, 0x0E, 0x24, 0x01, 0x01, 0x00, 0x00, 0x00, 0x13,

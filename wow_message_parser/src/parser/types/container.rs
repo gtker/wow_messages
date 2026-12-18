@@ -489,16 +489,6 @@ impl Container {
         false
     }
 
-    pub(crate) fn contains_aura_mask_transitively(&self) -> bool {
-        for d in self.all_definitions_transitively() {
-            if d.ty() == &Type::AuraMask {
-                return true;
-            }
-        }
-
-        false
-    }
-
     pub(crate) fn contains_compressed_variable(&self) -> bool {
         self.all_definitions().iter().any(|a| match a.ty() {
             Type::Array(array) => array.compressed(),

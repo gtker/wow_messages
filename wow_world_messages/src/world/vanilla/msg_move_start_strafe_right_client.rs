@@ -67,12 +67,11 @@ impl MSG_MOVE_START_STRAFE_RIGHT_Client {
 #[cfg(test)]
 mod test {
     #![allow(clippy::missing_const_for_fn)]
-    use super::MSG_MOVE_START_STRAFE_RIGHT_Client;
     use super::*;
     use super::super::*;
     use crate::vanilla::opcodes::ClientOpcodeMessage;
     use crate::Guid;
-    use crate::vanilla::{ClientMessage, ServerMessage};
+    use crate::vanilla::*;
 
     const HEADER_SIZE: usize = 2 + 4;
     const RAW0: [u8; 34] = [ 0x00, 0x20, 0xB9, 0x00, 0x00, 0x00, 0x09, 0x00, 0x00,

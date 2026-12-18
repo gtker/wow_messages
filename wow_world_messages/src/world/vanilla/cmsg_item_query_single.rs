@@ -70,12 +70,11 @@ impl crate::vanilla::ClientMessage for CMSG_ITEM_QUERY_SINGLE {}
 #[cfg(test)]
 mod test {
     #![allow(clippy::missing_const_for_fn)]
-    use super::CMSG_ITEM_QUERY_SINGLE;
     use super::*;
     use super::super::*;
     use crate::vanilla::opcodes::ClientOpcodeMessage;
     use crate::Guid;
-    use crate::vanilla::{ClientMessage, ServerMessage};
+    use crate::vanilla::*;
 
     const HEADER_SIZE: usize = 2 + 4;
     const RAW0: [u8; 18] = [ 0x00, 0x10, 0x56, 0x00, 0x00, 0x00, 0x75, 0x00, 0x00,

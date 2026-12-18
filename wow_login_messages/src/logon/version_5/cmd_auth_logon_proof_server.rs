@@ -371,7 +371,6 @@ impl std::fmt::Display for CMD_AUTH_LOGON_PROOF_Server {
 #[cfg(test)]
 mod test_version_5 {
     #![allow(clippy::missing_const_for_fn)]
-    use super::CMD_AUTH_LOGON_PROOF_Server;
     use crate::all::*;
     use super::*;
     use super::super::*;
@@ -456,7 +455,6 @@ mod test_version_5 {
 #[cfg(test)]
 mod test_version_6 {
     #![allow(clippy::missing_const_for_fn)]
-    use super::CMD_AUTH_LOGON_PROOF_Server;
     use crate::all::*;
     use super::*;
     use super::super::*;
@@ -541,7 +539,6 @@ mod test_version_6 {
 #[cfg(test)]
 mod test_version_7 {
     #![allow(clippy::missing_const_for_fn)]
-    use super::CMD_AUTH_LOGON_PROOF_Server;
     use crate::all::*;
     use super::*;
     use super::super::*;

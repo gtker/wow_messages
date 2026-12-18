@@ -79,12 +79,11 @@ impl crate::wrath::ClientMessage for CMSG_SELL_ITEM {}
 #[cfg(test)]
 mod test {
     #![allow(clippy::missing_const_for_fn)]
-    use super::CMSG_SELL_ITEM;
     use super::*;
     use super::super::*;
     use crate::wrath::opcodes::ClientOpcodeMessage;
     use crate::Guid;
-    use crate::wrath::{ClientMessage, ServerMessage};
+    use crate::wrath::*;
 
     const HEADER_SIZE: usize = 2 + 4;
     const RAW0: [u8; 26] = [ 0x00, 0x18, 0xA0, 0x01, 0x00, 0x00, 0x64, 0x00, 0x00,

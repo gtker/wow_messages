@@ -82,11 +82,10 @@ impl crate::vanilla::ServerMessage for SMSG_BINDPOINTUPDATE {}
 #[cfg(test)]
 mod test {
     #![allow(clippy::missing_const_for_fn)]
-    use super::SMSG_BINDPOINTUPDATE;
     use super::*;
     use super::super::*;
     use crate::vanilla::opcodes::ServerOpcodeMessage;
-    use crate::vanilla::{ClientMessage, ServerMessage};
+    use crate::vanilla::*;
 
     const HEADER_SIZE: usize = 2 + 2;
     const RAW0: [u8; 24] = [ 0x00, 0x16, 0x55, 0x01, 0xCD, 0xD7, 0x0B, 0xC6, 0x35,

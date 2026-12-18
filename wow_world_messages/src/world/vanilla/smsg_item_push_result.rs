@@ -148,12 +148,11 @@ impl crate::vanilla::ServerMessage for SMSG_ITEM_PUSH_RESULT {}
 #[cfg(test)]
 mod test {
     #![allow(clippy::missing_const_for_fn)]
-    use super::SMSG_ITEM_PUSH_RESULT;
     use super::*;
     use super::super::*;
     use crate::vanilla::opcodes::ServerOpcodeMessage;
     use crate::Guid;
-    use crate::vanilla::{ClientMessage, ServerMessage};
+    use crate::vanilla::*;
 
     const HEADER_SIZE: usize = 2 + 2;
     const RAW0: [u8; 45] = [ 0x00, 0x2B, 0x66, 0x01, 0x04, 0x00, 0x00, 0x00, 0x00,

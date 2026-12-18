@@ -85,11 +85,10 @@ impl SMSG_NPC_TEXT_UPDATE {
 #[cfg(test)]
 mod test {
     #![allow(clippy::missing_const_for_fn)]
-    use super::SMSG_NPC_TEXT_UPDATE;
     use super::*;
     use super::super::*;
     use crate::vanilla::opcodes::ServerOpcodeMessage;
-    use crate::vanilla::{ClientMessage, ServerMessage};
+    use crate::vanilla::*;
 
     const HEADER_SIZE: usize = 2 + 2;
     const RAW0: [u8; 1320] = [ 0x05, 0x26, 0x80, 0x01, 0xC2, 0x1F, 0x00, 0x00, 0x00,

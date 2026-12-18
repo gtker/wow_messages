@@ -67,12 +67,11 @@ impl MSG_MOVE_START_TURN_LEFT_Client {
 #[cfg(test)]
 mod test {
     #![allow(clippy::missing_const_for_fn)]
-    use super::MSG_MOVE_START_TURN_LEFT_Client;
     use super::*;
     use super::super::*;
     use crate::vanilla::opcodes::ClientOpcodeMessage;
     use crate::Guid;
-    use crate::vanilla::{ClientMessage, ServerMessage};
+    use crate::vanilla::*;
 
     const HEADER_SIZE: usize = 2 + 4;
     const RAW0: [u8; 34] = [ 0x00, 0x20, 0xBC, 0x00, 0x00, 0x00, 0x10, 0x00, 0x00,

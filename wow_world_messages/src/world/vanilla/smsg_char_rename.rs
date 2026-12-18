@@ -469,12 +469,11 @@ impl std::fmt::Display for SMSG_CHAR_RENAME {
 #[cfg(test)]
 mod test {
     #![allow(clippy::missing_const_for_fn)]
-    use super::SMSG_CHAR_RENAME;
     use super::*;
     use super::super::*;
     use crate::vanilla::opcodes::ServerOpcodeMessage;
     use crate::Guid;
-    use crate::vanilla::{ClientMessage, ServerMessage};
+    use crate::vanilla::*;
 
     const HEADER_SIZE: usize = 2 + 2;
     const RAW0: [u8; 5] = [ 0x00, 0x03, 0xC8, 0x02, 0x47, ];

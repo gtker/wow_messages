@@ -89,13 +89,11 @@ impl SMSG_UPDATE_OBJECT {
 #[cfg(test)]
 mod test {
     #![allow(clippy::missing_const_for_fn)]
-    use super::SMSG_UPDATE_OBJECT;
     use super::*;
     use super::super::*;
     use crate::wrath::opcodes::ServerOpcodeMessage;
     use crate::Guid;
-    use crate::wrath::{UpdateMask, UpdateContainer, UpdateItem, UpdateCorpse, UpdateGameObject, UpdateDynamicObject, UpdateUnit, UpdatePlayer};
-    use crate::wrath::{ClientMessage, ServerMessage};
+    use crate::wrath::*;
 
     const HEADER_SIZE: usize = 2 + 2;
     const RAW0: [u8; 117] = [ 0x00, 0x73, 0xA9, 0x00, 0x01, 0x00, 0x00, 0x00, 0x03,

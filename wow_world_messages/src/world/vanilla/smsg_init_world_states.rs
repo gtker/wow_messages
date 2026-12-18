@@ -111,11 +111,10 @@ impl SMSG_INIT_WORLD_STATES {
 #[cfg(test)]
 mod test {
     #![allow(clippy::missing_const_for_fn)]
-    use super::SMSG_INIT_WORLD_STATES;
     use super::*;
     use super::super::*;
     use crate::vanilla::opcodes::ServerOpcodeMessage;
-    use crate::vanilla::{ClientMessage, ServerMessage};
+    use crate::vanilla::*;
 
     const HEADER_SIZE: usize = 2 + 2;
     const RAW0: [u8; 1326] = [ 0x05, 0x2C, 0xC2, 0x02, 0x00, 0x00, 0x00, 0x00, 0x0C,

@@ -127,12 +127,11 @@ impl SMSG_TRAINER_LIST {
 #[cfg(test)]
 mod test {
     #![allow(clippy::missing_const_for_fn)]
-    use super::SMSG_TRAINER_LIST;
     use super::*;
     use super::super::*;
     use crate::vanilla::opcodes::ServerOpcodeMessage;
     use crate::Guid;
-    use crate::vanilla::{ClientMessage, ServerMessage};
+    use crate::vanilla::*;
 
     const HEADER_SIZE: usize = 2 + 2;
     const RAW0: [u8; 252] = [ 0x00, 0xFA, 0xB1, 0x01, 0x5C, 0x38, 0x01, 0x8F, 0x03,

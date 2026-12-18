@@ -68,12 +68,11 @@ impl crate::wrath::ClientMessage for CMSG_SET_SELECTION {}
 #[cfg(all(feature = "vanilla", test))]
 mod test_vanilla {
     #![allow(clippy::missing_const_for_fn)]
-    use super::CMSG_SET_SELECTION;
     use super::*;
     use super::super::*;
     use crate::vanilla::opcodes::ClientOpcodeMessage;
     use crate::Guid;
-    use crate::vanilla::{ClientMessage, ServerMessage};
+    use crate::vanilla::*;
 
     const HEADER_SIZE: usize = 2 + 4;
     const RAW0: [u8; 14] = [ 0x00, 0x0C, 0x3D, 0x01, 0x00, 0x00, 0x06, 0x00, 0x00,
@@ -151,12 +150,11 @@ mod test_vanilla {
 #[cfg(all(feature = "tbc", test))]
 mod test_tbc {
     #![allow(clippy::missing_const_for_fn)]
-    use super::CMSG_SET_SELECTION;
     use super::*;
     use super::super::*;
     use crate::tbc::opcodes::ClientOpcodeMessage;
     use crate::Guid;
-    use crate::tbc::{ClientMessage, ServerMessage};
+    use crate::tbc::*;
 
     const HEADER_SIZE: usize = 2 + 4;
     const RAW0: [u8; 14] = [ 0x00, 0x0C, 0x3D, 0x01, 0x00, 0x00, 0x06, 0x00, 0x00,
@@ -234,12 +232,11 @@ mod test_tbc {
 #[cfg(all(feature = "wrath", test))]
 mod test_wrath {
     #![allow(clippy::missing_const_for_fn)]
-    use super::CMSG_SET_SELECTION;
     use super::*;
     use super::super::*;
     use crate::wrath::opcodes::ClientOpcodeMessage;
     use crate::Guid;
-    use crate::wrath::{ClientMessage, ServerMessage};
+    use crate::wrath::*;
 
     const HEADER_SIZE: usize = 2 + 4;
     const RAW0: [u8; 14] = [ 0x00, 0x0C, 0x3D, 0x01, 0x00, 0x00, 0x06, 0x00, 0x00,

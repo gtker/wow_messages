@@ -70,11 +70,10 @@ impl crate::vanilla::ServerMessage for SMSG_EXPLORATION_EXPERIENCE {}
 #[cfg(test)]
 mod test {
     #![allow(clippy::missing_const_for_fn)]
-    use super::SMSG_EXPLORATION_EXPERIENCE;
     use super::*;
     use super::super::*;
     use crate::vanilla::opcodes::ServerOpcodeMessage;
-    use crate::vanilla::{ClientMessage, ServerMessage};
+    use crate::vanilla::*;
 
     const HEADER_SIZE: usize = 2 + 2;
     const RAW0: [u8; 12] = [ 0x00, 0x0A, 0xF8, 0x01, 0x18, 0x00, 0x00, 0x00, 0x00,

@@ -93,12 +93,11 @@ impl crate::wrath::ClientMessage for CMSG_WORLD_TELEPORT {}
 #[cfg(test)]
 mod test {
     #![allow(clippy::missing_const_for_fn)]
-    use super::CMSG_WORLD_TELEPORT;
     use super::*;
     use super::super::*;
     use crate::wrath::opcodes::ClientOpcodeMessage;
     use core::time::Duration;
-    use crate::wrath::{ClientMessage, ServerMessage};
+    use crate::wrath::*;
 
     const HEADER_SIZE: usize = 2 + 4;
     const RAW0: [u8; 38] = [ 0x00, 0x24, 0x08, 0x00, 0x00, 0x00, 0xEF, 0xBE, 0xAD,

@@ -73,12 +73,11 @@ impl crate::tbc::ClientMessage for CMSG_MOVE_TIME_SKIPPED {}
 #[cfg(all(feature = "vanilla", test))]
 mod test_vanilla {
     #![allow(clippy::missing_const_for_fn)]
-    use super::CMSG_MOVE_TIME_SKIPPED;
     use super::*;
     use super::super::*;
     use crate::vanilla::opcodes::ClientOpcodeMessage;
     use crate::Guid;
-    use crate::vanilla::{ClientMessage, ServerMessage};
+    use crate::vanilla::*;
 
     const HEADER_SIZE: usize = 2 + 4;
     const RAW0: [u8; 18] = [ 0x00, 0x10, 0xCE, 0x02, 0x00, 0x00, 0x17, 0x00, 0x00,
@@ -157,12 +156,11 @@ mod test_vanilla {
 #[cfg(all(feature = "tbc", test))]
 mod test_tbc {
     #![allow(clippy::missing_const_for_fn)]
-    use super::CMSG_MOVE_TIME_SKIPPED;
     use super::*;
     use super::super::*;
     use crate::tbc::opcodes::ClientOpcodeMessage;
     use crate::Guid;
-    use crate::tbc::{ClientMessage, ServerMessage};
+    use crate::tbc::*;
 
     const HEADER_SIZE: usize = 2 + 4;
     const RAW0: [u8; 18] = [ 0x00, 0x10, 0xCE, 0x02, 0x00, 0x00, 0x17, 0x00, 0x00,

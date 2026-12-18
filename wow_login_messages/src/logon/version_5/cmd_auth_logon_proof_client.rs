@@ -587,7 +587,6 @@ pub struct CMD_AUTH_LOGON_PROOF_Client_SecurityFlag_MatrixCard {
 #[cfg(test)]
 mod test_version_5 {
     #![allow(clippy::missing_const_for_fn)]
-    use super::CMD_AUTH_LOGON_PROOF_Client;
     use crate::all::*;
     use super::*;
     use super::super::*;
@@ -701,7 +700,6 @@ mod test_version_5 {
 #[cfg(test)]
 mod test_version_6 {
     #![allow(clippy::missing_const_for_fn)]
-    use super::CMD_AUTH_LOGON_PROOF_Client;
     use crate::all::*;
     use super::*;
     use super::super::*;
@@ -815,7 +813,6 @@ mod test_version_6 {
 #[cfg(test)]
 mod test_version_7 {
     #![allow(clippy::missing_const_for_fn)]
-    use super::CMD_AUTH_LOGON_PROOF_Client;
     use crate::all::*;
     use super::*;
     use super::super::*;

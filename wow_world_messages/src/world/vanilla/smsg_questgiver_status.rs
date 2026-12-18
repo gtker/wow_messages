@@ -71,12 +71,11 @@ impl crate::vanilla::ServerMessage for SMSG_QUESTGIVER_STATUS {}
 #[cfg(test)]
 mod test {
     #![allow(clippy::missing_const_for_fn)]
-    use super::SMSG_QUESTGIVER_STATUS;
     use super::*;
     use super::super::*;
     use crate::vanilla::opcodes::ServerOpcodeMessage;
     use crate::Guid;
-    use crate::vanilla::{ClientMessage, ServerMessage};
+    use crate::vanilla::*;
 
     const HEADER_SIZE: usize = 2 + 2;
     const RAW0: [u8; 16] = [ 0x00, 0x0E, 0x83, 0x01, 0x46, 0x38, 0x01, 0x37, 0x03,

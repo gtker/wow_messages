@@ -70,11 +70,10 @@ impl crate::wrath::ClientMessage for CMSG_SWAP_INV_ITEM {}
 #[cfg(test)]
 mod test {
     #![allow(clippy::missing_const_for_fn)]
-    use super::CMSG_SWAP_INV_ITEM;
     use super::*;
     use super::super::*;
     use crate::wrath::opcodes::ClientOpcodeMessage;
-    use crate::wrath::{ClientMessage, ServerMessage};
+    use crate::wrath::*;
 
     const HEADER_SIZE: usize = 2 + 4;
     const RAW0: [u8; 8] = [ 0x00, 0x06, 0x0D, 0x01, 0x00, 0x00, 0x18, 0x17, ];

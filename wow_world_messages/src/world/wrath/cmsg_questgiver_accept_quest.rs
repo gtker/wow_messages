@@ -79,12 +79,11 @@ impl crate::wrath::ClientMessage for CMSG_QUESTGIVER_ACCEPT_QUEST {}
 #[cfg(test)]
 mod test {
     #![allow(clippy::missing_const_for_fn)]
-    use super::CMSG_QUESTGIVER_ACCEPT_QUEST;
     use super::*;
     use super::super::*;
     use crate::wrath::opcodes::ClientOpcodeMessage;
     use crate::Guid;
-    use crate::wrath::{ClientMessage, ServerMessage};
+    use crate::wrath::*;
 
     const HEADER_SIZE: usize = 2 + 4;
     const RAW0: [u8; 22] = [ 0x00, 0x14, 0x89, 0x01, 0x00, 0x00, 0x88, 0x77, 0x66,

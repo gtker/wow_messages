@@ -79,12 +79,11 @@ impl MSG_MOVE_UNROOT_Server {
 #[cfg(test)]
 mod test {
     #![allow(clippy::missing_const_for_fn)]
-    use super::MSG_MOVE_UNROOT_Server;
     use super::*;
     use super::super::*;
     use crate::vanilla::opcodes::ServerOpcodeMessage;
     use crate::Guid;
-    use crate::vanilla::{ClientMessage, ServerMessage};
+    use crate::vanilla::*;
 
     const HEADER_SIZE: usize = 2 + 2;
     const RAW0: [u8; 50] = [ 0x00, 0x30, 0xED, 0x00, 0x01, 0x0C, 0x00, 0x20, 0x00,
