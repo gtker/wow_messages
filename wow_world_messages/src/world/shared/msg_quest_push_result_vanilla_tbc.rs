@@ -47,7 +47,7 @@ impl crate::Message for MSG_QUEST_PUSH_RESULT {
 
     #[cfg(feature = "print-testcase")]
     fn to_test_case_string(&self) -> Option<String> {
-        panic!("MSG types not supported");
+        None // MSG types not supported
     }
 
     fn size_without_header(&self) -> u32 {

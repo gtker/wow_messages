@@ -32,7 +32,7 @@ pub(crate) fn print_to_testcase(s: &mut Writer, e: &Container, should_print_body
 
 fn print_inner_function(s: &mut Writer, e: &Container) {
     if matches!(e.container_type(), ContainerType::Msg(_)) {
-        s.wln("panic!(\"MSG types not supported\");");
+        s.wln("None // MSG types not supported");
         return;
     }
 

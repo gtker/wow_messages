@@ -49,7 +49,7 @@ impl crate::Message for MSG_MOVE_START_PITCH_DOWN {
 
     #[cfg(feature = "print-testcase")]
     fn to_test_case_string(&self) -> Option<String> {
-        panic!("MSG types not supported");
+        None // MSG types not supported
     }
 
     fn size_without_header(&self) -> u32 {
