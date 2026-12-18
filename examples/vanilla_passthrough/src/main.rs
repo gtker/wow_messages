@@ -6,10 +6,14 @@
 //!
 //! Listens on 3725 (auth) and 8086 (world).
 //!
+//! Messages that do not have a test in `wow_message_parser/wowm/world` get one
+//! appended to the file that defines them.
+//!
 //! Usage: `vanilla_passthrough [UPSTREAM_AUTH_ADDRESS]` (default `127.0.0.1:3724`).
 
 mod auth;
 mod world;
+mod wowm_tests;
 
 use std::collections::HashMap;
 use std::sync::{Arc, Mutex};
@@ -32,8 +36,20 @@ pub struct User {
 
 pub type Users = Arc<Mutex<HashMap<String, User>>>;
 
-#[tokio::main]
-async fn main() {
+fn main() {
+    // Set before the runtime starts any threads
+    if std::env::var_os(wowm_tests::TEST_CASE_VERSION_ENV).is_none() {
+        std::env::set_var(
+            wowm_tests::TEST_CASE_VERSION_ENV,
+            wowm_tests::TEST_CASE_VERSION,
+        );
+    }
+
+    tokio::runtime::Runtime::new().unwrap().block_on(run());
+}
+
+async fn run() {
+    let tests = wowm_tests::Tests::new();
     let upstream_auth = Arc::new(
         std::env::args()
             .nth(1)
@@ -42,7 +58,7 @@ async fn main() {
     let users: Users = Arc::new(Mutex::new(HashMap::new()));
 
     let auth_server = tokio::spawn(auth::auth(users.clone(), upstream_auth));
-    let world_server = tokio::spawn(world::world(users));
+    let world_server = tokio::spawn(world::world(users, tests));
 
     let (a, w) = tokio::join!(auth_server, world_server);
     a.unwrap();

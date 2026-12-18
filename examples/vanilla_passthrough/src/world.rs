@@ -1,3 +1,4 @@
+use crate::wowm_tests::WowmTests;
 use crate::Users;
 use tokio::io::AsyncReadExt;
 use tokio::net::{TcpListener, TcpStream};
@@ -10,23 +11,23 @@ use wow_world_messages::vanilla::{
     CMSG_AUTH_SESSION, SMSG_AUTH_CHALLENGE,
 };
 
-pub async fn world(users: Users) {
+pub async fn world(users: Users, tests: WowmTests) {
     let listener = TcpListener::bind("0.0.0.0:8086").await.unwrap();
 
     loop {
         let (stream, _) = listener.accept().await.unwrap();
 
-        tokio::spawn(handle(stream, users.clone()));
+        tokio::spawn(handle(stream, users.clone(), tests.clone()));
     }
 }
 
-async fn handle(client: TcpStream, users: Users) {
-    if let Err(e) = passthrough(client, users).await {
+async fn handle(client: TcpStream, users: Users, tests: WowmTests) {
+    if let Err(e) = passthrough(client, users, tests).await {
         println!("connection ended: {e}");
     }
 }
 
-async fn passthrough(mut client: TcpStream, users: Users) -> Result<(), String> {
+async fn passthrough(mut client: TcpStream, users: Users, tests: WowmTests) -> Result<(), String> {
     // Act as the server towards the client
     let seed = ProofSeed::new();
     SMSG_AUTH_CHALLENGE {
@@ -95,6 +96,10 @@ async fn passthrough(mut client: TcpStream, users: Users) -> Result<(), String> 
         loop {
             let m = read_client_message(&mut client_r, &mut server_dec).await?;
             println!("C -> S {m}");
+            tests
+                .lock()
+                .unwrap()
+                .add_if_missing(m.message_name(), || m.to_test_case_string());
             m.tokio_write_encrypted_client(&mut upstream_w, &mut client_enc)
                 .await
                 .map_err(|e| e.to_string())?;
@@ -105,6 +110,10 @@ async fn passthrough(mut client: TcpStream, users: Users) -> Result<(), String> 
         loop {
             let m = read_server_message(&mut upstream_r, &mut client_dec).await?;
             println!("S -> C {m}");
+            tests
+                .lock()
+                .unwrap()
+                .add_if_missing(m.message_name(), || m.to_test_case_string());
             m.tokio_write_encrypted_server(&mut client_w, &mut server_enc)
                 .await
                 .map_err(|e| e.to_string())?;
