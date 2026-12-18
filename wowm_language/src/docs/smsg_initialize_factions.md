@@ -29,6 +29,144 @@ SMSG have a header of 4 bytes.
 | 0x04 | 4 / Little | u32 | amount_of_factions | vmangos/cmangos/mangoszero: sets to 0x00000040 (64)<br/>mangostwo (wrath) sets this to 0x00000080 (128) |
 | 0x08 | ? / - | [FactionInitializer](factioninitializer.md)[amount_of_factions] | factions |  |
 
+### Examples
+
+#### Example 1
+
+```c
+1, 70, // size
+34, 1, // opcode (290)
+64, 0, 0, 0, // amount_of_factions: u32
+2, // [0].FactionInitializer.flag: FactionFlag  AT_WAR (2)
+0, 0, 0, 0, // [0].FactionInitializer.standing: u32
+0, // [1].FactionInitializer.flag: FactionFlag  (0)
+0, 0, 0, 0, // [1].FactionInitializer.standing: u32
+2, // [2].FactionInitializer.flag: FactionFlag  AT_WAR (2)
+0, 0, 0, 0, // [2].FactionInitializer.standing: u32
+2, // [3].FactionInitializer.flag: FactionFlag  AT_WAR (2)
+0, 0, 0, 0, // [3].FactionInitializer.standing: u32
+16, // [4].FactionInitializer.flag: FactionFlag  PEACE_FORCED (16)
+0, 0, 0, 0, // [4].FactionInitializer.standing: u32
+0, // [5].FactionInitializer.flag: FactionFlag  (0)
+0, 0, 0, 0, // [5].FactionInitializer.standing: u32
+2, // [6].FactionInitializer.flag: FactionFlag  AT_WAR (2)
+0, 0, 0, 0, // [6].FactionInitializer.standing: u32
+0, // [7].FactionInitializer.flag: FactionFlag  (0)
+0, 0, 0, 0, // [7].FactionInitializer.standing: u32
+16, // [8].FactionInitializer.flag: FactionFlag  PEACE_FORCED (16)
+0, 0, 0, 0, // [8].FactionInitializer.standing: u32
+0, // [9].FactionInitializer.flag: FactionFlag  (0)
+0, 0, 0, 0, // [9].FactionInitializer.standing: u32
+8, // [10].FactionInitializer.flag: FactionFlag  INVISIBLE_FORCED (8)
+0, 0, 0, 0, // [10].FactionInitializer.standing: u32
+9, // [11].FactionInitializer.flag: FactionFlag  VISIBLE| INVISIBLE_FORCED (9)
+0, 0, 0, 0, // [11].FactionInitializer.standing: u32
+14, // [12].FactionInitializer.flag: FactionFlag  AT_WAR| HIDDEN| INVISIBLE_FORCED (14)
+0, 0, 0, 0, // [12].FactionInitializer.standing: u32
+0, // [13].FactionInitializer.flag: FactionFlag  (0)
+0, 0, 0, 0, // [13].FactionInitializer.standing: u32
+6, // [14].FactionInitializer.flag: FactionFlag  AT_WAR| HIDDEN (6)
+0, 0, 0, 0, // [14].FactionInitializer.standing: u32
+6, // [15].FactionInitializer.flag: FactionFlag  AT_WAR| HIDDEN (6)
+0, 0, 0, 0, // [15].FactionInitializer.standing: u32
+6, // [16].FactionInitializer.flag: FactionFlag  AT_WAR| HIDDEN (6)
+0, 0, 0, 0, // [16].FactionInitializer.standing: u32
+6, // [17].FactionInitializer.flag: FactionFlag  AT_WAR| HIDDEN (6)
+0, 0, 0, 0, // [17].FactionInitializer.standing: u32
+17, // [18].FactionInitializer.flag: FactionFlag  VISIBLE| PEACE_FORCED (17)
+0, 0, 0, 0, // [18].FactionInitializer.standing: u32
+17, // [19].FactionInitializer.flag: FactionFlag  VISIBLE| PEACE_FORCED (17)
+55, 0, 0, 0, // [19].FactionInitializer.standing: u32
+17, // [20].FactionInitializer.flag: FactionFlag  VISIBLE| PEACE_FORCED (17)
+0, 0, 0, 0, // [20].FactionInitializer.standing: u32
+17, // [21].FactionInitializer.flag: FactionFlag  VISIBLE| PEACE_FORCED (17)
+0, 0, 0, 0, // [21].FactionInitializer.standing: u32
+4, // [22].FactionInitializer.flag: FactionFlag  HIDDEN (4)
+0, 0, 0, 0, // [22].FactionInitializer.standing: u32
+4, // [23].FactionInitializer.flag: FactionFlag  HIDDEN (4)
+0, 0, 0, 0, // [23].FactionInitializer.standing: u32
+4, // [24].FactionInitializer.flag: FactionFlag  HIDDEN (4)
+0, 0, 0, 0, // [24].FactionInitializer.standing: u32
+4, // [25].FactionInitializer.flag: FactionFlag  HIDDEN (4)
+0, 0, 0, 0, // [25].FactionInitializer.standing: u32
+4, // [26].FactionInitializer.flag: FactionFlag  HIDDEN (4)
+0, 0, 0, 0, // [26].FactionInitializer.standing: u32
+0, // [27].FactionInitializer.flag: FactionFlag  (0)
+0, 0, 0, 0, // [27].FactionInitializer.standing: u32
+0, // [28].FactionInitializer.flag: FactionFlag  (0)
+0, 0, 0, 0, // [28].FactionInitializer.standing: u32
+4, // [29].FactionInitializer.flag: FactionFlag  HIDDEN (4)
+0, 0, 0, 0, // [29].FactionInitializer.standing: u32
+4, // [30].FactionInitializer.flag: FactionFlag  HIDDEN (4)
+0, 0, 0, 0, // [30].FactionInitializer.standing: u32
+4, // [31].FactionInitializer.flag: FactionFlag  HIDDEN (4)
+0, 0, 0, 0, // [31].FactionInitializer.standing: u32
+4, // [32].FactionInitializer.flag: FactionFlag  HIDDEN (4)
+0, 0, 0, 0, // [32].FactionInitializer.standing: u32
+4, // [33].FactionInitializer.flag: FactionFlag  HIDDEN (4)
+0, 0, 0, 0, // [33].FactionInitializer.standing: u32
+4, // [34].FactionInitializer.flag: FactionFlag  HIDDEN (4)
+0, 0, 0, 0, // [34].FactionInitializer.standing: u32
+2, // [35].FactionInitializer.flag: FactionFlag  AT_WAR (2)
+0, 0, 0, 0, // [35].FactionInitializer.standing: u32
+0, // [36].FactionInitializer.flag: FactionFlag  (0)
+0, 0, 0, 0, // [36].FactionInitializer.standing: u32
+0, // [37].FactionInitializer.flag: FactionFlag  (0)
+0, 0, 0, 0, // [37].FactionInitializer.standing: u32
+2, // [38].FactionInitializer.flag: FactionFlag  AT_WAR (2)
+0, 0, 0, 0, // [38].FactionInitializer.standing: u32
+20, // [39].FactionInitializer.flag: FactionFlag  HIDDEN| PEACE_FORCED (20)
+0, 0, 0, 0, // [39].FactionInitializer.standing: u32
+16, // [40].FactionInitializer.flag: FactionFlag  PEACE_FORCED (16)
+0, 0, 0, 0, // [40].FactionInitializer.standing: u32
+2, // [41].FactionInitializer.flag: FactionFlag  AT_WAR (2)
+0, 0, 0, 0, // [41].FactionInitializer.standing: u32
+0, // [42].FactionInitializer.flag: FactionFlag  (0)
+0, 0, 0, 0, // [42].FactionInitializer.standing: u32
+16, // [43].FactionInitializer.flag: FactionFlag  PEACE_FORCED (16)
+0, 0, 0, 0, // [43].FactionInitializer.standing: u32
+16, // [44].FactionInitializer.flag: FactionFlag  PEACE_FORCED (16)
+0, 0, 0, 0, // [44].FactionInitializer.standing: u32
+16, // [45].FactionInitializer.flag: FactionFlag  PEACE_FORCED (16)
+0, 0, 0, 0, // [45].FactionInitializer.standing: u32
+6, // [46].FactionInitializer.flag: FactionFlag  AT_WAR| HIDDEN (6)
+0, 0, 0, 0, // [46].FactionInitializer.standing: u32
+24, // [47].FactionInitializer.flag: FactionFlag  INVISIBLE_FORCED| PEACE_FORCED (24)
+0, 0, 0, 0, // [47].FactionInitializer.standing: u32
+14, // [48].FactionInitializer.flag: FactionFlag  AT_WAR| HIDDEN| INVISIBLE_FORCED (14)
+0, 0, 0, 0, // [48].FactionInitializer.standing: u32
+0, // [49].FactionInitializer.flag: FactionFlag  (0)
+0, 0, 0, 0, // [49].FactionInitializer.standing: u32
+16, // [50].FactionInitializer.flag: FactionFlag  PEACE_FORCED (16)
+0, 0, 0, 0, // [50].FactionInitializer.standing: u32
+16, // [51].FactionInitializer.flag: FactionFlag  PEACE_FORCED (16)
+0, 0, 0, 0, // [51].FactionInitializer.standing: u32
+2, // [52].FactionInitializer.flag: FactionFlag  AT_WAR (2)
+0, 0, 0, 0, // [52].FactionInitializer.standing: u32
+16, // [53].FactionInitializer.flag: FactionFlag  PEACE_FORCED (16)
+0, 0, 0, 0, // [53].FactionInitializer.standing: u32
+2, // [54].FactionInitializer.flag: FactionFlag  AT_WAR (2)
+0, 0, 0, 0, // [54].FactionInitializer.standing: u32
+0, // [55].FactionInitializer.flag: FactionFlag  (0)
+0, 0, 0, 0, // [55].FactionInitializer.standing: u32
+0, // [56].FactionInitializer.flag: FactionFlag  (0)
+0, 0, 0, 0, // [56].FactionInitializer.standing: u32
+0, // [57].FactionInitializer.flag: FactionFlag  (0)
+0, 0, 0, 0, // [57].FactionInitializer.standing: u32
+0, // [58].FactionInitializer.flag: FactionFlag  (0)
+0, 0, 0, 0, // [58].FactionInitializer.standing: u32
+0, // [59].FactionInitializer.flag: FactionFlag  (0)
+0, 0, 0, 0, // [59].FactionInitializer.standing: u32
+0, // [60].FactionInitializer.flag: FactionFlag  (0)
+0, 0, 0, 0, // [60].FactionInitializer.standing: u32
+0, // [61].FactionInitializer.flag: FactionFlag  (0)
+0, 0, 0, 0, // [61].FactionInitializer.standing: u32
+0, // [62].FactionInitializer.flag: FactionFlag  (0)
+0, 0, 0, 0, // [62].FactionInitializer.standing: u32
+0, // [63].FactionInitializer.flag: FactionFlag  (0)
+0, 0, 0, 0, // [63].FactionInitializer.standing: u32
+// factions: FactionInitializer[amount_of_factions]
+```
 ## Client Version 3
 
 ### Wowm Representation

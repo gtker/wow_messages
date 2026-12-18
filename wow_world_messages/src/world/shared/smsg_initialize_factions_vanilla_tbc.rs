@@ -1,7 +1,6 @@
 use std::io::{Read, Write};
 
 use crate::shared::faction_initializer_vanilla_tbc::FactionInitializer;
-use wow_world_base::shared::faction_flag_vanilla_tbc::FactionFlag;
 
 /// Auto generated from the original `wowm` in file [`wow_message_parser/wowm/world/faction/smsg_initialize_factions.wowm:9`](https://github.com/gtker/wow_messages/tree/main/wow_message_parser/wowm/world/faction/smsg_initialize_factions.wowm#L9):
 /// ```text
@@ -55,57 +54,6 @@ impl crate::Message for SMSG_INITIALIZE_FACTIONS {
         "SMSG_INITIALIZE_FACTIONS"
     }
 
-    #[cfg(feature = "print-testcase")]
-    fn to_test_case_string(&self) -> Option<String> {
-        use std::fmt::Write;
-        use crate::traits::Message;
-
-        let mut s = String::new();
-
-        writeln!(s, "test SMSG_INITIALIZE_FACTIONS {{").unwrap();
-        // Members
-        writeln!(s, "    amount_of_factions = {};", self.factions.len()).unwrap();
-        writeln!(s, "    factions = [").unwrap();
-        for v in self.factions.as_slice() {
-            writeln!(s, "        {{").unwrap();
-            // Members
-            writeln!(s, "            flag = {};", v.flag.as_test_case_value()).unwrap();
-            writeln!(s, "            standing = {};", v.standing).unwrap();
-
-            writeln!(s, "        }},").unwrap();
-        }
-        writeln!(s, "    ];").unwrap();
-
-        writeln!(s, "}} [").unwrap();
-
-        let [a, b] = (u16::try_from(self.size() + 2).unwrap()).to_be_bytes();
-        writeln!(s, "    {a:#04X}, {b:#04X}, /* size */").unwrap();
-        let [a, b] = 290_u16.to_le_bytes();
-        writeln!(s, "    {a:#04X}, {b:#04X}, /* opcode */").unwrap();
-        let mut bytes: Vec<u8> = Vec::new();
-        self.write_into_vec(&mut bytes).unwrap();
-        let mut bytes = bytes.into_iter();
-
-        crate::util::write_bytes(&mut s, &mut bytes, 4, "amount_of_factions", "    ");
-        if !self.factions.is_empty() {
-            writeln!(s, "    /* factions: FactionInitializer[amount_of_factions] start */").unwrap();
-            for (i, v) in self.factions.iter().enumerate() {
-                writeln!(s, "    /* factions: FactionInitializer[amount_of_factions] {i} start */").unwrap();
-                crate::util::write_bytes(&mut s, &mut bytes, 1, "flag", "        ");
-                crate::util::write_bytes(&mut s, &mut bytes, 4, "standing", "        ");
-                writeln!(s, "    /* factions: FactionInitializer[amount_of_factions] {i} end */").unwrap();
-            }
-            writeln!(s, "    /* factions: FactionInitializer[amount_of_factions] end */").unwrap();
-        }
-
-
-        writeln!(s, "] {{").unwrap();
-        writeln!(s, "    versions = \"{}\";", std::env::var("WOWM_TEST_CASE_WORLD_VERSION").unwrap_or("1 2".to_string())).unwrap();
-        writeln!(s, "}}\n").unwrap();
-
-        Some(s)
-    }
-
     fn size_without_header(&self) -> u32 {
         self.size() as u32
     }
@@ -139,5 +87,981 @@ impl SMSG_INITIALIZE_FACTIONS {
         4 // amount_of_factions: u32
         + self.factions.len() * 5 // factions: FactionInitializer[amount_of_factions]
     }
+}
+
+#[cfg(all(feature = "vanilla", test))]
+mod test_vanilla {
+    #![allow(clippy::missing_const_for_fn)]
+    use super::*;
+    use super::super::*;
+    use crate::vanilla::opcodes::ServerOpcodeMessage;
+    use crate::vanilla::*;
+
+    const HEADER_SIZE: usize = 2 + 2;
+    const RAW0: [u8; 328] = [ 0x01, 0x46, 0x22, 0x01, 0x40, 0x00, 0x00, 0x00, 0x02,
+         0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x02, 0x00, 0x00,
+         0x00, 0x00, 0x02, 0x00, 0x00, 0x00, 0x00, 0x10, 0x00, 0x00, 0x00, 0x00,
+         0x00, 0x00, 0x00, 0x00, 0x00, 0x02, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+         0x00, 0x00, 0x00, 0x10, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+         0x00, 0x08, 0x00, 0x00, 0x00, 0x00, 0x09, 0x00, 0x00, 0x00, 0x00, 0x0E,
+         0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x06, 0x00, 0x00,
+         0x00, 0x00, 0x06, 0x00, 0x00, 0x00, 0x00, 0x06, 0x00, 0x00, 0x00, 0x00,
+         0x06, 0x00, 0x00, 0x00, 0x00, 0x11, 0x00, 0x00, 0x00, 0x00, 0x11, 0x37,
+         0x00, 0x00, 0x00, 0x11, 0x00, 0x00, 0x00, 0x00, 0x11, 0x00, 0x00, 0x00,
+         0x00, 0x04, 0x00, 0x00, 0x00, 0x00, 0x04, 0x00, 0x00, 0x00, 0x00, 0x04,
+         0x00, 0x00, 0x00, 0x00, 0x04, 0x00, 0x00, 0x00, 0x00, 0x04, 0x00, 0x00,
+         0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+         0x04, 0x00, 0x00, 0x00, 0x00, 0x04, 0x00, 0x00, 0x00, 0x00, 0x04, 0x00,
+         0x00, 0x00, 0x00, 0x04, 0x00, 0x00, 0x00, 0x00, 0x04, 0x00, 0x00, 0x00,
+         0x00, 0x04, 0x00, 0x00, 0x00, 0x00, 0x02, 0x00, 0x00, 0x00, 0x00, 0x00,
+         0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x02, 0x00, 0x00,
+         0x00, 0x00, 0x14, 0x00, 0x00, 0x00, 0x00, 0x10, 0x00, 0x00, 0x00, 0x00,
+         0x02, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x10, 0x00,
+         0x00, 0x00, 0x00, 0x10, 0x00, 0x00, 0x00, 0x00, 0x10, 0x00, 0x00, 0x00,
+         0x00, 0x06, 0x00, 0x00, 0x00, 0x00, 0x18, 0x00, 0x00, 0x00, 0x00, 0x0E,
+         0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x10, 0x00, 0x00,
+         0x00, 0x00, 0x10, 0x00, 0x00, 0x00, 0x00, 0x02, 0x00, 0x00, 0x00, 0x00,
+         0x10, 0x00, 0x00, 0x00, 0x00, 0x02, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+         0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+         0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+         0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+         0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, ];
+
+    pub(crate) fn expected0() -> SMSG_INITIALIZE_FACTIONS {
+        SMSG_INITIALIZE_FACTIONS {
+            factions: vec![
+                FactionInitializer {
+                    flag: FactionFlag::empty()
+                        .set_at_war()
+                        ,
+                    standing: 0x0,
+                },
+                FactionInitializer {
+                    flag: FactionFlag::empty()
+                        ,
+                    standing: 0x0,
+                },
+                FactionInitializer {
+                    flag: FactionFlag::empty()
+                        .set_at_war()
+                        ,
+                    standing: 0x0,
+                },
+                FactionInitializer {
+                    flag: FactionFlag::empty()
+                        .set_at_war()
+                        ,
+                    standing: 0x0,
+                },
+                FactionInitializer {
+                    flag: FactionFlag::empty()
+                        .set_peace_forced()
+                        ,
+                    standing: 0x0,
+                },
+                FactionInitializer {
+                    flag: FactionFlag::empty()
+                        ,
+                    standing: 0x0,
+                },
+                FactionInitializer {
+                    flag: FactionFlag::empty()
+                        .set_at_war()
+                        ,
+                    standing: 0x0,
+                },
+                FactionInitializer {
+                    flag: FactionFlag::empty()
+                        ,
+                    standing: 0x0,
+                },
+                FactionInitializer {
+                    flag: FactionFlag::empty()
+                        .set_peace_forced()
+                        ,
+                    standing: 0x0,
+                },
+                FactionInitializer {
+                    flag: FactionFlag::empty()
+                        ,
+                    standing: 0x0,
+                },
+                FactionInitializer {
+                    flag: FactionFlag::empty()
+                        .set_invisible_forced()
+                        ,
+                    standing: 0x0,
+                },
+                FactionInitializer {
+                    flag: FactionFlag::empty()
+                        .set_visible()
+                        .set_invisible_forced()
+                        ,
+                    standing: 0x0,
+                },
+                FactionInitializer {
+                    flag: FactionFlag::empty()
+                        .set_at_war()
+                        .set_hidden()
+                        .set_invisible_forced()
+                        ,
+                    standing: 0x0,
+                },
+                FactionInitializer {
+                    flag: FactionFlag::empty()
+                        ,
+                    standing: 0x0,
+                },
+                FactionInitializer {
+                    flag: FactionFlag::empty()
+                        .set_at_war()
+                        .set_hidden()
+                        ,
+                    standing: 0x0,
+                },
+                FactionInitializer {
+                    flag: FactionFlag::empty()
+                        .set_at_war()
+                        .set_hidden()
+                        ,
+                    standing: 0x0,
+                },
+                FactionInitializer {
+                    flag: FactionFlag::empty()
+                        .set_at_war()
+                        .set_hidden()
+                        ,
+                    standing: 0x0,
+                },
+                FactionInitializer {
+                    flag: FactionFlag::empty()
+                        .set_at_war()
+                        .set_hidden()
+                        ,
+                    standing: 0x0,
+                },
+                FactionInitializer {
+                    flag: FactionFlag::empty()
+                        .set_visible()
+                        .set_peace_forced()
+                        ,
+                    standing: 0x0,
+                },
+                FactionInitializer {
+                    flag: FactionFlag::empty()
+                        .set_visible()
+                        .set_peace_forced()
+                        ,
+                    standing: 0x37,
+                },
+                FactionInitializer {
+                    flag: FactionFlag::empty()
+                        .set_visible()
+                        .set_peace_forced()
+                        ,
+                    standing: 0x0,
+                },
+                FactionInitializer {
+                    flag: FactionFlag::empty()
+                        .set_visible()
+                        .set_peace_forced()
+                        ,
+                    standing: 0x0,
+                },
+                FactionInitializer {
+                    flag: FactionFlag::empty()
+                        .set_hidden()
+                        ,
+                    standing: 0x0,
+                },
+                FactionInitializer {
+                    flag: FactionFlag::empty()
+                        .set_hidden()
+                        ,
+                    standing: 0x0,
+                },
+                FactionInitializer {
+                    flag: FactionFlag::empty()
+                        .set_hidden()
+                        ,
+                    standing: 0x0,
+                },
+                FactionInitializer {
+                    flag: FactionFlag::empty()
+                        .set_hidden()
+                        ,
+                    standing: 0x0,
+                },
+                FactionInitializer {
+                    flag: FactionFlag::empty()
+                        .set_hidden()
+                        ,
+                    standing: 0x0,
+                },
+                FactionInitializer {
+                    flag: FactionFlag::empty()
+                        ,
+                    standing: 0x0,
+                },
+                FactionInitializer {
+                    flag: FactionFlag::empty()
+                        ,
+                    standing: 0x0,
+                },
+                FactionInitializer {
+                    flag: FactionFlag::empty()
+                        .set_hidden()
+                        ,
+                    standing: 0x0,
+                },
+                FactionInitializer {
+                    flag: FactionFlag::empty()
+                        .set_hidden()
+                        ,
+                    standing: 0x0,
+                },
+                FactionInitializer {
+                    flag: FactionFlag::empty()
+                        .set_hidden()
+                        ,
+                    standing: 0x0,
+                },
+                FactionInitializer {
+                    flag: FactionFlag::empty()
+                        .set_hidden()
+                        ,
+                    standing: 0x0,
+                },
+                FactionInitializer {
+                    flag: FactionFlag::empty()
+                        .set_hidden()
+                        ,
+                    standing: 0x0,
+                },
+                FactionInitializer {
+                    flag: FactionFlag::empty()
+                        .set_hidden()
+                        ,
+                    standing: 0x0,
+                },
+                FactionInitializer {
+                    flag: FactionFlag::empty()
+                        .set_at_war()
+                        ,
+                    standing: 0x0,
+                },
+                FactionInitializer {
+                    flag: FactionFlag::empty()
+                        ,
+                    standing: 0x0,
+                },
+                FactionInitializer {
+                    flag: FactionFlag::empty()
+                        ,
+                    standing: 0x0,
+                },
+                FactionInitializer {
+                    flag: FactionFlag::empty()
+                        .set_at_war()
+                        ,
+                    standing: 0x0,
+                },
+                FactionInitializer {
+                    flag: FactionFlag::empty()
+                        .set_hidden()
+                        .set_peace_forced()
+                        ,
+                    standing: 0x0,
+                },
+                FactionInitializer {
+                    flag: FactionFlag::empty()
+                        .set_peace_forced()
+                        ,
+                    standing: 0x0,
+                },
+                FactionInitializer {
+                    flag: FactionFlag::empty()
+                        .set_at_war()
+                        ,
+                    standing: 0x0,
+                },
+                FactionInitializer {
+                    flag: FactionFlag::empty()
+                        ,
+                    standing: 0x0,
+                },
+                FactionInitializer {
+                    flag: FactionFlag::empty()
+                        .set_peace_forced()
+                        ,
+                    standing: 0x0,
+                },
+                FactionInitializer {
+                    flag: FactionFlag::empty()
+                        .set_peace_forced()
+                        ,
+                    standing: 0x0,
+                },
+                FactionInitializer {
+                    flag: FactionFlag::empty()
+                        .set_peace_forced()
+                        ,
+                    standing: 0x0,
+                },
+                FactionInitializer {
+                    flag: FactionFlag::empty()
+                        .set_at_war()
+                        .set_hidden()
+                        ,
+                    standing: 0x0,
+                },
+                FactionInitializer {
+                    flag: FactionFlag::empty()
+                        .set_invisible_forced()
+                        .set_peace_forced()
+                        ,
+                    standing: 0x0,
+                },
+                FactionInitializer {
+                    flag: FactionFlag::empty()
+                        .set_at_war()
+                        .set_hidden()
+                        .set_invisible_forced()
+                        ,
+                    standing: 0x0,
+                },
+                FactionInitializer {
+                    flag: FactionFlag::empty()
+                        ,
+                    standing: 0x0,
+                },
+                FactionInitializer {
+                    flag: FactionFlag::empty()
+                        .set_peace_forced()
+                        ,
+                    standing: 0x0,
+                },
+                FactionInitializer {
+                    flag: FactionFlag::empty()
+                        .set_peace_forced()
+                        ,
+                    standing: 0x0,
+                },
+                FactionInitializer {
+                    flag: FactionFlag::empty()
+                        .set_at_war()
+                        ,
+                    standing: 0x0,
+                },
+                FactionInitializer {
+                    flag: FactionFlag::empty()
+                        .set_peace_forced()
+                        ,
+                    standing: 0x0,
+                },
+                FactionInitializer {
+                    flag: FactionFlag::empty()
+                        .set_at_war()
+                        ,
+                    standing: 0x0,
+                },
+                FactionInitializer {
+                    flag: FactionFlag::empty()
+                        ,
+                    standing: 0x0,
+                },
+                FactionInitializer {
+                    flag: FactionFlag::empty()
+                        ,
+                    standing: 0x0,
+                },
+                FactionInitializer {
+                    flag: FactionFlag::empty()
+                        ,
+                    standing: 0x0,
+                },
+                FactionInitializer {
+                    flag: FactionFlag::empty()
+                        ,
+                    standing: 0x0,
+                },
+                FactionInitializer {
+                    flag: FactionFlag::empty()
+                        ,
+                    standing: 0x0,
+                },
+                FactionInitializer {
+                    flag: FactionFlag::empty()
+                        ,
+                    standing: 0x0,
+                },
+                FactionInitializer {
+                    flag: FactionFlag::empty()
+                        ,
+                    standing: 0x0,
+                },
+                FactionInitializer {
+                    flag: FactionFlag::empty()
+                        ,
+                    standing: 0x0,
+                },
+                FactionInitializer {
+                    flag: FactionFlag::empty()
+                        ,
+                    standing: 0x0,
+                },
+            ],
+        }
+
+    }
+
+    // Generated from `wow_message_parser/wowm/world/faction/smsg_initialize_factions.wowm` line 35.
+    #[cfg(feature = "sync")]
+    #[cfg_attr(feature = "sync", test)]
+    fn smsg_initialize_factions0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::read_unencrypted(&mut std::io::Cursor::new(&RAW0)).unwrap();
+        let t = match t {
+            ServerOpcodeMessage::SMSG_INITIALIZE_FACTIONS(t) => t,
+            opcode => panic!("incorrect opcode. Expected SMSG_INITIALIZE_FACTIONS, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(t.size() + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.write_unencrypted_server(&mut std::io::Cursor::new(&mut dest)).unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+    // Generated from `wow_message_parser/wowm/world/faction/smsg_initialize_factions.wowm` line 35.
+    #[cfg(feature = "tokio")]
+    #[cfg_attr(feature = "tokio", tokio::test)]
+    async fn tokio_smsg_initialize_factions0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::tokio_read_unencrypted(&mut std::io::Cursor::new(&RAW0)).await.unwrap();
+        let t = match t {
+            ServerOpcodeMessage::SMSG_INITIALIZE_FACTIONS(t) => t,
+            opcode => panic!("incorrect opcode. Expected SMSG_INITIALIZE_FACTIONS, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(t.size() + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.tokio_write_unencrypted_server(&mut std::io::Cursor::new(&mut dest)).await.unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+    // Generated from `wow_message_parser/wowm/world/faction/smsg_initialize_factions.wowm` line 35.
+    #[cfg(feature = "async-std")]
+    #[cfg_attr(feature = "async-std", async_std::test)]
+    async fn astd_smsg_initialize_factions0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::astd_read_unencrypted(&mut async_std::io::Cursor::new(&RAW0)).await.unwrap();
+        let t = match t {
+            ServerOpcodeMessage::SMSG_INITIALIZE_FACTIONS(t) => t,
+            opcode => panic!("incorrect opcode. Expected SMSG_INITIALIZE_FACTIONS, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(t.size() + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.astd_write_unencrypted_server(&mut async_std::io::Cursor::new(&mut dest)).await.unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+}
+
+#[cfg(all(feature = "tbc", test))]
+mod test_tbc {
+    #![allow(clippy::missing_const_for_fn)]
+    use super::*;
+    use super::super::*;
+    use crate::tbc::opcodes::ServerOpcodeMessage;
+    use crate::tbc::*;
+
+    const HEADER_SIZE: usize = 2 + 2;
+    const RAW0: [u8; 328] = [ 0x01, 0x46, 0x22, 0x01, 0x40, 0x00, 0x00, 0x00, 0x02,
+         0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x02, 0x00, 0x00,
+         0x00, 0x00, 0x02, 0x00, 0x00, 0x00, 0x00, 0x10, 0x00, 0x00, 0x00, 0x00,
+         0x00, 0x00, 0x00, 0x00, 0x00, 0x02, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+         0x00, 0x00, 0x00, 0x10, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+         0x00, 0x08, 0x00, 0x00, 0x00, 0x00, 0x09, 0x00, 0x00, 0x00, 0x00, 0x0E,
+         0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x06, 0x00, 0x00,
+         0x00, 0x00, 0x06, 0x00, 0x00, 0x00, 0x00, 0x06, 0x00, 0x00, 0x00, 0x00,
+         0x06, 0x00, 0x00, 0x00, 0x00, 0x11, 0x00, 0x00, 0x00, 0x00, 0x11, 0x37,
+         0x00, 0x00, 0x00, 0x11, 0x00, 0x00, 0x00, 0x00, 0x11, 0x00, 0x00, 0x00,
+         0x00, 0x04, 0x00, 0x00, 0x00, 0x00, 0x04, 0x00, 0x00, 0x00, 0x00, 0x04,
+         0x00, 0x00, 0x00, 0x00, 0x04, 0x00, 0x00, 0x00, 0x00, 0x04, 0x00, 0x00,
+         0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+         0x04, 0x00, 0x00, 0x00, 0x00, 0x04, 0x00, 0x00, 0x00, 0x00, 0x04, 0x00,
+         0x00, 0x00, 0x00, 0x04, 0x00, 0x00, 0x00, 0x00, 0x04, 0x00, 0x00, 0x00,
+         0x00, 0x04, 0x00, 0x00, 0x00, 0x00, 0x02, 0x00, 0x00, 0x00, 0x00, 0x00,
+         0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x02, 0x00, 0x00,
+         0x00, 0x00, 0x14, 0x00, 0x00, 0x00, 0x00, 0x10, 0x00, 0x00, 0x00, 0x00,
+         0x02, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x10, 0x00,
+         0x00, 0x00, 0x00, 0x10, 0x00, 0x00, 0x00, 0x00, 0x10, 0x00, 0x00, 0x00,
+         0x00, 0x06, 0x00, 0x00, 0x00, 0x00, 0x18, 0x00, 0x00, 0x00, 0x00, 0x0E,
+         0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x10, 0x00, 0x00,
+         0x00, 0x00, 0x10, 0x00, 0x00, 0x00, 0x00, 0x02, 0x00, 0x00, 0x00, 0x00,
+         0x10, 0x00, 0x00, 0x00, 0x00, 0x02, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+         0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+         0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+         0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+         0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, ];
+
+    pub(crate) fn expected0() -> SMSG_INITIALIZE_FACTIONS {
+        SMSG_INITIALIZE_FACTIONS {
+            factions: vec![
+                FactionInitializer {
+                    flag: FactionFlag::empty()
+                        .set_at_war()
+                        ,
+                    standing: 0x0,
+                },
+                FactionInitializer {
+                    flag: FactionFlag::empty()
+                        ,
+                    standing: 0x0,
+                },
+                FactionInitializer {
+                    flag: FactionFlag::empty()
+                        .set_at_war()
+                        ,
+                    standing: 0x0,
+                },
+                FactionInitializer {
+                    flag: FactionFlag::empty()
+                        .set_at_war()
+                        ,
+                    standing: 0x0,
+                },
+                FactionInitializer {
+                    flag: FactionFlag::empty()
+                        .set_peace_forced()
+                        ,
+                    standing: 0x0,
+                },
+                FactionInitializer {
+                    flag: FactionFlag::empty()
+                        ,
+                    standing: 0x0,
+                },
+                FactionInitializer {
+                    flag: FactionFlag::empty()
+                        .set_at_war()
+                        ,
+                    standing: 0x0,
+                },
+                FactionInitializer {
+                    flag: FactionFlag::empty()
+                        ,
+                    standing: 0x0,
+                },
+                FactionInitializer {
+                    flag: FactionFlag::empty()
+                        .set_peace_forced()
+                        ,
+                    standing: 0x0,
+                },
+                FactionInitializer {
+                    flag: FactionFlag::empty()
+                        ,
+                    standing: 0x0,
+                },
+                FactionInitializer {
+                    flag: FactionFlag::empty()
+                        .set_invisible_forced()
+                        ,
+                    standing: 0x0,
+                },
+                FactionInitializer {
+                    flag: FactionFlag::empty()
+                        .set_visible()
+                        .set_invisible_forced()
+                        ,
+                    standing: 0x0,
+                },
+                FactionInitializer {
+                    flag: FactionFlag::empty()
+                        .set_at_war()
+                        .set_hidden()
+                        .set_invisible_forced()
+                        ,
+                    standing: 0x0,
+                },
+                FactionInitializer {
+                    flag: FactionFlag::empty()
+                        ,
+                    standing: 0x0,
+                },
+                FactionInitializer {
+                    flag: FactionFlag::empty()
+                        .set_at_war()
+                        .set_hidden()
+                        ,
+                    standing: 0x0,
+                },
+                FactionInitializer {
+                    flag: FactionFlag::empty()
+                        .set_at_war()
+                        .set_hidden()
+                        ,
+                    standing: 0x0,
+                },
+                FactionInitializer {
+                    flag: FactionFlag::empty()
+                        .set_at_war()
+                        .set_hidden()
+                        ,
+                    standing: 0x0,
+                },
+                FactionInitializer {
+                    flag: FactionFlag::empty()
+                        .set_at_war()
+                        .set_hidden()
+                        ,
+                    standing: 0x0,
+                },
+                FactionInitializer {
+                    flag: FactionFlag::empty()
+                        .set_visible()
+                        .set_peace_forced()
+                        ,
+                    standing: 0x0,
+                },
+                FactionInitializer {
+                    flag: FactionFlag::empty()
+                        .set_visible()
+                        .set_peace_forced()
+                        ,
+                    standing: 0x37,
+                },
+                FactionInitializer {
+                    flag: FactionFlag::empty()
+                        .set_visible()
+                        .set_peace_forced()
+                        ,
+                    standing: 0x0,
+                },
+                FactionInitializer {
+                    flag: FactionFlag::empty()
+                        .set_visible()
+                        .set_peace_forced()
+                        ,
+                    standing: 0x0,
+                },
+                FactionInitializer {
+                    flag: FactionFlag::empty()
+                        .set_hidden()
+                        ,
+                    standing: 0x0,
+                },
+                FactionInitializer {
+                    flag: FactionFlag::empty()
+                        .set_hidden()
+                        ,
+                    standing: 0x0,
+                },
+                FactionInitializer {
+                    flag: FactionFlag::empty()
+                        .set_hidden()
+                        ,
+                    standing: 0x0,
+                },
+                FactionInitializer {
+                    flag: FactionFlag::empty()
+                        .set_hidden()
+                        ,
+                    standing: 0x0,
+                },
+                FactionInitializer {
+                    flag: FactionFlag::empty()
+                        .set_hidden()
+                        ,
+                    standing: 0x0,
+                },
+                FactionInitializer {
+                    flag: FactionFlag::empty()
+                        ,
+                    standing: 0x0,
+                },
+                FactionInitializer {
+                    flag: FactionFlag::empty()
+                        ,
+                    standing: 0x0,
+                },
+                FactionInitializer {
+                    flag: FactionFlag::empty()
+                        .set_hidden()
+                        ,
+                    standing: 0x0,
+                },
+                FactionInitializer {
+                    flag: FactionFlag::empty()
+                        .set_hidden()
+                        ,
+                    standing: 0x0,
+                },
+                FactionInitializer {
+                    flag: FactionFlag::empty()
+                        .set_hidden()
+                        ,
+                    standing: 0x0,
+                },
+                FactionInitializer {
+                    flag: FactionFlag::empty()
+                        .set_hidden()
+                        ,
+                    standing: 0x0,
+                },
+                FactionInitializer {
+                    flag: FactionFlag::empty()
+                        .set_hidden()
+                        ,
+                    standing: 0x0,
+                },
+                FactionInitializer {
+                    flag: FactionFlag::empty()
+                        .set_hidden()
+                        ,
+                    standing: 0x0,
+                },
+                FactionInitializer {
+                    flag: FactionFlag::empty()
+                        .set_at_war()
+                        ,
+                    standing: 0x0,
+                },
+                FactionInitializer {
+                    flag: FactionFlag::empty()
+                        ,
+                    standing: 0x0,
+                },
+                FactionInitializer {
+                    flag: FactionFlag::empty()
+                        ,
+                    standing: 0x0,
+                },
+                FactionInitializer {
+                    flag: FactionFlag::empty()
+                        .set_at_war()
+                        ,
+                    standing: 0x0,
+                },
+                FactionInitializer {
+                    flag: FactionFlag::empty()
+                        .set_hidden()
+                        .set_peace_forced()
+                        ,
+                    standing: 0x0,
+                },
+                FactionInitializer {
+                    flag: FactionFlag::empty()
+                        .set_peace_forced()
+                        ,
+                    standing: 0x0,
+                },
+                FactionInitializer {
+                    flag: FactionFlag::empty()
+                        .set_at_war()
+                        ,
+                    standing: 0x0,
+                },
+                FactionInitializer {
+                    flag: FactionFlag::empty()
+                        ,
+                    standing: 0x0,
+                },
+                FactionInitializer {
+                    flag: FactionFlag::empty()
+                        .set_peace_forced()
+                        ,
+                    standing: 0x0,
+                },
+                FactionInitializer {
+                    flag: FactionFlag::empty()
+                        .set_peace_forced()
+                        ,
+                    standing: 0x0,
+                },
+                FactionInitializer {
+                    flag: FactionFlag::empty()
+                        .set_peace_forced()
+                        ,
+                    standing: 0x0,
+                },
+                FactionInitializer {
+                    flag: FactionFlag::empty()
+                        .set_at_war()
+                        .set_hidden()
+                        ,
+                    standing: 0x0,
+                },
+                FactionInitializer {
+                    flag: FactionFlag::empty()
+                        .set_invisible_forced()
+                        .set_peace_forced()
+                        ,
+                    standing: 0x0,
+                },
+                FactionInitializer {
+                    flag: FactionFlag::empty()
+                        .set_at_war()
+                        .set_hidden()
+                        .set_invisible_forced()
+                        ,
+                    standing: 0x0,
+                },
+                FactionInitializer {
+                    flag: FactionFlag::empty()
+                        ,
+                    standing: 0x0,
+                },
+                FactionInitializer {
+                    flag: FactionFlag::empty()
+                        .set_peace_forced()
+                        ,
+                    standing: 0x0,
+                },
+                FactionInitializer {
+                    flag: FactionFlag::empty()
+                        .set_peace_forced()
+                        ,
+                    standing: 0x0,
+                },
+                FactionInitializer {
+                    flag: FactionFlag::empty()
+                        .set_at_war()
+                        ,
+                    standing: 0x0,
+                },
+                FactionInitializer {
+                    flag: FactionFlag::empty()
+                        .set_peace_forced()
+                        ,
+                    standing: 0x0,
+                },
+                FactionInitializer {
+                    flag: FactionFlag::empty()
+                        .set_at_war()
+                        ,
+                    standing: 0x0,
+                },
+                FactionInitializer {
+                    flag: FactionFlag::empty()
+                        ,
+                    standing: 0x0,
+                },
+                FactionInitializer {
+                    flag: FactionFlag::empty()
+                        ,
+                    standing: 0x0,
+                },
+                FactionInitializer {
+                    flag: FactionFlag::empty()
+                        ,
+                    standing: 0x0,
+                },
+                FactionInitializer {
+                    flag: FactionFlag::empty()
+                        ,
+                    standing: 0x0,
+                },
+                FactionInitializer {
+                    flag: FactionFlag::empty()
+                        ,
+                    standing: 0x0,
+                },
+                FactionInitializer {
+                    flag: FactionFlag::empty()
+                        ,
+                    standing: 0x0,
+                },
+                FactionInitializer {
+                    flag: FactionFlag::empty()
+                        ,
+                    standing: 0x0,
+                },
+                FactionInitializer {
+                    flag: FactionFlag::empty()
+                        ,
+                    standing: 0x0,
+                },
+                FactionInitializer {
+                    flag: FactionFlag::empty()
+                        ,
+                    standing: 0x0,
+                },
+            ],
+        }
+
+    }
+
+    // Generated from `wow_message_parser/wowm/world/faction/smsg_initialize_factions.wowm` line 35.
+    #[cfg(feature = "sync")]
+    #[cfg_attr(feature = "sync", test)]
+    fn smsg_initialize_factions0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::read_unencrypted(&mut std::io::Cursor::new(&RAW0)).unwrap();
+        let t = match t {
+            ServerOpcodeMessage::SMSG_INITIALIZE_FACTIONS(t) => t,
+            opcode => panic!("incorrect opcode. Expected SMSG_INITIALIZE_FACTIONS, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(t.size() + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.write_unencrypted_server(&mut std::io::Cursor::new(&mut dest)).unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+    // Generated from `wow_message_parser/wowm/world/faction/smsg_initialize_factions.wowm` line 35.
+    #[cfg(feature = "tokio")]
+    #[cfg_attr(feature = "tokio", tokio::test)]
+    async fn tokio_smsg_initialize_factions0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::tokio_read_unencrypted(&mut std::io::Cursor::new(&RAW0)).await.unwrap();
+        let t = match t {
+            ServerOpcodeMessage::SMSG_INITIALIZE_FACTIONS(t) => t,
+            opcode => panic!("incorrect opcode. Expected SMSG_INITIALIZE_FACTIONS, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(t.size() + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.tokio_write_unencrypted_server(&mut std::io::Cursor::new(&mut dest)).await.unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+    // Generated from `wow_message_parser/wowm/world/faction/smsg_initialize_factions.wowm` line 35.
+    #[cfg(feature = "async-std")]
+    #[cfg_attr(feature = "async-std", async_std::test)]
+    async fn astd_smsg_initialize_factions0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::astd_read_unencrypted(&mut async_std::io::Cursor::new(&RAW0)).await.unwrap();
+        let t = match t {
+            ServerOpcodeMessage::SMSG_INITIALIZE_FACTIONS(t) => t,
+            opcode => panic!("incorrect opcode. Expected SMSG_INITIALIZE_FACTIONS, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(t.size() + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.astd_write_unencrypted_server(&mut async_std::io::Cursor::new(&mut dest)).await.unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
 }
 

@@ -31,3 +31,529 @@ smsg SMSG_INITIALIZE_FACTIONS = 0x0122 {
 } {
     versions = "3";
 }
+
+test SMSG_INITIALIZE_FACTIONS {
+    amount_of_factions = 64;
+    factions = [
+        {
+            flag = AT_WAR;
+            standing = 0;
+        },
+        {
+            flag = NONE;
+            standing = 0;
+        },
+        {
+            flag = AT_WAR;
+            standing = 0;
+        },
+        {
+            flag = AT_WAR;
+            standing = 0;
+        },
+        {
+            flag = PEACE_FORCED;
+            standing = 0;
+        },
+        {
+            flag = NONE;
+            standing = 0;
+        },
+        {
+            flag = AT_WAR;
+            standing = 0;
+        },
+        {
+            flag = NONE;
+            standing = 0;
+        },
+        {
+            flag = PEACE_FORCED;
+            standing = 0;
+        },
+        {
+            flag = NONE;
+            standing = 0;
+        },
+        {
+            flag = INVISIBLE_FORCED;
+            standing = 0;
+        },
+        {
+            flag = VISIBLE | INVISIBLE_FORCED;
+            standing = 0;
+        },
+        {
+            flag = AT_WAR | HIDDEN | INVISIBLE_FORCED;
+            standing = 0;
+        },
+        {
+            flag = NONE;
+            standing = 0;
+        },
+        {
+            flag = AT_WAR | HIDDEN;
+            standing = 0;
+        },
+        {
+            flag = AT_WAR | HIDDEN;
+            standing = 0;
+        },
+        {
+            flag = AT_WAR | HIDDEN;
+            standing = 0;
+        },
+        {
+            flag = AT_WAR | HIDDEN;
+            standing = 0;
+        },
+        {
+            flag = VISIBLE | PEACE_FORCED;
+            standing = 0;
+        },
+        {
+            flag = VISIBLE | PEACE_FORCED;
+            standing = 55;
+        },
+        {
+            flag = VISIBLE | PEACE_FORCED;
+            standing = 0;
+        },
+        {
+            flag = VISIBLE | PEACE_FORCED;
+            standing = 0;
+        },
+        {
+            flag = HIDDEN;
+            standing = 0;
+        },
+        {
+            flag = HIDDEN;
+            standing = 0;
+        },
+        {
+            flag = HIDDEN;
+            standing = 0;
+        },
+        {
+            flag = HIDDEN;
+            standing = 0;
+        },
+        {
+            flag = HIDDEN;
+            standing = 0;
+        },
+        {
+            flag = NONE;
+            standing = 0;
+        },
+        {
+            flag = NONE;
+            standing = 0;
+        },
+        {
+            flag = HIDDEN;
+            standing = 0;
+        },
+        {
+            flag = HIDDEN;
+            standing = 0;
+        },
+        {
+            flag = HIDDEN;
+            standing = 0;
+        },
+        {
+            flag = HIDDEN;
+            standing = 0;
+        },
+        {
+            flag = HIDDEN;
+            standing = 0;
+        },
+        {
+            flag = HIDDEN;
+            standing = 0;
+        },
+        {
+            flag = AT_WAR;
+            standing = 0;
+        },
+        {
+            flag = NONE;
+            standing = 0;
+        },
+        {
+            flag = NONE;
+            standing = 0;
+        },
+        {
+            flag = AT_WAR;
+            standing = 0;
+        },
+        {
+            flag = HIDDEN | PEACE_FORCED;
+            standing = 0;
+        },
+        {
+            flag = PEACE_FORCED;
+            standing = 0;
+        },
+        {
+            flag = AT_WAR;
+            standing = 0;
+        },
+        {
+            flag = NONE;
+            standing = 0;
+        },
+        {
+            flag = PEACE_FORCED;
+            standing = 0;
+        },
+        {
+            flag = PEACE_FORCED;
+            standing = 0;
+        },
+        {
+            flag = PEACE_FORCED;
+            standing = 0;
+        },
+        {
+            flag = AT_WAR | HIDDEN;
+            standing = 0;
+        },
+        {
+            flag = INVISIBLE_FORCED | PEACE_FORCED;
+            standing = 0;
+        },
+        {
+            flag = AT_WAR | HIDDEN | INVISIBLE_FORCED;
+            standing = 0;
+        },
+        {
+            flag = NONE;
+            standing = 0;
+        },
+        {
+            flag = PEACE_FORCED;
+            standing = 0;
+        },
+        {
+            flag = PEACE_FORCED;
+            standing = 0;
+        },
+        {
+            flag = AT_WAR;
+            standing = 0;
+        },
+        {
+            flag = PEACE_FORCED;
+            standing = 0;
+        },
+        {
+            flag = AT_WAR;
+            standing = 0;
+        },
+        {
+            flag = NONE;
+            standing = 0;
+        },
+        {
+            flag = NONE;
+            standing = 0;
+        },
+        {
+            flag = NONE;
+            standing = 0;
+        },
+        {
+            flag = NONE;
+            standing = 0;
+        },
+        {
+            flag = NONE;
+            standing = 0;
+        },
+        {
+            flag = NONE;
+            standing = 0;
+        },
+        {
+            flag = NONE;
+            standing = 0;
+        },
+        {
+            flag = NONE;
+            standing = 0;
+        },
+        {
+            flag = NONE;
+            standing = 0;
+        },
+    ];
+} [
+    0x01, 0x46, /* size */
+    0x22, 0x01, /* opcode */
+    0x40, 0x00, 0x00, 0x00, /* amount_of_factions */
+    /* factions: FactionInitializer[amount_of_factions] start */
+    /* factions: FactionInitializer[amount_of_factions] 0 start */
+        0x02, /* flag */
+        0x00, 0x00, 0x00, 0x00, /* standing */
+    /* factions: FactionInitializer[amount_of_factions] 0 end */
+    /* factions: FactionInitializer[amount_of_factions] 1 start */
+        0x00, /* flag */
+        0x00, 0x00, 0x00, 0x00, /* standing */
+    /* factions: FactionInitializer[amount_of_factions] 1 end */
+    /* factions: FactionInitializer[amount_of_factions] 2 start */
+        0x02, /* flag */
+        0x00, 0x00, 0x00, 0x00, /* standing */
+    /* factions: FactionInitializer[amount_of_factions] 2 end */
+    /* factions: FactionInitializer[amount_of_factions] 3 start */
+        0x02, /* flag */
+        0x00, 0x00, 0x00, 0x00, /* standing */
+    /* factions: FactionInitializer[amount_of_factions] 3 end */
+    /* factions: FactionInitializer[amount_of_factions] 4 start */
+        0x10, /* flag */
+        0x00, 0x00, 0x00, 0x00, /* standing */
+    /* factions: FactionInitializer[amount_of_factions] 4 end */
+    /* factions: FactionInitializer[amount_of_factions] 5 start */
+        0x00, /* flag */
+        0x00, 0x00, 0x00, 0x00, /* standing */
+    /* factions: FactionInitializer[amount_of_factions] 5 end */
+    /* factions: FactionInitializer[amount_of_factions] 6 start */
+        0x02, /* flag */
+        0x00, 0x00, 0x00, 0x00, /* standing */
+    /* factions: FactionInitializer[amount_of_factions] 6 end */
+    /* factions: FactionInitializer[amount_of_factions] 7 start */
+        0x00, /* flag */
+        0x00, 0x00, 0x00, 0x00, /* standing */
+    /* factions: FactionInitializer[amount_of_factions] 7 end */
+    /* factions: FactionInitializer[amount_of_factions] 8 start */
+        0x10, /* flag */
+        0x00, 0x00, 0x00, 0x00, /* standing */
+    /* factions: FactionInitializer[amount_of_factions] 8 end */
+    /* factions: FactionInitializer[amount_of_factions] 9 start */
+        0x00, /* flag */
+        0x00, 0x00, 0x00, 0x00, /* standing */
+    /* factions: FactionInitializer[amount_of_factions] 9 end */
+    /* factions: FactionInitializer[amount_of_factions] 10 start */
+        0x08, /* flag */
+        0x00, 0x00, 0x00, 0x00, /* standing */
+    /* factions: FactionInitializer[amount_of_factions] 10 end */
+    /* factions: FactionInitializer[amount_of_factions] 11 start */
+        0x09, /* flag */
+        0x00, 0x00, 0x00, 0x00, /* standing */
+    /* factions: FactionInitializer[amount_of_factions] 11 end */
+    /* factions: FactionInitializer[amount_of_factions] 12 start */
+        0x0E, /* flag */
+        0x00, 0x00, 0x00, 0x00, /* standing */
+    /* factions: FactionInitializer[amount_of_factions] 12 end */
+    /* factions: FactionInitializer[amount_of_factions] 13 start */
+        0x00, /* flag */
+        0x00, 0x00, 0x00, 0x00, /* standing */
+    /* factions: FactionInitializer[amount_of_factions] 13 end */
+    /* factions: FactionInitializer[amount_of_factions] 14 start */
+        0x06, /* flag */
+        0x00, 0x00, 0x00, 0x00, /* standing */
+    /* factions: FactionInitializer[amount_of_factions] 14 end */
+    /* factions: FactionInitializer[amount_of_factions] 15 start */
+        0x06, /* flag */
+        0x00, 0x00, 0x00, 0x00, /* standing */
+    /* factions: FactionInitializer[amount_of_factions] 15 end */
+    /* factions: FactionInitializer[amount_of_factions] 16 start */
+        0x06, /* flag */
+        0x00, 0x00, 0x00, 0x00, /* standing */
+    /* factions: FactionInitializer[amount_of_factions] 16 end */
+    /* factions: FactionInitializer[amount_of_factions] 17 start */
+        0x06, /* flag */
+        0x00, 0x00, 0x00, 0x00, /* standing */
+    /* factions: FactionInitializer[amount_of_factions] 17 end */
+    /* factions: FactionInitializer[amount_of_factions] 18 start */
+        0x11, /* flag */
+        0x00, 0x00, 0x00, 0x00, /* standing */
+    /* factions: FactionInitializer[amount_of_factions] 18 end */
+    /* factions: FactionInitializer[amount_of_factions] 19 start */
+        0x11, /* flag */
+        0x37, 0x00, 0x00, 0x00, /* standing */
+    /* factions: FactionInitializer[amount_of_factions] 19 end */
+    /* factions: FactionInitializer[amount_of_factions] 20 start */
+        0x11, /* flag */
+        0x00, 0x00, 0x00, 0x00, /* standing */
+    /* factions: FactionInitializer[amount_of_factions] 20 end */
+    /* factions: FactionInitializer[amount_of_factions] 21 start */
+        0x11, /* flag */
+        0x00, 0x00, 0x00, 0x00, /* standing */
+    /* factions: FactionInitializer[amount_of_factions] 21 end */
+    /* factions: FactionInitializer[amount_of_factions] 22 start */
+        0x04, /* flag */
+        0x00, 0x00, 0x00, 0x00, /* standing */
+    /* factions: FactionInitializer[amount_of_factions] 22 end */
+    /* factions: FactionInitializer[amount_of_factions] 23 start */
+        0x04, /* flag */
+        0x00, 0x00, 0x00, 0x00, /* standing */
+    /* factions: FactionInitializer[amount_of_factions] 23 end */
+    /* factions: FactionInitializer[amount_of_factions] 24 start */
+        0x04, /* flag */
+        0x00, 0x00, 0x00, 0x00, /* standing */
+    /* factions: FactionInitializer[amount_of_factions] 24 end */
+    /* factions: FactionInitializer[amount_of_factions] 25 start */
+        0x04, /* flag */
+        0x00, 0x00, 0x00, 0x00, /* standing */
+    /* factions: FactionInitializer[amount_of_factions] 25 end */
+    /* factions: FactionInitializer[amount_of_factions] 26 start */
+        0x04, /* flag */
+        0x00, 0x00, 0x00, 0x00, /* standing */
+    /* factions: FactionInitializer[amount_of_factions] 26 end */
+    /* factions: FactionInitializer[amount_of_factions] 27 start */
+        0x00, /* flag */
+        0x00, 0x00, 0x00, 0x00, /* standing */
+    /* factions: FactionInitializer[amount_of_factions] 27 end */
+    /* factions: FactionInitializer[amount_of_factions] 28 start */
+        0x00, /* flag */
+        0x00, 0x00, 0x00, 0x00, /* standing */
+    /* factions: FactionInitializer[amount_of_factions] 28 end */
+    /* factions: FactionInitializer[amount_of_factions] 29 start */
+        0x04, /* flag */
+        0x00, 0x00, 0x00, 0x00, /* standing */
+    /* factions: FactionInitializer[amount_of_factions] 29 end */
+    /* factions: FactionInitializer[amount_of_factions] 30 start */
+        0x04, /* flag */
+        0x00, 0x00, 0x00, 0x00, /* standing */
+    /* factions: FactionInitializer[amount_of_factions] 30 end */
+    /* factions: FactionInitializer[amount_of_factions] 31 start */
+        0x04, /* flag */
+        0x00, 0x00, 0x00, 0x00, /* standing */
+    /* factions: FactionInitializer[amount_of_factions] 31 end */
+    /* factions: FactionInitializer[amount_of_factions] 32 start */
+        0x04, /* flag */
+        0x00, 0x00, 0x00, 0x00, /* standing */
+    /* factions: FactionInitializer[amount_of_factions] 32 end */
+    /* factions: FactionInitializer[amount_of_factions] 33 start */
+        0x04, /* flag */
+        0x00, 0x00, 0x00, 0x00, /* standing */
+    /* factions: FactionInitializer[amount_of_factions] 33 end */
+    /* factions: FactionInitializer[amount_of_factions] 34 start */
+        0x04, /* flag */
+        0x00, 0x00, 0x00, 0x00, /* standing */
+    /* factions: FactionInitializer[amount_of_factions] 34 end */
+    /* factions: FactionInitializer[amount_of_factions] 35 start */
+        0x02, /* flag */
+        0x00, 0x00, 0x00, 0x00, /* standing */
+    /* factions: FactionInitializer[amount_of_factions] 35 end */
+    /* factions: FactionInitializer[amount_of_factions] 36 start */
+        0x00, /* flag */
+        0x00, 0x00, 0x00, 0x00, /* standing */
+    /* factions: FactionInitializer[amount_of_factions] 36 end */
+    /* factions: FactionInitializer[amount_of_factions] 37 start */
+        0x00, /* flag */
+        0x00, 0x00, 0x00, 0x00, /* standing */
+    /* factions: FactionInitializer[amount_of_factions] 37 end */
+    /* factions: FactionInitializer[amount_of_factions] 38 start */
+        0x02, /* flag */
+        0x00, 0x00, 0x00, 0x00, /* standing */
+    /* factions: FactionInitializer[amount_of_factions] 38 end */
+    /* factions: FactionInitializer[amount_of_factions] 39 start */
+        0x14, /* flag */
+        0x00, 0x00, 0x00, 0x00, /* standing */
+    /* factions: FactionInitializer[amount_of_factions] 39 end */
+    /* factions: FactionInitializer[amount_of_factions] 40 start */
+        0x10, /* flag */
+        0x00, 0x00, 0x00, 0x00, /* standing */
+    /* factions: FactionInitializer[amount_of_factions] 40 end */
+    /* factions: FactionInitializer[amount_of_factions] 41 start */
+        0x02, /* flag */
+        0x00, 0x00, 0x00, 0x00, /* standing */
+    /* factions: FactionInitializer[amount_of_factions] 41 end */
+    /* factions: FactionInitializer[amount_of_factions] 42 start */
+        0x00, /* flag */
+        0x00, 0x00, 0x00, 0x00, /* standing */
+    /* factions: FactionInitializer[amount_of_factions] 42 end */
+    /* factions: FactionInitializer[amount_of_factions] 43 start */
+        0x10, /* flag */
+        0x00, 0x00, 0x00, 0x00, /* standing */
+    /* factions: FactionInitializer[amount_of_factions] 43 end */
+    /* factions: FactionInitializer[amount_of_factions] 44 start */
+        0x10, /* flag */
+        0x00, 0x00, 0x00, 0x00, /* standing */
+    /* factions: FactionInitializer[amount_of_factions] 44 end */
+    /* factions: FactionInitializer[amount_of_factions] 45 start */
+        0x10, /* flag */
+        0x00, 0x00, 0x00, 0x00, /* standing */
+    /* factions: FactionInitializer[amount_of_factions] 45 end */
+    /* factions: FactionInitializer[amount_of_factions] 46 start */
+        0x06, /* flag */
+        0x00, 0x00, 0x00, 0x00, /* standing */
+    /* factions: FactionInitializer[amount_of_factions] 46 end */
+    /* factions: FactionInitializer[amount_of_factions] 47 start */
+        0x18, /* flag */
+        0x00, 0x00, 0x00, 0x00, /* standing */
+    /* factions: FactionInitializer[amount_of_factions] 47 end */
+    /* factions: FactionInitializer[amount_of_factions] 48 start */
+        0x0E, /* flag */
+        0x00, 0x00, 0x00, 0x00, /* standing */
+    /* factions: FactionInitializer[amount_of_factions] 48 end */
+    /* factions: FactionInitializer[amount_of_factions] 49 start */
+        0x00, /* flag */
+        0x00, 0x00, 0x00, 0x00, /* standing */
+    /* factions: FactionInitializer[amount_of_factions] 49 end */
+    /* factions: FactionInitializer[amount_of_factions] 50 start */
+        0x10, /* flag */
+        0x00, 0x00, 0x00, 0x00, /* standing */
+    /* factions: FactionInitializer[amount_of_factions] 50 end */
+    /* factions: FactionInitializer[amount_of_factions] 51 start */
+        0x10, /* flag */
+        0x00, 0x00, 0x00, 0x00, /* standing */
+    /* factions: FactionInitializer[amount_of_factions] 51 end */
+    /* factions: FactionInitializer[amount_of_factions] 52 start */
+        0x02, /* flag */
+        0x00, 0x00, 0x00, 0x00, /* standing */
+    /* factions: FactionInitializer[amount_of_factions] 52 end */
+    /* factions: FactionInitializer[amount_of_factions] 53 start */
+        0x10, /* flag */
+        0x00, 0x00, 0x00, 0x00, /* standing */
+    /* factions: FactionInitializer[amount_of_factions] 53 end */
+    /* factions: FactionInitializer[amount_of_factions] 54 start */
+        0x02, /* flag */
+        0x00, 0x00, 0x00, 0x00, /* standing */
+    /* factions: FactionInitializer[amount_of_factions] 54 end */
+    /* factions: FactionInitializer[amount_of_factions] 55 start */
+        0x00, /* flag */
+        0x00, 0x00, 0x00, 0x00, /* standing */
+    /* factions: FactionInitializer[amount_of_factions] 55 end */
+    /* factions: FactionInitializer[amount_of_factions] 56 start */
+        0x00, /* flag */
+        0x00, 0x00, 0x00, 0x00, /* standing */
+    /* factions: FactionInitializer[amount_of_factions] 56 end */
+    /* factions: FactionInitializer[amount_of_factions] 57 start */
+        0x00, /* flag */
+        0x00, 0x00, 0x00, 0x00, /* standing */
+    /* factions: FactionInitializer[amount_of_factions] 57 end */
+    /* factions: FactionInitializer[amount_of_factions] 58 start */
+        0x00, /* flag */
+        0x00, 0x00, 0x00, 0x00, /* standing */
+    /* factions: FactionInitializer[amount_of_factions] 58 end */
+    /* factions: FactionInitializer[amount_of_factions] 59 start */
+        0x00, /* flag */
+        0x00, 0x00, 0x00, 0x00, /* standing */
+    /* factions: FactionInitializer[amount_of_factions] 59 end */
+    /* factions: FactionInitializer[amount_of_factions] 60 start */
+        0x00, /* flag */
+        0x00, 0x00, 0x00, 0x00, /* standing */
+    /* factions: FactionInitializer[amount_of_factions] 60 end */
+    /* factions: FactionInitializer[amount_of_factions] 61 start */
+        0x00, /* flag */
+        0x00, 0x00, 0x00, 0x00, /* standing */
+    /* factions: FactionInitializer[amount_of_factions] 61 end */
+    /* factions: FactionInitializer[amount_of_factions] 62 start */
+        0x00, /* flag */
+        0x00, 0x00, 0x00, 0x00, /* standing */
+    /* factions: FactionInitializer[amount_of_factions] 62 end */
+    /* factions: FactionInitializer[amount_of_factions] 63 start */
+        0x00, /* flag */
+        0x00, 0x00, 0x00, 0x00, /* standing */
+    /* factions: FactionInitializer[amount_of_factions] 63 end */
+    /* factions: FactionInitializer[amount_of_factions] end */
+] {
+    versions = "1.12";
+}

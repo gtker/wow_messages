@@ -10134,7 +10134,6 @@ impl ServerOpcodeMessage {
             Self::SMSG_INVENTORY_CHANGE_FAILURE(c) => crate::Message::to_test_case_string(c.as_ref()),
             Self::SMSG_TRADE_STATUS(c) => crate::Message::to_test_case_string(c.as_ref()),
             Self::SMSG_TRADE_STATUS_EXTENDED(c) => crate::Message::to_test_case_string(c.as_ref()),
-            Self::SMSG_INITIALIZE_FACTIONS(c) => crate::Message::to_test_case_string(c.as_ref()),
             Self::SMSG_SET_FACTION_VISIBLE(c) => crate::Message::to_test_case_string(c),
             Self::SMSG_SET_FACTION_STANDING(c) => crate::Message::to_test_case_string(c.as_ref()),
             Self::SMSG_SET_PROFICIENCY(c) => crate::Message::to_test_case_string(c),

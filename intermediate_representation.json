@@ -515080,7 +515080,1879 @@
             }
           }
         },
-        "tests": [],
+        "tests": [
+          {
+            "subject": "SMSG_INITIALIZE_FACTIONS",
+            "members": [
+              {
+                "variable_name": "amount_of_factions",
+                "value": {
+                  "test_value_tag": "Integer",
+                  "content": {
+                    "value": "64",
+                    "original_string": "64"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "factions",
+                "value": {
+                  "test_value_tag": "ArrayOfSubObject",
+                  "content": {
+                    "type_name": "FactionInitializer",
+                    "members": [
+                      [
+                        {
+                          "variable_name": "flag",
+                          "value": {
+                            "test_value_tag": "Flag",
+                            "content": [
+                              "AT_WAR"
+                            ]
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "standing",
+                          "value": {
+                            "test_value_tag": "Integer",
+                            "content": {
+                              "value": "0",
+                              "original_string": "0"
+                            }
+                          },
+                          "tags": {}
+                        }
+                      ],
+                      [
+                        {
+                          "variable_name": "flag",
+                          "value": {
+                            "test_value_tag": "Flag",
+                            "content": [
+                              "NONE"
+                            ]
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "standing",
+                          "value": {
+                            "test_value_tag": "Integer",
+                            "content": {
+                              "value": "0",
+                              "original_string": "0"
+                            }
+                          },
+                          "tags": {}
+                        }
+                      ],
+                      [
+                        {
+                          "variable_name": "flag",
+                          "value": {
+                            "test_value_tag": "Flag",
+                            "content": [
+                              "AT_WAR"
+                            ]
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "standing",
+                          "value": {
+                            "test_value_tag": "Integer",
+                            "content": {
+                              "value": "0",
+                              "original_string": "0"
+                            }
+                          },
+                          "tags": {}
+                        }
+                      ],
+                      [
+                        {
+                          "variable_name": "flag",
+                          "value": {
+                            "test_value_tag": "Flag",
+                            "content": [
+                              "AT_WAR"
+                            ]
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "standing",
+                          "value": {
+                            "test_value_tag": "Integer",
+                            "content": {
+                              "value": "0",
+                              "original_string": "0"
+                            }
+                          },
+                          "tags": {}
+                        }
+                      ],
+                      [
+                        {
+                          "variable_name": "flag",
+                          "value": {
+                            "test_value_tag": "Flag",
+                            "content": [
+                              "PEACE_FORCED"
+                            ]
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "standing",
+                          "value": {
+                            "test_value_tag": "Integer",
+                            "content": {
+                              "value": "0",
+                              "original_string": "0"
+                            }
+                          },
+                          "tags": {}
+                        }
+                      ],
+                      [
+                        {
+                          "variable_name": "flag",
+                          "value": {
+                            "test_value_tag": "Flag",
+                            "content": [
+                              "NONE"
+                            ]
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "standing",
+                          "value": {
+                            "test_value_tag": "Integer",
+                            "content": {
+                              "value": "0",
+                              "original_string": "0"
+                            }
+                          },
+                          "tags": {}
+                        }
+                      ],
+                      [
+                        {
+                          "variable_name": "flag",
+                          "value": {
+                            "test_value_tag": "Flag",
+                            "content": [
+                              "AT_WAR"
+                            ]
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "standing",
+                          "value": {
+                            "test_value_tag": "Integer",
+                            "content": {
+                              "value": "0",
+                              "original_string": "0"
+                            }
+                          },
+                          "tags": {}
+                        }
+                      ],
+                      [
+                        {
+                          "variable_name": "flag",
+                          "value": {
+                            "test_value_tag": "Flag",
+                            "content": [
+                              "NONE"
+                            ]
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "standing",
+                          "value": {
+                            "test_value_tag": "Integer",
+                            "content": {
+                              "value": "0",
+                              "original_string": "0"
+                            }
+                          },
+                          "tags": {}
+                        }
+                      ],
+                      [
+                        {
+                          "variable_name": "flag",
+                          "value": {
+                            "test_value_tag": "Flag",
+                            "content": [
+                              "PEACE_FORCED"
+                            ]
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "standing",
+                          "value": {
+                            "test_value_tag": "Integer",
+                            "content": {
+                              "value": "0",
+                              "original_string": "0"
+                            }
+                          },
+                          "tags": {}
+                        }
+                      ],
+                      [
+                        {
+                          "variable_name": "flag",
+                          "value": {
+                            "test_value_tag": "Flag",
+                            "content": [
+                              "NONE"
+                            ]
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "standing",
+                          "value": {
+                            "test_value_tag": "Integer",
+                            "content": {
+                              "value": "0",
+                              "original_string": "0"
+                            }
+                          },
+                          "tags": {}
+                        }
+                      ],
+                      [
+                        {
+                          "variable_name": "flag",
+                          "value": {
+                            "test_value_tag": "Flag",
+                            "content": [
+                              "INVISIBLE_FORCED"
+                            ]
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "standing",
+                          "value": {
+                            "test_value_tag": "Integer",
+                            "content": {
+                              "value": "0",
+                              "original_string": "0"
+                            }
+                          },
+                          "tags": {}
+                        }
+                      ],
+                      [
+                        {
+                          "variable_name": "flag",
+                          "value": {
+                            "test_value_tag": "Flag",
+                            "content": [
+                              "VISIBLE",
+                              "INVISIBLE_FORCED"
+                            ]
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "standing",
+                          "value": {
+                            "test_value_tag": "Integer",
+                            "content": {
+                              "value": "0",
+                              "original_string": "0"
+                            }
+                          },
+                          "tags": {}
+                        }
+                      ],
+                      [
+                        {
+                          "variable_name": "flag",
+                          "value": {
+                            "test_value_tag": "Flag",
+                            "content": [
+                              "AT_WAR",
+                              "HIDDEN",
+                              "INVISIBLE_FORCED"
+                            ]
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "standing",
+                          "value": {
+                            "test_value_tag": "Integer",
+                            "content": {
+                              "value": "0",
+                              "original_string": "0"
+                            }
+                          },
+                          "tags": {}
+                        }
+                      ],
+                      [
+                        {
+                          "variable_name": "flag",
+                          "value": {
+                            "test_value_tag": "Flag",
+                            "content": [
+                              "NONE"
+                            ]
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "standing",
+                          "value": {
+                            "test_value_tag": "Integer",
+                            "content": {
+                              "value": "0",
+                              "original_string": "0"
+                            }
+                          },
+                          "tags": {}
+                        }
+                      ],
+                      [
+                        {
+                          "variable_name": "flag",
+                          "value": {
+                            "test_value_tag": "Flag",
+                            "content": [
+                              "AT_WAR",
+                              "HIDDEN"
+                            ]
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "standing",
+                          "value": {
+                            "test_value_tag": "Integer",
+                            "content": {
+                              "value": "0",
+                              "original_string": "0"
+                            }
+                          },
+                          "tags": {}
+                        }
+                      ],
+                      [
+                        {
+                          "variable_name": "flag",
+                          "value": {
+                            "test_value_tag": "Flag",
+                            "content": [
+                              "AT_WAR",
+                              "HIDDEN"
+                            ]
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "standing",
+                          "value": {
+                            "test_value_tag": "Integer",
+                            "content": {
+                              "value": "0",
+                              "original_string": "0"
+                            }
+                          },
+                          "tags": {}
+                        }
+                      ],
+                      [
+                        {
+                          "variable_name": "flag",
+                          "value": {
+                            "test_value_tag": "Flag",
+                            "content": [
+                              "AT_WAR",
+                              "HIDDEN"
+                            ]
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "standing",
+                          "value": {
+                            "test_value_tag": "Integer",
+                            "content": {
+                              "value": "0",
+                              "original_string": "0"
+                            }
+                          },
+                          "tags": {}
+                        }
+                      ],
+                      [
+                        {
+                          "variable_name": "flag",
+                          "value": {
+                            "test_value_tag": "Flag",
+                            "content": [
+                              "AT_WAR",
+                              "HIDDEN"
+                            ]
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "standing",
+                          "value": {
+                            "test_value_tag": "Integer",
+                            "content": {
+                              "value": "0",
+                              "original_string": "0"
+                            }
+                          },
+                          "tags": {}
+                        }
+                      ],
+                      [
+                        {
+                          "variable_name": "flag",
+                          "value": {
+                            "test_value_tag": "Flag",
+                            "content": [
+                              "VISIBLE",
+                              "PEACE_FORCED"
+                            ]
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "standing",
+                          "value": {
+                            "test_value_tag": "Integer",
+                            "content": {
+                              "value": "0",
+                              "original_string": "0"
+                            }
+                          },
+                          "tags": {}
+                        }
+                      ],
+                      [
+                        {
+                          "variable_name": "flag",
+                          "value": {
+                            "test_value_tag": "Flag",
+                            "content": [
+                              "VISIBLE",
+                              "PEACE_FORCED"
+                            ]
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "standing",
+                          "value": {
+                            "test_value_tag": "Integer",
+                            "content": {
+                              "value": "55",
+                              "original_string": "55"
+                            }
+                          },
+                          "tags": {}
+                        }
+                      ],
+                      [
+                        {
+                          "variable_name": "flag",
+                          "value": {
+                            "test_value_tag": "Flag",
+                            "content": [
+                              "VISIBLE",
+                              "PEACE_FORCED"
+                            ]
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "standing",
+                          "value": {
+                            "test_value_tag": "Integer",
+                            "content": {
+                              "value": "0",
+                              "original_string": "0"
+                            }
+                          },
+                          "tags": {}
+                        }
+                      ],
+                      [
+                        {
+                          "variable_name": "flag",
+                          "value": {
+                            "test_value_tag": "Flag",
+                            "content": [
+                              "VISIBLE",
+                              "PEACE_FORCED"
+                            ]
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "standing",
+                          "value": {
+                            "test_value_tag": "Integer",
+                            "content": {
+                              "value": "0",
+                              "original_string": "0"
+                            }
+                          },
+                          "tags": {}
+                        }
+                      ],
+                      [
+                        {
+                          "variable_name": "flag",
+                          "value": {
+                            "test_value_tag": "Flag",
+                            "content": [
+                              "HIDDEN"
+                            ]
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "standing",
+                          "value": {
+                            "test_value_tag": "Integer",
+                            "content": {
+                              "value": "0",
+                              "original_string": "0"
+                            }
+                          },
+                          "tags": {}
+                        }
+                      ],
+                      [
+                        {
+                          "variable_name": "flag",
+                          "value": {
+                            "test_value_tag": "Flag",
+                            "content": [
+                              "HIDDEN"
+                            ]
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "standing",
+                          "value": {
+                            "test_value_tag": "Integer",
+                            "content": {
+                              "value": "0",
+                              "original_string": "0"
+                            }
+                          },
+                          "tags": {}
+                        }
+                      ],
+                      [
+                        {
+                          "variable_name": "flag",
+                          "value": {
+                            "test_value_tag": "Flag",
+                            "content": [
+                              "HIDDEN"
+                            ]
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "standing",
+                          "value": {
+                            "test_value_tag": "Integer",
+                            "content": {
+                              "value": "0",
+                              "original_string": "0"
+                            }
+                          },
+                          "tags": {}
+                        }
+                      ],
+                      [
+                        {
+                          "variable_name": "flag",
+                          "value": {
+                            "test_value_tag": "Flag",
+                            "content": [
+                              "HIDDEN"
+                            ]
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "standing",
+                          "value": {
+                            "test_value_tag": "Integer",
+                            "content": {
+                              "value": "0",
+                              "original_string": "0"
+                            }
+                          },
+                          "tags": {}
+                        }
+                      ],
+                      [
+                        {
+                          "variable_name": "flag",
+                          "value": {
+                            "test_value_tag": "Flag",
+                            "content": [
+                              "HIDDEN"
+                            ]
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "standing",
+                          "value": {
+                            "test_value_tag": "Integer",
+                            "content": {
+                              "value": "0",
+                              "original_string": "0"
+                            }
+                          },
+                          "tags": {}
+                        }
+                      ],
+                      [
+                        {
+                          "variable_name": "flag",
+                          "value": {
+                            "test_value_tag": "Flag",
+                            "content": [
+                              "NONE"
+                            ]
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "standing",
+                          "value": {
+                            "test_value_tag": "Integer",
+                            "content": {
+                              "value": "0",
+                              "original_string": "0"
+                            }
+                          },
+                          "tags": {}
+                        }
+                      ],
+                      [
+                        {
+                          "variable_name": "flag",
+                          "value": {
+                            "test_value_tag": "Flag",
+                            "content": [
+                              "NONE"
+                            ]
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "standing",
+                          "value": {
+                            "test_value_tag": "Integer",
+                            "content": {
+                              "value": "0",
+                              "original_string": "0"
+                            }
+                          },
+                          "tags": {}
+                        }
+                      ],
+                      [
+                        {
+                          "variable_name": "flag",
+                          "value": {
+                            "test_value_tag": "Flag",
+                            "content": [
+                              "HIDDEN"
+                            ]
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "standing",
+                          "value": {
+                            "test_value_tag": "Integer",
+                            "content": {
+                              "value": "0",
+                              "original_string": "0"
+                            }
+                          },
+                          "tags": {}
+                        }
+                      ],
+                      [
+                        {
+                          "variable_name": "flag",
+                          "value": {
+                            "test_value_tag": "Flag",
+                            "content": [
+                              "HIDDEN"
+                            ]
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "standing",
+                          "value": {
+                            "test_value_tag": "Integer",
+                            "content": {
+                              "value": "0",
+                              "original_string": "0"
+                            }
+                          },
+                          "tags": {}
+                        }
+                      ],
+                      [
+                        {
+                          "variable_name": "flag",
+                          "value": {
+                            "test_value_tag": "Flag",
+                            "content": [
+                              "HIDDEN"
+                            ]
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "standing",
+                          "value": {
+                            "test_value_tag": "Integer",
+                            "content": {
+                              "value": "0",
+                              "original_string": "0"
+                            }
+                          },
+                          "tags": {}
+                        }
+                      ],
+                      [
+                        {
+                          "variable_name": "flag",
+                          "value": {
+                            "test_value_tag": "Flag",
+                            "content": [
+                              "HIDDEN"
+                            ]
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "standing",
+                          "value": {
+                            "test_value_tag": "Integer",
+                            "content": {
+                              "value": "0",
+                              "original_string": "0"
+                            }
+                          },
+                          "tags": {}
+                        }
+                      ],
+                      [
+                        {
+                          "variable_name": "flag",
+                          "value": {
+                            "test_value_tag": "Flag",
+                            "content": [
+                              "HIDDEN"
+                            ]
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "standing",
+                          "value": {
+                            "test_value_tag": "Integer",
+                            "content": {
+                              "value": "0",
+                              "original_string": "0"
+                            }
+                          },
+                          "tags": {}
+                        }
+                      ],
+                      [
+                        {
+                          "variable_name": "flag",
+                          "value": {
+                            "test_value_tag": "Flag",
+                            "content": [
+                              "HIDDEN"
+                            ]
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "standing",
+                          "value": {
+                            "test_value_tag": "Integer",
+                            "content": {
+                              "value": "0",
+                              "original_string": "0"
+                            }
+                          },
+                          "tags": {}
+                        }
+                      ],
+                      [
+                        {
+                          "variable_name": "flag",
+                          "value": {
+                            "test_value_tag": "Flag",
+                            "content": [
+                              "AT_WAR"
+                            ]
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "standing",
+                          "value": {
+                            "test_value_tag": "Integer",
+                            "content": {
+                              "value": "0",
+                              "original_string": "0"
+                            }
+                          },
+                          "tags": {}
+                        }
+                      ],
+                      [
+                        {
+                          "variable_name": "flag",
+                          "value": {
+                            "test_value_tag": "Flag",
+                            "content": [
+                              "NONE"
+                            ]
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "standing",
+                          "value": {
+                            "test_value_tag": "Integer",
+                            "content": {
+                              "value": "0",
+                              "original_string": "0"
+                            }
+                          },
+                          "tags": {}
+                        }
+                      ],
+                      [
+                        {
+                          "variable_name": "flag",
+                          "value": {
+                            "test_value_tag": "Flag",
+                            "content": [
+                              "NONE"
+                            ]
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "standing",
+                          "value": {
+                            "test_value_tag": "Integer",
+                            "content": {
+                              "value": "0",
+                              "original_string": "0"
+                            }
+                          },
+                          "tags": {}
+                        }
+                      ],
+                      [
+                        {
+                          "variable_name": "flag",
+                          "value": {
+                            "test_value_tag": "Flag",
+                            "content": [
+                              "AT_WAR"
+                            ]
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "standing",
+                          "value": {
+                            "test_value_tag": "Integer",
+                            "content": {
+                              "value": "0",
+                              "original_string": "0"
+                            }
+                          },
+                          "tags": {}
+                        }
+                      ],
+                      [
+                        {
+                          "variable_name": "flag",
+                          "value": {
+                            "test_value_tag": "Flag",
+                            "content": [
+                              "HIDDEN",
+                              "PEACE_FORCED"
+                            ]
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "standing",
+                          "value": {
+                            "test_value_tag": "Integer",
+                            "content": {
+                              "value": "0",
+                              "original_string": "0"
+                            }
+                          },
+                          "tags": {}
+                        }
+                      ],
+                      [
+                        {
+                          "variable_name": "flag",
+                          "value": {
+                            "test_value_tag": "Flag",
+                            "content": [
+                              "PEACE_FORCED"
+                            ]
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "standing",
+                          "value": {
+                            "test_value_tag": "Integer",
+                            "content": {
+                              "value": "0",
+                              "original_string": "0"
+                            }
+                          },
+                          "tags": {}
+                        }
+                      ],
+                      [
+                        {
+                          "variable_name": "flag",
+                          "value": {
+                            "test_value_tag": "Flag",
+                            "content": [
+                              "AT_WAR"
+                            ]
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "standing",
+                          "value": {
+                            "test_value_tag": "Integer",
+                            "content": {
+                              "value": "0",
+                              "original_string": "0"
+                            }
+                          },
+                          "tags": {}
+                        }
+                      ],
+                      [
+                        {
+                          "variable_name": "flag",
+                          "value": {
+                            "test_value_tag": "Flag",
+                            "content": [
+                              "NONE"
+                            ]
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "standing",
+                          "value": {
+                            "test_value_tag": "Integer",
+                            "content": {
+                              "value": "0",
+                              "original_string": "0"
+                            }
+                          },
+                          "tags": {}
+                        }
+                      ],
+                      [
+                        {
+                          "variable_name": "flag",
+                          "value": {
+                            "test_value_tag": "Flag",
+                            "content": [
+                              "PEACE_FORCED"
+                            ]
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "standing",
+                          "value": {
+                            "test_value_tag": "Integer",
+                            "content": {
+                              "value": "0",
+                              "original_string": "0"
+                            }
+                          },
+                          "tags": {}
+                        }
+                      ],
+                      [
+                        {
+                          "variable_name": "flag",
+                          "value": {
+                            "test_value_tag": "Flag",
+                            "content": [
+                              "PEACE_FORCED"
+                            ]
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "standing",
+                          "value": {
+                            "test_value_tag": "Integer",
+                            "content": {
+                              "value": "0",
+                              "original_string": "0"
+                            }
+                          },
+                          "tags": {}
+                        }
+                      ],
+                      [
+                        {
+                          "variable_name": "flag",
+                          "value": {
+                            "test_value_tag": "Flag",
+                            "content": [
+                              "PEACE_FORCED"
+                            ]
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "standing",
+                          "value": {
+                            "test_value_tag": "Integer",
+                            "content": {
+                              "value": "0",
+                              "original_string": "0"
+                            }
+                          },
+                          "tags": {}
+                        }
+                      ],
+                      [
+                        {
+                          "variable_name": "flag",
+                          "value": {
+                            "test_value_tag": "Flag",
+                            "content": [
+                              "AT_WAR",
+                              "HIDDEN"
+                            ]
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "standing",
+                          "value": {
+                            "test_value_tag": "Integer",
+                            "content": {
+                              "value": "0",
+                              "original_string": "0"
+                            }
+                          },
+                          "tags": {}
+                        }
+                      ],
+                      [
+                        {
+                          "variable_name": "flag",
+                          "value": {
+                            "test_value_tag": "Flag",
+                            "content": [
+                              "INVISIBLE_FORCED",
+                              "PEACE_FORCED"
+                            ]
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "standing",
+                          "value": {
+                            "test_value_tag": "Integer",
+                            "content": {
+                              "value": "0",
+                              "original_string": "0"
+                            }
+                          },
+                          "tags": {}
+                        }
+                      ],
+                      [
+                        {
+                          "variable_name": "flag",
+                          "value": {
+                            "test_value_tag": "Flag",
+                            "content": [
+                              "AT_WAR",
+                              "HIDDEN",
+                              "INVISIBLE_FORCED"
+                            ]
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "standing",
+                          "value": {
+                            "test_value_tag": "Integer",
+                            "content": {
+                              "value": "0",
+                              "original_string": "0"
+                            }
+                          },
+                          "tags": {}
+                        }
+                      ],
+                      [
+                        {
+                          "variable_name": "flag",
+                          "value": {
+                            "test_value_tag": "Flag",
+                            "content": [
+                              "NONE"
+                            ]
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "standing",
+                          "value": {
+                            "test_value_tag": "Integer",
+                            "content": {
+                              "value": "0",
+                              "original_string": "0"
+                            }
+                          },
+                          "tags": {}
+                        }
+                      ],
+                      [
+                        {
+                          "variable_name": "flag",
+                          "value": {
+                            "test_value_tag": "Flag",
+                            "content": [
+                              "PEACE_FORCED"
+                            ]
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "standing",
+                          "value": {
+                            "test_value_tag": "Integer",
+                            "content": {
+                              "value": "0",
+                              "original_string": "0"
+                            }
+                          },
+                          "tags": {}
+                        }
+                      ],
+                      [
+                        {
+                          "variable_name": "flag",
+                          "value": {
+                            "test_value_tag": "Flag",
+                            "content": [
+                              "PEACE_FORCED"
+                            ]
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "standing",
+                          "value": {
+                            "test_value_tag": "Integer",
+                            "content": {
+                              "value": "0",
+                              "original_string": "0"
+                            }
+                          },
+                          "tags": {}
+                        }
+                      ],
+                      [
+                        {
+                          "variable_name": "flag",
+                          "value": {
+                            "test_value_tag": "Flag",
+                            "content": [
+                              "AT_WAR"
+                            ]
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "standing",
+                          "value": {
+                            "test_value_tag": "Integer",
+                            "content": {
+                              "value": "0",
+                              "original_string": "0"
+                            }
+                          },
+                          "tags": {}
+                        }
+                      ],
+                      [
+                        {
+                          "variable_name": "flag",
+                          "value": {
+                            "test_value_tag": "Flag",
+                            "content": [
+                              "PEACE_FORCED"
+                            ]
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "standing",
+                          "value": {
+                            "test_value_tag": "Integer",
+                            "content": {
+                              "value": "0",
+                              "original_string": "0"
+                            }
+                          },
+                          "tags": {}
+                        }
+                      ],
+                      [
+                        {
+                          "variable_name": "flag",
+                          "value": {
+                            "test_value_tag": "Flag",
+                            "content": [
+                              "AT_WAR"
+                            ]
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "standing",
+                          "value": {
+                            "test_value_tag": "Integer",
+                            "content": {
+                              "value": "0",
+                              "original_string": "0"
+                            }
+                          },
+                          "tags": {}
+                        }
+                      ],
+                      [
+                        {
+                          "variable_name": "flag",
+                          "value": {
+                            "test_value_tag": "Flag",
+                            "content": [
+                              "NONE"
+                            ]
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "standing",
+                          "value": {
+                            "test_value_tag": "Integer",
+                            "content": {
+                              "value": "0",
+                              "original_string": "0"
+                            }
+                          },
+                          "tags": {}
+                        }
+                      ],
+                      [
+                        {
+                          "variable_name": "flag",
+                          "value": {
+                            "test_value_tag": "Flag",
+                            "content": [
+                              "NONE"
+                            ]
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "standing",
+                          "value": {
+                            "test_value_tag": "Integer",
+                            "content": {
+                              "value": "0",
+                              "original_string": "0"
+                            }
+                          },
+                          "tags": {}
+                        }
+                      ],
+                      [
+                        {
+                          "variable_name": "flag",
+                          "value": {
+                            "test_value_tag": "Flag",
+                            "content": [
+                              "NONE"
+                            ]
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "standing",
+                          "value": {
+                            "test_value_tag": "Integer",
+                            "content": {
+                              "value": "0",
+                              "original_string": "0"
+                            }
+                          },
+                          "tags": {}
+                        }
+                      ],
+                      [
+                        {
+                          "variable_name": "flag",
+                          "value": {
+                            "test_value_tag": "Flag",
+                            "content": [
+                              "NONE"
+                            ]
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "standing",
+                          "value": {
+                            "test_value_tag": "Integer",
+                            "content": {
+                              "value": "0",
+                              "original_string": "0"
+                            }
+                          },
+                          "tags": {}
+                        }
+                      ],
+                      [
+                        {
+                          "variable_name": "flag",
+                          "value": {
+                            "test_value_tag": "Flag",
+                            "content": [
+                              "NONE"
+                            ]
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "standing",
+                          "value": {
+                            "test_value_tag": "Integer",
+                            "content": {
+                              "value": "0",
+                              "original_string": "0"
+                            }
+                          },
+                          "tags": {}
+                        }
+                      ],
+                      [
+                        {
+                          "variable_name": "flag",
+                          "value": {
+                            "test_value_tag": "Flag",
+                            "content": [
+                              "NONE"
+                            ]
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "standing",
+                          "value": {
+                            "test_value_tag": "Integer",
+                            "content": {
+                              "value": "0",
+                              "original_string": "0"
+                            }
+                          },
+                          "tags": {}
+                        }
+                      ],
+                      [
+                        {
+                          "variable_name": "flag",
+                          "value": {
+                            "test_value_tag": "Flag",
+                            "content": [
+                              "NONE"
+                            ]
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "standing",
+                          "value": {
+                            "test_value_tag": "Integer",
+                            "content": {
+                              "value": "0",
+                              "original_string": "0"
+                            }
+                          },
+                          "tags": {}
+                        }
+                      ],
+                      [
+                        {
+                          "variable_name": "flag",
+                          "value": {
+                            "test_value_tag": "Flag",
+                            "content": [
+                              "NONE"
+                            ]
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "standing",
+                          "value": {
+                            "test_value_tag": "Integer",
+                            "content": {
+                              "value": "0",
+                              "original_string": "0"
+                            }
+                          },
+                          "tags": {}
+                        }
+                      ],
+                      [
+                        {
+                          "variable_name": "flag",
+                          "value": {
+                            "test_value_tag": "Flag",
+                            "content": [
+                              "NONE"
+                            ]
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "standing",
+                          "value": {
+                            "test_value_tag": "Integer",
+                            "content": {
+                              "value": "0",
+                              "original_string": "0"
+                            }
+                          },
+                          "tags": {}
+                        }
+                      ]
+                    ],
+                    "size": {
+                      "array_size_tag": "Variable",
+                      "size": "amount_of_factions"
+                    }
+                  }
+                },
+                "tags": {}
+              }
+            ],
+            "raw_bytes": [
+              1,
+              70,
+              34,
+              1,
+              64,
+              0,
+              0,
+              0,
+              2,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              2,
+              0,
+              0,
+              0,
+              0,
+              2,
+              0,
+              0,
+              0,
+              0,
+              16,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              2,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              16,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              8,
+              0,
+              0,
+              0,
+              0,
+              9,
+              0,
+              0,
+              0,
+              0,
+              14,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              6,
+              0,
+              0,
+              0,
+              0,
+              6,
+              0,
+              0,
+              0,
+              0,
+              6,
+              0,
+              0,
+              0,
+              0,
+              6,
+              0,
+              0,
+              0,
+              0,
+              17,
+              0,
+              0,
+              0,
+              0,
+              17,
+              55,
+              0,
+              0,
+              0,
+              17,
+              0,
+              0,
+              0,
+              0,
+              17,
+              0,
+              0,
+              0,
+              0,
+              4,
+              0,
+              0,
+              0,
+              0,
+              4,
+              0,
+              0,
+              0,
+              0,
+              4,
+              0,
+              0,
+              0,
+              0,
+              4,
+              0,
+              0,
+              0,
+              0,
+              4,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              4,
+              0,
+              0,
+              0,
+              0,
+              4,
+              0,
+              0,
+              0,
+              0,
+              4,
+              0,
+              0,
+              0,
+              0,
+              4,
+              0,
+              0,
+              0,
+              0,
+              4,
+              0,
+              0,
+              0,
+              0,
+              4,
+              0,
+              0,
+              0,
+              0,
+              2,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              2,
+              0,
+              0,
+              0,
+              0,
+              20,
+              0,
+              0,
+              0,
+              0,
+              16,
+              0,
+              0,
+              0,
+              0,
+              2,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              16,
+              0,
+              0,
+              0,
+              0,
+              16,
+              0,
+              0,
+              0,
+              0,
+              16,
+              0,
+              0,
+              0,
+              0,
+              6,
+              0,
+              0,
+              0,
+              0,
+              24,
+              0,
+              0,
+              0,
+              0,
+              14,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              16,
+              0,
+              0,
+              0,
+              0,
+              16,
+              0,
+              0,
+              0,
+              0,
+              2,
+              0,
+              0,
+              0,
+              0,
+              16,
+              0,
+              0,
+              0,
+              0,
+              2,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "tags": {
+              "version": {
+                "version_type_tag": "world",
+                "version_type": {
+                  "world_version_tag": "specific",
+                  "versions": [
+                    {
+                      "major": 1,
+                      "minor": 12,
+                      "patch": null,
+                      "build": null
+                    }
+                  ]
+                }
+              }
+            },
+            "file_info": {
+              "file_name": "wow_message_parser/wowm/world/faction/smsg_initialize_factions.wowm",
+              "start_position": 35,
+              "end_position": 559
+            }
+          }
+        ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/faction/smsg_initialize_factions.wowm",
           "start_position": 9,

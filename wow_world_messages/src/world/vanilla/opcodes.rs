@@ -8302,7 +8302,6 @@ impl ServerOpcodeMessage {
             Self::SMSG_INSPECT(c) => crate::Message::to_test_case_string(c),
             Self::SMSG_TRADE_STATUS(c) => crate::Message::to_test_case_string(c.as_ref()),
             Self::SMSG_TRADE_STATUS_EXTENDED(c) => crate::Message::to_test_case_string(c.as_ref()),
-            Self::SMSG_INITIALIZE_FACTIONS(c) => crate::Message::to_test_case_string(c.as_ref()),
             Self::SMSG_SET_FACTION_VISIBLE(c) => crate::Message::to_test_case_string(c),
             Self::SMSG_SUPERCEDED_SPELL(c) => crate::Message::to_test_case_string(c),
             Self::SMSG_SPELL_FAILURE(c) => crate::Message::to_test_case_string(c.as_ref()),
