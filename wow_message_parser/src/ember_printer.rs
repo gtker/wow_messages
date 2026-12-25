@@ -1,3 +1,4 @@
+use crate::case::Case;
 use crate::file_utils::{
     create_and_overwrite_if_not_same_contents, overwrite_if_not_same_contents,
 };
@@ -12,7 +13,6 @@ use crate::parser::types::ty::Type;
 use crate::parser::types::version::MajorWorldVersion;
 use crate::path_utils::{ember_directory, ember_types};
 use crate::rust_printer::DefinerType;
-use heck::ToPascalCase;
 use serde::Serialize;
 use std::collections::BTreeMap;
 

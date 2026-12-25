@@ -1,6 +1,7 @@
 mod printer;
 mod types;
 
+use crate::case::Case;
 use crate::file_utils::overwrite_if_not_same_contents;
 use crate::parser::types::array::ArrayType;
 use crate::parser::types::ty::Type;
@@ -11,7 +12,6 @@ use crate::wireshark_printer::printer::{
     print_enums, print_int_declarations, print_parser, print_register_info,
 };
 use crate::{file_utils, Objects};
-use heck::{ToShoutySnakeCase, ToSnakeCase, ToTitleCase};
 use std::fs::read_to_string;
 use std::path::{Path, PathBuf};
 

@@ -4,7 +4,7 @@ use std::fs::read_to_string;
 use std::io::{Read, Write};
 use std::path::{Path, PathBuf};
 
-use heck::ToSnakeCase;
+use crate::case::Case;
 
 use crate::parser::types::tags::ObjectTags;
 use crate::parser::types::version::LoginVersion;

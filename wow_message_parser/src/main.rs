@@ -51,6 +51,7 @@ use parser::types::tags::ObjectTags;
 use path_utils::get_world_version_file_path;
 
 mod base_printer;
+mod case;
 mod doc_printer;
 pub(crate) mod file_info;
 mod file_utils;

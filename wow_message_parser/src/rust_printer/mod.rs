@@ -1,4 +1,4 @@
-use heck::ToPascalCase;
+use crate::case::Case;
 
 pub(crate) use enums::{print_enum, print_enum_for_base};
 pub(crate) use flags::print_flag;
