@@ -1,5 +1,7 @@
 mod data;
+mod map_names;
 mod position;
+mod skill_names;
 mod types;
 mod write;
 
@@ -18,16 +20,9 @@ pub enum Expansion {
 impl Expansion {
     pub(crate) fn as_map_string(&self, map: u32) -> Option<String> {
         Some(match self {
-            Expansion::Vanilla => format!(
-                "Map::{:?}",
-                wow_world_base::vanilla::Map::try_from(map).ok()?
-            ),
-            Expansion::BurningCrusade => {
-                format!("Map::{:?}", wow_world_base::tbc::Map::try_from(map).ok()?)
-            }
-            Expansion::WrathOfTheLichKing => {
-                format!("Map::{:?}", wow_world_base::wrath::Map::try_from(map).ok()?)
-            }
+            Expansion::Vanilla => format!("Map::{}", self::map_names::vanilla(map)?),
+            Expansion::BurningCrusade => format!("Map::{}", self::map_names::tbc(map)?),
+            Expansion::WrathOfTheLichKing => format!("Map::{}", self::map_names::wrath(map)?),
         })
     }
 

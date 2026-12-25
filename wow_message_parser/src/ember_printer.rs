@@ -127,29 +127,29 @@ impl Ty {
                     })
                 }
             }
-            Equation::NotEquals { value } => {
-                branches.push(IfChainBranch {
-                    when: Conditional::Neq {
-                        field: statement.variable_name().to_string(),
-                        value: value.clone(),
-                    },
-                    fields: f.clone(),
-                })
-            },
-            Equation::BitwiseAnd { values } => {
-                branches.push(IfChainBranch {
-                    when: Conditional::HasFlag {
-                        field: statement.variable_name().to_string(),
-                        value: values[0].to_string(),
-                    },
-                    fields: f.clone(),
-                })
-            }
+            Equation::NotEquals { value } => branches.push(IfChainBranch {
+                when: Conditional::Neq {
+                    field: statement.variable_name().to_string(),
+                    value: value.clone(),
+                },
+                fields: f.clone(),
+            }),
+            Equation::BitwiseAnd { values } => branches.push(IfChainBranch {
+                when: Conditional::HasFlag {
+                    field: statement.variable_name().to_string(),
+                    value: values[0].to_string(),
+                },
+                fields: f.clone(),
+            }),
         };
 
         for elseif in statement.else_ifs() {
-            let StructField::IfChain { branches: mut elseif_branches, .. } = Self::from_if_statement(elseif) else {
-                panic!("not if")   ;
+            let StructField::IfChain {
+                branches: mut elseif_branches,
+                ..
+            } = Self::from_if_statement(elseif)
+            else {
+                panic!("not if");
             };
             branches.append(&mut elseif_branches);
         }

@@ -1,5 +1,5 @@
-
 use super::data::Data;
+use super::skill_names;
 use super::Expansion;
 use crate::base_printer::data::area_triggers::{
     AreaTrigger, TBC_AREA_TRIGGERS, VANILLA_AREA_TRIGGERS, WRATH_AREA_TRIGGERS,
@@ -90,18 +90,11 @@ pub(crate) fn write_skills(directory: &Path, data: &Data, expansion: Expansion) 
         for skill in skills {
             let comment = skill.1.clone();
             let skill = match expansion {
-                Expansion::Vanilla => format!(
-                    "{:?}",
-                    wow_world_base::vanilla::Skill::try_from(skill.0 as u16).unwrap()
-                ),
-                Expansion::BurningCrusade => format!(
-                    "{:?}",
-                    wow_world_base::wrath::Skill::try_from(skill.0 as u16).unwrap()
-                ),
-                Expansion::WrathOfTheLichKing => format!(
-                    "{:?}",
-                    wow_world_base::wrath::Skill::try_from(skill.0 as u16).unwrap()
-                ),
+                Expansion::Vanilla => skill_names::vanilla(skill.0 as u16).unwrap().to_string(),
+                Expansion::BurningCrusade => skill_names::tbc(skill.0 as u16).unwrap().to_string(),
+                Expansion::WrathOfTheLichKing => {
+                    skill_names::wrath(skill.0 as u16).unwrap().to_string()
+                }
             };
 
             s.wln(format!("Skill::{skill}, // {comment}"));

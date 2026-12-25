@@ -20,8 +20,6 @@ use crate::rust_printer::{
 use std::cmp::Ordering;
 use std::collections::{BTreeMap, BTreeSet};
 use std::mem::size_of;
-use wow_world_base::shared::{DateTime, Guid};
-use wow_world_base::vanilla::Vector3d;
 
 #[derive(Debug, Clone, Copy, Eq, PartialEq, Ord, PartialOrd)]
 pub(crate) enum ContainerType {
@@ -145,9 +143,9 @@ impl Container {
             size += (match m.ty() {
                 Type::Integer(i) => i.size() as usize,
                 Type::Bool(_) => size_of::<bool>(),
-                Type::PackedGuid | Type::Guid => size_of::<Guid>(),
+                Type::PackedGuid | Type::Guid => size_of::<u64>(),
                 Type::NamedGuid => size_of::<u64>() + size_of::<Option<String>>(),
-                Type::DateTime => size_of::<DateTime>(),
+                Type::DateTime => size_of::<u32>(),
                 Type::FloatingPoint => size_of::<f32>(),
                 Type::Enum { e, .. } | Type::Flag { e, .. } => e.ty().size() as usize,
                 Type::Gold => size_of::<u32>(),
@@ -164,7 +162,7 @@ impl Container {
 
                 Type::CString | Type::SizedCString | Type::String => size_of::<String>(),
 
-                Type::MonsterMoveSplines => size_of::<Vec<Vector3d>>(),
+                Type::MonsterMoveSplines => size_of::<Vec<[f32; 3]>>(),
                 Type::AuraMask => size_of::<[Option<u16>; 32]>(),
                 Type::EnchantMask => size_of::<[Option<u16>; 32]>(),
 
@@ -186,7 +184,7 @@ impl Container {
                                 ArrayType::Integer(i) => i.size() as usize,
                                 ArrayType::Struct(e) => e.rust_size() as usize,
                                 ArrayType::CString => size_of::<String>(),
-                                ArrayType::PackedGuid | ArrayType::Guid => size_of::<Guid>(),
+                                ArrayType::PackedGuid | ArrayType::Guid => size_of::<u64>(),
                                 ArrayType::Spell => size_of::<u32>(),
                             }
                     }

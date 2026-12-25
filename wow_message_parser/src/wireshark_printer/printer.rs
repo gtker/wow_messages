@@ -491,7 +491,9 @@ fn print_definition(
                     }
                     ArraySize::Endless => {
                         let packet_end = if array.compressed() || inside_compressed_message {
-                            s.wln("unsigned compression_end = tvb_reported_length(compressed_tvb);");
+                            s.wln(
+                                "unsigned compression_end = tvb_reported_length(compressed_tvb);",
+                            );
                             "compression_end"
                         } else {
                             "offset_packet_end"
