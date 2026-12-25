@@ -24,7 +24,7 @@ The project is split into the subdirectories:
   the `intermediate_representation.json`.
 * `examples` Example servers and clients that will work with 1.12, 2.4.3 and 3.3.5 clients.
 
-Run `cargo gen && cargo test` to "compile" all libraries and ensure that there are no issues.
+Run `cargo gen && cargo format-wowm && cargo test` to "compile" all libraries and ensure that there are no issues.
 
 Run `cargo overwrite` to overwrite the current regression test files with new output.
 
