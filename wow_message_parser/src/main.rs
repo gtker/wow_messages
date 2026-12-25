@@ -23,15 +23,14 @@
 
 use std::fmt::Write;
 use std::path::Path;
-use walkdir::WalkDir;
 
 use parser::types::objects::Objects;
 use rust_printer::print_struct;
 
 use crate::doc_printer::print_docs;
 use crate::ember_printer::write_ember_schema;
-use crate::file_utils::create_and_overwrite_if_not_same_contents;
 use crate::file_utils::mod_files::ModFiles;
+use crate::file_utils::{create_and_overwrite_if_not_same_contents, files_in_directory};
 use crate::ir_printer::write_intermediate_representation;
 use crate::parser::stats::print_message_stats;
 use crate::parser::types::objects::Object;
@@ -488,11 +487,8 @@ fn write_login_opcodes(o: &Objects) {
 pub(crate) fn parse_objects_in_directory(dir: &Path, format: bool) -> Objects {
     let mut components = ParsedObjects::empty();
 
-    for file in WalkDir::new(dir).into_iter().filter_map(|a| a.ok()) {
-        if !file.file_type().is_file() {
-            continue;
-        }
-        let c = parser::parse_file(file.path(), format);
+    for file in files_in_directory(dir) {
+        let c = parser::parse_file(&file, format);
         components.add_vecs(c);
     }
 

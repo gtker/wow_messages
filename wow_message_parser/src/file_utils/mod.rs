@@ -2,13 +2,45 @@ pub(crate) mod mod_files;
 
 use std::fs::read_to_string;
 use std::io::{Read, Write};
-use std::path::Path;
+use std::path::{Path, PathBuf};
 
 use heck::ToSnakeCase;
 
 use crate::parser::types::tags::ObjectTags;
 use crate::parser::types::version::LoginVersion;
 use crate::parser::types::version::{MajorWorldVersion, Version};
+
+/// Recursively lists all regular files in `dir` in sorted order. Symlinks are not followed.
+/// If `dir` is itself a file, only that file is returned.
+pub(crate) fn files_in_directory(dir: &Path) -> Vec<PathBuf> {
+    if dir.is_file() {
+        return vec![dir.to_path_buf()];
+    }
+
+    let mut files = Vec::new();
+    let mut directories = vec![dir.to_path_buf()];
+
+    while let Some(directory) = directories.pop() {
+        let Ok(entries) = std::fs::read_dir(&directory) else {
+            continue;
+        };
+
+        for entry in entries.filter_map(|e| e.ok()) {
+            let Ok(file_type) = entry.file_type() else {
+                continue;
+            };
+
+            if file_type.is_dir() {
+                directories.push(entry.path());
+            } else if file_type.is_file() {
+                files.push(entry.path());
+            }
+        }
+    }
+
+    files.sort();
+    files
+}
 
 pub(crate) fn major_version_to_string(v: &MajorWorldVersion) -> &'static str {
     v.module_name()

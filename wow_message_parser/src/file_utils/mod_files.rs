@@ -1,5 +1,7 @@
 use crate::file_utils;
-use crate::file_utils::{get_login_logon_version_path, get_module_name, get_shared_module_name};
+use crate::file_utils::{
+    files_in_directory, get_login_logon_version_path, get_module_name, get_shared_module_name,
+};
 use crate::parser::types::version::{LoginVersion, MajorWorldVersion};
 use crate::path_utils::{
     base_directory, get_base_filepath, get_base_shared_filepath, get_login_filepath,
@@ -10,7 +12,6 @@ use crate::rust_printer::writer::Writer;
 use std::collections::{BTreeMap, BTreeSet};
 use std::fs::remove_file;
 use std::path::{Path, PathBuf};
-use walkdir::WalkDir;
 
 pub(crate) struct ModFiles {
     already_existing_files: BTreeMap<PathBuf, bool>,
@@ -26,12 +27,8 @@ impl ModFiles {
         let mut already_existing_files = BTreeMap::new();
 
         for dir in [login_directory(), world_directory(), base_directory()] {
-            for file in WalkDir::new(dir).into_iter().filter_map(|a| a.ok()) {
-                if !file.file_type().is_file() {
-                    continue;
-                }
-
-                let filename = file.path().canonicalize().unwrap();
+            for file in files_in_directory(&dir) {
+                let filename = file.canonicalize().unwrap();
 
                 let value = if let Some(p) = filename.file_name() {
                     p.to_string_lossy() == "opcodes.rs"
