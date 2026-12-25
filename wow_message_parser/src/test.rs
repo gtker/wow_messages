@@ -36,11 +36,11 @@ fn should_panic<F: FnOnce() -> R + panic::UnwindSafe, R>(f: F, error_code: i32) 
 
 fn must_err_load(file_name: &str) -> Objects {
     let p = parser_test_directory().join("must_err").join(file_name);
-    parse_file(&p).into_objects()
+    parse_file(&p, false).into_objects()
 }
 
 fn get_all_impl_items() -> Objects {
-    parse_objects_in_directory(Path::new("tests/impl_levels.wowm"))
+    parse_objects_in_directory(Path::new("tests/impl_levels.wowm"), false)
 }
 
 fn tcheck(s: &Writer, name: &str) {

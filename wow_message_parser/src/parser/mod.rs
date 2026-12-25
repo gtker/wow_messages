@@ -24,12 +24,23 @@ use std::path::PathBuf;
 use types::container::ContainerType;
 use types::parsed::parsed_container::ParsedContainer;
 
+mod formatter;
 pub mod stats;
 pub mod types;
 pub mod utility;
 
-pub(crate) fn parse_file(filename: &Path) -> ParsedObjects {
-    let contents = read_to_string(filename).expect("unable to read file");
+/// Parses a file, and with `format` set first rewrites it with consistent formatting.
+pub(crate) fn parse_file(filename: &Path, format: bool) -> ParsedObjects {
+    let mut contents = read_to_string(filename).expect("unable to read file");
+
+    if format {
+        let formatted = formatter::format_wowm(&contents, filename);
+        if formatted != contents {
+            std::fs::write(filename, &formatted).expect("unable to write formatted file");
+            contents = formatted;
+        }
+    }
+
     parse_contents(&contents, filename)
 }
 
@@ -129,6 +140,8 @@ enum TokenTy {
     String,
     /// `/// text`
     DescriptiveComment,
+    /// `/* text */`. Only produced by [`tokenize_with_comments`].
+    BlockComment,
 }
 
 impl TokenTy {
@@ -192,6 +205,12 @@ fn is_word_char(b: u8) -> bool {
 }
 
 fn tokenize(src: &str, filename: &Path) -> Vec<Token> {
+    let mut tokens = tokenize_with_comments(src, filename);
+    tokens.retain(|t| t.ty != TokenTy::BlockComment);
+    tokens
+}
+
+fn tokenize_with_comments(src: &str, filename: &Path) -> Vec<Token> {
     let bytes = src.as_bytes();
     let mut tokens = Vec::new();
     let mut i = 0;
@@ -214,10 +233,7 @@ fn tokenize(src: &str, filename: &Path) -> Vec<Token> {
 
         let (ty, len) = match (b, next) {
             (b'/', Some(b'*')) => match src[i + 2..].find("*/") {
-                Some(e) => {
-                    i += 2 + e + 2;
-                    continue;
-                }
+                Some(e) => (TokenTy::BlockComment, e + 4),
                 None => fail(start, "unterminated comment"),
             },
             (b'/', Some(b'/')) if bytes.get(i + 2) == Some(&b'/') => {

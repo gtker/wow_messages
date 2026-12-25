@@ -117,16 +117,18 @@ const GITHUB_REPO_URL: &str = "https://github.com/gtker/wow_messages";
 
 fn main() {
     let write_flatbuffer_data = std::env::args().any(|a| a == "--write-flatbuffer-data");
+    // Rewrites every read .wowm file with consistent formatting.
+    let format = std::env::args().any(|a| a == "--format");
 
     let base = std::thread::spawn(base_printer::print_base);
 
-    load_and_print_wowm_files(write_flatbuffer_data);
+    load_and_print_wowm_files(write_flatbuffer_data, format);
 
     base.join().unwrap();
 }
 
-fn load_and_print_wowm_files(write_flatbuffer_data: bool) {
-    let o = parse_objects_in_directory(&wowm_directory());
+fn load_and_print_wowm_files(write_flatbuffer_data: bool, format: bool) {
+    let o = parse_objects_in_directory(&wowm_directory(), format);
 
     wireshark_printer::print_wireshark(&o);
 
@@ -483,14 +485,14 @@ fn write_login_opcodes(o: &Objects) {
     }
 }
 
-pub(crate) fn parse_objects_in_directory(dir: &Path) -> Objects {
+pub(crate) fn parse_objects_in_directory(dir: &Path, format: bool) -> Objects {
     let mut components = ParsedObjects::empty();
 
     for file in WalkDir::new(dir).into_iter().filter_map(|a| a.ok()) {
         if !file.file_type().is_file() {
             continue;
         }
-        let c = parser::parse_file(file.path());
+        let c = parser::parse_file(file.path(), format);
         components.add_vecs(c);
     }
 
