@@ -2,19 +2,19 @@
 
 enum RaidTargetUpdateType : u8 {
     PARTIAL = 0;
-    FULL = 1;
+    FULL    = 1;
 }
 
 enum RaidTargetIndex : u8 {
-    UNKNOWN0 = 0;
-    UNKNOWN1 = 1;
-    UNKNOWN2 = 2;
-    UNKNOWN3 = 3;
-    UNKNOWN4 = 4;
-    UNKNOWN5 = 5;
-    UNKNOWN6 = 6;
-    UNKNOWN7 = 7;
-    UNKNOWN8 = 8;
+    UNKNOWN0      = 0;
+    UNKNOWN1      = 1;
+    UNKNOWN2      = 2;
+    UNKNOWN3      = 3;
+    UNKNOWN4      = 4;
+    UNKNOWN5      = 5;
+    UNKNOWN6      = 6;
+    UNKNOWN7      = 7;
+    UNKNOWN8      = 8;
     REQUEST_ICONS = 0xFF;
 }
 
@@ -38,4 +38,3 @@ cmsg MSG_RAID_TARGET_UPDATE_Client = 0x0321 {
         Guid target;
     }
 }
-

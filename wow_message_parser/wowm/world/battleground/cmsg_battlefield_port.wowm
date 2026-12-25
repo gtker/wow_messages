@@ -1,5 +1,5 @@
 enum BattlefieldPortAction : u8 {
-    LEAVE_QUEUE = 0;
+    LEAVE_QUEUE  = 0;
     ENTER_BATTLE = 1;
 } {
     versions = "1 2 3";

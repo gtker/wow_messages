@@ -17,4 +17,3 @@ smsg MSG_GUILD_BANK_MONEY_WITHDRAWN_Server = 0x03FE {
 } {
     versions = "3.3.5";
 }
-

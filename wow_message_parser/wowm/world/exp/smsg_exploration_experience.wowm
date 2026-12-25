@@ -5,8 +5,6 @@ smsg SMSG_EXPLORATION_EXPERIENCE = 0x01F8 {
     paste_versions = "1.12 2.4.3 3.3.5";
 }
 
-
-
 test SMSG_EXPLORATION_EXPERIENCE {
     area = NORTHSHIRE_ABBEY;
     experience = 0;

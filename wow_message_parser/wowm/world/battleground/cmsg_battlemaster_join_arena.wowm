@@ -1,7 +1,7 @@
 enum JoinArenaType : u8 {
-    TWO_VS_TWO = 0;
+    TWO_VS_TWO     = 0;
     THREE_VS_THREE = 1;
-    FIVE_VS_FIVE = 2;
+    FIVE_VS_FIVE   = 2;
 } {
     versions = "2.4.3 3";
 }

@@ -21,7 +21,7 @@ struct TradeSlot {
 smsg SMSG_TRADE_STATUS_EXTENDED = 0x0121 {
     /// cmangos/vmangos/mangoszero: send trader or own trade windows state (last need for proper show spell apply to non-trade slot)
     Bool self_player;
-        /* TODO NARROW_TYPE Maybe an enum for maximum values? */
+    /* TODO NARROW_TYPE Maybe an enum for maximum values? */
     /// cmangos/vmangos/mangoszero: sets to 7
     /// cmangos/vmangos/mangoszero: trade slots count/number?, = next field in most cases
     u32 trade_slot_count1;

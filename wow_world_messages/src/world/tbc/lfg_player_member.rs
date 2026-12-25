@@ -3,7 +3,7 @@ use std::io::{Read, Write};
 use crate::Guid;
 use crate::shared::level_vanilla_tbc_wrath::Level;
 
-/// Auto generated from the original `wowm` in file [`wow_message_parser/wowm/world/lfg/msg_looking_for_group.wowm:29`](https://github.com/gtker/wow_messages/tree/main/wow_message_parser/wowm/world/lfg/msg_looking_for_group.wowm#L29):
+/// Auto generated from the original `wowm` in file [`wow_message_parser/wowm/world/lfg/msg_looking_for_group.wowm:28`](https://github.com/gtker/wow_messages/tree/main/wow_message_parser/wowm/world/lfg/msg_looking_for_group.wowm#L28):
 /// ```text
 /// struct LfgPlayerMember {
 ///     PackedGuid guid;

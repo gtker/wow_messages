@@ -49,4 +49,3 @@ smsg SMSG_MONSTER_MOVE_TRANSPORT = 0x02AE {
 } {
     versions = "3.3.5";
 }
-

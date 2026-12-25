@@ -4,4 +4,3 @@ smsg SMSG_DUEL_REQUESTED = 0x0167 {
     Guid initiator;
     Guid target;
 }
-

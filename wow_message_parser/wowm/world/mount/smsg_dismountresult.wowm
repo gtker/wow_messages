@@ -2,10 +2,9 @@
 
 enum DismountResult : u32 {
     NOT_MOUNTED = 1;
-    OK = 3;
+    OK          = 3;
 }
 
 smsg SMSG_DISMOUNTRESULT = 0x016F {
     DismountResult result;
 }
-

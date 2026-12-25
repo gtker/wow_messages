@@ -16,4 +16,3 @@ test CMSG_PET_NAME_QUERY {
 ] {
     versions = "1.12";
 }
-

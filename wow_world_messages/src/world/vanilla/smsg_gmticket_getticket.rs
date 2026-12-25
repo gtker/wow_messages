@@ -220,7 +220,7 @@ mod test {
         SMSG_GMTICKET_GETTICKET::Default
     }
 
-    // Generated from `wow_message_parser/wowm/world/gamemaster/smsg_gmticket_getticket.wowm` line 46.
+    // Generated from `wow_message_parser/wowm/world/gamemaster/smsg_gmticket_getticket.wowm` line 45.
     #[cfg(feature = "sync")]
     #[cfg_attr(feature = "sync", test)]
     fn smsg_gmticket_getticket0() {
@@ -240,7 +240,7 @@ mod test {
         assert_eq!(dest, RAW0);
     }
 
-    // Generated from `wow_message_parser/wowm/world/gamemaster/smsg_gmticket_getticket.wowm` line 46.
+    // Generated from `wow_message_parser/wowm/world/gamemaster/smsg_gmticket_getticket.wowm` line 45.
     #[cfg(feature = "tokio")]
     #[cfg_attr(feature = "tokio", tokio::test)]
     async fn tokio_smsg_gmticket_getticket0() {
@@ -260,7 +260,7 @@ mod test {
         assert_eq!(dest, RAW0);
     }
 
-    // Generated from `wow_message_parser/wowm/world/gamemaster/smsg_gmticket_getticket.wowm` line 46.
+    // Generated from `wow_message_parser/wowm/world/gamemaster/smsg_gmticket_getticket.wowm` line 45.
     #[cfg(feature = "async-std")]
     #[cfg_attr(feature = "async-std", async_std::test)]
     async fn astd_smsg_gmticket_getticket0() {

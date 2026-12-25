@@ -3,4 +3,3 @@
 cmsg CMSG_PETITION_SHOW_SIGNATURES = 0x01BE {
     Guid item;
 }
-

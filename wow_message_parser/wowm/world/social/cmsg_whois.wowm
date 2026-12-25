@@ -3,4 +3,3 @@
 cmsg CMSG_WHOIS = 0x64 {
     CString character;
 }
-

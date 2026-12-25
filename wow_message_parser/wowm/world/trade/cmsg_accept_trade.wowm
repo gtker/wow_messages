@@ -4,4 +4,3 @@ cmsg CMSG_ACCEPT_TRADE = 0x011A {
     /// Skipped in vmangos and set to 1 for bots
     u32 unknown1;
 }
-

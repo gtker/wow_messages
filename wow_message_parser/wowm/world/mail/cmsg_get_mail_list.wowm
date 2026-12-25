@@ -3,4 +3,3 @@
 cmsg CMSG_GET_MAIL_LIST = 0x023A {
     Guid mailbox;
 }
-

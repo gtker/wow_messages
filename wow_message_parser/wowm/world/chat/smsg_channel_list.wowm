@@ -1,14 +1,14 @@
 #tag_all versions "1 2 3";
 
 flag ChannelFlags : u8 {
-    NONE       = 0x00;
-    CUSTOM     = 0x01;
-    TRADE      = 0x04;
-    NOT_LFG    = 0x08;
-    GENERAL    = 0x10;
-    CITY       = 0x20;
-    LFG        = 0x40;
-    VOICE      = 0x80;
+    NONE    = 0x00;
+    CUSTOM  = 0x01;
+    TRADE   = 0x04;
+    NOT_LFG = 0x08;
+    GENERAL = 0x10;
+    CITY    = 0x20;
+    LFG     = 0x40;
+    VOICE   = 0x80;
 }
 
 flag ChannelMemberFlags : u8 {
@@ -32,4 +32,3 @@ smsg SMSG_CHANNEL_LIST = 0x009B {
     u32 amount_of_members;
     ChannelMember[amount_of_members] members;
 }
-

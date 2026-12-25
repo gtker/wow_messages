@@ -14,4 +14,3 @@ smsg SMSG_MOVE_KNOCK_BACK = 0x00EF {
     /// cmangos/mangoszero/vmangos: Z Movement speed (vertical)
     f32 vertical_speed;
 }
-

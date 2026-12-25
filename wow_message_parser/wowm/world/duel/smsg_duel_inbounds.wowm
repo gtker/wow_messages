@@ -1,4 +1,3 @@
 #tag_all versions "1 2 3";
 
 smsg SMSG_DUEL_INBOUNDS = 0x0169 {}
-

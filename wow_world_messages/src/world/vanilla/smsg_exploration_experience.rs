@@ -87,7 +87,7 @@ mod test {
 
     }
 
-    // Generated from `wow_message_parser/wowm/world/exp/smsg_exploration_experience.wowm` line 10.
+    // Generated from `wow_message_parser/wowm/world/exp/smsg_exploration_experience.wowm` line 8.
     #[cfg(feature = "sync")]
     #[cfg_attr(feature = "sync", test)]
     fn smsg_exploration_experience0() {
@@ -107,7 +107,7 @@ mod test {
         assert_eq!(dest, RAW0);
     }
 
-    // Generated from `wow_message_parser/wowm/world/exp/smsg_exploration_experience.wowm` line 10.
+    // Generated from `wow_message_parser/wowm/world/exp/smsg_exploration_experience.wowm` line 8.
     #[cfg(feature = "tokio")]
     #[cfg_attr(feature = "tokio", tokio::test)]
     async fn tokio_smsg_exploration_experience0() {
@@ -127,7 +127,7 @@ mod test {
         assert_eq!(dest, RAW0);
     }
 
-    // Generated from `wow_message_parser/wowm/world/exp/smsg_exploration_experience.wowm` line 10.
+    // Generated from `wow_message_parser/wowm/world/exp/smsg_exploration_experience.wowm` line 8.
     #[cfg(feature = "async-std")]
     #[cfg_attr(feature = "async-std", async_std::test)]
     async fn astd_smsg_exploration_experience0() {

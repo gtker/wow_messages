@@ -7,7 +7,7 @@ smsg SMSG_IGNORE_LIST = 0x6B {
 
 test SMSG_IGNORE_LIST {
     amount_of_ignored = 1;
-    ignored = [ 0xBADC0FFEDEADBEEF, ];
+    ignored = [0xBADC0FFEDEADBEEF,];
 } [
     0x00, 0x0B, /* size */
     0x6B, 0x00, /* opcode */
@@ -17,7 +17,7 @@ test SMSG_IGNORE_LIST {
 
 test SMSG_IGNORE_LIST {
     amount_of_ignored = 2;
-    ignored = [ 0xBADC0FFEDEADBEEF, 0xDEADBEEF ];
+    ignored = [0xBADC0FFEDEADBEEF, 0xDEADBEEF];
 } [
     0x00, 0x13, /* size */
     0x6B, 0x00, /* opcode */
@@ -25,4 +25,3 @@ test SMSG_IGNORE_LIST {
     0xEF, 0xBE, 0xAD, 0xDE, 0xFE, 0x0F, 0xDC, 0xBA, /* ignored 1 */
     0xEF, 0xBE, 0xAD, 0xDE, 0x00, 0x00, 0x00, 0x00, /* ignored 2 */
 ]
-

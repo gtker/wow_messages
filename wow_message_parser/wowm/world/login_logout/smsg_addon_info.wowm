@@ -1,7 +1,7 @@
 enum AddonType : u8 {
-    BANNED = 0;
+    BANNED   = 0;
     /// Shows addon in list. Probably intended for player-created addons.
-    ENABLED = 1;
+    ENABLED  = 1;
     /// Hides addon from list.
     BLIZZARD = 2;
 } {
@@ -10,29 +10,29 @@ enum AddonType : u8 {
 
 enum InfoBlock : u8 {
     UNAVAILABLE = 0;
-    AVAILABLE = 1;
+    AVAILABLE   = 1;
 } {
     versions = "1.12";
 }
 
 enum UrlInfo : u8 {
     UNAVAILABLE = 0;
-    AVAILABLE = 1;
+    AVAILABLE   = 1;
 } {
     versions = "1.12";
 }
 
 enum KeyVersion : u8 {
-    ZERO = 0;
-    ONE = 1;
-    TWO = 2;
+    ZERO  = 0;
+    ONE   = 1;
+    TWO   = 2;
     THREE = 3;
-    FOUR = 4;
-    FIVE = 5;
-    SIX = 6;
+    FOUR  = 4;
+    FIVE  = 5;
+    SIX   = 6;
     SEVEN = 7;
     EIGHT = 8;
-    NINE = 9;
+    NINE  = 9;
 } {
     versions = "1.12";
 }
@@ -61,8 +61,7 @@ smsg SMSG_ADDON_INFO = 0x2EF {
     versions = "1.12";
 }
 
-struct Addon
-{
+struct Addon {
     /* TODO NARROW_TYPE addon_type requires more research and turn into a proper enum */
     /// Other emus hardcode this to 2. More research is required
     u8 addon_type;
@@ -85,7 +84,6 @@ smsg SMSG_ADDON_INFO = 0x2EF {
 } {
     paste_versions = "2.4.3 3.3.5";
 }
-
 
 test SMSG_ADDON_INFO {
     addons = [
@@ -179,88 +177,88 @@ test SMSG_ADDON_INFO {
     0xEF, 0x02, /* opcode */
     /* addons: Addon[-] start */
     /* addons: Addon[-] 0 start */
-        0x02, /* addon_type */
-        0x01, /* info_block */
-        0x00, /* key_version */
-        0x00, 0x00, 0x00, 0x00, /* update_available_flag */
-        0x00, /* url_info */
+    0x02, /* addon_type */
+    0x01, /* info_block */
+    0x00, /* key_version */
+    0x00, 0x00, 0x00, 0x00, /* update_available_flag */
+    0x00, /* url_info */
     /* addons: Addon[-] 0 end */
     /* addons: Addon[-] 1 start */
-        0x02, /* addon_type */
-        0x01, /* info_block */
-        0x00, /* key_version */
-        0x00, 0x00, 0x00, 0x00, /* update_available_flag */
-        0x00, /* url_info */
+    0x02, /* addon_type */
+    0x01, /* info_block */
+    0x00, /* key_version */
+    0x00, 0x00, 0x00, 0x00, /* update_available_flag */
+    0x00, /* url_info */
     /* addons: Addon[-] 1 end */
     /* addons: Addon[-] 2 start */
-        0x02, /* addon_type */
-        0x01, /* info_block */
-        0x00, /* key_version */
-        0x00, 0x00, 0x00, 0x00, /* update_available_flag */
-        0x00, /* url_info */
+    0x02, /* addon_type */
+    0x01, /* info_block */
+    0x00, /* key_version */
+    0x00, 0x00, 0x00, 0x00, /* update_available_flag */
+    0x00, /* url_info */
     /* addons: Addon[-] 2 end */
     /* addons: Addon[-] 3 start */
-        0x02, /* addon_type */
-        0x01, /* info_block */
-        0x00, /* key_version */
-        0x00, 0x00, 0x00, 0x00, /* update_available_flag */
-        0x00, /* url_info */
+    0x02, /* addon_type */
+    0x01, /* info_block */
+    0x00, /* key_version */
+    0x00, 0x00, 0x00, 0x00, /* update_available_flag */
+    0x00, /* url_info */
     /* addons: Addon[-] 3 end */
     /* addons: Addon[-] 4 start */
-        0x02, /* addon_type */
-        0x01, /* info_block */
-        0x00, /* key_version */
-        0x00, 0x00, 0x00, 0x00, /* update_available_flag */
-        0x00, /* url_info */
+    0x02, /* addon_type */
+    0x01, /* info_block */
+    0x00, /* key_version */
+    0x00, 0x00, 0x00, 0x00, /* update_available_flag */
+    0x00, /* url_info */
     /* addons: Addon[-] 4 end */
     /* addons: Addon[-] 5 start */
-        0x02, /* addon_type */
-        0x01, /* info_block */
-        0x00, /* key_version */
-        0x00, 0x00, 0x00, 0x00, /* update_available_flag */
-        0x00, /* url_info */
+    0x02, /* addon_type */
+    0x01, /* info_block */
+    0x00, /* key_version */
+    0x00, 0x00, 0x00, 0x00, /* update_available_flag */
+    0x00, /* url_info */
     /* addons: Addon[-] 5 end */
     /* addons: Addon[-] 6 start */
-        0x02, /* addon_type */
-        0x01, /* info_block */
-        0x00, /* key_version */
-        0x00, 0x00, 0x00, 0x00, /* update_available_flag */
-        0x00, /* url_info */
+    0x02, /* addon_type */
+    0x01, /* info_block */
+    0x00, /* key_version */
+    0x00, 0x00, 0x00, 0x00, /* update_available_flag */
+    0x00, /* url_info */
     /* addons: Addon[-] 6 end */
     /* addons: Addon[-] 7 start */
-        0x02, /* addon_type */
-        0x01, /* info_block */
-        0x00, /* key_version */
-        0x00, 0x00, 0x00, 0x00, /* update_available_flag */
-        0x00, /* url_info */
+    0x02, /* addon_type */
+    0x01, /* info_block */
+    0x00, /* key_version */
+    0x00, 0x00, 0x00, 0x00, /* update_available_flag */
+    0x00, /* url_info */
     /* addons: Addon[-] 7 end */
     /* addons: Addon[-] 8 start */
-        0x02, /* addon_type */
-        0x01, /* info_block */
-        0x00, /* key_version */
-        0x00, 0x00, 0x00, 0x00, /* update_available_flag */
-        0x00, /* url_info */
+    0x02, /* addon_type */
+    0x01, /* info_block */
+    0x00, /* key_version */
+    0x00, 0x00, 0x00, 0x00, /* update_available_flag */
+    0x00, /* url_info */
     /* addons: Addon[-] 8 end */
     /* addons: Addon[-] 9 start */
-        0x02, /* addon_type */
-        0x01, /* info_block */
-        0x00, /* key_version */
-        0x00, 0x00, 0x00, 0x00, /* update_available_flag */
-        0x00, /* url_info */
+    0x02, /* addon_type */
+    0x01, /* info_block */
+    0x00, /* key_version */
+    0x00, 0x00, 0x00, 0x00, /* update_available_flag */
+    0x00, /* url_info */
     /* addons: Addon[-] 9 end */
     /* addons: Addon[-] 10 start */
-        0x02, /* addon_type */
-        0x01, /* info_block */
-        0x00, /* key_version */
-        0x00, 0x00, 0x00, 0x00, /* update_available_flag */
-        0x00, /* url_info */
+    0x02, /* addon_type */
+    0x01, /* info_block */
+    0x00, /* key_version */
+    0x00, 0x00, 0x00, 0x00, /* update_available_flag */
+    0x00, /* url_info */
     /* addons: Addon[-] 10 end */
     /* addons: Addon[-] 11 start */
-        0x02, /* addon_type */
-        0x01, /* info_block */
-        0x00, /* key_version */
-        0x00, 0x00, 0x00, 0x00, /* update_available_flag */
-        0x00, /* url_info */
+    0x02, /* addon_type */
+    0x01, /* info_block */
+    0x00, /* key_version */
+    0x00, 0x00, 0x00, 0x00, /* update_available_flag */
+    0x00, /* url_info */
     /* addons: Addon[-] 11 end */
     /* addons: Addon[-] end */
 ] {

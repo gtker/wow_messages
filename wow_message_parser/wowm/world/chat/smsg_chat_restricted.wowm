@@ -24,4 +24,3 @@ smsg SMSG_CHAT_RESTRICTED = 0x02FD {
 } {
     paste_versions = "2.4.3 3.3.5";
 }
-

@@ -5,7 +5,7 @@ use crate::tbc::{
     DamageInfo, HitInfo,
 };
 
-/// Auto generated from the original `wowm` in file [`wow_message_parser/wowm/world/combat/smsg_attackerstateupdate.wowm:41`](https://github.com/gtker/wow_messages/tree/main/wow_message_parser/wowm/world/combat/smsg_attackerstateupdate.wowm#L41):
+/// Auto generated from the original `wowm` in file [`wow_message_parser/wowm/world/combat/smsg_attackerstateupdate.wowm:40`](https://github.com/gtker/wow_messages/tree/main/wow_message_parser/wowm/world/combat/smsg_attackerstateupdate.wowm#L40):
 /// ```text
 /// smsg SMSG_ATTACKERSTATEUPDATE = 0x014A {
 ///     HitInfo hit_info;

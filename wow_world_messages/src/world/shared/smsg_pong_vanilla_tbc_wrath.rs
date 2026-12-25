@@ -1,6 +1,6 @@
 use std::io::{Read, Write};
 
-/// Auto generated from the original `wowm` in file [`wow_message_parser/wowm/world/ping_pong/smsg_pong.wowm:2`](https://github.com/gtker/wow_messages/tree/main/wow_message_parser/wowm/world/ping_pong/smsg_pong.wowm#L2):
+/// Auto generated from the original `wowm` in file [`wow_message_parser/wowm/world/ping_pong/smsg_pong.wowm:1`](https://github.com/gtker/wow_messages/tree/main/wow_message_parser/wowm/world/ping_pong/smsg_pong.wowm#L1):
 /// ```text
 /// smsg SMSG_PONG = 0x01DD {
 ///     u32 sequence_id;
@@ -80,7 +80,7 @@ mod test_vanilla {
 
     }
 
-    // Generated from `wow_message_parser/wowm/world/ping_pong/smsg_pong.wowm` line 8.
+    // Generated from `wow_message_parser/wowm/world/ping_pong/smsg_pong.wowm` line 7.
     #[cfg(feature = "sync")]
     #[cfg_attr(feature = "sync", test)]
     fn smsg_pong0() {
@@ -100,7 +100,7 @@ mod test_vanilla {
         assert_eq!(dest, RAW0);
     }
 
-    // Generated from `wow_message_parser/wowm/world/ping_pong/smsg_pong.wowm` line 8.
+    // Generated from `wow_message_parser/wowm/world/ping_pong/smsg_pong.wowm` line 7.
     #[cfg(feature = "tokio")]
     #[cfg_attr(feature = "tokio", tokio::test)]
     async fn tokio_smsg_pong0() {
@@ -120,7 +120,7 @@ mod test_vanilla {
         assert_eq!(dest, RAW0);
     }
 
-    // Generated from `wow_message_parser/wowm/world/ping_pong/smsg_pong.wowm` line 8.
+    // Generated from `wow_message_parser/wowm/world/ping_pong/smsg_pong.wowm` line 7.
     #[cfg(feature = "async-std")]
     #[cfg_attr(feature = "async-std", async_std::test)]
     async fn astd_smsg_pong0() {
@@ -160,7 +160,7 @@ mod test_tbc {
 
     }
 
-    // Generated from `wow_message_parser/wowm/world/ping_pong/smsg_pong.wowm` line 8.
+    // Generated from `wow_message_parser/wowm/world/ping_pong/smsg_pong.wowm` line 7.
     #[cfg(feature = "sync")]
     #[cfg_attr(feature = "sync", test)]
     fn smsg_pong0() {
@@ -180,7 +180,7 @@ mod test_tbc {
         assert_eq!(dest, RAW0);
     }
 
-    // Generated from `wow_message_parser/wowm/world/ping_pong/smsg_pong.wowm` line 8.
+    // Generated from `wow_message_parser/wowm/world/ping_pong/smsg_pong.wowm` line 7.
     #[cfg(feature = "tokio")]
     #[cfg_attr(feature = "tokio", tokio::test)]
     async fn tokio_smsg_pong0() {
@@ -200,7 +200,7 @@ mod test_tbc {
         assert_eq!(dest, RAW0);
     }
 
-    // Generated from `wow_message_parser/wowm/world/ping_pong/smsg_pong.wowm` line 8.
+    // Generated from `wow_message_parser/wowm/world/ping_pong/smsg_pong.wowm` line 7.
     #[cfg(feature = "async-std")]
     #[cfg_attr(feature = "async-std", async_std::test)]
     async fn astd_smsg_pong0() {
@@ -240,7 +240,7 @@ mod test_wrath {
 
     }
 
-    // Generated from `wow_message_parser/wowm/world/ping_pong/smsg_pong.wowm` line 8.
+    // Generated from `wow_message_parser/wowm/world/ping_pong/smsg_pong.wowm` line 7.
     #[cfg(feature = "sync")]
     #[cfg_attr(feature = "sync", test)]
     fn smsg_pong0() {
@@ -260,7 +260,7 @@ mod test_wrath {
         assert_eq!(dest, RAW0);
     }
 
-    // Generated from `wow_message_parser/wowm/world/ping_pong/smsg_pong.wowm` line 8.
+    // Generated from `wow_message_parser/wowm/world/ping_pong/smsg_pong.wowm` line 7.
     #[cfg(feature = "tokio")]
     #[cfg_attr(feature = "tokio", tokio::test)]
     async fn tokio_smsg_pong0() {
@@ -280,7 +280,7 @@ mod test_wrath {
         assert_eq!(dest, RAW0);
     }
 
-    // Generated from `wow_message_parser/wowm/world/ping_pong/smsg_pong.wowm` line 8.
+    // Generated from `wow_message_parser/wowm/world/ping_pong/smsg_pong.wowm` line 7.
     #[cfg(feature = "async-std")]
     #[cfg_attr(feature = "async-std", async_std::test)]
     async fn astd_smsg_pong0() {

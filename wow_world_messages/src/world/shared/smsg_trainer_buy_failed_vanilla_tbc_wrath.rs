@@ -4,7 +4,7 @@ use crate::Guid;
 use wow_world_base::shared::training_failure_reason_vanilla_tbc_wrath::TrainingFailureReason;
 
 /// No TBC emulators implement this.
-/// Auto generated from the original `wowm` in file [`wow_message_parser/wowm/world/spell/smsg_trainer_buy_failed.wowm:15`](https://github.com/gtker/wow_messages/tree/main/wow_message_parser/wowm/world/spell/smsg_trainer_buy_failed.wowm#L15):
+/// Auto generated from the original `wowm` in file [`wow_message_parser/wowm/world/spell/smsg_trainer_buy_failed.wowm:14`](https://github.com/gtker/wow_messages/tree/main/wow_message_parser/wowm/world/spell/smsg_trainer_buy_failed.wowm#L14):
 /// ```text
 /// smsg SMSG_TRAINER_BUY_FAILED = 0x01B4 {
 ///     Guid guid;

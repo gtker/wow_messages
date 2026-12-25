@@ -6,7 +6,7 @@ use crate::tbc::{
     GroupType, ItemQuality,
 };
 
-/// Auto generated from the original `wowm` in file [`wow_message_parser/wowm/world/social/smsg_group_list.wowm:69`](https://github.com/gtker/wow_messages/tree/main/wow_message_parser/wowm/world/social/smsg_group_list.wowm#L69):
+/// Auto generated from the original `wowm` in file [`wow_message_parser/wowm/world/social/smsg_group_list.wowm:68`](https://github.com/gtker/wow_messages/tree/main/wow_message_parser/wowm/world/social/smsg_group_list.wowm#L68):
 /// ```text
 /// smsg SMSG_GROUP_LIST = 0x007D {
 ///     GroupType group_type;

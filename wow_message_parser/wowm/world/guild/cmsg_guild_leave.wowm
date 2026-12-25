@@ -1,4 +1,3 @@
 #tag_all versions "1 2 3";
 
 cmsg CMSG_GUILD_LEAVE = 0x008D {}
-

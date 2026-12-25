@@ -1,12 +1,12 @@
 /// Used in `GMSurveyCurrentSurvey.dbc`.
 enum ClientLanguage : u8 {
-    ENGLISH = 0;
-    KOREAN = 1;
-    FRENCH = 2;
-    GERMAN = 3;
-    CHINESE = 4;
-    TAIWANESE = 5;
-    SPANISH_SPAIN = 6;
+    ENGLISH               = 0;
+    KOREAN                = 1;
+    FRENCH                = 2;
+    GERMAN                = 3;
+    CHINESE               = 4;
+    TAIWANESE             = 5;
+    SPANISH_SPAIN         = 6;
     SPANISH_LATIN_AMERICA = 7;
 } {
     versions = "1.12";

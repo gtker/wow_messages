@@ -3,11 +3,9 @@ cmsg CMSG_BATTLEFIELD_STATUS = 0x02D3 {} {
     versions = "1 2 3";
 }
 
-test CMSG_BATTLEFIELD_STATUS {
-} [
+test CMSG_BATTLEFIELD_STATUS {} [
     0x00, 0x04, /* size */
     0xD3, 0x02, 0x00, 0x00, /* opcode */
 ] {
     versions = "1.12";
 }
-

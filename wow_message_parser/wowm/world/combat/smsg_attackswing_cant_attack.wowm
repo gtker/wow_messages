@@ -1,4 +1,3 @@
 #tag_all versions "1 2 3";
 
 smsg SMSG_ATTACKSWING_CANT_ATTACK = 0x0149 {}
-

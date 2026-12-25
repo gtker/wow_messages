@@ -12,9 +12,8 @@ msg MSG_MOVE_STOP_ASCEND = 0x35A {
 }
 
 smsg MSG_MOVE_STOP_ASCEND_Server = 0x35A {
-    PackedGuid guid; 
+    PackedGuid guid;
     MovementInfo info;
 } {
     versions = "2.4.3";
 }
-

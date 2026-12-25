@@ -3,4 +3,3 @@
 cmsg CMSG_DUEL_ACCEPTED = 0x016C {
     Guid guid;
 }
-

@@ -4,4 +4,3 @@ smsg SMSG_INSTANCE_SAVE_CREATED = 0x02CB {
     /// All emulators across all versions set to 0
     u32 unknown;
 }
-

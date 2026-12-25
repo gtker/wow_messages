@@ -5,4 +5,3 @@ smsg SMSG_PAUSE_MIRROR_TIMER = 0x01DA {
     TimerType timer;
     Bool is_frozen;
 }
-

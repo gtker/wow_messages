@@ -6,7 +6,7 @@ use crate::vanilla::{
     Mail, MailType,
 };
 
-/// Auto generated from the original `wowm` in file [`wow_message_parser/wowm/world/mail/smsg_mail_list_result.wowm:110`](https://github.com/gtker/wow_messages/tree/main/wow_message_parser/wowm/world/mail/smsg_mail_list_result.wowm#L110):
+/// Auto generated from the original `wowm` in file [`wow_message_parser/wowm/world/mail/smsg_mail_list_result.wowm:103`](https://github.com/gtker/wow_messages/tree/main/wow_message_parser/wowm/world/mail/smsg_mail_list_result.wowm#L103):
 /// ```text
 /// smsg SMSG_MAIL_LIST_RESULT = 0x023B {
 ///     u8 amount_of_mails;

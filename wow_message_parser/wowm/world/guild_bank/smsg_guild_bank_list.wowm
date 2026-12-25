@@ -1,13 +1,13 @@
 enum GuildBankContentResult : u8 {
     NOT_PRESENT = 0;
-    PRESENT = 1;
+    PRESENT     = 1;
 } {
     versions = "3.3.5";
 }
 
 enum GuildBankTabResult : u8 {
     NOT_PRESENT = 0;
-    PRESENT = 1;
+    PRESENT     = 1;
 } {
     versions = "2.4.3 3";
 }
@@ -16,14 +16,14 @@ struct GuildBankTab {
     CString tab_name;
     CString tab_icon;
 } {
-     versions = "2.4.3 3";
+    versions = "2.4.3 3";
 }
 
 struct GuildBankSocket {
     u8 socket_index;
     u32 gem;
 } {
-     versions = "2.4.3 3";
+    versions = "2.4.3 3";
 }
 
 struct GuildBankSlot {
@@ -36,7 +36,7 @@ struct GuildBankSlot {
     u8 amount_of_sockets;
     GuildBankSocket[amount_of_sockets] sockets;
 } {
-     versions = "2.4.3";
+    versions = "2.4.3";
 }
 
 smsg SMSG_GUILD_BANK_LIST = 0x03E7 {
@@ -66,7 +66,7 @@ struct GuildBankSlot {
     u8 amount_of_sockets;
     GuildBankSocket[amount_of_sockets] sockets;
 } {
-     versions = "3.3.5";
+    versions = "3.3.5";
 }
 
 smsg SMSG_GUILD_BANK_LIST = 0x03E8 {
@@ -86,4 +86,3 @@ smsg SMSG_GUILD_BANK_LIST = 0x03E8 {
 } {
     versions = "3.3.5";
 }
-

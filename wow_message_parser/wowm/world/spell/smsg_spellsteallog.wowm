@@ -1,5 +1,5 @@
 enum SpellStealAction : u8 {
-    STEAL = 0;
+    STEAL   = 0;
     CLEANSE = 1;
 } {
     versions = "2.4.3 3";

@@ -4,4 +4,3 @@ smsg MSG_LOOKING_FOR_GROUP_Server = 0x01FF {
     /// vmangos sets to 0. cmangos/mangoszero don't implement
     u32 unknown1;
 }
-

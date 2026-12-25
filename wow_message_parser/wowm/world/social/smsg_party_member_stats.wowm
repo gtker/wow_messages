@@ -2,7 +2,7 @@ smsg SMSG_PARTY_MEMBER_STATS = 0x007E {
     PackedGuid guid;
     GroupUpdateFlags mask;
     if (mask & STATUS) {
-        GroupMemberOnlineStatus status;       
+        GroupMemberOnlineStatus status;
     }
     if (mask & CUR_HP) {
         u16 current_health;
@@ -11,7 +11,7 @@ smsg SMSG_PARTY_MEMBER_STATS = 0x007E {
         u16 max_health;
     }
     if (mask & POWER_TYPE) {
-        Power power; 
+        Power power;
     }
     if (mask & CUR_POWER) {
         u16 current_power;
@@ -73,7 +73,7 @@ smsg SMSG_PARTY_MEMBER_STATS = 0x007E {
     PackedGuid guid;
     GroupUpdateFlags mask;
     if (mask & STATUS) {
-        GroupMemberOnlineStatus status;       
+        GroupMemberOnlineStatus status;
     }
     if (mask & CUR_HP) {
         u16 current_health;
@@ -82,7 +82,7 @@ smsg SMSG_PARTY_MEMBER_STATS = 0x007E {
         u16 max_health;
     }
     if (mask & POWER_TYPE) {
-        Power power; 
+        Power power;
     }
     if (mask & CUR_POWER) {
         u16 current_power;
@@ -149,7 +149,7 @@ smsg SMSG_PARTY_MEMBER_STATS = 0x007E {
     PackedGuid guid;
     GroupUpdateFlags mask;
     if (mask & STATUS) {
-        GroupMemberOnlineStatus status;       
+        GroupMemberOnlineStatus status;
     }
     if (mask & CUR_HP) {
         u32 current_health;
@@ -158,7 +158,7 @@ smsg SMSG_PARTY_MEMBER_STATS = 0x007E {
         u32 max_health;
     }
     if (mask & POWER_TYPE) {
-        Power power; 
+        Power power;
     }
     if (mask & CUR_POWER) {
         u16 current_power;
@@ -223,4 +223,3 @@ struct Aura {
     versions = "3.3.5";
     rust_base_type = "true";
 }
-

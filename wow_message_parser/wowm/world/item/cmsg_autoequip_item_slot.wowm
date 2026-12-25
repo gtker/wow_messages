@@ -16,4 +16,3 @@ test CMSG_AUTOEQUIP_ITEM {
 ] {
     versions = "1.12";
 }
-

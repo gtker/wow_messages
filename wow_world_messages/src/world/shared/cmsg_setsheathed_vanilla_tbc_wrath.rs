@@ -3,7 +3,7 @@ use std::io::{Read, Write};
 use wow_world_base::shared::sheath_state_vanilla_tbc_wrath::SheathState;
 
 /// Says which weapon the client pulls out.
-/// Auto generated from the original `wowm` in file [`wow_message_parser/wowm/world/client_set/cmsg_setsheathed.wowm:12`](https://github.com/gtker/wow_messages/tree/main/wow_message_parser/wowm/world/client_set/cmsg_setsheathed.wowm#L12):
+/// Auto generated from the original `wowm` in file [`wow_message_parser/wowm/world/client_set/cmsg_setsheathed.wowm:11`](https://github.com/gtker/wow_messages/tree/main/wow_message_parser/wowm/world/client_set/cmsg_setsheathed.wowm#L11):
 /// ```text
 /// cmsg CMSG_SETSHEATHED = 0x01E0 {
 ///     (u32)SheathState sheathed;
@@ -84,7 +84,7 @@ mod test_vanilla {
 
     }
 
-    // Generated from `wow_message_parser/wowm/world/client_set/cmsg_setsheathed.wowm` line 19.
+    // Generated from `wow_message_parser/wowm/world/client_set/cmsg_setsheathed.wowm` line 18.
     #[cfg(feature = "sync")]
     #[cfg_attr(feature = "sync", test)]
     fn cmsg_setsheathed0() {
@@ -104,7 +104,7 @@ mod test_vanilla {
         assert_eq!(dest, RAW0);
     }
 
-    // Generated from `wow_message_parser/wowm/world/client_set/cmsg_setsheathed.wowm` line 19.
+    // Generated from `wow_message_parser/wowm/world/client_set/cmsg_setsheathed.wowm` line 18.
     #[cfg(feature = "tokio")]
     #[cfg_attr(feature = "tokio", tokio::test)]
     async fn tokio_cmsg_setsheathed0() {
@@ -124,7 +124,7 @@ mod test_vanilla {
         assert_eq!(dest, RAW0);
     }
 
-    // Generated from `wow_message_parser/wowm/world/client_set/cmsg_setsheathed.wowm` line 19.
+    // Generated from `wow_message_parser/wowm/world/client_set/cmsg_setsheathed.wowm` line 18.
     #[cfg(feature = "async-std")]
     #[cfg_attr(feature = "async-std", async_std::test)]
     async fn astd_cmsg_setsheathed0() {
@@ -165,7 +165,7 @@ mod test_tbc {
 
     }
 
-    // Generated from `wow_message_parser/wowm/world/client_set/cmsg_setsheathed.wowm` line 19.
+    // Generated from `wow_message_parser/wowm/world/client_set/cmsg_setsheathed.wowm` line 18.
     #[cfg(feature = "sync")]
     #[cfg_attr(feature = "sync", test)]
     fn cmsg_setsheathed0() {
@@ -185,7 +185,7 @@ mod test_tbc {
         assert_eq!(dest, RAW0);
     }
 
-    // Generated from `wow_message_parser/wowm/world/client_set/cmsg_setsheathed.wowm` line 19.
+    // Generated from `wow_message_parser/wowm/world/client_set/cmsg_setsheathed.wowm` line 18.
     #[cfg(feature = "tokio")]
     #[cfg_attr(feature = "tokio", tokio::test)]
     async fn tokio_cmsg_setsheathed0() {
@@ -205,7 +205,7 @@ mod test_tbc {
         assert_eq!(dest, RAW0);
     }
 
-    // Generated from `wow_message_parser/wowm/world/client_set/cmsg_setsheathed.wowm` line 19.
+    // Generated from `wow_message_parser/wowm/world/client_set/cmsg_setsheathed.wowm` line 18.
     #[cfg(feature = "async-std")]
     #[cfg_attr(feature = "async-std", async_std::test)]
     async fn astd_cmsg_setsheathed0() {
@@ -246,7 +246,7 @@ mod test_wrath {
 
     }
 
-    // Generated from `wow_message_parser/wowm/world/client_set/cmsg_setsheathed.wowm` line 19.
+    // Generated from `wow_message_parser/wowm/world/client_set/cmsg_setsheathed.wowm` line 18.
     #[cfg(feature = "sync")]
     #[cfg_attr(feature = "sync", test)]
     fn cmsg_setsheathed0() {
@@ -266,7 +266,7 @@ mod test_wrath {
         assert_eq!(dest, RAW0);
     }
 
-    // Generated from `wow_message_parser/wowm/world/client_set/cmsg_setsheathed.wowm` line 19.
+    // Generated from `wow_message_parser/wowm/world/client_set/cmsg_setsheathed.wowm` line 18.
     #[cfg(feature = "tokio")]
     #[cfg_attr(feature = "tokio", tokio::test)]
     async fn tokio_cmsg_setsheathed0() {
@@ -286,7 +286,7 @@ mod test_wrath {
         assert_eq!(dest, RAW0);
     }
 
-    // Generated from `wow_message_parser/wowm/world/client_set/cmsg_setsheathed.wowm` line 19.
+    // Generated from `wow_message_parser/wowm/world/client_set/cmsg_setsheathed.wowm` line 18.
     #[cfg(feature = "async-std")]
     #[cfg_attr(feature = "async-std", async_std::test)]
     async fn astd_cmsg_setsheathed0() {

@@ -6,4 +6,3 @@ cmsg CMSG_AUCTION_LIST_BIDDER_ITEMS = 0x0264 {
     u32 amount_of_outbid_items;
     u32[amount_of_outbid_items] outbid_item_ids;
 }
-

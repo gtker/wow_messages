@@ -30,7 +30,7 @@ test CMD_AUTH_RECONNECT_CHALLENGE_Client {
         build = 5875;
     };
     platform = X86;
-    os =  WINDOWS;
+    os = WINDOWS;
     locale = EN_GB;
     utc_timezone_offset = 60;
     client_ip_address = 0x7F000001;
@@ -61,7 +61,7 @@ test CMD_AUTH_RECONNECT_CHALLENGE_Client {
         build = 5875;
     };
     platform = X86;
-    os =  WINDOWS;
+    os = WINDOWS;
     locale = EN_GB;
     utc_timezone_offset = 60;
     client_ip_address = 0x7F000001;

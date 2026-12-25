@@ -12,4 +12,3 @@ smsg SMSG_PETITION_SHOW_SIGNATURES = 0x01BF {
     u8 amount_of_signatures;
     PetitionSignature[amount_of_signatures] signatures;
 }
-

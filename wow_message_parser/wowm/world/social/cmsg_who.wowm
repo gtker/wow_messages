@@ -16,4 +16,3 @@ cmsg CMSG_WHO = 0x62 {
     }
     CString[amount_of_strings] search_strings;
 }
-

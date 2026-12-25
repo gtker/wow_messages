@@ -18,14 +18,14 @@ msg MSG_MOVE_START_PITCH_UP = 0x00BF {
 }
 
 smsg MSG_MOVE_START_PITCH_UP_Server = 0x00BF {
-    PackedGuid guid; 
+    PackedGuid guid;
     MovementInfo info;
 } {
     versions = "1.12";
 }
 
 smsg MSG_MOVE_START_PITCH_UP_Server = 0x00BF {
-    PackedGuid guid; 
+    PackedGuid guid;
     MovementInfo info;
 } {
     versions = "2.4.3";

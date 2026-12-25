@@ -1,4 +1,4 @@
-cmsg CMSG_GROUP_ACCEPT = 0x72 { } {
+cmsg CMSG_GROUP_ACCEPT = 0x72 {} {
     versions = "1 2";
 }
 

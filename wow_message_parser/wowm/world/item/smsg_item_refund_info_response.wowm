@@ -2,7 +2,7 @@ struct ItemRefundExtra {
     Item item;
     u32 amount;
 } {
-     versions = "3.3.5";
+    versions = "3.3.5";
 }
 
 smsg SMSG_ITEM_REFUND_INFO_RESPONSE = 0x04B2 {

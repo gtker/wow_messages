@@ -10,14 +10,14 @@ struct InspectTalentSpec {
     u8 amount_of_talents;
     InspectTalent[amount_of_talents] talents;
 } {
-     versions = "3.3.5";
+    versions = "3.3.5";
 }
 
 struct InspectTalent {
     Talent talent;
     u8 max_rank;
 } {
-     versions = "3.3.5";
+    versions = "3.3.5";
 }
 
 struct InspectTalentGear {
@@ -27,7 +27,7 @@ struct InspectTalentGear {
     PackedGuid creator;
     u32 unknown2;
 } {
-     versions = "3.3.5";
+    versions = "3.3.5";
 }
 
 smsg SMSG_INSPECT_TALENT = 0x03F4 {

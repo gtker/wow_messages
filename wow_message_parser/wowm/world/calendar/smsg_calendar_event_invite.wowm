@@ -1,8 +1,8 @@
 enum CalendarStatusTime : u8 {
     NOT_PRESENT = 0;
-    PRESENT = 1;
+    PRESENT     = 1;
 } {
-     versions = "3.3.5";
+    versions = "3.3.5";
 }
 
 smsg SMSG_CALENDAR_EVENT_INVITE = 0x043A {

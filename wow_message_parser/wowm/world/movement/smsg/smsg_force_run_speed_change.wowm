@@ -41,4 +41,3 @@ smsg SMSG_FORCE_RUN_SPEED_CHANGE = 0x00E2 {
 } {
     versions = "2.4.3 3";
 }
-

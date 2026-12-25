@@ -16,4 +16,3 @@ test SMSG_ATTACKSTART {
 ] {
     versions = "1.12";
 }
-

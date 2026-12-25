@@ -8,4 +8,3 @@ smsg SMSG_LOOT_ALL_PASSED = 0x029E {
     /// vmangos/mangoszero: Always set to 0.
     u32 item_random_suffix_id;
 }
-

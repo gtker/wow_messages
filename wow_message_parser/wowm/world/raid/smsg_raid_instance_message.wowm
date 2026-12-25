@@ -1,12 +1,12 @@
 enum RaidInstanceMessage : u32 {
     /// WARNING! %s is scheduled to reset in %d hour(s).
-    WARNING_HOURS     = 1;
+    WARNING_HOURS    = 1;
     /// WARNING! %s is scheduled to reset in %d minute(s)!
-    WARNING_MIN       = 2;
+    WARNING_MIN      = 2;
     /// WARNING! %s is scheduled to reset in %d minute(s). Please exit the zone or you will be returned to your bind location!
-    WARNING_MIN_SOON  = 3;
+    WARNING_MIN_SOON = 3;
     /// Welcome to %s. This raid instance is scheduled to reset in %s.
-    WELCOME           = 4;
+    WELCOME          = 4;
 } {
     versions = "1 2";
 }
@@ -22,14 +22,14 @@ smsg SMSG_RAID_INSTANCE_MESSAGE = 0x02FA {
 
 enum RaidInstanceMessage : u32 {
     /// WARNING! %s is scheduled to reset in %d hour(s).
-    WARNING_HOURS     = 1;
+    WARNING_HOURS    = 1;
     /// WARNING! %s is scheduled to reset in %d minute(s)!
-    WARNING_MIN       = 2;
+    WARNING_MIN      = 2;
     /// WARNING! %s is scheduled to reset in %d minute(s). Please exit the zone or you will be returned to your bind location!
-    WARNING_MIN_SOON  = 3;
+    WARNING_MIN_SOON = 3;
     /// Welcome to %s. This raid instance is scheduled to reset in %s.
-    WELCOME           = 4;
-    EXPIRED = 5;
+    WELCOME          = 4;
+    EXPIRED          = 5;
 } {
     versions = "3.3.5";
 }

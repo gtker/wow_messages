@@ -5,4 +5,3 @@ cmsg CMSG_AUCTION_PLACE_BID = 0x025A {
     u32 auction_id;
     Gold price;
 }
-

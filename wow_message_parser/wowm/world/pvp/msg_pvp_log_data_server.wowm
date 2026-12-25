@@ -2,13 +2,13 @@
 
 enum BattlegroundEndStatus : u8 {
     NOT_ENDED = 0;
-    ENDED = 1;
+    ENDED     = 1;
 }
 
 enum BattlegroundWinner : u8 {
-    HORDE = 0;
+    HORDE    = 0;
     ALLIANCE = 1;
-    NONE = 2;
+    NONE     = 2;
 }
 
 struct BattlegroundPlayer {
@@ -36,4 +36,3 @@ smsg MSG_PVP_LOG_DATA_Server = 0x02E0 {
     }
     BattlegroundPlayer[amount_of_players] players;
 }
-

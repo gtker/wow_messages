@@ -1,12 +1,12 @@
 enum BankSwapSource : u8 {
     INVENTORY = 0;
-    BANK = 1;
+    BANK      = 1;
 } {
     versions = "2.4.3 3";
 }
 
 enum BankSwapStoreMode : u8 {
-    MANUAL = 0;
+    MANUAL    = 0;
     AUTOMATIC = 1;
 } {
     versions = "2.4.3 3";

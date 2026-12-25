@@ -4,10 +4,9 @@
 /// Normally the client will send [CMSG_LOGOUT_REQUEST] and the server will reply with an [SMSG_LOGOUT_RESPONSE] before this message, but sending it unprompted will also immediately send the client to the character screen.
 /// The client always seems to send 2 [CMSG_CANCEL_TRADE] immediately after receiving this mesage, but before sending [CMSG_CHAR_ENUM].
 /// Even if 'Exit Game' is selected the client will still send a [CMSG_CHAR_ENUM] immediately before closing the connection, despite it not needing to see the character list.
-smsg SMSG_LOGOUT_COMPLETE = 0x4D { }
+smsg SMSG_LOGOUT_COMPLETE = 0x4D {}
 
-test SMSG_LOGOUT_COMPLETE { } [
-     0x00, 0x02, /* size */
-     0x4D, 0x00, /* opcode */
+test SMSG_LOGOUT_COMPLETE {} [
+    0x00, 0x02, /* size */
+    0x4D, 0x00, /* opcode */
 ]
-

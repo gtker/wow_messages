@@ -5,7 +5,7 @@ use crate::logon::version_2::{
     RealmCategory, RealmFlag, RealmType,
 };
 
-/// Auto generated from the original `wowm` in file [`wow_message_parser/wowm/login/cmd_realm/server.wowm:67`](https://github.com/gtker/wow_messages/tree/main/wow_message_parser/wowm/login/cmd_realm/server.wowm#L67):
+/// Auto generated from the original `wowm` in file [`wow_message_parser/wowm/login/cmd_realm/server.wowm:66`](https://github.com/gtker/wow_messages/tree/main/wow_message_parser/wowm/login/cmd_realm/server.wowm#L66):
 /// ```text
 /// struct Realm {
 ///     RealmType realm_type;

@@ -1,21 +1,21 @@
 #tag_all versions "2.4.3";
 
 enum ObjectType : u8 {
-    OBJECT = 0;
-    ITEM = 1;
-    CONTAINER = 2;
-    UNIT = 3;
-    PLAYER = 4;
-    GAME_OBJECT = 5;
+    OBJECT         = 0;
+    ITEM           = 1;
+    CONTAINER      = 2;
+    UNIT           = 3;
+    PLAYER         = 4;
+    GAME_OBJECT    = 5;
     DYNAMIC_OBJECT = 6;
-    CORPSE = 7;
+    CORPSE         = 7;
 }
 
 struct MovementBlock {
     UpdateFlag update_flag;
     if (update_flag & LIVING) {
         /* All variables until newline are actually just a MovementInfo,
-           but the if statement later requires access to flags. */
+            but the if statement later requires access to flags. */
         MovementFlags flags;
         u8 extra_flags;
         u32 timestamp;
@@ -52,11 +52,9 @@ struct MovementBlock {
             SplineFlag spline_flags;
             if (spline_flags & FINAL_ANGLE) {
                 f32 angle;
-            }
-            else if (spline_flags & FINAL_TARGET) {
+            } else if (spline_flags & FINAL_TARGET) {
                 Guid target;
-            }
-            else if (spline_flags & FINAL_POINT) {
+            } else if (spline_flags & FINAL_POINT) {
                 Vector3d spline_final_point;
             }
             u32 time_passed;
@@ -66,8 +64,7 @@ struct MovementBlock {
             Vector3d[amount_of_nodes] nodes;
             Vector3d final_node;
         }
-    }
-    else if (update_flag & HAS_POSITION) {
+    } else if (update_flag & HAS_POSITION) {
         Vector4d position;
     }
     if (update_flag & HIGH_GUID) {
@@ -90,21 +87,18 @@ struct MovementBlock {
 struct Object {
     UpdateType update_type;
     if (update_type == VALUES) {
-        PackedGuid guid1;   
+        PackedGuid guid1;
         UpdateMask mask1;
-    }
-    else if (update_type == MOVEMENT) {
+    } else if (update_type == MOVEMENT) {
         PackedGuid guid2;
         MovementBlock movement1;
-    }
-    else if (update_type == CREATE_OBJECT || update_type == CREATE_OBJECT2) {
+    } else if (update_type == CREATE_OBJECT || update_type == CREATE_OBJECT2) {
         PackedGuid guid3;
         ObjectType object_type;
         MovementBlock movement2;
         UpdateMask mask2;
-    }
-    else if (update_type == OUT_OF_RANGE_OBJECTS
-          || update_type == NEAR_OBJECTS) {      /* Complete */
+    } else if (update_type == OUT_OF_RANGE_OBJECTS
+        || update_type == NEAR_OBJECTS) { /* Complete */
         u32 count;
         PackedGuid[count] guids;
     }
@@ -115,4 +109,3 @@ smsg SMSG_UPDATE_OBJECT = 0x0A9 {
     u8 has_transport;
     Object[amount_of_objects] objects;
 }
-

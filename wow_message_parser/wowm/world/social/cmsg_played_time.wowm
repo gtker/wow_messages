@@ -1,5 +1,4 @@
-cmsg CMSG_PLAYED_TIME = 0x01CC {
-} {
+cmsg CMSG_PLAYED_TIME = 0x01CC {} {
     versions = "1.12 2";
 }
 
@@ -9,4 +8,3 @@ cmsg CMSG_PLAYED_TIME = 0x01CC {
 } {
     versions = "3";
 }
-

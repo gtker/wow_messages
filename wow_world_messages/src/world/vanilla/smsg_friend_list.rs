@@ -2,7 +2,7 @@ use std::io::{Read, Write};
 
 use crate::vanilla::Friend;
 
-/// Auto generated from the original `wowm` in file [`wow_message_parser/wowm/world/social/smsg_friend_list.wowm:24`](https://github.com/gtker/wow_messages/tree/main/wow_message_parser/wowm/world/social/smsg_friend_list.wowm#L24):
+/// Auto generated from the original `wowm` in file [`wow_message_parser/wowm/world/social/smsg_friend_list.wowm:23`](https://github.com/gtker/wow_messages/tree/main/wow_message_parser/wowm/world/social/smsg_friend_list.wowm#L23):
 /// ```text
 /// smsg SMSG_FRIEND_LIST = 0x0067 {
 ///     u8 amount_of_friends;
@@ -99,7 +99,7 @@ mod test {
 
     }
 
-    // Generated from `wow_message_parser/wowm/world/social/smsg_friend_list.wowm` line 31.
+    // Generated from `wow_message_parser/wowm/world/social/smsg_friend_list.wowm` line 30.
     #[cfg(feature = "sync")]
     #[cfg_attr(feature = "sync", test)]
     fn smsg_friend_list0() {
@@ -119,7 +119,7 @@ mod test {
         assert_eq!(dest, RAW0);
     }
 
-    // Generated from `wow_message_parser/wowm/world/social/smsg_friend_list.wowm` line 31.
+    // Generated from `wow_message_parser/wowm/world/social/smsg_friend_list.wowm` line 30.
     #[cfg(feature = "tokio")]
     #[cfg_attr(feature = "tokio", tokio::test)]
     async fn tokio_smsg_friend_list0() {
@@ -139,7 +139,7 @@ mod test {
         assert_eq!(dest, RAW0);
     }
 
-    // Generated from `wow_message_parser/wowm/world/social/smsg_friend_list.wowm` line 31.
+    // Generated from `wow_message_parser/wowm/world/social/smsg_friend_list.wowm` line 30.
     #[cfg(feature = "async-std")]
     #[cfg_attr(feature = "async-std", async_std::test)]
     async fn astd_smsg_friend_list0() {

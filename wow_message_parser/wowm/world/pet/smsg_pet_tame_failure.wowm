@@ -1,19 +1,19 @@
 enum PetTameFailureReason : u8 {
-    INVALID_CREATURE = 1;
-    TOO_MANY = 2;
+    INVALID_CREATURE       = 1;
+    TOO_MANY               = 2;
     CREATURE_ALREADY_OWNED = 3;
-    NOT_TAMEABLE = 4;
-    ANOTHER_SUMMON_ACTIVE = 5;
-    UNITS_CANT_TAME = 6;
+    NOT_TAMEABLE           = 4;
+    ANOTHER_SUMMON_ACTIVE  = 5;
+    UNITS_CANT_TAME        = 6;
     /// not used in taming
-    NO_PET_AVAILABLE = 7;
-    INTERNAL_ERROR = 8;
-    TOO_HIGH_LEVEL = 9;
+    NO_PET_AVAILABLE       = 7;
+    INTERNAL_ERROR         = 8;
+    TOO_HIGH_LEVEL         = 9;
     /// not used in taming
-    DEAD = 10;
+    DEAD                   = 10;
     /// not used in taming
-    NOT_DEAD = 11;
-    UNKNOWN_ERROR = 12;
+    NOT_DEAD               = 11;
+    UNKNOWN_ERROR          = 12;
 } {
     versions = "1 2";
 }
@@ -25,22 +25,22 @@ smsg SMSG_PET_TAME_FAILURE = 0x0173 {
 }
 
 enum PetTameFailureReason : u8 {
-    INVALID_CREATURE = 1;
-    TOO_MANY = 2;
+    INVALID_CREATURE       = 1;
+    TOO_MANY               = 2;
     CREATURE_ALREADY_OWNED = 3;
-    NOT_TAMEABLE = 4;
-    ANOTHER_SUMMON_ACTIVE = 5;
-    UNITS_CANT_TAME = 6;
+    NOT_TAMEABLE           = 4;
+    ANOTHER_SUMMON_ACTIVE  = 5;
+    UNITS_CANT_TAME        = 6;
     /// not used in taming
-    NO_PET_AVAILABLE = 7;
-    INTERNA_LERROR = 8;
-    TOO_HIGH_LEVEL = 9;
+    NO_PET_AVAILABLE       = 7;
+    INTERNA_LERROR         = 8;
+    TOO_HIGH_LEVEL         = 9;
     /// not used in taming
-    DEAD = 10;
+    DEAD                   = 10;
     /// not used in taming
-    NOT_DEAD = 11;
-    CANT_CONTROL_EXOTIC = 12;
-    UNKNOWN_ERROR = 13;
+    NOT_DEAD               = 11;
+    CANT_CONTROL_EXOTIC    = 12;
+    UNKNOWN_ERROR          = 13;
 } {
     versions = "3.3.5";
 }

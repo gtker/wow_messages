@@ -3,7 +3,7 @@ use std::io::{Read, Write};
 use crate::Guid;
 use crate::wrath::GroupListMemberStatus;
 
-/// Auto generated from the original `wowm` in file [`wow_message_parser/wowm/world/social/smsg_group_list.wowm:90`](https://github.com/gtker/wow_messages/tree/main/wow_message_parser/wowm/world/social/smsg_group_list.wowm#L90):
+/// Auto generated from the original `wowm` in file [`wow_message_parser/wowm/world/social/smsg_group_list.wowm:89`](https://github.com/gtker/wow_messages/tree/main/wow_message_parser/wowm/world/social/smsg_group_list.wowm#L89):
 /// ```text
 /// struct GroupListMember {
 ///     CString name;

@@ -1,8 +1,8 @@
 /// Used in `SheatheSoundLookups.dbc`.
 enum ItemEnvTypes : u8 {
-    SHIELD = 0;
+    SHIELD       = 0;
     METAL_WEAPON = 1;
-    WOOD_WEAPON = 2;
+    WOOD_WEAPON  = 2;
 } {
     versions = "1.12";
     non_network_type = "true";

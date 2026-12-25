@@ -5,7 +5,7 @@ use crate::tbc::{
     SpellCastTargetFlags, Vector3d,
 };
 
-/// Auto generated from the original `wowm` in file [`wow_message_parser/wowm/world/common.wowm:159`](https://github.com/gtker/wow_messages/tree/main/wow_message_parser/wowm/world/common.wowm#L159):
+/// Auto generated from the original `wowm` in file [`wow_message_parser/wowm/world/common.wowm:157`](https://github.com/gtker/wow_messages/tree/main/wow_message_parser/wowm/world/common.wowm#L157):
 /// ```text
 /// struct SpellCastTargets {
 ///     SpellCastTargetFlags target_flags;

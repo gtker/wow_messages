@@ -1,15 +1,15 @@
 enum Bonding : u8 {
-    NO_BIND = 0;
-    PICK_UP = 1 {
+    NO_BIND     = 0;
+    PICK_UP     = 1 {
         display = "Binds when picked up";
     }
-    EQUIP = 2 {
+    EQUIP       = 2 {
         display = "Binds when equipped";
     }
-    USE = 3 {
+    USE         = 3 {
         display = "Binds on use";
     }
-    QUEST_ITEM = 4 {
+    QUEST_ITEM  = 4 {
         display = "Quest Item";
     }
     /// Not used in game according to all emulators.

@@ -1,13 +1,13 @@
 enum SecurityFlag : u8 {
     NONE = 0x0;
-    PIN = 0x1;
+    PIN  = 0x1;
 } {
     login_versions = "3";
 }
 
 flag SecurityFlag : u8 {
-    NONE = 0x00;
-    PIN = 0x01;
+    NONE        = 0x00;
+    PIN         = 0x01;
     /// Matrix Card 2FA which requires a matrix card.
     /// `https://forum.xentax.com/viewtopic.php?f=13&p=186022`
     MATRIX_CARD = 0x02;
@@ -16,55 +16,55 @@ flag SecurityFlag : u8 {
 }
 
 flag SecurityFlag : u8 {
-    NONE = 0x00;
-    PIN = 0x01;
+    NONE          = 0x00;
+    PIN           = 0x01;
     /// Matrix Card 2FA which requires a matrix card.
     /// `https://forum.xentax.com/viewtopic.php?f=13&p=186022`
-    MATRIX_CARD = 0x02;
+    MATRIX_CARD   = 0x02;
     AUTHENTICATOR = 0x04;
 } {
     login_versions = "8";
 }
 
 enum LoginResult : u8 {
-    SUCCESS = 0x00;
-    FAIL_UNKNOWN0 = 0x01;
-    FAIL_UNKNOWN1 = 0x02;
-    FAIL_BANNED = 0x03;
-    FAIL_UNKNOWN_ACCOUNT = 0x04;
+    SUCCESS                 = 0x00;
+    FAIL_UNKNOWN0           = 0x01;
+    FAIL_UNKNOWN1           = 0x02;
+    FAIL_BANNED             = 0x03;
+    FAIL_UNKNOWN_ACCOUNT    = 0x04;
     FAIL_INCORRECT_PASSWORD = 0x05;
-    FAIL_ALREADY_ONLINE = 0x06;
-    FAIL_NO_TIME = 0x07;
-    FAIL_DB_BUSY = 0x08;
-    FAIL_VERSION_INVALID = 0x09;
-    LOGIN_DOWNLOAD_FILE = 0x0A;
-    FAIL_INVALID_SERVER  = 0x0B;
-    FAIL_SUSPENDED  = 0x0C;
-    FAIL_NO_ACCESS = 0x0D;
-    SUCCESS_SURVEY = 0x0E;
-    FAIL_PARENTALCONTROL = 0x0F;
+    FAIL_ALREADY_ONLINE     = 0x06;
+    FAIL_NO_TIME            = 0x07;
+    FAIL_DB_BUSY            = 0x08;
+    FAIL_VERSION_INVALID    = 0x09;
+    LOGIN_DOWNLOAD_FILE     = 0x0A;
+    FAIL_INVALID_SERVER     = 0x0B;
+    FAIL_SUSPENDED          = 0x0C;
+    FAIL_NO_ACCESS          = 0x0D;
+    SUCCESS_SURVEY          = 0x0E;
+    FAIL_PARENTALCONTROL    = 0x0F;
 } {
     login_versions = "2 3 5 6 7";
 }
 
 enum LoginResult : u8 {
-    SUCCESS = 0x00;
-    FAIL_UNKNOWN0 = 0x01;
-    FAIL_UNKNOWN1 = 0x02;
-    FAIL_BANNED = 0x03;
-    FAIL_UNKNOWN_ACCOUNT = 0x04;
+    SUCCESS                 = 0x00;
+    FAIL_UNKNOWN0           = 0x01;
+    FAIL_UNKNOWN1           = 0x02;
+    FAIL_BANNED             = 0x03;
+    FAIL_UNKNOWN_ACCOUNT    = 0x04;
     FAIL_INCORRECT_PASSWORD = 0x05;
-    FAIL_ALREADY_ONLINE = 0x06;
-    FAIL_NO_TIME = 0x07;
-    FAIL_DB_BUSY = 0x08;
-    FAIL_VERSION_INVALID = 0x09;
-    LOGIN_DOWNLOAD_FILE = 0x0A;
-    FAIL_INVALID_SERVER  = 0x0B;
-    FAIL_SUSPENDED  = 0x0C;
-    FAIL_NO_ACCESS = 0x0D;
-    SUCCESS_SURVEY = 0x0E;
-    FAIL_PARENTALCONTROL = 0x0F;
-    FAIL_LOCKED_ENFORCED = 0x10;
+    FAIL_ALREADY_ONLINE     = 0x06;
+    FAIL_NO_TIME            = 0x07;
+    FAIL_DB_BUSY            = 0x08;
+    FAIL_VERSION_INVALID    = 0x09;
+    LOGIN_DOWNLOAD_FILE     = 0x0A;
+    FAIL_INVALID_SERVER     = 0x0B;
+    FAIL_SUSPENDED          = 0x0C;
+    FAIL_NO_ACCESS          = 0x0D;
+    SUCCESS_SURVEY          = 0x0E;
+    FAIL_PARENTALCONTROL    = 0x0F;
+    FAIL_LOCKED_ENFORCED    = 0x10;
 } {
     login_versions = "8";
 }

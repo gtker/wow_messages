@@ -1,7 +1,7 @@
 enum CalendarModeratorRank : u8 {
-    PLAYER = 0;
+    PLAYER    = 0;
     MODERATOR = 1;
-    OWNER = 2;
+    OWNER     = 2;
 } {
     versions = "3.3.5";
 }

@@ -6,4 +6,3 @@ cmsg CMSG_BUG = 0x01CA {
     SizedCString content;
     SizedCString bug_type;
 }
-

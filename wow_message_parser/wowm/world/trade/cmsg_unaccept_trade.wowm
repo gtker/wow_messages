@@ -1,4 +1,3 @@
 #tag_all versions "1 2 3";
 
 cmsg CMSG_UNACCEPT_TRADE = 0x011B {}
-

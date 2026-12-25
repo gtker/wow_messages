@@ -12,7 +12,7 @@ msg MSG_MOVE_START_DESCEND = 0x3A7 {
 }
 
 smsg MSG_MOVE_START_DESCEND_Server = 0x3A7 {
-    PackedGuid guid; 
+    PackedGuid guid;
     MovementInfo info;
 } {
     versions = "2.4.3";

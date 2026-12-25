@@ -510,7 +510,7 @@ mod test {
         SMSG_AUTH_RESPONSE::AuthFailed
     }
 
-    // Generated from `wow_message_parser/wowm/world/character_screen/smsg_auth_response.wowm` line 19.
+    // Generated from `wow_message_parser/wowm/world/character_screen/smsg_auth_response.wowm` line 18.
     #[cfg(feature = "sync")]
     #[cfg_attr(feature = "sync", test)]
     fn smsg_auth_response0() {
@@ -530,7 +530,7 @@ mod test {
         assert_eq!(dest, RAW0);
     }
 
-    // Generated from `wow_message_parser/wowm/world/character_screen/smsg_auth_response.wowm` line 19.
+    // Generated from `wow_message_parser/wowm/world/character_screen/smsg_auth_response.wowm` line 18.
     #[cfg(feature = "tokio")]
     #[cfg_attr(feature = "tokio", tokio::test)]
     async fn tokio_smsg_auth_response0() {
@@ -550,7 +550,7 @@ mod test {
         assert_eq!(dest, RAW0);
     }
 
-    // Generated from `wow_message_parser/wowm/world/character_screen/smsg_auth_response.wowm` line 19.
+    // Generated from `wow_message_parser/wowm/world/character_screen/smsg_auth_response.wowm` line 18.
     #[cfg(feature = "async-std")]
     #[cfg_attr(feature = "async-std", async_std::test)]
     async fn astd_smsg_auth_response0() {
@@ -578,7 +578,7 @@ mod test {
         }
     }
 
-    // Generated from `wow_message_parser/wowm/world/character_screen/smsg_auth_response.wowm` line 30.
+    // Generated from `wow_message_parser/wowm/world/character_screen/smsg_auth_response.wowm` line 29.
     #[cfg(feature = "sync")]
     #[cfg_attr(feature = "sync", test)]
     fn smsg_auth_response1() {
@@ -598,7 +598,7 @@ mod test {
         assert_eq!(dest, RAW1);
     }
 
-    // Generated from `wow_message_parser/wowm/world/character_screen/smsg_auth_response.wowm` line 30.
+    // Generated from `wow_message_parser/wowm/world/character_screen/smsg_auth_response.wowm` line 29.
     #[cfg(feature = "tokio")]
     #[cfg_attr(feature = "tokio", tokio::test)]
     async fn tokio_smsg_auth_response1() {
@@ -618,7 +618,7 @@ mod test {
         assert_eq!(dest, RAW1);
     }
 
-    // Generated from `wow_message_parser/wowm/world/character_screen/smsg_auth_response.wowm` line 30.
+    // Generated from `wow_message_parser/wowm/world/character_screen/smsg_auth_response.wowm` line 29.
     #[cfg(feature = "async-std")]
     #[cfg_attr(feature = "async-std", async_std::test)]
     async fn astd_smsg_auth_response1() {
@@ -649,7 +649,7 @@ mod test {
         }
     }
 
-    // Generated from `wow_message_parser/wowm/world/character_screen/smsg_auth_response.wowm` line 43.
+    // Generated from `wow_message_parser/wowm/world/character_screen/smsg_auth_response.wowm` line 42.
     #[cfg(feature = "sync")]
     #[cfg_attr(feature = "sync", test)]
     fn smsg_auth_response2() {
@@ -669,7 +669,7 @@ mod test {
         assert_eq!(dest, RAW2);
     }
 
-    // Generated from `wow_message_parser/wowm/world/character_screen/smsg_auth_response.wowm` line 43.
+    // Generated from `wow_message_parser/wowm/world/character_screen/smsg_auth_response.wowm` line 42.
     #[cfg(feature = "tokio")]
     #[cfg_attr(feature = "tokio", tokio::test)]
     async fn tokio_smsg_auth_response2() {
@@ -689,7 +689,7 @@ mod test {
         assert_eq!(dest, RAW2);
     }
 
-    // Generated from `wow_message_parser/wowm/world/character_screen/smsg_auth_response.wowm` line 43.
+    // Generated from `wow_message_parser/wowm/world/character_screen/smsg_auth_response.wowm` line 42.
     #[cfg(feature = "async-std")]
     #[cfg_attr(feature = "async-std", async_std::test)]
     async fn astd_smsg_auth_response2() {

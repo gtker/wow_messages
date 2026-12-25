@@ -1,41 +1,41 @@
 #tag_all versions "3.3.5";
 
 flag HitInfo : u32 {
-    NORMALSWING         = 0x00000000;
+    NORMALSWING     = 0x00000000;
     /// req correct packet structure
-    UNK1                = 0x00000001;
-    AFFECTS_VICTIM      = 0x00000002;
-    OFFHAND             = 0x00000004;
-    UNK2                = 0x00000008;
-    MISS                = 0x00000010;
-    FULL_ABSORB         = 0x00000020;
-    PARTIAL_ABSORB      = 0x00000040;
-    ALL_ABSORB          = 0x00000060;
-    FULL_RESIST         = 0x00000080;
-    PARTIAL_RESIST      = 0x00000100;
-    ALL_RESIST          = 0x00000180;
+    UNK1            = 0x00000001;
+    AFFECTS_VICTIM  = 0x00000002;
+    OFFHAND         = 0x00000004;
+    UNK2            = 0x00000008;
+    MISS            = 0x00000010;
+    FULL_ABSORB     = 0x00000020;
+    PARTIAL_ABSORB  = 0x00000040;
+    ALL_ABSORB      = 0x00000060;
+    FULL_RESIST     = 0x00000080;
+    PARTIAL_RESIST  = 0x00000100;
+    ALL_RESIST      = 0x00000180;
     /// critical hit
-    CRITICALHIT         = 0x00000200;
-    UNK10               = 0x00000400;
-    UNK11               = 0x00000800;
-    UNK12               = 0x00001000;
+    CRITICALHIT     = 0x00000200;
+    UNK10           = 0x00000400;
+    UNK11           = 0x00000800;
+    UNK12           = 0x00001000;
     /// blocked damage
-    BLOCK               = 0x00002000;
+    BLOCK           = 0x00002000;
     /// set only if meleespellid is present. no world text when victim is hit for 0 dmg(HideWorldTextForNoDamage?)
-    UNK14               = 0x00004000;
+    UNK14           = 0x00004000;
     /// player victim? something related to blod sprut visual (`BloodSpurtInBack`?)
-    UNK15               = 0x00008000;
-    GLANCING            = 0x00010000;
-    CRUSHING            = 0x00020000;
-    NO_ANIMATION        = 0x00040000;
-    UNK19               = 0x00080000;
-    UNK20               = 0x00100000;
+    UNK15           = 0x00008000;
+    GLANCING        = 0x00010000;
+    CRUSHING        = 0x00020000;
+    NO_ANIMATION    = 0x00040000;
+    UNK19           = 0x00080000;
+    UNK20           = 0x00100000;
     /// unused?
-    SWINGNOHITSOUND     = 0x00200000;
-    UNK22               = 0x00400000;
-    RAGE_GAIN           = 0x00800000;
+    SWINGNOHITSOUND = 0x00200000;
+    UNK22           = 0x00400000;
+    RAGE_GAIN       = 0x00800000;
     /// enables damage animation even if no damage done. set only if no damage
-    FAKE_DAMAGE         = 0x01000000;
+    FAKE_DAMAGE     = 0x01000000;
 }
 
 struct DamageInfo {
@@ -48,17 +48,17 @@ struct DamageInfo {
 
 flag VictimState : u8 {
     /// azerothcore: set when attacker misses
-    INTACT         = 0;
+    INTACT    = 0;
     /// azerothcore: victim got clear/blocked hit
-    HIT            = 1;
-    DODGE          = 2;
-    PARRY          = 3;
-    INTERRUPT      = 4;
+    HIT       = 1;
+    DODGE     = 2;
+    PARRY     = 3;
+    INTERRUPT = 4;
     /// azerothcore: unused? not set when blocked, even on full block
-    BLOCKS         = 5;
-    EVADES         = 6;
-    IS_IMMUNE      = 7;
-    DEFLECTS       = 8;
+    BLOCKS    = 5;
+    EVADES    = 6;
+    IS_IMMUNE = 7;
+    DEFLECTS  = 8;
 }
 
 smsg SMSG_ATTACKERSTATEUPDATE = 0x014A {
@@ -100,4 +100,3 @@ smsg SMSG_ATTACKERSTATEUPDATE = 0x014A {
         u32 unknown15;
     }
 }
-

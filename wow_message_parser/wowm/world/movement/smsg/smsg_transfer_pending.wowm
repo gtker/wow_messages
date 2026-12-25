@@ -17,4 +17,3 @@ test SMSG_TRANSFER_PENDING {
 ] {
     versions = "1.12";
 }
-

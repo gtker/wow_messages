@@ -23,4 +23,3 @@ smsg MSG_QUERY_GUILD_BANK_TEXT_Server = 0x040A {
 } {
     versions = "3.3.5";
 }
-

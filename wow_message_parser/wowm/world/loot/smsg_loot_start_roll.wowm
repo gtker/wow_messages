@@ -11,10 +11,10 @@ smsg SMSG_LOOT_START_ROLL = 0x02A1 {
 }
 
 flag RollFlags : u8 {
-     PASS                 = 0x01;
-     NEED                 = 0x02;
-     GREED                = 0x04;
-     DISENCHANT           = 0x08;
+    PASS       = 0x01;
+    NEED       = 0x02;
+    GREED      = 0x04;
+    DISENCHANT = 0x08;
 } {
     versions = "3.3.5";
 }

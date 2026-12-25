@@ -1,10 +1,9 @@
 #tag_all versions "1 2 3";
 
 /// These errors are only printed in client console.
-enum TrainingFailureReason : u32
-{
+enum TrainingFailureReason : u32 {
     /// Trainer service %d unavailable.
-    UNAVAILABLE = 0;
+    UNAVAILABLE      = 0;
     /// Not enough money for trainer service %d.
     NOT_ENOUGH_MONEY = 1;
     /// Not enough skill points for trainer service %d.

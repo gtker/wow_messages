@@ -3,4 +3,3 @@
 smsg SMSG_CORPSE_RECLAIM_DELAY = 0x0269 {
     Seconds delay;
 }
-

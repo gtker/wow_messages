@@ -4,4 +4,3 @@ smsg SMSG_PLAYERBOUND = 0x0158 {
     Guid guid;
     (u32)Area area;
 }
-

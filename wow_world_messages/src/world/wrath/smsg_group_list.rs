@@ -6,7 +6,7 @@ use crate::wrath::{
     ItemQuality, RaidDifficulty,
 };
 
-/// Auto generated from the original `wowm` in file [`wow_message_parser/wowm/world/social/smsg_group_list.wowm:111`](https://github.com/gtker/wow_messages/tree/main/wow_message_parser/wowm/world/social/smsg_group_list.wowm#L111):
+/// Auto generated from the original `wowm` in file [`wow_message_parser/wowm/world/social/smsg_group_list.wowm:110`](https://github.com/gtker/wow_messages/tree/main/wow_message_parser/wowm/world/social/smsg_group_list.wowm#L110):
 /// ```text
 /// smsg SMSG_GROUP_LIST = 0x007D {
 ///     u8 group_type;

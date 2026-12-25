@@ -3,4 +3,3 @@
 cmsg CMSG_SET_AMMO = 0x0268 {
     Item item;
 }
-

@@ -1,14 +1,14 @@
 enum AiReaction : u32 {
     /// pre-aggro (used in client packet handler)
-    ALERT = 0;
+    ALERT    = 0;
     /// (NOT used in client packet handler)
     FRIENDLY = 1;
     /// sent on every attack, triggers aggro sound (used in client packet handler)
-    HOSTILE = 2;
+    HOSTILE  = 2;
     /// seen for polymorph (when AI not in control of self?) (NOT used in client packet handler)
-    AFRAID = 3;
+    AFRAID   = 3;
     /// used on object destroy (NOT used in client packet handler)
-    DESTROY = 4;
+    DESTROY  = 4;
 } {
     versions = "1 2 3";
 }
@@ -17,7 +17,7 @@ smsg SMSG_AI_REACTION = 0x013C {
     Guid guid;
     AiReaction reaction;
 } {
-     versions = "1 2 3";
+    versions = "1 2 3";
 }
 
 test SMSG_AI_REACTION {

@@ -1,5 +1,5 @@
 enum NewItemSource : u32 {
-    LOOTED = 0;
+    LOOTED   = 0;
     FROM_NPC = 1;
 } {
     versions = "1 2 3";
@@ -7,14 +7,14 @@ enum NewItemSource : u32 {
 
 enum NewItemCreationType : u32 {
     RECEIVED = 0;
-    CREATED = 1;
+    CREATED  = 1;
 } {
     versions = "1 2 3";
 }
 
 enum NewItemChatAlert : u32 {
     DO_NOT_SHOW = 0;
-    SHOW = 1;
+    SHOW        = 1;
 } {
     versions = "1 2 3";
 }

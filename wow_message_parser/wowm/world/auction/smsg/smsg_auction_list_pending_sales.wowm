@@ -9,7 +9,7 @@ struct PendingAuctionSale {
     u32 unknown2;
     f32 time_left;
 } {
-     versions = "3.3.5";
+    versions = "3.3.5";
 }
 
 smsg SMSG_AUCTION_LIST_PENDING_SALES = 0x0490 {

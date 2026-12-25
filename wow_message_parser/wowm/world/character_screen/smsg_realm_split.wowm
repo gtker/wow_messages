@@ -1,8 +1,8 @@
 #tag_all versions "2.4.3 3";
 
 enum RealmSplitState : u32 {
-    NORMAL = 0;
-    SPLIT = 1;
+    NORMAL        = 0;
+    SPLIT         = 1;
     SPLIT_PENDING = 2;
 }
 

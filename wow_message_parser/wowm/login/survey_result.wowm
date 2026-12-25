@@ -11,7 +11,7 @@ test CMD_SURVEY_RESULT {
     survey_id = 0xFADE;
     error = 0;
     compressed_data_length = 1;
-    data = [ 0xFF ];
+    data = [0xFF];
 } [
     0x04, /* opcode */
     0xDE, 0xFA, 0x00, 0x00, /* survey_id */
@@ -19,4 +19,3 @@ test CMD_SURVEY_RESULT {
     0x01, 0x00, /* compressed_data_length */
     0xFF, /* data */
 ]
-

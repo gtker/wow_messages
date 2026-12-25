@@ -22,4 +22,3 @@ test CMSG_PING {
 ] {
     versions = "1.12";
 }
-

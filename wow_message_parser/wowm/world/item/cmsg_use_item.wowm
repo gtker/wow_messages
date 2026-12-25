@@ -20,7 +20,7 @@ cmsg CMSG_USE_ITEM = 0x00AB {
 }
 
 enum ClientCastFlags : u8 {
-    NONE = 0;
+    NONE  = 0;
     EXTRA = 2;
 } {
     versions = "3.3.5";
@@ -28,7 +28,7 @@ enum ClientCastFlags : u8 {
 
 enum ClientMovementData : u8 {
     NOT_PRESENT = 0;
-    PRESENT = 1;
+    PRESENT     = 1;
 } {
     versions = "3.3.5";
 }
@@ -72,9 +72,8 @@ test CMSG_USE_ITEM {
     0x18, /* bag_slot */
     0x00, /* spell_index */
     /* targets: SpellCastTargets start */
-        0x00, 0x00, /* target_flags */
+    0x00, 0x00, /* target_flags */
     /* targets: SpellCastTargets end */
 ] {
     versions = "1.12";
 }
-

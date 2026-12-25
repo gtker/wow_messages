@@ -6,7 +6,7 @@ use crate::tbc::{
     Area, LfgMode, LfgPlayerMember,
 };
 
-/// Auto generated from the original `wowm` in file [`wow_message_parser/wowm/world/lfg/msg_looking_for_group.wowm:36`](https://github.com/gtker/wow_messages/tree/main/wow_message_parser/wowm/world/lfg/msg_looking_for_group.wowm#L36):
+/// Auto generated from the original `wowm` in file [`wow_message_parser/wowm/world/lfg/msg_looking_for_group.wowm:35`](https://github.com/gtker/wow_messages/tree/main/wow_message_parser/wowm/world/lfg/msg_looking_for_group.wowm#L35):
 /// ```text
 /// struct LfgPlayer {
 ///     PackedGuid guid;

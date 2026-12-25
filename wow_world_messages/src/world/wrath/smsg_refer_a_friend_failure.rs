@@ -2,7 +2,7 @@ use std::io::{Read, Write};
 
 use crate::wrath::ReferAFriendError;
 
-/// Auto generated from the original `wowm` in file [`wow_message_parser/wowm/world/social/smsg_refer_a_friend_failure.wowm:30`](https://github.com/gtker/wow_messages/tree/main/wow_message_parser/wowm/world/social/smsg_refer_a_friend_failure.wowm#L30):
+/// Auto generated from the original `wowm` in file [`wow_message_parser/wowm/world/social/smsg_refer_a_friend_failure.wowm:29`](https://github.com/gtker/wow_messages/tree/main/wow_message_parser/wowm/world/social/smsg_refer_a_friend_failure.wowm#L29):
 /// ```text
 /// smsg SMSG_REFER_A_FRIEND_FAILURE = 0x0421 {
 ///     (u32)ReferAFriendError error;

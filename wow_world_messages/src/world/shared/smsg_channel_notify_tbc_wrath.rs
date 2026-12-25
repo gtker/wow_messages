@@ -5,7 +5,7 @@ use wow_world_base::shared::channel_flags_vanilla_tbc_wrath::ChannelFlags;
 use wow_world_base::shared::channel_member_flags_vanilla_tbc_wrath::ChannelMemberFlags;
 use wow_world_base::shared::chat_notify_tbc_wrath::ChatNotify;
 
-/// Auto generated from the original `wowm` in file [`wow_message_parser/wowm/world/chat/smsg_channel_notify.wowm:188`](https://github.com/gtker/wow_messages/tree/main/wow_message_parser/wowm/world/chat/smsg_channel_notify.wowm#L188):
+/// Auto generated from the original `wowm` in file [`wow_message_parser/wowm/world/chat/smsg_channel_notify.wowm:183`](https://github.com/gtker/wow_messages/tree/main/wow_message_parser/wowm/world/chat/smsg_channel_notify.wowm#L183):
 /// ```text
 /// smsg SMSG_CHANNEL_NOTIFY = 0x0099 {
 ///     ChatNotify notify_type;

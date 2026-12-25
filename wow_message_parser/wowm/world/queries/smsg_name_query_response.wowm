@@ -12,7 +12,7 @@ smsg SMSG_NAME_QUERY_RESPONSE = 0x51 {
 }
 
 enum DeclinedNames : u8 {
-    NO = 0;
+    NO  = 0;
     YES = 1;
 } {
     versions = "2.4.3 3";
@@ -94,4 +94,3 @@ test SMSG_NAME_QUERY_RESPONSE {
 ] {
     versions = "1.12";
 }
-

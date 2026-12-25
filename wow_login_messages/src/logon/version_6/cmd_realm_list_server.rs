@@ -4,7 +4,7 @@ use std::io::{Read, Write};
 
 use crate::logon::version_5::Realm;
 
-/// Auto generated from the original `wowm` in file [`wow_message_parser/wowm/login/cmd_realm/server.wowm:151`](https://github.com/gtker/wow_messages/tree/main/wow_message_parser/wowm/login/cmd_realm/server.wowm#L151):
+/// Auto generated from the original `wowm` in file [`wow_message_parser/wowm/login/cmd_realm/server.wowm:150`](https://github.com/gtker/wow_messages/tree/main/wow_message_parser/wowm/login/cmd_realm/server.wowm#L150):
 /// ```text
 /// slogin CMD_REALM_LIST_Server = 0x10 {
 ///     u16 size = self.size;
@@ -310,7 +310,7 @@ mod test_version_6 {
 
     }
 
-    // Generated from `wow_message_parser/wowm/login/cmd_realm/server.wowm` line 161.
+    // Generated from `wow_message_parser/wowm/login/cmd_realm/server.wowm` line 160.
     #[cfg(feature = "sync")]
     #[cfg_attr(feature = "sync", test)]
     fn cmd_realm_list_server0() {
@@ -330,7 +330,7 @@ mod test_version_6 {
         assert_eq!(dest, RAW0);
     }
 
-    // Generated from `wow_message_parser/wowm/login/cmd_realm/server.wowm` line 161.
+    // Generated from `wow_message_parser/wowm/login/cmd_realm/server.wowm` line 160.
     #[cfg(feature = "tokio")]
     #[cfg_attr(feature = "tokio", tokio::test)]
     async fn tokio_cmd_realm_list_server0() {
@@ -350,7 +350,7 @@ mod test_version_6 {
         assert_eq!(dest, RAW0);
     }
 
-    // Generated from `wow_message_parser/wowm/login/cmd_realm/server.wowm` line 161.
+    // Generated from `wow_message_parser/wowm/login/cmd_realm/server.wowm` line 160.
     #[cfg(feature = "async-std")]
     #[cfg_attr(feature = "async-std", async_std::test)]
     async fn astd_cmd_realm_list_server0() {
@@ -422,7 +422,7 @@ mod test_version_7 {
 
     }
 
-    // Generated from `wow_message_parser/wowm/login/cmd_realm/server.wowm` line 161.
+    // Generated from `wow_message_parser/wowm/login/cmd_realm/server.wowm` line 160.
     #[cfg(feature = "sync")]
     #[cfg_attr(feature = "sync", test)]
     fn cmd_realm_list_server0() {
@@ -442,7 +442,7 @@ mod test_version_7 {
         assert_eq!(dest, RAW0);
     }
 
-    // Generated from `wow_message_parser/wowm/login/cmd_realm/server.wowm` line 161.
+    // Generated from `wow_message_parser/wowm/login/cmd_realm/server.wowm` line 160.
     #[cfg(feature = "tokio")]
     #[cfg_attr(feature = "tokio", tokio::test)]
     async fn tokio_cmd_realm_list_server0() {
@@ -462,7 +462,7 @@ mod test_version_7 {
         assert_eq!(dest, RAW0);
     }
 
-    // Generated from `wow_message_parser/wowm/login/cmd_realm/server.wowm` line 161.
+    // Generated from `wow_message_parser/wowm/login/cmd_realm/server.wowm` line 160.
     #[cfg(feature = "async-std")]
     #[cfg_attr(feature = "async-std", async_std::test)]
     async fn astd_cmd_realm_list_server0() {

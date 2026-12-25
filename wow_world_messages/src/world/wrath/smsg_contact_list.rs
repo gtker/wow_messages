@@ -6,7 +6,7 @@ use crate::wrath::{
     Area, Class, FriendStatus, Relation, RelationType,
 };
 
-/// Auto generated from the original `wowm` in file [`wow_message_parser/wowm/world/social/smsg_contact_list.wowm:38`](https://github.com/gtker/wow_messages/tree/main/wow_message_parser/wowm/world/social/smsg_contact_list.wowm#L38):
+/// Auto generated from the original `wowm` in file [`wow_message_parser/wowm/world/social/smsg_contact_list.wowm:37`](https://github.com/gtker/wow_messages/tree/main/wow_message_parser/wowm/world/social/smsg_contact_list.wowm#L37):
 /// ```text
 /// smsg SMSG_CONTACT_LIST = 0x0067 {
 ///     RelationType list_mask;

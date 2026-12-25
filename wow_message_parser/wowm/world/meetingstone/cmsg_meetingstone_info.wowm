@@ -3,11 +3,9 @@ cmsg CMSG_MEETINGSTONE_INFO = 0x0296 {} {
     versions = "1 2"; /* In wrath this is a different message */
 }
 
-test CMSG_MEETINGSTONE_INFO {
-} [
+test CMSG_MEETINGSTONE_INFO {} [
     0x00, 0x04, /* size */
     0x96, 0x02, 0x00, 0x00, /* opcode */
 ] {
     versions = "1.12";
 }
-

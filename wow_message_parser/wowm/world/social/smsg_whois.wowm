@@ -4,4 +4,3 @@ smsg SMSG_WHOIS = 0x65 {
     /// vmangos: max CString length allowed: 256
     CString message;
 }
-

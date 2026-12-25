@@ -32,4 +32,3 @@ test MSG_MOVE_HOVER_Server {
 ] {
     versions = "1.12";
 }
-

@@ -150,20 +150,20 @@ test SMSG_QUESTGIVER_QUEST_DETAILS {
     0x04, 0x00, 0x00, 0x00, /* amount_of_emotes */
     /* emotes: QuestDetailsEmote[amount_of_emotes] start */
     /* emotes: QuestDetailsEmote[amount_of_emotes] 0 start */
-        0x01, 0x00, 0x00, 0x00, /* emote */
-        0x00, 0x00, 0x00, 0x00, /* emote_delay */
+    0x01, 0x00, 0x00, 0x00, /* emote */
+    0x00, 0x00, 0x00, 0x00, /* emote_delay */
     /* emotes: QuestDetailsEmote[amount_of_emotes] 0 end */
     /* emotes: QuestDetailsEmote[amount_of_emotes] 1 start */
-        0x01, 0x00, 0x00, 0x00, /* emote */
-        0x00, 0x00, 0x00, 0x00, /* emote_delay */
+    0x01, 0x00, 0x00, 0x00, /* emote */
+    0x00, 0x00, 0x00, 0x00, /* emote_delay */
     /* emotes: QuestDetailsEmote[amount_of_emotes] 1 end */
     /* emotes: QuestDetailsEmote[amount_of_emotes] 2 start */
-        0x00, 0x00, 0x00, 0x00, /* emote */
-        0x00, 0x00, 0x00, 0x00, /* emote_delay */
+    0x00, 0x00, 0x00, 0x00, /* emote */
+    0x00, 0x00, 0x00, 0x00, /* emote_delay */
     /* emotes: QuestDetailsEmote[amount_of_emotes] 2 end */
     /* emotes: QuestDetailsEmote[amount_of_emotes] 3 start */
-        0x00, 0x00, 0x00, 0x00, /* emote */
-        0x00, 0x00, 0x00, 0x00, /* emote_delay */
+    0x00, 0x00, 0x00, 0x00, /* emote */
+    0x00, 0x00, 0x00, 0x00, /* emote_delay */
     /* emotes: QuestDetailsEmote[amount_of_emotes] 3 end */
     /* emotes: QuestDetailsEmote[amount_of_emotes] end */
 ] {

@@ -1,7 +1,7 @@
 enum CommentatorEnableOption : u32 {
     DISABLE = 0;
-    ENABLE = 1;
-    TOGGLE = 2;
+    ENABLE  = 1;
+    TOGGLE  = 2;
 } {
     versions = "2.4.3 3";
 }

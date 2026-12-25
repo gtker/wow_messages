@@ -14,4 +14,3 @@ test CMSG_SET_ACTIVE_MOVER {
 ] {
     versions = "1.12";
 }
-

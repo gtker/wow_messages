@@ -1,7 +1,7 @@
 #tag_all versions "1 2 3";
 
 enum GmTicketQueueStatus : u32 {
-    ENABLED = 1;
+    ENABLED  = 1;
     DISABLED = 0;
 }
 
@@ -9,4 +9,3 @@ smsg SMSG_GMTICKET_SYSTEMSTATUS = 0x021B {
     /// vmangos: This only disables the ticket UI at client side and is not fully reliable are we sure this is a uint32? Should ask Zor
     GmTicketQueueStatus will_accept_tickets;
 }
-

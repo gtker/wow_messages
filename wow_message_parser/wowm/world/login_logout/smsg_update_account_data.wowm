@@ -18,4 +18,3 @@ smsg SMSG_UPDATE_ACCOUNT_DATA = 0x20C {
 } {
     versions = "2.4.3 3";
 }
-

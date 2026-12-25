@@ -4,7 +4,7 @@ use crate::wrath::{
     Area, Skill, SpellCastResult,
 };
 
-/// Auto generated from the original `wowm` in file [`wow_message_parser/wowm/world/pet/smsg_pet_cast_failed.wowm:35`](https://github.com/gtker/wow_messages/tree/main/wow_message_parser/wowm/world/pet/smsg_pet_cast_failed.wowm#L35):
+/// Auto generated from the original `wowm` in file [`wow_message_parser/wowm/world/pet/smsg_pet_cast_failed.wowm:31`](https://github.com/gtker/wow_messages/tree/main/wow_message_parser/wowm/world/pet/smsg_pet_cast_failed.wowm#L31):
 /// ```text
 /// smsg SMSG_PET_CAST_FAILED = 0x0138 {
 ///     u8 cast_count;

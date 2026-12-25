@@ -1,11 +1,10 @@
 #tag_all versions "1 2 3";
 
 enum Gender : u8 {
-    MALE = 0;
+    MALE   = 0;
     FEMALE = 1;
     /// Apparently used by hunter and warlock pets.
-    NONE = 2;
+    NONE   = 2;
 } {
     rust_base_type = "true";
 }
-

@@ -3,4 +3,3 @@
 cmsg CMSG_GUILD_REMOVE = 0x008E {
     CString player_name;
 }
-

@@ -2,7 +2,7 @@ struct ThreatUpdateUnit {
     PackedGuid unit;
     u32 threat;
 } {
-     versions = "3.3.5";
+    versions = "3.3.5";
 }
 
 smsg SMSG_HIGHEST_THREAT_UPDATE = 0x0482 {

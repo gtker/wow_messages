@@ -4,4 +4,3 @@ smsg SMSG_TAXINODE_STATUS = 0x01AB {
     Guid guid;
     Bool taxi_mask_node_known;
 }
-

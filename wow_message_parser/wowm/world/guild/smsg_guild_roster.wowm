@@ -1,6 +1,6 @@
 enum GuildMemberStatus : u8 {
     OFFLINE = 0;
-    ONLINE = 1;
+    ONLINE  = 1;
 } {
     versions = "1 2 3";
 }
@@ -21,6 +21,7 @@ struct GuildMember {
 } {
     versions = "1.12";
 }
+
 smsg SMSG_GUILD_ROSTER = 0x008A {
     u32 amount_of_members;
     CString motd;
@@ -79,6 +80,7 @@ struct GuildRights {
 } {
     versions = "2.4.3 3";
 }
+
 smsg SMSG_GUILD_ROSTER = 0x008A {
     u32 amount_of_members;
     CString motd;

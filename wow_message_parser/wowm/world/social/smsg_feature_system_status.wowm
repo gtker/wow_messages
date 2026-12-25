@@ -1,7 +1,7 @@
 enum ComplaintStatus : u8 {
-    DISABLED = 0;
+    DISABLED                    = 0;
     ENABLED_WITHOUT_AUTO_IGNORE = 1;
-    ENABLED_WITH_AUTO_IGNORE = 2;
+    ENABLED_WITH_AUTO_IGNORE    = 2;
 } {
     versions = "2.4.3 3";
 }
@@ -10,13 +10,12 @@ smsg SMSG_FEATURE_SYSTEM_STATUS = 0x3C8 {
     ComplaintStatus complaint_status;
     Bool voice_chat_enabled;
 } {
-     versions = "2.4.3";
+    versions = "2.4.3";
 }
 
 smsg SMSG_FEATURE_SYSTEM_STATUS = 0x3C9 {
     ComplaintStatus complaint_status;
     Bool voice_chat_enabled;
 } {
-     versions = "3.3.5";
+    versions = "3.3.5";
 }
-

@@ -1,6 +1,6 @@
 enum ComplainResultWindow : u8 {
     DO_NOT_SHOW = 0;
-    SHOW = 1;
+    SHOW        = 1;
 } {
     versions = "2.4.3 3";
 }

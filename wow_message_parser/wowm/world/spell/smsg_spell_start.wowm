@@ -40,7 +40,7 @@ smsg SMSG_SPELL_START = 0x0131 {
     CastFlags flags;
     u32 timer;
     SpellCastTargets targets;
-    if(flags & POWER_LEFT_SELF) {
+    if (flags & POWER_LEFT_SELF) {
         u32 power_left;
     }
     if (flags & AMMO) {
@@ -73,7 +73,7 @@ test SMSG_SPELL_START {
     0x02, 0x00, /* flags */
     0x00, 0x00, 0x00, 0x00, /* timer */
     /* targets: SpellCastTargets start */
-        0x00, 0x00, /* target_flags */
+    0x00, 0x00, /* target_flags */
     /* targets: SpellCastTargets end */
 ] {
     versions = "1.12";

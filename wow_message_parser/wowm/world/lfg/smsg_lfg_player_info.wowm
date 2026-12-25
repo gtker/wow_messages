@@ -3,7 +3,7 @@ struct LfgQuestReward {
     u32 display_id;
     u32 amount_of_rewards;
 } {
-     versions = "3.3.5";
+    versions = "3.3.5";
 }
 
 struct LfgAvailableDungeon {
@@ -16,7 +16,7 @@ struct LfgAvailableDungeon {
     u8 amount_of_rewards;
     LfgQuestReward[amount_of_rewards] rewards;
 } {
-     versions = "3.3.5";
+    versions = "3.3.5";
 }
 
 smsg SMSG_LFG_PLAYER_INFO = 0x036F {

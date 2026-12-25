@@ -1,13 +1,13 @@
 enum BuybackSlot : u32 {
-    SLOT1 = 69;
-    SLOT2 = 70;
-    SLOT3 = 71;
-    SLOT4 = 72;
-    SLOT5 = 73;
-    SLOT6 = 74;
-    SLOT7 = 75;
-    SLOT8 = 76;
-    SLOT9 = 77;
+    SLOT1  = 69;
+    SLOT2  = 70;
+    SLOT3  = 71;
+    SLOT4  = 72;
+    SLOT5  = 73;
+    SLOT6  = 74;
+    SLOT7  = 75;
+    SLOT8  = 76;
+    SLOT9  = 77;
     SLOT10 = 78;
     SLOT11 = 79;
     SLOT12 = 80;
@@ -17,15 +17,15 @@ enum BuybackSlot : u32 {
 }
 
 enum BuybackSlot : u32 {
-    SLOT1 = 74;
-    SLOT2 = 75;
-    SLOT3 = 76;
-    SLOT4 = 77;
-    SLOT5 = 78;
-    SLOT6 = 79;
-    SLOT7 = 80;
-    SLOT8 = 81;
-    SLOT9 = 82;
+    SLOT1  = 74;
+    SLOT2  = 75;
+    SLOT3  = 76;
+    SLOT4  = 77;
+    SLOT5  = 78;
+    SLOT6  = 79;
+    SLOT7  = 80;
+    SLOT8  = 81;
+    SLOT9  = 82;
     SLOT10 = 83;
     SLOT11 = 84;
     SLOT12 = 85;

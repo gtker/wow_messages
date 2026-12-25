@@ -1,5 +1,5 @@
 enum TitleEarnStatus : u32 {
-    LOST = 0;
+    LOST   = 0;
     EARNED = 1;
 } {
     versions = "2.4.3 3";

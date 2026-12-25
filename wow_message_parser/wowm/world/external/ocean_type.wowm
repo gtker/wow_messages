@@ -1,6 +1,6 @@
 /// Used in `LiquidType.dbc`.
 enum OceanType : u8 {
-    FIRE = 0;
+    FIRE  = 0;
     SLIME = 2;
     WATER = 3;
 } {

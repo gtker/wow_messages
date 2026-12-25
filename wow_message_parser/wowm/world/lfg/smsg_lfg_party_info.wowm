@@ -3,7 +3,7 @@ struct LfgPartyInfo {
     u32 amount_of_dungeons;
     LfgJoinLockedDungeon[amount_of_dungeons] dungeons;
 } {
-     versions = "3.3.5";
+    versions = "3.3.5";
 }
 
 smsg SMSG_LFG_PARTY_INFO = 0x0372 {

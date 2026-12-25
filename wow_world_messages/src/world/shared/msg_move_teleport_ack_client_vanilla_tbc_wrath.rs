@@ -115,7 +115,7 @@ mod test_vanilla {
 
     }
 
-    // Generated from `wow_message_parser/wowm/world/movement/msg/msg_move_teleport_ack.wowm` line 21.
+    // Generated from `wow_message_parser/wowm/world/movement/msg/msg_move_teleport_ack.wowm` line 20.
     #[cfg(feature = "sync")]
     #[cfg_attr(feature = "sync", test)]
     fn msg_move_teleport_ack_client0() {
@@ -135,7 +135,7 @@ mod test_vanilla {
         assert_eq!(dest, RAW0);
     }
 
-    // Generated from `wow_message_parser/wowm/world/movement/msg/msg_move_teleport_ack.wowm` line 21.
+    // Generated from `wow_message_parser/wowm/world/movement/msg/msg_move_teleport_ack.wowm` line 20.
     #[cfg(feature = "tokio")]
     #[cfg_attr(feature = "tokio", tokio::test)]
     async fn tokio_msg_move_teleport_ack_client0() {
@@ -155,7 +155,7 @@ mod test_vanilla {
         assert_eq!(dest, RAW0);
     }
 
-    // Generated from `wow_message_parser/wowm/world/movement/msg/msg_move_teleport_ack.wowm` line 21.
+    // Generated from `wow_message_parser/wowm/world/movement/msg/msg_move_teleport_ack.wowm` line 20.
     #[cfg(feature = "async-std")]
     #[cfg_attr(feature = "async-std", async_std::test)]
     async fn astd_msg_move_teleport_ack_client0() {
@@ -200,7 +200,7 @@ mod test_tbc {
 
     }
 
-    // Generated from `wow_message_parser/wowm/world/movement/msg/msg_move_teleport_ack.wowm` line 21.
+    // Generated from `wow_message_parser/wowm/world/movement/msg/msg_move_teleport_ack.wowm` line 20.
     #[cfg(feature = "sync")]
     #[cfg_attr(feature = "sync", test)]
     fn msg_move_teleport_ack_client0() {
@@ -220,7 +220,7 @@ mod test_tbc {
         assert_eq!(dest, RAW0);
     }
 
-    // Generated from `wow_message_parser/wowm/world/movement/msg/msg_move_teleport_ack.wowm` line 21.
+    // Generated from `wow_message_parser/wowm/world/movement/msg/msg_move_teleport_ack.wowm` line 20.
     #[cfg(feature = "tokio")]
     #[cfg_attr(feature = "tokio", tokio::test)]
     async fn tokio_msg_move_teleport_ack_client0() {
@@ -240,7 +240,7 @@ mod test_tbc {
         assert_eq!(dest, RAW0);
     }
 
-    // Generated from `wow_message_parser/wowm/world/movement/msg/msg_move_teleport_ack.wowm` line 21.
+    // Generated from `wow_message_parser/wowm/world/movement/msg/msg_move_teleport_ack.wowm` line 20.
     #[cfg(feature = "async-std")]
     #[cfg_attr(feature = "async-std", async_std::test)]
     async fn astd_msg_move_teleport_ack_client0() {
@@ -285,7 +285,7 @@ mod test_wrath {
 
     }
 
-    // Generated from `wow_message_parser/wowm/world/movement/msg/msg_move_teleport_ack.wowm` line 21.
+    // Generated from `wow_message_parser/wowm/world/movement/msg/msg_move_teleport_ack.wowm` line 20.
     #[cfg(feature = "sync")]
     #[cfg_attr(feature = "sync", test)]
     fn msg_move_teleport_ack_client0() {
@@ -305,7 +305,7 @@ mod test_wrath {
         assert_eq!(dest, RAW0);
     }
 
-    // Generated from `wow_message_parser/wowm/world/movement/msg/msg_move_teleport_ack.wowm` line 21.
+    // Generated from `wow_message_parser/wowm/world/movement/msg/msg_move_teleport_ack.wowm` line 20.
     #[cfg(feature = "tokio")]
     #[cfg_attr(feature = "tokio", tokio::test)]
     async fn tokio_msg_move_teleport_ack_client0() {
@@ -325,7 +325,7 @@ mod test_wrath {
         assert_eq!(dest, RAW0);
     }
 
-    // Generated from `wow_message_parser/wowm/world/movement/msg/msg_move_teleport_ack.wowm` line 21.
+    // Generated from `wow_message_parser/wowm/world/movement/msg/msg_move_teleport_ack.wowm` line 20.
     #[cfg(feature = "async-std")]
     #[cfg_attr(feature = "async-std", async_std::test)]
     async fn astd_msg_move_teleport_ack_client0() {

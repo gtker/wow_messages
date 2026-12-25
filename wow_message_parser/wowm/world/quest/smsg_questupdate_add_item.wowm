@@ -6,4 +6,3 @@ smsg SMSG_QUESTUPDATE_ADD_ITEM = 0x019A {
         valid_range = "0 63";
     }
 }
-

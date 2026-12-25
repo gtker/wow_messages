@@ -12,4 +12,3 @@ smsg SMSG_SPELLINSTAKILLLOG = 0x032F {
 } {
     versions = "2.4.3 3";
 }
-

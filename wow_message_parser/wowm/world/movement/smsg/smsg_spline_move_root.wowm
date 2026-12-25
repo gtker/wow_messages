@@ -3,4 +3,3 @@
 smsg SMSG_SPLINE_MOVE_ROOT = 0x031A {
     PackedGuid guid;
 }
-

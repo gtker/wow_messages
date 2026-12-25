@@ -4,4 +4,3 @@ cmsg CMSG_PET_CANCEL_AURA = 0x026B {
     Guid guid;
     Spell id;
 }
-

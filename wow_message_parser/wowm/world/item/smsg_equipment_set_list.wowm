@@ -4,7 +4,7 @@ struct EquipmentSetListItem {
     CString icon_name;
     Guid[19] equipment;
 } {
-     versions = "3.3.5";
+    versions = "3.3.5";
 }
 
 smsg SMSG_EQUIPMENT_SET_LIST = 0x04BC {

@@ -21,7 +21,7 @@ smsg SMSG_SPELLDISPELLOG = 0x027B {
 
 enum DispelMethod : u8 {
     DISPELLED = 0;
-    CLEANSED = 1;
+    CLEANSED  = 1;
 } {
     versions = "2.4.3 3";
 }

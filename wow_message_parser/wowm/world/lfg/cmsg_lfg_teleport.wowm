@@ -1,5 +1,5 @@
 enum LfgTeleportLocation : u8 {
-    IN = 0;
+    IN  = 0;
     OUT = 1;
 } {
     versions = "3.3.5";

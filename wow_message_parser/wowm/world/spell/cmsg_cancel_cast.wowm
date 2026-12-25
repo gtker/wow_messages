@@ -23,4 +23,3 @@ test CMSG_CANCEL_CAST {
 ] {
     versions = "1.12";
 }
-

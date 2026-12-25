@@ -5,4 +5,3 @@ cmsg CMSG_ACTIVATETAXI = 0x01AD {
     u32 source_node;
     u32 destination_node;
 }
-

@@ -2,11 +2,11 @@
 
 enum EnvironmentalDamageType : u8 {
     EXHAUSTED = 0;
-    DROWNING = 1;
-    FALL = 2;
-    LAVA = 3;
-    SLIME = 4;
-    FIRE = 5;
+    DROWNING  = 1;
+    FALL      = 2;
+    LAVA      = 3;
+    SLIME     = 4;
+    FIRE      = 5;
 }
 
 smsg SMSG_ENVIRONMENTAL_DAMAGE_LOG = 0x01FC {
@@ -16,4 +16,3 @@ smsg SMSG_ENVIRONMENTAL_DAMAGE_LOG = 0x01FC {
     u32 absorb;
     u32 resist;
 }
-

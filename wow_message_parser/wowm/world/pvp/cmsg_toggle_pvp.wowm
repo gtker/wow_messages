@@ -6,4 +6,3 @@ cmsg CMSG_TOGGLE_PVP = 0x0253 {
         Bool enable_pvp;
     }
 }
-

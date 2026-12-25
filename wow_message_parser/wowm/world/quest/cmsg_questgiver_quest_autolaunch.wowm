@@ -1,4 +1,3 @@
 #tag_all versions "1 2 3";
 
 cmsg CMSG_QUESTGIVER_QUEST_AUTOLAUNCH = 0x0187 {}
-

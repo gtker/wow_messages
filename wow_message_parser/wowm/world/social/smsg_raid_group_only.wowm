@@ -2,7 +2,7 @@
 
 enum RaidGroupError : u32 {
     REQUIRED = 1;
-    FULL = 2;
+    FULL     = 2;
 }
 
 /// used when player leaves raid group inside instance

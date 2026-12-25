@@ -1,4 +1,4 @@
-/// Auto generated from the original `wowm` in file [`wow_message_parser/wowm/world/common.wowm:289`](https://github.com/gtker/wow_messages/tree/main/wow_message_parser/wowm/world/common.wowm#L289):
+/// Auto generated from the original `wowm` in file [`wow_message_parser/wowm/world/common.wowm:278`](https://github.com/gtker/wow_messages/tree/main/wow_message_parser/wowm/world/common.wowm#L278):
 /// ```text
 /// enum SpellCastResult : u8 {
 ///     AFFECTING_COMBAT = 0x00;

@@ -6,4 +6,3 @@ smsg SMSG_SPELLORDAMAGE_IMMUNE = 0x0263 {
     Spell id;
     Bool debug_log_format;
 }
-

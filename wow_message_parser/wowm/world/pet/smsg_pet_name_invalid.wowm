@@ -4,26 +4,26 @@ smsg SMSG_PET_NAME_INVALID = 0x0178 {} {
 }
 
 enum PetNameInvalidReason : u8 {
-    INVALID = 1;
-    NO_NAME = 2;
-    TOO_SHORT = 3;
-    TOO_LONG = 4;
-    MIXED_LANGUAGES = 6;
-    PROFANE = 7;
-    RESERVED = 8;
-    THREE_CONSECUTIVE = 11;
-    INVALID_SPACE = 12;
-    CONSECUTIVE_SPACES = 13;
-    RUSSIAN_CONSECUTIVE_SILENT_CHARACTERS = 14;
+    INVALID                                      = 1;
+    NO_NAME                                      = 2;
+    TOO_SHORT                                    = 3;
+    TOO_LONG                                     = 4;
+    MIXED_LANGUAGES                              = 6;
+    PROFANE                                      = 7;
+    RESERVED                                     = 8;
+    THREE_CONSECUTIVE                            = 11;
+    INVALID_SPACE                                = 12;
+    CONSECUTIVE_SPACES                           = 13;
+    RUSSIAN_CONSECUTIVE_SILENT_CHARACTERS        = 14;
     RUSSIAN_SILENT_CHARACTER_AT_BEGINNING_OR_END = 15;
-    DECLENSION_DOESNT_MATCH_BASE_NAME = 16;
+    DECLENSION_DOESNT_MATCH_BASE_NAME            = 16;
 } {
     versions = "2 3";
 }
 
 enum DeclinedPetNameIncluded : u8 {
     NOT_INCLUDED = 0;
-    INCLUDED = 1;
+    INCLUDED     = 1;
 } {
     versions = "2.4.3 3";
 }
@@ -39,4 +39,3 @@ smsg SMSG_PET_NAME_INVALID = 0x0178 {
 } {
     versions = "2.4.3 3";
 }
-

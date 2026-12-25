@@ -61,7 +61,7 @@ smsg SMSG_SPELL_GO = 0x0132 {
 
     SpellCastTargets targets;
 
-    if(flags & POWER_UPDATE) {
+    if (flags & POWER_UPDATE) {
         u32 power_left;
     }
     if (flags & RUNE_UPDATE) {
@@ -94,7 +94,7 @@ test SMSG_SPELL_GO {
     spell = 836;
     flags = UNKNOWN9;
     amount_of_hits = 1;
-    hits = [ 0x000001,     ];
+    hits = [0x000001,];
     amount_of_misses = 0;
     misses = [
     ];
@@ -115,8 +115,8 @@ test SMSG_SPELL_GO {
     /* hits: Guid[amount_of_hits] end */
     0x00, /* amount_of_misses */
     /* targets: SpellCastTargets start */
-        0x02, 0x00, /* target_flags */
-        0x01, 0x01, /* unit_target */
+    0x02, 0x00, /* target_flags */
+    0x01, 0x01, /* unit_target */
     /* targets: SpellCastTargets end */
 ] {
     versions = "1.12";

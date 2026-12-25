@@ -5,7 +5,7 @@ use crate::vanilla::{
     GroupListMember, GroupListMemberStatus, GroupLootSetting, GroupType, ItemQuality,
 };
 
-/// Auto generated from the original `wowm` in file [`wow_message_parser/wowm/world/social/smsg_group_list.wowm:40`](https://github.com/gtker/wow_messages/tree/main/wow_message_parser/wowm/world/social/smsg_group_list.wowm#L40):
+/// Auto generated from the original `wowm` in file [`wow_message_parser/wowm/world/social/smsg_group_list.wowm:39`](https://github.com/gtker/wow_messages/tree/main/wow_message_parser/wowm/world/social/smsg_group_list.wowm#L39):
 /// ```text
 /// smsg SMSG_GROUP_LIST = 0x007D {
 ///     GroupType group_type;

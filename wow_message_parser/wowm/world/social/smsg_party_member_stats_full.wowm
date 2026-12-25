@@ -2,7 +2,7 @@ smsg SMSG_PARTY_MEMBER_STATS_FULL = 0x02F2 {
     PackedGuid player;
     GroupUpdateFlags mask;
     if (mask & STATUS) {
-        GroupMemberOnlineStatus status;       
+        GroupMemberOnlineStatus status;
     }
     if (mask & CUR_HP) {
         u16 current_health;
@@ -11,7 +11,7 @@ smsg SMSG_PARTY_MEMBER_STATS_FULL = 0x02F2 {
         u16 max_health;
     }
     if (mask & POWER_TYPE) {
-        Power power; 
+        Power power;
     }
     if (mask & CUR_POWER) {
         u16 current_power;
@@ -70,7 +70,7 @@ smsg SMSG_PARTY_MEMBER_STATS_FULL = 0x02F2 {
     PackedGuid guid;
     GroupUpdateFlags mask;
     if (mask & STATUS) {
-        GroupMemberOnlineStatus status;       
+        GroupMemberOnlineStatus status;
     }
     if (mask & CUR_HP) {
         u16 current_health;
@@ -79,7 +79,7 @@ smsg SMSG_PARTY_MEMBER_STATS_FULL = 0x02F2 {
         u16 max_health;
     }
     if (mask & POWER_TYPE) {
-        Power power; 
+        Power power;
     }
     if (mask & CUR_POWER) {
         u16 current_power;
@@ -138,7 +138,7 @@ smsg SMSG_PARTY_MEMBER_STATS_FULL = 0x02F2 {
     PackedGuid guid;
     GroupUpdateFlags mask;
     if (mask & STATUS) {
-        GroupMemberOnlineStatus status;       
+        GroupMemberOnlineStatus status;
     }
     if (mask & CUR_HP) {
         u32 current_health;
@@ -147,7 +147,7 @@ smsg SMSG_PARTY_MEMBER_STATS_FULL = 0x02F2 {
         u32 max_health;
     }
     if (mask & POWER_TYPE) {
-        Power power; 
+        Power power;
     }
     if (mask & CUR_POWER) {
         u16 current_power;

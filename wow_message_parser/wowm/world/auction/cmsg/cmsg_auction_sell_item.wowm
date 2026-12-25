@@ -19,5 +19,3 @@ cmsg CMSG_AUCTION_SELL_ITEM = 0x0256 {
 } {
     versions = "3.3.5";
 }
-
-

@@ -8,7 +8,7 @@ smsg SMSG_ITEM_TEXT_QUERY_RESPONSE = 0x0244 {
 
 enum ItemTextQuery : u8 {
     HAS_TEXT = 0;
-    NO_TEXT = 1;
+    NO_TEXT  = 1;
 } {
     versions = "3.3.5";
 }
@@ -22,4 +22,3 @@ smsg SMSG_ITEM_TEXT_QUERY_RESPONSE = 0x0244 {
 } {
     versions = "3.3.5";
 }
-

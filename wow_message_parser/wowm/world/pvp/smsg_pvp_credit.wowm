@@ -5,4 +5,3 @@ smsg SMSG_PVP_CREDIT = 0x028C {
     Guid victim;
     (u32)PvpRank rank;
 }
-

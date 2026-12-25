@@ -120,8 +120,8 @@ test SMSG_QUESTGIVER_OFFER_REWARD {
     0x01, 0x00, 0x00, 0x00, /* amount_of_emotes */
     /* emotes: NpcTextUpdateEmote[amount_of_emotes] start */
     /* emotes: NpcTextUpdateEmote[amount_of_emotes] 0 start */
-        0x00, 0x00, 0x00, 0x00, /* delay */
-        0x01, 0x00, 0x00, 0x00, /* emote */
+    0x00, 0x00, 0x00, 0x00, /* delay */
+    0x01, 0x00, 0x00, 0x00, /* emote */
     /* emotes: NpcTextUpdateEmote[amount_of_emotes] 0 end */
     /* emotes: NpcTextUpdateEmote[amount_of_emotes] end */
     0x00, 0x00, 0x00, 0x00, /* amount_of_choice_item_rewards */

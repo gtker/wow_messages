@@ -1,9 +1,9 @@
 enum MonsterMoveType : u8 {
-    NORMAL = 0;
-    STOP = 1;
-    FACING_SPOT = 2;
+    NORMAL        = 0;
+    STOP          = 1;
+    FACING_SPOT   = 2;
     FACING_TARGET = 3;
-    FACING_ANGLE = 4;
+    FACING_ANGLE  = 4;
 } {
     versions = "1.12 2 3";
 }
@@ -59,7 +59,6 @@ smsg SMSG_MONSTER_MOVE = 0x00DD {
     versions = "3.3.5";
 }
 
-
 test SMSG_MONSTER_MOVE {
     guid = 17379391150934276486;
     spline_point = {
@@ -103,9 +102,9 @@ test SMSG_MONSTER_MOVE {
     0xDD, 0x00, /* opcode */
     0xDF, 0x86, 0x39, 0x01, 0xFC, 0x2B, 0x30, 0xF1, /* guid */
     /* spline_point: Vector3d start */
-        0x48, 0x1A, 0x0C, 0xC6, /* x */
-        0x71, 0x3D, 0x4B, 0xC3, /* y */
-        0x9D, 0xF8, 0x96, 0x42, /* z */
+    0x48, 0x1A, 0x0C, 0xC6, /* x */
+    0x71, 0x3D, 0x4B, 0xC3, /* y */
+    0x9D, 0xF8, 0x96, 0x42, /* z */
     /* spline_point: Vector3d end */
     0x01, 0x00, 0x00, 0x00, /* spline_id */
     0x00, /* move_type */

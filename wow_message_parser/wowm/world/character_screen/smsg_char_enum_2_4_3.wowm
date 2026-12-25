@@ -34,4 +34,3 @@ struct CharacterGear {
     InventoryType inventory_type;
     u32 enchantment;
 }
-

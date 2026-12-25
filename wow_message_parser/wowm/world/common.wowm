@@ -18,7 +18,7 @@ flag SpellCastTargetFlags : u16 {
     /// 10 spells (gathering professions)
     UNIT_CORPSE     = 0x00000400;
     /// pguid, 0 spells
-    GAMEOBJECT          = 0x00000800;
+    GAMEOBJECT      = 0x00000800;
     /// pguid, 0 spells
     TRADE_ITEM      = 0x00001000;
     /// string, 0 spells
@@ -32,77 +32,77 @@ flag SpellCastTargetFlags : u16 {
 }
 
 flag SpellCastTargetFlags : u32 {
-    SELF = 0x00000000;
+    SELF            = 0x00000000;
     /// not used in any spells as of 2.4.3 (can be set dynamically)
-    UNUSED1 = 0x00000001;
-    UNIT = 0x00000002;
+    UNUSED1         = 0x00000001;
+    UNIT            = 0x00000002;
     /// not used in any spells as of 2.4.3 (can be set dynamically) - raid member
-    UNIT_RAID = 0x00000004;
+    UNIT_RAID       = 0x00000004;
     /// not used in any spells as of 2.4.3 (can be set dynamically) - party member
-    UNIT_PARTY = 0x00000008;
-    ITEM = 0x00000010;
+    UNIT_PARTY      = 0x00000008;
+    ITEM            = 0x00000010;
     SOURCE_LOCATION = 0x00000020;
-    DEST_LOCATION = 0x00000040;
+    DEST_LOCATION   = 0x00000040;
     /// `CanAttack` == true
-    UNIT_ENEMY = 0x00000080;
+    UNIT_ENEMY      = 0x00000080;
     /// `CanAssist` == true
-    UNIT_ALLY = 0x00000100;
+    UNIT_ALLY       = 0x00000100;
     /// pguid, `CanAssist` == false
-    CORPSE_ENEMY = 0x00000200;
+    CORPSE_ENEMY    = 0x00000200;
     /// skinning-like effects
-    UNIT_DEAD = 0x00000400;
+    UNIT_DEAD       = 0x00000400;
     /// pguid, 0 spells in 2.4.3
-    GAMEOBJECT = 0x00000800;
+    GAMEOBJECT      = 0x00000800;
     /// pguid, 0 spells
-    TRADE_ITEM = 0x00001000;
+    TRADE_ITEM      = 0x00001000;
     /// string, 0 spells
-    STRING = 0x00002000;
+    STRING          = 0x00002000;
     /// 199 spells, opening object/lock
-    LOCKED = 0x00004000;
+    LOCKED          = 0x00004000;
     /// pguid, `CanAssist` == true
-    CORPSE_ALLY = 0x00008000;
+    CORPSE_ALLY     = 0x00008000;
     /// pguid, not used in any spells as of 2.4.3 (can be set dynamically)
-    UNIT_MINIPET = 0x00010000;
+    UNIT_MINIPET    = 0x00010000;
 } {
     versions = "2.4.3";
 }
 
 flag SpellCastTargetFlags : u32 {
-    SELF = 0x00000000;
+    SELF            = 0x00000000;
     /// not used in any spells as of 2.4.3 (can be set dynamically)
-    UNUSED1 = 0x00000001;
+    UNUSED1         = 0x00000001;
     /// pguid
-    UNIT = 0x00000002;
+    UNIT            = 0x00000002;
     /// not used in any spells as of 2.4.3 (can be set dynamically) - raid member
-    UNIT_RAID = 0x00000004;
+    UNIT_RAID       = 0x00000004;
     /// not used in any spells as of 2.4.3 (can be set dynamically) - party member
-    UNIT_PARTY = 0x00000008;
+    UNIT_PARTY      = 0x00000008;
     /// pguid
-    ITEM = 0x00000010;
+    ITEM            = 0x00000010;
     /// 3xfloat
     SOURCE_LOCATION = 0x00000020;
     /// 3xfloat
-    DEST_LOCATION = 0x00000040;
+    DEST_LOCATION   = 0x00000040;
     /// `CanAttack` == true
-    UNIT_ENEMY = 0x00000080;
+    UNIT_ENEMY      = 0x00000080;
     /// `CanAssist` == true
-    UNIT_ALLY = 0x00000100;
+    UNIT_ALLY       = 0x00000100;
     /// pguid, `CanAssist` == false
-    CORPSE_ENEMY = 0x00000200;
+    CORPSE_ENEMY    = 0x00000200;
     /// skinning-like effects
-    UNIT_DEAD = 0x00000400;
+    UNIT_DEAD       = 0x00000400;
     /// pguid, 0 spells in 2.4.3
-    GAMEOBJECT = 0x00000800;
+    GAMEOBJECT      = 0x00000800;
     /// pguid, 0 spells
-    TRADE_ITEM = 0x00001000;
+    TRADE_ITEM      = 0x00001000;
     /// string, 0 spells
-    STRING = 0x00002000;
+    STRING          = 0x00002000;
     /// 199 spells, opening object/lock
-    LOCKED = 0x00004000;
+    LOCKED          = 0x00004000;
     /// pguid, `CanAssist` == true
-    CORPSE_ALLY = 0x00008000;
+    CORPSE_ALLY     = 0x00008000;
     /// pguid, not used in any spells as of 2.4.3 (can be set dynamically)
-    UNIT_MINIPET = 0x00010000;
+    UNIT_MINIPET    = 0x00010000;
     /// used in glyph spells
     GLYPH_SLOT      = 0x00020000;
     /// sometimes appears with `DEST_TARGET` spells (may appear or not for a given spell)
@@ -123,8 +123,7 @@ struct SpellCastTargets {
 
     if (target_flags & GAMEOBJECT) {
         PackedGuid gameobject;
-    }
-    else if (target_flags & OBJECT_UNK) {
+    } else if (target_flags & OBJECT_UNK) {
         PackedGuid object_unk;
     }
 
@@ -148,8 +147,7 @@ struct SpellCastTargets {
 
     if (target_flags & CORPSE) {
         PackedGuid corpse;
-    }
-    else if (target_flags & PVP_CORPSE) {
+    } else if (target_flags & PVP_CORPSE) {
         PackedGuid pvp_corpse;
     }
 } {
@@ -160,18 +158,15 @@ struct SpellCastTargets {
     SpellCastTargetFlags target_flags;
     if (target_flags & UNIT) {
         PackedGuid unit_target;
-    }
-    else if (target_flags & UNIT_MINIPET) {
+    } else if (target_flags & UNIT_MINIPET) {
         PackedGuid unit_minipet;
-    }
-    else if (target_flags & UNIT_ENEMY) {
+    } else if (target_flags & UNIT_ENEMY) {
         PackedGuid unit_enemy;
     }
 
     if (target_flags & GAMEOBJECT) {
         PackedGuid gameobject;
-    }
-    else if (target_flags & LOCKED) {
+    } else if (target_flags & LOCKED) {
         PackedGuid locked;
     }
 
@@ -195,8 +190,7 @@ struct SpellCastTargets {
 
     if (target_flags & CORPSE_ALLY) {
         PackedGuid corpse_ally;
-    }
-    else if (target_flags & CORPSE_ENEMY) {
+    } else if (target_flags & CORPSE_ENEMY) {
         PackedGuid corpse_enemy;
     }
 } {
@@ -207,24 +201,19 @@ struct SpellCastTargets {
     SpellCastTargetFlags target_flags;
     if (target_flags & UNIT) {
         PackedGuid unit_target;
-    }
-    else if (target_flags & UNIT_MINIPET) {
+    } else if (target_flags & UNIT_MINIPET) {
         PackedGuid minipet_target;
-    }
-    else if (target_flags & GAMEOBJECT) {
+    } else if (target_flags & GAMEOBJECT) {
         PackedGuid gameobject_target;
-    }
-    else if (target_flags & CORPSE_ENEMY) {
+    } else if (target_flags & CORPSE_ENEMY) {
         PackedGuid enemy_corpse_target;
-    }
-    else if (target_flags & CORPSE_ALLY) {
+    } else if (target_flags & CORPSE_ALLY) {
         PackedGuid ally_corpse_target;
     }
 
     if (target_flags & ITEM) {
         PackedGuid item_target;
-    }
-    else if (target_flags & TRADE_ITEM) {
+    } else if (target_flags & TRADE_ITEM) {
         PackedGuid trade_item_target;
     }
 
@@ -242,193 +231,193 @@ struct SpellCastTargets {
 }
 
 enum ItemClass : u8 {
-    CONSUMABLE = 0;
-    CONTAINER = 1;
-    WEAPON = 2;
-    GEM = 3;
-    ARMOR = 4;
-    REAGENT = 5;
-    PROJECTILE = 6;
+    CONSUMABLE  = 0;
+    CONTAINER   = 1;
+    WEAPON      = 2;
+    GEM         = 3;
+    ARMOR       = 4;
+    REAGENT     = 5;
+    PROJECTILE  = 6;
     TRADE_GOODS = 7;
-    GENERIC = 8;
-    RECIPE = 9;
-    MONEY = 10;
-    QUIVER = 11;
-    QUEST = 12;
-    KEY = 13;
-    PERMANENT = 14;
-    MISC = 15;
+    GENERIC     = 8;
+    RECIPE      = 9;
+    MONEY       = 10;
+    QUIVER      = 11;
+    QUEST       = 12;
+    KEY         = 13;
+    PERMANENT   = 14;
+    MISC        = 15;
 } {
     versions = "1 2";
     rust_base_type = "true";
 }
 
 enum ItemClass : u8 {
-    CONSUMABLE                       = 0;
-    CONTAINER                        = 1;
-    WEAPON                           = 2;
-    GEM                              = 3;
-    ARMOR                            = 4;
-    REAGENT                          = 5;
-    PROJECTILE                       = 6;
-    TRADE_GOODS                      = 7;
-    GENERIC                          = 8;
-    RECIPE                           = 9;
-    MONEY                            = 10;
-    QUIVER                           = 11;
-    QUEST                            = 12;
-    KEY                              = 13;
-    PERMANENT                        = 14;
-    MISC                             = 15;
-    GLYPH                            = 16;
+    CONSUMABLE  = 0;
+    CONTAINER   = 1;
+    WEAPON      = 2;
+    GEM         = 3;
+    ARMOR       = 4;
+    REAGENT     = 5;
+    PROJECTILE  = 6;
+    TRADE_GOODS = 7;
+    GENERIC     = 8;
+    RECIPE      = 9;
+    MONEY       = 10;
+    QUIVER      = 11;
+    QUEST       = 12;
+    KEY         = 13;
+    PERMANENT   = 14;
+    MISC        = 15;
+    GLYPH       = 16;
 } {
     versions = "3.3.5";
     rust_base_type = "true";
 }
 
 enum SpellCastResult : u8 {
-    AFFECTING_COMBAT = 0x00;
-    ALREADY_AT_FULL_HEALTH = 0x01;
-    ALREADY_AT_FULL_MANA = 0x02;
-    ALREADY_BEING_TAMED = 0x03;
-    ALREADY_HAVE_CHARM = 0x04;
-    ALREADY_HAVE_SUMMON = 0x05;
-    ALREADY_OPEN = 0x06;
-    MORE_POWERFUL_SPELL_ACTIVE = 0x07;
-    BAD_IMPLICIT_TARGETS = 0x09;
-    BAD_TARGETS = 0x0A;
-    CANT_BE_CHARMED = 0x0B;
-    CANT_BE_DISENCHANTED = 0x0C;
-    CANT_BE_PROSPECTED = 0x0D;
-    CANT_CAST_ON_TAPPED = 0x0E;
-    CANT_DUEL_WHILE_INVISIBLE = 0x0F;
-    CANT_DUEL_WHILE_STEALTHED = 0x10;
-    CANT_TOO_CLOSE_TO_ENEMY = 0x11;
-    CANT_DO_THAT_YET = 0x12;
-    CASTER_DEAD = 0x13;
-    CHARMED = 0x14;
-    CHEST_IN_USE = 0x15;
-    CONFUSED = 0x16;
-    DONT_REPORT = 0x17;
-    EQUIPPED_ITEM = 0x18;
-    EQUIPPED_ITEM_CLASS = 0x19;
+    AFFECTING_COMBAT             = 0x00;
+    ALREADY_AT_FULL_HEALTH       = 0x01;
+    ALREADY_AT_FULL_MANA         = 0x02;
+    ALREADY_BEING_TAMED          = 0x03;
+    ALREADY_HAVE_CHARM           = 0x04;
+    ALREADY_HAVE_SUMMON          = 0x05;
+    ALREADY_OPEN                 = 0x06;
+    MORE_POWERFUL_SPELL_ACTIVE   = 0x07;
+    BAD_IMPLICIT_TARGETS         = 0x09;
+    BAD_TARGETS                  = 0x0A;
+    CANT_BE_CHARMED              = 0x0B;
+    CANT_BE_DISENCHANTED         = 0x0C;
+    CANT_BE_PROSPECTED           = 0x0D;
+    CANT_CAST_ON_TAPPED          = 0x0E;
+    CANT_DUEL_WHILE_INVISIBLE    = 0x0F;
+    CANT_DUEL_WHILE_STEALTHED    = 0x10;
+    CANT_TOO_CLOSE_TO_ENEMY      = 0x11;
+    CANT_DO_THAT_YET             = 0x12;
+    CASTER_DEAD                  = 0x13;
+    CHARMED                      = 0x14;
+    CHEST_IN_USE                 = 0x15;
+    CONFUSED                     = 0x16;
+    DONT_REPORT                  = 0x17;
+    EQUIPPED_ITEM                = 0x18;
+    EQUIPPED_ITEM_CLASS          = 0x19;
     EQUIPPED_ITEM_CLASS_MAINHAND = 0x1A;
-    EQUIPPED_ITEM_CLASS_OFFHAND = 0x1B;
-    ERROR = 0x1C;
-    FIZZLE = 0x1D;
-    FLEEING = 0x1E;
-    FOOD_LOWLEVEL = 0x1F;
-    HIGHLEVEL = 0x20;
-    IMMUNE = 0x22;
-    INTERRUPTED = 0x23;
-    INTERRUPTED_COMBAT = 0x24;
-    ITEM_ALREADY_ENCHANTED = 0x25;
-    ITEM_GONE = 0x26;
-    ENCHANT_NOT_EXISTING_ITEM = 0x27;
-    ITEM_NOT_READY = 0x28;
-    LEVEL_REQUIREMENT = 0x29;
-    LINE_OF_SIGHT = 0x2A;
-    LOWLEVEL = 0x2B;
-    SKILL_NOT_HIGH_ENOUGH = 0x2C;
-    MAINHAND_EMPTY = 0x2D;
-    MOVING = 0x2E;
-    NEED_AMMO = 0x2F;
-    NEED_REQUIRES_SOMETHING = 0x30;
-    NEED_EXOTIC_AMMO = 0x31;
-    NOPATH = 0x32;
-    NOT_BEHIND = 0x33;
-    NOT_FISHABLE = 0x34;
-    NOT_HERE = 0x35;
-    NOT_INFRONT = 0x36;
-    NOT_IN_CONTROL = 0x37;
-    NOT_KNOWN = 0x38;
-    NOT_MOUNTED = 0x39;
-    NOT_ON_TAXI = 0x3A;
-    NOT_ON_TRANSPORT = 0x3B;
-    NOT_READY = 0x3C;
-    NOT_SHAPESHIFT = 0x3D;
-    NOT_STANDING = 0x3E;
+    EQUIPPED_ITEM_CLASS_OFFHAND  = 0x1B;
+    ERROR                        = 0x1C;
+    FIZZLE                       = 0x1D;
+    FLEEING                      = 0x1E;
+    FOOD_LOWLEVEL                = 0x1F;
+    HIGHLEVEL                    = 0x20;
+    IMMUNE                       = 0x22;
+    INTERRUPTED                  = 0x23;
+    INTERRUPTED_COMBAT           = 0x24;
+    ITEM_ALREADY_ENCHANTED       = 0x25;
+    ITEM_GONE                    = 0x26;
+    ENCHANT_NOT_EXISTING_ITEM    = 0x27;
+    ITEM_NOT_READY               = 0x28;
+    LEVEL_REQUIREMENT            = 0x29;
+    LINE_OF_SIGHT                = 0x2A;
+    LOWLEVEL                     = 0x2B;
+    SKILL_NOT_HIGH_ENOUGH        = 0x2C;
+    MAINHAND_EMPTY               = 0x2D;
+    MOVING                       = 0x2E;
+    NEED_AMMO                    = 0x2F;
+    NEED_REQUIRES_SOMETHING      = 0x30;
+    NEED_EXOTIC_AMMO             = 0x31;
+    NOPATH                       = 0x32;
+    NOT_BEHIND                   = 0x33;
+    NOT_FISHABLE                 = 0x34;
+    NOT_HERE                     = 0x35;
+    NOT_INFRONT                  = 0x36;
+    NOT_IN_CONTROL               = 0x37;
+    NOT_KNOWN                    = 0x38;
+    NOT_MOUNTED                  = 0x39;
+    NOT_ON_TAXI                  = 0x3A;
+    NOT_ON_TRANSPORT             = 0x3B;
+    NOT_READY                    = 0x3C;
+    NOT_SHAPESHIFT               = 0x3D;
+    NOT_STANDING                 = 0x3E;
     /// rogues trying 'enchant' other's weapon with poison
-    NOT_TRADEABLE = 0x3F;
-    NOT_TRADING = 0x40;
-    NOT_UNSHEATHED = 0x41;
-    NOT_WHILE_GHOST = 0x42;
-    NO_AMMO = 0x43;
-    NO_CHARGES_REMAIN = 0x44;
-    NO_CHAMPION = 0x45;
-    NO_COMBO_POINTS = 0x46;
-    NO_DUELING = 0x47;
-    NO_ENDURANCE = 0x48;
-    NO_FISH = 0x49;
-    NO_ITEMS_WHILE_SHAPESHIFTED = 0x4A;
-    NO_MOUNTS_ALLOWED = 0x4B;
-    NO_PET = 0x4C;
-    NO_POWER = 0x4D;
-    NOTHING_TO_DISPEL = 0x4E;
-    NOTHING_TO_STEAL = 0x4F;
-    ONLY_ABOVEWATER = 0x50;
-    ONLY_DAYTIME = 0x51;
-    ONLY_INDOORS = 0x52;
-    ONLY_MOUNTED = 0x53;
-    ONLY_NIGHTTIME = 0x54;
-    ONLY_OUTDOORS = 0x55;
-    ONLY_SHAPESHIFT = 0x56;
-    ONLY_STEALTHED = 0x57;
-    ONLY_UNDERWATER = 0x58;
-    OUT_OF_RANGE = 0x59;
-    PACIFIED = 0x5A;
-    POSSESSED = 0x5B;
-    REQUIRES_AREA = 0x5D;
-    REQUIRES_SPELL_FOCUS = 0x5E;
-    ROOTED = 0x5F;
-    SILENCED = 0x60;
-    SPELL_IN_PROGRESS = 0x61;
-    SPELL_LEARNED = 0x62;
-    SPELL_UNAVAILABLE = 0x63;
-    STUNNED = 0x64;
-    TARGETS_DEAD = 0x65;
-    TARGET_AFFECTING_COMBAT = 0x66;
-    TARGET_AURASTATE = 0x67;
-    TARGET_DUELING = 0x68;
-    TARGET_ENEMY = 0x69;
-    TARGET_ENRAGED = 0x6A;
-    TARGET_FRIENDLY = 0x6B;
-    TARGET_IN_COMBAT = 0x6C;
-    TARGET_IS_PLAYER = 0x6D;
-    TARGET_NOT_DEAD = 0x6E;
-    TARGET_NOT_IN_PARTY = 0x6F;
-    TARGET_NOT_LOOTED = 0x70;
-    TARGET_NOT_PLAYER = 0x71;
-    TARGET_NO_POCKETS = 0x72;
-    TARGET_NO_WEAPONS = 0x73;
-    TARGET_UNSKINNABLE = 0x74;
-    THIRST_SATIATED = 0x75;
-    TOO_CLOSE = 0x76;
-    TOO_MANY_OF_ITEM = 0x77;
-    TRAINING_POINTS = 0x79;
-    TRY_AGAIN = 0x7A;
-    UNIT_NOT_BEHIND = 0x7B;
-    UNIT_NOT_INFRONT = 0x7C;
-    WRONG_PET_FOOD = 0x7D;
-    NOT_WHILE_FATIGUED = 0x7E;
-    TARGET_NOT_IN_INSTANCE = 0x7F;
-    NOT_WHILE_TRADING = 0x80;
-    TARGET_NOT_IN_RAID = 0x81;
-    DISENCHANT_WHILE_LOOTING = 0x82;
-    PROSPECT_WHILE_LOOTING = 0x83;
-    TARGET_FREEFORALL = 0x85;
-    NO_EDIBLE_CORPSES = 0x86;
-    ONLY_BATTLEGROUNDS = 0x87;
-    TARGET_NOT_GHOST = 0x88;
-    TOO_MANY_SKILLS = 0x89;
-    CANT_USE_NEW_ITEM = 0x8A;
-    WRONG_WEATHER = 0x8B;
-    DAMAGE_IMMUNE = 0x8C;
-    PREVENTED_BY_MECHANIC = 0x8D;
-    PLAY_TIME = 0x8E;
-    REPUTATION = 0x8F;
-    MIN_SKILL = 0x90;
-    UNKNOWN = 0x91;
+    NOT_TRADEABLE                = 0x3F;
+    NOT_TRADING                  = 0x40;
+    NOT_UNSHEATHED               = 0x41;
+    NOT_WHILE_GHOST              = 0x42;
+    NO_AMMO                      = 0x43;
+    NO_CHARGES_REMAIN            = 0x44;
+    NO_CHAMPION                  = 0x45;
+    NO_COMBO_POINTS              = 0x46;
+    NO_DUELING                   = 0x47;
+    NO_ENDURANCE                 = 0x48;
+    NO_FISH                      = 0x49;
+    NO_ITEMS_WHILE_SHAPESHIFTED  = 0x4A;
+    NO_MOUNTS_ALLOWED            = 0x4B;
+    NO_PET                       = 0x4C;
+    NO_POWER                     = 0x4D;
+    NOTHING_TO_DISPEL            = 0x4E;
+    NOTHING_TO_STEAL             = 0x4F;
+    ONLY_ABOVEWATER              = 0x50;
+    ONLY_DAYTIME                 = 0x51;
+    ONLY_INDOORS                 = 0x52;
+    ONLY_MOUNTED                 = 0x53;
+    ONLY_NIGHTTIME               = 0x54;
+    ONLY_OUTDOORS                = 0x55;
+    ONLY_SHAPESHIFT              = 0x56;
+    ONLY_STEALTHED               = 0x57;
+    ONLY_UNDERWATER              = 0x58;
+    OUT_OF_RANGE                 = 0x59;
+    PACIFIED                     = 0x5A;
+    POSSESSED                    = 0x5B;
+    REQUIRES_AREA                = 0x5D;
+    REQUIRES_SPELL_FOCUS         = 0x5E;
+    ROOTED                       = 0x5F;
+    SILENCED                     = 0x60;
+    SPELL_IN_PROGRESS            = 0x61;
+    SPELL_LEARNED                = 0x62;
+    SPELL_UNAVAILABLE            = 0x63;
+    STUNNED                      = 0x64;
+    TARGETS_DEAD                 = 0x65;
+    TARGET_AFFECTING_COMBAT      = 0x66;
+    TARGET_AURASTATE             = 0x67;
+    TARGET_DUELING               = 0x68;
+    TARGET_ENEMY                 = 0x69;
+    TARGET_ENRAGED               = 0x6A;
+    TARGET_FRIENDLY              = 0x6B;
+    TARGET_IN_COMBAT             = 0x6C;
+    TARGET_IS_PLAYER             = 0x6D;
+    TARGET_NOT_DEAD              = 0x6E;
+    TARGET_NOT_IN_PARTY          = 0x6F;
+    TARGET_NOT_LOOTED            = 0x70;
+    TARGET_NOT_PLAYER            = 0x71;
+    TARGET_NO_POCKETS            = 0x72;
+    TARGET_NO_WEAPONS            = 0x73;
+    TARGET_UNSKINNABLE           = 0x74;
+    THIRST_SATIATED              = 0x75;
+    TOO_CLOSE                    = 0x76;
+    TOO_MANY_OF_ITEM             = 0x77;
+    TRAINING_POINTS              = 0x79;
+    TRY_AGAIN                    = 0x7A;
+    UNIT_NOT_BEHIND              = 0x7B;
+    UNIT_NOT_INFRONT             = 0x7C;
+    WRONG_PET_FOOD               = 0x7D;
+    NOT_WHILE_FATIGUED           = 0x7E;
+    TARGET_NOT_IN_INSTANCE       = 0x7F;
+    NOT_WHILE_TRADING            = 0x80;
+    TARGET_NOT_IN_RAID           = 0x81;
+    DISENCHANT_WHILE_LOOTING     = 0x82;
+    PROSPECT_WHILE_LOOTING       = 0x83;
+    TARGET_FREEFORALL            = 0x85;
+    NO_EDIBLE_CORPSES            = 0x86;
+    ONLY_BATTLEGROUNDS           = 0x87;
+    TARGET_NOT_GHOST             = 0x88;
+    TOO_MANY_SKILLS              = 0x89;
+    CANT_USE_NEW_ITEM            = 0x8A;
+    WRONG_WEATHER                = 0x8B;
+    DAMAGE_IMMUNE                = 0x8C;
+    PREVENTED_BY_MECHANIC        = 0x8D;
+    PLAY_TIME                    = 0x8E;
+    REPUTATION                   = 0x8F;
+    MIN_SKILL                    = 0x90;
+    UNKNOWN                      = 0x91;
 } {
     versions = "1.12";
 }
@@ -828,4 +817,3 @@ struct NpcTextUpdateEmote {
 } {
     versions = "1 2 3";
 }
-

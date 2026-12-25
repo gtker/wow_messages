@@ -4,7 +4,7 @@ use crate::vanilla::{
     Area, MeetingStoneStatus,
 };
 
-/// Auto generated from the original `wowm` in file [`wow_message_parser/wowm/world/meetingstone/smsg_meetingstone_setqueue.wowm:14`](https://github.com/gtker/wow_messages/tree/main/wow_message_parser/wowm/world/meetingstone/smsg_meetingstone_setqueue.wowm#L14):
+/// Auto generated from the original `wowm` in file [`wow_message_parser/wowm/world/meetingstone/smsg_meetingstone_setqueue.wowm:13`](https://github.com/gtker/wow_messages/tree/main/wow_message_parser/wowm/world/meetingstone/smsg_meetingstone_setqueue.wowm#L13):
 /// ```text
 /// smsg SMSG_MEETINGSTONE_SETQUEUE = 0x0295 {
 ///     (u32)Area area;
@@ -88,7 +88,7 @@ mod test {
 
     }
 
-    // Generated from `wow_message_parser/wowm/world/meetingstone/smsg_meetingstone_setqueue.wowm` line 22.
+    // Generated from `wow_message_parser/wowm/world/meetingstone/smsg_meetingstone_setqueue.wowm` line 20.
     #[cfg(feature = "sync")]
     #[cfg_attr(feature = "sync", test)]
     fn smsg_meetingstone_setqueue0() {
@@ -108,7 +108,7 @@ mod test {
         assert_eq!(dest, RAW0);
     }
 
-    // Generated from `wow_message_parser/wowm/world/meetingstone/smsg_meetingstone_setqueue.wowm` line 22.
+    // Generated from `wow_message_parser/wowm/world/meetingstone/smsg_meetingstone_setqueue.wowm` line 20.
     #[cfg(feature = "tokio")]
     #[cfg_attr(feature = "tokio", tokio::test)]
     async fn tokio_smsg_meetingstone_setqueue0() {
@@ -128,7 +128,7 @@ mod test {
         assert_eq!(dest, RAW0);
     }
 
-    // Generated from `wow_message_parser/wowm/world/meetingstone/smsg_meetingstone_setqueue.wowm` line 22.
+    // Generated from `wow_message_parser/wowm/world/meetingstone/smsg_meetingstone_setqueue.wowm` line 20.
     #[cfg(feature = "async-std")]
     #[cfg_attr(feature = "async-std", async_std::test)]
     async fn astd_smsg_meetingstone_setqueue0() {

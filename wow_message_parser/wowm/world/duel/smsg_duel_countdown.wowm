@@ -3,4 +3,3 @@
 smsg SMSG_DUEL_COUNTDOWN = 0x02B7 {
     Seconds time;
 }
-

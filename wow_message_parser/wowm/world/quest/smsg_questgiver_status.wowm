@@ -5,7 +5,6 @@ smsg SMSG_QUESTGIVER_STATUS = 0x0183 {
     (u32)QuestGiverStatus status;
 }
 
-
 test SMSG_QUESTGIVER_STATUS {
     guid = 17379390975830472774;
     status = AVAILABLE;

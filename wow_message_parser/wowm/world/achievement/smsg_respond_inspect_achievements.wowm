@@ -1,13 +1,13 @@
 smsg SMSG_RESPOND_INSPECT_ACHIEVEMENTS = 0x046C {
     PackedGuid player;
-    AchievementDoneArray done;   
+    AchievementDoneArray done;
     AchievementInProgressArray in_progress;
 } {
     versions = "3.3.5";
 }
 
 smsg SMSG_ALL_ACHIEVEMENT_DATA = 0x047D {
-    AchievementDoneArray done;   
+    AchievementDoneArray done;
     AchievementInProgressArray in_progress;
 } {
     versions = "3.3.5";

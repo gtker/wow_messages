@@ -5,4 +5,3 @@ smsg SMSG_UPDATE_ACCOUNT_DATA_COMPLETE = 0x463 {
 } {
     versions = "3.3.5";
 }
-

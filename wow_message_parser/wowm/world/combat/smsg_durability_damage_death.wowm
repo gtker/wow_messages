@@ -2,4 +2,3 @@
 
 /// Signals to the client that the death caused 10% durability loss.
 smsg SMSG_DURABILITY_DAMAGE_DEATH = 0x02BD {}
-

@@ -7,4 +7,3 @@ smsg SMSG_SET_PCT_SPELL_MODIFIER = 0x0267 {
     /* TODO NARROW_TYPE Possibly AuraMod? */
     u32 value;
 }
-

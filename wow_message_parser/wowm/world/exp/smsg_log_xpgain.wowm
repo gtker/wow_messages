@@ -1,5 +1,5 @@
 enum ExperienceAwardType : u8 {
-    KILL = 0;
+    KILL     = 0;
     NON_KILL = 1;
 } {
     versions = "1 2 3";
@@ -8,7 +8,7 @@ enum ExperienceAwardType : u8 {
 smsg SMSG_LOG_XPGAIN = 0x01D0 {
     Guid target;
     u32 total_exp;
-    ExperienceAwardType exp_type; 
+    ExperienceAwardType exp_type;
     if (exp_type == KILL) {
         u32 experience_without_rested;
         /// mangoszero sets to 1 and comments: 1 - none 0 - 100% group bonus output
@@ -35,7 +35,7 @@ test SMSG_LOG_XPGAIN {
 smsg SMSG_LOG_XPGAIN = 0x01D0 {
     Guid target;
     u32 total_exp;
-    ExperienceAwardType exp_type; 
+    ExperienceAwardType exp_type;
     if (exp_type == KILL) {
         u32 experience_without_rested;
         /// mangoszero sets to 1 and comments: 1 - none 0 - 100% group bonus output

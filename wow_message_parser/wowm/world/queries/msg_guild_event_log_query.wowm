@@ -10,13 +10,10 @@ struct GuildLogEvent {
     GuildEvent event;
     Guid player1;
     if (event == JOINED
-     || event == LEFT)
-    {
+        || event == LEFT) {
         Guid player2;
-    }
-    else if (event == PROMOTION
-          || event == DEMOTION)
-    {
+    } else if (event == PROMOTION
+        || event == DEMOTION) {
         u8 new_rank;
     }
     u32 unix_time;

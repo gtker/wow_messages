@@ -1,12 +1,11 @@
 /// According to cmangos: byte value (`UNIT_FIELD_BYTES_2`,0)
 enum SheathState : u8 {
     UNARMED = 0;
-    MELEE = 1;
-    RANGED = 2;
+    MELEE   = 1;
+    RANGED  = 2;
 } {
     versions = "1 2 3";
 }
-
 
 /// Says which weapon the client pulls out.
 cmsg CMSG_SETSHEATHED = 0x01E0 {

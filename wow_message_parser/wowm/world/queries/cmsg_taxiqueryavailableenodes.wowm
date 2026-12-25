@@ -3,4 +3,3 @@
 cmsg CMSG_TAXIQUERYAVAILABLENODES = 0x01AC {
     Guid guid;
 }
-

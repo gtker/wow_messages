@@ -8,7 +8,7 @@ enum BattlefieldListLocation : u8 {
     /// lua: ShowBattlefieldList
     BATTLEMASTER = 0;
     /// lua: RequestBattlegroundInstanceInfo
-    UI = 1;
+    UI           = 1;
 } {
     versions = "3.3.5";
 }

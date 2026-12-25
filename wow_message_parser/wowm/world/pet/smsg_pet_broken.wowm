@@ -2,4 +2,3 @@
 
 /// Not implemented in any Wrath emulator.
 smsg SMSG_PET_BROKEN = 0x02AF {}
-

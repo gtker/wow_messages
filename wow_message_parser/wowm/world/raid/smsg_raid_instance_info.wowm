@@ -35,7 +35,6 @@ struct RaidInfo {
     versions = "3.3.5";
 }
 
-
 test SMSG_RAID_INSTANCE_INFO {
     amount_of_raid_infos = 0;
     raid_infos = [

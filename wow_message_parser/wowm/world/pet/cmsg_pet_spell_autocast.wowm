@@ -5,4 +5,3 @@ cmsg CMSG_PET_SPELL_AUTOCAST = 0x02F3 {
     Spell id;
     Bool autocast_enabled;
 }
-

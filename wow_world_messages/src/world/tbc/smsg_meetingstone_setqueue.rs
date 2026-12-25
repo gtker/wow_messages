@@ -4,7 +4,7 @@ use crate::tbc::{
     Area, MeetingStoneStatus,
 };
 
-/// Auto generated from the original `wowm` in file [`wow_message_parser/wowm/world/meetingstone/smsg_meetingstone_setqueue.wowm:14`](https://github.com/gtker/wow_messages/tree/main/wow_message_parser/wowm/world/meetingstone/smsg_meetingstone_setqueue.wowm#L14):
+/// Auto generated from the original `wowm` in file [`wow_message_parser/wowm/world/meetingstone/smsg_meetingstone_setqueue.wowm:13`](https://github.com/gtker/wow_messages/tree/main/wow_message_parser/wowm/world/meetingstone/smsg_meetingstone_setqueue.wowm#L13):
 /// ```text
 /// smsg SMSG_MEETINGSTONE_SETQUEUE = 0x0295 {
 ///     (u32)Area area;

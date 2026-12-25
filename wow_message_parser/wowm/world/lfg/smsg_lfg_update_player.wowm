@@ -14,14 +14,14 @@ enum LfgUpdateType : u8 {
     GROUP_MEMBER_OFFLINE = 15;
     GROUP_DISBAND        = 16;
 } {
-     versions = "3.3.5";
+    versions = "3.3.5";
 }
 
 enum LfgJoinStatus : u8 {
     NOT_JOINED = 0;
-    JOINED = 1;
+    JOINED     = 1;
 } {
-     versions = "3.3.5";
+    versions = "3.3.5";
 }
 
 smsg SMSG_LFG_UPDATE_PLAYER = 0x0367 {

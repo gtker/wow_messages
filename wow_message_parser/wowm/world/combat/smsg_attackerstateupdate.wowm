@@ -1,30 +1,29 @@
 flag HitInfo : u32 {
-    NORMAL_SWING        = 0x00000000;
+    NORMAL_SWING       = 0x00000000;
     /// req correct packet structure
-    UNK1                = 0x00000001;
+    UNK1               = 0x00000001;
     /// no being hit animation on victim without it
-    AFFECTS_VICTIM      = 0x00000002;
-    LEFT_SWING          = 0x00000004;
+    AFFECTS_VICTIM     = 0x00000002;
+    LEFT_SWING         = 0x00000004;
     /// According to vmangos used as crit prior to 1.9.
-    EARLY_CRITICAL_HIT  = 0x00000008;
-    MISS                = 0x00000010;
+    EARLY_CRITICAL_HIT = 0x00000008;
+    MISS               = 0x00000010;
     /// plays absorb sound
-    ABSORB              = 0x00000020;
+    ABSORB             = 0x00000020;
     /// resisted atleast some damage
-    RESIST              = 0x00000040;
-    CRITICAL_HIT        = 0x00000080;
+    RESIST             = 0x00000040;
+    CRITICAL_HIT       = 0x00000080;
     /// wotlk?
-    UNK9                = 0x00000100;
+    UNK9               = 0x00000100;
     /// wotlk?
-    UNK10               = 0x00002000;
-    GLANCING            = 0x00004000;
-    CRUSHING            = 0x00008000;
-    NO_ACTION           = 0x00010000;
-    SWING_NO_HIT_SOUND  = 0x00080000;
+    UNK10              = 0x00002000;
+    GLANCING           = 0x00004000;
+    CRUSHING           = 0x00008000;
+    NO_ACTION          = 0x00010000;
+    SWING_NO_HIT_SOUND = 0x00080000;
 } {
     versions = "1.12 2";
 }
-
 
 struct DamageInfo {
     u32 spell_school_mask;
@@ -53,7 +52,6 @@ smsg SMSG_ATTACKERSTATEUPDATE = 0x014A {
 } {
     paste_versions = "1.12 2.4.3";
 }
-
 
 test SMSG_ATTACKERSTATEUPDATE {
     hit_info = CRITICAL_HIT;
@@ -84,11 +82,11 @@ test SMSG_ATTACKERSTATEUPDATE {
     0x01, /* amount_of_damages */
     /* damages: DamageInfo[amount_of_damages] start */
     /* damages: DamageInfo[amount_of_damages] 0 start */
-        0x00, 0x00, 0x00, 0x00, /* spell_school_mask */
-        0x00, 0x80, 0xA6, 0x44, /* damage_float */
-        0x34, 0x05, 0x00, 0x00, /* damage_uint */
-        0x00, 0x00, 0x00, 0x00, /* absorb */
-        0x00, 0x00, 0x00, 0x00, /* resist */
+    0x00, 0x00, 0x00, 0x00, /* spell_school_mask */
+    0x00, 0x80, 0xA6, 0x44, /* damage_float */
+    0x34, 0x05, 0x00, 0x00, /* damage_uint */
+    0x00, 0x00, 0x00, 0x00, /* absorb */
+    0x00, 0x00, 0x00, 0x00, /* resist */
     /* damages: DamageInfo[amount_of_damages] 0 end */
     /* damages: DamageInfo[amount_of_damages] end */
     0x00, 0x00, 0x00, 0x00, /* damage_state */
@@ -98,4 +96,3 @@ test SMSG_ATTACKERSTATEUPDATE {
 ] {
     versions = "1.12";
 }
-

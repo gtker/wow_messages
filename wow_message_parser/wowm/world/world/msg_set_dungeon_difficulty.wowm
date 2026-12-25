@@ -12,6 +12,3 @@ cmsg MSG_SET_DUNGEON_DIFFICULTY_Client = 0x329 {
 } {
     versions = "2.4.3 3";
 }
-
-
-

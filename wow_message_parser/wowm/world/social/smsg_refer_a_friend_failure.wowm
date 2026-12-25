@@ -1,5 +1,4 @@
-enum ReferAFriendError : u8
-{
+enum ReferAFriendError : u8 {
     NONE                          = 0x00;
     NOT_REFERRED_BY               = 0x01;
     TARGET_TOO_HIGH               = 0x02;
@@ -7,13 +6,13 @@ enum ReferAFriendError : u8
     TOO_FAR                       = 0x04;
     DIFFERENT_FACTION             = 0x05;
     NOT_NOW                       = 0x06;
-    GRANT_LEVEL_MAX             = 0x07;
+    GRANT_LEVEL_MAX               = 0x07;
     NO_TARGET                     = 0x08;
     NOT_IN_GROUP                  = 0x09;
-    SUMMON_LEVEL_MAX            = 0x0A;
+    SUMMON_LEVEL_MAX              = 0x0A;
     SUMMON_COOLDOWN               = 0x0B;
-    INSUFFICIENT_EXPANSION_LEVEL = 0x0C;
-    SUMMON_OFFLINE              = 0x0D;
+    INSUFFICIENT_EXPANSION_LEVEL  = 0x0C;
+    SUMMON_OFFLINE                = 0x0D;
 } {
     versions = "2.4.3 3";
 }

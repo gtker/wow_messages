@@ -1,28 +1,27 @@
 enum GroupType : u8 {
     NORMAL = 0;
-    RAID = 1;
+    RAID   = 1;
 } {
     versions = "1 2";
 }
 
-flag GroupListMemberStatus : u8
-{
+flag GroupListMemberStatus : u8 {
     /// Lua_UnitIsConnected
-    ONLINE    = 0x01;
+    ONLINE  = 0x01;
     /// Lua_UnitIsPVP
-    PVP       = 0x02;
+    PVP     = 0x02;
     /// Lua_UnitIsDead
-    DEAD      = 0x04;
+    DEAD    = 0x04;
     /// Lua_UnitIsGhost
-    GHOST     = 0x08;
+    GHOST   = 0x08;
     /// Lua_UnitIsPVPFreeForAll
-    PVP_FFA   = 0x10;
+    PVP_FFA = 0x10;
     /// used in calls from Lua_GetPlayerMapPosition/Lua_GetBattlefieldFlagPosition, while set they ignore the sent position
-    OFFLINE   = 0x20;
+    OFFLINE = 0x20;
     /// Lua_UnitIsAFK
-    AFK       = 0x40;
+    AFK     = 0x40;
     /// Lua_UnitIsDND
-    DND       = 0x80;
+    DND     = 0x80;
 } {
     versions = "1.12 2 3";
 }
@@ -38,7 +37,7 @@ struct GroupListMember {
 }
 
 smsg SMSG_GROUP_LIST = 0x007D {
-    GroupType group_type;   
+    GroupType group_type;
     /// mangoszero/cmangos/vmangos: own flags (groupid | (assistant?0x80:0))
     u8 flags;
     u32 amount_of_members;
@@ -100,9 +99,9 @@ struct GroupListMember {
 }
 
 enum RaidDifficulty : u8 {
-    TEN_MAN_NORMAL = 0;
+    TEN_MAN_NORMAL         = 0;
     TWENTY_FIVE_MAN_NORMAL = 1;
-    TEN_MAN_HEROIC = 2;
+    TEN_MAN_HEROIC         = 2;
     TWENTY_FIVE_MAN_HEROIC = 3;
 } {
     versions = "3.3.5";

@@ -3,4 +3,3 @@
 cmsg CMSG_STABLE_PET = 0x0270 {
     Guid stable_master;
 }
-

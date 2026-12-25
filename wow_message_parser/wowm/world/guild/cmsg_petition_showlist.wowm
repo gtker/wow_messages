@@ -3,4 +3,3 @@
 cmsg CMSG_PETITION_SHOWLIST = 0x01BB {
     Guid guid;
 }
-

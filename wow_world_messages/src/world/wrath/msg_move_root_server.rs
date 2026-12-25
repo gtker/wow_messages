@@ -6,7 +6,7 @@ use crate::wrath::{
 };
 
 /// There does not appear to be a CMSG version of this MSG.
-/// Auto generated from the original `wowm` in file [`wow_message_parser/wowm/world/movement/msg/msg_move_root.wowm:42`](https://github.com/gtker/wow_messages/tree/main/wow_message_parser/wowm/world/movement/msg/msg_move_root.wowm#L42):
+/// Auto generated from the original `wowm` in file [`wow_message_parser/wowm/world/movement/msg/msg_move_root.wowm:41`](https://github.com/gtker/wow_messages/tree/main/wow_message_parser/wowm/world/movement/msg/msg_move_root.wowm#L41):
 /// ```text
 /// smsg MSG_MOVE_ROOT_Server = 0x00EC {
 ///     MovementInfo info;

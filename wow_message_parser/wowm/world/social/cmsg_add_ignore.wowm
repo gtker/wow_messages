@@ -3,4 +3,3 @@
 cmsg CMSG_ADD_IGNORE = 0x6C {
     CString name;
 }
-

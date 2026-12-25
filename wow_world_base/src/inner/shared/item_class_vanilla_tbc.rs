@@ -1,4 +1,4 @@
-/// Auto generated from the original `wowm` in file [`wow_message_parser/wowm/world/common.wowm:244`](https://github.com/gtker/wow_messages/tree/main/wow_message_parser/wowm/world/common.wowm#L244):
+/// Auto generated from the original `wowm` in file [`wow_message_parser/wowm/world/common.wowm:233`](https://github.com/gtker/wow_messages/tree/main/wow_message_parser/wowm/world/common.wowm#L233):
 /// ```text
 /// enum ItemClass : u8 {
 ///     CONSUMABLE = 0;

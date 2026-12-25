@@ -9,9 +9,9 @@ cmsg CMSG_ZONEUPDATE = 0x01F4 {
 test CMSG_ZONEUPDATE {
     area = ORGRIMMAR;
 } [
-  0x00, 0x08, /* size */
-  0xF4, 0x01, 0x00, 0x00, /* opcode */
-  0x65, 0x06, 0x00, 0x00, /* area */
+    0x00, 0x08, /* size */
+    0xF4, 0x01, 0x00, 0x00, /* opcode */
+    0x65, 0x06, 0x00, 0x00, /* area */
 ] {
     versions = "1.12";
 }
@@ -25,4 +25,3 @@ test CMSG_ZONEUPDATE {
 ] {
     versions = "1.12";
 }
-

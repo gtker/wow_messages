@@ -3,4 +3,3 @@
 cmsg CMSG_BANKER_ACTIVATE = 0x01B7 {
     Guid guid;
 }
-

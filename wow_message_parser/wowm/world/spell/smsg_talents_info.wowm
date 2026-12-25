@@ -1,8 +1,8 @@
 enum TalentInfoType : u8 {
     PLAYER = 0;
-    PET = 1;
+    PET    = 1;
 } {
-     versions = "3.3.5";
+    versions = "3.3.5";
 }
 
 struct TalentInfoSpec {

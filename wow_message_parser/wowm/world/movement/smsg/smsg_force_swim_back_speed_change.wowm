@@ -7,4 +7,3 @@ smsg SMSG_FORCE_SWIM_BACK_SPEED_CHANGE = 0x02DC {
     u32 move_event;
     f32 speed;
 }
-

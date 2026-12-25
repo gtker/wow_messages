@@ -38,4 +38,3 @@ smsg SMSG_SPELLNONMELEEDAMAGELOG = 0x0250 {
 } {
     versions = "3.3.5";
 }
-

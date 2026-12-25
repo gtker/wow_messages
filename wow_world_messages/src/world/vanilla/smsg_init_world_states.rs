@@ -895,7 +895,7 @@ mod test {
 
     }
 
-    // Generated from `wow_message_parser/wowm/world/world/smsg_init_world_states.wowm` line 22.
+    // Generated from `wow_message_parser/wowm/world/world/smsg_init_world_states.wowm` line 20.
     #[cfg(feature = "sync")]
     #[cfg_attr(feature = "sync", test)]
     fn smsg_init_world_states0() {
@@ -915,7 +915,7 @@ mod test {
         assert_eq!(dest, RAW0);
     }
 
-    // Generated from `wow_message_parser/wowm/world/world/smsg_init_world_states.wowm` line 22.
+    // Generated from `wow_message_parser/wowm/world/world/smsg_init_world_states.wowm` line 20.
     #[cfg(feature = "tokio")]
     #[cfg_attr(feature = "tokio", tokio::test)]
     async fn tokio_smsg_init_world_states0() {
@@ -935,7 +935,7 @@ mod test {
         assert_eq!(dest, RAW0);
     }
 
-    // Generated from `wow_message_parser/wowm/world/world/smsg_init_world_states.wowm` line 22.
+    // Generated from `wow_message_parser/wowm/world/world/smsg_init_world_states.wowm` line 20.
     #[cfg(feature = "async-std")]
     #[cfg_attr(feature = "async-std", async_std::test)]
     async fn astd_smsg_init_world_states0() {

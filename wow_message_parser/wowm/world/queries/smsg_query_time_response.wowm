@@ -10,9 +10,9 @@ smsg SMSG_QUERY_TIME_RESPONSE = 0x01CF {
 test SMSG_QUERY_TIME_RESPONSE {
     time = 1632671892;
 } [
-  0x00, 0x06, /* size */
-  0xcf, 0x01, /* opcode */
-  0x94, 0x98, 0x50, 0x61 /* time */
+    0x00, 0x06, /* size */
+    0xcf, 0x01, /* opcode */
+    0x94, 0x98, 0x50, 0x61 /* time */
 ] {
     versions = "1.12";
 }
@@ -27,5 +27,3 @@ smsg SMSG_QUERY_TIME_RESPONSE = 0x01CF {
 } {
     versions = "2.4.3 3";
 }
-
-

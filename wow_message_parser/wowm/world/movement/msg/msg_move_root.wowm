@@ -29,7 +29,6 @@ test MSG_MOVE_ROOT_Server {
     versions = "1.12";
 }
 
-
 /// There does not appear to be a CMSG version of this MSG.
 smsg MSG_MOVE_ROOT_Server = 0x00EC {
     PackedGuid player;

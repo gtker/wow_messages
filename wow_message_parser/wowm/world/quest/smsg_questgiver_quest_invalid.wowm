@@ -3,4 +3,3 @@
 smsg SMSG_QUESTGIVER_QUEST_INVALID = 0x018F {
     QuestFailedReason msg;
 }
-

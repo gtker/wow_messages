@@ -3,4 +3,3 @@
 cmsg CMSG_GROUP_UNINVITE = 0x75 {
     CString name;
 }
-

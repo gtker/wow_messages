@@ -6,7 +6,7 @@ use crate::vanilla::{
     Area, Class, GuildMember, GuildMemberStatus,
 };
 
-/// Auto generated from the original `wowm` in file [`wow_message_parser/wowm/world/guild/smsg_guild_roster.wowm:24`](https://github.com/gtker/wow_messages/tree/main/wow_message_parser/wowm/world/guild/smsg_guild_roster.wowm#L24):
+/// Auto generated from the original `wowm` in file [`wow_message_parser/wowm/world/guild/smsg_guild_roster.wowm:25`](https://github.com/gtker/wow_messages/tree/main/wow_message_parser/wowm/world/guild/smsg_guild_roster.wowm#L25):
 /// ```text
 /// smsg SMSG_GUILD_ROSTER = 0x008A {
 ///     u32 amount_of_members;

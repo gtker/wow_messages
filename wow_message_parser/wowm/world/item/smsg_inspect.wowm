@@ -3,4 +3,3 @@
 smsg SMSG_INSPECT = 0x0115 {
     Guid guid;
 }
-

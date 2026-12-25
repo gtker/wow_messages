@@ -1,4 +1,3 @@
 #tag_all versions "1.12 2 3";
 
-smsg SMSG_LOGOUT_CANCEL_ACK = 0x4F { }
-
+smsg SMSG_LOGOUT_CANCEL_ACK = 0x4F {}

@@ -5,7 +5,7 @@ use crate::wrath::{
     GuildEvent, GuildLogEvent,
 };
 
-/// Auto generated from the original `wowm` in file [`wow_message_parser/wowm/world/queries/msg_guild_event_log_query.wowm:34`](https://github.com/gtker/wow_messages/tree/main/wow_message_parser/wowm/world/queries/msg_guild_event_log_query.wowm#L34):
+/// Auto generated from the original `wowm` in file [`wow_message_parser/wowm/world/queries/msg_guild_event_log_query.wowm:31`](https://github.com/gtker/wow_messages/tree/main/wow_message_parser/wowm/world/queries/msg_guild_event_log_query.wowm#L31):
 /// ```text
 /// smsg MSG_GUILD_EVENT_LOG_QUERY_Server = 0x03FF {
 ///     u8 amount_of_events;

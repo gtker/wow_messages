@@ -6,7 +6,7 @@ smsg SMSG_GROUP_INVITE = 0x6F {
 
 enum PlayerInviteStatus : u8 {
     ALREADY_IN_GROUP = 0;
-    NOT_IN_GROUP = 1;
+    NOT_IN_GROUP     = 1;
 } {
     versions = "3.3.5";
 }

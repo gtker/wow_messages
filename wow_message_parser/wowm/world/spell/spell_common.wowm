@@ -1,7 +1,7 @@
 enum TimerType : u32 {
-    FATIGUE = 0;
-    BREATH = 1;
-    FEIGN_DEATH = 2;
+    FATIGUE       = 0;
+    BREATH        = 1;
+    FEIGN_DEATH   = 2;
     /// Might be a mangos only thing.
     ENVIRONMENTAL = 3;
 } {
@@ -9,17 +9,17 @@ enum TimerType : u32 {
 }
 
 enum SpellMissInfo : u8 {
-    NONE = 0;
-    MISS = 1;
-    RESIST = 2;
-    DODGE = 3;
-    PARRY = 4;
-    BLOCK = 5;
-    EVADE = 6;
-    IMMUNE = 7;
+    NONE    = 0;
+    MISS    = 1;
+    RESIST  = 2;
+    DODGE   = 3;
+    PARRY   = 4;
+    BLOCK   = 5;
+    EVADE   = 6;
+    IMMUNE  = 7;
     IMMUNE2 = 8;
     DEFLECT = 9;
-    ABSORB = 10;
+    ABSORB  = 10;
     REFLECT = 11;
 } {
     versions = "1 2 3";
@@ -35,10 +35,10 @@ struct SpellMiss {
 enum SpellSchool : u8 {
     /// Physical, Armor
     NORMAL = 0;
-    HOLY = 1;
-    FIRE = 2;
+    HOLY   = 1;
+    FIRE   = 2;
     NATURE = 3;
-    FROST = 4;
+    FROST  = 4;
     SHADOW = 5;
     ARCANE = 6;
 } {
@@ -47,20 +47,19 @@ enum SpellSchool : u8 {
 }
 
 flag CastFlags : u16 {
-    NONE = 0x00000000;
+    NONE             = 0x00000000;
     /// mangoszero/cmangos/vmangos: hide in combat log?
     HIDDEN_COMBATLOG = 0x00000001;
-    UNKNOWN2 = 0x00000002;
-    UNKNOWN3 = 0x00000004;
-    UNKNOWN4 = 0x00000008;
-    UNKNOWN5 = 0x00000010;
+    UNKNOWN2         = 0x00000002;
+    UNKNOWN3         = 0x00000004;
+    UNKNOWN4         = 0x00000008;
+    UNKNOWN5         = 0x00000010;
     /// cmangos/vmangos/mangoszero: Projectiles visual
-    AMMO = 0x00000020;
+    AMMO             = 0x00000020;
     /// cmangos/vmangos/mangoszero: !0x41 mask used to call `CGTradeSkillInfo::DoRecast`
-    UNKNOWN7 = 0x00000040;
-    UNKNOWN8 = 0x00000080;
-    UNKNOWN9 = 0x00000100;
+    UNKNOWN7         = 0x00000040;
+    UNKNOWN8         = 0x00000080;
+    UNKNOWN9         = 0x00000100;
 } {
     versions = "1.12 2";
 }
-

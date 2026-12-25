@@ -3,4 +3,3 @@
 smsg SMSG_GROUP_DECLINE = 0x74 {
     CString name;
 }
-

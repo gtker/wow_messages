@@ -5,8 +5,6 @@ smsg SMSG_SET_PROFICIENCY = 0x0127 {
     paste_versions = "1.12 2.4.3 3.3.5";
 }
 
-
-
 test SMSG_SET_PROFICIENCY {
     class = WEAPON;
     item_sub_class_mask = 128;

@@ -3,4 +3,3 @@
 cmsg CMSG_GUILD_MOTD = 0x0091 {
     CString message_of_the_day;
 }
-

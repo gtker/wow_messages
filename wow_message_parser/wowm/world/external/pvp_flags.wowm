@@ -1,6 +1,6 @@
 /// Used in `FactionTemplate.dbc`.
 flag PvpFlags : u16 {
-    PVP_FLAGGED = 0x800;
+    PVP_FLAGGED           = 0x800;
     ATTACK_PVPING_PLAYERS = 0x1000;
 } {
     versions = "1.12";

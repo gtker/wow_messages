@@ -4,4 +4,3 @@ smsg SMSG_CLIENT_CONTROL_UPDATE = 0x0159 {
     PackedGuid guid;
     Bool allow_movement;
 }
-

@@ -1,5 +1,4 @@
-enum LfgType : u8
-{
+enum LfgType : u8 {
     NONE           = 0;
     DUNGEON        = 1;
     RAID           = 2;
@@ -21,9 +20,9 @@ cmsg MSG_LOOKING_FOR_GROUP_Client = 0x01FF {
 
 enum LfgMode : u8 {
     LOOKING_FOR_GROUP = 0;
-    LOOKING_FOR_MORE = 1;
+    LOOKING_FOR_MORE  = 1;
 } {
-     versions = "2.4.3";
+    versions = "2.4.3";
 }
 
 struct LfgPlayerMember {
@@ -43,7 +42,7 @@ struct LfgPlayer {
     u32 amount_of_members;
     LfgPlayerMember[amount_of_members] members;
 } {
-     versions = "2.4.3";
+    versions = "2.4.3";
 }
 
 smsg MSG_LOOKING_FOR_GROUP_Server = 0x01FF {

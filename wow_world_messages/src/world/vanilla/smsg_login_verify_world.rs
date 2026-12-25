@@ -6,7 +6,7 @@ use crate::vanilla::{
 
 /// Message to the client that is has successfully logged into the world and that it should load the map and coordinates.
 /// The positions and orientations do not matter since they can be overwritten in the [`SMSG_UPDATE_OBJECT`](crate::vanilla::SMSG_UPDATE_OBJECT), but the map determines which map the client loads and this is not changeable in [`SMSG_UPDATE_OBJECT`](crate::vanilla::SMSG_UPDATE_OBJECT).
-/// Auto generated from the original `wowm` in file [`wow_message_parser/wowm/world/character_screen/smsg_login_verify_world.wowm:4`](https://github.com/gtker/wow_messages/tree/main/wow_message_parser/wowm/world/character_screen/smsg_login_verify_world.wowm#L4):
+/// Auto generated from the original `wowm` in file [`wow_message_parser/wowm/world/character_screen/smsg_login_verify_world.wowm:3`](https://github.com/gtker/wow_messages/tree/main/wow_message_parser/wowm/world/character_screen/smsg_login_verify_world.wowm#L3):
 /// ```text
 /// smsg SMSG_LOGIN_VERIFY_WORLD = 0x0236 {
 ///     Map map;
@@ -97,7 +97,7 @@ mod test {
 
     }
 
-    // Generated from `wow_message_parser/wowm/world/character_screen/smsg_login_verify_world.wowm` line 11.
+    // Generated from `wow_message_parser/wowm/world/character_screen/smsg_login_verify_world.wowm` line 10.
     #[cfg(feature = "sync")]
     #[cfg_attr(feature = "sync", test)]
     fn smsg_login_verify_world0() {
@@ -117,7 +117,7 @@ mod test {
         assert_eq!(dest, RAW0);
     }
 
-    // Generated from `wow_message_parser/wowm/world/character_screen/smsg_login_verify_world.wowm` line 11.
+    // Generated from `wow_message_parser/wowm/world/character_screen/smsg_login_verify_world.wowm` line 10.
     #[cfg(feature = "tokio")]
     #[cfg_attr(feature = "tokio", tokio::test)]
     async fn tokio_smsg_login_verify_world0() {
@@ -137,7 +137,7 @@ mod test {
         assert_eq!(dest, RAW0);
     }
 
-    // Generated from `wow_message_parser/wowm/world/character_screen/smsg_login_verify_world.wowm` line 11.
+    // Generated from `wow_message_parser/wowm/world/character_screen/smsg_login_verify_world.wowm` line 10.
     #[cfg(feature = "async-std")]
     #[cfg_attr(feature = "async-std", async_std::test)]
     async fn astd_smsg_login_verify_world0() {

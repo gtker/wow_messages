@@ -1,11 +1,11 @@
 enum AuctionHouse : u32 {
-    STORMWIND = 1;
-    ALLIANCE = 2;
-    DARNASSUS = 3;
-    UNDERCITY = 4;
+    STORMWIND     = 1;
+    ALLIANCE      = 2;
+    DARNASSUS     = 3;
+    UNDERCITY     = 4;
     THUNDER_BLUFF = 5;
-    HORDE = 6;
-    GOBLIN = 7;
+    HORDE         = 6;
+    GOBLIN        = 7;
 } {
     versions = "1.12 2 3";
 }

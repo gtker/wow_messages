@@ -8,5 +8,3 @@ cmsg CMSG_BATTLEMASTER_JOIN = 0x02EE {
 } {
     paste_versions = "1.12 2.4.3 3.3.5";
 }
-
-

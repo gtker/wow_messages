@@ -21,7 +21,7 @@ test SMSG_PET_NAME_QUERY_RESPONSE {
 }
 
 enum PetQueryDisabledNames : u8 {
-    PRESENT = 1;
+    PRESENT     = 1;
     NOT_PRESENT = 0;
 } {
     versions = "2.4.3 3";

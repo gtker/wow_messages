@@ -1,12 +1,12 @@
 enum MailType : u8 {
-    NORMAL = 0;
-    AUCTION = 2;
+    NORMAL     = 0;
+    AUCTION    = 2;
     /// client send CMSG_CREATURE_QUERY on this mailmessagetype
-    CREATURE = 3;
+    CREATURE   = 3;
     /// client send CMSG_GAMEOBJECT_QUERY on this mailmessagetype
     GAMEOBJECT = 4;
     /// client send CMSG_ITEM_QUERY on this mailmessagetype
-    ITEM = 5;
+    ITEM       = 5;
 } {
     versions = "1.12 2.4.3 3.3.5";
 }
@@ -17,12 +17,9 @@ struct Mail {
     if (message_type == NORMAL) {
         Guid sender;
     } else if (message_type == CREATURE
-            || message_type == GAMEOBJECT)
-    {
+        || message_type == GAMEOBJECT) {
         u32 sender_id;
-    }
-    else if (message_type == AUCTION)
-    {
+    } else if (message_type == AUCTION) {
         u32 auction_id;
     }
     CString subject;
@@ -57,15 +54,11 @@ struct Mail {
     if (message_type == NORMAL) {
         Guid sender;
     } else if (message_type == CREATURE
-            || message_type == GAMEOBJECT)
-    {
+        || message_type == GAMEOBJECT) {
         u32 sender_id;
-    }
-    else if (message_type == AUCTION)
-    {
+    } else if (message_type == AUCTION) {
         u32 auction_id;
-    }
-    else if (message_type == ITEM) {
+    } else if (message_type == ITEM) {
         Item item;
     }
     Gold cash_on_delivery;
@@ -121,15 +114,11 @@ struct Mail {
     if (message_type == NORMAL) {
         Guid sender;
     } else if (message_type == CREATURE
-            || message_type == GAMEOBJECT)
-    {
+        || message_type == GAMEOBJECT) {
         u32 sender_id;
-    }
-    else if (message_type == AUCTION)
-    {
+    } else if (message_type == AUCTION) {
         u32 auction_id;
-    }
-    else if (message_type == ITEM) {
+    } else if (message_type == ITEM) {
         Item item;
     }
     Gold cash_on_delivery;

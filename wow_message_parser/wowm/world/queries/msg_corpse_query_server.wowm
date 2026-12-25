@@ -1,6 +1,6 @@
 enum CorpseQueryResult : u8 {
     NOT_FOUND = 0;
-    FOUND = 1;
+    FOUND     = 1;
 } {
     versions = "1 2 3";
 }
@@ -27,4 +27,3 @@ smsg MSG_CORPSE_QUERY_Server = 0x0216 {
 } {
     versions = "3.3.5";
 }
-

@@ -3,4 +3,3 @@
 smsg SMSG_PLAYER_SKINNED = 0x02BC {
     Bool spirit_released;
 }
-

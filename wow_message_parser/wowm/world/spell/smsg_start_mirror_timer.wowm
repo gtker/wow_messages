@@ -8,4 +8,3 @@ smsg SMSG_START_MIRROR_TIMER = 0x01D9 {
     Bool is_frozen;
     Spell id;
 }
-

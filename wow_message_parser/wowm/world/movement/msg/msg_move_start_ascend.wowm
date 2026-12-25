@@ -12,7 +12,7 @@ msg MSG_MOVE_START_ASCEND = 0x359 {
 }
 
 smsg MSG_MOVE_START_ASCEND_Server = 0x359 {
-    PackedGuid guid; 
+    PackedGuid guid;
     MovementInfo info;
 } {
     versions = "2.4.3";

@@ -2,8 +2,7 @@ smsg SMSG_ATTACKSWING_NOTINRANGE = 0x0145 {} {
     versions = "1 2 3";
 }
 
-test SMSG_ATTACKSWING_NOTINRANGE {
-} [
+test SMSG_ATTACKSWING_NOTINRANGE {} [
     0x00, 0x02, /* size */
     0x45, 0x01, /* opcode */
 ] {

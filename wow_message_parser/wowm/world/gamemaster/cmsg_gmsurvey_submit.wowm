@@ -20,4 +20,3 @@ cmsg CMSG_GMSURVEY_SUBMIT = 0x032A {
     /// cmangos: Answer comment max sizes in bytes: Vanilla - 8106:8110, TBC - 11459:11463, Wrath - 582:586
     CString answer_comment;
 }
-

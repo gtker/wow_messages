@@ -1,15 +1,15 @@
 enum RollVote : u8 {
-    PASS = 0;
-    NEED = 1;
+    PASS  = 0;
+    NEED  = 1;
     GREED = 2;
 } {
     versions = "1";
 }
 
 enum RollVote : u8 {
-    PASS = 0;
-    NEED = 1;
-    GREED = 2;
+    PASS       = 0;
+    NEED       = 1;
+    GREED      = 2;
     DISENCHANT = 3;
 } {
     versions = "2 3";

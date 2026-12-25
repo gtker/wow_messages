@@ -1,14 +1,14 @@
 enum CalendarStatus : u8 {
-    INVITED         = 0;
-    ACCEPTED        = 1;
-    DECLINED        = 2;
-    CONFIRMED       = 3;
-    OUT             = 4;
-    STANDBY         = 5;
-    SIGNED_UP       = 6;
-    NOT_SIGNED_UP   = 7;
-    TENTATIVE       = 8;
-    REMOVED         = 9;
+    INVITED       = 0;
+    ACCEPTED      = 1;
+    DECLINED      = 2;
+    CONFIRMED     = 3;
+    OUT           = 4;
+    STANDBY       = 5;
+    SIGNED_UP     = 6;
+    NOT_SIGNED_UP = 7;
+    TENTATIVE     = 8;
+    REMOVED       = 9;
 } {
     versions = "3.3.5";
 }

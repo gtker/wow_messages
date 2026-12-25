@@ -7,4 +7,3 @@ cmsg CMSG_TIME_SYNC_RESP = 0x391 {
     /// You can check this against expected values to estimate client latency
     u32 client_ticks;
 }
-

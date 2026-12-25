@@ -46,8 +46,8 @@ test SMSG_SET_FACTION_STANDING {
     0x01, 0x00, 0x00, 0x00, /* amount_of_faction_standings */
     /* faction_standings: FactionStanding[amount_of_faction_standings] start */
     /* faction_standings: FactionStanding[amount_of_faction_standings] 0 start */
-        0x13, 0x00, 0x00, 0x00, /* reputation_id */
-        0x37, 0x00, 0x00, 0x00, /* standing */
+    0x13, 0x00, 0x00, 0x00, /* reputation_id */
+    0x37, 0x00, 0x00, 0x00, /* standing */
     /* faction_standings: FactionStanding[amount_of_faction_standings] 0 end */
     /* faction_standings: FactionStanding[amount_of_faction_standings] end */
 ] {

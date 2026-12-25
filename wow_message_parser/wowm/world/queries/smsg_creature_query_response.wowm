@@ -128,4 +128,3 @@ test SMSG_CREATURE_QUERY_RESPONSE {
 ] {
     versions = "1.12";
 }
-

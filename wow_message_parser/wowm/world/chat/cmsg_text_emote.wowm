@@ -22,4 +22,3 @@ test CMSG_TEXT_EMOTE {
 ] {
     versions = "1.12";
 }
-

@@ -1,20 +1,20 @@
 enum PetitionResult : u32 {
-    OK = 0;
-    ALREADY_SIGNED = 1;
+    OK               = 0;
+    ALREADY_SIGNED   = 1;
     ALREADY_IN_GUILD = 2;
-    CANT_SIGN_OWN = 3;
-    NEED_MORE = 4;
-    NOT_SERVER = 5;
+    CANT_SIGN_OWN    = 3;
+    NEED_MORE        = 4;
+    NOT_SERVER       = 5;
 } {
     versions = "1.12";
 }
 
 enum PetitionResult : u32 {
-    OK = 0;
-    ALREADY_SIGNED = 1;
+    OK               = 0;
+    ALREADY_SIGNED   = 1;
     ALREADY_IN_GUILD = 2;
-    CANT_SIGN_OWN = 3;
-    NOT_SERVER = 4;
+    CANT_SIGN_OWN    = 3;
+    NOT_SERVER       = 4;
 } {
     versions = "2.4.3 3";
 }

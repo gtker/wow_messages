@@ -1,8 +1,8 @@
 enum AchievementNameLinkType : u8 {
-    NORMAL = 0;
+    NORMAL    = 0;
     CLICKABLE = 1;
 } {
-     versions = "3.3.5";
+    versions = "3.3.5";
 }
 
 smsg SMSG_SERVER_FIRST_ACHIEVEMENT = 0x0498 {

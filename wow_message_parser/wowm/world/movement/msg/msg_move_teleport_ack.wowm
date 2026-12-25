@@ -17,7 +17,6 @@ smsg MSG_MOVE_TELEPORT_ACK_Server = 0x00C7 {
     paste_versions = "1.12 2.4.3 3.3.5";
 }
 
-
 test MSG_MOVE_TELEPORT_ACK_Client {
     guid = 0;
     movement_counter = 0;
@@ -31,7 +30,6 @@ test MSG_MOVE_TELEPORT_ACK_Client {
 ] {
     versions = "1.12";
 }
-
 
 test MSG_MOVE_TELEPORT_ACK_Server {
     guid = 23;
@@ -53,17 +51,16 @@ test MSG_MOVE_TELEPORT_ACK_Server {
     0x01, 0x17, /* guid */
     0x00, 0x00, 0x00, 0x00, /* movement_counter */
     /* info: MovementInfo start */
-        0x00, 0x00, 0x00, 0x00, /* flags */
-        0x00, 0x00, 0x00, 0x00, /* timestamp */
+    0x00, 0x00, 0x00, 0x00, /* flags */
+    0x00, 0x00, 0x00, 0x00, /* timestamp */
     /* position: Vector4d start */
-            0x00, 0x00, 0x87, 0x45, /* x */
-            0x00, 0xA0, 0x25, 0xC5, /* y */
-            0x00, 0x00, 0x00, 0x00, /* z */
-            0x00, 0x00, 0x00, 0x00, /* orientation */
+    0x00, 0x00, 0x87, 0x45, /* x */
+    0x00, 0xA0, 0x25, 0xC5, /* y */
+    0x00, 0x00, 0x00, 0x00, /* z */
+    0x00, 0x00, 0x00, 0x00, /* orientation */
     /* position: Vector4d end */
-        0x00, 0x00, 0x00, 0x00, /* fall_time */
+    0x00, 0x00, 0x00, 0x00, /* fall_time */
     /* info: MovementInfo end */
 ] {
     versions = "1.12";
 }
-

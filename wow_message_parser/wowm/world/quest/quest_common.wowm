@@ -1,22 +1,22 @@
 enum QuestFailedReason : u32 {
     /// this is default case
-    DONT_HAVE_REQ = 0;
+    DONT_HAVE_REQ                 = 0;
     /// You are not high enough level for that quest.
-    QUEST_FAILED_LOW_LEVEL = 1;
+    QUEST_FAILED_LOW_LEVEL        = 1;
     /// You don't meet the requirements for that quest.
-    QUEST_FAILED_REQS = 2;
+    QUEST_FAILED_REQS             = 2;
     /// Inventory is full. (Also 50. From SMSG_QUESTGIVER_QUEST_FAILED)
-    QUEST_FAILED_INVENTORY_FULL = 4;
+    QUEST_FAILED_INVENTORY_FULL   = 4;
     /// That quest is not available to your race.
-    QUEST_FAILED_WRONG_RACE = 6;
+    QUEST_FAILED_WRONG_RACE       = 6;
     /// You can only be on one timed quest at a time.
-    QUEST_ONLY_ONE_TIMED = 12;
+    QUEST_ONLY_ONE_TIMED          = 12;
     /// You are already on that quest.
-    QUEST_ALREADY_ON = 13;
+    QUEST_ALREADY_ON              = 13;
     /// Duplicate item found. (From SMSG_QUESTGIVER_QUEST_FAILED)
-    QUEST_FAILED_DUPLICATE_ITEM = 17;
+    QUEST_FAILED_DUPLICATE_ITEM   = 17;
     /// You don't have the required items with you. Check storage.
-    QUEST_FAILED_MISSING_ITEMS = 20;
+    QUEST_FAILED_MISSING_ITEMS    = 20;
     /// You don't have enough money for that quest.
     QUEST_FAILED_NOT_ENOUGH_MONEY = 22;
 } {
@@ -25,29 +25,29 @@ enum QuestFailedReason : u32 {
 
 enum QuestFailedReason : u32 {
     /// this is default case
-    DONT_HAVE_REQ = 0;
+    DONT_HAVE_REQ                 = 0;
     /// You are not high enough level for that quest.
-    QUEST_FAILED_LOW_LEVEL = 1;
+    QUEST_FAILED_LOW_LEVEL        = 1;
     /// That quest is not available to your race.
-    QUEST_FAILED_WRONG_RACE = 6;
+    QUEST_FAILED_WRONG_RACE       = 6;
     /// You have completed that quest.
-    QUEST_ALREADY_DONE = 7;
+    QUEST_ALREADY_DONE            = 7;
     /// You can only be on one timed quest at a time.
-    QUEST_ONLY_ONE_TIMED = 12;
+    QUEST_ONLY_ONE_TIMED          = 12;
     /// You are already on that quest.
-    QUEST_ALREADY_ON = 13;
+    QUEST_ALREADY_ON              = 13;
     /// This quest requires an expansion enabled account.
-    QUEST_FAILED_EXPANSION = 16;
+    QUEST_FAILED_EXPANSION        = 16;
     /// You are already on that quest.
-    QUEST_ALREADY_ON2 = 18;
+    QUEST_ALREADY_ON2             = 18;
     /// You don't have the required items with you. Check storage.
-    QUEST_FAILED_MISSING_ITEMS = 21;
+    QUEST_FAILED_MISSING_ITEMS    = 21;
     /// You don't have enough money for that quest.
     QUEST_FAILED_NOT_ENOUGH_MONEY = 23;
     /// You have already completed 10 daily quests today.
-    DAILY_QUESTS_REMAINING = 26;
+    DAILY_QUESTS_REMAINING        = 26;
     /// You cannot complete quests once you have reached tired time.
-    QUEST_FAILED_CAIS = 27;
+    QUEST_FAILED_CAIS             = 27;
 } {
     versions = "2.4.3";
 }
@@ -83,50 +83,50 @@ enum QuestFailedReason : u32 {
 }
 
 enum QuestGiverStatus : u8 {
-    NONE = 0;
+    NONE        = 0;
     UNAVAILABLE = 1;
-    CHAT = 2;
-    INCOMPLETE = 3;
-    REWARD_REP = 4;
-    AVAILABLE = 5;
+    CHAT        = 2;
+    INCOMPLETE  = 3;
+    REWARD_REP  = 4;
+    AVAILABLE   = 5;
     /// red dot on minimap
-    REWARD_OLD = 6;
+    REWARD_OLD  = 6;
     /// yellow dot on minimap
-    REWARD2 = 7;
+    REWARD2     = 7;
 } {
     versions = "1.12";
 }
 
 enum QuestGiverStatus : u8 {
-    NONE = 0;
-    UNAVAILABLE = 1;
-    CHAT = 2;
-    INCOMPLETE = 3;
-    REWARD_REP = 4;
+    NONE          = 0;
+    UNAVAILABLE   = 1;
+    CHAT          = 2;
+    INCOMPLETE    = 3;
+    REWARD_REP    = 4;
     AVAILABLE_REP = 5;
-    AVAILABLE = 6;
+    AVAILABLE     = 6;
     /// red dot on minimap
-    REWARD_OLD = 7;
+    REWARD_OLD    = 7;
     /// yellow dot on minimap
-    REWARD2 = 8;
+    REWARD2       = 8;
 } {
     versions = "2.4.3";
 }
 
 enum QuestGiverStatus : u8 {
-    NONE                     = 0;
-    UNAVAILABLE              = 1;
-    LOW_LEVEL_AVAILABLE      = 2;
-    LOW_LEVEL_REWARD_REP     = 3;
-    LOW_LEVEL_AVAILABLE_REP  = 4;
-    INCOMPLETE               = 5;
-    REWARD_REP               = 6;
-    AVAILABLE_REP            = 7;
-    AVAILABLE                = 8;
+    NONE                    = 0;
+    UNAVAILABLE             = 1;
+    LOW_LEVEL_AVAILABLE     = 2;
+    LOW_LEVEL_REWARD_REP    = 3;
+    LOW_LEVEL_AVAILABLE_REP = 4;
+    INCOMPLETE              = 5;
+    REWARD_REP              = 6;
+    AVAILABLE_REP           = 7;
+    AVAILABLE               = 8;
     /// no yellow dot on minimap
-    REWARD2                  = 9;
+    REWARD2                 = 9;
     /// yellow dot on minimap
-    REWARD                   = 10;
+    REWARD                  = 10;
 } {
     versions = "3.3.5";
 }
@@ -137,4 +137,3 @@ struct QuestItemReward {
 } {
     versions = "1 2 3";
 }
-

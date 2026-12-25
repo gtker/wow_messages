@@ -13,4 +13,3 @@ test MSG_AUCTION_HELLO_Client {
 ] {
     versions = "1.12";
 }
-
