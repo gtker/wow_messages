@@ -1,6 +1,16 @@
-#tag_all versions "1 2 3";
-
 smsg SMSG_PLAY_SOUND = 0x02D2 {
     /* TODO NARROW_TYPE Enum? */
     u32 sound_id;
+} {
+    versions = "1 2 3";
+}
+
+test SMSG_PLAY_SOUND {
+    sound_id = 6594;
+} [
+    0x00, 0x06, /* size */
+    0xD2, 0x02, /* opcode */
+    0xC2, 0x19, 0x00, 0x00, /* sound_id */
+] {
+    versions = "1.12";
 }

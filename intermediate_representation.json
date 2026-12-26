@@ -706602,11 +706602,59 @@
             }
           }
         },
-        "tests": [],
+        "tests": [
+          {
+            "subject": "SMSG_PLAY_SOUND",
+            "members": [
+              {
+                "variable_name": "sound_id",
+                "value": {
+                  "test_value_tag": "Integer",
+                  "content": {
+                    "value": "6594",
+                    "original_string": "6594"
+                  }
+                },
+                "tags": {}
+              }
+            ],
+            "raw_bytes": [
+              0,
+              6,
+              210,
+              2,
+              194,
+              25,
+              0,
+              0
+            ],
+            "tags": {
+              "version": {
+                "version_type_tag": "world",
+                "version_type": {
+                  "world_version_tag": "specific",
+                  "versions": [
+                    {
+                      "major": 1,
+                      "minor": 12,
+                      "patch": null,
+                      "build": null
+                    }
+                  ]
+                }
+              }
+            },
+            "file_info": {
+              "file_name": "wow_message_parser/wowm/world/world/smsg_play_sound.wowm",
+              "start_position": 8,
+              "end_position": 16
+            }
+          }
+        ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/world/smsg_play_sound.wowm",
-          "start_position": 3,
-          "end_position": 7
+          "start_position": 1,
+          "end_position": 6
         },
         "only_has_io_error": true,
         "has_manual_size_field": false,
