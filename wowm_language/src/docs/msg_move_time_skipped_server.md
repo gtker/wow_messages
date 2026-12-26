@@ -29,3 +29,13 @@ SMSG have a header of 4 bytes.
 | - | - / - | [PackedGuid](../types/packed-guid.md) | player |  |
 | - | 4 / Little | u32 | time_skipped |  |
 
+### Examples
+
+#### Example 1
+
+```c
+0, 8, // size
+25, 3, // opcode (793)
+1, 2, // player: PackedGuid
+23, 0, 0, 0, // time_skipped: u32
+```

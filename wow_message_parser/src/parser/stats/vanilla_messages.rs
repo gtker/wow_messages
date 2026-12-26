@@ -131,6 +131,7 @@ pub(crate) const DATA: &[Data] = &[
     Data::new("MSG_MOVE_STOP_PITCH", 0x0C1),
     Data::new("MSG_MOVE_SET_RUN_MODE", 0x0C2),
     Data::new("MSG_MOVE_SET_WALK_MODE", 0x0C3),
+    Data::new("MSG_MOVE_TELEPORT", 0x0C5),
     Data::new("MSG_MOVE_TELEPORT_ACK", 0x0C7),
     Data::new("MSG_MOVE_FALL_LAND", 0x0C9),
     Data::new("MSG_MOVE_START_SWIM", 0x0CA),

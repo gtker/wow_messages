@@ -4,3 +4,15 @@ smsg MSG_MOVE_TIME_SKIPPED_Server = 0x0319 {
 } {
     versions = "1 2 3";
 }
+
+test MSG_MOVE_TIME_SKIPPED_Server {
+    player = 2;
+    time_skipped = 23;
+} [
+    0x00, 0x08, /* size */
+    0x19, 0x03, /* opcode */
+    0x01, 0x02, /* player */
+    0x17, 0x00, 0x00, 0x00, /* time_skipped */
+] {
+    versions = "1.12";
+}

@@ -616,8 +616,8 @@ pub mod msg_list_stabled_pets_server_vanilla_tbc_wrath;
 pub mod msg_minimap_ping_client_vanilla_tbc_wrath;
 #[cfg(any(feature = "vanilla", feature = "tbc", feature = "wrath"))]
 pub mod msg_minimap_ping_server_vanilla_tbc_wrath;
-#[cfg(any(feature = "vanilla", feature = "tbc", feature = "wrath"))]
-pub mod msg_move_teleport_ack_client_vanilla_tbc_wrath;
+#[cfg(any(feature = "vanilla", feature = "tbc"))]
+pub mod msg_move_teleport_ack_client_vanilla_tbc;
 #[cfg(any(feature = "tbc", feature = "wrath"))]
 pub mod msg_move_teleport_cheat_server_tbc_wrath;
 #[cfg(any(feature = "vanilla", feature = "tbc", feature = "wrath"))]

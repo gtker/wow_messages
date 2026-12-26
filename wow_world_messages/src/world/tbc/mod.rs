@@ -785,7 +785,7 @@ pub(crate) mod msg_move_stop_turn_client;
 pub use msg_move_stop_turn_client::*;
 pub(crate) mod msg_move_stop_turn_server;
 pub use msg_move_stop_turn_server::*;
-pub use crate::shared::msg_move_teleport_ack_client_vanilla_tbc_wrath::*;
+pub use crate::shared::msg_move_teleport_ack_client_vanilla_tbc::*;
 pub(crate) mod msg_move_teleport_ack_server;
 pub use msg_move_teleport_ack_server::*;
 pub use crate::shared::msg_move_teleport_cheat_server_tbc_wrath::*;

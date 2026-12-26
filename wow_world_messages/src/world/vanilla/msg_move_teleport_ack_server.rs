@@ -5,7 +5,7 @@ use crate::vanilla::MovementInfo;
 
 /// Can be response to [`CMSG_TELEPORT_TO_UNIT`](crate::vanilla::CMSG_TELEPORT_TO_UNIT).
 /// Can also be a response to [`MSG_MOVE_TELEPORT_ACK_Client`](crate::vanilla::MSG_MOVE_TELEPORT_ACK_Client) after being sent.
-/// Auto generated from the original `wowm` in file [`wow_message_parser/wowm/world/movement/msg/msg_move_teleport_ack.wowm:12`](https://github.com/gtker/wow_messages/tree/main/wow_message_parser/wowm/world/movement/msg/msg_move_teleport_ack.wowm#L12):
+/// Auto generated from the original `wowm` in file [`wow_message_parser/wowm/world/movement/msg/msg_move_teleport_ack.wowm:21`](https://github.com/gtker/wow_messages/tree/main/wow_message_parser/wowm/world/movement/msg/msg_move_teleport_ack.wowm#L21):
 /// ```text
 /// smsg MSG_MOVE_TELEPORT_ACK_Server = 0x00C7 {
 ///     PackedGuid guid;
@@ -122,7 +122,7 @@ mod test {
 
     }
 
-    // Generated from `wow_message_parser/wowm/world/movement/msg/msg_move_teleport_ack.wowm` line 34.
+    // Generated from `wow_message_parser/wowm/world/movement/msg/msg_move_teleport_ack.wowm` line 29.
     #[cfg(feature = "sync")]
     #[cfg_attr(feature = "sync", test)]
     fn msg_move_teleport_ack_server0() {
@@ -142,7 +142,7 @@ mod test {
         assert_eq!(dest, RAW0);
     }
 
-    // Generated from `wow_message_parser/wowm/world/movement/msg/msg_move_teleport_ack.wowm` line 34.
+    // Generated from `wow_message_parser/wowm/world/movement/msg/msg_move_teleport_ack.wowm` line 29.
     #[cfg(feature = "tokio")]
     #[cfg_attr(feature = "tokio", tokio::test)]
     async fn tokio_msg_move_teleport_ack_server0() {
@@ -162,7 +162,7 @@ mod test {
         assert_eq!(dest, RAW0);
     }
 
-    // Generated from `wow_message_parser/wowm/world/movement/msg/msg_move_teleport_ack.wowm` line 34.
+    // Generated from `wow_message_parser/wowm/world/movement/msg/msg_move_teleport_ack.wowm` line 29.
     #[cfg(feature = "async-std")]
     #[cfg_attr(feature = "async-std", async_std::test)]
     async fn astd_msg_move_teleport_ack_server0() {

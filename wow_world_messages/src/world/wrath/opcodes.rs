@@ -113,7 +113,6 @@ pub enum ClientOpcodeMessage {
     CMSG_READ_ITEM(CMSG_READ_ITEM),
     CMSG_GAMEOBJ_USE(CMSG_GAMEOBJ_USE),
     CMSG_AREATRIGGER(CMSG_AREATRIGGER),
-    MSG_MOVE_TELEPORT(Box<MSG_MOVE_TELEPORT_Server>),
     MSG_MOVE_TELEPORT_ACK(Box<MSG_MOVE_TELEPORT_ACK_Client>),
     CMSG_MOVE_SET_RAW_POSITION(Box<CMSG_MOVE_SET_RAW_POSITION>),
     CMSG_FORCE_RUN_SPEED_CHANGE_ACK(Box<CMSG_FORCE_RUN_SPEED_CHANGE_ACK>),
@@ -560,7 +559,6 @@ impl ClientOpcodeMessage {
             0x00AD => Ok(Self::CMSG_READ_ITEM(<CMSG_READ_ITEM as crate::Message>::read_body::<crate::traits::private::Internal>(&mut r, body_size).map_err(|a| a.opcode_convert())?)),
             0x00B1 => Ok(Self::CMSG_GAMEOBJ_USE(<CMSG_GAMEOBJ_USE as crate::Message>::read_body::<crate::traits::private::Internal>(&mut r, body_size).map_err(|a| a.opcode_convert())?)),
             0x00B4 => Ok(Self::CMSG_AREATRIGGER(<CMSG_AREATRIGGER as crate::Message>::read_body::<crate::traits::private::Internal>(&mut r, body_size).map_err(|a| a.opcode_convert())?)),
-            0x00C5 => Ok(Self::MSG_MOVE_TELEPORT(Box::new(<MSG_MOVE_TELEPORT_Server as crate::Message>::read_body::<crate::traits::private::Internal>(&mut r, body_size).map_err(|a| a.opcode_convert())?))),
             0x00C7 => Ok(Self::MSG_MOVE_TELEPORT_ACK(Box::new(<MSG_MOVE_TELEPORT_ACK_Client as crate::Message>::read_body::<crate::traits::private::Internal>(&mut r, body_size).map_err(|a| a.opcode_convert())?))),
             0x00E1 => Ok(Self::CMSG_MOVE_SET_RAW_POSITION(Box::new(<CMSG_MOVE_SET_RAW_POSITION as crate::Message>::read_body::<crate::traits::private::Internal>(&mut r, body_size).map_err(|a| a.opcode_convert())?))),
             0x00E3 => Ok(Self::CMSG_FORCE_RUN_SPEED_CHANGE_ACK(Box::new(<CMSG_FORCE_RUN_SPEED_CHANGE_ACK as crate::Message>::read_body::<crate::traits::private::Internal>(&mut r, body_size).map_err(|a| a.opcode_convert())?))),
@@ -1075,7 +1073,6 @@ impl ClientOpcodeMessage {
             Self::CMSG_READ_ITEM(c) => c.write_encrypted_client(w, e),
             Self::CMSG_GAMEOBJ_USE(c) => c.write_encrypted_client(w, e),
             Self::CMSG_AREATRIGGER(c) => c.write_encrypted_client(w, e),
-            Self::MSG_MOVE_TELEPORT(c) => c.write_encrypted_client(w, e),
             Self::MSG_MOVE_TELEPORT_ACK(c) => c.write_encrypted_client(w, e),
             Self::CMSG_MOVE_SET_RAW_POSITION(c) => c.write_encrypted_client(w, e),
             Self::CMSG_FORCE_RUN_SPEED_CHANGE_ACK(c) => c.write_encrypted_client(w, e),
@@ -1523,7 +1520,6 @@ impl ClientOpcodeMessage {
             Self::CMSG_READ_ITEM(c) => c.write_unencrypted_client(w),
             Self::CMSG_GAMEOBJ_USE(c) => c.write_unencrypted_client(w),
             Self::CMSG_AREATRIGGER(c) => c.write_unencrypted_client(w),
-            Self::MSG_MOVE_TELEPORT(c) => c.write_unencrypted_client(w),
             Self::MSG_MOVE_TELEPORT_ACK(c) => c.write_unencrypted_client(w),
             Self::CMSG_MOVE_SET_RAW_POSITION(c) => c.write_unencrypted_client(w),
             Self::CMSG_FORCE_RUN_SPEED_CHANGE_ACK(c) => c.write_unencrypted_client(w),
@@ -1971,7 +1967,6 @@ impl ClientOpcodeMessage {
             Self::CMSG_READ_ITEM(c) => c.tokio_write_encrypted_client(w, e).await,
             Self::CMSG_GAMEOBJ_USE(c) => c.tokio_write_encrypted_client(w, e).await,
             Self::CMSG_AREATRIGGER(c) => c.tokio_write_encrypted_client(w, e).await,
-            Self::MSG_MOVE_TELEPORT(c) => c.tokio_write_encrypted_client(w, e).await,
             Self::MSG_MOVE_TELEPORT_ACK(c) => c.tokio_write_encrypted_client(w, e).await,
             Self::CMSG_MOVE_SET_RAW_POSITION(c) => c.tokio_write_encrypted_client(w, e).await,
             Self::CMSG_FORCE_RUN_SPEED_CHANGE_ACK(c) => c.tokio_write_encrypted_client(w, e).await,
@@ -2419,7 +2414,6 @@ impl ClientOpcodeMessage {
             Self::CMSG_READ_ITEM(c) => c.tokio_write_unencrypted_client(w).await,
             Self::CMSG_GAMEOBJ_USE(c) => c.tokio_write_unencrypted_client(w).await,
             Self::CMSG_AREATRIGGER(c) => c.tokio_write_unencrypted_client(w).await,
-            Self::MSG_MOVE_TELEPORT(c) => c.tokio_write_unencrypted_client(w).await,
             Self::MSG_MOVE_TELEPORT_ACK(c) => c.tokio_write_unencrypted_client(w).await,
             Self::CMSG_MOVE_SET_RAW_POSITION(c) => c.tokio_write_unencrypted_client(w).await,
             Self::CMSG_FORCE_RUN_SPEED_CHANGE_ACK(c) => c.tokio_write_unencrypted_client(w).await,
@@ -2867,7 +2861,6 @@ impl ClientOpcodeMessage {
             Self::CMSG_READ_ITEM(c) => c.astd_write_encrypted_client(w, e).await,
             Self::CMSG_GAMEOBJ_USE(c) => c.astd_write_encrypted_client(w, e).await,
             Self::CMSG_AREATRIGGER(c) => c.astd_write_encrypted_client(w, e).await,
-            Self::MSG_MOVE_TELEPORT(c) => c.astd_write_encrypted_client(w, e).await,
             Self::MSG_MOVE_TELEPORT_ACK(c) => c.astd_write_encrypted_client(w, e).await,
             Self::CMSG_MOVE_SET_RAW_POSITION(c) => c.astd_write_encrypted_client(w, e).await,
             Self::CMSG_FORCE_RUN_SPEED_CHANGE_ACK(c) => c.astd_write_encrypted_client(w, e).await,
@@ -3315,7 +3308,6 @@ impl ClientOpcodeMessage {
             Self::CMSG_READ_ITEM(c) => c.astd_write_unencrypted_client(w).await,
             Self::CMSG_GAMEOBJ_USE(c) => c.astd_write_unencrypted_client(w).await,
             Self::CMSG_AREATRIGGER(c) => c.astd_write_unencrypted_client(w).await,
-            Self::MSG_MOVE_TELEPORT(c) => c.astd_write_unencrypted_client(w).await,
             Self::MSG_MOVE_TELEPORT_ACK(c) => c.astd_write_unencrypted_client(w).await,
             Self::CMSG_MOVE_SET_RAW_POSITION(c) => c.astd_write_unencrypted_client(w).await,
             Self::CMSG_FORCE_RUN_SPEED_CHANGE_ACK(c) => c.astd_write_unencrypted_client(w).await,
@@ -3759,7 +3751,7 @@ impl ClientOpcodeMessage {
             Self::CMSG_OPEN_ITEM(c) => crate::Message::to_test_case_string(c),
             Self::CMSG_READ_ITEM(c) => crate::Message::to_test_case_string(c),
             Self::CMSG_GAMEOBJ_USE(c) => crate::Message::to_test_case_string(c),
-            Self::MSG_MOVE_TELEPORT(c) => crate::Message::to_test_case_string(c.as_ref()),
+            Self::MSG_MOVE_TELEPORT_ACK(c) => crate::Message::to_test_case_string(c.as_ref()),
             Self::CMSG_MOVE_SET_RAW_POSITION(c) => crate::Message::to_test_case_string(c.as_ref()),
             Self::CMSG_FORCE_RUN_SPEED_CHANGE_ACK(c) => crate::Message::to_test_case_string(c.as_ref()),
             Self::CMSG_FORCE_RUN_BACK_SPEED_CHANGE_ACK(c) => crate::Message::to_test_case_string(c.as_ref()),
@@ -4151,7 +4143,6 @@ impl ClientOpcodeMessage {
             Self::CMSG_READ_ITEM(_) => "CMSG_READ_ITEM",
             Self::CMSG_GAMEOBJ_USE(_) => "CMSG_GAMEOBJ_USE",
             Self::CMSG_AREATRIGGER(_) => "CMSG_AREATRIGGER",
-            Self::MSG_MOVE_TELEPORT(_) => "MSG_MOVE_TELEPORT_Server",
             Self::MSG_MOVE_TELEPORT_ACK(_) => "MSG_MOVE_TELEPORT_ACK_Client",
             Self::CMSG_MOVE_SET_RAW_POSITION(_) => "CMSG_MOVE_SET_RAW_POSITION",
             Self::CMSG_FORCE_RUN_SPEED_CHANGE_ACK(_) => "CMSG_FORCE_RUN_SPEED_CHANGE_ACK",
@@ -4601,7 +4592,6 @@ impl std::fmt::Display for ClientOpcodeMessage {
             ClientOpcodeMessage::CMSG_READ_ITEM(_) => "CMSG_READ_ITEM",
             ClientOpcodeMessage::CMSG_GAMEOBJ_USE(_) => "CMSG_GAMEOBJ_USE",
             ClientOpcodeMessage::CMSG_AREATRIGGER(_) => "CMSG_AREATRIGGER",
-            ClientOpcodeMessage::MSG_MOVE_TELEPORT(_) => "MSG_MOVE_TELEPORT_Server",
             ClientOpcodeMessage::MSG_MOVE_TELEPORT_ACK(_) => "MSG_MOVE_TELEPORT_ACK_Client",
             ClientOpcodeMessage::CMSG_MOVE_SET_RAW_POSITION(_) => "CMSG_MOVE_SET_RAW_POSITION",
             ClientOpcodeMessage::CMSG_FORCE_RUN_SPEED_CHANGE_ACK(_) => "CMSG_FORCE_RUN_SPEED_CHANGE_ACK",
@@ -5559,12 +5549,6 @@ impl From<CMSG_GAMEOBJ_USE> for ClientOpcodeMessage {
 impl From<CMSG_AREATRIGGER> for ClientOpcodeMessage {
     fn from(c: CMSG_AREATRIGGER) -> Self {
         Self::CMSG_AREATRIGGER(c)
-    }
-}
-
-impl From<MSG_MOVE_TELEPORT_Server> for ClientOpcodeMessage {
-    fn from(c: MSG_MOVE_TELEPORT_Server) -> Self {
-        Self::MSG_MOVE_TELEPORT(Box::new(c))
     }
 }
 
@@ -7677,6 +7661,7 @@ pub enum ServerOpcodeMessage {
     SMSG_READ_ITEM_FAILED(SMSG_READ_ITEM_FAILED),
     SMSG_ITEM_COOLDOWN(Box<SMSG_ITEM_COOLDOWN>),
     SMSG_GAMEOBJECT_CUSTOM_ANIM(Box<SMSG_GAMEOBJECT_CUSTOM_ANIM>),
+    MSG_MOVE_TELEPORT(Box<MSG_MOVE_TELEPORT_Server>),
     MSG_MOVE_TELEPORT_CHEAT(Box<MSG_MOVE_TELEPORT_CHEAT_Server>),
     MSG_MOVE_TELEPORT_ACK(Box<MSG_MOVE_TELEPORT_ACK_Server>),
     SMSG_MONSTER_MOVE(Box<SMSG_MONSTER_MOVE>),
@@ -8201,6 +8186,7 @@ impl ServerOpcodeMessage {
             0x00AF => Ok(Self::SMSG_READ_ITEM_FAILED(<SMSG_READ_ITEM_FAILED as crate::Message>::read_body::<crate::traits::private::Internal>(&mut r, body_size).map_err(|a| a.opcode_convert())?)),
             0x00B0 => Ok(Self::SMSG_ITEM_COOLDOWN(Box::new(<SMSG_ITEM_COOLDOWN as crate::Message>::read_body::<crate::traits::private::Internal>(&mut r, body_size).map_err(|a| a.opcode_convert())?))),
             0x00B3 => Ok(Self::SMSG_GAMEOBJECT_CUSTOM_ANIM(Box::new(<SMSG_GAMEOBJECT_CUSTOM_ANIM as crate::Message>::read_body::<crate::traits::private::Internal>(&mut r, body_size).map_err(|a| a.opcode_convert())?))),
+            0x00C5 => Ok(Self::MSG_MOVE_TELEPORT(Box::new(<MSG_MOVE_TELEPORT_Server as crate::Message>::read_body::<crate::traits::private::Internal>(&mut r, body_size).map_err(|a| a.opcode_convert())?))),
             0x00C6 => Ok(Self::MSG_MOVE_TELEPORT_CHEAT(Box::new(<MSG_MOVE_TELEPORT_CHEAT_Server as crate::Message>::read_body::<crate::traits::private::Internal>(&mut r, body_size).map_err(|a| a.opcode_convert())?))),
             0x00C7 => Ok(Self::MSG_MOVE_TELEPORT_ACK(Box::new(<MSG_MOVE_TELEPORT_ACK_Server as crate::Message>::read_body::<crate::traits::private::Internal>(&mut r, body_size).map_err(|a| a.opcode_convert())?))),
             0x00DD => Ok(Self::SMSG_MONSTER_MOVE(Box::new(<SMSG_MONSTER_MOVE as crate::Message>::read_body::<crate::traits::private::Internal>(&mut r, body_size).map_err(|a| a.opcode_convert())?))),
@@ -8874,6 +8860,7 @@ impl ServerOpcodeMessage {
             Self::SMSG_READ_ITEM_FAILED(c) => c.write_encrypted_server(w, e),
             Self::SMSG_ITEM_COOLDOWN(c) => c.write_encrypted_server(w, e),
             Self::SMSG_GAMEOBJECT_CUSTOM_ANIM(c) => c.write_encrypted_server(w, e),
+            Self::MSG_MOVE_TELEPORT(c) => c.write_encrypted_server(w, e),
             Self::MSG_MOVE_TELEPORT_CHEAT(c) => c.write_encrypted_server(w, e),
             Self::MSG_MOVE_TELEPORT_ACK(c) => c.write_encrypted_server(w, e),
             Self::SMSG_MONSTER_MOVE(c) => c.write_encrypted_server(w, e),
@@ -9399,6 +9386,7 @@ impl ServerOpcodeMessage {
             Self::SMSG_READ_ITEM_FAILED(c) => c.write_unencrypted_server(w),
             Self::SMSG_ITEM_COOLDOWN(c) => c.write_unencrypted_server(w),
             Self::SMSG_GAMEOBJECT_CUSTOM_ANIM(c) => c.write_unencrypted_server(w),
+            Self::MSG_MOVE_TELEPORT(c) => c.write_unencrypted_server(w),
             Self::MSG_MOVE_TELEPORT_CHEAT(c) => c.write_unencrypted_server(w),
             Self::MSG_MOVE_TELEPORT_ACK(c) => c.write_unencrypted_server(w),
             Self::SMSG_MONSTER_MOVE(c) => c.write_unencrypted_server(w),
@@ -9924,6 +9912,7 @@ impl ServerOpcodeMessage {
             Self::SMSG_READ_ITEM_FAILED(c) => c.tokio_write_encrypted_server(w, e).await,
             Self::SMSG_ITEM_COOLDOWN(c) => c.tokio_write_encrypted_server(w, e).await,
             Self::SMSG_GAMEOBJECT_CUSTOM_ANIM(c) => c.tokio_write_encrypted_server(w, e).await,
+            Self::MSG_MOVE_TELEPORT(c) => c.tokio_write_encrypted_server(w, e).await,
             Self::MSG_MOVE_TELEPORT_CHEAT(c) => c.tokio_write_encrypted_server(w, e).await,
             Self::MSG_MOVE_TELEPORT_ACK(c) => c.tokio_write_encrypted_server(w, e).await,
             Self::SMSG_MONSTER_MOVE(c) => c.tokio_write_encrypted_server(w, e).await,
@@ -10449,6 +10438,7 @@ impl ServerOpcodeMessage {
             Self::SMSG_READ_ITEM_FAILED(c) => c.tokio_write_unencrypted_server(w).await,
             Self::SMSG_ITEM_COOLDOWN(c) => c.tokio_write_unencrypted_server(w).await,
             Self::SMSG_GAMEOBJECT_CUSTOM_ANIM(c) => c.tokio_write_unencrypted_server(w).await,
+            Self::MSG_MOVE_TELEPORT(c) => c.tokio_write_unencrypted_server(w).await,
             Self::MSG_MOVE_TELEPORT_CHEAT(c) => c.tokio_write_unencrypted_server(w).await,
             Self::MSG_MOVE_TELEPORT_ACK(c) => c.tokio_write_unencrypted_server(w).await,
             Self::SMSG_MONSTER_MOVE(c) => c.tokio_write_unencrypted_server(w).await,
@@ -10974,6 +10964,7 @@ impl ServerOpcodeMessage {
             Self::SMSG_READ_ITEM_FAILED(c) => c.astd_write_encrypted_server(w, e).await,
             Self::SMSG_ITEM_COOLDOWN(c) => c.astd_write_encrypted_server(w, e).await,
             Self::SMSG_GAMEOBJECT_CUSTOM_ANIM(c) => c.astd_write_encrypted_server(w, e).await,
+            Self::MSG_MOVE_TELEPORT(c) => c.astd_write_encrypted_server(w, e).await,
             Self::MSG_MOVE_TELEPORT_CHEAT(c) => c.astd_write_encrypted_server(w, e).await,
             Self::MSG_MOVE_TELEPORT_ACK(c) => c.astd_write_encrypted_server(w, e).await,
             Self::SMSG_MONSTER_MOVE(c) => c.astd_write_encrypted_server(w, e).await,
@@ -11499,6 +11490,7 @@ impl ServerOpcodeMessage {
             Self::SMSG_READ_ITEM_FAILED(c) => c.astd_write_unencrypted_server(w).await,
             Self::SMSG_ITEM_COOLDOWN(c) => c.astd_write_unencrypted_server(w).await,
             Self::SMSG_GAMEOBJECT_CUSTOM_ANIM(c) => c.astd_write_unencrypted_server(w).await,
+            Self::MSG_MOVE_TELEPORT(c) => c.astd_write_unencrypted_server(w).await,
             Self::MSG_MOVE_TELEPORT_CHEAT(c) => c.astd_write_unencrypted_server(w).await,
             Self::MSG_MOVE_TELEPORT_ACK(c) => c.astd_write_unencrypted_server(w).await,
             Self::SMSG_MONSTER_MOVE(c) => c.astd_write_unencrypted_server(w).await,
@@ -12029,6 +12021,7 @@ impl ServerOpcodeMessage {
             Self::SMSG_READ_ITEM_FAILED(c) => crate::Message::to_test_case_string(c),
             Self::SMSG_ITEM_COOLDOWN(c) => crate::Message::to_test_case_string(c.as_ref()),
             Self::SMSG_GAMEOBJECT_CUSTOM_ANIM(c) => crate::Message::to_test_case_string(c.as_ref()),
+            Self::MSG_MOVE_TELEPORT(c) => crate::Message::to_test_case_string(c.as_ref()),
             Self::MSG_MOVE_TELEPORT_CHEAT(c) => crate::Message::to_test_case_string(c.as_ref()),
             Self::MSG_MOVE_TELEPORT_ACK(c) => crate::Message::to_test_case_string(c.as_ref()),
             Self::SMSG_MONSTER_MOVE(c) => crate::Message::to_test_case_string(c.as_ref()),
@@ -12249,7 +12242,6 @@ impl ServerOpcodeMessage {
             Self::SMSG_SPLINE_MOVE_LAND_WALK(c) => crate::Message::to_test_case_string(c),
             Self::SMSG_SPLINE_MOVE_START_SWIM(c) => crate::Message::to_test_case_string(c),
             Self::SMSG_SPLINE_MOVE_STOP_SWIM(c) => crate::Message::to_test_case_string(c),
-            Self::MSG_MOVE_TIME_SKIPPED(c) => crate::Message::to_test_case_string(c.as_ref()),
             Self::SMSG_INVALIDATE_PLAYER(c) => crate::Message::to_test_case_string(c),
             Self::SMSG_INSTANCE_RESET(c) => crate::Message::to_test_case_string(c),
             Self::SMSG_INSTANCE_RESET_FAILED(c) => crate::Message::to_test_case_string(c),
@@ -12510,6 +12502,7 @@ impl ServerOpcodeMessage {
             Self::SMSG_READ_ITEM_FAILED(_) => "SMSG_READ_ITEM_FAILED",
             Self::SMSG_ITEM_COOLDOWN(_) => "SMSG_ITEM_COOLDOWN",
             Self::SMSG_GAMEOBJECT_CUSTOM_ANIM(_) => "SMSG_GAMEOBJECT_CUSTOM_ANIM",
+            Self::MSG_MOVE_TELEPORT(_) => "MSG_MOVE_TELEPORT_Server",
             Self::MSG_MOVE_TELEPORT_CHEAT(_) => "MSG_MOVE_TELEPORT_CHEAT_Server",
             Self::MSG_MOVE_TELEPORT_ACK(_) => "MSG_MOVE_TELEPORT_ACK_Server",
             Self::SMSG_MONSTER_MOVE(_) => "SMSG_MONSTER_MOVE",
@@ -13037,6 +13030,7 @@ impl std::fmt::Display for ServerOpcodeMessage {
             ServerOpcodeMessage::SMSG_READ_ITEM_FAILED(_) => "SMSG_READ_ITEM_FAILED",
             ServerOpcodeMessage::SMSG_ITEM_COOLDOWN(_) => "SMSG_ITEM_COOLDOWN",
             ServerOpcodeMessage::SMSG_GAMEOBJECT_CUSTOM_ANIM(_) => "SMSG_GAMEOBJECT_CUSTOM_ANIM",
+            ServerOpcodeMessage::MSG_MOVE_TELEPORT(_) => "MSG_MOVE_TELEPORT_Server",
             ServerOpcodeMessage::MSG_MOVE_TELEPORT_CHEAT(_) => "MSG_MOVE_TELEPORT_CHEAT_Server",
             ServerOpcodeMessage::MSG_MOVE_TELEPORT_ACK(_) => "MSG_MOVE_TELEPORT_ACK_Server",
             ServerOpcodeMessage::SMSG_MONSTER_MOVE(_) => "SMSG_MONSTER_MOVE",
@@ -13947,6 +13941,12 @@ impl From<SMSG_ITEM_COOLDOWN> for ServerOpcodeMessage {
 impl From<SMSG_GAMEOBJECT_CUSTOM_ANIM> for ServerOpcodeMessage {
     fn from(c: SMSG_GAMEOBJECT_CUSTOM_ANIM) -> Self {
         Self::SMSG_GAMEOBJECT_CUSTOM_ANIM(Box::new(c))
+    }
+}
+
+impl From<MSG_MOVE_TELEPORT_Server> for ServerOpcodeMessage {
+    fn from(c: MSG_MOVE_TELEPORT_Server) -> Self {
+        Self::MSG_MOVE_TELEPORT(Box::new(c))
     }
 }
 

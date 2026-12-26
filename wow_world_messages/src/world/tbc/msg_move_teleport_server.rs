@@ -5,10 +5,11 @@ use crate::tbc::{
     MovementFlags, MovementInfo, TransportInfo, Vector4d,
 };
 
+/// Sent to observing players after the mover has replied with [`MSG_MOVE_TELEPORT_ACK_Client`](crate::vanilla::MSG_MOVE_TELEPORT_ACK_Client).
 /// There does not appear to be a client version of this MSG.
-/// Auto generated from the original `wowm` in file [`wow_message_parser/wowm/world/movement/msg/msg_move_teleport.wowm:2`](https://github.com/gtker/wow_messages/tree/main/wow_message_parser/wowm/world/movement/msg/msg_move_teleport.wowm#L2):
+/// Auto generated from the original `wowm` in file [`wow_message_parser/wowm/world/movement/msg/msg_move_teleport.wowm:3`](https://github.com/gtker/wow_messages/tree/main/wow_message_parser/wowm/world/movement/msg/msg_move_teleport.wowm#L3):
 /// ```text
-/// cmsg MSG_MOVE_TELEPORT_Server = 0x00C5 {
+/// smsg MSG_MOVE_TELEPORT_Server = 0x00C5 {
 ///     PackedGuid player;
 ///     MovementInfo info;
 /// }
@@ -124,10 +125,10 @@ impl crate::Message for MSG_MOVE_TELEPORT_Server {
 
         writeln!(s, "}} [").unwrap();
 
-        let [a, b] = (u16::try_from(self.size() + 4).unwrap()).to_be_bytes();
+        let [a, b] = (u16::try_from(self.size() + 2).unwrap()).to_be_bytes();
         writeln!(s, "    {a:#04X}, {b:#04X}, /* size */").unwrap();
-        let [a, b, c, d] = 197_u32.to_le_bytes();
-        writeln!(s, "    {a:#04X}, {b:#04X}, {c:#04X}, {d:#04X}, /* opcode */").unwrap();
+        let [a, b] = 197_u16.to_le_bytes();
+        writeln!(s, "    {a:#04X}, {b:#04X}, /* opcode */").unwrap();
         let mut bytes: Vec<u8> = Vec::new();
         self.write_into_vec(&mut bytes).unwrap();
         let mut bytes = bytes.into_iter();
@@ -214,7 +215,7 @@ impl crate::Message for MSG_MOVE_TELEPORT_Server {
 }
 
 #[cfg(feature = "tbc")]
-impl crate::tbc::ClientMessage for MSG_MOVE_TELEPORT_Server {}
+impl crate::tbc::ServerMessage for MSG_MOVE_TELEPORT_Server {}
 
 impl MSG_MOVE_TELEPORT_Server {
     pub(crate) const fn size(&self) -> usize {

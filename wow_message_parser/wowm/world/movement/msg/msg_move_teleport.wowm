@@ -1,7 +1,40 @@
+/// Sent to observing players after the mover has replied with [MSG_MOVE_TELEPORT_ACK_Client].
 /// There does not appear to be a client version of this MSG.
-cmsg MSG_MOVE_TELEPORT_Server = 0x00C5 {
+smsg MSG_MOVE_TELEPORT_Server = 0x00C5 {
     PackedGuid player;
     MovementInfo info;
 } {
-    paste_versions = "2.4.3 3.3.5";
+    paste_versions = "1.12 2.4.3 3.3.5";
+}
+
+test MSG_MOVE_TELEPORT_Server {
+    player = 17379390974119197096;
+    info = {
+        flags = WALK_MODE;
+        timestamp = 35957192;
+        position = {
+            x = -9311.797;
+            y = 326.80862;
+            z = 70.213486;
+            orientation = 2.4526448;
+        };
+        fall_time = 0.0;
+    };
+} [
+    0x00, 0x26, /* size */
+    0xC5, 0x00, /* opcode */
+    0xDF, 0xA8, 0x39, 0x01, 0xD1, 0x02, 0x30, 0xF1, /* player */
+    /* info: MovementInfo start */
+    0x00, 0x01, 0x00, 0x00, /* flags */
+    0xC8, 0xA9, 0x24, 0x02, /* timestamp */
+    /* position: Vector4d start */
+    0x30, 0x7F, 0x11, 0xC6, /* x */
+    0x81, 0x67, 0xA3, 0x43, /* y */
+    0x4E, 0x6D, 0x8C, 0x42, /* z */
+    0x22, 0xF8, 0x1C, 0x40, /* orientation */
+    /* position: Vector4d end */
+    0x00, 0x00, 0x00, 0x00, /* fall_time */
+    /* info: MovementInfo end */
+] {
+    versions = "1.12";
 }

@@ -130,6 +130,7 @@ pub const fn opcode_to_name(opcode: u32) -> Option<&'static str> {
         0x00c1 => "MSG_MOVE_STOP_PITCH",
         0x00c2 => "MSG_MOVE_SET_RUN_MODE",
         0x00c3 => "MSG_MOVE_SET_WALK_MODE",
+        0x00c5 => "MSG_MOVE_TELEPORT",
         0x00c7 => "MSG_MOVE_TELEPORT_ACK",
         0x00c9 => "MSG_MOVE_FALL_LAND",
         0x00ca => "MSG_MOVE_START_SWIM",
