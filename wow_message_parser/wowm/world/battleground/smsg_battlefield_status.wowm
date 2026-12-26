@@ -16,10 +16,8 @@ enum StatusId : u32 {
 smsg SMSG_BATTLEFIELD_STATUS = 0x2D4 {
     /// vmangos: players can be in 3 queues at the same time (0..2)
     u32 queue_slot;
+    /// vmangos: a map of 0 (`EASTERN_KINGDOMS`) means the queue slot is empty and nothing else is sent.
     Map map;
-    /* TODO CORRECT_LAYOUT: Is this really Map or Area?
-        Might also be something else (BG only maps).
-    */
     if (map != EASTERN_KINGDOMS) {
         BattlegroundBracket bracket;
         u32 client_instance_id;
@@ -38,6 +36,28 @@ smsg SMSG_BATTLEFIELD_STATUS = 0x2D4 {
     versions = "1.12";
 }
 
+test SMSG_BATTLEFIELD_STATUS {
+    queue_slot = 0;
+    map = ALTERAC_VALLEY;
+    bracket = NONE;
+    client_instance_id = 0;
+    status_id = WAIT_QUEUE;
+    average_wait_time_in_ms = 0;
+    time_in_queue_in_ms = 889125;
+} [
+    0x00, 0x1B, /* size */
+    0xD4, 0x02, /* opcode */
+    0x00, 0x00, 0x00, 0x00, /* queue_slot */
+    0x1E, 0x00, 0x00, 0x00, /* map */
+    0xFF, /* bracket */
+    0x00, 0x00, 0x00, 0x00, /* client_instance_id */
+    0x01, 0x00, 0x00, 0x00, /* status_id */
+    0x00, 0x00, 0x00, 0x00, /* average_wait_time_in_ms */
+    0x25, 0x91, 0x0D, 0x00, /* time_in_queue_in_ms */
+] {
+    versions = "1.12";
+}
+
 /// mangosone treats `arena_type`, `unknown1`, `battleground_type_id`, and `unknown2` as one big u64 and does not send any fields after these if all fields are 0.
 smsg SMSG_BATTLEFIELD_STATUS = 0x2D4 {
     /// vmangos: players can be in 3 queues at the same time (0..2)
@@ -48,17 +68,22 @@ smsg SMSG_BATTLEFIELD_STATUS = 0x2D4 {
     BattlegroundType battleground_type;
     /// mangosone sets to 0x1F90
     u16 unknown2;
-    u32 client_instance_id;
-    Bool rated;
-    StatusId status_id;
-    if (status_id == WAIT_QUEUE) {
-        u32 average_wait_time_in_ms;
-        u32 time_in_queue_in_ms;
-    } else if (status_id == WAIT_JOIN) {
-        u32 time_to_remove_in_queue_in_ms;
-    } else if (status_id == IN_PROGRESS) {
-        u32 time_to_bg_autoleave_in_ms;
-        u32 time_to_bg_start_in_ms;
+    if (battleground_type != NONE) {
+        u32 client_instance_id;
+        Bool rated;
+        StatusId status_id;
+        if (status_id == WAIT_QUEUE) {
+            u32 average_wait_time_in_ms;
+            u32 time_in_queue_in_ms;
+        } else if (status_id == WAIT_JOIN) {
+            Map map1;
+            u32 time_to_remove_in_queue_in_ms;
+        } else if (status_id == IN_PROGRESS) {
+            Map map2;
+            u32 time_to_bg_autoleave_in_ms;
+            u32 time_to_bg_start_in_ms;
+            ArenaFaction faction;
+        }
     }
 } {
     versions = "2.4.3";
@@ -90,26 +115,28 @@ smsg SMSG_BATTLEFIELD_STATUS = 0x2D4 {
     BattlegroundType battleground_type;
     /// azerothcore sets to 0x1F90
     u16 unknown1;
-    u8 minimum_level;
-    u8 maximum_level;
-    u32 client_instance_id;
-    Bool rated;
-    StatusId status_id;
-    if (status_id == WAIT_QUEUE) {
-        u32 average_wait_time_in_ms;
-        u32 time_in_queue_in_ms;
-    } else if (status_id == WAIT_JOIN) {
-        Map map1;
-        /// azerothcore: 3.3.5 unknown
-        u64 unknown2;
-        u32 time_to_remove_in_queue_in_ms;
-    } else if (status_id == IN_PROGRESS) {
-        Map map2;
-        /// azerothcore: 3.3.5 unknown
-        u64 unknown3;
-        u32 time_to_bg_autoleave_in_ms;
-        u32 time_to_bg_start_in_ms;
-        ArenaFaction faction;
+    if (battleground_type != NONE) {
+        u8 minimum_level;
+        u8 maximum_level;
+        u32 client_instance_id;
+        Bool rated;
+        StatusId status_id;
+        if (status_id == WAIT_QUEUE) {
+            u32 average_wait_time_in_ms;
+            u32 time_in_queue_in_ms;
+        } else if (status_id == WAIT_JOIN) {
+            Map map1;
+            /// azerothcore: 3.3.5 unknown
+            u64 unknown2;
+            u32 time_to_remove_in_queue_in_ms;
+        } else if (status_id == IN_PROGRESS) {
+            Map map2;
+            /// azerothcore: 3.3.5 unknown
+            u64 unknown3;
+            u32 time_to_bg_autoleave_in_ms;
+            u32 time_to_bg_start_in_ms;
+            ArenaFaction faction;
+        }
     }
 } {
     versions = "3.3.5";

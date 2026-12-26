@@ -2156,6 +2156,7 @@
       "values": {
         "FIFTIES": 4,
         "FORTIES": 3,
+        "NONE": 255,
         "SIXTY": 5,
         "TENS": 0,
         "THIRTIES": 2,

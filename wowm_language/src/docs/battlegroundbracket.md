@@ -14,6 +14,7 @@ enum BattlegroundBracket : u8 {
     FORTIES = 3;
     FIFTIES = 4;
     SIXTY = 5;
+    NONE = 255;
 }
 ```
 ### Type
@@ -27,6 +28,7 @@ The basic type is `u8`, a 1 byte (8 bit) integer.
 | `FORTIES` | 3 (0x03) | 40-49 |
 | `FIFTIES` | 4 (0x04) | 50-59 |
 | `SIXTY` | 5 (0x05) | 60 |
+| `NONE` | 255 (0xFF) |  |
 
 Used in:
 * [SMSG_BATTLEFIELD_LIST](smsg_battlefield_list.md)

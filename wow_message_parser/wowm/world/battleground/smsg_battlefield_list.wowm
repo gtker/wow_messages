@@ -11,6 +11,7 @@ enum BattlegroundBracket : u8 {
     FIFTIES  = 4;
     /// 60
     SIXTY    = 5;
+    NONE     = 255;
 } {
     versions = "1";
 }

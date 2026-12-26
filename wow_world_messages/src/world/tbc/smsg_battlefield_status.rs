@@ -1,11 +1,11 @@
 use std::io::{Read, Write};
 
 use crate::tbc::{
-    ArenaType, BattlegroundType, StatusId,
+    ArenaFaction, ArenaType, BattlegroundType, Map, StatusId,
 };
 
 /// mangosone treats `arena_type`, `unknown1`, `battleground_type_id`, and `unknown2` as one big u64 and does not send any fields after these if all fields are 0.
-/// Auto generated from the original `wowm` in file [`wow_message_parser/wowm/world/battleground/smsg_battlefield_status.wowm:42`](https://github.com/gtker/wow_messages/tree/main/wow_message_parser/wowm/world/battleground/smsg_battlefield_status.wowm#L42):
+/// Auto generated from the original `wowm` in file [`wow_message_parser/wowm/world/battleground/smsg_battlefield_status.wowm:62`](https://github.com/gtker/wow_messages/tree/main/wow_message_parser/wowm/world/battleground/smsg_battlefield_status.wowm#L62):
 /// ```text
 /// smsg SMSG_BATTLEFIELD_STATUS = 0x02D4 {
 ///     u32 queue_slot;
@@ -13,19 +13,24 @@ use crate::tbc::{
 ///     u8 unknown1;
 ///     BattlegroundType battleground_type;
 ///     u16 unknown2;
-///     u32 client_instance_id;
-///     Bool rated;
-///     StatusId status_id;
-///     if (status_id == WAIT_QUEUE) {
-///         u32 average_wait_time_in_ms;
-///         u32 time_in_queue_in_ms;
-///     }
-///     else if (status_id == WAIT_JOIN) {
-///         u32 time_to_remove_in_queue_in_ms;
-///     }
-///     else if (status_id == IN_PROGRESS) {
-///         u32 time_to_bg_autoleave_in_ms;
-///         u32 time_to_bg_start_in_ms;
+///     if (battleground_type != NONE) {
+///         u32 client_instance_id;
+///         Bool rated;
+///         StatusId status_id;
+///         if (status_id == WAIT_QUEUE) {
+///             u32 average_wait_time_in_ms;
+///             u32 time_in_queue_in_ms;
+///         }
+///         else if (status_id == WAIT_JOIN) {
+///             Map map1;
+///             u32 time_to_remove_in_queue_in_ms;
+///         }
+///         else if (status_id == IN_PROGRESS) {
+///             Map map2;
+///             u32 time_to_bg_autoleave_in_ms;
+///             u32 time_to_bg_start_in_ms;
+///             ArenaFaction faction;
+///         }
 ///     }
 /// }
 /// ```
@@ -36,18 +41,15 @@ pub struct SMSG_BATTLEFIELD_STATUS {
     pub arena_type: ArenaType,
     /// mangosone sets to 0x0D.
     pub unknown1: u8,
-    pub battleground_type: BattlegroundType,
+    pub battleground_type: SMSG_BATTLEFIELD_STATUS_BattlegroundType,
     /// mangosone sets to 0x1F90
     pub unknown2: u16,
-    pub client_instance_id: u32,
-    pub rated: bool,
-    pub status_id: SMSG_BATTLEFIELD_STATUS_StatusId,
 }
 
 impl crate::private::Sealed for SMSG_BATTLEFIELD_STATUS {}
 impl SMSG_BATTLEFIELD_STATUS {
     fn read_inner(mut r: &mut &[u8], body_size: u32) -> Result<Self, crate::errors::ParseErrorKind> {
-        if !(21..=29).contains(&body_size) {
+        if !(12..=34).contains(&body_size) {
             return Err(crate::errors::ParseErrorKind::InvalidSize);
         }
 
@@ -66,61 +68,536 @@ impl SMSG_BATTLEFIELD_STATUS {
         // unknown2: u16
         let unknown2 = crate::util::read_u16_le(&mut r)?;
 
-        // client_instance_id: u32
-        let client_instance_id = crate::util::read_u32_le(&mut r)?;
+        let battleground_type_if = match battleground_type {
+            BattlegroundType::None => SMSG_BATTLEFIELD_STATUS_BattlegroundType::None,
+            BattlegroundType::AlteracValley => {
+                // client_instance_id: u32
+                let client_instance_id = crate::util::read_u32_le(&mut r)?;
 
-        // rated: Bool
-        let rated = crate::util::read_bool_u8(&mut r)?;
+                // rated: Bool
+                let rated = crate::util::read_bool_u8(&mut r)?;
 
-        // status_id: StatusId
-        let status_id = crate::util::read_u32_le(&mut r)?.try_into()?;
+                // status_id: StatusId
+                let status_id = crate::util::read_u32_le(&mut r)?.try_into()?;
 
-        let status_id_if = match status_id {
-            StatusId::None => SMSG_BATTLEFIELD_STATUS_StatusId::None,
-            StatusId::WaitQueue => {
-                // average_wait_time_in_ms: u32
-                let average_wait_time_in_ms = crate::util::read_u32_le(&mut r)?;
+                let status_id_if = match status_id {
+                    StatusId::None => SMSG_BATTLEFIELD_STATUS_StatusId::None,
+                    StatusId::WaitQueue => {
+                        // average_wait_time_in_ms: u32
+                        let average_wait_time_in_ms = crate::util::read_u32_le(&mut r)?;
 
-                // time_in_queue_in_ms: u32
-                let time_in_queue_in_ms = crate::util::read_u32_le(&mut r)?;
+                        // time_in_queue_in_ms: u32
+                        let time_in_queue_in_ms = crate::util::read_u32_le(&mut r)?;
 
-                SMSG_BATTLEFIELD_STATUS_StatusId::WaitQueue {
-                    average_wait_time_in_ms,
-                    time_in_queue_in_ms,
+                        SMSG_BATTLEFIELD_STATUS_StatusId::WaitQueue {
+                            average_wait_time_in_ms,
+                            time_in_queue_in_ms,
+                        }
+                    }
+                    StatusId::WaitJoin => {
+                        // map1: Map
+                        let map1 = crate::util::read_u32_le(&mut r)?.try_into()?;
+
+                        // time_to_remove_in_queue_in_ms: u32
+                        let time_to_remove_in_queue_in_ms = crate::util::read_u32_le(&mut r)?;
+
+                        SMSG_BATTLEFIELD_STATUS_StatusId::WaitJoin {
+                            map1,
+                            time_to_remove_in_queue_in_ms,
+                        }
+                    }
+                    StatusId::InProgress => {
+                        // map2: Map
+                        let map2 = crate::util::read_u32_le(&mut r)?.try_into()?;
+
+                        // time_to_bg_autoleave_in_ms: u32
+                        let time_to_bg_autoleave_in_ms = crate::util::read_u32_le(&mut r)?;
+
+                        // time_to_bg_start_in_ms: u32
+                        let time_to_bg_start_in_ms = crate::util::read_u32_le(&mut r)?;
+
+                        // faction: ArenaFaction
+                        let faction = crate::util::read_u8_le(&mut r)?.try_into()?;
+
+                        SMSG_BATTLEFIELD_STATUS_StatusId::InProgress {
+                            faction,
+                            map2,
+                            time_to_bg_autoleave_in_ms,
+                            time_to_bg_start_in_ms,
+                        }
+                    }
+                    StatusId::WaitLeave => SMSG_BATTLEFIELD_STATUS_StatusId::WaitLeave,
+                };
+
+                SMSG_BATTLEFIELD_STATUS_BattlegroundType::AlteracValley {
+                    client_instance_id,
+                    rated,
+                    status_id: status_id_if,
                 }
             }
-            StatusId::WaitJoin => {
-                // time_to_remove_in_queue_in_ms: u32
-                let time_to_remove_in_queue_in_ms = crate::util::read_u32_le(&mut r)?;
+            BattlegroundType::WarsongGulch => {
+                // client_instance_id: u32
+                let client_instance_id = crate::util::read_u32_le(&mut r)?;
 
-                SMSG_BATTLEFIELD_STATUS_StatusId::WaitJoin {
-                    time_to_remove_in_queue_in_ms,
+                // rated: Bool
+                let rated = crate::util::read_bool_u8(&mut r)?;
+
+                // status_id: StatusId
+                let status_id = crate::util::read_u32_le(&mut r)?.try_into()?;
+
+                let status_id_if = match status_id {
+                    StatusId::None => SMSG_BATTLEFIELD_STATUS_StatusId::None,
+                    StatusId::WaitQueue => {
+                        // average_wait_time_in_ms: u32
+                        let average_wait_time_in_ms = crate::util::read_u32_le(&mut r)?;
+
+                        // time_in_queue_in_ms: u32
+                        let time_in_queue_in_ms = crate::util::read_u32_le(&mut r)?;
+
+                        SMSG_BATTLEFIELD_STATUS_StatusId::WaitQueue {
+                            average_wait_time_in_ms,
+                            time_in_queue_in_ms,
+                        }
+                    }
+                    StatusId::WaitJoin => {
+                        // map1: Map
+                        let map1 = crate::util::read_u32_le(&mut r)?.try_into()?;
+
+                        // time_to_remove_in_queue_in_ms: u32
+                        let time_to_remove_in_queue_in_ms = crate::util::read_u32_le(&mut r)?;
+
+                        SMSG_BATTLEFIELD_STATUS_StatusId::WaitJoin {
+                            map1,
+                            time_to_remove_in_queue_in_ms,
+                        }
+                    }
+                    StatusId::InProgress => {
+                        // map2: Map
+                        let map2 = crate::util::read_u32_le(&mut r)?.try_into()?;
+
+                        // time_to_bg_autoleave_in_ms: u32
+                        let time_to_bg_autoleave_in_ms = crate::util::read_u32_le(&mut r)?;
+
+                        // time_to_bg_start_in_ms: u32
+                        let time_to_bg_start_in_ms = crate::util::read_u32_le(&mut r)?;
+
+                        // faction: ArenaFaction
+                        let faction = crate::util::read_u8_le(&mut r)?.try_into()?;
+
+                        SMSG_BATTLEFIELD_STATUS_StatusId::InProgress {
+                            faction,
+                            map2,
+                            time_to_bg_autoleave_in_ms,
+                            time_to_bg_start_in_ms,
+                        }
+                    }
+                    StatusId::WaitLeave => SMSG_BATTLEFIELD_STATUS_StatusId::WaitLeave,
+                };
+
+                SMSG_BATTLEFIELD_STATUS_BattlegroundType::WarsongGulch {
+                    client_instance_id,
+                    rated,
+                    status_id: status_id_if,
                 }
             }
-            StatusId::InProgress => {
-                // time_to_bg_autoleave_in_ms: u32
-                let time_to_bg_autoleave_in_ms = crate::util::read_u32_le(&mut r)?;
+            BattlegroundType::ArathiBasin => {
+                // client_instance_id: u32
+                let client_instance_id = crate::util::read_u32_le(&mut r)?;
 
-                // time_to_bg_start_in_ms: u32
-                let time_to_bg_start_in_ms = crate::util::read_u32_le(&mut r)?;
+                // rated: Bool
+                let rated = crate::util::read_bool_u8(&mut r)?;
 
-                SMSG_BATTLEFIELD_STATUS_StatusId::InProgress {
-                    time_to_bg_autoleave_in_ms,
-                    time_to_bg_start_in_ms,
+                // status_id: StatusId
+                let status_id = crate::util::read_u32_le(&mut r)?.try_into()?;
+
+                let status_id_if = match status_id {
+                    StatusId::None => SMSG_BATTLEFIELD_STATUS_StatusId::None,
+                    StatusId::WaitQueue => {
+                        // average_wait_time_in_ms: u32
+                        let average_wait_time_in_ms = crate::util::read_u32_le(&mut r)?;
+
+                        // time_in_queue_in_ms: u32
+                        let time_in_queue_in_ms = crate::util::read_u32_le(&mut r)?;
+
+                        SMSG_BATTLEFIELD_STATUS_StatusId::WaitQueue {
+                            average_wait_time_in_ms,
+                            time_in_queue_in_ms,
+                        }
+                    }
+                    StatusId::WaitJoin => {
+                        // map1: Map
+                        let map1 = crate::util::read_u32_le(&mut r)?.try_into()?;
+
+                        // time_to_remove_in_queue_in_ms: u32
+                        let time_to_remove_in_queue_in_ms = crate::util::read_u32_le(&mut r)?;
+
+                        SMSG_BATTLEFIELD_STATUS_StatusId::WaitJoin {
+                            map1,
+                            time_to_remove_in_queue_in_ms,
+                        }
+                    }
+                    StatusId::InProgress => {
+                        // map2: Map
+                        let map2 = crate::util::read_u32_le(&mut r)?.try_into()?;
+
+                        // time_to_bg_autoleave_in_ms: u32
+                        let time_to_bg_autoleave_in_ms = crate::util::read_u32_le(&mut r)?;
+
+                        // time_to_bg_start_in_ms: u32
+                        let time_to_bg_start_in_ms = crate::util::read_u32_le(&mut r)?;
+
+                        // faction: ArenaFaction
+                        let faction = crate::util::read_u8_le(&mut r)?.try_into()?;
+
+                        SMSG_BATTLEFIELD_STATUS_StatusId::InProgress {
+                            faction,
+                            map2,
+                            time_to_bg_autoleave_in_ms,
+                            time_to_bg_start_in_ms,
+                        }
+                    }
+                    StatusId::WaitLeave => SMSG_BATTLEFIELD_STATUS_StatusId::WaitLeave,
+                };
+
+                SMSG_BATTLEFIELD_STATUS_BattlegroundType::ArathiBasin {
+                    client_instance_id,
+                    rated,
+                    status_id: status_id_if,
                 }
             }
-            StatusId::WaitLeave => SMSG_BATTLEFIELD_STATUS_StatusId::WaitLeave,
+            BattlegroundType::Netherstorm => {
+                // client_instance_id: u32
+                let client_instance_id = crate::util::read_u32_le(&mut r)?;
+
+                // rated: Bool
+                let rated = crate::util::read_bool_u8(&mut r)?;
+
+                // status_id: StatusId
+                let status_id = crate::util::read_u32_le(&mut r)?.try_into()?;
+
+                let status_id_if = match status_id {
+                    StatusId::None => SMSG_BATTLEFIELD_STATUS_StatusId::None,
+                    StatusId::WaitQueue => {
+                        // average_wait_time_in_ms: u32
+                        let average_wait_time_in_ms = crate::util::read_u32_le(&mut r)?;
+
+                        // time_in_queue_in_ms: u32
+                        let time_in_queue_in_ms = crate::util::read_u32_le(&mut r)?;
+
+                        SMSG_BATTLEFIELD_STATUS_StatusId::WaitQueue {
+                            average_wait_time_in_ms,
+                            time_in_queue_in_ms,
+                        }
+                    }
+                    StatusId::WaitJoin => {
+                        // map1: Map
+                        let map1 = crate::util::read_u32_le(&mut r)?.try_into()?;
+
+                        // time_to_remove_in_queue_in_ms: u32
+                        let time_to_remove_in_queue_in_ms = crate::util::read_u32_le(&mut r)?;
+
+                        SMSG_BATTLEFIELD_STATUS_StatusId::WaitJoin {
+                            map1,
+                            time_to_remove_in_queue_in_ms,
+                        }
+                    }
+                    StatusId::InProgress => {
+                        // map2: Map
+                        let map2 = crate::util::read_u32_le(&mut r)?.try_into()?;
+
+                        // time_to_bg_autoleave_in_ms: u32
+                        let time_to_bg_autoleave_in_ms = crate::util::read_u32_le(&mut r)?;
+
+                        // time_to_bg_start_in_ms: u32
+                        let time_to_bg_start_in_ms = crate::util::read_u32_le(&mut r)?;
+
+                        // faction: ArenaFaction
+                        let faction = crate::util::read_u8_le(&mut r)?.try_into()?;
+
+                        SMSG_BATTLEFIELD_STATUS_StatusId::InProgress {
+                            faction,
+                            map2,
+                            time_to_bg_autoleave_in_ms,
+                            time_to_bg_start_in_ms,
+                        }
+                    }
+                    StatusId::WaitLeave => SMSG_BATTLEFIELD_STATUS_StatusId::WaitLeave,
+                };
+
+                SMSG_BATTLEFIELD_STATUS_BattlegroundType::Netherstorm {
+                    client_instance_id,
+                    rated,
+                    status_id: status_id_if,
+                }
+            }
+            BattlegroundType::BladesEdgeArena => {
+                // client_instance_id: u32
+                let client_instance_id = crate::util::read_u32_le(&mut r)?;
+
+                // rated: Bool
+                let rated = crate::util::read_bool_u8(&mut r)?;
+
+                // status_id: StatusId
+                let status_id = crate::util::read_u32_le(&mut r)?.try_into()?;
+
+                let status_id_if = match status_id {
+                    StatusId::None => SMSG_BATTLEFIELD_STATUS_StatusId::None,
+                    StatusId::WaitQueue => {
+                        // average_wait_time_in_ms: u32
+                        let average_wait_time_in_ms = crate::util::read_u32_le(&mut r)?;
+
+                        // time_in_queue_in_ms: u32
+                        let time_in_queue_in_ms = crate::util::read_u32_le(&mut r)?;
+
+                        SMSG_BATTLEFIELD_STATUS_StatusId::WaitQueue {
+                            average_wait_time_in_ms,
+                            time_in_queue_in_ms,
+                        }
+                    }
+                    StatusId::WaitJoin => {
+                        // map1: Map
+                        let map1 = crate::util::read_u32_le(&mut r)?.try_into()?;
+
+                        // time_to_remove_in_queue_in_ms: u32
+                        let time_to_remove_in_queue_in_ms = crate::util::read_u32_le(&mut r)?;
+
+                        SMSG_BATTLEFIELD_STATUS_StatusId::WaitJoin {
+                            map1,
+                            time_to_remove_in_queue_in_ms,
+                        }
+                    }
+                    StatusId::InProgress => {
+                        // map2: Map
+                        let map2 = crate::util::read_u32_le(&mut r)?.try_into()?;
+
+                        // time_to_bg_autoleave_in_ms: u32
+                        let time_to_bg_autoleave_in_ms = crate::util::read_u32_le(&mut r)?;
+
+                        // time_to_bg_start_in_ms: u32
+                        let time_to_bg_start_in_ms = crate::util::read_u32_le(&mut r)?;
+
+                        // faction: ArenaFaction
+                        let faction = crate::util::read_u8_le(&mut r)?.try_into()?;
+
+                        SMSG_BATTLEFIELD_STATUS_StatusId::InProgress {
+                            faction,
+                            map2,
+                            time_to_bg_autoleave_in_ms,
+                            time_to_bg_start_in_ms,
+                        }
+                    }
+                    StatusId::WaitLeave => SMSG_BATTLEFIELD_STATUS_StatusId::WaitLeave,
+                };
+
+                SMSG_BATTLEFIELD_STATUS_BattlegroundType::BladesEdgeArena {
+                    client_instance_id,
+                    rated,
+                    status_id: status_id_if,
+                }
+            }
+            BattlegroundType::Arena => {
+                // client_instance_id: u32
+                let client_instance_id = crate::util::read_u32_le(&mut r)?;
+
+                // rated: Bool
+                let rated = crate::util::read_bool_u8(&mut r)?;
+
+                // status_id: StatusId
+                let status_id = crate::util::read_u32_le(&mut r)?.try_into()?;
+
+                let status_id_if = match status_id {
+                    StatusId::None => SMSG_BATTLEFIELD_STATUS_StatusId::None,
+                    StatusId::WaitQueue => {
+                        // average_wait_time_in_ms: u32
+                        let average_wait_time_in_ms = crate::util::read_u32_le(&mut r)?;
+
+                        // time_in_queue_in_ms: u32
+                        let time_in_queue_in_ms = crate::util::read_u32_le(&mut r)?;
+
+                        SMSG_BATTLEFIELD_STATUS_StatusId::WaitQueue {
+                            average_wait_time_in_ms,
+                            time_in_queue_in_ms,
+                        }
+                    }
+                    StatusId::WaitJoin => {
+                        // map1: Map
+                        let map1 = crate::util::read_u32_le(&mut r)?.try_into()?;
+
+                        // time_to_remove_in_queue_in_ms: u32
+                        let time_to_remove_in_queue_in_ms = crate::util::read_u32_le(&mut r)?;
+
+                        SMSG_BATTLEFIELD_STATUS_StatusId::WaitJoin {
+                            map1,
+                            time_to_remove_in_queue_in_ms,
+                        }
+                    }
+                    StatusId::InProgress => {
+                        // map2: Map
+                        let map2 = crate::util::read_u32_le(&mut r)?.try_into()?;
+
+                        // time_to_bg_autoleave_in_ms: u32
+                        let time_to_bg_autoleave_in_ms = crate::util::read_u32_le(&mut r)?;
+
+                        // time_to_bg_start_in_ms: u32
+                        let time_to_bg_start_in_ms = crate::util::read_u32_le(&mut r)?;
+
+                        // faction: ArenaFaction
+                        let faction = crate::util::read_u8_le(&mut r)?.try_into()?;
+
+                        SMSG_BATTLEFIELD_STATUS_StatusId::InProgress {
+                            faction,
+                            map2,
+                            time_to_bg_autoleave_in_ms,
+                            time_to_bg_start_in_ms,
+                        }
+                    }
+                    StatusId::WaitLeave => SMSG_BATTLEFIELD_STATUS_StatusId::WaitLeave,
+                };
+
+                SMSG_BATTLEFIELD_STATUS_BattlegroundType::Arena {
+                    client_instance_id,
+                    rated,
+                    status_id: status_id_if,
+                }
+            }
+            BattlegroundType::EyeOfTheStorm => {
+                // client_instance_id: u32
+                let client_instance_id = crate::util::read_u32_le(&mut r)?;
+
+                // rated: Bool
+                let rated = crate::util::read_bool_u8(&mut r)?;
+
+                // status_id: StatusId
+                let status_id = crate::util::read_u32_le(&mut r)?.try_into()?;
+
+                let status_id_if = match status_id {
+                    StatusId::None => SMSG_BATTLEFIELD_STATUS_StatusId::None,
+                    StatusId::WaitQueue => {
+                        // average_wait_time_in_ms: u32
+                        let average_wait_time_in_ms = crate::util::read_u32_le(&mut r)?;
+
+                        // time_in_queue_in_ms: u32
+                        let time_in_queue_in_ms = crate::util::read_u32_le(&mut r)?;
+
+                        SMSG_BATTLEFIELD_STATUS_StatusId::WaitQueue {
+                            average_wait_time_in_ms,
+                            time_in_queue_in_ms,
+                        }
+                    }
+                    StatusId::WaitJoin => {
+                        // map1: Map
+                        let map1 = crate::util::read_u32_le(&mut r)?.try_into()?;
+
+                        // time_to_remove_in_queue_in_ms: u32
+                        let time_to_remove_in_queue_in_ms = crate::util::read_u32_le(&mut r)?;
+
+                        SMSG_BATTLEFIELD_STATUS_StatusId::WaitJoin {
+                            map1,
+                            time_to_remove_in_queue_in_ms,
+                        }
+                    }
+                    StatusId::InProgress => {
+                        // map2: Map
+                        let map2 = crate::util::read_u32_le(&mut r)?.try_into()?;
+
+                        // time_to_bg_autoleave_in_ms: u32
+                        let time_to_bg_autoleave_in_ms = crate::util::read_u32_le(&mut r)?;
+
+                        // time_to_bg_start_in_ms: u32
+                        let time_to_bg_start_in_ms = crate::util::read_u32_le(&mut r)?;
+
+                        // faction: ArenaFaction
+                        let faction = crate::util::read_u8_le(&mut r)?.try_into()?;
+
+                        SMSG_BATTLEFIELD_STATUS_StatusId::InProgress {
+                            faction,
+                            map2,
+                            time_to_bg_autoleave_in_ms,
+                            time_to_bg_start_in_ms,
+                        }
+                    }
+                    StatusId::WaitLeave => SMSG_BATTLEFIELD_STATUS_StatusId::WaitLeave,
+                };
+
+                SMSG_BATTLEFIELD_STATUS_BattlegroundType::EyeOfTheStorm {
+                    client_instance_id,
+                    rated,
+                    status_id: status_id_if,
+                }
+            }
+            BattlegroundType::RuinsOfLordaeron => {
+                // client_instance_id: u32
+                let client_instance_id = crate::util::read_u32_le(&mut r)?;
+
+                // rated: Bool
+                let rated = crate::util::read_bool_u8(&mut r)?;
+
+                // status_id: StatusId
+                let status_id = crate::util::read_u32_le(&mut r)?.try_into()?;
+
+                let status_id_if = match status_id {
+                    StatusId::None => SMSG_BATTLEFIELD_STATUS_StatusId::None,
+                    StatusId::WaitQueue => {
+                        // average_wait_time_in_ms: u32
+                        let average_wait_time_in_ms = crate::util::read_u32_le(&mut r)?;
+
+                        // time_in_queue_in_ms: u32
+                        let time_in_queue_in_ms = crate::util::read_u32_le(&mut r)?;
+
+                        SMSG_BATTLEFIELD_STATUS_StatusId::WaitQueue {
+                            average_wait_time_in_ms,
+                            time_in_queue_in_ms,
+                        }
+                    }
+                    StatusId::WaitJoin => {
+                        // map1: Map
+                        let map1 = crate::util::read_u32_le(&mut r)?.try_into()?;
+
+                        // time_to_remove_in_queue_in_ms: u32
+                        let time_to_remove_in_queue_in_ms = crate::util::read_u32_le(&mut r)?;
+
+                        SMSG_BATTLEFIELD_STATUS_StatusId::WaitJoin {
+                            map1,
+                            time_to_remove_in_queue_in_ms,
+                        }
+                    }
+                    StatusId::InProgress => {
+                        // map2: Map
+                        let map2 = crate::util::read_u32_le(&mut r)?.try_into()?;
+
+                        // time_to_bg_autoleave_in_ms: u32
+                        let time_to_bg_autoleave_in_ms = crate::util::read_u32_le(&mut r)?;
+
+                        // time_to_bg_start_in_ms: u32
+                        let time_to_bg_start_in_ms = crate::util::read_u32_le(&mut r)?;
+
+                        // faction: ArenaFaction
+                        let faction = crate::util::read_u8_le(&mut r)?.try_into()?;
+
+                        SMSG_BATTLEFIELD_STATUS_StatusId::InProgress {
+                            faction,
+                            map2,
+                            time_to_bg_autoleave_in_ms,
+                            time_to_bg_start_in_ms,
+                        }
+                    }
+                    StatusId::WaitLeave => SMSG_BATTLEFIELD_STATUS_StatusId::WaitLeave,
+                };
+
+                SMSG_BATTLEFIELD_STATUS_BattlegroundType::RuinsOfLordaeron {
+                    client_instance_id,
+                    rated,
+                    status_id: status_id_if,
+                }
+            }
         };
 
         Ok(Self {
             queue_slot,
             arena_type,
             unknown1,
-            battleground_type,
+            battleground_type: battleground_type_if,
             unknown2,
-            client_instance_id,
-            rated,
-            status_id: status_id_if,
         })
     }
 
@@ -146,30 +623,312 @@ impl crate::Message for SMSG_BATTLEFIELD_STATUS {
         writeln!(s, "    queue_slot = {};", self.queue_slot).unwrap();
         writeln!(s, "    arena_type = {};", self.arena_type.as_test_case_value()).unwrap();
         writeln!(s, "    unknown1 = {};", self.unknown1).unwrap();
-        writeln!(s, "    battleground_type = {};", self.battleground_type.as_test_case_value()).unwrap();
+        writeln!(s, "    battleground_type = {};", BattlegroundType::try_from(self.battleground_type.as_int()).unwrap().as_test_case_value()).unwrap();
         writeln!(s, "    unknown2 = {};", self.unknown2).unwrap();
-        writeln!(s, "    client_instance_id = {};", self.client_instance_id).unwrap();
-        writeln!(s, "    rated = {};", if self.rated { "TRUE" } else { "FALSE" }).unwrap();
-        writeln!(s, "    status_id = {};", StatusId::try_from(self.status_id.as_int()).unwrap().as_test_case_value()).unwrap();
-        match &self.status_id {
-            crate::tbc::SMSG_BATTLEFIELD_STATUS_StatusId::WaitQueue {
-                average_wait_time_in_ms,
-                time_in_queue_in_ms,
+        match &self.battleground_type {
+            crate::tbc::SMSG_BATTLEFIELD_STATUS_BattlegroundType::AlteracValley {
+                client_instance_id,
+                rated,
+                status_id,
             } => {
-                writeln!(s, "    average_wait_time_in_ms = {};", average_wait_time_in_ms).unwrap();
-                writeln!(s, "    time_in_queue_in_ms = {};", time_in_queue_in_ms).unwrap();
+                writeln!(s, "    client_instance_id = {};", client_instance_id).unwrap();
+                writeln!(s, "    rated = {};", if *rated { "TRUE" } else { "FALSE" }).unwrap();
+                writeln!(s, "    status_id = {};", StatusId::try_from(status_id.as_int()).unwrap().as_test_case_value()).unwrap();
+                match &status_id {
+                    crate::tbc::SMSG_BATTLEFIELD_STATUS_StatusId::WaitQueue {
+                        average_wait_time_in_ms,
+                        time_in_queue_in_ms,
+                    } => {
+                        writeln!(s, "    average_wait_time_in_ms = {};", average_wait_time_in_ms).unwrap();
+                        writeln!(s, "    time_in_queue_in_ms = {};", time_in_queue_in_ms).unwrap();
+                    }
+                    crate::tbc::SMSG_BATTLEFIELD_STATUS_StatusId::WaitJoin {
+                        map1,
+                        time_to_remove_in_queue_in_ms,
+                    } => {
+                        writeln!(s, "    map1 = {};", map1.as_test_case_value()).unwrap();
+                        writeln!(s, "    time_to_remove_in_queue_in_ms = {};", time_to_remove_in_queue_in_ms).unwrap();
+                    }
+                    crate::tbc::SMSG_BATTLEFIELD_STATUS_StatusId::InProgress {
+                        faction,
+                        map2,
+                        time_to_bg_autoleave_in_ms,
+                        time_to_bg_start_in_ms,
+                    } => {
+                        writeln!(s, "    map2 = {};", map2.as_test_case_value()).unwrap();
+                        writeln!(s, "    time_to_bg_autoleave_in_ms = {};", time_to_bg_autoleave_in_ms).unwrap();
+                        writeln!(s, "    time_to_bg_start_in_ms = {};", time_to_bg_start_in_ms).unwrap();
+                        writeln!(s, "    faction = {};", faction.as_test_case_value()).unwrap();
+                    }
+                    _ => {}
+                }
+
             }
-            crate::tbc::SMSG_BATTLEFIELD_STATUS_StatusId::WaitJoin {
-                time_to_remove_in_queue_in_ms,
+            crate::tbc::SMSG_BATTLEFIELD_STATUS_BattlegroundType::WarsongGulch {
+                client_instance_id,
+                rated,
+                status_id,
             } => {
-                writeln!(s, "    time_to_remove_in_queue_in_ms = {};", time_to_remove_in_queue_in_ms).unwrap();
+                writeln!(s, "    client_instance_id = {};", client_instance_id).unwrap();
+                writeln!(s, "    rated = {};", if *rated { "TRUE" } else { "FALSE" }).unwrap();
+                writeln!(s, "    status_id = {};", StatusId::try_from(status_id.as_int()).unwrap().as_test_case_value()).unwrap();
+                match &status_id {
+                    crate::tbc::SMSG_BATTLEFIELD_STATUS_StatusId::WaitQueue {
+                        average_wait_time_in_ms,
+                        time_in_queue_in_ms,
+                    } => {
+                        writeln!(s, "    average_wait_time_in_ms = {};", average_wait_time_in_ms).unwrap();
+                        writeln!(s, "    time_in_queue_in_ms = {};", time_in_queue_in_ms).unwrap();
+                    }
+                    crate::tbc::SMSG_BATTLEFIELD_STATUS_StatusId::WaitJoin {
+                        map1,
+                        time_to_remove_in_queue_in_ms,
+                    } => {
+                        writeln!(s, "    map1 = {};", map1.as_test_case_value()).unwrap();
+                        writeln!(s, "    time_to_remove_in_queue_in_ms = {};", time_to_remove_in_queue_in_ms).unwrap();
+                    }
+                    crate::tbc::SMSG_BATTLEFIELD_STATUS_StatusId::InProgress {
+                        faction,
+                        map2,
+                        time_to_bg_autoleave_in_ms,
+                        time_to_bg_start_in_ms,
+                    } => {
+                        writeln!(s, "    map2 = {};", map2.as_test_case_value()).unwrap();
+                        writeln!(s, "    time_to_bg_autoleave_in_ms = {};", time_to_bg_autoleave_in_ms).unwrap();
+                        writeln!(s, "    time_to_bg_start_in_ms = {};", time_to_bg_start_in_ms).unwrap();
+                        writeln!(s, "    faction = {};", faction.as_test_case_value()).unwrap();
+                    }
+                    _ => {}
+                }
+
             }
-            crate::tbc::SMSG_BATTLEFIELD_STATUS_StatusId::InProgress {
-                time_to_bg_autoleave_in_ms,
-                time_to_bg_start_in_ms,
+            crate::tbc::SMSG_BATTLEFIELD_STATUS_BattlegroundType::ArathiBasin {
+                client_instance_id,
+                rated,
+                status_id,
             } => {
-                writeln!(s, "    time_to_bg_autoleave_in_ms = {};", time_to_bg_autoleave_in_ms).unwrap();
-                writeln!(s, "    time_to_bg_start_in_ms = {};", time_to_bg_start_in_ms).unwrap();
+                writeln!(s, "    client_instance_id = {};", client_instance_id).unwrap();
+                writeln!(s, "    rated = {};", if *rated { "TRUE" } else { "FALSE" }).unwrap();
+                writeln!(s, "    status_id = {};", StatusId::try_from(status_id.as_int()).unwrap().as_test_case_value()).unwrap();
+                match &status_id {
+                    crate::tbc::SMSG_BATTLEFIELD_STATUS_StatusId::WaitQueue {
+                        average_wait_time_in_ms,
+                        time_in_queue_in_ms,
+                    } => {
+                        writeln!(s, "    average_wait_time_in_ms = {};", average_wait_time_in_ms).unwrap();
+                        writeln!(s, "    time_in_queue_in_ms = {};", time_in_queue_in_ms).unwrap();
+                    }
+                    crate::tbc::SMSG_BATTLEFIELD_STATUS_StatusId::WaitJoin {
+                        map1,
+                        time_to_remove_in_queue_in_ms,
+                    } => {
+                        writeln!(s, "    map1 = {};", map1.as_test_case_value()).unwrap();
+                        writeln!(s, "    time_to_remove_in_queue_in_ms = {};", time_to_remove_in_queue_in_ms).unwrap();
+                    }
+                    crate::tbc::SMSG_BATTLEFIELD_STATUS_StatusId::InProgress {
+                        faction,
+                        map2,
+                        time_to_bg_autoleave_in_ms,
+                        time_to_bg_start_in_ms,
+                    } => {
+                        writeln!(s, "    map2 = {};", map2.as_test_case_value()).unwrap();
+                        writeln!(s, "    time_to_bg_autoleave_in_ms = {};", time_to_bg_autoleave_in_ms).unwrap();
+                        writeln!(s, "    time_to_bg_start_in_ms = {};", time_to_bg_start_in_ms).unwrap();
+                        writeln!(s, "    faction = {};", faction.as_test_case_value()).unwrap();
+                    }
+                    _ => {}
+                }
+
+            }
+            crate::tbc::SMSG_BATTLEFIELD_STATUS_BattlegroundType::Netherstorm {
+                client_instance_id,
+                rated,
+                status_id,
+            } => {
+                writeln!(s, "    client_instance_id = {};", client_instance_id).unwrap();
+                writeln!(s, "    rated = {};", if *rated { "TRUE" } else { "FALSE" }).unwrap();
+                writeln!(s, "    status_id = {};", StatusId::try_from(status_id.as_int()).unwrap().as_test_case_value()).unwrap();
+                match &status_id {
+                    crate::tbc::SMSG_BATTLEFIELD_STATUS_StatusId::WaitQueue {
+                        average_wait_time_in_ms,
+                        time_in_queue_in_ms,
+                    } => {
+                        writeln!(s, "    average_wait_time_in_ms = {};", average_wait_time_in_ms).unwrap();
+                        writeln!(s, "    time_in_queue_in_ms = {};", time_in_queue_in_ms).unwrap();
+                    }
+                    crate::tbc::SMSG_BATTLEFIELD_STATUS_StatusId::WaitJoin {
+                        map1,
+                        time_to_remove_in_queue_in_ms,
+                    } => {
+                        writeln!(s, "    map1 = {};", map1.as_test_case_value()).unwrap();
+                        writeln!(s, "    time_to_remove_in_queue_in_ms = {};", time_to_remove_in_queue_in_ms).unwrap();
+                    }
+                    crate::tbc::SMSG_BATTLEFIELD_STATUS_StatusId::InProgress {
+                        faction,
+                        map2,
+                        time_to_bg_autoleave_in_ms,
+                        time_to_bg_start_in_ms,
+                    } => {
+                        writeln!(s, "    map2 = {};", map2.as_test_case_value()).unwrap();
+                        writeln!(s, "    time_to_bg_autoleave_in_ms = {};", time_to_bg_autoleave_in_ms).unwrap();
+                        writeln!(s, "    time_to_bg_start_in_ms = {};", time_to_bg_start_in_ms).unwrap();
+                        writeln!(s, "    faction = {};", faction.as_test_case_value()).unwrap();
+                    }
+                    _ => {}
+                }
+
+            }
+            crate::tbc::SMSG_BATTLEFIELD_STATUS_BattlegroundType::BladesEdgeArena {
+                client_instance_id,
+                rated,
+                status_id,
+            } => {
+                writeln!(s, "    client_instance_id = {};", client_instance_id).unwrap();
+                writeln!(s, "    rated = {};", if *rated { "TRUE" } else { "FALSE" }).unwrap();
+                writeln!(s, "    status_id = {};", StatusId::try_from(status_id.as_int()).unwrap().as_test_case_value()).unwrap();
+                match &status_id {
+                    crate::tbc::SMSG_BATTLEFIELD_STATUS_StatusId::WaitQueue {
+                        average_wait_time_in_ms,
+                        time_in_queue_in_ms,
+                    } => {
+                        writeln!(s, "    average_wait_time_in_ms = {};", average_wait_time_in_ms).unwrap();
+                        writeln!(s, "    time_in_queue_in_ms = {};", time_in_queue_in_ms).unwrap();
+                    }
+                    crate::tbc::SMSG_BATTLEFIELD_STATUS_StatusId::WaitJoin {
+                        map1,
+                        time_to_remove_in_queue_in_ms,
+                    } => {
+                        writeln!(s, "    map1 = {};", map1.as_test_case_value()).unwrap();
+                        writeln!(s, "    time_to_remove_in_queue_in_ms = {};", time_to_remove_in_queue_in_ms).unwrap();
+                    }
+                    crate::tbc::SMSG_BATTLEFIELD_STATUS_StatusId::InProgress {
+                        faction,
+                        map2,
+                        time_to_bg_autoleave_in_ms,
+                        time_to_bg_start_in_ms,
+                    } => {
+                        writeln!(s, "    map2 = {};", map2.as_test_case_value()).unwrap();
+                        writeln!(s, "    time_to_bg_autoleave_in_ms = {};", time_to_bg_autoleave_in_ms).unwrap();
+                        writeln!(s, "    time_to_bg_start_in_ms = {};", time_to_bg_start_in_ms).unwrap();
+                        writeln!(s, "    faction = {};", faction.as_test_case_value()).unwrap();
+                    }
+                    _ => {}
+                }
+
+            }
+            crate::tbc::SMSG_BATTLEFIELD_STATUS_BattlegroundType::Arena {
+                client_instance_id,
+                rated,
+                status_id,
+            } => {
+                writeln!(s, "    client_instance_id = {};", client_instance_id).unwrap();
+                writeln!(s, "    rated = {};", if *rated { "TRUE" } else { "FALSE" }).unwrap();
+                writeln!(s, "    status_id = {};", StatusId::try_from(status_id.as_int()).unwrap().as_test_case_value()).unwrap();
+                match &status_id {
+                    crate::tbc::SMSG_BATTLEFIELD_STATUS_StatusId::WaitQueue {
+                        average_wait_time_in_ms,
+                        time_in_queue_in_ms,
+                    } => {
+                        writeln!(s, "    average_wait_time_in_ms = {};", average_wait_time_in_ms).unwrap();
+                        writeln!(s, "    time_in_queue_in_ms = {};", time_in_queue_in_ms).unwrap();
+                    }
+                    crate::tbc::SMSG_BATTLEFIELD_STATUS_StatusId::WaitJoin {
+                        map1,
+                        time_to_remove_in_queue_in_ms,
+                    } => {
+                        writeln!(s, "    map1 = {};", map1.as_test_case_value()).unwrap();
+                        writeln!(s, "    time_to_remove_in_queue_in_ms = {};", time_to_remove_in_queue_in_ms).unwrap();
+                    }
+                    crate::tbc::SMSG_BATTLEFIELD_STATUS_StatusId::InProgress {
+                        faction,
+                        map2,
+                        time_to_bg_autoleave_in_ms,
+                        time_to_bg_start_in_ms,
+                    } => {
+                        writeln!(s, "    map2 = {};", map2.as_test_case_value()).unwrap();
+                        writeln!(s, "    time_to_bg_autoleave_in_ms = {};", time_to_bg_autoleave_in_ms).unwrap();
+                        writeln!(s, "    time_to_bg_start_in_ms = {};", time_to_bg_start_in_ms).unwrap();
+                        writeln!(s, "    faction = {};", faction.as_test_case_value()).unwrap();
+                    }
+                    _ => {}
+                }
+
+            }
+            crate::tbc::SMSG_BATTLEFIELD_STATUS_BattlegroundType::EyeOfTheStorm {
+                client_instance_id,
+                rated,
+                status_id,
+            } => {
+                writeln!(s, "    client_instance_id = {};", client_instance_id).unwrap();
+                writeln!(s, "    rated = {};", if *rated { "TRUE" } else { "FALSE" }).unwrap();
+                writeln!(s, "    status_id = {};", StatusId::try_from(status_id.as_int()).unwrap().as_test_case_value()).unwrap();
+                match &status_id {
+                    crate::tbc::SMSG_BATTLEFIELD_STATUS_StatusId::WaitQueue {
+                        average_wait_time_in_ms,
+                        time_in_queue_in_ms,
+                    } => {
+                        writeln!(s, "    average_wait_time_in_ms = {};", average_wait_time_in_ms).unwrap();
+                        writeln!(s, "    time_in_queue_in_ms = {};", time_in_queue_in_ms).unwrap();
+                    }
+                    crate::tbc::SMSG_BATTLEFIELD_STATUS_StatusId::WaitJoin {
+                        map1,
+                        time_to_remove_in_queue_in_ms,
+                    } => {
+                        writeln!(s, "    map1 = {};", map1.as_test_case_value()).unwrap();
+                        writeln!(s, "    time_to_remove_in_queue_in_ms = {};", time_to_remove_in_queue_in_ms).unwrap();
+                    }
+                    crate::tbc::SMSG_BATTLEFIELD_STATUS_StatusId::InProgress {
+                        faction,
+                        map2,
+                        time_to_bg_autoleave_in_ms,
+                        time_to_bg_start_in_ms,
+                    } => {
+                        writeln!(s, "    map2 = {};", map2.as_test_case_value()).unwrap();
+                        writeln!(s, "    time_to_bg_autoleave_in_ms = {};", time_to_bg_autoleave_in_ms).unwrap();
+                        writeln!(s, "    time_to_bg_start_in_ms = {};", time_to_bg_start_in_ms).unwrap();
+                        writeln!(s, "    faction = {};", faction.as_test_case_value()).unwrap();
+                    }
+                    _ => {}
+                }
+
+            }
+            crate::tbc::SMSG_BATTLEFIELD_STATUS_BattlegroundType::RuinsOfLordaeron {
+                client_instance_id,
+                rated,
+                status_id,
+            } => {
+                writeln!(s, "    client_instance_id = {};", client_instance_id).unwrap();
+                writeln!(s, "    rated = {};", if *rated { "TRUE" } else { "FALSE" }).unwrap();
+                writeln!(s, "    status_id = {};", StatusId::try_from(status_id.as_int()).unwrap().as_test_case_value()).unwrap();
+                match &status_id {
+                    crate::tbc::SMSG_BATTLEFIELD_STATUS_StatusId::WaitQueue {
+                        average_wait_time_in_ms,
+                        time_in_queue_in_ms,
+                    } => {
+                        writeln!(s, "    average_wait_time_in_ms = {};", average_wait_time_in_ms).unwrap();
+                        writeln!(s, "    time_in_queue_in_ms = {};", time_in_queue_in_ms).unwrap();
+                    }
+                    crate::tbc::SMSG_BATTLEFIELD_STATUS_StatusId::WaitJoin {
+                        map1,
+                        time_to_remove_in_queue_in_ms,
+                    } => {
+                        writeln!(s, "    map1 = {};", map1.as_test_case_value()).unwrap();
+                        writeln!(s, "    time_to_remove_in_queue_in_ms = {};", time_to_remove_in_queue_in_ms).unwrap();
+                    }
+                    crate::tbc::SMSG_BATTLEFIELD_STATUS_StatusId::InProgress {
+                        faction,
+                        map2,
+                        time_to_bg_autoleave_in_ms,
+                        time_to_bg_start_in_ms,
+                    } => {
+                        writeln!(s, "    map2 = {};", map2.as_test_case_value()).unwrap();
+                        writeln!(s, "    time_to_bg_autoleave_in_ms = {};", time_to_bg_autoleave_in_ms).unwrap();
+                        writeln!(s, "    time_to_bg_start_in_ms = {};", time_to_bg_start_in_ms).unwrap();
+                        writeln!(s, "    faction = {};", faction.as_test_case_value()).unwrap();
+                    }
+                    _ => {}
+                }
+
             }
             _ => {}
         }
@@ -190,28 +949,310 @@ impl crate::Message for SMSG_BATTLEFIELD_STATUS {
         crate::util::write_bytes(&mut s, &mut bytes, 1, "unknown1", "    ");
         crate::util::write_bytes(&mut s, &mut bytes, 4, "battleground_type", "    ");
         crate::util::write_bytes(&mut s, &mut bytes, 2, "unknown2", "    ");
-        crate::util::write_bytes(&mut s, &mut bytes, 4, "client_instance_id", "    ");
-        crate::util::write_bytes(&mut s, &mut bytes, 1, "rated", "    ");
-        crate::util::write_bytes(&mut s, &mut bytes, 4, "status_id", "    ");
-        match &self.status_id {
-            crate::tbc::SMSG_BATTLEFIELD_STATUS_StatusId::WaitQueue {
-                average_wait_time_in_ms,
-                time_in_queue_in_ms,
+        match &self.battleground_type {
+            crate::tbc::SMSG_BATTLEFIELD_STATUS_BattlegroundType::AlteracValley {
+                client_instance_id,
+                rated,
+                status_id,
             } => {
-                crate::util::write_bytes(&mut s, &mut bytes, 4, "average_wait_time_in_ms", "    ");
-                crate::util::write_bytes(&mut s, &mut bytes, 4, "time_in_queue_in_ms", "    ");
+                crate::util::write_bytes(&mut s, &mut bytes, 4, "client_instance_id", "    ");
+                crate::util::write_bytes(&mut s, &mut bytes, 1, "rated", "    ");
+                crate::util::write_bytes(&mut s, &mut bytes, 4, "status_id", "    ");
+                match &status_id {
+                    crate::tbc::SMSG_BATTLEFIELD_STATUS_StatusId::WaitQueue {
+                        average_wait_time_in_ms,
+                        time_in_queue_in_ms,
+                    } => {
+                        crate::util::write_bytes(&mut s, &mut bytes, 4, "average_wait_time_in_ms", "    ");
+                        crate::util::write_bytes(&mut s, &mut bytes, 4, "time_in_queue_in_ms", "    ");
+                    }
+                    crate::tbc::SMSG_BATTLEFIELD_STATUS_StatusId::WaitJoin {
+                        map1,
+                        time_to_remove_in_queue_in_ms,
+                    } => {
+                        crate::util::write_bytes(&mut s, &mut bytes, 4, "map1", "    ");
+                        crate::util::write_bytes(&mut s, &mut bytes, 4, "time_to_remove_in_queue_in_ms", "    ");
+                    }
+                    crate::tbc::SMSG_BATTLEFIELD_STATUS_StatusId::InProgress {
+                        faction,
+                        map2,
+                        time_to_bg_autoleave_in_ms,
+                        time_to_bg_start_in_ms,
+                    } => {
+                        crate::util::write_bytes(&mut s, &mut bytes, 4, "map2", "    ");
+                        crate::util::write_bytes(&mut s, &mut bytes, 4, "time_to_bg_autoleave_in_ms", "    ");
+                        crate::util::write_bytes(&mut s, &mut bytes, 4, "time_to_bg_start_in_ms", "    ");
+                        crate::util::write_bytes(&mut s, &mut bytes, 1, "faction", "    ");
+                    }
+                    _ => {}
+                }
+
             }
-            crate::tbc::SMSG_BATTLEFIELD_STATUS_StatusId::WaitJoin {
-                time_to_remove_in_queue_in_ms,
+            crate::tbc::SMSG_BATTLEFIELD_STATUS_BattlegroundType::WarsongGulch {
+                client_instance_id,
+                rated,
+                status_id,
             } => {
-                crate::util::write_bytes(&mut s, &mut bytes, 4, "time_to_remove_in_queue_in_ms", "    ");
+                crate::util::write_bytes(&mut s, &mut bytes, 4, "client_instance_id", "    ");
+                crate::util::write_bytes(&mut s, &mut bytes, 1, "rated", "    ");
+                crate::util::write_bytes(&mut s, &mut bytes, 4, "status_id", "    ");
+                match &status_id {
+                    crate::tbc::SMSG_BATTLEFIELD_STATUS_StatusId::WaitQueue {
+                        average_wait_time_in_ms,
+                        time_in_queue_in_ms,
+                    } => {
+                        crate::util::write_bytes(&mut s, &mut bytes, 4, "average_wait_time_in_ms", "    ");
+                        crate::util::write_bytes(&mut s, &mut bytes, 4, "time_in_queue_in_ms", "    ");
+                    }
+                    crate::tbc::SMSG_BATTLEFIELD_STATUS_StatusId::WaitJoin {
+                        map1,
+                        time_to_remove_in_queue_in_ms,
+                    } => {
+                        crate::util::write_bytes(&mut s, &mut bytes, 4, "map1", "    ");
+                        crate::util::write_bytes(&mut s, &mut bytes, 4, "time_to_remove_in_queue_in_ms", "    ");
+                    }
+                    crate::tbc::SMSG_BATTLEFIELD_STATUS_StatusId::InProgress {
+                        faction,
+                        map2,
+                        time_to_bg_autoleave_in_ms,
+                        time_to_bg_start_in_ms,
+                    } => {
+                        crate::util::write_bytes(&mut s, &mut bytes, 4, "map2", "    ");
+                        crate::util::write_bytes(&mut s, &mut bytes, 4, "time_to_bg_autoleave_in_ms", "    ");
+                        crate::util::write_bytes(&mut s, &mut bytes, 4, "time_to_bg_start_in_ms", "    ");
+                        crate::util::write_bytes(&mut s, &mut bytes, 1, "faction", "    ");
+                    }
+                    _ => {}
+                }
+
             }
-            crate::tbc::SMSG_BATTLEFIELD_STATUS_StatusId::InProgress {
-                time_to_bg_autoleave_in_ms,
-                time_to_bg_start_in_ms,
+            crate::tbc::SMSG_BATTLEFIELD_STATUS_BattlegroundType::ArathiBasin {
+                client_instance_id,
+                rated,
+                status_id,
             } => {
-                crate::util::write_bytes(&mut s, &mut bytes, 4, "time_to_bg_autoleave_in_ms", "    ");
-                crate::util::write_bytes(&mut s, &mut bytes, 4, "time_to_bg_start_in_ms", "    ");
+                crate::util::write_bytes(&mut s, &mut bytes, 4, "client_instance_id", "    ");
+                crate::util::write_bytes(&mut s, &mut bytes, 1, "rated", "    ");
+                crate::util::write_bytes(&mut s, &mut bytes, 4, "status_id", "    ");
+                match &status_id {
+                    crate::tbc::SMSG_BATTLEFIELD_STATUS_StatusId::WaitQueue {
+                        average_wait_time_in_ms,
+                        time_in_queue_in_ms,
+                    } => {
+                        crate::util::write_bytes(&mut s, &mut bytes, 4, "average_wait_time_in_ms", "    ");
+                        crate::util::write_bytes(&mut s, &mut bytes, 4, "time_in_queue_in_ms", "    ");
+                    }
+                    crate::tbc::SMSG_BATTLEFIELD_STATUS_StatusId::WaitJoin {
+                        map1,
+                        time_to_remove_in_queue_in_ms,
+                    } => {
+                        crate::util::write_bytes(&mut s, &mut bytes, 4, "map1", "    ");
+                        crate::util::write_bytes(&mut s, &mut bytes, 4, "time_to_remove_in_queue_in_ms", "    ");
+                    }
+                    crate::tbc::SMSG_BATTLEFIELD_STATUS_StatusId::InProgress {
+                        faction,
+                        map2,
+                        time_to_bg_autoleave_in_ms,
+                        time_to_bg_start_in_ms,
+                    } => {
+                        crate::util::write_bytes(&mut s, &mut bytes, 4, "map2", "    ");
+                        crate::util::write_bytes(&mut s, &mut bytes, 4, "time_to_bg_autoleave_in_ms", "    ");
+                        crate::util::write_bytes(&mut s, &mut bytes, 4, "time_to_bg_start_in_ms", "    ");
+                        crate::util::write_bytes(&mut s, &mut bytes, 1, "faction", "    ");
+                    }
+                    _ => {}
+                }
+
+            }
+            crate::tbc::SMSG_BATTLEFIELD_STATUS_BattlegroundType::Netherstorm {
+                client_instance_id,
+                rated,
+                status_id,
+            } => {
+                crate::util::write_bytes(&mut s, &mut bytes, 4, "client_instance_id", "    ");
+                crate::util::write_bytes(&mut s, &mut bytes, 1, "rated", "    ");
+                crate::util::write_bytes(&mut s, &mut bytes, 4, "status_id", "    ");
+                match &status_id {
+                    crate::tbc::SMSG_BATTLEFIELD_STATUS_StatusId::WaitQueue {
+                        average_wait_time_in_ms,
+                        time_in_queue_in_ms,
+                    } => {
+                        crate::util::write_bytes(&mut s, &mut bytes, 4, "average_wait_time_in_ms", "    ");
+                        crate::util::write_bytes(&mut s, &mut bytes, 4, "time_in_queue_in_ms", "    ");
+                    }
+                    crate::tbc::SMSG_BATTLEFIELD_STATUS_StatusId::WaitJoin {
+                        map1,
+                        time_to_remove_in_queue_in_ms,
+                    } => {
+                        crate::util::write_bytes(&mut s, &mut bytes, 4, "map1", "    ");
+                        crate::util::write_bytes(&mut s, &mut bytes, 4, "time_to_remove_in_queue_in_ms", "    ");
+                    }
+                    crate::tbc::SMSG_BATTLEFIELD_STATUS_StatusId::InProgress {
+                        faction,
+                        map2,
+                        time_to_bg_autoleave_in_ms,
+                        time_to_bg_start_in_ms,
+                    } => {
+                        crate::util::write_bytes(&mut s, &mut bytes, 4, "map2", "    ");
+                        crate::util::write_bytes(&mut s, &mut bytes, 4, "time_to_bg_autoleave_in_ms", "    ");
+                        crate::util::write_bytes(&mut s, &mut bytes, 4, "time_to_bg_start_in_ms", "    ");
+                        crate::util::write_bytes(&mut s, &mut bytes, 1, "faction", "    ");
+                    }
+                    _ => {}
+                }
+
+            }
+            crate::tbc::SMSG_BATTLEFIELD_STATUS_BattlegroundType::BladesEdgeArena {
+                client_instance_id,
+                rated,
+                status_id,
+            } => {
+                crate::util::write_bytes(&mut s, &mut bytes, 4, "client_instance_id", "    ");
+                crate::util::write_bytes(&mut s, &mut bytes, 1, "rated", "    ");
+                crate::util::write_bytes(&mut s, &mut bytes, 4, "status_id", "    ");
+                match &status_id {
+                    crate::tbc::SMSG_BATTLEFIELD_STATUS_StatusId::WaitQueue {
+                        average_wait_time_in_ms,
+                        time_in_queue_in_ms,
+                    } => {
+                        crate::util::write_bytes(&mut s, &mut bytes, 4, "average_wait_time_in_ms", "    ");
+                        crate::util::write_bytes(&mut s, &mut bytes, 4, "time_in_queue_in_ms", "    ");
+                    }
+                    crate::tbc::SMSG_BATTLEFIELD_STATUS_StatusId::WaitJoin {
+                        map1,
+                        time_to_remove_in_queue_in_ms,
+                    } => {
+                        crate::util::write_bytes(&mut s, &mut bytes, 4, "map1", "    ");
+                        crate::util::write_bytes(&mut s, &mut bytes, 4, "time_to_remove_in_queue_in_ms", "    ");
+                    }
+                    crate::tbc::SMSG_BATTLEFIELD_STATUS_StatusId::InProgress {
+                        faction,
+                        map2,
+                        time_to_bg_autoleave_in_ms,
+                        time_to_bg_start_in_ms,
+                    } => {
+                        crate::util::write_bytes(&mut s, &mut bytes, 4, "map2", "    ");
+                        crate::util::write_bytes(&mut s, &mut bytes, 4, "time_to_bg_autoleave_in_ms", "    ");
+                        crate::util::write_bytes(&mut s, &mut bytes, 4, "time_to_bg_start_in_ms", "    ");
+                        crate::util::write_bytes(&mut s, &mut bytes, 1, "faction", "    ");
+                    }
+                    _ => {}
+                }
+
+            }
+            crate::tbc::SMSG_BATTLEFIELD_STATUS_BattlegroundType::Arena {
+                client_instance_id,
+                rated,
+                status_id,
+            } => {
+                crate::util::write_bytes(&mut s, &mut bytes, 4, "client_instance_id", "    ");
+                crate::util::write_bytes(&mut s, &mut bytes, 1, "rated", "    ");
+                crate::util::write_bytes(&mut s, &mut bytes, 4, "status_id", "    ");
+                match &status_id {
+                    crate::tbc::SMSG_BATTLEFIELD_STATUS_StatusId::WaitQueue {
+                        average_wait_time_in_ms,
+                        time_in_queue_in_ms,
+                    } => {
+                        crate::util::write_bytes(&mut s, &mut bytes, 4, "average_wait_time_in_ms", "    ");
+                        crate::util::write_bytes(&mut s, &mut bytes, 4, "time_in_queue_in_ms", "    ");
+                    }
+                    crate::tbc::SMSG_BATTLEFIELD_STATUS_StatusId::WaitJoin {
+                        map1,
+                        time_to_remove_in_queue_in_ms,
+                    } => {
+                        crate::util::write_bytes(&mut s, &mut bytes, 4, "map1", "    ");
+                        crate::util::write_bytes(&mut s, &mut bytes, 4, "time_to_remove_in_queue_in_ms", "    ");
+                    }
+                    crate::tbc::SMSG_BATTLEFIELD_STATUS_StatusId::InProgress {
+                        faction,
+                        map2,
+                        time_to_bg_autoleave_in_ms,
+                        time_to_bg_start_in_ms,
+                    } => {
+                        crate::util::write_bytes(&mut s, &mut bytes, 4, "map2", "    ");
+                        crate::util::write_bytes(&mut s, &mut bytes, 4, "time_to_bg_autoleave_in_ms", "    ");
+                        crate::util::write_bytes(&mut s, &mut bytes, 4, "time_to_bg_start_in_ms", "    ");
+                        crate::util::write_bytes(&mut s, &mut bytes, 1, "faction", "    ");
+                    }
+                    _ => {}
+                }
+
+            }
+            crate::tbc::SMSG_BATTLEFIELD_STATUS_BattlegroundType::EyeOfTheStorm {
+                client_instance_id,
+                rated,
+                status_id,
+            } => {
+                crate::util::write_bytes(&mut s, &mut bytes, 4, "client_instance_id", "    ");
+                crate::util::write_bytes(&mut s, &mut bytes, 1, "rated", "    ");
+                crate::util::write_bytes(&mut s, &mut bytes, 4, "status_id", "    ");
+                match &status_id {
+                    crate::tbc::SMSG_BATTLEFIELD_STATUS_StatusId::WaitQueue {
+                        average_wait_time_in_ms,
+                        time_in_queue_in_ms,
+                    } => {
+                        crate::util::write_bytes(&mut s, &mut bytes, 4, "average_wait_time_in_ms", "    ");
+                        crate::util::write_bytes(&mut s, &mut bytes, 4, "time_in_queue_in_ms", "    ");
+                    }
+                    crate::tbc::SMSG_BATTLEFIELD_STATUS_StatusId::WaitJoin {
+                        map1,
+                        time_to_remove_in_queue_in_ms,
+                    } => {
+                        crate::util::write_bytes(&mut s, &mut bytes, 4, "map1", "    ");
+                        crate::util::write_bytes(&mut s, &mut bytes, 4, "time_to_remove_in_queue_in_ms", "    ");
+                    }
+                    crate::tbc::SMSG_BATTLEFIELD_STATUS_StatusId::InProgress {
+                        faction,
+                        map2,
+                        time_to_bg_autoleave_in_ms,
+                        time_to_bg_start_in_ms,
+                    } => {
+                        crate::util::write_bytes(&mut s, &mut bytes, 4, "map2", "    ");
+                        crate::util::write_bytes(&mut s, &mut bytes, 4, "time_to_bg_autoleave_in_ms", "    ");
+                        crate::util::write_bytes(&mut s, &mut bytes, 4, "time_to_bg_start_in_ms", "    ");
+                        crate::util::write_bytes(&mut s, &mut bytes, 1, "faction", "    ");
+                    }
+                    _ => {}
+                }
+
+            }
+            crate::tbc::SMSG_BATTLEFIELD_STATUS_BattlegroundType::RuinsOfLordaeron {
+                client_instance_id,
+                rated,
+                status_id,
+            } => {
+                crate::util::write_bytes(&mut s, &mut bytes, 4, "client_instance_id", "    ");
+                crate::util::write_bytes(&mut s, &mut bytes, 1, "rated", "    ");
+                crate::util::write_bytes(&mut s, &mut bytes, 4, "status_id", "    ");
+                match &status_id {
+                    crate::tbc::SMSG_BATTLEFIELD_STATUS_StatusId::WaitQueue {
+                        average_wait_time_in_ms,
+                        time_in_queue_in_ms,
+                    } => {
+                        crate::util::write_bytes(&mut s, &mut bytes, 4, "average_wait_time_in_ms", "    ");
+                        crate::util::write_bytes(&mut s, &mut bytes, 4, "time_in_queue_in_ms", "    ");
+                    }
+                    crate::tbc::SMSG_BATTLEFIELD_STATUS_StatusId::WaitJoin {
+                        map1,
+                        time_to_remove_in_queue_in_ms,
+                    } => {
+                        crate::util::write_bytes(&mut s, &mut bytes, 4, "map1", "    ");
+                        crate::util::write_bytes(&mut s, &mut bytes, 4, "time_to_remove_in_queue_in_ms", "    ");
+                    }
+                    crate::tbc::SMSG_BATTLEFIELD_STATUS_StatusId::InProgress {
+                        faction,
+                        map2,
+                        time_to_bg_autoleave_in_ms,
+                        time_to_bg_start_in_ms,
+                    } => {
+                        crate::util::write_bytes(&mut s, &mut bytes, 4, "map2", "    ");
+                        crate::util::write_bytes(&mut s, &mut bytes, 4, "time_to_bg_autoleave_in_ms", "    ");
+                        crate::util::write_bytes(&mut s, &mut bytes, 4, "time_to_bg_start_in_ms", "    ");
+                        crate::util::write_bytes(&mut s, &mut bytes, 1, "faction", "    ");
+                    }
+                    _ => {}
+                }
+
             }
             _ => {}
         }
@@ -245,43 +1286,485 @@ impl crate::Message for SMSG_BATTLEFIELD_STATUS {
         // unknown2: u16
         w.write_all(&self.unknown2.to_le_bytes())?;
 
-        // client_instance_id: u32
-        w.write_all(&self.client_instance_id.to_le_bytes())?;
-
-        // rated: Bool
-        w.write_all(u8::from(self.rated).to_le_bytes().as_slice())?;
-
-        // status_id: StatusId
-        w.write_all(&(self.status_id.as_int().to_le_bytes()))?;
-
-        match &self.status_id {
-            SMSG_BATTLEFIELD_STATUS_StatusId::WaitQueue {
-                average_wait_time_in_ms,
-                time_in_queue_in_ms,
+        match &self.battleground_type {
+            SMSG_BATTLEFIELD_STATUS_BattlegroundType::AlteracValley {
+                client_instance_id,
+                rated,
+                status_id,
             } => {
-                // average_wait_time_in_ms: u32
-                w.write_all(&average_wait_time_in_ms.to_le_bytes())?;
+                // client_instance_id: u32
+                w.write_all(&client_instance_id.to_le_bytes())?;
 
-                // time_in_queue_in_ms: u32
-                w.write_all(&time_in_queue_in_ms.to_le_bytes())?;
+                // rated: Bool
+                w.write_all(u8::from(*rated).to_le_bytes().as_slice())?;
+
+                // status_id: StatusId
+                w.write_all(&(status_id.as_int().to_le_bytes()))?;
+
+                match &status_id {
+                    SMSG_BATTLEFIELD_STATUS_StatusId::WaitQueue {
+                        average_wait_time_in_ms,
+                        time_in_queue_in_ms,
+                    } => {
+                        // average_wait_time_in_ms: u32
+                        w.write_all(&average_wait_time_in_ms.to_le_bytes())?;
+
+                        // time_in_queue_in_ms: u32
+                        w.write_all(&time_in_queue_in_ms.to_le_bytes())?;
+
+                    }
+                    SMSG_BATTLEFIELD_STATUS_StatusId::WaitJoin {
+                        map1,
+                        time_to_remove_in_queue_in_ms,
+                    } => {
+                        // map1: Map
+                        w.write_all(&(map1.as_int().to_le_bytes()))?;
+
+                        // time_to_remove_in_queue_in_ms: u32
+                        w.write_all(&time_to_remove_in_queue_in_ms.to_le_bytes())?;
+
+                    }
+                    SMSG_BATTLEFIELD_STATUS_StatusId::InProgress {
+                        faction,
+                        map2,
+                        time_to_bg_autoleave_in_ms,
+                        time_to_bg_start_in_ms,
+                    } => {
+                        // map2: Map
+                        w.write_all(&(map2.as_int().to_le_bytes()))?;
+
+                        // time_to_bg_autoleave_in_ms: u32
+                        w.write_all(&time_to_bg_autoleave_in_ms.to_le_bytes())?;
+
+                        // time_to_bg_start_in_ms: u32
+                        w.write_all(&time_to_bg_start_in_ms.to_le_bytes())?;
+
+                        // faction: ArenaFaction
+                        w.write_all(&(faction.as_int().to_le_bytes()))?;
+
+                    }
+                    _ => {}
+                }
 
             }
-            SMSG_BATTLEFIELD_STATUS_StatusId::WaitJoin {
-                time_to_remove_in_queue_in_ms,
+            SMSG_BATTLEFIELD_STATUS_BattlegroundType::WarsongGulch {
+                client_instance_id,
+                rated,
+                status_id,
             } => {
-                // time_to_remove_in_queue_in_ms: u32
-                w.write_all(&time_to_remove_in_queue_in_ms.to_le_bytes())?;
+                // client_instance_id: u32
+                w.write_all(&client_instance_id.to_le_bytes())?;
+
+                // rated: Bool
+                w.write_all(u8::from(*rated).to_le_bytes().as_slice())?;
+
+                // status_id: StatusId
+                w.write_all(&(status_id.as_int().to_le_bytes()))?;
+
+                match &status_id {
+                    SMSG_BATTLEFIELD_STATUS_StatusId::WaitQueue {
+                        average_wait_time_in_ms,
+                        time_in_queue_in_ms,
+                    } => {
+                        // average_wait_time_in_ms: u32
+                        w.write_all(&average_wait_time_in_ms.to_le_bytes())?;
+
+                        // time_in_queue_in_ms: u32
+                        w.write_all(&time_in_queue_in_ms.to_le_bytes())?;
+
+                    }
+                    SMSG_BATTLEFIELD_STATUS_StatusId::WaitJoin {
+                        map1,
+                        time_to_remove_in_queue_in_ms,
+                    } => {
+                        // map1: Map
+                        w.write_all(&(map1.as_int().to_le_bytes()))?;
+
+                        // time_to_remove_in_queue_in_ms: u32
+                        w.write_all(&time_to_remove_in_queue_in_ms.to_le_bytes())?;
+
+                    }
+                    SMSG_BATTLEFIELD_STATUS_StatusId::InProgress {
+                        faction,
+                        map2,
+                        time_to_bg_autoleave_in_ms,
+                        time_to_bg_start_in_ms,
+                    } => {
+                        // map2: Map
+                        w.write_all(&(map2.as_int().to_le_bytes()))?;
+
+                        // time_to_bg_autoleave_in_ms: u32
+                        w.write_all(&time_to_bg_autoleave_in_ms.to_le_bytes())?;
+
+                        // time_to_bg_start_in_ms: u32
+                        w.write_all(&time_to_bg_start_in_ms.to_le_bytes())?;
+
+                        // faction: ArenaFaction
+                        w.write_all(&(faction.as_int().to_le_bytes()))?;
+
+                    }
+                    _ => {}
+                }
 
             }
-            SMSG_BATTLEFIELD_STATUS_StatusId::InProgress {
-                time_to_bg_autoleave_in_ms,
-                time_to_bg_start_in_ms,
+            SMSG_BATTLEFIELD_STATUS_BattlegroundType::ArathiBasin {
+                client_instance_id,
+                rated,
+                status_id,
             } => {
-                // time_to_bg_autoleave_in_ms: u32
-                w.write_all(&time_to_bg_autoleave_in_ms.to_le_bytes())?;
+                // client_instance_id: u32
+                w.write_all(&client_instance_id.to_le_bytes())?;
 
-                // time_to_bg_start_in_ms: u32
-                w.write_all(&time_to_bg_start_in_ms.to_le_bytes())?;
+                // rated: Bool
+                w.write_all(u8::from(*rated).to_le_bytes().as_slice())?;
+
+                // status_id: StatusId
+                w.write_all(&(status_id.as_int().to_le_bytes()))?;
+
+                match &status_id {
+                    SMSG_BATTLEFIELD_STATUS_StatusId::WaitQueue {
+                        average_wait_time_in_ms,
+                        time_in_queue_in_ms,
+                    } => {
+                        // average_wait_time_in_ms: u32
+                        w.write_all(&average_wait_time_in_ms.to_le_bytes())?;
+
+                        // time_in_queue_in_ms: u32
+                        w.write_all(&time_in_queue_in_ms.to_le_bytes())?;
+
+                    }
+                    SMSG_BATTLEFIELD_STATUS_StatusId::WaitJoin {
+                        map1,
+                        time_to_remove_in_queue_in_ms,
+                    } => {
+                        // map1: Map
+                        w.write_all(&(map1.as_int().to_le_bytes()))?;
+
+                        // time_to_remove_in_queue_in_ms: u32
+                        w.write_all(&time_to_remove_in_queue_in_ms.to_le_bytes())?;
+
+                    }
+                    SMSG_BATTLEFIELD_STATUS_StatusId::InProgress {
+                        faction,
+                        map2,
+                        time_to_bg_autoleave_in_ms,
+                        time_to_bg_start_in_ms,
+                    } => {
+                        // map2: Map
+                        w.write_all(&(map2.as_int().to_le_bytes()))?;
+
+                        // time_to_bg_autoleave_in_ms: u32
+                        w.write_all(&time_to_bg_autoleave_in_ms.to_le_bytes())?;
+
+                        // time_to_bg_start_in_ms: u32
+                        w.write_all(&time_to_bg_start_in_ms.to_le_bytes())?;
+
+                        // faction: ArenaFaction
+                        w.write_all(&(faction.as_int().to_le_bytes()))?;
+
+                    }
+                    _ => {}
+                }
+
+            }
+            SMSG_BATTLEFIELD_STATUS_BattlegroundType::Netherstorm {
+                client_instance_id,
+                rated,
+                status_id,
+            } => {
+                // client_instance_id: u32
+                w.write_all(&client_instance_id.to_le_bytes())?;
+
+                // rated: Bool
+                w.write_all(u8::from(*rated).to_le_bytes().as_slice())?;
+
+                // status_id: StatusId
+                w.write_all(&(status_id.as_int().to_le_bytes()))?;
+
+                match &status_id {
+                    SMSG_BATTLEFIELD_STATUS_StatusId::WaitQueue {
+                        average_wait_time_in_ms,
+                        time_in_queue_in_ms,
+                    } => {
+                        // average_wait_time_in_ms: u32
+                        w.write_all(&average_wait_time_in_ms.to_le_bytes())?;
+
+                        // time_in_queue_in_ms: u32
+                        w.write_all(&time_in_queue_in_ms.to_le_bytes())?;
+
+                    }
+                    SMSG_BATTLEFIELD_STATUS_StatusId::WaitJoin {
+                        map1,
+                        time_to_remove_in_queue_in_ms,
+                    } => {
+                        // map1: Map
+                        w.write_all(&(map1.as_int().to_le_bytes()))?;
+
+                        // time_to_remove_in_queue_in_ms: u32
+                        w.write_all(&time_to_remove_in_queue_in_ms.to_le_bytes())?;
+
+                    }
+                    SMSG_BATTLEFIELD_STATUS_StatusId::InProgress {
+                        faction,
+                        map2,
+                        time_to_bg_autoleave_in_ms,
+                        time_to_bg_start_in_ms,
+                    } => {
+                        // map2: Map
+                        w.write_all(&(map2.as_int().to_le_bytes()))?;
+
+                        // time_to_bg_autoleave_in_ms: u32
+                        w.write_all(&time_to_bg_autoleave_in_ms.to_le_bytes())?;
+
+                        // time_to_bg_start_in_ms: u32
+                        w.write_all(&time_to_bg_start_in_ms.to_le_bytes())?;
+
+                        // faction: ArenaFaction
+                        w.write_all(&(faction.as_int().to_le_bytes()))?;
+
+                    }
+                    _ => {}
+                }
+
+            }
+            SMSG_BATTLEFIELD_STATUS_BattlegroundType::BladesEdgeArena {
+                client_instance_id,
+                rated,
+                status_id,
+            } => {
+                // client_instance_id: u32
+                w.write_all(&client_instance_id.to_le_bytes())?;
+
+                // rated: Bool
+                w.write_all(u8::from(*rated).to_le_bytes().as_slice())?;
+
+                // status_id: StatusId
+                w.write_all(&(status_id.as_int().to_le_bytes()))?;
+
+                match &status_id {
+                    SMSG_BATTLEFIELD_STATUS_StatusId::WaitQueue {
+                        average_wait_time_in_ms,
+                        time_in_queue_in_ms,
+                    } => {
+                        // average_wait_time_in_ms: u32
+                        w.write_all(&average_wait_time_in_ms.to_le_bytes())?;
+
+                        // time_in_queue_in_ms: u32
+                        w.write_all(&time_in_queue_in_ms.to_le_bytes())?;
+
+                    }
+                    SMSG_BATTLEFIELD_STATUS_StatusId::WaitJoin {
+                        map1,
+                        time_to_remove_in_queue_in_ms,
+                    } => {
+                        // map1: Map
+                        w.write_all(&(map1.as_int().to_le_bytes()))?;
+
+                        // time_to_remove_in_queue_in_ms: u32
+                        w.write_all(&time_to_remove_in_queue_in_ms.to_le_bytes())?;
+
+                    }
+                    SMSG_BATTLEFIELD_STATUS_StatusId::InProgress {
+                        faction,
+                        map2,
+                        time_to_bg_autoleave_in_ms,
+                        time_to_bg_start_in_ms,
+                    } => {
+                        // map2: Map
+                        w.write_all(&(map2.as_int().to_le_bytes()))?;
+
+                        // time_to_bg_autoleave_in_ms: u32
+                        w.write_all(&time_to_bg_autoleave_in_ms.to_le_bytes())?;
+
+                        // time_to_bg_start_in_ms: u32
+                        w.write_all(&time_to_bg_start_in_ms.to_le_bytes())?;
+
+                        // faction: ArenaFaction
+                        w.write_all(&(faction.as_int().to_le_bytes()))?;
+
+                    }
+                    _ => {}
+                }
+
+            }
+            SMSG_BATTLEFIELD_STATUS_BattlegroundType::Arena {
+                client_instance_id,
+                rated,
+                status_id,
+            } => {
+                // client_instance_id: u32
+                w.write_all(&client_instance_id.to_le_bytes())?;
+
+                // rated: Bool
+                w.write_all(u8::from(*rated).to_le_bytes().as_slice())?;
+
+                // status_id: StatusId
+                w.write_all(&(status_id.as_int().to_le_bytes()))?;
+
+                match &status_id {
+                    SMSG_BATTLEFIELD_STATUS_StatusId::WaitQueue {
+                        average_wait_time_in_ms,
+                        time_in_queue_in_ms,
+                    } => {
+                        // average_wait_time_in_ms: u32
+                        w.write_all(&average_wait_time_in_ms.to_le_bytes())?;
+
+                        // time_in_queue_in_ms: u32
+                        w.write_all(&time_in_queue_in_ms.to_le_bytes())?;
+
+                    }
+                    SMSG_BATTLEFIELD_STATUS_StatusId::WaitJoin {
+                        map1,
+                        time_to_remove_in_queue_in_ms,
+                    } => {
+                        // map1: Map
+                        w.write_all(&(map1.as_int().to_le_bytes()))?;
+
+                        // time_to_remove_in_queue_in_ms: u32
+                        w.write_all(&time_to_remove_in_queue_in_ms.to_le_bytes())?;
+
+                    }
+                    SMSG_BATTLEFIELD_STATUS_StatusId::InProgress {
+                        faction,
+                        map2,
+                        time_to_bg_autoleave_in_ms,
+                        time_to_bg_start_in_ms,
+                    } => {
+                        // map2: Map
+                        w.write_all(&(map2.as_int().to_le_bytes()))?;
+
+                        // time_to_bg_autoleave_in_ms: u32
+                        w.write_all(&time_to_bg_autoleave_in_ms.to_le_bytes())?;
+
+                        // time_to_bg_start_in_ms: u32
+                        w.write_all(&time_to_bg_start_in_ms.to_le_bytes())?;
+
+                        // faction: ArenaFaction
+                        w.write_all(&(faction.as_int().to_le_bytes()))?;
+
+                    }
+                    _ => {}
+                }
+
+            }
+            SMSG_BATTLEFIELD_STATUS_BattlegroundType::EyeOfTheStorm {
+                client_instance_id,
+                rated,
+                status_id,
+            } => {
+                // client_instance_id: u32
+                w.write_all(&client_instance_id.to_le_bytes())?;
+
+                // rated: Bool
+                w.write_all(u8::from(*rated).to_le_bytes().as_slice())?;
+
+                // status_id: StatusId
+                w.write_all(&(status_id.as_int().to_le_bytes()))?;
+
+                match &status_id {
+                    SMSG_BATTLEFIELD_STATUS_StatusId::WaitQueue {
+                        average_wait_time_in_ms,
+                        time_in_queue_in_ms,
+                    } => {
+                        // average_wait_time_in_ms: u32
+                        w.write_all(&average_wait_time_in_ms.to_le_bytes())?;
+
+                        // time_in_queue_in_ms: u32
+                        w.write_all(&time_in_queue_in_ms.to_le_bytes())?;
+
+                    }
+                    SMSG_BATTLEFIELD_STATUS_StatusId::WaitJoin {
+                        map1,
+                        time_to_remove_in_queue_in_ms,
+                    } => {
+                        // map1: Map
+                        w.write_all(&(map1.as_int().to_le_bytes()))?;
+
+                        // time_to_remove_in_queue_in_ms: u32
+                        w.write_all(&time_to_remove_in_queue_in_ms.to_le_bytes())?;
+
+                    }
+                    SMSG_BATTLEFIELD_STATUS_StatusId::InProgress {
+                        faction,
+                        map2,
+                        time_to_bg_autoleave_in_ms,
+                        time_to_bg_start_in_ms,
+                    } => {
+                        // map2: Map
+                        w.write_all(&(map2.as_int().to_le_bytes()))?;
+
+                        // time_to_bg_autoleave_in_ms: u32
+                        w.write_all(&time_to_bg_autoleave_in_ms.to_le_bytes())?;
+
+                        // time_to_bg_start_in_ms: u32
+                        w.write_all(&time_to_bg_start_in_ms.to_le_bytes())?;
+
+                        // faction: ArenaFaction
+                        w.write_all(&(faction.as_int().to_le_bytes()))?;
+
+                    }
+                    _ => {}
+                }
+
+            }
+            SMSG_BATTLEFIELD_STATUS_BattlegroundType::RuinsOfLordaeron {
+                client_instance_id,
+                rated,
+                status_id,
+            } => {
+                // client_instance_id: u32
+                w.write_all(&client_instance_id.to_le_bytes())?;
+
+                // rated: Bool
+                w.write_all(u8::from(*rated).to_le_bytes().as_slice())?;
+
+                // status_id: StatusId
+                w.write_all(&(status_id.as_int().to_le_bytes()))?;
+
+                match &status_id {
+                    SMSG_BATTLEFIELD_STATUS_StatusId::WaitQueue {
+                        average_wait_time_in_ms,
+                        time_in_queue_in_ms,
+                    } => {
+                        // average_wait_time_in_ms: u32
+                        w.write_all(&average_wait_time_in_ms.to_le_bytes())?;
+
+                        // time_in_queue_in_ms: u32
+                        w.write_all(&time_in_queue_in_ms.to_le_bytes())?;
+
+                    }
+                    SMSG_BATTLEFIELD_STATUS_StatusId::WaitJoin {
+                        map1,
+                        time_to_remove_in_queue_in_ms,
+                    } => {
+                        // map1: Map
+                        w.write_all(&(map1.as_int().to_le_bytes()))?;
+
+                        // time_to_remove_in_queue_in_ms: u32
+                        w.write_all(&time_to_remove_in_queue_in_ms.to_le_bytes())?;
+
+                    }
+                    SMSG_BATTLEFIELD_STATUS_StatusId::InProgress {
+                        faction,
+                        map2,
+                        time_to_bg_autoleave_in_ms,
+                        time_to_bg_start_in_ms,
+                    } => {
+                        // map2: Map
+                        w.write_all(&(map2.as_int().to_le_bytes()))?;
+
+                        // time_to_bg_autoleave_in_ms: u32
+                        w.write_all(&time_to_bg_autoleave_in_ms.to_le_bytes())?;
+
+                        // time_to_bg_start_in_ms: u32
+                        w.write_all(&time_to_bg_start_in_ms.to_le_bytes())?;
+
+                        // faction: ArenaFaction
+                        w.write_all(&(faction.as_int().to_le_bytes()))?;
+
+                    }
+                    _ => {}
+                }
 
             }
             _ => {}
@@ -304,11 +1787,8 @@ impl SMSG_BATTLEFIELD_STATUS {
         4 // queue_slot: u32
         + 1 // arena_type: ArenaType
         + 1 // unknown1: u8
-        + 4 // battleground_type: BattlegroundType
+        + self.battleground_type.size() // battleground_type: SMSG_BATTLEFIELD_STATUS_BattlegroundType
         + 2 // unknown2: u16
-        + 4 // client_instance_id: u32
-        + 1 // rated: Bool
-        + self.status_id.size() // status_id: SMSG_BATTLEFIELD_STATUS_StatusId
     }
 }
 
@@ -320,9 +1800,12 @@ pub enum SMSG_BATTLEFIELD_STATUS_StatusId {
         time_in_queue_in_ms: u32,
     },
     WaitJoin {
+        map1: Map,
         time_to_remove_in_queue_in_ms: u32,
     },
     InProgress {
+        faction: ArenaFaction,
+        map2: Map,
         time_to_bg_autoleave_in_ms: u32,
         time_to_bg_start_in_ms: u32,
     },
@@ -375,14 +1858,182 @@ impl SMSG_BATTLEFIELD_STATUS_StatusId {
                 ..
             } => {
                 4
+                + 4 // map1: Map
                 + 4 // time_to_remove_in_queue_in_ms: u32
             }
             Self::InProgress {
                 ..
             } => {
                 4
+                + 1 // faction: ArenaFaction
+                + 4 // map2: Map
                 + 4 // time_to_bg_autoleave_in_ms: u32
                 + 4 // time_to_bg_start_in_ms: u32
+            }
+            _ => 4,
+        }
+    }
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord)]
+pub enum SMSG_BATTLEFIELD_STATUS_BattlegroundType {
+    None,
+    AlteracValley {
+        client_instance_id: u32,
+        rated: bool,
+        status_id: SMSG_BATTLEFIELD_STATUS_StatusId,
+    },
+    WarsongGulch {
+        client_instance_id: u32,
+        rated: bool,
+        status_id: SMSG_BATTLEFIELD_STATUS_StatusId,
+    },
+    ArathiBasin {
+        client_instance_id: u32,
+        rated: bool,
+        status_id: SMSG_BATTLEFIELD_STATUS_StatusId,
+    },
+    Netherstorm {
+        client_instance_id: u32,
+        rated: bool,
+        status_id: SMSG_BATTLEFIELD_STATUS_StatusId,
+    },
+    BladesEdgeArena {
+        client_instance_id: u32,
+        rated: bool,
+        status_id: SMSG_BATTLEFIELD_STATUS_StatusId,
+    },
+    Arena {
+        client_instance_id: u32,
+        rated: bool,
+        status_id: SMSG_BATTLEFIELD_STATUS_StatusId,
+    },
+    EyeOfTheStorm {
+        client_instance_id: u32,
+        rated: bool,
+        status_id: SMSG_BATTLEFIELD_STATUS_StatusId,
+    },
+    RuinsOfLordaeron {
+        client_instance_id: u32,
+        rated: bool,
+        status_id: SMSG_BATTLEFIELD_STATUS_StatusId,
+    },
+}
+
+impl Default for SMSG_BATTLEFIELD_STATUS_BattlegroundType {
+    fn default() -> Self {
+        // First enumerator without any fields
+        Self::None
+    }
+}
+
+impl SMSG_BATTLEFIELD_STATUS_BattlegroundType {
+    pub(crate) const fn as_int(&self) -> u32 {
+        match self {
+            Self::None => 0,
+            Self::AlteracValley { .. } => 1,
+            Self::WarsongGulch { .. } => 2,
+            Self::ArathiBasin { .. } => 3,
+            Self::Netherstorm { .. } => 4,
+            Self::BladesEdgeArena { .. } => 5,
+            Self::Arena { .. } => 6,
+            Self::EyeOfTheStorm { .. } => 7,
+            Self::RuinsOfLordaeron { .. } => 8,
+        }
+    }
+
+}
+
+impl std::fmt::Display for SMSG_BATTLEFIELD_STATUS_BattlegroundType {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        match self {
+            Self::None => f.write_str("None"),
+            Self::AlteracValley{ .. } => f.write_str("AlteracValley"),
+            Self::WarsongGulch{ .. } => f.write_str("WarsongGulch"),
+            Self::ArathiBasin{ .. } => f.write_str("ArathiBasin"),
+            Self::Netherstorm{ .. } => f.write_str("Netherstorm"),
+            Self::BladesEdgeArena{ .. } => f.write_str("BladesEdgeArena"),
+            Self::Arena{ .. } => f.write_str("Arena"),
+            Self::EyeOfTheStorm{ .. } => f.write_str("EyeOfTheStorm"),
+            Self::RuinsOfLordaeron{ .. } => f.write_str("RuinsOfLordaeron"),
+        }
+    }
+}
+
+impl SMSG_BATTLEFIELD_STATUS_BattlegroundType {
+    pub(crate) const fn size(&self) -> usize {
+        match self {
+            Self::AlteracValley {
+                status_id,
+                ..
+            } => {
+                4
+                + 4 // client_instance_id: u32
+                + 1 // rated: Bool
+                + status_id.size() // status_id: SMSG_BATTLEFIELD_STATUS_StatusId
+            }
+            Self::WarsongGulch {
+                status_id,
+                ..
+            } => {
+                4
+                + 4 // client_instance_id: u32
+                + 1 // rated: Bool
+                + status_id.size() // status_id: SMSG_BATTLEFIELD_STATUS_StatusId
+            }
+            Self::ArathiBasin {
+                status_id,
+                ..
+            } => {
+                4
+                + 4 // client_instance_id: u32
+                + 1 // rated: Bool
+                + status_id.size() // status_id: SMSG_BATTLEFIELD_STATUS_StatusId
+            }
+            Self::Netherstorm {
+                status_id,
+                ..
+            } => {
+                4
+                + 4 // client_instance_id: u32
+                + 1 // rated: Bool
+                + status_id.size() // status_id: SMSG_BATTLEFIELD_STATUS_StatusId
+            }
+            Self::BladesEdgeArena {
+                status_id,
+                ..
+            } => {
+                4
+                + 4 // client_instance_id: u32
+                + 1 // rated: Bool
+                + status_id.size() // status_id: SMSG_BATTLEFIELD_STATUS_StatusId
+            }
+            Self::Arena {
+                status_id,
+                ..
+            } => {
+                4
+                + 4 // client_instance_id: u32
+                + 1 // rated: Bool
+                + status_id.size() // status_id: SMSG_BATTLEFIELD_STATUS_StatusId
+            }
+            Self::EyeOfTheStorm {
+                status_id,
+                ..
+            } => {
+                4
+                + 4 // client_instance_id: u32
+                + 1 // rated: Bool
+                + status_id.size() // status_id: SMSG_BATTLEFIELD_STATUS_StatusId
+            }
+            Self::RuinsOfLordaeron {
+                status_id,
+                ..
+            } => {
+                4
+                + 4 // client_instance_id: u32
+                + 1 // rated: Bool
+                + status_id.size() // status_id: SMSG_BATTLEFIELD_STATUS_StatusId
             }
             _ => 4,
         }

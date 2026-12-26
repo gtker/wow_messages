@@ -5,7 +5,7 @@ use crate::wrath::{
     BattlegroundType, RandomBg,
 };
 
-/// Auto generated from the original `wowm` in file [`wow_message_parser/wowm/world/battleground/smsg_battlefield_list.wowm:77`](https://github.com/gtker/wow_messages/tree/main/wow_message_parser/wowm/world/battleground/smsg_battlefield_list.wowm#L77):
+/// Auto generated from the original `wowm` in file [`wow_message_parser/wowm/world/battleground/smsg_battlefield_list.wowm:78`](https://github.com/gtker/wow_messages/tree/main/wow_message_parser/wowm/world/battleground/smsg_battlefield_list.wowm#L78):
 /// ```text
 /// smsg SMSG_BATTLEFIELD_LIST = 0x023D {
 ///     Guid battlemaster;

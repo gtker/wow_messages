@@ -98108,8 +98108,8 @@
         ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/battleground/smsg_battlefield_status.wowm",
-          "start_position": 76,
-          "end_position": 81
+          "start_position": 101,
+          "end_position": 106
         }
       },
       {
@@ -98577,8 +98577,8 @@
         ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/battleground/smsg_battlefield_status.wowm",
-          "start_position": 67,
-          "end_position": 74
+          "start_position": 92,
+          "end_position": 99
         }
       },
       {
@@ -112283,6 +112283,14 @@
             "tags": {
               "comment": "60"
             }
+          },
+          {
+            "name": "NONE",
+            "value": {
+              "value": "255",
+              "original_string": "255"
+            },
+            "tags": {}
           }
         ],
         "integer_type": "U8",
@@ -112315,7 +112323,7 @@
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/battleground/smsg_battlefield_list.wowm",
           "start_position": 1,
-          "end_position": 16
+          "end_position": 17
         }
       },
       {
@@ -112469,13 +112477,13 @@
           },
           {
             "object_name": "SMSG_BATTLEFIELD_STATUS",
-            "definer_usage": "RegularUse"
+            "definer_usage": "InIfStatement"
           }
         ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/battleground/smsg_battlefield_list.wowm",
-          "start_position": 28,
-          "end_position": 40
+          "start_position": 29,
+          "end_position": 41
         }
       },
       {
@@ -112623,13 +112631,13 @@
           },
           {
             "object_name": "SMSG_BATTLEFIELD_STATUS",
-            "definer_usage": "RegularUse"
+            "definer_usage": "InIfStatement"
           }
         ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/battleground/smsg_battlefield_list.wowm",
-          "start_position": 51,
-          "end_position": 68
+          "start_position": 52,
+          "end_position": 69
         }
       },
       {
@@ -158872,6 +158880,10 @@
             "definer_usage": "RegularUse"
           },
           {
+            "object_name": "SMSG_BATTLEFIELD_STATUS",
+            "definer_usage": "RegularUse"
+          },
+          {
             "object_name": "SMSG_BINDPOINTUPDATE",
             "definer_usage": "RegularUse"
           },
@@ -166069,8 +166081,8 @@
         ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/battleground/smsg_battlefield_list.wowm",
-          "start_position": 70,
-          "end_position": 75
+          "start_position": 71,
+          "end_position": 76
         }
       },
       {
@@ -640215,15 +640227,15 @@
             },
             "file_info": {
               "file_name": "wow_message_parser/wowm/world/battleground/smsg_battlefield_list.wowm",
-              "start_position": 99,
-              "end_position": 115
+              "start_position": 100,
+              "end_position": 116
             }
           }
         ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/battleground/smsg_battlefield_list.wowm",
-          "start_position": 18,
-          "end_position": 26
+          "start_position": 19,
+          "end_position": 27
         },
         "only_has_io_error": false,
         "has_manual_size_field": false,
@@ -640376,8 +640388,8 @@
         "tests": [],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/battleground/smsg_battlefield_list.wowm",
-          "start_position": 42,
-          "end_position": 49
+          "start_position": 43,
+          "end_position": 50
         },
         "only_has_io_error": false,
         "has_manual_size_field": false,
@@ -640744,8 +640756,8 @@
         "tests": [],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/battleground/smsg_battlefield_list.wowm",
-          "start_position": 77,
-          "end_position": 97
+          "start_position": 78,
+          "end_position": 98
         },
         "only_has_io_error": false,
         "has_manual_size_field": false,
@@ -704194,7 +704206,9 @@
               "used_as_size_in": null,
               "size_of_fields_before_size": null,
               "used_in_if": true,
-              "tags": {}
+              "tags": {
+                "comment": "vmangos: a map of 0 (`EASTERN_KINGDOMS`) means the queue slot is empty and nothing else is sent."
+              }
             }
           },
           {
@@ -704604,11 +704618,146 @@
             }
           }
         },
-        "tests": [],
+        "tests": [
+          {
+            "subject": "SMSG_BATTLEFIELD_STATUS",
+            "members": [
+              {
+                "variable_name": "queue_slot",
+                "value": {
+                  "test_value_tag": "Integer",
+                  "content": {
+                    "value": "0",
+                    "original_string": "0"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "map",
+                "value": {
+                  "test_value_tag": "Enum",
+                  "content": {
+                    "value": "30",
+                    "original_string": "ALTERAC_VALLEY"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "bracket",
+                "value": {
+                  "test_value_tag": "Enum",
+                  "content": {
+                    "value": "255",
+                    "original_string": "NONE"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "client_instance_id",
+                "value": {
+                  "test_value_tag": "Integer",
+                  "content": {
+                    "value": "0",
+                    "original_string": "0"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "status_id",
+                "value": {
+                  "test_value_tag": "Enum",
+                  "content": {
+                    "value": "1",
+                    "original_string": "WAIT_QUEUE"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "average_wait_time_in_ms",
+                "value": {
+                  "test_value_tag": "Integer",
+                  "content": {
+                    "value": "0",
+                    "original_string": "0"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "time_in_queue_in_ms",
+                "value": {
+                  "test_value_tag": "Integer",
+                  "content": {
+                    "value": "889125",
+                    "original_string": "889125"
+                  }
+                },
+                "tags": {}
+              }
+            ],
+            "raw_bytes": [
+              0,
+              27,
+              212,
+              2,
+              0,
+              0,
+              0,
+              0,
+              30,
+              0,
+              0,
+              0,
+              255,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              37,
+              145,
+              13,
+              0
+            ],
+            "tags": {
+              "version": {
+                "version_type_tag": "world",
+                "version_type": {
+                  "world_version_tag": "specific",
+                  "versions": [
+                    {
+                      "major": 1,
+                      "minor": 12,
+                      "patch": null,
+                      "build": null
+                    }
+                  ]
+                }
+              }
+            },
+            "file_info": {
+              "file_name": "wow_message_parser/wowm/world/battleground/smsg_battlefield_status.wowm",
+              "start_position": 39,
+              "end_position": 59
+            }
+          }
+        ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/battleground/smsg_battlefield_status.wowm",
           "start_position": 16,
-          "end_position": 39
+          "end_position": 37
         },
         "only_has_io_error": false,
         "has_manual_size_field": false,
@@ -706874,8 +707023,8 @@
         },
         "sizes": {
           "constant_sized": false,
-          "minimum_size": 21,
-          "maximum_size": 29
+          "minimum_size": 12,
+          "maximum_size": 34
         },
         "members": [
           {
@@ -706980,7 +707129,7 @@
               "constant_value": null,
               "used_as_size_in": null,
               "size_of_fields_before_size": null,
-              "used_in_if": false,
+              "used_in_if": true,
               "tags": {}
             }
           },
@@ -707002,92 +707151,24 @@
             }
           },
           {
-            "struct_member_tag": "Definition",
-            "struct_member_content": {
-              "name": "client_instance_id",
-              "data_type": {
-                "data_type_tag": "Integer",
-                "integer_type": "U32"
-              },
-              "constant_value": null,
-              "used_as_size_in": null,
-              "size_of_fields_before_size": null,
-              "used_in_if": false,
-              "tags": {}
-            }
-          },
-          {
-            "struct_member_tag": "Definition",
-            "struct_member_content": {
-              "name": "rated",
-              "data_type": {
-                "data_type_tag": "Bool",
-                "integer_type": "U8"
-              },
-              "constant_value": null,
-              "used_as_size_in": null,
-              "size_of_fields_before_size": null,
-              "used_in_if": false,
-              "tags": {}
-            }
-          },
-          {
-            "struct_member_tag": "Definition",
-            "struct_member_content": {
-              "name": "status_id",
-              "data_type": {
-                "data_type_tag": "Enum",
-                "type_name": "StatusId",
-                "integer_type": "U32",
-                "tags": {
-                  "version": {
-                    "version_type_tag": "world",
-                    "version_type": {
-                      "world_version_tag": "specific",
-                      "versions": [
-                        {
-                          "major": 1,
-                          "minor": null,
-                          "patch": null,
-                          "build": null
-                        },
-                        {
-                          "major": 2,
-                          "minor": null,
-                          "patch": null,
-                          "build": null
-                        },
-                        {
-                          "major": 3,
-                          "minor": null,
-                          "patch": null,
-                          "build": null
-                        }
-                      ]
-                    }
-                  }
-                },
-                "upcast": false
-              },
-              "constant_value": null,
-              "used_as_size_in": null,
-              "size_of_fields_before_size": null,
-              "used_in_if": true,
-              "tags": {}
-            }
-          },
-          {
             "struct_member_tag": "IfStatement",
             "struct_member_content": {
-              "variable_name": "status_id",
+              "variable_name": "battleground_type",
               "values": [
-                "WAIT_QUEUE"
+                "ALTERAC_VALLEY",
+                "WARSONG_GULCH",
+                "ARATHI_BASIN",
+                "NETHERSTORM",
+                "BLADES_EDGE_ARENA",
+                "ARENA",
+                "EYE_OF_THE_STORM",
+                "RUINS_OF_LORDAERON"
               ],
               "members": [
                 {
                   "struct_member_tag": "Definition",
                   "struct_member_content": {
-                    "name": "average_wait_time_in_ms",
+                    "name": "client_instance_id",
                     "data_type": {
                       "data_type_tag": "Integer",
                       "integer_type": "U32"
@@ -707102,10 +707183,10 @@
                 {
                   "struct_member_tag": "Definition",
                   "struct_member_content": {
-                    "name": "time_in_queue_in_ms",
+                    "name": "rated",
                     "data_type": {
-                      "data_type_tag": "Integer",
-                      "integer_type": "U32"
+                      "data_type_tag": "Bool",
+                      "integer_type": "U8"
                     },
                     "constant_value": null,
                     "used_as_size_in": null,
@@ -707113,150 +707194,381 @@
                     "used_in_if": false,
                     "tags": {}
                   }
-                }
-              ],
-              "else_if_statements": [
-                {
-                  "variable_name": "status_id",
-                  "values": [
-                    "WAIT_JOIN"
-                  ],
-                  "members": [
-                    {
-                      "struct_member_tag": "Definition",
-                      "struct_member_content": {
-                        "name": "time_to_remove_in_queue_in_ms",
-                        "data_type": {
-                          "data_type_tag": "Integer",
-                          "integer_type": "U32"
-                        },
-                        "constant_value": null,
-                        "used_as_size_in": null,
-                        "size_of_fields_before_size": null,
-                        "used_in_if": false,
-                        "tags": {}
-                      }
-                    }
-                  ],
-                  "else_if_statements": [],
-                  "original_type": {
-                    "data_type_tag": "Enum",
-                    "type_name": "StatusId",
-                    "integer_type": "U32",
-                    "tags": {
-                      "version": {
-                        "version_type_tag": "world",
-                        "version_type": {
-                          "world_version_tag": "specific",
-                          "versions": [
-                            {
-                              "major": 1,
-                              "minor": null,
-                              "patch": null,
-                              "build": null
-                            },
-                            {
-                              "major": 2,
-                              "minor": null,
-                              "patch": null,
-                              "build": null
-                            },
-                            {
-                              "major": 3,
-                              "minor": null,
-                              "patch": null,
-                              "build": null
-                            }
-                          ]
-                        }
-                      }
-                    },
-                    "upcast": false
-                  },
-                  "definer_type": "Enum",
-                  "part_of_separate_if_statement": false,
-                  "is_else_if_flag": false
                 },
                 {
-                  "variable_name": "status_id",
-                  "values": [
-                    "IN_PROGRESS"
-                  ],
-                  "members": [
-                    {
-                      "struct_member_tag": "Definition",
-                      "struct_member_content": {
-                        "name": "time_to_bg_autoleave_in_ms",
-                        "data_type": {
-                          "data_type_tag": "Integer",
-                          "integer_type": "U32"
-                        },
-                        "constant_value": null,
-                        "used_as_size_in": null,
-                        "size_of_fields_before_size": null,
-                        "used_in_if": false,
-                        "tags": {}
-                      }
+                  "struct_member_tag": "Definition",
+                  "struct_member_content": {
+                    "name": "status_id",
+                    "data_type": {
+                      "data_type_tag": "Enum",
+                      "type_name": "StatusId",
+                      "integer_type": "U32",
+                      "tags": {
+                        "version": {
+                          "version_type_tag": "world",
+                          "version_type": {
+                            "world_version_tag": "specific",
+                            "versions": [
+                              {
+                                "major": 1,
+                                "minor": null,
+                                "patch": null,
+                                "build": null
+                              },
+                              {
+                                "major": 2,
+                                "minor": null,
+                                "patch": null,
+                                "build": null
+                              },
+                              {
+                                "major": 3,
+                                "minor": null,
+                                "patch": null,
+                                "build": null
+                              }
+                            ]
+                          }
+                        }
+                      },
+                      "upcast": false
                     },
-                    {
-                      "struct_member_tag": "Definition",
-                      "struct_member_content": {
-                        "name": "time_to_bg_start_in_ms",
-                        "data_type": {
-                          "data_type_tag": "Integer",
-                          "integer_type": "U32"
-                        },
-                        "constant_value": null,
-                        "used_as_size_in": null,
-                        "size_of_fields_before_size": null,
-                        "used_in_if": false,
-                        "tags": {}
-                      }
-                    }
-                  ],
-                  "else_if_statements": [],
-                  "original_type": {
-                    "data_type_tag": "Enum",
-                    "type_name": "StatusId",
-                    "integer_type": "U32",
-                    "tags": {
-                      "version": {
-                        "version_type_tag": "world",
-                        "version_type": {
-                          "world_version_tag": "specific",
-                          "versions": [
-                            {
-                              "major": 1,
-                              "minor": null,
-                              "patch": null,
-                              "build": null
-                            },
-                            {
-                              "major": 2,
-                              "minor": null,
-                              "patch": null,
-                              "build": null
-                            },
-                            {
-                              "major": 3,
-                              "minor": null,
-                              "patch": null,
-                              "build": null
-                            }
-                          ]
+                    "constant_value": null,
+                    "used_as_size_in": null,
+                    "size_of_fields_before_size": null,
+                    "used_in_if": true,
+                    "tags": {}
+                  }
+                },
+                {
+                  "struct_member_tag": "IfStatement",
+                  "struct_member_content": {
+                    "variable_name": "status_id",
+                    "values": [
+                      "WAIT_QUEUE"
+                    ],
+                    "members": [
+                      {
+                        "struct_member_tag": "Definition",
+                        "struct_member_content": {
+                          "name": "average_wait_time_in_ms",
+                          "data_type": {
+                            "data_type_tag": "Integer",
+                            "integer_type": "U32"
+                          },
+                          "constant_value": null,
+                          "used_as_size_in": null,
+                          "size_of_fields_before_size": null,
+                          "used_in_if": false,
+                          "tags": {}
+                        }
+                      },
+                      {
+                        "struct_member_tag": "Definition",
+                        "struct_member_content": {
+                          "name": "time_in_queue_in_ms",
+                          "data_type": {
+                            "data_type_tag": "Integer",
+                            "integer_type": "U32"
+                          },
+                          "constant_value": null,
+                          "used_as_size_in": null,
+                          "size_of_fields_before_size": null,
+                          "used_in_if": false,
+                          "tags": {}
                         }
                       }
+                    ],
+                    "else_if_statements": [
+                      {
+                        "variable_name": "status_id",
+                        "values": [
+                          "WAIT_JOIN"
+                        ],
+                        "members": [
+                          {
+                            "struct_member_tag": "Definition",
+                            "struct_member_content": {
+                              "name": "map1",
+                              "data_type": {
+                                "data_type_tag": "Enum",
+                                "type_name": "Map",
+                                "integer_type": "U32",
+                                "tags": {
+                                  "version": {
+                                    "version_type_tag": "world",
+                                    "version_type": {
+                                      "world_version_tag": "specific",
+                                      "versions": [
+                                        {
+                                          "major": 2,
+                                          "minor": 4,
+                                          "patch": 3,
+                                          "build": null
+                                        }
+                                      ]
+                                    }
+                                  },
+                                  "from_dbc_file": "Map.dbc"
+                                },
+                                "upcast": false
+                              },
+                              "constant_value": null,
+                              "used_as_size_in": null,
+                              "size_of_fields_before_size": null,
+                              "used_in_if": false,
+                              "tags": {}
+                            }
+                          },
+                          {
+                            "struct_member_tag": "Definition",
+                            "struct_member_content": {
+                              "name": "time_to_remove_in_queue_in_ms",
+                              "data_type": {
+                                "data_type_tag": "Integer",
+                                "integer_type": "U32"
+                              },
+                              "constant_value": null,
+                              "used_as_size_in": null,
+                              "size_of_fields_before_size": null,
+                              "used_in_if": false,
+                              "tags": {}
+                            }
+                          }
+                        ],
+                        "else_if_statements": [],
+                        "original_type": {
+                          "data_type_tag": "Enum",
+                          "type_name": "StatusId",
+                          "integer_type": "U32",
+                          "tags": {
+                            "version": {
+                              "version_type_tag": "world",
+                              "version_type": {
+                                "world_version_tag": "specific",
+                                "versions": [
+                                  {
+                                    "major": 1,
+                                    "minor": null,
+                                    "patch": null,
+                                    "build": null
+                                  },
+                                  {
+                                    "major": 2,
+                                    "minor": null,
+                                    "patch": null,
+                                    "build": null
+                                  },
+                                  {
+                                    "major": 3,
+                                    "minor": null,
+                                    "patch": null,
+                                    "build": null
+                                  }
+                                ]
+                              }
+                            }
+                          },
+                          "upcast": false
+                        },
+                        "definer_type": "Enum",
+                        "part_of_separate_if_statement": false,
+                        "is_else_if_flag": false
+                      },
+                      {
+                        "variable_name": "status_id",
+                        "values": [
+                          "IN_PROGRESS"
+                        ],
+                        "members": [
+                          {
+                            "struct_member_tag": "Definition",
+                            "struct_member_content": {
+                              "name": "map2",
+                              "data_type": {
+                                "data_type_tag": "Enum",
+                                "type_name": "Map",
+                                "integer_type": "U32",
+                                "tags": {
+                                  "version": {
+                                    "version_type_tag": "world",
+                                    "version_type": {
+                                      "world_version_tag": "specific",
+                                      "versions": [
+                                        {
+                                          "major": 2,
+                                          "minor": 4,
+                                          "patch": 3,
+                                          "build": null
+                                        }
+                                      ]
+                                    }
+                                  },
+                                  "from_dbc_file": "Map.dbc"
+                                },
+                                "upcast": false
+                              },
+                              "constant_value": null,
+                              "used_as_size_in": null,
+                              "size_of_fields_before_size": null,
+                              "used_in_if": false,
+                              "tags": {}
+                            }
+                          },
+                          {
+                            "struct_member_tag": "Definition",
+                            "struct_member_content": {
+                              "name": "time_to_bg_autoleave_in_ms",
+                              "data_type": {
+                                "data_type_tag": "Integer",
+                                "integer_type": "U32"
+                              },
+                              "constant_value": null,
+                              "used_as_size_in": null,
+                              "size_of_fields_before_size": null,
+                              "used_in_if": false,
+                              "tags": {}
+                            }
+                          },
+                          {
+                            "struct_member_tag": "Definition",
+                            "struct_member_content": {
+                              "name": "time_to_bg_start_in_ms",
+                              "data_type": {
+                                "data_type_tag": "Integer",
+                                "integer_type": "U32"
+                              },
+                              "constant_value": null,
+                              "used_as_size_in": null,
+                              "size_of_fields_before_size": null,
+                              "used_in_if": false,
+                              "tags": {}
+                            }
+                          },
+                          {
+                            "struct_member_tag": "Definition",
+                            "struct_member_content": {
+                              "name": "faction",
+                              "data_type": {
+                                "data_type_tag": "Enum",
+                                "type_name": "ArenaFaction",
+                                "integer_type": "U8",
+                                "tags": {
+                                  "version": {
+                                    "version_type_tag": "world",
+                                    "version_type": {
+                                      "world_version_tag": "specific",
+                                      "versions": [
+                                        {
+                                          "major": 2,
+                                          "minor": null,
+                                          "patch": null,
+                                          "build": null
+                                        },
+                                        {
+                                          "major": 3,
+                                          "minor": null,
+                                          "patch": null,
+                                          "build": null
+                                        }
+                                      ]
+                                    }
+                                  }
+                                },
+                                "upcast": false
+                              },
+                              "constant_value": null,
+                              "used_as_size_in": null,
+                              "size_of_fields_before_size": null,
+                              "used_in_if": false,
+                              "tags": {}
+                            }
+                          }
+                        ],
+                        "else_if_statements": [],
+                        "original_type": {
+                          "data_type_tag": "Enum",
+                          "type_name": "StatusId",
+                          "integer_type": "U32",
+                          "tags": {
+                            "version": {
+                              "version_type_tag": "world",
+                              "version_type": {
+                                "world_version_tag": "specific",
+                                "versions": [
+                                  {
+                                    "major": 1,
+                                    "minor": null,
+                                    "patch": null,
+                                    "build": null
+                                  },
+                                  {
+                                    "major": 2,
+                                    "minor": null,
+                                    "patch": null,
+                                    "build": null
+                                  },
+                                  {
+                                    "major": 3,
+                                    "minor": null,
+                                    "patch": null,
+                                    "build": null
+                                  }
+                                ]
+                              }
+                            }
+                          },
+                          "upcast": false
+                        },
+                        "definer_type": "Enum",
+                        "part_of_separate_if_statement": false,
+                        "is_else_if_flag": false
+                      }
+                    ],
+                    "original_type": {
+                      "data_type_tag": "Enum",
+                      "type_name": "StatusId",
+                      "integer_type": "U32",
+                      "tags": {
+                        "version": {
+                          "version_type_tag": "world",
+                          "version_type": {
+                            "world_version_tag": "specific",
+                            "versions": [
+                              {
+                                "major": 1,
+                                "minor": null,
+                                "patch": null,
+                                "build": null
+                              },
+                              {
+                                "major": 2,
+                                "minor": null,
+                                "patch": null,
+                                "build": null
+                              },
+                              {
+                                "major": 3,
+                                "minor": null,
+                                "patch": null,
+                                "build": null
+                              }
+                            ]
+                          }
+                        }
+                      },
+                      "upcast": false
                     },
-                    "upcast": false
-                  },
-                  "definer_type": "Enum",
-                  "part_of_separate_if_statement": false,
-                  "is_else_if_flag": false
+                    "definer_type": "Enum",
+                    "part_of_separate_if_statement": false,
+                    "is_else_if_flag": false
+                  }
                 }
               ],
+              "else_if_statements": [],
               "original_type": {
                 "data_type_tag": "Enum",
-                "type_name": "StatusId",
+                "type_name": "BattlegroundType",
                 "integer_type": "U32",
                 "tags": {
                   "version": {
@@ -707265,21 +707577,9 @@
                       "world_version_tag": "specific",
                       "versions": [
                         {
-                          "major": 1,
-                          "minor": null,
-                          "patch": null,
-                          "build": null
-                        },
-                        {
                           "major": 2,
-                          "minor": null,
-                          "patch": null,
-                          "build": null
-                        },
-                        {
-                          "major": 3,
-                          "minor": null,
-                          "patch": null,
+                          "minor": 4,
+                          "patch": 3,
                           "build": null
                         }
                       ]
@@ -707314,8 +707614,8 @@
         "tests": [],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/battleground/smsg_battlefield_status.wowm",
-          "start_position": 42,
-          "end_position": 65
+          "start_position": 62,
+          "end_position": 90
         },
         "only_has_io_error": false,
         "has_manual_size_field": false,
@@ -707339,6 +707639,560 @@
           },
           {
             "name": "battleground_type",
+            "enumerators": {
+              "ALTERAC_VALLEY": [
+                {
+                  "name": "client_instance_id",
+                  "is_elseif_flag": false,
+                  "enum_part_of_separate_statements": false
+                },
+                {
+                  "name": "rated",
+                  "is_elseif_flag": false,
+                  "enum_part_of_separate_statements": false
+                },
+                {
+                  "name": "status_id",
+                  "enumerators": {
+                    "IN_PROGRESS": [
+                      {
+                        "name": "faction",
+                        "is_elseif_flag": false,
+                        "enum_part_of_separate_statements": false,
+                        "definer_type": "Enum"
+                      },
+                      {
+                        "name": "map2",
+                        "is_elseif_flag": false,
+                        "enum_part_of_separate_statements": false,
+                        "definer_type": "Enum"
+                      },
+                      {
+                        "name": "time_to_bg_autoleave_in_ms",
+                        "is_elseif_flag": false,
+                        "enum_part_of_separate_statements": false
+                      },
+                      {
+                        "name": "time_to_bg_start_in_ms",
+                        "is_elseif_flag": false,
+                        "enum_part_of_separate_statements": false
+                      }
+                    ],
+                    "WAIT_JOIN": [
+                      {
+                        "name": "map1",
+                        "is_elseif_flag": false,
+                        "enum_part_of_separate_statements": false,
+                        "definer_type": "Enum"
+                      },
+                      {
+                        "name": "time_to_remove_in_queue_in_ms",
+                        "is_elseif_flag": false,
+                        "enum_part_of_separate_statements": false
+                      }
+                    ],
+                    "WAIT_QUEUE": [
+                      {
+                        "name": "average_wait_time_in_ms",
+                        "is_elseif_flag": false,
+                        "enum_part_of_separate_statements": false
+                      },
+                      {
+                        "name": "time_in_queue_in_ms",
+                        "is_elseif_flag": false,
+                        "enum_part_of_separate_statements": false
+                      }
+                    ]
+                  },
+                  "is_elseif_flag": false,
+                  "enum_part_of_separate_statements": false,
+                  "definer_type": "Enum"
+                }
+              ],
+              "ARATHI_BASIN": [
+                {
+                  "name": "client_instance_id",
+                  "is_elseif_flag": false,
+                  "enum_part_of_separate_statements": false
+                },
+                {
+                  "name": "rated",
+                  "is_elseif_flag": false,
+                  "enum_part_of_separate_statements": false
+                },
+                {
+                  "name": "status_id",
+                  "enumerators": {
+                    "IN_PROGRESS": [
+                      {
+                        "name": "faction",
+                        "is_elseif_flag": false,
+                        "enum_part_of_separate_statements": false,
+                        "definer_type": "Enum"
+                      },
+                      {
+                        "name": "map2",
+                        "is_elseif_flag": false,
+                        "enum_part_of_separate_statements": false,
+                        "definer_type": "Enum"
+                      },
+                      {
+                        "name": "time_to_bg_autoleave_in_ms",
+                        "is_elseif_flag": false,
+                        "enum_part_of_separate_statements": false
+                      },
+                      {
+                        "name": "time_to_bg_start_in_ms",
+                        "is_elseif_flag": false,
+                        "enum_part_of_separate_statements": false
+                      }
+                    ],
+                    "WAIT_JOIN": [
+                      {
+                        "name": "map1",
+                        "is_elseif_flag": false,
+                        "enum_part_of_separate_statements": false,
+                        "definer_type": "Enum"
+                      },
+                      {
+                        "name": "time_to_remove_in_queue_in_ms",
+                        "is_elseif_flag": false,
+                        "enum_part_of_separate_statements": false
+                      }
+                    ],
+                    "WAIT_QUEUE": [
+                      {
+                        "name": "average_wait_time_in_ms",
+                        "is_elseif_flag": false,
+                        "enum_part_of_separate_statements": false
+                      },
+                      {
+                        "name": "time_in_queue_in_ms",
+                        "is_elseif_flag": false,
+                        "enum_part_of_separate_statements": false
+                      }
+                    ]
+                  },
+                  "is_elseif_flag": false,
+                  "enum_part_of_separate_statements": false,
+                  "definer_type": "Enum"
+                }
+              ],
+              "ARENA": [
+                {
+                  "name": "client_instance_id",
+                  "is_elseif_flag": false,
+                  "enum_part_of_separate_statements": false
+                },
+                {
+                  "name": "rated",
+                  "is_elseif_flag": false,
+                  "enum_part_of_separate_statements": false
+                },
+                {
+                  "name": "status_id",
+                  "enumerators": {
+                    "IN_PROGRESS": [
+                      {
+                        "name": "faction",
+                        "is_elseif_flag": false,
+                        "enum_part_of_separate_statements": false,
+                        "definer_type": "Enum"
+                      },
+                      {
+                        "name": "map2",
+                        "is_elseif_flag": false,
+                        "enum_part_of_separate_statements": false,
+                        "definer_type": "Enum"
+                      },
+                      {
+                        "name": "time_to_bg_autoleave_in_ms",
+                        "is_elseif_flag": false,
+                        "enum_part_of_separate_statements": false
+                      },
+                      {
+                        "name": "time_to_bg_start_in_ms",
+                        "is_elseif_flag": false,
+                        "enum_part_of_separate_statements": false
+                      }
+                    ],
+                    "WAIT_JOIN": [
+                      {
+                        "name": "map1",
+                        "is_elseif_flag": false,
+                        "enum_part_of_separate_statements": false,
+                        "definer_type": "Enum"
+                      },
+                      {
+                        "name": "time_to_remove_in_queue_in_ms",
+                        "is_elseif_flag": false,
+                        "enum_part_of_separate_statements": false
+                      }
+                    ],
+                    "WAIT_QUEUE": [
+                      {
+                        "name": "average_wait_time_in_ms",
+                        "is_elseif_flag": false,
+                        "enum_part_of_separate_statements": false
+                      },
+                      {
+                        "name": "time_in_queue_in_ms",
+                        "is_elseif_flag": false,
+                        "enum_part_of_separate_statements": false
+                      }
+                    ]
+                  },
+                  "is_elseif_flag": false,
+                  "enum_part_of_separate_statements": false,
+                  "definer_type": "Enum"
+                }
+              ],
+              "BLADES_EDGE_ARENA": [
+                {
+                  "name": "client_instance_id",
+                  "is_elseif_flag": false,
+                  "enum_part_of_separate_statements": false
+                },
+                {
+                  "name": "rated",
+                  "is_elseif_flag": false,
+                  "enum_part_of_separate_statements": false
+                },
+                {
+                  "name": "status_id",
+                  "enumerators": {
+                    "IN_PROGRESS": [
+                      {
+                        "name": "faction",
+                        "is_elseif_flag": false,
+                        "enum_part_of_separate_statements": false,
+                        "definer_type": "Enum"
+                      },
+                      {
+                        "name": "map2",
+                        "is_elseif_flag": false,
+                        "enum_part_of_separate_statements": false,
+                        "definer_type": "Enum"
+                      },
+                      {
+                        "name": "time_to_bg_autoleave_in_ms",
+                        "is_elseif_flag": false,
+                        "enum_part_of_separate_statements": false
+                      },
+                      {
+                        "name": "time_to_bg_start_in_ms",
+                        "is_elseif_flag": false,
+                        "enum_part_of_separate_statements": false
+                      }
+                    ],
+                    "WAIT_JOIN": [
+                      {
+                        "name": "map1",
+                        "is_elseif_flag": false,
+                        "enum_part_of_separate_statements": false,
+                        "definer_type": "Enum"
+                      },
+                      {
+                        "name": "time_to_remove_in_queue_in_ms",
+                        "is_elseif_flag": false,
+                        "enum_part_of_separate_statements": false
+                      }
+                    ],
+                    "WAIT_QUEUE": [
+                      {
+                        "name": "average_wait_time_in_ms",
+                        "is_elseif_flag": false,
+                        "enum_part_of_separate_statements": false
+                      },
+                      {
+                        "name": "time_in_queue_in_ms",
+                        "is_elseif_flag": false,
+                        "enum_part_of_separate_statements": false
+                      }
+                    ]
+                  },
+                  "is_elseif_flag": false,
+                  "enum_part_of_separate_statements": false,
+                  "definer_type": "Enum"
+                }
+              ],
+              "EYE_OF_THE_STORM": [
+                {
+                  "name": "client_instance_id",
+                  "is_elseif_flag": false,
+                  "enum_part_of_separate_statements": false
+                },
+                {
+                  "name": "rated",
+                  "is_elseif_flag": false,
+                  "enum_part_of_separate_statements": false
+                },
+                {
+                  "name": "status_id",
+                  "enumerators": {
+                    "IN_PROGRESS": [
+                      {
+                        "name": "faction",
+                        "is_elseif_flag": false,
+                        "enum_part_of_separate_statements": false,
+                        "definer_type": "Enum"
+                      },
+                      {
+                        "name": "map2",
+                        "is_elseif_flag": false,
+                        "enum_part_of_separate_statements": false,
+                        "definer_type": "Enum"
+                      },
+                      {
+                        "name": "time_to_bg_autoleave_in_ms",
+                        "is_elseif_flag": false,
+                        "enum_part_of_separate_statements": false
+                      },
+                      {
+                        "name": "time_to_bg_start_in_ms",
+                        "is_elseif_flag": false,
+                        "enum_part_of_separate_statements": false
+                      }
+                    ],
+                    "WAIT_JOIN": [
+                      {
+                        "name": "map1",
+                        "is_elseif_flag": false,
+                        "enum_part_of_separate_statements": false,
+                        "definer_type": "Enum"
+                      },
+                      {
+                        "name": "time_to_remove_in_queue_in_ms",
+                        "is_elseif_flag": false,
+                        "enum_part_of_separate_statements": false
+                      }
+                    ],
+                    "WAIT_QUEUE": [
+                      {
+                        "name": "average_wait_time_in_ms",
+                        "is_elseif_flag": false,
+                        "enum_part_of_separate_statements": false
+                      },
+                      {
+                        "name": "time_in_queue_in_ms",
+                        "is_elseif_flag": false,
+                        "enum_part_of_separate_statements": false
+                      }
+                    ]
+                  },
+                  "is_elseif_flag": false,
+                  "enum_part_of_separate_statements": false,
+                  "definer_type": "Enum"
+                }
+              ],
+              "NETHERSTORM": [
+                {
+                  "name": "client_instance_id",
+                  "is_elseif_flag": false,
+                  "enum_part_of_separate_statements": false
+                },
+                {
+                  "name": "rated",
+                  "is_elseif_flag": false,
+                  "enum_part_of_separate_statements": false
+                },
+                {
+                  "name": "status_id",
+                  "enumerators": {
+                    "IN_PROGRESS": [
+                      {
+                        "name": "faction",
+                        "is_elseif_flag": false,
+                        "enum_part_of_separate_statements": false,
+                        "definer_type": "Enum"
+                      },
+                      {
+                        "name": "map2",
+                        "is_elseif_flag": false,
+                        "enum_part_of_separate_statements": false,
+                        "definer_type": "Enum"
+                      },
+                      {
+                        "name": "time_to_bg_autoleave_in_ms",
+                        "is_elseif_flag": false,
+                        "enum_part_of_separate_statements": false
+                      },
+                      {
+                        "name": "time_to_bg_start_in_ms",
+                        "is_elseif_flag": false,
+                        "enum_part_of_separate_statements": false
+                      }
+                    ],
+                    "WAIT_JOIN": [
+                      {
+                        "name": "map1",
+                        "is_elseif_flag": false,
+                        "enum_part_of_separate_statements": false,
+                        "definer_type": "Enum"
+                      },
+                      {
+                        "name": "time_to_remove_in_queue_in_ms",
+                        "is_elseif_flag": false,
+                        "enum_part_of_separate_statements": false
+                      }
+                    ],
+                    "WAIT_QUEUE": [
+                      {
+                        "name": "average_wait_time_in_ms",
+                        "is_elseif_flag": false,
+                        "enum_part_of_separate_statements": false
+                      },
+                      {
+                        "name": "time_in_queue_in_ms",
+                        "is_elseif_flag": false,
+                        "enum_part_of_separate_statements": false
+                      }
+                    ]
+                  },
+                  "is_elseif_flag": false,
+                  "enum_part_of_separate_statements": false,
+                  "definer_type": "Enum"
+                }
+              ],
+              "RUINS_OF_LORDAERON": [
+                {
+                  "name": "client_instance_id",
+                  "is_elseif_flag": false,
+                  "enum_part_of_separate_statements": false
+                },
+                {
+                  "name": "rated",
+                  "is_elseif_flag": false,
+                  "enum_part_of_separate_statements": false
+                },
+                {
+                  "name": "status_id",
+                  "enumerators": {
+                    "IN_PROGRESS": [
+                      {
+                        "name": "faction",
+                        "is_elseif_flag": false,
+                        "enum_part_of_separate_statements": false,
+                        "definer_type": "Enum"
+                      },
+                      {
+                        "name": "map2",
+                        "is_elseif_flag": false,
+                        "enum_part_of_separate_statements": false,
+                        "definer_type": "Enum"
+                      },
+                      {
+                        "name": "time_to_bg_autoleave_in_ms",
+                        "is_elseif_flag": false,
+                        "enum_part_of_separate_statements": false
+                      },
+                      {
+                        "name": "time_to_bg_start_in_ms",
+                        "is_elseif_flag": false,
+                        "enum_part_of_separate_statements": false
+                      }
+                    ],
+                    "WAIT_JOIN": [
+                      {
+                        "name": "map1",
+                        "is_elseif_flag": false,
+                        "enum_part_of_separate_statements": false,
+                        "definer_type": "Enum"
+                      },
+                      {
+                        "name": "time_to_remove_in_queue_in_ms",
+                        "is_elseif_flag": false,
+                        "enum_part_of_separate_statements": false
+                      }
+                    ],
+                    "WAIT_QUEUE": [
+                      {
+                        "name": "average_wait_time_in_ms",
+                        "is_elseif_flag": false,
+                        "enum_part_of_separate_statements": false
+                      },
+                      {
+                        "name": "time_in_queue_in_ms",
+                        "is_elseif_flag": false,
+                        "enum_part_of_separate_statements": false
+                      }
+                    ]
+                  },
+                  "is_elseif_flag": false,
+                  "enum_part_of_separate_statements": false,
+                  "definer_type": "Enum"
+                }
+              ],
+              "WARSONG_GULCH": [
+                {
+                  "name": "client_instance_id",
+                  "is_elseif_flag": false,
+                  "enum_part_of_separate_statements": false
+                },
+                {
+                  "name": "rated",
+                  "is_elseif_flag": false,
+                  "enum_part_of_separate_statements": false
+                },
+                {
+                  "name": "status_id",
+                  "enumerators": {
+                    "IN_PROGRESS": [
+                      {
+                        "name": "faction",
+                        "is_elseif_flag": false,
+                        "enum_part_of_separate_statements": false,
+                        "definer_type": "Enum"
+                      },
+                      {
+                        "name": "map2",
+                        "is_elseif_flag": false,
+                        "enum_part_of_separate_statements": false,
+                        "definer_type": "Enum"
+                      },
+                      {
+                        "name": "time_to_bg_autoleave_in_ms",
+                        "is_elseif_flag": false,
+                        "enum_part_of_separate_statements": false
+                      },
+                      {
+                        "name": "time_to_bg_start_in_ms",
+                        "is_elseif_flag": false,
+                        "enum_part_of_separate_statements": false
+                      }
+                    ],
+                    "WAIT_JOIN": [
+                      {
+                        "name": "map1",
+                        "is_elseif_flag": false,
+                        "enum_part_of_separate_statements": false,
+                        "definer_type": "Enum"
+                      },
+                      {
+                        "name": "time_to_remove_in_queue_in_ms",
+                        "is_elseif_flag": false,
+                        "enum_part_of_separate_statements": false
+                      }
+                    ],
+                    "WAIT_QUEUE": [
+                      {
+                        "name": "average_wait_time_in_ms",
+                        "is_elseif_flag": false,
+                        "enum_part_of_separate_statements": false
+                      },
+                      {
+                        "name": "time_in_queue_in_ms",
+                        "is_elseif_flag": false,
+                        "enum_part_of_separate_statements": false
+                      }
+                    ]
+                  },
+                  "is_elseif_flag": false,
+                  "enum_part_of_separate_statements": false,
+                  "definer_type": "Enum"
+                }
+              ]
+            },
             "is_elseif_flag": false,
             "enum_part_of_separate_statements": false,
             "definer_type": "Enum"
@@ -707347,55 +708201,6 @@
             "name": "unknown2",
             "is_elseif_flag": false,
             "enum_part_of_separate_statements": false
-          },
-          {
-            "name": "client_instance_id",
-            "is_elseif_flag": false,
-            "enum_part_of_separate_statements": false
-          },
-          {
-            "name": "rated",
-            "is_elseif_flag": false,
-            "enum_part_of_separate_statements": false
-          },
-          {
-            "name": "status_id",
-            "enumerators": {
-              "IN_PROGRESS": [
-                {
-                  "name": "time_to_bg_autoleave_in_ms",
-                  "is_elseif_flag": false,
-                  "enum_part_of_separate_statements": false
-                },
-                {
-                  "name": "time_to_bg_start_in_ms",
-                  "is_elseif_flag": false,
-                  "enum_part_of_separate_statements": false
-                }
-              ],
-              "WAIT_JOIN": [
-                {
-                  "name": "time_to_remove_in_queue_in_ms",
-                  "is_elseif_flag": false,
-                  "enum_part_of_separate_statements": false
-                }
-              ],
-              "WAIT_QUEUE": [
-                {
-                  "name": "average_wait_time_in_ms",
-                  "is_elseif_flag": false,
-                  "enum_part_of_separate_statements": false
-                },
-                {
-                  "name": "time_in_queue_in_ms",
-                  "is_elseif_flag": false,
-                  "enum_part_of_separate_statements": false
-                }
-              ]
-            },
-            "is_elseif_flag": false,
-            "enum_part_of_separate_statements": false,
-            "definer_type": "Enum"
           }
         ],
         "optional": null
@@ -707408,7 +708213,7 @@
         },
         "sizes": {
           "constant_sized": false,
-          "minimum_size": 23,
+          "minimum_size": 12,
           "maximum_size": 44
         },
         "members": [
@@ -707514,7 +708319,7 @@
               "constant_value": null,
               "used_as_size_in": null,
               "size_of_fields_before_size": null,
-              "used_in_if": false,
+              "used_in_if": true,
               "tags": {}
             }
           },
@@ -707536,122 +708341,59 @@
             }
           },
           {
-            "struct_member_tag": "Definition",
-            "struct_member_content": {
-              "name": "minimum_level",
-              "data_type": {
-                "data_type_tag": "Integer",
-                "integer_type": "U8"
-              },
-              "constant_value": null,
-              "used_as_size_in": null,
-              "size_of_fields_before_size": null,
-              "used_in_if": false,
-              "tags": {}
-            }
-          },
-          {
-            "struct_member_tag": "Definition",
-            "struct_member_content": {
-              "name": "maximum_level",
-              "data_type": {
-                "data_type_tag": "Integer",
-                "integer_type": "U8"
-              },
-              "constant_value": null,
-              "used_as_size_in": null,
-              "size_of_fields_before_size": null,
-              "used_in_if": false,
-              "tags": {}
-            }
-          },
-          {
-            "struct_member_tag": "Definition",
-            "struct_member_content": {
-              "name": "client_instance_id",
-              "data_type": {
-                "data_type_tag": "Integer",
-                "integer_type": "U32"
-              },
-              "constant_value": null,
-              "used_as_size_in": null,
-              "size_of_fields_before_size": null,
-              "used_in_if": false,
-              "tags": {}
-            }
-          },
-          {
-            "struct_member_tag": "Definition",
-            "struct_member_content": {
-              "name": "rated",
-              "data_type": {
-                "data_type_tag": "Bool",
-                "integer_type": "U8"
-              },
-              "constant_value": null,
-              "used_as_size_in": null,
-              "size_of_fields_before_size": null,
-              "used_in_if": false,
-              "tags": {}
-            }
-          },
-          {
-            "struct_member_tag": "Definition",
-            "struct_member_content": {
-              "name": "status_id",
-              "data_type": {
-                "data_type_tag": "Enum",
-                "type_name": "StatusId",
-                "integer_type": "U32",
-                "tags": {
-                  "version": {
-                    "version_type_tag": "world",
-                    "version_type": {
-                      "world_version_tag": "specific",
-                      "versions": [
-                        {
-                          "major": 1,
-                          "minor": null,
-                          "patch": null,
-                          "build": null
-                        },
-                        {
-                          "major": 2,
-                          "minor": null,
-                          "patch": null,
-                          "build": null
-                        },
-                        {
-                          "major": 3,
-                          "minor": null,
-                          "patch": null,
-                          "build": null
-                        }
-                      ]
-                    }
-                  }
-                },
-                "upcast": false
-              },
-              "constant_value": null,
-              "used_as_size_in": null,
-              "size_of_fields_before_size": null,
-              "used_in_if": true,
-              "tags": {}
-            }
-          },
-          {
             "struct_member_tag": "IfStatement",
             "struct_member_content": {
-              "variable_name": "status_id",
+              "variable_name": "battleground_type",
               "values": [
-                "WAIT_QUEUE"
+                "ALTERAC_VALLEY",
+                "WARSONG_GULCH",
+                "ARATHI_BASIN",
+                "NAGRAND_ARENA",
+                "BLADES_EDGE_ARENA",
+                "ARENA",
+                "EYE_OF_THE_STORM",
+                "RUINS_OF_LORDAERON",
+                "STRAND_OF_THE_ANCIENT",
+                "DALARAN_SEWERS",
+                "RING_OF_VALOR",
+                "ISLE_OF_CONQUEST",
+                "RANDOM"
               ],
               "members": [
                 {
                   "struct_member_tag": "Definition",
                   "struct_member_content": {
-                    "name": "average_wait_time_in_ms",
+                    "name": "minimum_level",
+                    "data_type": {
+                      "data_type_tag": "Integer",
+                      "integer_type": "U8"
+                    },
+                    "constant_value": null,
+                    "used_as_size_in": null,
+                    "size_of_fields_before_size": null,
+                    "used_in_if": false,
+                    "tags": {}
+                  }
+                },
+                {
+                  "struct_member_tag": "Definition",
+                  "struct_member_content": {
+                    "name": "maximum_level",
+                    "data_type": {
+                      "data_type_tag": "Integer",
+                      "integer_type": "U8"
+                    },
+                    "constant_value": null,
+                    "used_as_size_in": null,
+                    "size_of_fields_before_size": null,
+                    "used_in_if": false,
+                    "tags": {}
+                  }
+                },
+                {
+                  "struct_member_tag": "Definition",
+                  "struct_member_content": {
+                    "name": "client_instance_id",
                     "data_type": {
                       "data_type_tag": "Integer",
                       "integer_type": "U32"
@@ -707666,10 +708408,10 @@
                 {
                   "struct_member_tag": "Definition",
                   "struct_member_content": {
-                    "name": "time_in_queue_in_ms",
+                    "name": "rated",
                     "data_type": {
-                      "data_type_tag": "Integer",
-                      "integer_type": "U32"
+                      "data_type_tag": "Bool",
+                      "integer_type": "U8"
                     },
                     "constant_value": null,
                     "used_as_size_in": null,
@@ -707677,134 +708419,169 @@
                     "used_in_if": false,
                     "tags": {}
                   }
-                }
-              ],
-              "else_if_statements": [
-                {
-                  "variable_name": "status_id",
-                  "values": [
-                    "WAIT_JOIN"
-                  ],
-                  "members": [
-                    {
-                      "struct_member_tag": "Definition",
-                      "struct_member_content": {
-                        "name": "map1",
-                        "data_type": {
-                          "data_type_tag": "Enum",
-                          "type_name": "Map",
-                          "integer_type": "U32",
-                          "tags": {
-                            "version": {
-                              "version_type_tag": "world",
-                              "version_type": {
-                                "world_version_tag": "specific",
-                                "versions": [
-                                  {
-                                    "major": 3,
-                                    "minor": 3,
-                                    "patch": 5,
-                                    "build": null
-                                  }
-                                ]
-                              }
-                            },
-                            "from_dbc_file": "Map.dbc"
-                          },
-                          "upcast": false
-                        },
-                        "constant_value": null,
-                        "used_as_size_in": null,
-                        "size_of_fields_before_size": null,
-                        "used_in_if": false,
-                        "tags": {}
-                      }
-                    },
-                    {
-                      "struct_member_tag": "Definition",
-                      "struct_member_content": {
-                        "name": "unknown2",
-                        "data_type": {
-                          "data_type_tag": "Integer",
-                          "integer_type": "U64"
-                        },
-                        "constant_value": null,
-                        "used_as_size_in": null,
-                        "size_of_fields_before_size": null,
-                        "used_in_if": false,
-                        "tags": {
-                          "comment": "azerothcore: 3.3.5 unknown"
-                        }
-                      }
-                    },
-                    {
-                      "struct_member_tag": "Definition",
-                      "struct_member_content": {
-                        "name": "time_to_remove_in_queue_in_ms",
-                        "data_type": {
-                          "data_type_tag": "Integer",
-                          "integer_type": "U32"
-                        },
-                        "constant_value": null,
-                        "used_as_size_in": null,
-                        "size_of_fields_before_size": null,
-                        "used_in_if": false,
-                        "tags": {}
-                      }
-                    }
-                  ],
-                  "else_if_statements": [],
-                  "original_type": {
-                    "data_type_tag": "Enum",
-                    "type_name": "StatusId",
-                    "integer_type": "U32",
-                    "tags": {
-                      "version": {
-                        "version_type_tag": "world",
-                        "version_type": {
-                          "world_version_tag": "specific",
-                          "versions": [
-                            {
-                              "major": 1,
-                              "minor": null,
-                              "patch": null,
-                              "build": null
-                            },
-                            {
-                              "major": 2,
-                              "minor": null,
-                              "patch": null,
-                              "build": null
-                            },
-                            {
-                              "major": 3,
-                              "minor": null,
-                              "patch": null,
-                              "build": null
-                            }
-                          ]
-                        }
-                      }
-                    },
-                    "upcast": false
-                  },
-                  "definer_type": "Enum",
-                  "part_of_separate_if_statement": false,
-                  "is_else_if_flag": false
                 },
                 {
-                  "variable_name": "status_id",
-                  "values": [
-                    "IN_PROGRESS"
-                  ],
-                  "members": [
-                    {
-                      "struct_member_tag": "Definition",
-                      "struct_member_content": {
-                        "name": "map2",
-                        "data_type": {
+                  "struct_member_tag": "Definition",
+                  "struct_member_content": {
+                    "name": "status_id",
+                    "data_type": {
+                      "data_type_tag": "Enum",
+                      "type_name": "StatusId",
+                      "integer_type": "U32",
+                      "tags": {
+                        "version": {
+                          "version_type_tag": "world",
+                          "version_type": {
+                            "world_version_tag": "specific",
+                            "versions": [
+                              {
+                                "major": 1,
+                                "minor": null,
+                                "patch": null,
+                                "build": null
+                              },
+                              {
+                                "major": 2,
+                                "minor": null,
+                                "patch": null,
+                                "build": null
+                              },
+                              {
+                                "major": 3,
+                                "minor": null,
+                                "patch": null,
+                                "build": null
+                              }
+                            ]
+                          }
+                        }
+                      },
+                      "upcast": false
+                    },
+                    "constant_value": null,
+                    "used_as_size_in": null,
+                    "size_of_fields_before_size": null,
+                    "used_in_if": true,
+                    "tags": {}
+                  }
+                },
+                {
+                  "struct_member_tag": "IfStatement",
+                  "struct_member_content": {
+                    "variable_name": "status_id",
+                    "values": [
+                      "WAIT_QUEUE"
+                    ],
+                    "members": [
+                      {
+                        "struct_member_tag": "Definition",
+                        "struct_member_content": {
+                          "name": "average_wait_time_in_ms",
+                          "data_type": {
+                            "data_type_tag": "Integer",
+                            "integer_type": "U32"
+                          },
+                          "constant_value": null,
+                          "used_as_size_in": null,
+                          "size_of_fields_before_size": null,
+                          "used_in_if": false,
+                          "tags": {}
+                        }
+                      },
+                      {
+                        "struct_member_tag": "Definition",
+                        "struct_member_content": {
+                          "name": "time_in_queue_in_ms",
+                          "data_type": {
+                            "data_type_tag": "Integer",
+                            "integer_type": "U32"
+                          },
+                          "constant_value": null,
+                          "used_as_size_in": null,
+                          "size_of_fields_before_size": null,
+                          "used_in_if": false,
+                          "tags": {}
+                        }
+                      }
+                    ],
+                    "else_if_statements": [
+                      {
+                        "variable_name": "status_id",
+                        "values": [
+                          "WAIT_JOIN"
+                        ],
+                        "members": [
+                          {
+                            "struct_member_tag": "Definition",
+                            "struct_member_content": {
+                              "name": "map1",
+                              "data_type": {
+                                "data_type_tag": "Enum",
+                                "type_name": "Map",
+                                "integer_type": "U32",
+                                "tags": {
+                                  "version": {
+                                    "version_type_tag": "world",
+                                    "version_type": {
+                                      "world_version_tag": "specific",
+                                      "versions": [
+                                        {
+                                          "major": 3,
+                                          "minor": 3,
+                                          "patch": 5,
+                                          "build": null
+                                        }
+                                      ]
+                                    }
+                                  },
+                                  "from_dbc_file": "Map.dbc"
+                                },
+                                "upcast": false
+                              },
+                              "constant_value": null,
+                              "used_as_size_in": null,
+                              "size_of_fields_before_size": null,
+                              "used_in_if": false,
+                              "tags": {}
+                            }
+                          },
+                          {
+                            "struct_member_tag": "Definition",
+                            "struct_member_content": {
+                              "name": "unknown2",
+                              "data_type": {
+                                "data_type_tag": "Integer",
+                                "integer_type": "U64"
+                              },
+                              "constant_value": null,
+                              "used_as_size_in": null,
+                              "size_of_fields_before_size": null,
+                              "used_in_if": false,
+                              "tags": {
+                                "comment": "azerothcore: 3.3.5 unknown"
+                              }
+                            }
+                          },
+                          {
+                            "struct_member_tag": "Definition",
+                            "struct_member_content": {
+                              "name": "time_to_remove_in_queue_in_ms",
+                              "data_type": {
+                                "data_type_tag": "Integer",
+                                "integer_type": "U32"
+                              },
+                              "constant_value": null,
+                              "used_as_size_in": null,
+                              "size_of_fields_before_size": null,
+                              "used_in_if": false,
+                              "tags": {}
+                            }
+                          }
+                        ],
+                        "else_if_statements": [],
+                        "original_type": {
                           "data_type_tag": "Enum",
-                          "type_name": "Map",
+                          "type_name": "StatusId",
                           "integer_type": "U32",
                           "tags": {
                             "version": {
@@ -707813,86 +708590,11 @@
                                 "world_version_tag": "specific",
                                 "versions": [
                                   {
-                                    "major": 3,
-                                    "minor": 3,
-                                    "patch": 5,
+                                    "major": 1,
+                                    "minor": null,
+                                    "patch": null,
                                     "build": null
-                                  }
-                                ]
-                              }
-                            },
-                            "from_dbc_file": "Map.dbc"
-                          },
-                          "upcast": false
-                        },
-                        "constant_value": null,
-                        "used_as_size_in": null,
-                        "size_of_fields_before_size": null,
-                        "used_in_if": false,
-                        "tags": {}
-                      }
-                    },
-                    {
-                      "struct_member_tag": "Definition",
-                      "struct_member_content": {
-                        "name": "unknown3",
-                        "data_type": {
-                          "data_type_tag": "Integer",
-                          "integer_type": "U64"
-                        },
-                        "constant_value": null,
-                        "used_as_size_in": null,
-                        "size_of_fields_before_size": null,
-                        "used_in_if": false,
-                        "tags": {
-                          "comment": "azerothcore: 3.3.5 unknown"
-                        }
-                      }
-                    },
-                    {
-                      "struct_member_tag": "Definition",
-                      "struct_member_content": {
-                        "name": "time_to_bg_autoleave_in_ms",
-                        "data_type": {
-                          "data_type_tag": "Integer",
-                          "integer_type": "U32"
-                        },
-                        "constant_value": null,
-                        "used_as_size_in": null,
-                        "size_of_fields_before_size": null,
-                        "used_in_if": false,
-                        "tags": {}
-                      }
-                    },
-                    {
-                      "struct_member_tag": "Definition",
-                      "struct_member_content": {
-                        "name": "time_to_bg_start_in_ms",
-                        "data_type": {
-                          "data_type_tag": "Integer",
-                          "integer_type": "U32"
-                        },
-                        "constant_value": null,
-                        "used_as_size_in": null,
-                        "size_of_fields_before_size": null,
-                        "used_in_if": false,
-                        "tags": {}
-                      }
-                    },
-                    {
-                      "struct_member_tag": "Definition",
-                      "struct_member_content": {
-                        "name": "faction",
-                        "data_type": {
-                          "data_type_tag": "Enum",
-                          "type_name": "ArenaFaction",
-                          "integer_type": "U8",
-                          "tags": {
-                            "version": {
-                              "version_type_tag": "world",
-                              "version_type": {
-                                "world_version_tag": "specific",
-                                "versions": [
+                                  },
                                   {
                                     "major": 2,
                                     "minor": null,
@@ -707911,57 +708613,221 @@
                           },
                           "upcast": false
                         },
-                        "constant_value": null,
-                        "used_as_size_in": null,
-                        "size_of_fields_before_size": null,
-                        "used_in_if": false,
-                        "tags": {}
-                      }
-                    }
-                  ],
-                  "else_if_statements": [],
-                  "original_type": {
-                    "data_type_tag": "Enum",
-                    "type_name": "StatusId",
-                    "integer_type": "U32",
-                    "tags": {
-                      "version": {
-                        "version_type_tag": "world",
-                        "version_type": {
-                          "world_version_tag": "specific",
-                          "versions": [
-                            {
-                              "major": 1,
-                              "minor": null,
-                              "patch": null,
-                              "build": null
-                            },
-                            {
-                              "major": 2,
-                              "minor": null,
-                              "patch": null,
-                              "build": null
-                            },
-                            {
-                              "major": 3,
-                              "minor": null,
-                              "patch": null,
-                              "build": null
+                        "definer_type": "Enum",
+                        "part_of_separate_if_statement": false,
+                        "is_else_if_flag": false
+                      },
+                      {
+                        "variable_name": "status_id",
+                        "values": [
+                          "IN_PROGRESS"
+                        ],
+                        "members": [
+                          {
+                            "struct_member_tag": "Definition",
+                            "struct_member_content": {
+                              "name": "map2",
+                              "data_type": {
+                                "data_type_tag": "Enum",
+                                "type_name": "Map",
+                                "integer_type": "U32",
+                                "tags": {
+                                  "version": {
+                                    "version_type_tag": "world",
+                                    "version_type": {
+                                      "world_version_tag": "specific",
+                                      "versions": [
+                                        {
+                                          "major": 3,
+                                          "minor": 3,
+                                          "patch": 5,
+                                          "build": null
+                                        }
+                                      ]
+                                    }
+                                  },
+                                  "from_dbc_file": "Map.dbc"
+                                },
+                                "upcast": false
+                              },
+                              "constant_value": null,
+                              "used_as_size_in": null,
+                              "size_of_fields_before_size": null,
+                              "used_in_if": false,
+                              "tags": {}
                             }
-                          ]
-                        }
+                          },
+                          {
+                            "struct_member_tag": "Definition",
+                            "struct_member_content": {
+                              "name": "unknown3",
+                              "data_type": {
+                                "data_type_tag": "Integer",
+                                "integer_type": "U64"
+                              },
+                              "constant_value": null,
+                              "used_as_size_in": null,
+                              "size_of_fields_before_size": null,
+                              "used_in_if": false,
+                              "tags": {
+                                "comment": "azerothcore: 3.3.5 unknown"
+                              }
+                            }
+                          },
+                          {
+                            "struct_member_tag": "Definition",
+                            "struct_member_content": {
+                              "name": "time_to_bg_autoleave_in_ms",
+                              "data_type": {
+                                "data_type_tag": "Integer",
+                                "integer_type": "U32"
+                              },
+                              "constant_value": null,
+                              "used_as_size_in": null,
+                              "size_of_fields_before_size": null,
+                              "used_in_if": false,
+                              "tags": {}
+                            }
+                          },
+                          {
+                            "struct_member_tag": "Definition",
+                            "struct_member_content": {
+                              "name": "time_to_bg_start_in_ms",
+                              "data_type": {
+                                "data_type_tag": "Integer",
+                                "integer_type": "U32"
+                              },
+                              "constant_value": null,
+                              "used_as_size_in": null,
+                              "size_of_fields_before_size": null,
+                              "used_in_if": false,
+                              "tags": {}
+                            }
+                          },
+                          {
+                            "struct_member_tag": "Definition",
+                            "struct_member_content": {
+                              "name": "faction",
+                              "data_type": {
+                                "data_type_tag": "Enum",
+                                "type_name": "ArenaFaction",
+                                "integer_type": "U8",
+                                "tags": {
+                                  "version": {
+                                    "version_type_tag": "world",
+                                    "version_type": {
+                                      "world_version_tag": "specific",
+                                      "versions": [
+                                        {
+                                          "major": 2,
+                                          "minor": null,
+                                          "patch": null,
+                                          "build": null
+                                        },
+                                        {
+                                          "major": 3,
+                                          "minor": null,
+                                          "patch": null,
+                                          "build": null
+                                        }
+                                      ]
+                                    }
+                                  }
+                                },
+                                "upcast": false
+                              },
+                              "constant_value": null,
+                              "used_as_size_in": null,
+                              "size_of_fields_before_size": null,
+                              "used_in_if": false,
+                              "tags": {}
+                            }
+                          }
+                        ],
+                        "else_if_statements": [],
+                        "original_type": {
+                          "data_type_tag": "Enum",
+                          "type_name": "StatusId",
+                          "integer_type": "U32",
+                          "tags": {
+                            "version": {
+                              "version_type_tag": "world",
+                              "version_type": {
+                                "world_version_tag": "specific",
+                                "versions": [
+                                  {
+                                    "major": 1,
+                                    "minor": null,
+                                    "patch": null,
+                                    "build": null
+                                  },
+                                  {
+                                    "major": 2,
+                                    "minor": null,
+                                    "patch": null,
+                                    "build": null
+                                  },
+                                  {
+                                    "major": 3,
+                                    "minor": null,
+                                    "patch": null,
+                                    "build": null
+                                  }
+                                ]
+                              }
+                            }
+                          },
+                          "upcast": false
+                        },
+                        "definer_type": "Enum",
+                        "part_of_separate_if_statement": false,
+                        "is_else_if_flag": false
                       }
+                    ],
+                    "original_type": {
+                      "data_type_tag": "Enum",
+                      "type_name": "StatusId",
+                      "integer_type": "U32",
+                      "tags": {
+                        "version": {
+                          "version_type_tag": "world",
+                          "version_type": {
+                            "world_version_tag": "specific",
+                            "versions": [
+                              {
+                                "major": 1,
+                                "minor": null,
+                                "patch": null,
+                                "build": null
+                              },
+                              {
+                                "major": 2,
+                                "minor": null,
+                                "patch": null,
+                                "build": null
+                              },
+                              {
+                                "major": 3,
+                                "minor": null,
+                                "patch": null,
+                                "build": null
+                              }
+                            ]
+                          }
+                        }
+                      },
+                      "upcast": false
                     },
-                    "upcast": false
-                  },
-                  "definer_type": "Enum",
-                  "part_of_separate_if_statement": false,
-                  "is_else_if_flag": false
+                    "definer_type": "Enum",
+                    "part_of_separate_if_statement": false,
+                    "is_else_if_flag": false
+                  }
                 }
               ],
+              "else_if_statements": [],
               "original_type": {
                 "data_type_tag": "Enum",
-                "type_name": "StatusId",
+                "type_name": "BattlegroundType",
                 "integer_type": "U32",
                 "tags": {
                   "version": {
@@ -707970,21 +708836,9 @@
                       "world_version_tag": "specific",
                       "versions": [
                         {
-                          "major": 1,
-                          "minor": null,
-                          "patch": null,
-                          "build": null
-                        },
-                        {
-                          "major": 2,
-                          "minor": null,
-                          "patch": null,
-                          "build": null
-                        },
-                        {
                           "major": 3,
-                          "minor": null,
-                          "patch": null,
+                          "minor": 3,
+                          "patch": 5,
                           "build": null
                         }
                       ]
@@ -708019,8 +708873,8 @@
         "tests": [],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/battleground/smsg_battlefield_status.wowm",
-          "start_position": 84,
-          "end_position": 116
+          "start_position": 109,
+          "end_position": 143
         },
         "only_has_io_error": false,
         "has_manual_size_field": false,
@@ -708044,6 +708898,1165 @@
           },
           {
             "name": "battleground_type",
+            "enumerators": {
+              "ALTERAC_VALLEY": [
+                {
+                  "name": "client_instance_id",
+                  "is_elseif_flag": false,
+                  "enum_part_of_separate_statements": false
+                },
+                {
+                  "name": "maximum_level",
+                  "is_elseif_flag": false,
+                  "enum_part_of_separate_statements": false
+                },
+                {
+                  "name": "minimum_level",
+                  "is_elseif_flag": false,
+                  "enum_part_of_separate_statements": false
+                },
+                {
+                  "name": "rated",
+                  "is_elseif_flag": false,
+                  "enum_part_of_separate_statements": false
+                },
+                {
+                  "name": "status_id",
+                  "enumerators": {
+                    "IN_PROGRESS": [
+                      {
+                        "name": "faction",
+                        "is_elseif_flag": false,
+                        "enum_part_of_separate_statements": false,
+                        "definer_type": "Enum"
+                      },
+                      {
+                        "name": "map2",
+                        "is_elseif_flag": false,
+                        "enum_part_of_separate_statements": false,
+                        "definer_type": "Enum"
+                      },
+                      {
+                        "name": "time_to_bg_autoleave_in_ms",
+                        "is_elseif_flag": false,
+                        "enum_part_of_separate_statements": false
+                      },
+                      {
+                        "name": "time_to_bg_start_in_ms",
+                        "is_elseif_flag": false,
+                        "enum_part_of_separate_statements": false
+                      },
+                      {
+                        "name": "unknown3",
+                        "is_elseif_flag": false,
+                        "enum_part_of_separate_statements": false
+                      }
+                    ],
+                    "WAIT_JOIN": [
+                      {
+                        "name": "map1",
+                        "is_elseif_flag": false,
+                        "enum_part_of_separate_statements": false,
+                        "definer_type": "Enum"
+                      },
+                      {
+                        "name": "time_to_remove_in_queue_in_ms",
+                        "is_elseif_flag": false,
+                        "enum_part_of_separate_statements": false
+                      },
+                      {
+                        "name": "unknown2",
+                        "is_elseif_flag": false,
+                        "enum_part_of_separate_statements": false
+                      }
+                    ],
+                    "WAIT_QUEUE": [
+                      {
+                        "name": "average_wait_time_in_ms",
+                        "is_elseif_flag": false,
+                        "enum_part_of_separate_statements": false
+                      },
+                      {
+                        "name": "time_in_queue_in_ms",
+                        "is_elseif_flag": false,
+                        "enum_part_of_separate_statements": false
+                      }
+                    ]
+                  },
+                  "is_elseif_flag": false,
+                  "enum_part_of_separate_statements": false,
+                  "definer_type": "Enum"
+                }
+              ],
+              "ARATHI_BASIN": [
+                {
+                  "name": "client_instance_id",
+                  "is_elseif_flag": false,
+                  "enum_part_of_separate_statements": false
+                },
+                {
+                  "name": "maximum_level",
+                  "is_elseif_flag": false,
+                  "enum_part_of_separate_statements": false
+                },
+                {
+                  "name": "minimum_level",
+                  "is_elseif_flag": false,
+                  "enum_part_of_separate_statements": false
+                },
+                {
+                  "name": "rated",
+                  "is_elseif_flag": false,
+                  "enum_part_of_separate_statements": false
+                },
+                {
+                  "name": "status_id",
+                  "enumerators": {
+                    "IN_PROGRESS": [
+                      {
+                        "name": "faction",
+                        "is_elseif_flag": false,
+                        "enum_part_of_separate_statements": false,
+                        "definer_type": "Enum"
+                      },
+                      {
+                        "name": "map2",
+                        "is_elseif_flag": false,
+                        "enum_part_of_separate_statements": false,
+                        "definer_type": "Enum"
+                      },
+                      {
+                        "name": "time_to_bg_autoleave_in_ms",
+                        "is_elseif_flag": false,
+                        "enum_part_of_separate_statements": false
+                      },
+                      {
+                        "name": "time_to_bg_start_in_ms",
+                        "is_elseif_flag": false,
+                        "enum_part_of_separate_statements": false
+                      },
+                      {
+                        "name": "unknown3",
+                        "is_elseif_flag": false,
+                        "enum_part_of_separate_statements": false
+                      }
+                    ],
+                    "WAIT_JOIN": [
+                      {
+                        "name": "map1",
+                        "is_elseif_flag": false,
+                        "enum_part_of_separate_statements": false,
+                        "definer_type": "Enum"
+                      },
+                      {
+                        "name": "time_to_remove_in_queue_in_ms",
+                        "is_elseif_flag": false,
+                        "enum_part_of_separate_statements": false
+                      },
+                      {
+                        "name": "unknown2",
+                        "is_elseif_flag": false,
+                        "enum_part_of_separate_statements": false
+                      }
+                    ],
+                    "WAIT_QUEUE": [
+                      {
+                        "name": "average_wait_time_in_ms",
+                        "is_elseif_flag": false,
+                        "enum_part_of_separate_statements": false
+                      },
+                      {
+                        "name": "time_in_queue_in_ms",
+                        "is_elseif_flag": false,
+                        "enum_part_of_separate_statements": false
+                      }
+                    ]
+                  },
+                  "is_elseif_flag": false,
+                  "enum_part_of_separate_statements": false,
+                  "definer_type": "Enum"
+                }
+              ],
+              "ARENA": [
+                {
+                  "name": "client_instance_id",
+                  "is_elseif_flag": false,
+                  "enum_part_of_separate_statements": false
+                },
+                {
+                  "name": "maximum_level",
+                  "is_elseif_flag": false,
+                  "enum_part_of_separate_statements": false
+                },
+                {
+                  "name": "minimum_level",
+                  "is_elseif_flag": false,
+                  "enum_part_of_separate_statements": false
+                },
+                {
+                  "name": "rated",
+                  "is_elseif_flag": false,
+                  "enum_part_of_separate_statements": false
+                },
+                {
+                  "name": "status_id",
+                  "enumerators": {
+                    "IN_PROGRESS": [
+                      {
+                        "name": "faction",
+                        "is_elseif_flag": false,
+                        "enum_part_of_separate_statements": false,
+                        "definer_type": "Enum"
+                      },
+                      {
+                        "name": "map2",
+                        "is_elseif_flag": false,
+                        "enum_part_of_separate_statements": false,
+                        "definer_type": "Enum"
+                      },
+                      {
+                        "name": "time_to_bg_autoleave_in_ms",
+                        "is_elseif_flag": false,
+                        "enum_part_of_separate_statements": false
+                      },
+                      {
+                        "name": "time_to_bg_start_in_ms",
+                        "is_elseif_flag": false,
+                        "enum_part_of_separate_statements": false
+                      },
+                      {
+                        "name": "unknown3",
+                        "is_elseif_flag": false,
+                        "enum_part_of_separate_statements": false
+                      }
+                    ],
+                    "WAIT_JOIN": [
+                      {
+                        "name": "map1",
+                        "is_elseif_flag": false,
+                        "enum_part_of_separate_statements": false,
+                        "definer_type": "Enum"
+                      },
+                      {
+                        "name": "time_to_remove_in_queue_in_ms",
+                        "is_elseif_flag": false,
+                        "enum_part_of_separate_statements": false
+                      },
+                      {
+                        "name": "unknown2",
+                        "is_elseif_flag": false,
+                        "enum_part_of_separate_statements": false
+                      }
+                    ],
+                    "WAIT_QUEUE": [
+                      {
+                        "name": "average_wait_time_in_ms",
+                        "is_elseif_flag": false,
+                        "enum_part_of_separate_statements": false
+                      },
+                      {
+                        "name": "time_in_queue_in_ms",
+                        "is_elseif_flag": false,
+                        "enum_part_of_separate_statements": false
+                      }
+                    ]
+                  },
+                  "is_elseif_flag": false,
+                  "enum_part_of_separate_statements": false,
+                  "definer_type": "Enum"
+                }
+              ],
+              "BLADES_EDGE_ARENA": [
+                {
+                  "name": "client_instance_id",
+                  "is_elseif_flag": false,
+                  "enum_part_of_separate_statements": false
+                },
+                {
+                  "name": "maximum_level",
+                  "is_elseif_flag": false,
+                  "enum_part_of_separate_statements": false
+                },
+                {
+                  "name": "minimum_level",
+                  "is_elseif_flag": false,
+                  "enum_part_of_separate_statements": false
+                },
+                {
+                  "name": "rated",
+                  "is_elseif_flag": false,
+                  "enum_part_of_separate_statements": false
+                },
+                {
+                  "name": "status_id",
+                  "enumerators": {
+                    "IN_PROGRESS": [
+                      {
+                        "name": "faction",
+                        "is_elseif_flag": false,
+                        "enum_part_of_separate_statements": false,
+                        "definer_type": "Enum"
+                      },
+                      {
+                        "name": "map2",
+                        "is_elseif_flag": false,
+                        "enum_part_of_separate_statements": false,
+                        "definer_type": "Enum"
+                      },
+                      {
+                        "name": "time_to_bg_autoleave_in_ms",
+                        "is_elseif_flag": false,
+                        "enum_part_of_separate_statements": false
+                      },
+                      {
+                        "name": "time_to_bg_start_in_ms",
+                        "is_elseif_flag": false,
+                        "enum_part_of_separate_statements": false
+                      },
+                      {
+                        "name": "unknown3",
+                        "is_elseif_flag": false,
+                        "enum_part_of_separate_statements": false
+                      }
+                    ],
+                    "WAIT_JOIN": [
+                      {
+                        "name": "map1",
+                        "is_elseif_flag": false,
+                        "enum_part_of_separate_statements": false,
+                        "definer_type": "Enum"
+                      },
+                      {
+                        "name": "time_to_remove_in_queue_in_ms",
+                        "is_elseif_flag": false,
+                        "enum_part_of_separate_statements": false
+                      },
+                      {
+                        "name": "unknown2",
+                        "is_elseif_flag": false,
+                        "enum_part_of_separate_statements": false
+                      }
+                    ],
+                    "WAIT_QUEUE": [
+                      {
+                        "name": "average_wait_time_in_ms",
+                        "is_elseif_flag": false,
+                        "enum_part_of_separate_statements": false
+                      },
+                      {
+                        "name": "time_in_queue_in_ms",
+                        "is_elseif_flag": false,
+                        "enum_part_of_separate_statements": false
+                      }
+                    ]
+                  },
+                  "is_elseif_flag": false,
+                  "enum_part_of_separate_statements": false,
+                  "definer_type": "Enum"
+                }
+              ],
+              "DALARAN_SEWERS": [
+                {
+                  "name": "client_instance_id",
+                  "is_elseif_flag": false,
+                  "enum_part_of_separate_statements": false
+                },
+                {
+                  "name": "maximum_level",
+                  "is_elseif_flag": false,
+                  "enum_part_of_separate_statements": false
+                },
+                {
+                  "name": "minimum_level",
+                  "is_elseif_flag": false,
+                  "enum_part_of_separate_statements": false
+                },
+                {
+                  "name": "rated",
+                  "is_elseif_flag": false,
+                  "enum_part_of_separate_statements": false
+                },
+                {
+                  "name": "status_id",
+                  "enumerators": {
+                    "IN_PROGRESS": [
+                      {
+                        "name": "faction",
+                        "is_elseif_flag": false,
+                        "enum_part_of_separate_statements": false,
+                        "definer_type": "Enum"
+                      },
+                      {
+                        "name": "map2",
+                        "is_elseif_flag": false,
+                        "enum_part_of_separate_statements": false,
+                        "definer_type": "Enum"
+                      },
+                      {
+                        "name": "time_to_bg_autoleave_in_ms",
+                        "is_elseif_flag": false,
+                        "enum_part_of_separate_statements": false
+                      },
+                      {
+                        "name": "time_to_bg_start_in_ms",
+                        "is_elseif_flag": false,
+                        "enum_part_of_separate_statements": false
+                      },
+                      {
+                        "name": "unknown3",
+                        "is_elseif_flag": false,
+                        "enum_part_of_separate_statements": false
+                      }
+                    ],
+                    "WAIT_JOIN": [
+                      {
+                        "name": "map1",
+                        "is_elseif_flag": false,
+                        "enum_part_of_separate_statements": false,
+                        "definer_type": "Enum"
+                      },
+                      {
+                        "name": "time_to_remove_in_queue_in_ms",
+                        "is_elseif_flag": false,
+                        "enum_part_of_separate_statements": false
+                      },
+                      {
+                        "name": "unknown2",
+                        "is_elseif_flag": false,
+                        "enum_part_of_separate_statements": false
+                      }
+                    ],
+                    "WAIT_QUEUE": [
+                      {
+                        "name": "average_wait_time_in_ms",
+                        "is_elseif_flag": false,
+                        "enum_part_of_separate_statements": false
+                      },
+                      {
+                        "name": "time_in_queue_in_ms",
+                        "is_elseif_flag": false,
+                        "enum_part_of_separate_statements": false
+                      }
+                    ]
+                  },
+                  "is_elseif_flag": false,
+                  "enum_part_of_separate_statements": false,
+                  "definer_type": "Enum"
+                }
+              ],
+              "EYE_OF_THE_STORM": [
+                {
+                  "name": "client_instance_id",
+                  "is_elseif_flag": false,
+                  "enum_part_of_separate_statements": false
+                },
+                {
+                  "name": "maximum_level",
+                  "is_elseif_flag": false,
+                  "enum_part_of_separate_statements": false
+                },
+                {
+                  "name": "minimum_level",
+                  "is_elseif_flag": false,
+                  "enum_part_of_separate_statements": false
+                },
+                {
+                  "name": "rated",
+                  "is_elseif_flag": false,
+                  "enum_part_of_separate_statements": false
+                },
+                {
+                  "name": "status_id",
+                  "enumerators": {
+                    "IN_PROGRESS": [
+                      {
+                        "name": "faction",
+                        "is_elseif_flag": false,
+                        "enum_part_of_separate_statements": false,
+                        "definer_type": "Enum"
+                      },
+                      {
+                        "name": "map2",
+                        "is_elseif_flag": false,
+                        "enum_part_of_separate_statements": false,
+                        "definer_type": "Enum"
+                      },
+                      {
+                        "name": "time_to_bg_autoleave_in_ms",
+                        "is_elseif_flag": false,
+                        "enum_part_of_separate_statements": false
+                      },
+                      {
+                        "name": "time_to_bg_start_in_ms",
+                        "is_elseif_flag": false,
+                        "enum_part_of_separate_statements": false
+                      },
+                      {
+                        "name": "unknown3",
+                        "is_elseif_flag": false,
+                        "enum_part_of_separate_statements": false
+                      }
+                    ],
+                    "WAIT_JOIN": [
+                      {
+                        "name": "map1",
+                        "is_elseif_flag": false,
+                        "enum_part_of_separate_statements": false,
+                        "definer_type": "Enum"
+                      },
+                      {
+                        "name": "time_to_remove_in_queue_in_ms",
+                        "is_elseif_flag": false,
+                        "enum_part_of_separate_statements": false
+                      },
+                      {
+                        "name": "unknown2",
+                        "is_elseif_flag": false,
+                        "enum_part_of_separate_statements": false
+                      }
+                    ],
+                    "WAIT_QUEUE": [
+                      {
+                        "name": "average_wait_time_in_ms",
+                        "is_elseif_flag": false,
+                        "enum_part_of_separate_statements": false
+                      },
+                      {
+                        "name": "time_in_queue_in_ms",
+                        "is_elseif_flag": false,
+                        "enum_part_of_separate_statements": false
+                      }
+                    ]
+                  },
+                  "is_elseif_flag": false,
+                  "enum_part_of_separate_statements": false,
+                  "definer_type": "Enum"
+                }
+              ],
+              "ISLE_OF_CONQUEST": [
+                {
+                  "name": "client_instance_id",
+                  "is_elseif_flag": false,
+                  "enum_part_of_separate_statements": false
+                },
+                {
+                  "name": "maximum_level",
+                  "is_elseif_flag": false,
+                  "enum_part_of_separate_statements": false
+                },
+                {
+                  "name": "minimum_level",
+                  "is_elseif_flag": false,
+                  "enum_part_of_separate_statements": false
+                },
+                {
+                  "name": "rated",
+                  "is_elseif_flag": false,
+                  "enum_part_of_separate_statements": false
+                },
+                {
+                  "name": "status_id",
+                  "enumerators": {
+                    "IN_PROGRESS": [
+                      {
+                        "name": "faction",
+                        "is_elseif_flag": false,
+                        "enum_part_of_separate_statements": false,
+                        "definer_type": "Enum"
+                      },
+                      {
+                        "name": "map2",
+                        "is_elseif_flag": false,
+                        "enum_part_of_separate_statements": false,
+                        "definer_type": "Enum"
+                      },
+                      {
+                        "name": "time_to_bg_autoleave_in_ms",
+                        "is_elseif_flag": false,
+                        "enum_part_of_separate_statements": false
+                      },
+                      {
+                        "name": "time_to_bg_start_in_ms",
+                        "is_elseif_flag": false,
+                        "enum_part_of_separate_statements": false
+                      },
+                      {
+                        "name": "unknown3",
+                        "is_elseif_flag": false,
+                        "enum_part_of_separate_statements": false
+                      }
+                    ],
+                    "WAIT_JOIN": [
+                      {
+                        "name": "map1",
+                        "is_elseif_flag": false,
+                        "enum_part_of_separate_statements": false,
+                        "definer_type": "Enum"
+                      },
+                      {
+                        "name": "time_to_remove_in_queue_in_ms",
+                        "is_elseif_flag": false,
+                        "enum_part_of_separate_statements": false
+                      },
+                      {
+                        "name": "unknown2",
+                        "is_elseif_flag": false,
+                        "enum_part_of_separate_statements": false
+                      }
+                    ],
+                    "WAIT_QUEUE": [
+                      {
+                        "name": "average_wait_time_in_ms",
+                        "is_elseif_flag": false,
+                        "enum_part_of_separate_statements": false
+                      },
+                      {
+                        "name": "time_in_queue_in_ms",
+                        "is_elseif_flag": false,
+                        "enum_part_of_separate_statements": false
+                      }
+                    ]
+                  },
+                  "is_elseif_flag": false,
+                  "enum_part_of_separate_statements": false,
+                  "definer_type": "Enum"
+                }
+              ],
+              "NAGRAND_ARENA": [
+                {
+                  "name": "client_instance_id",
+                  "is_elseif_flag": false,
+                  "enum_part_of_separate_statements": false
+                },
+                {
+                  "name": "maximum_level",
+                  "is_elseif_flag": false,
+                  "enum_part_of_separate_statements": false
+                },
+                {
+                  "name": "minimum_level",
+                  "is_elseif_flag": false,
+                  "enum_part_of_separate_statements": false
+                },
+                {
+                  "name": "rated",
+                  "is_elseif_flag": false,
+                  "enum_part_of_separate_statements": false
+                },
+                {
+                  "name": "status_id",
+                  "enumerators": {
+                    "IN_PROGRESS": [
+                      {
+                        "name": "faction",
+                        "is_elseif_flag": false,
+                        "enum_part_of_separate_statements": false,
+                        "definer_type": "Enum"
+                      },
+                      {
+                        "name": "map2",
+                        "is_elseif_flag": false,
+                        "enum_part_of_separate_statements": false,
+                        "definer_type": "Enum"
+                      },
+                      {
+                        "name": "time_to_bg_autoleave_in_ms",
+                        "is_elseif_flag": false,
+                        "enum_part_of_separate_statements": false
+                      },
+                      {
+                        "name": "time_to_bg_start_in_ms",
+                        "is_elseif_flag": false,
+                        "enum_part_of_separate_statements": false
+                      },
+                      {
+                        "name": "unknown3",
+                        "is_elseif_flag": false,
+                        "enum_part_of_separate_statements": false
+                      }
+                    ],
+                    "WAIT_JOIN": [
+                      {
+                        "name": "map1",
+                        "is_elseif_flag": false,
+                        "enum_part_of_separate_statements": false,
+                        "definer_type": "Enum"
+                      },
+                      {
+                        "name": "time_to_remove_in_queue_in_ms",
+                        "is_elseif_flag": false,
+                        "enum_part_of_separate_statements": false
+                      },
+                      {
+                        "name": "unknown2",
+                        "is_elseif_flag": false,
+                        "enum_part_of_separate_statements": false
+                      }
+                    ],
+                    "WAIT_QUEUE": [
+                      {
+                        "name": "average_wait_time_in_ms",
+                        "is_elseif_flag": false,
+                        "enum_part_of_separate_statements": false
+                      },
+                      {
+                        "name": "time_in_queue_in_ms",
+                        "is_elseif_flag": false,
+                        "enum_part_of_separate_statements": false
+                      }
+                    ]
+                  },
+                  "is_elseif_flag": false,
+                  "enum_part_of_separate_statements": false,
+                  "definer_type": "Enum"
+                }
+              ],
+              "RANDOM": [
+                {
+                  "name": "client_instance_id",
+                  "is_elseif_flag": false,
+                  "enum_part_of_separate_statements": false
+                },
+                {
+                  "name": "maximum_level",
+                  "is_elseif_flag": false,
+                  "enum_part_of_separate_statements": false
+                },
+                {
+                  "name": "minimum_level",
+                  "is_elseif_flag": false,
+                  "enum_part_of_separate_statements": false
+                },
+                {
+                  "name": "rated",
+                  "is_elseif_flag": false,
+                  "enum_part_of_separate_statements": false
+                },
+                {
+                  "name": "status_id",
+                  "enumerators": {
+                    "IN_PROGRESS": [
+                      {
+                        "name": "faction",
+                        "is_elseif_flag": false,
+                        "enum_part_of_separate_statements": false,
+                        "definer_type": "Enum"
+                      },
+                      {
+                        "name": "map2",
+                        "is_elseif_flag": false,
+                        "enum_part_of_separate_statements": false,
+                        "definer_type": "Enum"
+                      },
+                      {
+                        "name": "time_to_bg_autoleave_in_ms",
+                        "is_elseif_flag": false,
+                        "enum_part_of_separate_statements": false
+                      },
+                      {
+                        "name": "time_to_bg_start_in_ms",
+                        "is_elseif_flag": false,
+                        "enum_part_of_separate_statements": false
+                      },
+                      {
+                        "name": "unknown3",
+                        "is_elseif_flag": false,
+                        "enum_part_of_separate_statements": false
+                      }
+                    ],
+                    "WAIT_JOIN": [
+                      {
+                        "name": "map1",
+                        "is_elseif_flag": false,
+                        "enum_part_of_separate_statements": false,
+                        "definer_type": "Enum"
+                      },
+                      {
+                        "name": "time_to_remove_in_queue_in_ms",
+                        "is_elseif_flag": false,
+                        "enum_part_of_separate_statements": false
+                      },
+                      {
+                        "name": "unknown2",
+                        "is_elseif_flag": false,
+                        "enum_part_of_separate_statements": false
+                      }
+                    ],
+                    "WAIT_QUEUE": [
+                      {
+                        "name": "average_wait_time_in_ms",
+                        "is_elseif_flag": false,
+                        "enum_part_of_separate_statements": false
+                      },
+                      {
+                        "name": "time_in_queue_in_ms",
+                        "is_elseif_flag": false,
+                        "enum_part_of_separate_statements": false
+                      }
+                    ]
+                  },
+                  "is_elseif_flag": false,
+                  "enum_part_of_separate_statements": false,
+                  "definer_type": "Enum"
+                }
+              ],
+              "RING_OF_VALOR": [
+                {
+                  "name": "client_instance_id",
+                  "is_elseif_flag": false,
+                  "enum_part_of_separate_statements": false
+                },
+                {
+                  "name": "maximum_level",
+                  "is_elseif_flag": false,
+                  "enum_part_of_separate_statements": false
+                },
+                {
+                  "name": "minimum_level",
+                  "is_elseif_flag": false,
+                  "enum_part_of_separate_statements": false
+                },
+                {
+                  "name": "rated",
+                  "is_elseif_flag": false,
+                  "enum_part_of_separate_statements": false
+                },
+                {
+                  "name": "status_id",
+                  "enumerators": {
+                    "IN_PROGRESS": [
+                      {
+                        "name": "faction",
+                        "is_elseif_flag": false,
+                        "enum_part_of_separate_statements": false,
+                        "definer_type": "Enum"
+                      },
+                      {
+                        "name": "map2",
+                        "is_elseif_flag": false,
+                        "enum_part_of_separate_statements": false,
+                        "definer_type": "Enum"
+                      },
+                      {
+                        "name": "time_to_bg_autoleave_in_ms",
+                        "is_elseif_flag": false,
+                        "enum_part_of_separate_statements": false
+                      },
+                      {
+                        "name": "time_to_bg_start_in_ms",
+                        "is_elseif_flag": false,
+                        "enum_part_of_separate_statements": false
+                      },
+                      {
+                        "name": "unknown3",
+                        "is_elseif_flag": false,
+                        "enum_part_of_separate_statements": false
+                      }
+                    ],
+                    "WAIT_JOIN": [
+                      {
+                        "name": "map1",
+                        "is_elseif_flag": false,
+                        "enum_part_of_separate_statements": false,
+                        "definer_type": "Enum"
+                      },
+                      {
+                        "name": "time_to_remove_in_queue_in_ms",
+                        "is_elseif_flag": false,
+                        "enum_part_of_separate_statements": false
+                      },
+                      {
+                        "name": "unknown2",
+                        "is_elseif_flag": false,
+                        "enum_part_of_separate_statements": false
+                      }
+                    ],
+                    "WAIT_QUEUE": [
+                      {
+                        "name": "average_wait_time_in_ms",
+                        "is_elseif_flag": false,
+                        "enum_part_of_separate_statements": false
+                      },
+                      {
+                        "name": "time_in_queue_in_ms",
+                        "is_elseif_flag": false,
+                        "enum_part_of_separate_statements": false
+                      }
+                    ]
+                  },
+                  "is_elseif_flag": false,
+                  "enum_part_of_separate_statements": false,
+                  "definer_type": "Enum"
+                }
+              ],
+              "RUINS_OF_LORDAERON": [
+                {
+                  "name": "client_instance_id",
+                  "is_elseif_flag": false,
+                  "enum_part_of_separate_statements": false
+                },
+                {
+                  "name": "maximum_level",
+                  "is_elseif_flag": false,
+                  "enum_part_of_separate_statements": false
+                },
+                {
+                  "name": "minimum_level",
+                  "is_elseif_flag": false,
+                  "enum_part_of_separate_statements": false
+                },
+                {
+                  "name": "rated",
+                  "is_elseif_flag": false,
+                  "enum_part_of_separate_statements": false
+                },
+                {
+                  "name": "status_id",
+                  "enumerators": {
+                    "IN_PROGRESS": [
+                      {
+                        "name": "faction",
+                        "is_elseif_flag": false,
+                        "enum_part_of_separate_statements": false,
+                        "definer_type": "Enum"
+                      },
+                      {
+                        "name": "map2",
+                        "is_elseif_flag": false,
+                        "enum_part_of_separate_statements": false,
+                        "definer_type": "Enum"
+                      },
+                      {
+                        "name": "time_to_bg_autoleave_in_ms",
+                        "is_elseif_flag": false,
+                        "enum_part_of_separate_statements": false
+                      },
+                      {
+                        "name": "time_to_bg_start_in_ms",
+                        "is_elseif_flag": false,
+                        "enum_part_of_separate_statements": false
+                      },
+                      {
+                        "name": "unknown3",
+                        "is_elseif_flag": false,
+                        "enum_part_of_separate_statements": false
+                      }
+                    ],
+                    "WAIT_JOIN": [
+                      {
+                        "name": "map1",
+                        "is_elseif_flag": false,
+                        "enum_part_of_separate_statements": false,
+                        "definer_type": "Enum"
+                      },
+                      {
+                        "name": "time_to_remove_in_queue_in_ms",
+                        "is_elseif_flag": false,
+                        "enum_part_of_separate_statements": false
+                      },
+                      {
+                        "name": "unknown2",
+                        "is_elseif_flag": false,
+                        "enum_part_of_separate_statements": false
+                      }
+                    ],
+                    "WAIT_QUEUE": [
+                      {
+                        "name": "average_wait_time_in_ms",
+                        "is_elseif_flag": false,
+                        "enum_part_of_separate_statements": false
+                      },
+                      {
+                        "name": "time_in_queue_in_ms",
+                        "is_elseif_flag": false,
+                        "enum_part_of_separate_statements": false
+                      }
+                    ]
+                  },
+                  "is_elseif_flag": false,
+                  "enum_part_of_separate_statements": false,
+                  "definer_type": "Enum"
+                }
+              ],
+              "STRAND_OF_THE_ANCIENT": [
+                {
+                  "name": "client_instance_id",
+                  "is_elseif_flag": false,
+                  "enum_part_of_separate_statements": false
+                },
+                {
+                  "name": "maximum_level",
+                  "is_elseif_flag": false,
+                  "enum_part_of_separate_statements": false
+                },
+                {
+                  "name": "minimum_level",
+                  "is_elseif_flag": false,
+                  "enum_part_of_separate_statements": false
+                },
+                {
+                  "name": "rated",
+                  "is_elseif_flag": false,
+                  "enum_part_of_separate_statements": false
+                },
+                {
+                  "name": "status_id",
+                  "enumerators": {
+                    "IN_PROGRESS": [
+                      {
+                        "name": "faction",
+                        "is_elseif_flag": false,
+                        "enum_part_of_separate_statements": false,
+                        "definer_type": "Enum"
+                      },
+                      {
+                        "name": "map2",
+                        "is_elseif_flag": false,
+                        "enum_part_of_separate_statements": false,
+                        "definer_type": "Enum"
+                      },
+                      {
+                        "name": "time_to_bg_autoleave_in_ms",
+                        "is_elseif_flag": false,
+                        "enum_part_of_separate_statements": false
+                      },
+                      {
+                        "name": "time_to_bg_start_in_ms",
+                        "is_elseif_flag": false,
+                        "enum_part_of_separate_statements": false
+                      },
+                      {
+                        "name": "unknown3",
+                        "is_elseif_flag": false,
+                        "enum_part_of_separate_statements": false
+                      }
+                    ],
+                    "WAIT_JOIN": [
+                      {
+                        "name": "map1",
+                        "is_elseif_flag": false,
+                        "enum_part_of_separate_statements": false,
+                        "definer_type": "Enum"
+                      },
+                      {
+                        "name": "time_to_remove_in_queue_in_ms",
+                        "is_elseif_flag": false,
+                        "enum_part_of_separate_statements": false
+                      },
+                      {
+                        "name": "unknown2",
+                        "is_elseif_flag": false,
+                        "enum_part_of_separate_statements": false
+                      }
+                    ],
+                    "WAIT_QUEUE": [
+                      {
+                        "name": "average_wait_time_in_ms",
+                        "is_elseif_flag": false,
+                        "enum_part_of_separate_statements": false
+                      },
+                      {
+                        "name": "time_in_queue_in_ms",
+                        "is_elseif_flag": false,
+                        "enum_part_of_separate_statements": false
+                      }
+                    ]
+                  },
+                  "is_elseif_flag": false,
+                  "enum_part_of_separate_statements": false,
+                  "definer_type": "Enum"
+                }
+              ],
+              "WARSONG_GULCH": [
+                {
+                  "name": "client_instance_id",
+                  "is_elseif_flag": false,
+                  "enum_part_of_separate_statements": false
+                },
+                {
+                  "name": "maximum_level",
+                  "is_elseif_flag": false,
+                  "enum_part_of_separate_statements": false
+                },
+                {
+                  "name": "minimum_level",
+                  "is_elseif_flag": false,
+                  "enum_part_of_separate_statements": false
+                },
+                {
+                  "name": "rated",
+                  "is_elseif_flag": false,
+                  "enum_part_of_separate_statements": false
+                },
+                {
+                  "name": "status_id",
+                  "enumerators": {
+                    "IN_PROGRESS": [
+                      {
+                        "name": "faction",
+                        "is_elseif_flag": false,
+                        "enum_part_of_separate_statements": false,
+                        "definer_type": "Enum"
+                      },
+                      {
+                        "name": "map2",
+                        "is_elseif_flag": false,
+                        "enum_part_of_separate_statements": false,
+                        "definer_type": "Enum"
+                      },
+                      {
+                        "name": "time_to_bg_autoleave_in_ms",
+                        "is_elseif_flag": false,
+                        "enum_part_of_separate_statements": false
+                      },
+                      {
+                        "name": "time_to_bg_start_in_ms",
+                        "is_elseif_flag": false,
+                        "enum_part_of_separate_statements": false
+                      },
+                      {
+                        "name": "unknown3",
+                        "is_elseif_flag": false,
+                        "enum_part_of_separate_statements": false
+                      }
+                    ],
+                    "WAIT_JOIN": [
+                      {
+                        "name": "map1",
+                        "is_elseif_flag": false,
+                        "enum_part_of_separate_statements": false,
+                        "definer_type": "Enum"
+                      },
+                      {
+                        "name": "time_to_remove_in_queue_in_ms",
+                        "is_elseif_flag": false,
+                        "enum_part_of_separate_statements": false
+                      },
+                      {
+                        "name": "unknown2",
+                        "is_elseif_flag": false,
+                        "enum_part_of_separate_statements": false
+                      }
+                    ],
+                    "WAIT_QUEUE": [
+                      {
+                        "name": "average_wait_time_in_ms",
+                        "is_elseif_flag": false,
+                        "enum_part_of_separate_statements": false
+                      },
+                      {
+                        "name": "time_in_queue_in_ms",
+                        "is_elseif_flag": false,
+                        "enum_part_of_separate_statements": false
+                      }
+                    ]
+                  },
+                  "is_elseif_flag": false,
+                  "enum_part_of_separate_statements": false,
+                  "definer_type": "Enum"
+                }
+              ]
+            },
             "is_elseif_flag": false,
             "enum_part_of_separate_statements": false,
             "definer_type": "Enum"
@@ -708052,93 +710065,6 @@
             "name": "unknown1",
             "is_elseif_flag": false,
             "enum_part_of_separate_statements": false
-          },
-          {
-            "name": "minimum_level",
-            "is_elseif_flag": false,
-            "enum_part_of_separate_statements": false
-          },
-          {
-            "name": "maximum_level",
-            "is_elseif_flag": false,
-            "enum_part_of_separate_statements": false
-          },
-          {
-            "name": "client_instance_id",
-            "is_elseif_flag": false,
-            "enum_part_of_separate_statements": false
-          },
-          {
-            "name": "rated",
-            "is_elseif_flag": false,
-            "enum_part_of_separate_statements": false
-          },
-          {
-            "name": "status_id",
-            "enumerators": {
-              "IN_PROGRESS": [
-                {
-                  "name": "faction",
-                  "is_elseif_flag": false,
-                  "enum_part_of_separate_statements": false,
-                  "definer_type": "Enum"
-                },
-                {
-                  "name": "map2",
-                  "is_elseif_flag": false,
-                  "enum_part_of_separate_statements": false,
-                  "definer_type": "Enum"
-                },
-                {
-                  "name": "time_to_bg_autoleave_in_ms",
-                  "is_elseif_flag": false,
-                  "enum_part_of_separate_statements": false
-                },
-                {
-                  "name": "time_to_bg_start_in_ms",
-                  "is_elseif_flag": false,
-                  "enum_part_of_separate_statements": false
-                },
-                {
-                  "name": "unknown3",
-                  "is_elseif_flag": false,
-                  "enum_part_of_separate_statements": false
-                }
-              ],
-              "WAIT_JOIN": [
-                {
-                  "name": "map1",
-                  "is_elseif_flag": false,
-                  "enum_part_of_separate_statements": false,
-                  "definer_type": "Enum"
-                },
-                {
-                  "name": "time_to_remove_in_queue_in_ms",
-                  "is_elseif_flag": false,
-                  "enum_part_of_separate_statements": false
-                },
-                {
-                  "name": "unknown2",
-                  "is_elseif_flag": false,
-                  "enum_part_of_separate_statements": false
-                }
-              ],
-              "WAIT_QUEUE": [
-                {
-                  "name": "average_wait_time_in_ms",
-                  "is_elseif_flag": false,
-                  "enum_part_of_separate_statements": false
-                },
-                {
-                  "name": "time_in_queue_in_ms",
-                  "is_elseif_flag": false,
-                  "enum_part_of_separate_statements": false
-                }
-              ]
-            },
-            "is_elseif_flag": false,
-            "enum_part_of_separate_statements": false,
-            "definer_type": "Enum"
           }
         ],
         "optional": null

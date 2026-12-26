@@ -6709,12 +6709,13 @@ static const value_string e_world_result_strings[] =  {
 };
 
 typedef enum {
-    BATTLEGROUND_BRACKET_TENS = 0x0,
-    BATTLEGROUND_BRACKET_TWENTIES = 0x1,
-    BATTLEGROUND_BRACKET_THIRTIES = 0x2,
-    BATTLEGROUND_BRACKET_FORTIES = 0x3,
-    BATTLEGROUND_BRACKET_FIFTIES = 0x4,
-    BATTLEGROUND_BRACKET_SIXTY = 0x5,
+    BATTLEGROUND_BRACKET_TENS = 0x00,
+    BATTLEGROUND_BRACKET_TWENTIES = 0x01,
+    BATTLEGROUND_BRACKET_THIRTIES = 0x02,
+    BATTLEGROUND_BRACKET_FORTIES = 0x03,
+    BATTLEGROUND_BRACKET_FIFTIES = 0x04,
+    BATTLEGROUND_BRACKET_SIXTY = 0x05,
+    BATTLEGROUND_BRACKET_NONE = 0xFF,
 } e_battleground_bracket;
 static const value_string e_battleground_bracket_strings[] =  {
     { BATTLEGROUND_BRACKET_TENS, "Tens" },
@@ -6723,6 +6724,7 @@ static const value_string e_battleground_bracket_strings[] =  {
     { BATTLEGROUND_BRACKET_FORTIES, "Forties" },
     { BATTLEGROUND_BRACKET_FIFTIES, "Fifties" },
     { BATTLEGROUND_BRACKET_SIXTY, "Sixty" },
+    { BATTLEGROUND_BRACKET_NONE, "None" },
     { 0, NULL }
 };
 

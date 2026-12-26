@@ -5,7 +5,7 @@ use crate::vanilla::{
     BattlegroundBracket, Map,
 };
 
-/// Auto generated from the original `wowm` in file [`wow_message_parser/wowm/world/battleground/smsg_battlefield_list.wowm:18`](https://github.com/gtker/wow_messages/tree/main/wow_message_parser/wowm/world/battleground/smsg_battlefield_list.wowm#L18):
+/// Auto generated from the original `wowm` in file [`wow_message_parser/wowm/world/battleground/smsg_battlefield_list.wowm:19`](https://github.com/gtker/wow_messages/tree/main/wow_message_parser/wowm/world/battleground/smsg_battlefield_list.wowm#L19):
 /// ```text
 /// smsg SMSG_BATTLEFIELD_LIST = 0x023D {
 ///     Guid battlemaster;
@@ -142,7 +142,7 @@ mod test {
 
     }
 
-    // Generated from `wow_message_parser/wowm/world/battleground/smsg_battlefield_list.wowm` line 99.
+    // Generated from `wow_message_parser/wowm/world/battleground/smsg_battlefield_list.wowm` line 100.
     #[cfg(feature = "sync")]
     #[cfg_attr(feature = "sync", test)]
     fn smsg_battlefield_list0() {
@@ -162,7 +162,7 @@ mod test {
         assert_eq!(dest, RAW0);
     }
 
-    // Generated from `wow_message_parser/wowm/world/battleground/smsg_battlefield_list.wowm` line 99.
+    // Generated from `wow_message_parser/wowm/world/battleground/smsg_battlefield_list.wowm` line 100.
     #[cfg(feature = "tokio")]
     #[cfg_attr(feature = "tokio", tokio::test)]
     async fn tokio_smsg_battlefield_list0() {
@@ -182,7 +182,7 @@ mod test {
         assert_eq!(dest, RAW0);
     }
 
-    // Generated from `wow_message_parser/wowm/world/battleground/smsg_battlefield_list.wowm` line 99.
+    // Generated from `wow_message_parser/wowm/world/battleground/smsg_battlefield_list.wowm` line 100.
     #[cfg(feature = "async-std")]
     #[cfg_attr(feature = "async-std", async_std::test)]
     async fn astd_smsg_battlefield_list0() {

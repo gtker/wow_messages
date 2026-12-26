@@ -7,6 +7,7 @@
 ///     FORTIES = 3;
 ///     FIFTIES = 4;
 ///     SIXTY = 5;
+///     NONE = 255;
 /// }
 /// ```
 #[derive(Debug, Default, PartialEq, Eq, Hash, Ord, PartialOrd, Copy, Clone)]
@@ -25,6 +26,7 @@ pub enum BattlegroundBracket {
     Fifties,
     /// 60
     Sixty,
+    None,
 }
 
 impl BattlegroundBracket {
@@ -36,10 +38,11 @@ impl BattlegroundBracket {
             Self::Forties => 0x3,
             Self::Fifties => 0x4,
             Self::Sixty => 0x5,
+            Self::None => 0xff,
         }
     }
 
-    pub const fn variants() -> [Self; 6] {
+    pub const fn variants() -> [Self; 7] {
         [
             Self::Tens,
             Self::Twenties,
@@ -47,6 +50,7 @@ impl BattlegroundBracket {
             Self::Forties,
             Self::Fifties,
             Self::Sixty,
+            Self::None,
         ]
     }
 
@@ -58,6 +62,7 @@ impl BattlegroundBracket {
             3 => Ok(Self::Forties),
             4 => Ok(Self::Fifties),
             5 => Ok(Self::Sixty),
+            255 => Ok(Self::None),
             v => Err(crate::errors::EnumError::new(NAME, v as i128),)
         }
     }
@@ -73,6 +78,7 @@ impl BattlegroundBracket {
             Self::Forties => "FORTIES",
             Self::Fifties => "FIFTIES",
             Self::Sixty => "SIXTY",
+            Self::None => "NONE",
         }
     }
 
@@ -89,6 +95,7 @@ impl std::fmt::Display for BattlegroundBracket {
             Self::Forties => "Forties",
             Self::Fifties => "Fifties",
             Self::Sixty => "Sixty",
+            Self::None => "None",
         })
     }
 }
