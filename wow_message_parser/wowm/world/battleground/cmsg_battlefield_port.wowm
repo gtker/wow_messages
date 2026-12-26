@@ -31,3 +31,15 @@ cmsg CMSG_BATTLEFIELD_PORT = 0x02D5 {
 } {
     versions = "2.4.3 3";
 }
+
+test CMSG_BATTLEFIELD_PORT {
+    map = ALTERAC_VALLEY;
+    action = LEAVE_QUEUE;
+} [
+    0x00, 0x09, /* size */
+    0xD5, 0x02, 0x00, 0x00, /* opcode */
+    0x1E, 0x00, 0x00, 0x00, /* map */
+    0x00, /* action */
+] {
+    versions = "1.12";
+}

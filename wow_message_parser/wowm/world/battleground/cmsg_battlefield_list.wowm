@@ -21,3 +21,13 @@ cmsg CMSG_BATTLEFIELD_LIST = 0x023C {
 } {
     versions = "3.3.5";
 }
+
+test CMSG_BATTLEFIELD_LIST {
+    map = ALTERAC_VALLEY;
+} [
+    0x00, 0x08, /* size */
+    0x3C, 0x02, 0x00, 0x00, /* opcode */
+    0x1E, 0x00, 0x00, 0x00, /* map */
+] {
+    versions = "1.12";
+}

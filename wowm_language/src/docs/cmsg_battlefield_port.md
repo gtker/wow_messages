@@ -56,6 +56,16 @@ CMSG have a header of 6 bytes.
 | 0x06 | 4 / - | [Map](map.md) | map |  |
 | 0x0A | 1 / - | [BattlefieldPortAction](battlefieldportaction.md) | action |  |
 
+### Examples
+
+#### Example 1
+
+```c
+0, 9, // size
+213, 2, 0, 0, // opcode (725)
+30, 0, 0, 0, // map: Map ALTERAC_VALLEY (30)
+0, // action: BattlefieldPortAction LEAVE_QUEUE (0)
+```
 ## Client Version 2.4.3, Client Version 3
 
 ### Wowm Representation

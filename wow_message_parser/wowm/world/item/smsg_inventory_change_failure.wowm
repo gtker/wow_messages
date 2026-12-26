@@ -29,3 +29,19 @@ smsg SMSG_INVENTORY_CHANGE_FAILURE = 0x0112 {
 } {
     paste_versions = "2.4.3 3.3.5";
 }
+
+test SMSG_INVENTORY_CHANGE_FAILURE {
+    result = ITEM_NOT_FOUND;
+    item1 = 0;
+    item2 = 0;
+    bag_type_subclass = 0;
+} [
+    0x00, 0x14, /* size */
+    0x12, 0x01, /* opcode */
+    0x17, /* result */
+    0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, /* item1 */
+    0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, /* item2 */
+    0x00, /* bag_type_subclass */
+] {
+    versions = "1.12";
+}

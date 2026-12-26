@@ -49,6 +49,18 @@ If result is not equal to `OK`:
 | 0x11 | 8 / Little | [Guid](../types/packed-guid.md) | item2 |  |
 | 0x19 | 1 / - | u8 | bag_type_subclass | cmangos: bag type subclass, used with EQUIP_ERR_EVENT_AUTOEQUIP_BIND_CONFIRM and EQUIP_ERR_ITEM_DOESNT_GO_INTO_BAG2<br/>vmangos sets to 0 |
 
+### Examples
+
+#### Example 1
+
+```c
+0, 20, // size
+18, 1, // opcode (274)
+23, // result: InventoryResult ITEM_NOT_FOUND (23)
+0, 0, 0, 0, 0, 0, 0, 0, // item1: Guid
+0, 0, 0, 0, 0, 0, 0, 0, // item2: Guid
+0, // bag_type_subclass: u8
+```
 ## Client Version 2.4.3
 
 ### Wowm Representation
