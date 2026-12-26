@@ -1,6 +1,7 @@
 use crate::parser::types::if_statement::DefinerUsage;
 use crate::parser::types::parsed::parsed_container::ParsedContainer;
 use crate::parser::types::parsed::parsed_definer::ParsedDefiner;
+use crate::parser::types::parsed::parsed_map::ParsedMap;
 use crate::parser::types::parsed::parsed_test_case::ParsedTestCase;
 use crate::Objects;
 use std::collections::BTreeSet;
@@ -12,6 +13,7 @@ pub(crate) struct ParsedObjects {
     structs: Vec<ParsedContainer>,
     messages: Vec<ParsedContainer>,
     tests: Vec<ParsedTestCase>,
+    maps: Vec<ParsedMap>,
 }
 
 impl ParsedObjects {
@@ -22,6 +24,7 @@ impl ParsedObjects {
             structs: vec![],
             messages: vec![],
             tests: vec![],
+            maps: vec![],
         }
     }
 
@@ -31,6 +34,7 @@ impl ParsedObjects {
         structs: Vec<ParsedContainer>,
         messages: Vec<ParsedContainer>,
         tests: Vec<ParsedTestCase>,
+        maps: Vec<ParsedMap>,
     ) -> Self {
         Self {
             enums,
@@ -38,6 +42,7 @@ impl ParsedObjects {
             structs,
             messages,
             tests,
+            maps,
         }
     }
 
@@ -47,6 +52,7 @@ impl ParsedObjects {
         self.structs.append(&mut c.structs);
         self.messages.append(&mut c.messages);
         self.tests.append(&mut c.tests);
+        self.maps.append(&mut c.maps);
     }
 
     pub(crate) fn into_objects(self) -> Objects {
@@ -56,6 +62,7 @@ impl ParsedObjects {
             self.structs,
             self.messages,
             self.tests,
+            self.maps,
         )
     }
 }

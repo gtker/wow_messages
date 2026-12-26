@@ -20,6 +20,7 @@ pub(crate) mod tags;
 pub(crate) mod test_case;
 pub(crate) mod ty;
 pub(crate) mod version;
+pub(crate) mod map;
 
 pub(crate) fn compare_name_and_tags(
     name1: &str,

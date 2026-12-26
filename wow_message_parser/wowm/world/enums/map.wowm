@@ -138,6 +138,102 @@ enum Map : u32 {
     versions = "1.12";
 }
 
+map is_instanced Map to Bool {
+    ALLIANCE_PVP_BARRACKS
+    | AZSHARA_CRATER
+    | CASH_TEST
+    | COLLINS_TEST
+    | DEEPRUN_TRAM
+    | DEVELOPMENT_LAND
+    | EASTERN_KINGDOMS
+    | EMERALD_DREAM
+    | HORDE_PVP_BARRACKS
+    | KALIMDOR
+    | MONASTERY_UNUSED
+    | OPENING_OF_THE_DARK_PORTAL
+    | SCOTT_TEST
+    | STORMWIND_PRISON
+    | TESTING => false,
+    _ => true,
+} {
+    versions = "1.12";
+}
+
+map is_battleground Map to Bool {
+    ALTERAC_VALLEY
+    | WARSONG_GULCH
+    | ARATHI_BASIN => true,
+    _ => false,
+} {
+    versions = "1.12";
+}
+
+map is_normally_accessible Map to Bool {
+    AZSHARA_CRATER
+    | CASH_TEST
+    | COLLINS_TEST
+    | DEVELOPMENT_LAND
+    | EMERALD_DREAM
+    | MONASTERY_UNUSED
+    | OPENING_OF_THE_DARK_PORTAL
+    | SCOTT_TEST
+    | STORMWIND_PRISON
+    | TESTING => false,
+    _ => true,
+} {
+    versions = "1.12";
+}
+
+/// Returns the name of the folder inside the MPQ that contains the map files.
+map directory_name Map to String {
+    EASTERN_KINGDOMS => "Azeroth",
+    KALIMDOR => "Kalimdor",
+    TESTING => "test",
+    SCOTT_TEST => "ScottTest",
+    CASH_TEST => "Test",
+    ALTERAC_VALLEY => "PVPZone01",
+    SHADOWFANG_KEEP => "Shadowfang",
+    STORMWIND_STOCKADE => "StormwindJail",
+    STORMWIND_PRISON => "StormwindPrison",
+    DEADMINES => "DeadminesInstance",
+    AZSHARA_CRATER => "PVPZone02",
+    COLLINS_TEST => "Collin",
+    WAILING_CAVERNS => "WailingCaverns",
+    MONASTERY_UNUSED => "Monastery",
+    RAZORFEN_KRAUL => "RazorfenKraulInstance",
+    BLACKFATHOM_DEEPS => "Blackfathom",
+    ULDAMAN => "Uldaman",
+    GNOMEREGAN => "GnomereganInstance",
+    SUNKEN_TEMPLE => "SunkenTemple",
+    RAZORFEN_DOWNS => "RazorfenDowns",
+    EMERALD_DREAM => "EmeraldDream",
+    SCARLET_MONASTERY => "MonasteryInstances",
+    ZUL_FARRAK => "TanarisInstance",
+    BLACKROCK_SPIRE => "BlackRockSpire",
+    BLACKROCK_DEPTHS => "BlackrockDepths",
+    ONYXIAS_LAIR => "OnyxiaLairInstance",
+    OPENING_OF_THE_DARK_PORTAL => "CavernsOfTime",
+    SCHOLOMANCE => "SchoolofNecromancy",
+    ZUL_GURUB => "Zul'gurub",
+    STRATHOLME => "Stratholme",
+    MARAUDON => "Mauradon",
+    DEEPRUN_TRAM => "DeeprunTram",
+    RAGEFIRE_CHASM => "OrgrimmarInstance",
+    MOLTEN_CORE => "MoltenCore",
+    DIRE_MAUL => "DireMau",
+    ALLIANCE_PVP_BARRACKS => "AlliancePVPBarracks",
+    HORDE_PVP_BARRACKS => "HordePVPBarracks",
+    DEVELOPMENT_LAND => "development",
+    BLACKWING_LAIR => "BlackwingLair",
+    WARSONG_GULCH => "PVPZone03",
+    RUINS_OF_AHN_QIRAJ => "AhnQiraj",
+    ARATHI_BASIN => "PVPZone04",
+    AHN_QIRAJ_TEMPLE => "AhnQirajTemple",
+    NAXXRAMAS => "Stratholme Raid",
+} {
+    versions = "1.12";
+}
+
 enum Map : u32 {
     EASTERN_KINGDOMS                     = 0 {
         display = "Eastern Kingdoms";

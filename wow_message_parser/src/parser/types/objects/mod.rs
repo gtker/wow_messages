@@ -2,9 +2,11 @@ pub mod conversion;
 
 use crate::parser::types::container::Container;
 use crate::parser::types::definer::Definer;
+use crate::parser::types::map::Map;
 use crate::parser::types::objects::conversion::object_new;
 use crate::parser::types::parsed::parsed_container::ParsedContainer;
 use crate::parser::types::parsed::parsed_definer::ParsedDefiner;
+use crate::parser::types::parsed::parsed_map::ParsedMap;
 use crate::parser::types::parsed::parsed_test_case::ParsedTestCase;
 use crate::parser::types::tags::ObjectTags;
 use crate::parser::types::test_case::TestCase;
@@ -19,6 +21,7 @@ pub(crate) struct Objects {
     structs: Vec<Container>,
     messages: Vec<Container>,
     tests: Vec<TestCase>,
+    maps: Vec<Map>,
 }
 
 impl Objects {
@@ -28,8 +31,9 @@ impl Objects {
         structs: Vec<ParsedContainer>,
         messages: Vec<ParsedContainer>,
         tests: Vec<ParsedTestCase>,
+        maps: Vec<ParsedMap>,
     ) -> Self {
-        object_new(enums, flags, structs, messages, tests)
+        object_new(enums, flags, structs, messages, tests, maps)
     }
 
     pub(crate) fn get_tags_of_object_fallible(

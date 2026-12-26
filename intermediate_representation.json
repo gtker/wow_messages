@@ -158926,8 +158926,8 @@
         ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/enums/map.wowm",
-          "start_position": 141,
-          "end_position": 395
+          "start_position": 237,
+          "end_position": 491
         }
       },
       {
@@ -160428,8 +160428,8 @@
         ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/enums/map.wowm",
-          "start_position": 397,
-          "end_position": 808
+          "start_position": 493,
+          "end_position": 904
         }
       },
       {

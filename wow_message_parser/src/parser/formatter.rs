@@ -50,6 +50,8 @@ struct Open {
     ty: TokenTy,
     /// Whether the contents are on their own lines.
     multiline: bool,
+    /// The body of a `map` statement, where every pattern and arm gets its own line.
+    is_map: bool,
 }
 
 struct Formatter<'a> {
@@ -225,6 +227,7 @@ impl<'a> Formatter<'a> {
                 tok.ty == TokenTy::BlockComment && newlines == 0 && self.prev.is_some();
             let must_break = match tok.ty {
                 TokenTy::DescriptiveComment => true,
+                TokenTy::BitwiseOr => self.stack.last().is_some_and(|o| o.is_map),
                 TokenTy::BlockComment => !inline_comment,
                 TokenTy::ClosingCurly => closed.is_some_and(|o| o.multiline),
                 TokenTy::ClosingSquareBracket => closed.is_some_and(|o| o.multiline),
@@ -271,9 +274,14 @@ impl<'a> Formatter<'a> {
             match tok.ty {
                 TokenTy::OpenCurly => {
                     let multiline = next.is_some_and(|n| n.ty != TokenTy::ClosingCurly);
+                    let is_map = self.stack.is_empty()
+                        && i >= 5
+                        && self.tokens[i - 5].ty == TokenTy::Map
+                        && self.tokens[i - 2].ty == TokenTy::To;
                     self.stack.push(Open {
                         ty: tok.ty,
                         multiline,
+                        is_map,
                     });
                     self.pending_break = multiline;
                 }
@@ -282,6 +290,7 @@ impl<'a> Formatter<'a> {
                     self.stack.push(Open {
                         ty: tok.ty,
                         multiline,
+                        is_map: false,
                     });
                     self.pending_break = multiline;
                 }
@@ -290,9 +299,13 @@ impl<'a> Formatter<'a> {
                     self.stack.push(Open {
                         ty: tok.ty,
                         multiline,
+                        is_map: false,
                     });
                 }
                 TokenTy::SemiColon | TokenTy::DescriptiveComment => self.pending_break = true,
+                TokenTy::Comma if self.stack.last().is_some_and(|o| o.is_map) => {
+                    self.pending_break = true
+                }
                 TokenTy::ClosingCurly => {
                     self.pending_break = !next.is_some_and(|n| {
                         matches!(

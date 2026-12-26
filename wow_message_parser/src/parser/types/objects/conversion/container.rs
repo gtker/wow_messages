@@ -47,7 +47,7 @@ pub(crate) fn verify_and_set_members(
     check_complex_types_exist(members, containers, definers, tags, fileinfo);
 }
 
-fn parsed_type_to_type(
+pub(crate) fn parsed_type_to_type(
     p: &ParsedContainer,
     containers: &[ParsedContainer],
     definers: &[Definer],

@@ -5,6 +5,7 @@ use crate::parser::types::if_statement::Equation;
 use crate::parser::types::parsed::parsed_array::ParsedArray;
 use crate::parser::types::parsed::parsed_definer::ParsedDefiner;
 use crate::parser::types::parsed::parsed_if_statement::{Condition, ParsedIfStatement};
+use crate::parser::types::parsed::parsed_map::{ParsedMap, ParsedMapArm, ParsedMapPatterns};
 use crate::parser::types::parsed::parsed_optional::ParsedOptionalStatement;
 use crate::parser::types::parsed::parsed_struct_member::{
     ParsedStructMember, ParsedStructMemberDefinition,
@@ -119,6 +120,7 @@ enum TokenTy {
     BitwiseAnd,
     BitwiseOr,
     Or,
+    RArrow,
     Struct,
     CLogin,
     SLogin,
@@ -128,6 +130,8 @@ enum TokenTy {
     Enum,
     Flag,
     Test,
+    Map,
+    To,
     If,
     Else,
     Optional,
@@ -156,6 +160,8 @@ impl TokenTy {
             "enum" => Self::Enum,
             "flag" => Self::Flag,
             "test" => Self::Test,
+            "map" => Self::Map,
+            "to" => Self::To,
             "if" => Self::If,
             "else" => Self::Else,
             "optional" => Self::Optional,
@@ -177,6 +183,8 @@ impl TokenTy {
                 | Self::Enum
                 | Self::Flag
                 | Self::Test
+                | Self::Map
+                | Self::To
                 | Self::If
                 | Self::Else
                 | Self::Optional
@@ -245,6 +253,7 @@ fn tokenize_with_comments(src: &str, filename: &Path) -> Vec<Token> {
                 None => fail(start, "unterminated string"),
             },
             (b'=', Some(b'=')) => (TokenTy::DoubleEquals, 2),
+            (b'=', Some(b'>')) => (TokenTy::RArrow, 2),
             (b'!', Some(b'=')) => (TokenTy::NotEquals, 2),
             (b'|', Some(b'|')) => (TokenTy::Or, 2),
             (b'#', _) => (TokenTy::HashMark, 1),
@@ -492,6 +501,7 @@ impl<'a> Parser<'a> {
         let mut structs = Vec::new();
         let mut messages = Vec::new();
         let mut tests = Vec::new();
+        let mut maps = Vec::new();
 
         let mut comments: Vec<&str> = Vec::new();
 
@@ -524,12 +534,78 @@ impl<'a> Parser<'a> {
                     self.parse_container(&comments, ContainerType::Msg(0), &mut messages)
                 }
                 TokenTy::Test => tests.push(self.parse_test(&comments)),
+                TokenTy::Map => maps.push(self.parse_map()),
                 _ => self.fail("invalid start of statement"),
             }
             comments.clear();
         }
 
-        ParsedObjects::new(enums, flags, structs, messages, tests)
+        ParsedObjects::new(enums, flags, structs, messages, tests, maps)
+    }
+
+    fn parse_map(&mut self) -> ParsedMap {
+        let start = self.next("map").start;
+
+        let name = self.identifier("map name").to_string();
+        let from = self.identifier("map from type").to_string();
+        self.expect(TokenTy::To, "map");
+        let to = self.identifier("map to type").to_string();
+        self.expect(TokenTy::OpenCurly, "map");
+
+        let mut arms = Vec::new();
+        while !self.peek_is(TokenTy::ClosingCurly) {
+            let mut names = Vec::new();
+            loop {
+                let pattern = self.identifier("map pattern");
+                if pattern == "_" {
+                    if !names.is_empty() || self.peek_is(TokenTy::BitwiseOr) {
+                        self.pos -= 1;
+                        self.fail("wildcard can not be combined with other patterns");
+                    }
+                    break;
+                }
+                names.push(pattern.to_string());
+
+                if self.peek_is(TokenTy::BitwiseOr) {
+                    self.next("map pattern");
+                } else {
+                    break;
+                }
+            }
+            let patterns = if names.is_empty() {
+                ParsedMapPatterns::Wildcard
+            } else {
+                ParsedMapPatterns::Patterns(names)
+            };
+
+            self.expect(TokenTy::RArrow, "map arm");
+            let value = self.value("map arm");
+            let value = self.text(value).to_string();
+            arms.push(ParsedMapArm::new(patterns, value));
+
+            if self.peek_is(TokenTy::Comma) {
+                self.next("map arm");
+            } else if !self.peek_is(TokenTy::ClosingCurly) {
+                self.fail("expected Comma or ClosingCurly during map arm");
+            }
+        }
+        let mut end = self.next("map").end;
+
+        let kvs = self.parse_optional_tags_block();
+        if kvs.is_some() {
+            end = self.tokens[self.pos - 1].end;
+        }
+        let file_info = self.file_info(start, end);
+        let tags = self.parse_object_tags(kvs, &name, &file_info);
+
+        ParsedMap::new(
+            name.clone(),
+            from,
+            to,
+            arms,
+            tags.into_tags(&name, &file_info, false),
+            file_info,
+        )
     }
 
     /// Optional `{ key = "value"; ... }` block. Must be called at a `{`.

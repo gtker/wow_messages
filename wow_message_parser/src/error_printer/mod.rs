@@ -478,3 +478,30 @@ pub(crate) fn version_tags_overlap(
 
     wowm_exit(s, VERSION_TAGS_OVERLAP)
 }
+
+pub(crate) fn map_with_invalid_type(
+    map_name: &str,
+    map_tags: &ObjectTags,
+    map_fileinfo: &FileInfo,
+    ty_name: &str,
+    related: &[(&FileInfo, &ObjectTags)],
+) -> ! {
+    let mut s = ErrorWriter::new("Map has enum type that can not be found.");
+
+    s.fileinfo(
+        map_fileinfo,
+        format!("Type '{map_name}' needs type '{ty_name}'"),
+    );
+
+    print_version_cover(&mut s, &format!("'{ty_name}' needs to cover:"), map_tags);
+
+    s.wln("Found types with same name:");
+    s.newline();
+
+    for r in related {
+        s.fileinfo(r.0, "Type at:");
+        print_version_cover(&mut s, "Covers:", r.1);
+    }
+
+    wowm_exit(s, COMPLEX_NOT_FOUND);
+}

@@ -1,14 +1,16 @@
 use crate::error_printer::{
-    invalid_self_size_position, object_has_no_versions, overlapping_versions,
+    invalid_self_size_position, map_with_invalid_type, object_has_no_versions, overlapping_versions,
 };
 use crate::file_info::FileInfo;
 use crate::parser::types::container::ContainerType;
 use crate::parser::types::definer::Definer;
+use crate::parser::types::map::Map;
 use crate::parser::types::objects::conversion::container::{
     check_if_statement_operators, verify_and_set_members,
 };
 use crate::parser::types::parsed::parsed_container::ParsedContainer;
 use crate::parser::types::parsed::parsed_definer::ParsedDefiner;
+use crate::parser::types::parsed::parsed_map::ParsedMap;
 use crate::parser::types::parsed::parsed_object::{
     get_definer_objects_used_in, get_objects_used_in,
 };
@@ -16,6 +18,8 @@ use crate::parser::types::parsed::parsed_struct_member::{
     ParsedStructMember, ParsedStructMemberDefinition,
 };
 use crate::parser::types::parsed::parsed_test_case::ParsedTestCase;
+use crate::parser::types::parsed::parsed_ty::ParsedType;
+use crate::parser::types::ty::Type;
 use crate::rust_printer::rust_view::create_rust_object;
 use crate::{Container, ObjectTags, Objects, CONTAINER_SELF_SIZE_FIELD};
 
@@ -27,15 +31,17 @@ pub(crate) fn object_new(
     structs: Vec<ParsedContainer>,
     messages: Vec<ParsedContainer>,
     tests: Vec<ParsedTestCase>,
+    maps: Vec<ParsedMap>,
 ) -> Objects {
     let containers = [structs.as_slice(), messages.as_slice()].concat();
     let enums = parsed_definer_to_definer(enums, &containers);
+    let maps = parsed_map_to_map(maps, &enums);
     let flags = parsed_definer_to_definer(flags, &containers);
 
     let containers = [structs.as_slice(), messages.as_slice()].concat();
     let definers = [enums.as_slice(), flags.as_slice()].concat();
 
-    check_versions(&containers, &definers);
+    check_versions(&containers, &definers, &maps);
 
     let structs = parsed_containers_to_container(structs, &containers, &definers);
     let messages = parsed_containers_to_container(messages, &containers, &definers);
@@ -48,6 +54,7 @@ pub(crate) fn object_new(
         structs,
         messages,
         tests,
+        maps,
     };
 
     o.sort_members();
@@ -202,6 +209,55 @@ pub(crate) fn parsed_definer_to_definer(
     v
 }
 
+fn parsed_map_to_map(maps: Vec<ParsedMap>, enums: &[Definer]) -> Vec<Map> {
+    let mut v = Vec::with_capacity(maps.len());
+
+    for map in maps {
+        fn get_type_from_name(name: &str, enums: &[Definer], map: &ParsedMap) -> Type {
+            let ty = ParsedType::from_str_initial(name);
+
+            match ty {
+                ParsedType::Integer(i) => Type::Integer(i),
+                ParsedType::String => Type::String,
+                ParsedType::Bool(i) => Type::Bool(i),
+                _ => {
+                    let Some(from) = enums.iter().find(|definer| {
+                        definer.name() == name && definer.tags().fulfills_all(map.tags())
+                    }) else {
+                        let related = get_related(&[], enums, &map.from);
+                        map_with_invalid_type(
+                            map.name(),
+                            map.tags(),
+                            map.file_info(),
+                            &map.from,
+                            &related,
+                        );
+                    };
+
+                    Type::Enum {
+                        e: from.clone(),
+                        upcast: None,
+                    }
+                }
+            }
+        }
+
+        let from = get_type_from_name(&map.from, enums, &map);
+        let to = get_type_from_name(&map.to, enums, &map);
+
+        v.push(Map::new(
+            map.name,
+            from,
+            to,
+            map.arms,
+            map.tags,
+            map.file_info,
+        ));
+    }
+
+    v
+}
+
 pub(crate) fn get_related<'a>(
     containers: &'a [ParsedContainer],
     definers: &'a [Definer],
@@ -311,7 +367,7 @@ pub(crate) fn all_definitions(
     v
 }
 
-fn check_versions(containers: &[ParsedContainer], definers: &[Definer]) {
+fn check_versions(containers: &[ParsedContainer], definers: &[Definer], maps: &[Map]) {
     struct Obj<'a> {
         name: &'a str,
         tags: &'a ObjectTags,
@@ -327,6 +383,13 @@ fn check_versions(containers: &[ParsedContainer], definers: &[Definer]) {
         });
     }
     for e in definers {
+        v.push(Obj {
+            name: e.name(),
+            tags: e.tags(),
+            file_info: e.file_info(),
+        });
+    }
+    for e in maps {
         v.push(Obj {
             name: e.name(),
             tags: e.tags(),

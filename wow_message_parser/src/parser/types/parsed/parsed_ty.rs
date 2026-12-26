@@ -348,9 +348,8 @@ impl ParsedType {
         }
     }
 
-    #[allow(clippy::should_implement_trait)]
-    pub(crate) fn from_str(s: &str, compressed: bool) -> Self {
-        let s = match s {
+    pub(crate) fn from_str_initial(s: &str) -> Self {
+        match s {
             "u8" => Self::Integer(IntegerType::U8),
             "Bool" => Self::Bool(IntegerType::U8),
             "Bool16" => Self::Bool(IntegerType::U16),
@@ -399,7 +398,12 @@ impl ParsedType {
                 s: s.to_string(),
                 upcast: None,
             },
-        };
+        }
+    }
+
+    #[allow(clippy::should_implement_trait)]
+    pub(crate) fn from_str(s: &str, compressed: bool) -> Self {
+        let s = Self::from_str_initial(s);
         match s {
             ParsedType::Identifier { s: i, .. } => {
                 if i.contains('[') {
