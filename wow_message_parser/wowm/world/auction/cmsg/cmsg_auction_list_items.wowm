@@ -33,7 +33,7 @@ cmsg CMSG_AUCTION_LIST_ITEMS = 0x0258 {
     u8 usable;
     u8 is_full;
     u8 amount_of_sorted_auctions {
-        valid_range = "0 12";
+        valid_range = "0 11";
     }
     AuctionSort[amount_of_sorted_auctions] sorted_auctions;
 } {
