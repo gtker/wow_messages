@@ -3,3 +3,13 @@ smsg SMSG_SET_FACTION_VISIBLE = 0x0123 {
 } {
     versions = "1.12 2 3";
 }
+
+test SMSG_SET_FACTION_VISIBLE {
+    reputation_id = 40;
+} [
+    0x00, 0x06, /* size */
+    0x23, 0x01, /* opcode */
+    0x28, 0x00, 0x00, 0x00, /* reputation_id */
+] {
+    versions = "1.12";
+}

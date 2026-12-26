@@ -66,45 +66,6 @@ impl crate::Message for SMSG_PET_MODE {
         "SMSG_PET_MODE"
     }
 
-    #[cfg(feature = "print-testcase")]
-    fn to_test_case_string(&self) -> Option<String> {
-        use std::fmt::Write;
-        use crate::traits::Message;
-
-        let mut s = String::new();
-
-        writeln!(s, "test SMSG_PET_MODE {{").unwrap();
-        // Members
-        writeln!(s, "    guid = {};", self.guid.guid()).unwrap();
-        writeln!(s, "    react_state = {};", self.react_state.as_test_case_value()).unwrap();
-        writeln!(s, "    command_state = {};", self.command_state.as_test_case_value()).unwrap();
-        writeln!(s, "    unknown1 = {};", self.unknown1).unwrap();
-        writeln!(s, "    pet_enabled = {};", self.pet_enabled.as_test_case_value()).unwrap();
-
-        writeln!(s, "}} [").unwrap();
-
-        let [a, b] = 14_u16.to_be_bytes();
-        writeln!(s, "    {a:#04X}, {b:#04X}, /* size */").unwrap();
-        let [a, b] = 378_u16.to_le_bytes();
-        writeln!(s, "    {a:#04X}, {b:#04X}, /* opcode */").unwrap();
-        let mut bytes: Vec<u8> = Vec::new();
-        self.write_into_vec(&mut bytes).unwrap();
-        let mut bytes = bytes.into_iter();
-
-        crate::util::write_bytes(&mut s, &mut bytes, 8, "guid", "    ");
-        crate::util::write_bytes(&mut s, &mut bytes, 1, "react_state", "    ");
-        crate::util::write_bytes(&mut s, &mut bytes, 1, "command_state", "    ");
-        crate::util::write_bytes(&mut s, &mut bytes, 1, "unknown1", "    ");
-        crate::util::write_bytes(&mut s, &mut bytes, 1, "pet_enabled", "    ");
-
-
-        writeln!(s, "] {{").unwrap();
-        writeln!(s, "    versions = \"{}\";", std::env::var("WOWM_TEST_CASE_WORLD_VERSION").unwrap_or("1 2 3".to_string())).unwrap();
-        writeln!(s, "}}\n").unwrap();
-
-        Some(s)
-    }
-
     fn size_without_header(&self) -> u32 {
         12
     }
@@ -142,4 +103,262 @@ impl crate::tbc::ServerMessage for SMSG_PET_MODE {}
 
 #[cfg(feature = "wrath")]
 impl crate::wrath::ServerMessage for SMSG_PET_MODE {}
+
+#[cfg(all(feature = "vanilla", test))]
+mod test_vanilla {
+    #![allow(clippy::missing_const_for_fn)]
+    use super::*;
+    use super::super::*;
+    use crate::vanilla::opcodes::ServerOpcodeMessage;
+    use crate::Guid;
+    use crate::vanilla::*;
+
+    const HEADER_SIZE: usize = 2 + 2;
+    const RAW0: [u8; 16] = [ 0x00, 0x0E, 0x7A, 0x01, 0x27, 0x00, 0x00, 0x2A, 0x00,
+         0x00, 0x40, 0xF1, 0x01, 0x01, 0x00, 0x08, ];
+
+    pub(crate) fn expected0() -> SMSG_PET_MODE {
+        SMSG_PET_MODE {
+            guid: Guid::new(0xF14000002A000027),
+            react_state: PetReactState::Defensive,
+            command_state: PetCommandState::Follow,
+            unknown1: 0x0,
+            pet_enabled: PetEnabled::Enabled,
+        }
+
+    }
+
+    // Generated from `wow_message_parser/wowm/world/pet/smsg_pet_mode.wowm` line 19.
+    #[cfg(feature = "sync")]
+    #[cfg_attr(feature = "sync", test)]
+    fn smsg_pet_mode0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::read_unencrypted(&mut std::io::Cursor::new(&RAW0)).unwrap();
+        let t = match t {
+            ServerOpcodeMessage::SMSG_PET_MODE(t) => t,
+            opcode => panic!("incorrect opcode. Expected SMSG_PET_MODE, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(12 + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.write_unencrypted_server(&mut std::io::Cursor::new(&mut dest)).unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+    // Generated from `wow_message_parser/wowm/world/pet/smsg_pet_mode.wowm` line 19.
+    #[cfg(feature = "tokio")]
+    #[cfg_attr(feature = "tokio", tokio::test)]
+    async fn tokio_smsg_pet_mode0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::tokio_read_unencrypted(&mut std::io::Cursor::new(&RAW0)).await.unwrap();
+        let t = match t {
+            ServerOpcodeMessage::SMSG_PET_MODE(t) => t,
+            opcode => panic!("incorrect opcode. Expected SMSG_PET_MODE, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(12 + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.tokio_write_unencrypted_server(&mut std::io::Cursor::new(&mut dest)).await.unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+    // Generated from `wow_message_parser/wowm/world/pet/smsg_pet_mode.wowm` line 19.
+    #[cfg(feature = "async-std")]
+    #[cfg_attr(feature = "async-std", async_std::test)]
+    async fn astd_smsg_pet_mode0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::astd_read_unencrypted(&mut async_std::io::Cursor::new(&RAW0)).await.unwrap();
+        let t = match t {
+            ServerOpcodeMessage::SMSG_PET_MODE(t) => t,
+            opcode => panic!("incorrect opcode. Expected SMSG_PET_MODE, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(12 + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.astd_write_unencrypted_server(&mut async_std::io::Cursor::new(&mut dest)).await.unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+}
+
+#[cfg(all(feature = "tbc", test))]
+mod test_tbc {
+    #![allow(clippy::missing_const_for_fn)]
+    use super::*;
+    use super::super::*;
+    use crate::tbc::opcodes::ServerOpcodeMessage;
+    use crate::Guid;
+    use crate::tbc::*;
+
+    const HEADER_SIZE: usize = 2 + 2;
+    const RAW0: [u8; 16] = [ 0x00, 0x0E, 0x7A, 0x01, 0x27, 0x00, 0x00, 0x2A, 0x00,
+         0x00, 0x40, 0xF1, 0x01, 0x01, 0x00, 0x08, ];
+
+    pub(crate) fn expected0() -> SMSG_PET_MODE {
+        SMSG_PET_MODE {
+            guid: Guid::new(0xF14000002A000027),
+            react_state: PetReactState::Defensive,
+            command_state: PetCommandState::Follow,
+            unknown1: 0x0,
+            pet_enabled: PetEnabled::Enabled,
+        }
+
+    }
+
+    // Generated from `wow_message_parser/wowm/world/pet/smsg_pet_mode.wowm` line 19.
+    #[cfg(feature = "sync")]
+    #[cfg_attr(feature = "sync", test)]
+    fn smsg_pet_mode0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::read_unencrypted(&mut std::io::Cursor::new(&RAW0)).unwrap();
+        let t = match t {
+            ServerOpcodeMessage::SMSG_PET_MODE(t) => t,
+            opcode => panic!("incorrect opcode. Expected SMSG_PET_MODE, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(12 + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.write_unencrypted_server(&mut std::io::Cursor::new(&mut dest)).unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+    // Generated from `wow_message_parser/wowm/world/pet/smsg_pet_mode.wowm` line 19.
+    #[cfg(feature = "tokio")]
+    #[cfg_attr(feature = "tokio", tokio::test)]
+    async fn tokio_smsg_pet_mode0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::tokio_read_unencrypted(&mut std::io::Cursor::new(&RAW0)).await.unwrap();
+        let t = match t {
+            ServerOpcodeMessage::SMSG_PET_MODE(t) => t,
+            opcode => panic!("incorrect opcode. Expected SMSG_PET_MODE, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(12 + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.tokio_write_unencrypted_server(&mut std::io::Cursor::new(&mut dest)).await.unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+    // Generated from `wow_message_parser/wowm/world/pet/smsg_pet_mode.wowm` line 19.
+    #[cfg(feature = "async-std")]
+    #[cfg_attr(feature = "async-std", async_std::test)]
+    async fn astd_smsg_pet_mode0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::astd_read_unencrypted(&mut async_std::io::Cursor::new(&RAW0)).await.unwrap();
+        let t = match t {
+            ServerOpcodeMessage::SMSG_PET_MODE(t) => t,
+            opcode => panic!("incorrect opcode. Expected SMSG_PET_MODE, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(12 + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.astd_write_unencrypted_server(&mut async_std::io::Cursor::new(&mut dest)).await.unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+}
+
+#[cfg(all(feature = "wrath", test))]
+mod test_wrath {
+    #![allow(clippy::missing_const_for_fn)]
+    use super::*;
+    use super::super::*;
+    use crate::wrath::opcodes::ServerOpcodeMessage;
+    use crate::Guid;
+    use crate::wrath::*;
+
+    const HEADER_SIZE: usize = 2 + 2;
+    const RAW0: [u8; 16] = [ 0x00, 0x0E, 0x7A, 0x01, 0x27, 0x00, 0x00, 0x2A, 0x00,
+         0x00, 0x40, 0xF1, 0x01, 0x01, 0x00, 0x08, ];
+
+    pub(crate) fn expected0() -> SMSG_PET_MODE {
+        SMSG_PET_MODE {
+            guid: Guid::new(0xF14000002A000027),
+            react_state: PetReactState::Defensive,
+            command_state: PetCommandState::Follow,
+            unknown1: 0x0,
+            pet_enabled: PetEnabled::Enabled,
+        }
+
+    }
+
+    // Generated from `wow_message_parser/wowm/world/pet/smsg_pet_mode.wowm` line 19.
+    #[cfg(feature = "sync")]
+    #[cfg_attr(feature = "sync", test)]
+    fn smsg_pet_mode0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::read_unencrypted(&mut std::io::Cursor::new(&RAW0)).unwrap();
+        let t = match t {
+            ServerOpcodeMessage::SMSG_PET_MODE(t) => t,
+            opcode => panic!("incorrect opcode. Expected SMSG_PET_MODE, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(12 + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.write_unencrypted_server(&mut std::io::Cursor::new(&mut dest)).unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+    // Generated from `wow_message_parser/wowm/world/pet/smsg_pet_mode.wowm` line 19.
+    #[cfg(feature = "tokio")]
+    #[cfg_attr(feature = "tokio", tokio::test)]
+    async fn tokio_smsg_pet_mode0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::tokio_read_unencrypted(&mut std::io::Cursor::new(&RAW0)).await.unwrap();
+        let t = match t {
+            ServerOpcodeMessage::SMSG_PET_MODE(t) => t,
+            opcode => panic!("incorrect opcode. Expected SMSG_PET_MODE, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(12 + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.tokio_write_unencrypted_server(&mut std::io::Cursor::new(&mut dest)).await.unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+    // Generated from `wow_message_parser/wowm/world/pet/smsg_pet_mode.wowm` line 19.
+    #[cfg(feature = "async-std")]
+    #[cfg_attr(feature = "async-std", async_std::test)]
+    async fn astd_smsg_pet_mode0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::astd_read_unencrypted(&mut async_std::io::Cursor::new(&RAW0)).await.unwrap();
+        let t = match t {
+            ServerOpcodeMessage::SMSG_PET_MODE(t) => t,
+            opcode => panic!("incorrect opcode. Expected SMSG_PET_MODE, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(12 + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.astd_write_unencrypted_server(&mut async_std::io::Cursor::new(&mut dest)).await.unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+}
 

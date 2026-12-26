@@ -27,3 +27,12 @@ SMSG have a header of 4 bytes.
 | ------ | ----------------- | ---- | ---- | ------- |
 | 0x04 | 4 / - | [DismountResult](dismountresult.md) | result |  |
 
+### Examples
+
+#### Example 1
+
+```c
+0, 6, // size
+111, 1, // opcode (367)
+3, 0, 0, 0, // result: DismountResult OK (3)
+```

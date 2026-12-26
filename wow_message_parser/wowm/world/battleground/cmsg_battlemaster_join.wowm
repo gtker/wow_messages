@@ -8,3 +8,19 @@ cmsg CMSG_BATTLEMASTER_JOIN = 0x02EE {
 } {
     paste_versions = "1.12 2.4.3 3.3.5";
 }
+
+test CMSG_BATTLEMASTER_JOIN {
+    guid = 17379391086341957517;
+    map = ALTERAC_VALLEY;
+    instance_id = 0;
+    join_as_group = FALSE;
+} [
+    0x00, 0x15, /* size */
+    0xEE, 0x02, 0x00, 0x00, /* opcode */
+    0x8D, 0xA7, 0x00, 0xF2, 0x1C, 0x00, 0x30, 0xF1, /* guid */
+    0x1E, 0x00, 0x00, 0x00, /* map */
+    0x00, 0x00, 0x00, 0x00, /* instance_id */
+    0x00, /* join_as_group */
+] {
+    versions = "1.12";
+}

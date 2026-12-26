@@ -59,43 +59,6 @@ impl crate::Message for CMSG_BATTLEMASTER_JOIN {
         "CMSG_BATTLEMASTER_JOIN"
     }
 
-    #[cfg(feature = "print-testcase")]
-    fn to_test_case_string(&self) -> Option<String> {
-        use std::fmt::Write;
-        use crate::traits::Message;
-
-        let mut s = String::new();
-
-        writeln!(s, "test CMSG_BATTLEMASTER_JOIN {{").unwrap();
-        // Members
-        writeln!(s, "    guid = {};", self.guid.guid()).unwrap();
-        writeln!(s, "    map = {};", self.map.as_test_case_value()).unwrap();
-        writeln!(s, "    instance_id = {};", self.instance_id).unwrap();
-        writeln!(s, "    join_as_group = {};", if self.join_as_group { "TRUE" } else { "FALSE" }).unwrap();
-
-        writeln!(s, "}} [").unwrap();
-
-        let [a, b] = 21_u16.to_be_bytes();
-        writeln!(s, "    {a:#04X}, {b:#04X}, /* size */").unwrap();
-        let [a, b, c, d] = 750_u32.to_le_bytes();
-        writeln!(s, "    {a:#04X}, {b:#04X}, {c:#04X}, {d:#04X}, /* opcode */").unwrap();
-        let mut bytes: Vec<u8> = Vec::new();
-        self.write_into_vec(&mut bytes).unwrap();
-        let mut bytes = bytes.into_iter();
-
-        crate::util::write_bytes(&mut s, &mut bytes, 8, "guid", "    ");
-        crate::util::write_bytes(&mut s, &mut bytes, 4, "map", "    ");
-        crate::util::write_bytes(&mut s, &mut bytes, 4, "instance_id", "    ");
-        crate::util::write_bytes(&mut s, &mut bytes, 1, "join_as_group", "    ");
-
-
-        writeln!(s, "] {{").unwrap();
-        writeln!(s, "    versions = \"{}\";", std::env::var("WOWM_TEST_CASE_WORLD_VERSION").unwrap_or("1.12".to_string())).unwrap();
-        writeln!(s, "}}\n").unwrap();
-
-        Some(s)
-    }
-
     fn size_without_header(&self) -> u32 {
         17
     }
@@ -124,4 +87,90 @@ impl crate::Message for CMSG_BATTLEMASTER_JOIN {
 
 #[cfg(feature = "vanilla")]
 impl crate::vanilla::ClientMessage for CMSG_BATTLEMASTER_JOIN {}
+
+#[cfg(test)]
+mod test {
+    #![allow(clippy::missing_const_for_fn)]
+    use super::*;
+    use super::super::*;
+    use crate::vanilla::opcodes::ClientOpcodeMessage;
+    use crate::Guid;
+    use crate::vanilla::*;
+
+    const HEADER_SIZE: usize = 2 + 4;
+    const RAW0: [u8; 23] = [ 0x00, 0x15, 0xEE, 0x02, 0x00, 0x00, 0x8D, 0xA7, 0x00,
+         0xF2, 0x1C, 0x00, 0x30, 0xF1, 0x1E, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+         0x00, 0x00, ];
+
+    pub(crate) fn expected0() -> CMSG_BATTLEMASTER_JOIN {
+        CMSG_BATTLEMASTER_JOIN {
+            guid: Guid::new(0xF130001CF200A78D),
+            map: Map::AlteracValley,
+            instance_id: 0x0,
+            join_as_group: false, 
+        }
+
+    }
+
+    // Generated from `wow_message_parser/wowm/world/battleground/cmsg_battlemaster_join.wowm` line 12.
+    #[cfg(feature = "sync")]
+    #[cfg_attr(feature = "sync", test)]
+    fn cmsg_battlemaster_join0() {
+        let expected = expected0();
+        let t = ClientOpcodeMessage::read_unencrypted(&mut std::io::Cursor::new(&RAW0)).unwrap();
+        let t = match t {
+            ClientOpcodeMessage::CMSG_BATTLEMASTER_JOIN(t) => t,
+            opcode => panic!("incorrect opcode. Expected CMSG_BATTLEMASTER_JOIN, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(17 + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.write_unencrypted_client(&mut std::io::Cursor::new(&mut dest)).unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+    // Generated from `wow_message_parser/wowm/world/battleground/cmsg_battlemaster_join.wowm` line 12.
+    #[cfg(feature = "tokio")]
+    #[cfg_attr(feature = "tokio", tokio::test)]
+    async fn tokio_cmsg_battlemaster_join0() {
+        let expected = expected0();
+        let t = ClientOpcodeMessage::tokio_read_unencrypted(&mut std::io::Cursor::new(&RAW0)).await.unwrap();
+        let t = match t {
+            ClientOpcodeMessage::CMSG_BATTLEMASTER_JOIN(t) => t,
+            opcode => panic!("incorrect opcode. Expected CMSG_BATTLEMASTER_JOIN, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(17 + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.tokio_write_unencrypted_client(&mut std::io::Cursor::new(&mut dest)).await.unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+    // Generated from `wow_message_parser/wowm/world/battleground/cmsg_battlemaster_join.wowm` line 12.
+    #[cfg(feature = "async-std")]
+    #[cfg_attr(feature = "async-std", async_std::test)]
+    async fn astd_cmsg_battlemaster_join0() {
+        let expected = expected0();
+        let t = ClientOpcodeMessage::astd_read_unencrypted(&mut async_std::io::Cursor::new(&RAW0)).await.unwrap();
+        let t = match t {
+            ClientOpcodeMessage::CMSG_BATTLEMASTER_JOIN(t) => t,
+            opcode => panic!("incorrect opcode. Expected CMSG_BATTLEMASTER_JOIN, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(17 + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.astd_write_unencrypted_client(&mut async_std::io::Cursor::new(&mut dest)).await.unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+}
 

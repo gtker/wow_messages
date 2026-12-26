@@ -27,3 +27,12 @@ SMSG have a header of 4 bytes.
 | ------ | ----------------- | ---- | ---- | ------- |
 | 0x04 | 4 / Little | u32 | reputation_id |  |
 
+### Examples
+
+#### Example 1
+
+```c
+0, 6, // size
+35, 1, // opcode (291)
+40, 0, 0, 0, // reputation_id: u32
+```

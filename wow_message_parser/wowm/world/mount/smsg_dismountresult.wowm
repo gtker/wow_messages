@@ -1,10 +1,22 @@
-#tag_all versions "1"; /* Not implemented in TBC/Wrath emulators */
-
 enum DismountResult : u32 {
     NOT_MOUNTED = 1;
     OK          = 3;
+} {
+    versions = "1";
 }
 
 smsg SMSG_DISMOUNTRESULT = 0x016F {
     DismountResult result;
+} {
+    versions = "1";
+}
+
+test SMSG_DISMOUNTRESULT {
+    result = OK;
+} [
+    0x00, 0x06, /* size */
+    0x6F, 0x01, /* opcode */
+    0x03, 0x00, 0x00, 0x00, /* result */
+] {
+    versions = "1.12";
 }

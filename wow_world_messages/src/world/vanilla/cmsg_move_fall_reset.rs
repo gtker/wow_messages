@@ -1,9 +1,6 @@
 use std::io::{Read, Write};
 
-use crate::Guid;
-use crate::vanilla::{
-    MovementFlags, MovementInfo, TransportInfo, Vector4d,
-};
+use crate::vanilla::MovementInfo;
 
 /// Auto generated from the original `wowm` in file [`wow_message_parser/wowm/world/movement/cmsg/cmsg_move_fall_reset.wowm:1`](https://github.com/gtker/wow_messages/tree/main/wow_message_parser/wowm/world/movement/cmsg/cmsg_move_fall_reset.wowm#L1):
 /// ```text
@@ -41,123 +38,6 @@ impl crate::Message for CMSG_MOVE_FALL_RESET {
         "CMSG_MOVE_FALL_RESET"
     }
 
-    #[cfg(feature = "print-testcase")]
-    fn to_test_case_string(&self) -> Option<String> {
-        use std::fmt::Write;
-        use crate::traits::Message;
-
-        let mut s = String::new();
-
-        writeln!(s, "test CMSG_MOVE_FALL_RESET {{").unwrap();
-        // Members
-        // info: MovementInfo
-        writeln!(s, "    info = {{").unwrap();
-        // Members
-        writeln!(s, "        flags = {};", MovementFlags::new(self.info.flags.as_int()).as_test_case_value()).unwrap();
-        writeln!(s, "        timestamp = {};", self.info.timestamp).unwrap();
-        // position: Vector4d
-        writeln!(s, "        position = {{").unwrap();
-        // Members
-        writeln!(s, "            x = {};", if self.info.position.x.to_string().contains('.') { self.info.position.x.to_string() } else { format!("{}.0", self.info.position.x) }).unwrap();
-        writeln!(s, "            y = {};", if self.info.position.y.to_string().contains('.') { self.info.position.y.to_string() } else { format!("{}.0", self.info.position.y) }).unwrap();
-        writeln!(s, "            z = {};", if self.info.position.z.to_string().contains('.') { self.info.position.z.to_string() } else { format!("{}.0", self.info.position.z) }).unwrap();
-        writeln!(s, "            orientation = {};", if self.info.position.orientation.to_string().contains('.') { self.info.position.orientation.to_string() } else { format!("{}.0", self.info.position.orientation) }).unwrap();
-
-        writeln!(s, "        }};").unwrap();
-        if let Some(if_statement) = &self.info.flags.get_on_transport() {
-            // transport: TransportInfo
-            writeln!(s, "        transport = {{").unwrap();
-            // Members
-            writeln!(s, "            guid = {};", if_statement.transport.guid.guid()).unwrap();
-            // position: Vector4d
-            writeln!(s, "            position = {{").unwrap();
-            // Members
-            writeln!(s, "                x = {};", if if_statement.transport.position.x.to_string().contains('.') { if_statement.transport.position.x.to_string() } else { format!("{}.0", if_statement.transport.position.x) }).unwrap();
-            writeln!(s, "                y = {};", if if_statement.transport.position.y.to_string().contains('.') { if_statement.transport.position.y.to_string() } else { format!("{}.0", if_statement.transport.position.y) }).unwrap();
-            writeln!(s, "                z = {};", if if_statement.transport.position.z.to_string().contains('.') { if_statement.transport.position.z.to_string() } else { format!("{}.0", if_statement.transport.position.z) }).unwrap();
-            writeln!(s, "                orientation = {};", if if_statement.transport.position.orientation.to_string().contains('.') { if_statement.transport.position.orientation.to_string() } else { format!("{}.0", if_statement.transport.position.orientation) }).unwrap();
-
-            writeln!(s, "            }};").unwrap();
-
-            writeln!(s, "        }};").unwrap();
-        }
-
-        if let Some(if_statement) = &self.info.flags.get_swimming() {
-            writeln!(s, "        pitch = {};", if if_statement.pitch.to_string().contains('.') { if_statement.pitch.to_string() } else { format!("{}.0", if_statement.pitch) }).unwrap();
-        }
-
-        writeln!(s, "        fall_time = {};", if self.info.fall_time.to_string().contains('.') { self.info.fall_time.to_string() } else { format!("{}.0", self.info.fall_time) }).unwrap();
-        if let Some(if_statement) = &self.info.flags.get_jumping() {
-            writeln!(s, "        z_speed = {};", if if_statement.z_speed.to_string().contains('.') { if_statement.z_speed.to_string() } else { format!("{}.0", if_statement.z_speed) }).unwrap();
-            writeln!(s, "        cos_angle = {};", if if_statement.cos_angle.to_string().contains('.') { if_statement.cos_angle.to_string() } else { format!("{}.0", if_statement.cos_angle) }).unwrap();
-            writeln!(s, "        sin_angle = {};", if if_statement.sin_angle.to_string().contains('.') { if_statement.sin_angle.to_string() } else { format!("{}.0", if_statement.sin_angle) }).unwrap();
-            writeln!(s, "        xy_speed = {};", if if_statement.xy_speed.to_string().contains('.') { if_statement.xy_speed.to_string() } else { format!("{}.0", if_statement.xy_speed) }).unwrap();
-        }
-
-        if let Some(if_statement) = &self.info.flags.get_spline_elevation() {
-            writeln!(s, "        spline_elevation = {};", if if_statement.spline_elevation.to_string().contains('.') { if_statement.spline_elevation.to_string() } else { format!("{}.0", if_statement.spline_elevation) }).unwrap();
-        }
-
-
-        writeln!(s, "    }};").unwrap();
-
-        writeln!(s, "}} [").unwrap();
-
-        let [a, b] = (u16::try_from(self.size() + 4).unwrap()).to_be_bytes();
-        writeln!(s, "    {a:#04X}, {b:#04X}, /* size */").unwrap();
-        let [a, b, c, d] = 714_u32.to_le_bytes();
-        writeln!(s, "    {a:#04X}, {b:#04X}, {c:#04X}, {d:#04X}, /* opcode */").unwrap();
-        let mut bytes: Vec<u8> = Vec::new();
-        self.write_into_vec(&mut bytes).unwrap();
-        let mut bytes = bytes.into_iter();
-
-        writeln!(s, "    /* info: MovementInfo start */").unwrap();
-        crate::util::write_bytes(&mut s, &mut bytes, 4, "flags", "        ");
-        crate::util::write_bytes(&mut s, &mut bytes, 4, "timestamp", "        ");
-        writeln!(s, "    /* position: Vector4d start */").unwrap();
-        crate::util::write_bytes(&mut s, &mut bytes, 4, "x", "            ");
-        crate::util::write_bytes(&mut s, &mut bytes, 4, "y", "            ");
-        crate::util::write_bytes(&mut s, &mut bytes, 4, "z", "            ");
-        crate::util::write_bytes(&mut s, &mut bytes, 4, "orientation", "            ");
-        writeln!(s, "    /* position: Vector4d end */").unwrap();
-        if let Some(if_statement) = &self.info.flags.get_on_transport() {
-            writeln!(s, "    /* transport: TransportInfo start */").unwrap();
-            crate::util::write_bytes(&mut s, &mut bytes, 8, "guid", "            ");
-            writeln!(s, "    /* position: Vector4d start */").unwrap();
-            crate::util::write_bytes(&mut s, &mut bytes, 4, "x", "                ");
-            crate::util::write_bytes(&mut s, &mut bytes, 4, "y", "                ");
-            crate::util::write_bytes(&mut s, &mut bytes, 4, "z", "                ");
-            crate::util::write_bytes(&mut s, &mut bytes, 4, "orientation", "                ");
-            writeln!(s, "    /* position: Vector4d end */").unwrap();
-            writeln!(s, "    /* transport: TransportInfo end */").unwrap();
-        }
-
-        if let Some(if_statement) = &self.info.flags.get_swimming() {
-            crate::util::write_bytes(&mut s, &mut bytes, 4, "pitch", "        ");
-        }
-
-        crate::util::write_bytes(&mut s, &mut bytes, 4, "fall_time", "        ");
-        if let Some(if_statement) = &self.info.flags.get_jumping() {
-            crate::util::write_bytes(&mut s, &mut bytes, 4, "z_speed", "        ");
-            crate::util::write_bytes(&mut s, &mut bytes, 4, "cos_angle", "        ");
-            crate::util::write_bytes(&mut s, &mut bytes, 4, "sin_angle", "        ");
-            crate::util::write_bytes(&mut s, &mut bytes, 4, "xy_speed", "        ");
-        }
-
-        if let Some(if_statement) = &self.info.flags.get_spline_elevation() {
-            crate::util::write_bytes(&mut s, &mut bytes, 4, "spline_elevation", "        ");
-        }
-
-        writeln!(s, "    /* info: MovementInfo end */").unwrap();
-
-
-        writeln!(s, "] {{").unwrap();
-        writeln!(s, "    versions = \"{}\";", std::env::var("WOWM_TEST_CASE_WORLD_VERSION").unwrap_or("1.12".to_string())).unwrap();
-        writeln!(s, "}}\n").unwrap();
-
-        Some(s)
-    }
-
     fn size_without_header(&self) -> u32 {
         self.size() as u32
     }
@@ -182,5 +62,109 @@ impl CMSG_MOVE_FALL_RESET {
     pub(crate) const fn size(&self) -> usize {
         self.info.size() // info: MovementInfo
     }
+}
+
+#[cfg(test)]
+mod test {
+    #![allow(clippy::missing_const_for_fn)]
+    use super::*;
+    use super::super::*;
+    use crate::vanilla::opcodes::ClientOpcodeMessage;
+    use crate::Guid;
+    use crate::vanilla::*;
+
+    const HEADER_SIZE: usize = 2 + 4;
+    const RAW0: [u8; 50] = [ 0x00, 0x30, 0xCA, 0x02, 0x00, 0x00, 0x01, 0x60, 0x00,
+         0x00, 0x48, 0x2C, 0xD0, 0x01, 0x55, 0x8A, 0x07, 0xC6, 0x71, 0x89, 0x07,
+         0x44, 0x49, 0x5B, 0xC5, 0x42, 0x4E, 0xCE, 0x18, 0x3F, 0x00, 0x00, 0x00,
+         0x00, 0x00, 0x00, 0x00, 0x00, 0xB9, 0xBB, 0x53, 0x3F, 0x72, 0xE4, 0x0F,
+         0x3F, 0x33, 0x33, 0x33, 0x41, ];
+
+    pub(crate) fn expected0() -> CMSG_MOVE_FALL_RESET {
+        CMSG_MOVE_FALL_RESET {
+            info: MovementInfo {
+                flags: MovementInfo_MovementFlags::empty()
+                    .set_forward()
+                    .set_jumping(MovementInfo_MovementFlags_Jumping {
+                        cos_angle: 0.8270832_f32,
+                        sin_angle: 0.56207955_f32,
+                        xy_speed: 11.2_f32,
+                        z_speed: 0_f32,
+                    })
+                    .set_fallingfar()
+                    ,
+                timestamp: 0x1D02C48,
+                position: Vector4d {
+                    x: -8674.583_f32,
+                    y: 542.1475_f32,
+                    z: 98.67829_f32,
+                    orientation: 0.59689796_f32,
+                },
+                fall_time: 0_f32,
+            },
+        }
+
+    }
+
+    // Generated from `wow_message_parser/wowm/world/movement/cmsg/cmsg_move_fall_reset.wowm` line 19.
+    #[cfg(feature = "sync")]
+    #[cfg_attr(feature = "sync", test)]
+    fn cmsg_move_fall_reset0() {
+        let expected = expected0();
+        let t = ClientOpcodeMessage::read_unencrypted(&mut std::io::Cursor::new(&RAW0)).unwrap();
+        let t = match t {
+            ClientOpcodeMessage::CMSG_MOVE_FALL_RESET(t) => t,
+            opcode => panic!("incorrect opcode. Expected CMSG_MOVE_FALL_RESET, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(t.size() + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.write_unencrypted_client(&mut std::io::Cursor::new(&mut dest)).unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+    // Generated from `wow_message_parser/wowm/world/movement/cmsg/cmsg_move_fall_reset.wowm` line 19.
+    #[cfg(feature = "tokio")]
+    #[cfg_attr(feature = "tokio", tokio::test)]
+    async fn tokio_cmsg_move_fall_reset0() {
+        let expected = expected0();
+        let t = ClientOpcodeMessage::tokio_read_unencrypted(&mut std::io::Cursor::new(&RAW0)).await.unwrap();
+        let t = match t {
+            ClientOpcodeMessage::CMSG_MOVE_FALL_RESET(t) => t,
+            opcode => panic!("incorrect opcode. Expected CMSG_MOVE_FALL_RESET, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(t.size() + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.tokio_write_unencrypted_client(&mut std::io::Cursor::new(&mut dest)).await.unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+    // Generated from `wow_message_parser/wowm/world/movement/cmsg/cmsg_move_fall_reset.wowm` line 19.
+    #[cfg(feature = "async-std")]
+    #[cfg_attr(feature = "async-std", async_std::test)]
+    async fn astd_cmsg_move_fall_reset0() {
+        let expected = expected0();
+        let t = ClientOpcodeMessage::astd_read_unencrypted(&mut async_std::io::Cursor::new(&RAW0)).await.unwrap();
+        let t = match t {
+            ClientOpcodeMessage::CMSG_MOVE_FALL_RESET(t) => t,
+            opcode => panic!("incorrect opcode. Expected CMSG_MOVE_FALL_RESET, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(t.size() + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.astd_write_unencrypted_client(&mut async_std::io::Cursor::new(&mut dest)).await.unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
 }
 

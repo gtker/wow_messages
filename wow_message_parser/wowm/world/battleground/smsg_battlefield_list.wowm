@@ -95,3 +95,21 @@ smsg SMSG_BATTLEFIELD_LIST = 0x023D {
 } {
     versions = "3.3.5";
 }
+
+test SMSG_BATTLEFIELD_LIST {
+    battlemaster = 17379391086341957517;
+    map = ALTERAC_VALLEY;
+    bracket = TENS;
+    number_of_battlegrounds = 0;
+    battlegrounds = [
+    ];
+} [
+    0x00, 0x13, /* size */
+    0x3D, 0x02, /* opcode */
+    0x8D, 0xA7, 0x00, 0xF2, 0x1C, 0x00, 0x30, 0xF1, /* battlemaster */
+    0x1E, 0x00, 0x00, 0x00, /* map */
+    0x00, /* bracket */
+    0x00, 0x00, 0x00, 0x00, /* number_of_battlegrounds */
+] {
+    versions = "1.12";
+}

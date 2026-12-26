@@ -1,8 +1,8 @@
-#tag_all versions "1 2 3";
-
 enum PetEnabled : u8 {
     ENABLED  = 0x8;
     DISABLED = 0x0;
+} {
+    versions = "1 2 3";
 }
 
 smsg SMSG_PET_MODE = 0x017A {
@@ -12,4 +12,24 @@ smsg SMSG_PET_MODE = 0x017A {
     /// vmangos sets to 0.
     u8 unknown1;
     PetEnabled pet_enabled;
+} {
+    versions = "1 2 3";
+}
+
+test SMSG_PET_MODE {
+    guid = 17383894562354757671;
+    react_state = DEFENSIVE;
+    command_state = FOLLOW;
+    unknown1 = 0;
+    pet_enabled = ENABLED;
+} [
+    0x00, 0x0E, /* size */
+    0x7A, 0x01, /* opcode */
+    0x27, 0x00, 0x00, 0x2A, 0x00, 0x00, 0x40, 0xF1, /* guid */
+    0x01, /* react_state */
+    0x01, /* command_state */
+    0x00, /* unknown1 */
+    0x08, /* pet_enabled */
+] {
+    versions = "1.12";
 }

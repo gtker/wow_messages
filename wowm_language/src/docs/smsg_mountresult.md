@@ -29,3 +29,12 @@ SMSG have a header of 4 bytes.
 | ------ | ----------------- | ---- | ---- | ------- |
 | 0x04 | 4 / - | [MountResult](mountresult.md) | result |  |
 
+### Examples
+
+#### Example 1
+
+```c
+0, 6, // size
+110, 1, // opcode (366)
+10, 0, 0, 0, // result: MountResult OK (10)
+```

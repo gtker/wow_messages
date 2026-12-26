@@ -1,5 +1,15 @@
-#tag_all versions "1.12 2 3";
-
 cmsg CMSG_AREATRIGGER = 0x00B4 {
     u32 trigger_id;
+} {
+    versions = "1.12 2 3";
+}
+
+test CMSG_AREATRIGGER {
+    trigger_id = 3530;
+} [
+    0x00, 0x08, /* size */
+    0xB4, 0x00, 0x00, 0x00, /* opcode */
+    0xCA, 0x0D, 0x00, 0x00, /* trigger_id */
+] {
+    versions = "1.12";
 }

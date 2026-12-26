@@ -35,6 +35,19 @@ SMSG have a header of 4 bytes.
 | 0x11 | 4 / Little | u32 | number_of_battlegrounds |  |
 | 0x15 | ? / - | u32[number_of_battlegrounds] | battlegrounds |  |
 
+### Examples
+
+#### Example 1
+
+```c
+0, 19, // size
+61, 2, // opcode (573)
+141, 167, 0, 242, 28, 0, 48, 241, // battlemaster: Guid
+30, 0, 0, 0, // map: Map ALTERAC_VALLEY (30)
+0, // bracket: BattlegroundBracket TENS (0)
+0, 0, 0, 0, // number_of_battlegrounds: u32
+// battlegrounds: u32[number_of_battlegrounds]
+```
 ## Client Version 2.4.3
 
 ### Wowm Representation

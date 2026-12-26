@@ -35,3 +35,16 @@ SMSG have a header of 4 bytes.
 | 0x0E | 1 / - | u8 | unknown1 | vmangos sets to 0. |
 | 0x0F | 1 / - | [PetEnabled](petenabled.md) | pet_enabled |  |
 
+### Examples
+
+#### Example 1
+
+```c
+0, 14, // size
+122, 1, // opcode (378)
+39, 0, 0, 42, 0, 0, 64, 241, // guid: Guid
+1, // react_state: PetReactState DEFENSIVE (1)
+1, // command_state: PetCommandState FOLLOW (1)
+0, // unknown1: u8
+8, // pet_enabled: PetEnabled ENABLED (0x8)
+```

@@ -120504,8 +120504,8 @@
         ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/mount/smsg_dismountresult.wowm",
-          "start_position": 3,
-          "end_position": 8
+          "start_position": 1,
+          "end_position": 6
         }
       },
       {
@@ -160890,8 +160890,8 @@
         ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/mount/smsg_mountresult.wowm",
-          "start_position": 3,
-          "end_position": 28
+          "start_position": 1,
+          "end_position": 26
         }
       },
       {
@@ -162127,8 +162127,8 @@
         ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/pet/smsg_pet_mode.wowm",
-          "start_position": 3,
-          "end_position": 8
+          "start_position": 1,
+          "end_position": 6
         }
       },
       {
@@ -356150,11 +356150,61 @@
             }
           }
         },
-        "tests": [],
+        "tests": [
+          {
+            "subject": "CMSG_AREATRIGGER",
+            "members": [
+              {
+                "variable_name": "trigger_id",
+                "value": {
+                  "test_value_tag": "Integer",
+                  "content": {
+                    "value": "3530",
+                    "original_string": "3530"
+                  }
+                },
+                "tags": {}
+              }
+            ],
+            "raw_bytes": [
+              0,
+              8,
+              180,
+              0,
+              0,
+              0,
+              202,
+              13,
+              0,
+              0
+            ],
+            "tags": {
+              "version": {
+                "version_type_tag": "world",
+                "version_type": {
+                  "world_version_tag": "specific",
+                  "versions": [
+                    {
+                      "major": 1,
+                      "minor": 12,
+                      "patch": null,
+                      "build": null
+                    }
+                  ]
+                }
+              }
+            },
+            "file_info": {
+              "file_name": "wow_message_parser/wowm/world/gameobject/cmsg_areatrigger.wowm",
+              "start_position": 7,
+              "end_position": 15
+            }
+          }
+        ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/gameobject/cmsg_areatrigger.wowm",
-          "start_position": 3,
-          "end_position": 6
+          "start_position": 1,
+          "end_position": 5
         },
         "only_has_io_error": true,
         "has_manual_size_field": false,
@@ -517486,7 +517536,55 @@
             }
           }
         },
-        "tests": [],
+        "tests": [
+          {
+            "subject": "SMSG_SET_FACTION_VISIBLE",
+            "members": [
+              {
+                "variable_name": "reputation_id",
+                "value": {
+                  "test_value_tag": "Integer",
+                  "content": {
+                    "value": "40",
+                    "original_string": "40"
+                  }
+                },
+                "tags": {}
+              }
+            ],
+            "raw_bytes": [
+              0,
+              6,
+              35,
+              1,
+              40,
+              0,
+              0,
+              0
+            ],
+            "tags": {
+              "version": {
+                "version_type_tag": "world",
+                "version_type": {
+                  "world_version_tag": "specific",
+                  "versions": [
+                    {
+                      "major": 1,
+                      "minor": 12,
+                      "patch": null,
+                      "build": null
+                    }
+                  ]
+                }
+              }
+            },
+            "file_info": {
+              "file_name": "wow_message_parser/wowm/world/faction/smsg_set_faction_visible.wowm",
+              "start_position": 7,
+              "end_position": 15
+            }
+          }
+        ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/faction/smsg_set_faction_visible.wowm",
           "start_position": 1,
@@ -539065,11 +539163,61 @@
             }
           }
         },
-        "tests": [],
+        "tests": [
+          {
+            "subject": "CMSG_CANCEL_AURA",
+            "members": [
+              {
+                "variable_name": "id",
+                "value": {
+                  "test_value_tag": "Integer",
+                  "content": {
+                    "value": "5784",
+                    "original_string": "5784"
+                  }
+                },
+                "tags": {}
+              }
+            ],
+            "raw_bytes": [
+              0,
+              8,
+              54,
+              1,
+              0,
+              0,
+              152,
+              22,
+              0,
+              0
+            ],
+            "tags": {
+              "version": {
+                "version_type_tag": "world",
+                "version_type": {
+                  "world_version_tag": "specific",
+                  "versions": [
+                    {
+                      "major": 1,
+                      "minor": 12,
+                      "patch": null,
+                      "build": null
+                    }
+                  ]
+                }
+              }
+            },
+            "file_info": {
+              "file_name": "wow_message_parser/wowm/world/spell/cmsg_cancel_aura.wowm",
+              "start_position": 7,
+              "end_position": 15
+            }
+          }
+        ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/spell/cmsg_cancel_aura.wowm",
-          "start_position": 3,
-          "end_position": 6
+          "start_position": 1,
+          "end_position": 5
         },
         "only_has_io_error": true,
         "has_manual_size_field": false,
@@ -551421,11 +551569,59 @@
             }
           }
         },
-        "tests": [],
+        "tests": [
+          {
+            "subject": "SMSG_MOUNTRESULT",
+            "members": [
+              {
+                "variable_name": "result",
+                "value": {
+                  "test_value_tag": "Enum",
+                  "content": {
+                    "value": "10",
+                    "original_string": "OK"
+                  }
+                },
+                "tags": {}
+              }
+            ],
+            "raw_bytes": [
+              0,
+              6,
+              110,
+              1,
+              10,
+              0,
+              0,
+              0
+            ],
+            "tags": {
+              "version": {
+                "version_type_tag": "world",
+                "version_type": {
+                  "world_version_tag": "specific",
+                  "versions": [
+                    {
+                      "major": 1,
+                      "minor": 12,
+                      "patch": null,
+                      "build": null
+                    }
+                  ]
+                }
+              }
+            },
+            "file_info": {
+              "file_name": "wow_message_parser/wowm/world/mount/smsg_mountresult.wowm",
+              "start_position": 35,
+              "end_position": 43
+            }
+          }
+        ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/mount/smsg_mountresult.wowm",
           "start_position": 29,
-          "end_position": 32
+          "end_position": 33
         },
         "only_has_io_error": false,
         "has_manual_size_field": false,
@@ -551502,11 +551698,59 @@
             }
           }
         },
-        "tests": [],
+        "tests": [
+          {
+            "subject": "SMSG_DISMOUNTRESULT",
+            "members": [
+              {
+                "variable_name": "result",
+                "value": {
+                  "test_value_tag": "Enum",
+                  "content": {
+                    "value": "3",
+                    "original_string": "OK"
+                  }
+                },
+                "tags": {}
+              }
+            ],
+            "raw_bytes": [
+              0,
+              6,
+              111,
+              1,
+              3,
+              0,
+              0,
+              0
+            ],
+            "tags": {
+              "version": {
+                "version_type_tag": "world",
+                "version_type": {
+                  "world_version_tag": "specific",
+                  "versions": [
+                    {
+                      "major": 1,
+                      "minor": 12,
+                      "patch": null,
+                      "build": null
+                    }
+                  ]
+                }
+              }
+            },
+            "file_info": {
+              "file_name": "wow_message_parser/wowm/world/mount/smsg_dismountresult.wowm",
+              "start_position": 14,
+              "end_position": 22
+            }
+          }
+        ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/mount/smsg_dismountresult.wowm",
           "start_position": 8,
-          "end_position": 11
+          "end_position": 12
         },
         "only_has_io_error": false,
         "has_manual_size_field": false,
@@ -554316,11 +554560,111 @@
             }
           }
         },
-        "tests": [],
+        "tests": [
+          {
+            "subject": "SMSG_PET_MODE",
+            "members": [
+              {
+                "variable_name": "guid",
+                "value": {
+                  "test_value_tag": "Guid",
+                  "content": {
+                    "value": "17383894562354757671",
+                    "original_string": "17383894562354757671"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "react_state",
+                "value": {
+                  "test_value_tag": "Enum",
+                  "content": {
+                    "value": "1",
+                    "original_string": "DEFENSIVE"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "command_state",
+                "value": {
+                  "test_value_tag": "Enum",
+                  "content": {
+                    "value": "1",
+                    "original_string": "FOLLOW"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "unknown1",
+                "value": {
+                  "test_value_tag": "Integer",
+                  "content": {
+                    "value": "0",
+                    "original_string": "0"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "pet_enabled",
+                "value": {
+                  "test_value_tag": "Enum",
+                  "content": {
+                    "value": "8",
+                    "original_string": "ENABLED"
+                  }
+                },
+                "tags": {}
+              }
+            ],
+            "raw_bytes": [
+              0,
+              14,
+              122,
+              1,
+              39,
+              0,
+              0,
+              42,
+              0,
+              0,
+              64,
+              241,
+              1,
+              1,
+              0,
+              8
+            ],
+            "tags": {
+              "version": {
+                "version_type_tag": "world",
+                "version_type": {
+                  "world_version_tag": "specific",
+                  "versions": [
+                    {
+                      "major": 1,
+                      "minor": 12,
+                      "patch": null,
+                      "build": null
+                    }
+                  ]
+                }
+              }
+            },
+            "file_info": {
+              "file_name": "wow_message_parser/wowm/world/pet/smsg_pet_mode.wowm",
+              "start_position": 19,
+              "end_position": 35
+            }
+          }
+        ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/pet/smsg_pet_mode.wowm",
           "start_position": 8,
-          "end_position": 16
+          "end_position": 17
         },
         "only_has_io_error": false,
         "has_manual_size_field": false,
@@ -639767,7 +640111,115 @@
             }
           }
         },
-        "tests": [],
+        "tests": [
+          {
+            "subject": "SMSG_BATTLEFIELD_LIST",
+            "members": [
+              {
+                "variable_name": "battlemaster",
+                "value": {
+                  "test_value_tag": "Guid",
+                  "content": {
+                    "value": "17379391086341957517",
+                    "original_string": "17379391086341957517"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "map",
+                "value": {
+                  "test_value_tag": "Enum",
+                  "content": {
+                    "value": "30",
+                    "original_string": "ALTERAC_VALLEY"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "bracket",
+                "value": {
+                  "test_value_tag": "Enum",
+                  "content": {
+                    "value": "0",
+                    "original_string": "TENS"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "number_of_battlegrounds",
+                "value": {
+                  "test_value_tag": "Integer",
+                  "content": {
+                    "value": "0",
+                    "original_string": "0"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "battlegrounds",
+                "value": {
+                  "test_value_tag": "Array",
+                  "content": {
+                    "values": [],
+                    "size": {
+                      "array_size_tag": "Variable",
+                      "size": "number_of_battlegrounds"
+                    }
+                  }
+                },
+                "tags": {}
+              }
+            ],
+            "raw_bytes": [
+              0,
+              19,
+              61,
+              2,
+              141,
+              167,
+              0,
+              242,
+              28,
+              0,
+              48,
+              241,
+              30,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "tags": {
+              "version": {
+                "version_type_tag": "world",
+                "version_type": {
+                  "world_version_tag": "specific",
+                  "versions": [
+                    {
+                      "major": 1,
+                      "minor": 12,
+                      "patch": null,
+                      "build": null
+                    }
+                  ]
+                }
+              }
+            },
+            "file_info": {
+              "file_name": "wow_message_parser/wowm/world/battleground/smsg_battlefield_list.wowm",
+              "start_position": 99,
+              "end_position": 115
+            }
+          }
+        ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/battleground/smsg_battlefield_list.wowm",
           "start_position": 18,
@@ -690685,7 +691137,232 @@
             }
           }
         },
-        "tests": [],
+        "tests": [
+          {
+            "subject": "CMSG_MOVE_FALL_RESET",
+            "members": [
+              {
+                "variable_name": "info",
+                "value": {
+                  "test_value_tag": "SubObject",
+                  "content": {
+                    "type_name": "MovementInfo",
+                    "members": [
+                      {
+                        "variable_name": "flags",
+                        "value": {
+                          "test_value_tag": "Flag",
+                          "content": [
+                            "FORWARD",
+                            "JUMPING",
+                            "FALLINGFAR"
+                          ]
+                        },
+                        "tags": {}
+                      },
+                      {
+                        "variable_name": "timestamp",
+                        "value": {
+                          "test_value_tag": "Integer",
+                          "content": {
+                            "value": "30420040",
+                            "original_string": "30420040"
+                          }
+                        },
+                        "tags": {}
+                      },
+                      {
+                        "variable_name": "position",
+                        "value": {
+                          "test_value_tag": "SubObject",
+                          "content": {
+                            "type_name": "Vector4d",
+                            "members": [
+                              {
+                                "variable_name": "x",
+                                "value": {
+                                  "test_value_tag": "FloatingPoint",
+                                  "content": {
+                                    "value": -8674.583,
+                                    "original_string": "-8674.583"
+                                  }
+                                },
+                                "tags": {}
+                              },
+                              {
+                                "variable_name": "y",
+                                "value": {
+                                  "test_value_tag": "FloatingPoint",
+                                  "content": {
+                                    "value": 542.1475,
+                                    "original_string": "542.1475"
+                                  }
+                                },
+                                "tags": {}
+                              },
+                              {
+                                "variable_name": "z",
+                                "value": {
+                                  "test_value_tag": "FloatingPoint",
+                                  "content": {
+                                    "value": 98.67829,
+                                    "original_string": "98.67829"
+                                  }
+                                },
+                                "tags": {}
+                              },
+                              {
+                                "variable_name": "orientation",
+                                "value": {
+                                  "test_value_tag": "FloatingPoint",
+                                  "content": {
+                                    "value": 0.59689796,
+                                    "original_string": "0.59689796"
+                                  }
+                                },
+                                "tags": {}
+                              }
+                            ]
+                          }
+                        },
+                        "tags": {}
+                      },
+                      {
+                        "variable_name": "fall_time",
+                        "value": {
+                          "test_value_tag": "FloatingPoint",
+                          "content": {
+                            "value": 0.0,
+                            "original_string": "0.0"
+                          }
+                        },
+                        "tags": {}
+                      },
+                      {
+                        "variable_name": "z_speed",
+                        "value": {
+                          "test_value_tag": "FloatingPoint",
+                          "content": {
+                            "value": 0.0,
+                            "original_string": "0.0"
+                          }
+                        },
+                        "tags": {}
+                      },
+                      {
+                        "variable_name": "cos_angle",
+                        "value": {
+                          "test_value_tag": "FloatingPoint",
+                          "content": {
+                            "value": 0.8270832,
+                            "original_string": "0.8270832"
+                          }
+                        },
+                        "tags": {}
+                      },
+                      {
+                        "variable_name": "sin_angle",
+                        "value": {
+                          "test_value_tag": "FloatingPoint",
+                          "content": {
+                            "value": 0.56207955,
+                            "original_string": "0.56207955"
+                          }
+                        },
+                        "tags": {}
+                      },
+                      {
+                        "variable_name": "xy_speed",
+                        "value": {
+                          "test_value_tag": "FloatingPoint",
+                          "content": {
+                            "value": 11.2,
+                            "original_string": "11.2"
+                          }
+                        },
+                        "tags": {}
+                      }
+                    ]
+                  }
+                },
+                "tags": {}
+              }
+            ],
+            "raw_bytes": [
+              0,
+              48,
+              202,
+              2,
+              0,
+              0,
+              1,
+              96,
+              0,
+              0,
+              72,
+              44,
+              208,
+              1,
+              85,
+              138,
+              7,
+              198,
+              113,
+              137,
+              7,
+              68,
+              73,
+              91,
+              197,
+              66,
+              78,
+              206,
+              24,
+              63,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              185,
+              187,
+              83,
+              63,
+              114,
+              228,
+              15,
+              63,
+              51,
+              51,
+              51,
+              65
+            ],
+            "tags": {
+              "version": {
+                "version_type_tag": "world",
+                "version_type": {
+                  "world_version_tag": "specific",
+                  "versions": [
+                    {
+                      "major": 1,
+                      "minor": 12,
+                      "patch": null,
+                      "build": null
+                    }
+                  ]
+                }
+              }
+            },
+            "file_info": {
+              "file_name": "wow_message_parser/wowm/world/movement/cmsg/cmsg_move_fall_reset.wowm",
+              "start_position": 19,
+              "end_position": 55
+            }
+          }
+        ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/movement/cmsg/cmsg_move_fall_reset.wowm",
           "start_position": 1,
@@ -720791,7 +721468,100 @@
             }
           }
         },
-        "tests": [],
+        "tests": [
+          {
+            "subject": "CMSG_BATTLEMASTER_JOIN",
+            "members": [
+              {
+                "variable_name": "guid",
+                "value": {
+                  "test_value_tag": "Guid",
+                  "content": {
+                    "value": "17379391086341957517",
+                    "original_string": "17379391086341957517"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "map",
+                "value": {
+                  "test_value_tag": "Enum",
+                  "content": {
+                    "value": "30",
+                    "original_string": "ALTERAC_VALLEY"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "instance_id",
+                "value": {
+                  "test_value_tag": "Integer",
+                  "content": {
+                    "value": "0",
+                    "original_string": "0"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "join_as_group",
+                "value": {
+                  "test_value_tag": "Bool",
+                  "content": false
+                },
+                "tags": {}
+              }
+            ],
+            "raw_bytes": [
+              0,
+              21,
+              238,
+              2,
+              0,
+              0,
+              141,
+              167,
+              0,
+              242,
+              28,
+              0,
+              48,
+              241,
+              30,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "tags": {
+              "version": {
+                "version_type_tag": "world",
+                "version_type": {
+                  "world_version_tag": "specific",
+                  "versions": [
+                    {
+                      "major": 1,
+                      "minor": 12,
+                      "patch": null,
+                      "build": null
+                    }
+                  ]
+                }
+              }
+            },
+            "file_info": {
+              "file_name": "wow_message_parser/wowm/world/battleground/cmsg_battlemaster_join.wowm",
+              "start_position": 12,
+              "end_position": 26
+            }
+          }
+        ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/battleground/cmsg_battlemaster_join.wowm",
           "start_position": 1,

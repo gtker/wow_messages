@@ -75,55 +75,6 @@ impl crate::Message for SMSG_BATTLEFIELD_LIST {
         "SMSG_BATTLEFIELD_LIST"
     }
 
-    #[cfg(feature = "print-testcase")]
-    fn to_test_case_string(&self) -> Option<String> {
-        use std::fmt::Write;
-        use crate::traits::Message;
-
-        let mut s = String::new();
-
-        writeln!(s, "test SMSG_BATTLEFIELD_LIST {{").unwrap();
-        // Members
-        writeln!(s, "    battlemaster = {};", self.battlemaster.guid()).unwrap();
-        writeln!(s, "    map = {};", self.map.as_test_case_value()).unwrap();
-        writeln!(s, "    bracket = {};", self.bracket.as_test_case_value()).unwrap();
-        writeln!(s, "    number_of_battlegrounds = {};", self.battlegrounds.len()).unwrap();
-        writeln!(s, "    battlegrounds = [").unwrap();
-        for v in self.battlegrounds.as_slice() {
-            write!(s, "{v:#04X}, ").unwrap();
-        }
-        writeln!(s, "    ];").unwrap();
-
-        writeln!(s, "}} [").unwrap();
-
-        let [a, b] = (u16::try_from(self.size() + 2).unwrap()).to_be_bytes();
-        writeln!(s, "    {a:#04X}, {b:#04X}, /* size */").unwrap();
-        let [a, b] = 573_u16.to_le_bytes();
-        writeln!(s, "    {a:#04X}, {b:#04X}, /* opcode */").unwrap();
-        let mut bytes: Vec<u8> = Vec::new();
-        self.write_into_vec(&mut bytes).unwrap();
-        let mut bytes = bytes.into_iter();
-
-        crate::util::write_bytes(&mut s, &mut bytes, 8, "battlemaster", "    ");
-        crate::util::write_bytes(&mut s, &mut bytes, 4, "map", "    ");
-        crate::util::write_bytes(&mut s, &mut bytes, 1, "bracket", "    ");
-        crate::util::write_bytes(&mut s, &mut bytes, 4, "number_of_battlegrounds", "    ");
-        if !self.battlegrounds.is_empty() {
-            writeln!(s, "    /* battlegrounds: u32[number_of_battlegrounds] start */").unwrap();
-            for (i, v) in self.battlegrounds.iter().enumerate() {
-                crate::util::write_bytes(&mut s, &mut bytes, 4, &format!("battlegrounds {i}"), "    ");
-            }
-            writeln!(s, "    /* battlegrounds: u32[number_of_battlegrounds] end */").unwrap();
-        }
-
-
-        writeln!(s, "] {{").unwrap();
-        writeln!(s, "    versions = \"{}\";", std::env::var("WOWM_TEST_CASE_WORLD_VERSION").unwrap_or("1.12".to_string())).unwrap();
-        writeln!(s, "}}\n").unwrap();
-
-        Some(s)
-    }
-
     fn size_without_header(&self) -> u32 {
         self.size() as u32
     }
@@ -166,5 +117,90 @@ impl SMSG_BATTLEFIELD_LIST {
         + 4 // number_of_battlegrounds: u32
         + self.battlegrounds.len() * core::mem::size_of::<u32>() // battlegrounds: u32[number_of_battlegrounds]
     }
+}
+
+#[cfg(test)]
+mod test {
+    #![allow(clippy::missing_const_for_fn)]
+    use super::*;
+    use super::super::*;
+    use crate::vanilla::opcodes::ServerOpcodeMessage;
+    use crate::Guid;
+    use crate::vanilla::*;
+
+    const HEADER_SIZE: usize = 2 + 2;
+    const RAW0: [u8; 21] = [ 0x00, 0x13, 0x3D, 0x02, 0x8D, 0xA7, 0x00, 0xF2, 0x1C,
+         0x00, 0x30, 0xF1, 0x1E, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, ];
+
+    pub(crate) fn expected0() -> SMSG_BATTLEFIELD_LIST {
+        SMSG_BATTLEFIELD_LIST {
+            battlemaster: Guid::new(0xF130001CF200A78D),
+            map: Map::AlteracValley,
+            bracket: BattlegroundBracket::Tens,
+            battlegrounds: vec![ ],
+        }
+
+    }
+
+    // Generated from `wow_message_parser/wowm/world/battleground/smsg_battlefield_list.wowm` line 99.
+    #[cfg(feature = "sync")]
+    #[cfg_attr(feature = "sync", test)]
+    fn smsg_battlefield_list0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::read_unencrypted(&mut std::io::Cursor::new(&RAW0)).unwrap();
+        let t = match t {
+            ServerOpcodeMessage::SMSG_BATTLEFIELD_LIST(t) => t,
+            opcode => panic!("incorrect opcode. Expected SMSG_BATTLEFIELD_LIST, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(t.size() + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.write_unencrypted_server(&mut std::io::Cursor::new(&mut dest)).unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+    // Generated from `wow_message_parser/wowm/world/battleground/smsg_battlefield_list.wowm` line 99.
+    #[cfg(feature = "tokio")]
+    #[cfg_attr(feature = "tokio", tokio::test)]
+    async fn tokio_smsg_battlefield_list0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::tokio_read_unencrypted(&mut std::io::Cursor::new(&RAW0)).await.unwrap();
+        let t = match t {
+            ServerOpcodeMessage::SMSG_BATTLEFIELD_LIST(t) => t,
+            opcode => panic!("incorrect opcode. Expected SMSG_BATTLEFIELD_LIST, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(t.size() + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.tokio_write_unencrypted_server(&mut std::io::Cursor::new(&mut dest)).await.unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+    // Generated from `wow_message_parser/wowm/world/battleground/smsg_battlefield_list.wowm` line 99.
+    #[cfg(feature = "async-std")]
+    #[cfg_attr(feature = "async-std", async_std::test)]
+    async fn astd_smsg_battlefield_list0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::astd_read_unencrypted(&mut async_std::io::Cursor::new(&RAW0)).await.unwrap();
+        let t = match t {
+            ServerOpcodeMessage::SMSG_BATTLEFIELD_LIST(t) => t,
+            opcode => panic!("incorrect opcode. Expected SMSG_BATTLEFIELD_LIST, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(t.size() + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.astd_write_unencrypted_server(&mut async_std::io::Cursor::new(&mut dest)).await.unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
 }
 

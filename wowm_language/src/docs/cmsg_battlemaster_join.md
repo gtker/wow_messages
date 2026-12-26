@@ -33,6 +33,18 @@ CMSG have a header of 6 bytes.
 | 0x12 | 4 / Little | u32 | instance_id | vmangos: 0 if First Available selected |
 | 0x16 | 1 / - | Bool | join_as_group |  |
 
+### Examples
+
+#### Example 1
+
+```c
+0, 21, // size
+238, 2, 0, 0, // opcode (750)
+141, 167, 0, 242, 28, 0, 48, 241, // guid: Guid
+30, 0, 0, 0, // map: Map ALTERAC_VALLEY (30)
+0, 0, 0, 0, // instance_id: u32
+0, // join_as_group: Bool
+```
 ## Client Version 2.4.3
 
 ### Wowm Representation
