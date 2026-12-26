@@ -1,6 +1,18 @@
-#tag_all versions "1 2 3";
-
 smsg SMSG_TAXINODE_STATUS = 0x01AB {
     Guid guid;
     Bool taxi_mask_node_known;
+} {
+    versions = "1 2 3";
+}
+
+test SMSG_TAXINODE_STATUS {
+    guid = 17379390967928403754;
+    taxi_mask_node_known = TRUE;
+} [
+    0x00, 0x0B, /* size */
+    0xAB, 0x01, /* opcode */
+    0x2A, 0x37, 0x01, 0x60, 0x01, 0x00, 0x30, 0xF1, /* guid */
+    0x01, /* taxi_mask_node_known */
+] {
+    versions = "1.12";
 }

@@ -31,6 +31,17 @@ SMSG have a header of 4 bytes.
 | 0x08 | 1 / - | u8 | unknown1 | vmangos sets to 2 and cmangos sets to 0. |
 | 0x09 | 1 / - | [SpellCastResult](spellcastresult.md) | result |  |
 
+### Examples
+
+#### Example 1
+
+```c
+0, 8, // size
+56, 1, // opcode (312)
+134, 30, 0, 0, // id: Spell
+2, // unknown1: u8
+89, // result: SpellCastResult OUT_OF_RANGE (0x59)
+```
 ## Client Version 2.4.3
 
 ### Wowm Representation

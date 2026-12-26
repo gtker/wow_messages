@@ -68,3 +68,17 @@ smsg SMSG_PET_CAST_FAILED = 0x0138 {
 } {
     versions = "3.3.5";
 }
+
+test SMSG_PET_CAST_FAILED {
+    id = 7814;
+    unknown1 = 2;
+    result = OUT_OF_RANGE;
+} [
+    0x00, 0x08, /* size */
+    0x38, 0x01, /* opcode */
+    0x86, 0x1E, 0x00, 0x00, /* id */
+    0x02, /* unknown1 */
+    0x59, /* result */
+] {
+    versions = "1.12";
+}

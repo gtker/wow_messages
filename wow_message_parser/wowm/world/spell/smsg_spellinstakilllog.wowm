@@ -12,3 +12,15 @@ smsg SMSG_SPELLINSTAKILLLOG = 0x032F {
 } {
     versions = "2.4.3 3";
 }
+
+test SMSG_SPELLINSTAKILLLOG {
+    target = 17383894562354757659;
+    spell = 18788;
+} [
+    0x00, 0x0E, /* size */
+    0x2F, 0x03, /* opcode */
+    0x1B, 0x00, 0x00, 0x2A, 0x00, 0x00, 0x40, 0xF1, /* target */
+    0x64, 0x49, 0x00, 0x00, /* spell */
+] {
+    versions = "1.12";
+}

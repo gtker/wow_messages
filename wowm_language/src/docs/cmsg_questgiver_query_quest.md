@@ -29,6 +29,16 @@ CMSG have a header of 6 bytes.
 | 0x06 | 8 / Little | [Guid](../types/packed-guid.md) | guid |  |
 | 0x0E | 4 / Little | u32 | quest_id |  |
 
+### Examples
+
+#### Example 1
+
+```c
+0, 16, // size
+134, 1, 0, 0, // opcode (390)
+72, 55, 1, 152, 5, 0, 48, 241, // guid: Guid
+76, 1, 0, 0, // quest_id: u32
+```
 ## Client Version 3.3.5
 
 ### Wowm Representation

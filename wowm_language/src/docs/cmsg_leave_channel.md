@@ -27,6 +27,15 @@ CMSG have a header of 6 bytes.
 | ------ | ----------------- | ---- | ---- | ------- |
 | 0x06 | - / - | CString | channel_name |  |
 
+### Examples
+
+#### Example 1
+
+```c
+0, 28, // size
+152, 0, 0, 0, // opcode (152)
+71, 101, 110, 101, 114, 97, 108, 32, 45, 32, 69, 108, 119, 121, 110, 110, 32, 70, 111, 114, 101, 115, 116, 0, // channel_name: CString
+```
 ## Client Version 2.4.3, Client Version 3
 
 ### Wowm Representation

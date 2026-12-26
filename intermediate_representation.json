@@ -329133,7 +329133,74 @@
             }
           }
         },
-        "tests": [],
+        "tests": [
+          {
+            "subject": "CMSG_LEAVE_CHANNEL",
+            "members": [
+              {
+                "variable_name": "channel_name",
+                "value": {
+                  "test_value_tag": "String",
+                  "content": "General - Elwynn Forest"
+                },
+                "tags": {}
+              }
+            ],
+            "raw_bytes": [
+              0,
+              28,
+              152,
+              0,
+              0,
+              0,
+              71,
+              101,
+              110,
+              101,
+              114,
+              97,
+              108,
+              32,
+              45,
+              32,
+              69,
+              108,
+              119,
+              121,
+              110,
+              110,
+              32,
+              70,
+              111,
+              114,
+              101,
+              115,
+              116,
+              0
+            ],
+            "tags": {
+              "version": {
+                "version_type_tag": "world",
+                "version_type": {
+                  "world_version_tag": "specific",
+                  "versions": [
+                    {
+                      "major": 1,
+                      "minor": 12,
+                      "patch": null,
+                      "build": null
+                    }
+                  ]
+                }
+              }
+            },
+            "file_info": {
+              "file_name": "wow_message_parser/wowm/world/chat/cmsg_leave_channel.wowm",
+              "start_position": 14,
+              "end_position": 22
+            }
+          }
+        ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/chat/cmsg_leave_channel.wowm",
           "start_position": 1,
@@ -539245,7 +539312,79 @@
             }
           }
         },
-        "tests": [],
+        "tests": [
+          {
+            "subject": "SMSG_PET_CAST_FAILED",
+            "members": [
+              {
+                "variable_name": "id",
+                "value": {
+                  "test_value_tag": "Integer",
+                  "content": {
+                    "value": "7814",
+                    "original_string": "7814"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "unknown1",
+                "value": {
+                  "test_value_tag": "Integer",
+                  "content": {
+                    "value": "2",
+                    "original_string": "2"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "result",
+                "value": {
+                  "test_value_tag": "Enum",
+                  "content": {
+                    "value": "89",
+                    "original_string": "OUT_OF_RANGE"
+                  }
+                },
+                "tags": {}
+              }
+            ],
+            "raw_bytes": [
+              0,
+              8,
+              56,
+              1,
+              134,
+              30,
+              0,
+              0,
+              2,
+              89
+            ],
+            "tags": {
+              "version": {
+                "version_type_tag": "world",
+                "version_type": {
+                  "world_version_tag": "specific",
+                  "versions": [
+                    {
+                      "major": 1,
+                      "minor": 12,
+                      "patch": null,
+                      "build": null
+                    }
+                  ]
+                }
+              }
+            },
+            "file_info": {
+              "file_name": "wow_message_parser/wowm/world/pet/smsg_pet_cast_failed.wowm",
+              "start_position": 72,
+              "end_position": 84
+            }
+          }
+        ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/pet/smsg_pet_cast_failed.wowm",
           "start_position": 1,
@@ -551754,11 +551893,95 @@
             }
           }
         },
-        "tests": [],
+        "tests": [
+          {
+            "subject": "CMSG_PET_SET_ACTION",
+            "members": [
+              {
+                "variable_name": "guid",
+                "value": {
+                  "test_value_tag": "Guid",
+                  "content": {
+                    "value": "17383894562438643740",
+                    "original_string": "17383894562438643740"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "position1",
+                "value": {
+                  "test_value_tag": "Integer",
+                  "content": {
+                    "value": "3",
+                    "original_string": "3"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "data1",
+                "value": {
+                  "test_value_tag": "Integer",
+                  "content": {
+                    "value": "3238010502",
+                    "original_string": "3238010502"
+                  }
+                },
+                "tags": {}
+              }
+            ],
+            "raw_bytes": [
+              0,
+              20,
+              116,
+              1,
+              0,
+              0,
+              28,
+              0,
+              0,
+              47,
+              0,
+              0,
+              64,
+              241,
+              3,
+              0,
+              0,
+              0,
+              134,
+              30,
+              0,
+              193
+            ],
+            "tags": {
+              "version": {
+                "version_type_tag": "world",
+                "version_type": {
+                  "world_version_tag": "specific",
+                  "versions": [
+                    {
+                      "major": 1,
+                      "minor": 12,
+                      "patch": null,
+                      "build": null
+                    }
+                  ]
+                }
+              }
+            },
+            "file_info": {
+              "file_name": "wow_message_parser/wowm/world/pet/cmsg_pet_set_action.wowm",
+              "start_position": 13,
+              "end_position": 25
+            }
+          }
+        ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/pet/cmsg_pet_set_action.wowm",
-          "start_position": 3,
-          "end_position": 12
+          "start_position": 1,
+          "end_position": 11
         },
         "only_has_io_error": true,
         "has_manual_size_field": false,
@@ -561339,7 +561562,76 @@
             }
           }
         },
-        "tests": [],
+        "tests": [
+          {
+            "subject": "CMSG_QUESTGIVER_QUERY_QUEST",
+            "members": [
+              {
+                "variable_name": "guid",
+                "value": {
+                  "test_value_tag": "Guid",
+                  "content": {
+                    "value": "17379390986047797064",
+                    "original_string": "17379390986047797064"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "quest_id",
+                "value": {
+                  "test_value_tag": "Integer",
+                  "content": {
+                    "value": "332",
+                    "original_string": "332"
+                  }
+                },
+                "tags": {}
+              }
+            ],
+            "raw_bytes": [
+              0,
+              16,
+              134,
+              1,
+              0,
+              0,
+              72,
+              55,
+              1,
+              152,
+              5,
+              0,
+              48,
+              241,
+              76,
+              1,
+              0,
+              0
+            ],
+            "tags": {
+              "version": {
+                "version_type_tag": "world",
+                "version_type": {
+                  "world_version_tag": "specific",
+                  "versions": [
+                    {
+                      "major": 1,
+                      "minor": 12,
+                      "patch": null,
+                      "build": null
+                    }
+                  ]
+                }
+              }
+            },
+            "file_info": {
+              "file_name": "wow_message_parser/wowm/world/queries/cmsg_questgiver_query_quest.wowm",
+              "start_position": 16,
+              "end_position": 26
+            }
+          }
+        ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/queries/cmsg_questgiver_query_quest.wowm",
           "start_position": 1,
@@ -575932,11 +576224,65 @@
             }
           }
         },
-        "tests": [],
+        "tests": [
+          {
+            "subject": "CMSG_TAXINODE_STATUS_QUERY",
+            "members": [
+              {
+                "variable_name": "guid",
+                "value": {
+                  "test_value_tag": "Guid",
+                  "content": {
+                    "value": "17379390967928403754",
+                    "original_string": "17379390967928403754"
+                  }
+                },
+                "tags": {}
+              }
+            ],
+            "raw_bytes": [
+              0,
+              12,
+              170,
+              1,
+              0,
+              0,
+              42,
+              55,
+              1,
+              96,
+              1,
+              0,
+              48,
+              241
+            ],
+            "tags": {
+              "version": {
+                "version_type_tag": "world",
+                "version_type": {
+                  "world_version_tag": "specific",
+                  "versions": [
+                    {
+                      "major": 1,
+                      "minor": 12,
+                      "patch": null,
+                      "build": null
+                    }
+                  ]
+                }
+              }
+            },
+            "file_info": {
+              "file_name": "wow_message_parser/wowm/world/queries/cmsg_taxinode_status_query.wowm",
+              "start_position": 7,
+              "end_position": 15
+            }
+          }
+        ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/queries/cmsg_taxinode_status_query.wowm",
-          "start_position": 3,
-          "end_position": 6
+          "start_position": 1,
+          "end_position": 5
         },
         "only_has_io_error": true,
         "has_manual_size_field": false,
@@ -576020,11 +576366,72 @@
             }
           }
         },
-        "tests": [],
+        "tests": [
+          {
+            "subject": "SMSG_TAXINODE_STATUS",
+            "members": [
+              {
+                "variable_name": "guid",
+                "value": {
+                  "test_value_tag": "Guid",
+                  "content": {
+                    "value": "17379390967928403754",
+                    "original_string": "17379390967928403754"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "taxi_mask_node_known",
+                "value": {
+                  "test_value_tag": "Bool",
+                  "content": true
+                },
+                "tags": {}
+              }
+            ],
+            "raw_bytes": [
+              0,
+              11,
+              171,
+              1,
+              42,
+              55,
+              1,
+              96,
+              1,
+              0,
+              48,
+              241,
+              1
+            ],
+            "tags": {
+              "version": {
+                "version_type_tag": "world",
+                "version_type": {
+                  "world_version_tag": "specific",
+                  "versions": [
+                    {
+                      "major": 1,
+                      "minor": 12,
+                      "patch": null,
+                      "build": null
+                    }
+                  ]
+                }
+              }
+            },
+            "file_info": {
+              "file_name": "wow_message_parser/wowm/world/movement/smsg/smsg_taxinode_status.wowm",
+              "start_position": 8,
+              "end_position": 18
+            }
+          }
+        ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/movement/smsg/smsg_taxinode_status.wowm",
-          "start_position": 3,
-          "end_position": 7
+          "start_position": 1,
+          "end_position": 6
         },
         "only_has_io_error": true,
         "has_manual_size_field": false,
@@ -736251,7 +736658,74 @@
             }
           }
         },
-        "tests": [],
+        "tests": [
+          {
+            "subject": "SMSG_SPELLINSTAKILLLOG",
+            "members": [
+              {
+                "variable_name": "target",
+                "value": {
+                  "test_value_tag": "Guid",
+                  "content": {
+                    "value": "17383894562354757659",
+                    "original_string": "17383894562354757659"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "spell",
+                "value": {
+                  "test_value_tag": "Integer",
+                  "content": {
+                    "value": "18788",
+                    "original_string": "18788"
+                  }
+                },
+                "tags": {}
+              }
+            ],
+            "raw_bytes": [
+              0,
+              14,
+              47,
+              3,
+              27,
+              0,
+              0,
+              42,
+              0,
+              0,
+              64,
+              241,
+              100,
+              73,
+              0,
+              0
+            ],
+            "tags": {
+              "version": {
+                "version_type_tag": "world",
+                "version_type": {
+                  "world_version_tag": "specific",
+                  "versions": [
+                    {
+                      "major": 1,
+                      "minor": 12,
+                      "patch": null,
+                      "build": null
+                    }
+                  ]
+                }
+              }
+            },
+            "file_info": {
+              "file_name": "wow_message_parser/wowm/world/spell/smsg_spellinstakilllog.wowm",
+              "start_position": 16,
+              "end_position": 26
+            }
+          }
+        ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/spell/smsg_spellinstakilllog.wowm",
           "start_position": 1,
