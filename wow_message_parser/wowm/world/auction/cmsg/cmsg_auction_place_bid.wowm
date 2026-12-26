@@ -1,7 +1,21 @@
-#tag_all versions "1 2 3";
-
 cmsg CMSG_AUCTION_PLACE_BID = 0x025A {
     Guid auctioneer;
     u32 auction_id;
     Gold price;
+} {
+    versions = "1 2 3";
+}
+
+test CMSG_AUCTION_PLACE_BID {
+    auctioneer = 17379391224737249115;
+    auction_id = 2;
+    price = 10100;
+} [
+    0x00, 0x14, /* size */
+    0x5A, 0x02, 0x00, 0x00, /* opcode */
+    0x5B, 0x37, 0x01, 0x2B, 0x3D, 0x00, 0x30, 0xF1, /* auctioneer */
+    0x02, 0x00, 0x00, 0x00, /* auction_id */
+    0x74, 0x27, 0x00, 0x00, /* price */
+] {
+    versions = "1.12";
 }

@@ -37,8 +37,7 @@
     },
     {
       "name": "auction_quality",
-      "type": "ItemQuality",
-      "as": "uint32"
+      "type": "uint32"
     },
     {
       "name": "usable",

@@ -3855,7 +3855,6 @@ impl ClientOpcodeMessage {
             Self::CMSG_TOGGLE_PVP(c) => crate::Message::to_test_case_string(c),
             Self::CMSG_AUCTION_SELL_ITEM(c) => crate::Message::to_test_case_string(c.as_ref()),
             Self::CMSG_AUCTION_LIST_ITEMS(c) => crate::Message::to_test_case_string(c.as_ref()),
-            Self::CMSG_AUCTION_PLACE_BID(c) => crate::Message::to_test_case_string(c.as_ref()),
             Self::CMSG_SET_AMMO(c) => crate::Message::to_test_case_string(c),
             Self::CMSG_PET_CANCEL_AURA(c) => crate::Message::to_test_case_string(c.as_ref()),
             Self::CMSG_CANCEL_AUTO_REPEAT_SPELL => crate::Message::to_test_case_string(&CMSG_CANCEL_AUTO_REPEAT_SPELL{}),

@@ -6,6 +6,86 @@ smsg SMSG_AUCTION_LIST_RESULT = 0x025C {
     versions = "1";
 }
 
+test SMSG_AUCTION_LIST_RESULT {
+    count = 2;
+    auctions = [
+        {
+            id = 3;
+            item = 4604;
+            item_enchantment = 0;
+            item_random_property_id = 0;
+            item_suffix_factor = 0;
+            item_count = 4;
+            item_charges = 4294967295;
+            item_owner = 3;
+            start_bid = 100;
+            minimum_bid = 0;
+            buyout_amount = 0;
+            time_left = 28797000;
+            highest_bidder = 0;
+            highest_bid = 0;
+        },
+        {
+            id = 2;
+            item = 40;
+            item_enchantment = 0;
+            item_random_property_id = 0;
+            item_suffix_factor = 0;
+            item_count = 1;
+            item_charges = 0;
+            item_owner = 1;
+            start_bid = 10100;
+            minimum_bid = 0;
+            buyout_amount = 10200;
+            time_left = 26505000;
+            highest_bidder = 0;
+            highest_bid = 0;
+        },
+    ];
+    total_amount_of_auctions = 2;
+} [
+    0x00, 0x8A, /* size */
+    0x5C, 0x02, /* opcode */
+    0x02, 0x00, 0x00, 0x00, /* count */
+    /* auctions: AuctionListItem[count] start */
+    /* auctions: AuctionListItem[count] 0 start */
+    0x03, 0x00, 0x00, 0x00, /* id */
+    0xFC, 0x11, 0x00, 0x00, /* item */
+    0x00, 0x00, 0x00, 0x00, /* item_enchantment */
+    0x00, 0x00, 0x00, 0x00, /* item_random_property_id */
+    0x00, 0x00, 0x00, 0x00, /* item_suffix_factor */
+    0x04, 0x00, 0x00, 0x00, /* item_count */
+    0xFF, 0xFF, 0xFF, 0xFF, /* item_charges */
+    0x03, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, /* item_owner */
+    0x64, 0x00, 0x00, 0x00, /* start_bid */
+    0x00, 0x00, 0x00, 0x00, /* minimum_bid */
+    0x00, 0x00, 0x00, 0x00, /* buyout_amount */
+    0x48, 0x68, 0xB7, 0x01, /* time_left */
+    0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, /* highest_bidder */
+    0x00, 0x00, 0x00, 0x00, /* highest_bid */
+    /* auctions: AuctionListItem[count] 0 end */
+    /* auctions: AuctionListItem[count] 1 start */
+    0x02, 0x00, 0x00, 0x00, /* id */
+    0x28, 0x00, 0x00, 0x00, /* item */
+    0x00, 0x00, 0x00, 0x00, /* item_enchantment */
+    0x00, 0x00, 0x00, 0x00, /* item_random_property_id */
+    0x00, 0x00, 0x00, 0x00, /* item_suffix_factor */
+    0x01, 0x00, 0x00, 0x00, /* item_count */
+    0x00, 0x00, 0x00, 0x00, /* item_charges */
+    0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, /* item_owner */
+    0x74, 0x27, 0x00, 0x00, /* start_bid */
+    0x00, 0x00, 0x00, 0x00, /* minimum_bid */
+    0xD8, 0x27, 0x00, 0x00, /* buyout_amount */
+    0x28, 0x6F, 0x94, 0x01, /* time_left */
+    0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, /* highest_bidder */
+    0x00, 0x00, 0x00, 0x00, /* highest_bid */
+    /* auctions: AuctionListItem[count] 1 end */
+    /* auctions: AuctionListItem[count] end */
+    0x02, 0x00, 0x00, 0x00, /* total_amount_of_auctions */
+] {
+    versions = "1.12";
+}
+
 smsg SMSG_AUCTION_LIST_RESULT = 0x025C {
     u32 count;
     AuctionListItem[count] auctions;

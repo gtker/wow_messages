@@ -1,7 +1,6 @@
 use std::io::{Read, Write};
 
 use crate::Guid;
-use crate::vanilla::ItemQuality;
 
 /// Auto generated from the original `wowm` in file [`wow_message_parser/wowm/world/auction/cmsg/cmsg_auction_list_items.wowm:1`](https://github.com/gtker/wow_messages/tree/main/wow_message_parser/wowm/world/auction/cmsg/cmsg_auction_list_items.wowm#L1):
 /// ```text
@@ -14,7 +13,7 @@ use crate::vanilla::ItemQuality;
 ///     u32 auction_slot_id;
 ///     u32 auction_main_category;
 ///     u32 auction_sub_category;
-///     (u32)ItemQuality auction_quality;
+///     u32 auction_quality;
 ///     u8 usable;
 /// }
 /// ```
@@ -28,7 +27,7 @@ pub struct CMSG_AUCTION_LIST_ITEMS {
     pub auction_slot_id: u32,
     pub auction_main_category: u32,
     pub auction_sub_category: u32,
-    pub auction_quality: ItemQuality,
+    pub auction_quality: u32,
     pub usable: u8,
 }
 
@@ -66,8 +65,8 @@ impl CMSG_AUCTION_LIST_ITEMS {
         // auction_sub_category: u32
         let auction_sub_category = crate::util::read_u32_le(&mut r)?;
 
-        // auction_quality: ItemQuality
-        let auction_quality = (crate::util::read_u32_le(&mut r)? as u8).try_into()?;
+        // auction_quality: u32
+        let auction_quality = crate::util::read_u32_le(&mut r)?;
 
         // usable: u8
         let usable = crate::util::read_u8_le(&mut r)?;
@@ -94,55 +93,6 @@ impl crate::Message for CMSG_AUCTION_LIST_ITEMS {
     #[cfg(feature = "print-testcase")]
     fn message_name(&self) -> &'static str {
         "CMSG_AUCTION_LIST_ITEMS"
-    }
-
-    #[cfg(feature = "print-testcase")]
-    fn to_test_case_string(&self) -> Option<String> {
-        use std::fmt::Write;
-        use crate::traits::Message;
-
-        let mut s = String::new();
-
-        writeln!(s, "test CMSG_AUCTION_LIST_ITEMS {{").unwrap();
-        // Members
-        writeln!(s, "    auctioneer = {};", self.auctioneer.guid()).unwrap();
-        writeln!(s, "    list_start_item = {};", self.list_start_item).unwrap();
-        writeln!(s, "    searched_name = \"{}\";", self.searched_name).unwrap();
-        writeln!(s, "    minimum_level = {};", self.minimum_level).unwrap();
-        writeln!(s, "    maximum_level = {};", self.maximum_level).unwrap();
-        writeln!(s, "    auction_slot_id = {};", self.auction_slot_id).unwrap();
-        writeln!(s, "    auction_main_category = {};", self.auction_main_category).unwrap();
-        writeln!(s, "    auction_sub_category = {};", self.auction_sub_category).unwrap();
-        writeln!(s, "    auction_quality = {};", self.auction_quality.as_test_case_value()).unwrap();
-        writeln!(s, "    usable = {};", self.usable).unwrap();
-
-        writeln!(s, "}} [").unwrap();
-
-        let [a, b] = (u16::try_from(self.size() + 4).unwrap()).to_be_bytes();
-        writeln!(s, "    {a:#04X}, {b:#04X}, /* size */").unwrap();
-        let [a, b, c, d] = 600_u32.to_le_bytes();
-        writeln!(s, "    {a:#04X}, {b:#04X}, {c:#04X}, {d:#04X}, /* opcode */").unwrap();
-        let mut bytes: Vec<u8> = Vec::new();
-        self.write_into_vec(&mut bytes).unwrap();
-        let mut bytes = bytes.into_iter();
-
-        crate::util::write_bytes(&mut s, &mut bytes, 8, "auctioneer", "    ");
-        crate::util::write_bytes(&mut s, &mut bytes, 4, "list_start_item", "    ");
-        crate::util::write_bytes(&mut s, &mut bytes, self.searched_name.len() + 1, "searched_name", "    ");
-        crate::util::write_bytes(&mut s, &mut bytes, 1, "minimum_level", "    ");
-        crate::util::write_bytes(&mut s, &mut bytes, 1, "maximum_level", "    ");
-        crate::util::write_bytes(&mut s, &mut bytes, 4, "auction_slot_id", "    ");
-        crate::util::write_bytes(&mut s, &mut bytes, 4, "auction_main_category", "    ");
-        crate::util::write_bytes(&mut s, &mut bytes, 4, "auction_sub_category", "    ");
-        crate::util::write_bytes(&mut s, &mut bytes, 4, "auction_quality", "    ");
-        crate::util::write_bytes(&mut s, &mut bytes, 1, "usable", "    ");
-
-
-        writeln!(s, "] {{").unwrap();
-        writeln!(s, "    versions = \"{}\";", std::env::var("WOWM_TEST_CASE_WORLD_VERSION").unwrap_or("1.12".to_string())).unwrap();
-        writeln!(s, "}}\n").unwrap();
-
-        Some(s)
     }
 
     fn size_without_header(&self) -> u32 {
@@ -178,8 +128,8 @@ impl crate::Message for CMSG_AUCTION_LIST_ITEMS {
         // auction_sub_category: u32
         w.write_all(&self.auction_sub_category.to_le_bytes())?;
 
-        // auction_quality: ItemQuality
-        w.write_all(&u32::from(self.auction_quality.as_int()).to_le_bytes())?;
+        // auction_quality: u32
+        w.write_all(&self.auction_quality.to_le_bytes())?;
 
         // usable: u8
         w.write_all(&self.usable.to_le_bytes())?;
@@ -206,8 +156,101 @@ impl CMSG_AUCTION_LIST_ITEMS {
         + 4 // auction_slot_id: u32
         + 4 // auction_main_category: u32
         + 4 // auction_sub_category: u32
-        + 4 // auction_quality: ItemQuality
+        + 4 // auction_quality: u32
         + 1 // usable: u8
     }
+}
+
+#[cfg(test)]
+mod test {
+    #![allow(clippy::missing_const_for_fn)]
+    use super::*;
+    use super::super::*;
+    use crate::vanilla::opcodes::ClientOpcodeMessage;
+    use crate::Guid;
+    use crate::vanilla::*;
+
+    const HEADER_SIZE: usize = 2 + 4;
+    const RAW0: [u8; 38] = [ 0x00, 0x24, 0x58, 0x02, 0x00, 0x00, 0x5B, 0x37, 0x01,
+         0x2B, 0x3D, 0x00, 0x30, 0xF1, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+         0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF,
+         0xFF, 0xFF, 0xFF, 0xFF, 0x00, ];
+
+    pub(crate) fn expected0() -> CMSG_AUCTION_LIST_ITEMS {
+        CMSG_AUCTION_LIST_ITEMS {
+            auctioneer: Guid::new(0xF130003D2B01375B),
+            list_start_item: 0x0,
+            searched_name: String::from(""),
+            minimum_level: 0x0,
+            maximum_level: 0x0,
+            auction_slot_id: 0xFFFFFFFF,
+            auction_main_category: 0xFFFFFFFF,
+            auction_sub_category: 0xFFFFFFFF,
+            auction_quality: 0xFFFFFFFF,
+            usable: 0x0,
+        }
+
+    }
+
+    // Generated from `wow_message_parser/wowm/world/auction/cmsg/cmsg_auction_list_items.wowm` line 16.
+    #[cfg(feature = "sync")]
+    #[cfg_attr(feature = "sync", test)]
+    fn cmsg_auction_list_items0() {
+        let expected = expected0();
+        let t = ClientOpcodeMessage::read_unencrypted(&mut std::io::Cursor::new(&RAW0)).unwrap();
+        let t = match t {
+            ClientOpcodeMessage::CMSG_AUCTION_LIST_ITEMS(t) => t,
+            opcode => panic!("incorrect opcode. Expected CMSG_AUCTION_LIST_ITEMS, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(t.size() + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.write_unencrypted_client(&mut std::io::Cursor::new(&mut dest)).unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+    // Generated from `wow_message_parser/wowm/world/auction/cmsg/cmsg_auction_list_items.wowm` line 16.
+    #[cfg(feature = "tokio")]
+    #[cfg_attr(feature = "tokio", tokio::test)]
+    async fn tokio_cmsg_auction_list_items0() {
+        let expected = expected0();
+        let t = ClientOpcodeMessage::tokio_read_unencrypted(&mut std::io::Cursor::new(&RAW0)).await.unwrap();
+        let t = match t {
+            ClientOpcodeMessage::CMSG_AUCTION_LIST_ITEMS(t) => t,
+            opcode => panic!("incorrect opcode. Expected CMSG_AUCTION_LIST_ITEMS, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(t.size() + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.tokio_write_unencrypted_client(&mut std::io::Cursor::new(&mut dest)).await.unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+    // Generated from `wow_message_parser/wowm/world/auction/cmsg/cmsg_auction_list_items.wowm` line 16.
+    #[cfg(feature = "async-std")]
+    #[cfg_attr(feature = "async-std", async_std::test)]
+    async fn astd_cmsg_auction_list_items0() {
+        let expected = expected0();
+        let t = ClientOpcodeMessage::astd_read_unencrypted(&mut async_std::io::Cursor::new(&RAW0)).await.unwrap();
+        let t = match t {
+            ClientOpcodeMessage::CMSG_AUCTION_LIST_ITEMS(t) => t,
+            opcode => panic!("incorrect opcode. Expected CMSG_AUCTION_LIST_ITEMS, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(t.size() + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.astd_write_unencrypted_client(&mut async_std::io::Cursor::new(&mut dest)).await.unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
 }
 

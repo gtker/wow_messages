@@ -141362,10 +141362,6 @@
         },
         "objects_used_in": [
           {
-            "object_name": "CMSG_AUCTION_LIST_ITEMS",
-            "definer_usage": "RegularUse"
-          },
-          {
             "object_name": "CMSG_LOOT_METHOD",
             "definer_usage": "RegularUse"
           },
@@ -141471,10 +141467,6 @@
           }
         },
         "objects_used_in": [
-          {
-            "object_name": "CMSG_AUCTION_LIST_ITEMS",
-            "definer_usage": "RegularUse"
-          },
           {
             "object_name": "CMSG_LOOT_METHOD",
             "definer_usage": "RegularUse"
@@ -207563,8 +207555,8 @@
         "tests": [],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/auction/cmsg/cmsg_auction_list_items.wowm",
-          "start_position": 16,
-          "end_position": 21
+          "start_position": 44,
+          "end_position": 49
         },
         "only_has_io_error": true,
         "has_manual_size_field": false,
@@ -653112,32 +653104,8 @@
             "struct_member_content": {
               "name": "auction_quality",
               "data_type": {
-                "data_type_tag": "Enum",
-                "type_name": "ItemQuality",
-                "integer_type": "U32",
-                "tags": {
-                  "version": {
-                    "version_type_tag": "world",
-                    "version_type": {
-                      "world_version_tag": "specific",
-                      "versions": [
-                        {
-                          "major": 1,
-                          "minor": 12,
-                          "patch": null,
-                          "build": null
-                        },
-                        {
-                          "major": 2,
-                          "minor": null,
-                          "patch": null,
-                          "build": null
-                        }
-                      ]
-                    }
-                  }
-                },
-                "upcast": true
+                "data_type_tag": "Integer",
+                "integer_type": "U32"
               },
               "constant_value": null,
               "used_as_size_in": null,
@@ -653178,7 +653146,181 @@
             }
           }
         },
-        "tests": [],
+        "tests": [
+          {
+            "subject": "CMSG_AUCTION_LIST_ITEMS",
+            "members": [
+              {
+                "variable_name": "auctioneer",
+                "value": {
+                  "test_value_tag": "Guid",
+                  "content": {
+                    "value": "17379391224737249115",
+                    "original_string": "17379391224737249115"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "list_start_item",
+                "value": {
+                  "test_value_tag": "Integer",
+                  "content": {
+                    "value": "0",
+                    "original_string": "0"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "searched_name",
+                "value": {
+                  "test_value_tag": "String",
+                  "content": ""
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "minimum_level",
+                "value": {
+                  "test_value_tag": "Integer",
+                  "content": {
+                    "value": "0",
+                    "original_string": "0"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "maximum_level",
+                "value": {
+                  "test_value_tag": "Integer",
+                  "content": {
+                    "value": "0",
+                    "original_string": "0"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "auction_slot_id",
+                "value": {
+                  "test_value_tag": "Integer",
+                  "content": {
+                    "value": "4294967295",
+                    "original_string": "4294967295"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "auction_main_category",
+                "value": {
+                  "test_value_tag": "Integer",
+                  "content": {
+                    "value": "4294967295",
+                    "original_string": "4294967295"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "auction_sub_category",
+                "value": {
+                  "test_value_tag": "Integer",
+                  "content": {
+                    "value": "4294967295",
+                    "original_string": "4294967295"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "auction_quality",
+                "value": {
+                  "test_value_tag": "Integer",
+                  "content": {
+                    "value": "4294967295",
+                    "original_string": "4294967295"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "usable",
+                "value": {
+                  "test_value_tag": "Integer",
+                  "content": {
+                    "value": "0",
+                    "original_string": "0"
+                  }
+                },
+                "tags": {}
+              }
+            ],
+            "raw_bytes": [
+              0,
+              36,
+              88,
+              2,
+              0,
+              0,
+              91,
+              55,
+              1,
+              43,
+              61,
+              0,
+              48,
+              241,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              255,
+              255,
+              255,
+              255,
+              255,
+              255,
+              255,
+              255,
+              255,
+              255,
+              255,
+              255,
+              255,
+              255,
+              255,
+              255,
+              0
+            ],
+            "tags": {
+              "version": {
+                "version_type_tag": "world",
+                "version_type": {
+                  "world_version_tag": "specific",
+                  "versions": [
+                    {
+                      "major": 1,
+                      "minor": 12,
+                      "patch": null,
+                      "build": null
+                    }
+                  ]
+                }
+              }
+            },
+            "file_info": {
+              "file_name": "wow_message_parser/wowm/world/auction/cmsg/cmsg_auction_list_items.wowm",
+              "start_position": 16,
+              "end_position": 42
+            }
+          }
+        ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/auction/cmsg/cmsg_auction_list_items.wowm",
           "start_position": 1,
@@ -653231,8 +653373,7 @@
           {
             "name": "auction_quality",
             "is_elseif_flag": false,
-            "enum_part_of_separate_statements": false,
-            "definer_type": "Enum"
+            "enum_part_of_separate_statements": false
           },
           {
             "name": "usable",
@@ -653377,32 +653518,8 @@
             "struct_member_content": {
               "name": "auction_quality",
               "data_type": {
-                "data_type_tag": "Enum",
-                "type_name": "ItemQuality",
-                "integer_type": "U32",
-                "tags": {
-                  "version": {
-                    "version_type_tag": "world",
-                    "version_type": {
-                      "world_version_tag": "specific",
-                      "versions": [
-                        {
-                          "major": 1,
-                          "minor": 12,
-                          "patch": null,
-                          "build": null
-                        },
-                        {
-                          "major": 2,
-                          "minor": null,
-                          "patch": null,
-                          "build": null
-                        }
-                      ]
-                    }
-                  }
-                },
-                "upcast": true
+                "data_type_tag": "Integer",
+                "integer_type": "U32"
               },
               "constant_value": null,
               "used_as_size_in": null,
@@ -653536,8 +653653,8 @@
                     "tests": [],
                     "file_info": {
                       "file_name": "wow_message_parser/wowm/world/auction/cmsg/cmsg_auction_list_items.wowm",
-                      "start_position": 16,
-                      "end_position": 21
+                      "start_position": 44,
+                      "end_position": 49
                     },
                     "only_has_io_error": true,
                     "has_manual_size_field": false,
@@ -653590,8 +653707,8 @@
         "tests": [],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/auction/cmsg/cmsg_auction_list_items.wowm",
-          "start_position": 23,
-          "end_position": 41
+          "start_position": 51,
+          "end_position": 69
         },
         "only_has_io_error": false,
         "has_manual_size_field": false,
@@ -653640,8 +653757,7 @@
           {
             "name": "auction_quality",
             "is_elseif_flag": false,
-            "enum_part_of_separate_statements": false,
-            "definer_type": "Enum"
+            "enum_part_of_separate_statements": false
           },
           {
             "name": "usable",
@@ -653801,26 +653917,8 @@
             "struct_member_content": {
               "name": "auction_quality",
               "data_type": {
-                "data_type_tag": "Enum",
-                "type_name": "ItemQuality",
-                "integer_type": "U32",
-                "tags": {
-                  "version": {
-                    "version_type_tag": "world",
-                    "version_type": {
-                      "world_version_tag": "specific",
-                      "versions": [
-                        {
-                          "major": 3,
-                          "minor": 3,
-                          "patch": 5,
-                          "build": null
-                        }
-                      ]
-                    }
-                  }
-                },
-                "upcast": true
+                "data_type_tag": "Integer",
+                "integer_type": "U32"
               },
               "constant_value": null,
               "used_as_size_in": null,
@@ -653954,8 +654052,8 @@
                     "tests": [],
                     "file_info": {
                       "file_name": "wow_message_parser/wowm/world/auction/cmsg/cmsg_auction_list_items.wowm",
-                      "start_position": 16,
-                      "end_position": 21
+                      "start_position": 44,
+                      "end_position": 49
                     },
                     "only_has_io_error": true,
                     "has_manual_size_field": false,
@@ -654008,8 +654106,8 @@
         "tests": [],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/auction/cmsg/cmsg_auction_list_items.wowm",
-          "start_position": 23,
-          "end_position": 41
+          "start_position": 51,
+          "end_position": 69
         },
         "only_has_io_error": false,
         "has_manual_size_field": false,
@@ -654058,8 +654156,7 @@
           {
             "name": "auction_quality",
             "is_elseif_flag": false,
-            "enum_part_of_separate_statements": false,
-            "definer_type": "Enum"
+            "enum_part_of_separate_statements": false
           },
           {
             "name": "usable",
@@ -654330,11 +654427,95 @@
             }
           }
         },
-        "tests": [],
+        "tests": [
+          {
+            "subject": "CMSG_AUCTION_PLACE_BID",
+            "members": [
+              {
+                "variable_name": "auctioneer",
+                "value": {
+                  "test_value_tag": "Guid",
+                  "content": {
+                    "value": "17379391224737249115",
+                    "original_string": "17379391224737249115"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "auction_id",
+                "value": {
+                  "test_value_tag": "Integer",
+                  "content": {
+                    "value": "2",
+                    "original_string": "2"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "price",
+                "value": {
+                  "test_value_tag": "Gold",
+                  "content": {
+                    "value": "10100",
+                    "original_string": "10100"
+                  }
+                },
+                "tags": {}
+              }
+            ],
+            "raw_bytes": [
+              0,
+              20,
+              90,
+              2,
+              0,
+              0,
+              91,
+              55,
+              1,
+              43,
+              61,
+              0,
+              48,
+              241,
+              2,
+              0,
+              0,
+              0,
+              116,
+              39,
+              0,
+              0
+            ],
+            "tags": {
+              "version": {
+                "version_type_tag": "world",
+                "version_type": {
+                  "world_version_tag": "specific",
+                  "versions": [
+                    {
+                      "major": 1,
+                      "minor": 12,
+                      "patch": null,
+                      "build": null
+                    }
+                  ]
+                }
+              }
+            },
+            "file_info": {
+              "file_name": "wow_message_parser/wowm/world/auction/cmsg/cmsg_auction_place_bid.wowm",
+              "start_position": 9,
+              "end_position": 21
+            }
+          }
+        ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/auction/cmsg/cmsg_auction_place_bid.wowm",
-          "start_position": 3,
-          "end_position": 8
+          "start_position": 1,
+          "end_position": 7
         },
         "only_has_io_error": true,
         "has_manual_size_field": false,
@@ -656736,7 +656917,526 @@
             }
           }
         },
-        "tests": [],
+        "tests": [
+          {
+            "subject": "SMSG_AUCTION_LIST_RESULT",
+            "members": [
+              {
+                "variable_name": "count",
+                "value": {
+                  "test_value_tag": "Integer",
+                  "content": {
+                    "value": "2",
+                    "original_string": "2"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "auctions",
+                "value": {
+                  "test_value_tag": "ArrayOfSubObject",
+                  "content": {
+                    "type_name": "AuctionListItem",
+                    "members": [
+                      [
+                        {
+                          "variable_name": "id",
+                          "value": {
+                            "test_value_tag": "Integer",
+                            "content": {
+                              "value": "3",
+                              "original_string": "3"
+                            }
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "item",
+                          "value": {
+                            "test_value_tag": "Integer",
+                            "content": {
+                              "value": "4604",
+                              "original_string": "4604"
+                            }
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "item_enchantment",
+                          "value": {
+                            "test_value_tag": "Integer",
+                            "content": {
+                              "value": "0",
+                              "original_string": "0"
+                            }
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "item_random_property_id",
+                          "value": {
+                            "test_value_tag": "Integer",
+                            "content": {
+                              "value": "0",
+                              "original_string": "0"
+                            }
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "item_suffix_factor",
+                          "value": {
+                            "test_value_tag": "Integer",
+                            "content": {
+                              "value": "0",
+                              "original_string": "0"
+                            }
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "item_count",
+                          "value": {
+                            "test_value_tag": "Integer",
+                            "content": {
+                              "value": "4",
+                              "original_string": "4"
+                            }
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "item_charges",
+                          "value": {
+                            "test_value_tag": "Integer",
+                            "content": {
+                              "value": "4294967295",
+                              "original_string": "4294967295"
+                            }
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "item_owner",
+                          "value": {
+                            "test_value_tag": "Guid",
+                            "content": {
+                              "value": "3",
+                              "original_string": "3"
+                            }
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "start_bid",
+                          "value": {
+                            "test_value_tag": "Integer",
+                            "content": {
+                              "value": "100",
+                              "original_string": "100"
+                            }
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "minimum_bid",
+                          "value": {
+                            "test_value_tag": "Integer",
+                            "content": {
+                              "value": "0",
+                              "original_string": "0"
+                            }
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "buyout_amount",
+                          "value": {
+                            "test_value_tag": "Integer",
+                            "content": {
+                              "value": "0",
+                              "original_string": "0"
+                            }
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "time_left",
+                          "value": {
+                            "test_value_tag": "Milliseconds",
+                            "content": {
+                              "value": "28797000",
+                              "original_string": "28797000"
+                            }
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "highest_bidder",
+                          "value": {
+                            "test_value_tag": "Guid",
+                            "content": {
+                              "value": "0",
+                              "original_string": "0"
+                            }
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "highest_bid",
+                          "value": {
+                            "test_value_tag": "Integer",
+                            "content": {
+                              "value": "0",
+                              "original_string": "0"
+                            }
+                          },
+                          "tags": {}
+                        }
+                      ],
+                      [
+                        {
+                          "variable_name": "id",
+                          "value": {
+                            "test_value_tag": "Integer",
+                            "content": {
+                              "value": "2",
+                              "original_string": "2"
+                            }
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "item",
+                          "value": {
+                            "test_value_tag": "Integer",
+                            "content": {
+                              "value": "40",
+                              "original_string": "40"
+                            }
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "item_enchantment",
+                          "value": {
+                            "test_value_tag": "Integer",
+                            "content": {
+                              "value": "0",
+                              "original_string": "0"
+                            }
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "item_random_property_id",
+                          "value": {
+                            "test_value_tag": "Integer",
+                            "content": {
+                              "value": "0",
+                              "original_string": "0"
+                            }
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "item_suffix_factor",
+                          "value": {
+                            "test_value_tag": "Integer",
+                            "content": {
+                              "value": "0",
+                              "original_string": "0"
+                            }
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "item_count",
+                          "value": {
+                            "test_value_tag": "Integer",
+                            "content": {
+                              "value": "1",
+                              "original_string": "1"
+                            }
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "item_charges",
+                          "value": {
+                            "test_value_tag": "Integer",
+                            "content": {
+                              "value": "0",
+                              "original_string": "0"
+                            }
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "item_owner",
+                          "value": {
+                            "test_value_tag": "Guid",
+                            "content": {
+                              "value": "1",
+                              "original_string": "1"
+                            }
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "start_bid",
+                          "value": {
+                            "test_value_tag": "Integer",
+                            "content": {
+                              "value": "10100",
+                              "original_string": "10100"
+                            }
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "minimum_bid",
+                          "value": {
+                            "test_value_tag": "Integer",
+                            "content": {
+                              "value": "0",
+                              "original_string": "0"
+                            }
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "buyout_amount",
+                          "value": {
+                            "test_value_tag": "Integer",
+                            "content": {
+                              "value": "10200",
+                              "original_string": "10200"
+                            }
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "time_left",
+                          "value": {
+                            "test_value_tag": "Milliseconds",
+                            "content": {
+                              "value": "26505000",
+                              "original_string": "26505000"
+                            }
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "highest_bidder",
+                          "value": {
+                            "test_value_tag": "Guid",
+                            "content": {
+                              "value": "0",
+                              "original_string": "0"
+                            }
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "highest_bid",
+                          "value": {
+                            "test_value_tag": "Integer",
+                            "content": {
+                              "value": "0",
+                              "original_string": "0"
+                            }
+                          },
+                          "tags": {}
+                        }
+                      ]
+                    ],
+                    "size": {
+                      "array_size_tag": "Variable",
+                      "size": "count"
+                    }
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "total_amount_of_auctions",
+                "value": {
+                  "test_value_tag": "Integer",
+                  "content": {
+                    "value": "2",
+                    "original_string": "2"
+                  }
+                },
+                "tags": {}
+              }
+            ],
+            "raw_bytes": [
+              0,
+              138,
+              92,
+              2,
+              2,
+              0,
+              0,
+              0,
+              3,
+              0,
+              0,
+              0,
+              252,
+              17,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              4,
+              0,
+              0,
+              0,
+              255,
+              255,
+              255,
+              255,
+              3,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              100,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              72,
+              104,
+              183,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              2,
+              0,
+              0,
+              0,
+              40,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              116,
+              39,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              216,
+              39,
+              0,
+              0,
+              40,
+              111,
+              148,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              2,
+              0,
+              0,
+              0
+            ],
+            "tags": {
+              "version": {
+                "version_type_tag": "world",
+                "version_type": {
+                  "world_version_tag": "specific",
+                  "versions": [
+                    {
+                      "major": 1,
+                      "minor": 12,
+                      "patch": null,
+                      "build": null
+                    }
+                  ]
+                }
+              }
+            },
+            "file_info": {
+              "file_name": "wow_message_parser/wowm/world/auction/smsg/smsg_auction_list_result.wowm",
+              "start_position": 9,
+              "end_position": 87
+            }
+          }
+        ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/auction/smsg/smsg_auction_list_result.wowm",
           "start_position": 1,
@@ -657315,8 +658015,8 @@
         "tests": [],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/auction/smsg/smsg_auction_list_result.wowm",
-          "start_position": 9,
-          "end_position": 16
+          "start_position": 89,
+          "end_position": 96
         },
         "only_has_io_error": false,
         "has_manual_size_field": false,
@@ -657896,8 +658596,8 @@
         "tests": [],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/auction/smsg/smsg_auction_list_result.wowm",
-          "start_position": 9,
-          "end_position": 16
+          "start_position": 89,
+          "end_position": 96
         },
         "only_has_io_error": false,
         "has_manual_size_field": false,

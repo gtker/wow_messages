@@ -91,6 +91,7 @@ static int hf_woww_auction_id;
 static int hf_woww_auction_main_category;
 static int hf_woww_auction_out_bid;
 static int hf_woww_auction_outbid;
+static int hf_woww_auction_quality;
 static int hf_woww_auction_slot_id;
 static int hf_woww_auction_sub_category;
 static int hf_woww_auctioneer;

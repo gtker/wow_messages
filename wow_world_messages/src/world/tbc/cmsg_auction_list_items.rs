@@ -1,11 +1,9 @@
 use std::io::{Read, Write};
 
 use crate::Guid;
-use crate::tbc::{
-    AuctionSort, ItemQuality,
-};
+use crate::tbc::AuctionSort;
 
-/// Auto generated from the original `wowm` in file [`wow_message_parser/wowm/world/auction/cmsg/cmsg_auction_list_items.wowm:23`](https://github.com/gtker/wow_messages/tree/main/wow_message_parser/wowm/world/auction/cmsg/cmsg_auction_list_items.wowm#L23):
+/// Auto generated from the original `wowm` in file [`wow_message_parser/wowm/world/auction/cmsg/cmsg_auction_list_items.wowm:51`](https://github.com/gtker/wow_messages/tree/main/wow_message_parser/wowm/world/auction/cmsg/cmsg_auction_list_items.wowm#L51):
 /// ```text
 /// cmsg CMSG_AUCTION_LIST_ITEMS = 0x0258 {
 ///     Guid auctioneer;
@@ -16,7 +14,7 @@ use crate::tbc::{
 ///     u32 auction_slot_id;
 ///     u32 auction_main_category;
 ///     u32 auction_sub_category;
-///     (u32)ItemQuality auction_quality;
+///     u32 auction_quality;
 ///     u8 usable;
 ///     u8 is_full;
 ///     u8 amount_of_sorted_auctions;
@@ -33,7 +31,7 @@ pub struct CMSG_AUCTION_LIST_ITEMS {
     pub auction_slot_id: u32,
     pub auction_main_category: u32,
     pub auction_sub_category: u32,
-    pub auction_quality: ItemQuality,
+    pub auction_quality: u32,
     pub usable: u8,
     pub is_full: u8,
     pub sorted_auctions: Vec<AuctionSort>,
@@ -73,8 +71,8 @@ impl CMSG_AUCTION_LIST_ITEMS {
         // auction_sub_category: u32
         let auction_sub_category = crate::util::read_u32_le(&mut r)?;
 
-        // auction_quality: ItemQuality
-        let auction_quality = (crate::util::read_u32_le(&mut r)? as u8).try_into()?;
+        // auction_quality: u32
+        let auction_quality = crate::util::read_u32_le(&mut r)?;
 
         // usable: u8
         let usable = crate::util::read_u8_le(&mut r)?;
@@ -137,7 +135,7 @@ impl crate::Message for CMSG_AUCTION_LIST_ITEMS {
         writeln!(s, "    auction_slot_id = {};", self.auction_slot_id).unwrap();
         writeln!(s, "    auction_main_category = {};", self.auction_main_category).unwrap();
         writeln!(s, "    auction_sub_category = {};", self.auction_sub_category).unwrap();
-        writeln!(s, "    auction_quality = {};", self.auction_quality.as_test_case_value()).unwrap();
+        writeln!(s, "    auction_quality = {};", self.auction_quality).unwrap();
         writeln!(s, "    usable = {};", self.usable).unwrap();
         writeln!(s, "    is_full = {};", self.is_full).unwrap();
         writeln!(s, "    amount_of_sorted_auctions = {};", self.sorted_auctions.len()).unwrap();
@@ -226,8 +224,8 @@ impl crate::Message for CMSG_AUCTION_LIST_ITEMS {
         // auction_sub_category: u32
         w.write_all(&self.auction_sub_category.to_le_bytes())?;
 
-        // auction_quality: ItemQuality
-        w.write_all(&u32::from(self.auction_quality.as_int()).to_le_bytes())?;
+        // auction_quality: u32
+        w.write_all(&self.auction_quality.to_le_bytes())?;
 
         // usable: u8
         w.write_all(&self.usable.to_le_bytes())?;
@@ -265,7 +263,7 @@ impl CMSG_AUCTION_LIST_ITEMS {
         + 4 // auction_slot_id: u32
         + 4 // auction_main_category: u32
         + 4 // auction_sub_category: u32
-        + 4 // auction_quality: ItemQuality
+        + 4 // auction_quality: u32
         + 1 // usable: u8
         + 1 // is_full: u8
         + 1 // amount_of_sorted_auctions: u8

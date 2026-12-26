@@ -7,9 +7,37 @@ cmsg CMSG_AUCTION_LIST_ITEMS = 0x0258 {
     u32 auction_slot_id;
     u32 auction_main_category;
     u32 auction_sub_category;
-    (u32)ItemQuality auction_quality;
+    u32 auction_quality;
     u8 usable;
 } {
+    versions = "1.12";
+}
+
+test CMSG_AUCTION_LIST_ITEMS {
+    auctioneer = 17379391224737249115;
+    list_start_item = 0;
+    searched_name = "";
+    minimum_level = 0;
+    maximum_level = 0;
+    auction_slot_id = 4294967295;
+    auction_main_category = 4294967295;
+    auction_sub_category = 4294967295;
+    auction_quality = 4294967295;
+    usable = 0;
+} [
+    0x00, 0x24, /* size */
+    0x58, 0x02, 0x00, 0x00, /* opcode */
+    0x5B, 0x37, 0x01, 0x2B, 0x3D, 0x00, 0x30, 0xF1, /* auctioneer */
+    0x00, 0x00, 0x00, 0x00, /* list_start_item */
+    0x00, /* searched_name */
+    0x00, /* minimum_level */
+    0x00, /* maximum_level */
+    0xFF, 0xFF, 0xFF, 0xFF, /* auction_slot_id */
+    0xFF, 0xFF, 0xFF, 0xFF, /* auction_main_category */
+    0xFF, 0xFF, 0xFF, 0xFF, /* auction_sub_category */
+    0xFF, 0xFF, 0xFF, 0xFF, /* auction_quality */
+    0x00, /* usable */
+] {
     versions = "1.12";
 }
 
@@ -29,7 +57,7 @@ cmsg CMSG_AUCTION_LIST_ITEMS = 0x0258 {
     u32 auction_slot_id;
     u32 auction_main_category;
     u32 auction_sub_category;
-    (u32)ItemQuality auction_quality;
+    u32 auction_quality;
     u8 usable;
     u8 is_full;
     u8 amount_of_sorted_auctions {
