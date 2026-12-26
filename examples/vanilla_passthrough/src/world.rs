@@ -95,7 +95,6 @@ async fn passthrough(mut client: TcpStream, users: Users, tests: WowmTests) -> R
     let to_upstream = async {
         loop {
             let m = read_client_message(&mut client_r, &mut server_dec).await?;
-            println!("C -> S {m}");
             tests
                 .lock()
                 .unwrap()
@@ -109,7 +108,6 @@ async fn passthrough(mut client: TcpStream, users: Users, tests: WowmTests) -> R
     let to_client = async {
         loop {
             let m = read_server_message(&mut upstream_r, &mut client_dec).await?;
-            println!("S -> C {m}");
             tests
                 .lock()
                 .unwrap()
