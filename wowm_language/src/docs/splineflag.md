@@ -84,6 +84,7 @@ The basic type is `u32`, a 4 byte (32 bit) little endian integer.
 
 Used in:
 * [MonsterMove](monstermove.md)
+* [MonsterMove](monstermove.md)
 * [MovementBlock](movementblock.md)
 * [MovementBlock](movementblock.md)
 * [SMSG_MONSTER_MOVE](smsg_monster_move.md)

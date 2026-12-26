@@ -9,7 +9,6 @@ use crate::wrath::{
 /// Auto generated from the original `wowm` in file [`wow_message_parser/wowm/world/movement/smsg/smsg_multiple_moves.wowm:27`](https://github.com/gtker/wow_messages/tree/main/wow_message_parser/wowm/world/movement/smsg/smsg_multiple_moves.wowm#L27):
 /// ```text
 /// smsg SMSG_COMPRESSED_MOVES = 0x02FB {
-///     u32 size = self.size;
 ///     MiniMoveMessage[-] moves;
 /// }
 /// ```
@@ -21,7 +20,7 @@ pub struct SMSG_COMPRESSED_MOVES {
 impl crate::private::Sealed for SMSG_COMPRESSED_MOVES {}
 impl SMSG_COMPRESSED_MOVES {
     fn read_inner(mut r: &mut &[u8], body_size: u32) -> Result<Self, crate::errors::ParseErrorKind> {
-        if !(4..=65539).contains(&body_size) {
+        if body_size > 65535 {
             return Err(crate::errors::ParseErrorKind::InvalidSize);
         }
 
@@ -36,14 +35,10 @@ impl SMSG_COMPRESSED_MOVES {
         r.read_to_end(&mut buf)?;
         let mut r = &buf[..];
 
-        // size: u32
-        let _size = crate::util::read_u32_le(&mut r)?;
-        // size is dynamic size of the object
-
         // moves: MiniMoveMessage[-]
         let moves = {
             let mut current_size = {
-                4 // size: u32
+                0
             };
             let mut moves = Vec::with_capacity(body_size as usize - current_size);
             while !r.is_empty() {
@@ -123,9 +118,6 @@ impl crate::Message for SMSG_COMPRESSED_MOVES {
         w.write_all(&(self.size_uncompressed() as u32).to_le_bytes())?;
 
         let mut w = &mut flate2::write::ZlibEncoder::new(w, flate2::Compression::fast());
-
-        // size: u32
-        w.write_all(&((self.size() - 4) as u32).to_le_bytes())?;
 
         // moves: MiniMoveMessage[-]
         for i in self.moves.iter() {
@@ -301,8 +293,7 @@ impl SMSG_COMPRESSED_MOVES {
 
 impl SMSG_COMPRESSED_MOVES {
     pub(crate) fn size_uncompressed(&self) -> usize {
-        4 // size: u32
-        + self.moves.iter().fold(0, |acc, x| acc + x.size()) // moves: MiniMoveMessage[-]
+        self.moves.iter().fold(0, |acc, x| acc + x.size()) // moves: MiniMoveMessage[-]
     }
 }
 

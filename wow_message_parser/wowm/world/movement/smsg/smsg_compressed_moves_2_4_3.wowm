@@ -1,0 +1,172 @@
+#tag_all versions "2.4.3";
+
+enum CompressedMoveOpcode : u16 {
+    MSG_MOVE_START_FORWARD            = 0x00B5;
+    MSG_MOVE_START_BACKWARD           = 0x00B6;
+    MSG_MOVE_STOP                     = 0x00B7;
+    MSG_MOVE_START_STRAFE_LEFT        = 0x00B8;
+    MSG_MOVE_START_STRAFE_RIGHT       = 0x00B9;
+    MSG_MOVE_STOP_STRAFE              = 0x00BA;
+    MSG_MOVE_JUMP                     = 0x00BB;
+    MSG_MOVE_START_TURN_LEFT          = 0x00BC;
+    MSG_MOVE_START_TURN_RIGHT         = 0x00BD;
+    MSG_MOVE_STOP_TURN                = 0x00BE;
+    MSG_MOVE_START_PITCH_UP           = 0x00BF;
+    MSG_MOVE_START_PITCH_DOWN         = 0x00C0;
+    MSG_MOVE_STOP_PITCH               = 0x00C1;
+    MSG_MOVE_SET_RUN_MODE             = 0x00C2;
+    MSG_MOVE_SET_WALK_MODE            = 0x00C3;
+    MSG_MOVE_FALL_LAND                = 0x00C9;
+    MSG_MOVE_START_SWIM               = 0x00CA;
+    MSG_MOVE_STOP_SWIM                = 0x00CB;
+    MSG_MOVE_SET_RUN_SPEED            = 0x00CD;
+    MSG_MOVE_SET_RUN_BACK_SPEED       = 0x00CF;
+    MSG_MOVE_SET_WALK_SPEED           = 0x00D1;
+    MSG_MOVE_SET_SWIM_SPEED           = 0x00D3;
+    MSG_MOVE_SET_SWIM_BACK_SPEED      = 0x00D5;
+    MSG_MOVE_SET_TURN_RATE            = 0x00D8;
+    MSG_MOVE_SET_FACING               = 0x00DA;
+    MSG_MOVE_SET_PITCH                = 0x00DB;
+    SMSG_MONSTER_MOVE                 = 0x00DD;
+    MSG_MOVE_ROOT                     = 0x00EC;
+    MSG_MOVE_UNROOT                   = 0x00ED;
+    MSG_MOVE_HEARTBEAT                = 0x00EE;
+    MSG_MOVE_KNOCK_BACK               = 0x00F1;
+    MSG_MOVE_HOVER                    = 0x00F7;
+    SMSG_MONSTER_MOVE_TRANSPORT       = 0x02AE;
+    MSG_MOVE_FEATHER_FALL             = 0x02B0;
+    MSG_MOVE_WATER_WALK               = 0x02B1;
+    SMSG_SPLINE_SET_RUN_SPEED         = 0x02FE;
+    SMSG_SPLINE_SET_RUN_BACK_SPEED    = 0x02FF;
+    SMSG_SPLINE_SET_SWIM_SPEED        = 0x0300;
+    SMSG_SPLINE_SET_WALK_SPEED        = 0x0301;
+    SMSG_SPLINE_SET_SWIM_BACK_SPEED   = 0x0302;
+    SMSG_SPLINE_SET_TURN_RATE         = 0x0303;
+    SMSG_SPLINE_MOVE_UNROOT           = 0x0304;
+    SMSG_SPLINE_MOVE_FEATHER_FALL     = 0x0305;
+    SMSG_SPLINE_MOVE_NORMAL_FALL      = 0x0306;
+    SMSG_SPLINE_MOVE_SET_HOVER        = 0x0307;
+    SMSG_SPLINE_MOVE_UNSET_HOVER      = 0x0308;
+    SMSG_SPLINE_MOVE_WATER_WALK       = 0x0309;
+    SMSG_SPLINE_MOVE_LAND_WALK        = 0x030A;
+    SMSG_SPLINE_MOVE_START_SWIM       = 0x030B;
+    SMSG_SPLINE_MOVE_STOP_SWIM        = 0x030C;
+    SMSG_SPLINE_MOVE_SET_RUN_MODE     = 0x030D;
+    SMSG_SPLINE_MOVE_SET_WALK_MODE    = 0x030E;
+    MSG_MOVE_TIME_SKIPPED             = 0x0319;
+    SMSG_SPLINE_MOVE_ROOT             = 0x031A;
+    MSG_MOVE_START_ASCEND             = 0x0359;
+    MSG_MOVE_STOP_ASCEND              = 0x035A;
+    MSG_MOVE_SET_FLIGHT_SPEED         = 0x037E;
+    MSG_MOVE_SET_FLIGHT_BACK_SPEED    = 0x0380;
+    SMSG_SPLINE_SET_FLIGHT_SPEED      = 0x0385;
+    SMSG_SPLINE_SET_FLIGHT_BACK_SPEED = 0x0386;
+    MSG_MOVE_START_DESCEND            = 0x03A7;
+    SMSG_SPLINE_MOVE_SET_FLYING       = 0x0421;
+    SMSG_SPLINE_MOVE_UNSET_FLYING     = 0x0422;
+}
+
+struct MonsterMove {
+    Vector3d spline_point;
+    u32 spline_id;
+    MonsterMoveType move_type;
+    if (move_type == FACING_TARGET) {
+        Guid target;
+    } else if (move_type == FACING_ANGLE) {
+        f32 angle;
+    } else if (move_type == FACING_SPOT) {
+        Vector3d position;
+    }
+    if (move_type != STOP) {
+        SplineFlag spline_flags;
+        u32 duration;
+        MonsterMoveSplines splines;
+    }
+}
+
+/// Each move is the body of a normal server message with the given opcode.
+/// No 2.4.3 emulator sends [SMSG_COMPRESSED_MOVES], the layout is based on 1.12 and WowPacketParser `HandleCompressedMoves`.
+struct CompressedMove {
+    u8 size = self.size;
+    CompressedMoveOpcode opcode;
+    PackedGuid guid;
+    if (opcode == MSG_MOVE_START_FORWARD
+        || opcode == MSG_MOVE_START_BACKWARD
+        || opcode == MSG_MOVE_STOP
+        || opcode == MSG_MOVE_START_STRAFE_LEFT
+        || opcode == MSG_MOVE_START_STRAFE_RIGHT
+        || opcode == MSG_MOVE_STOP_STRAFE
+        || opcode == MSG_MOVE_JUMP
+        || opcode == MSG_MOVE_START_TURN_LEFT
+        || opcode == MSG_MOVE_START_TURN_RIGHT
+        || opcode == MSG_MOVE_STOP_TURN
+        || opcode == MSG_MOVE_START_PITCH_UP
+        || opcode == MSG_MOVE_START_PITCH_DOWN
+        || opcode == MSG_MOVE_STOP_PITCH
+        || opcode == MSG_MOVE_SET_RUN_MODE
+        || opcode == MSG_MOVE_SET_WALK_MODE
+        || opcode == MSG_MOVE_FALL_LAND
+        || opcode == MSG_MOVE_START_SWIM
+        || opcode == MSG_MOVE_STOP_SWIM
+        || opcode == MSG_MOVE_SET_FACING
+        || opcode == MSG_MOVE_SET_PITCH
+        || opcode == MSG_MOVE_ROOT
+        || opcode == MSG_MOVE_UNROOT
+        || opcode == MSG_MOVE_HEARTBEAT
+        || opcode == MSG_MOVE_HOVER
+        || opcode == MSG_MOVE_FEATHER_FALL
+        || opcode == MSG_MOVE_WATER_WALK
+        || opcode == MSG_MOVE_START_ASCEND
+        || opcode == MSG_MOVE_STOP_ASCEND
+        || opcode == MSG_MOVE_START_DESCEND
+        || opcode == MSG_MOVE_SET_RUN_SPEED
+        || opcode == MSG_MOVE_SET_RUN_BACK_SPEED
+        || opcode == MSG_MOVE_SET_WALK_SPEED
+        || opcode == MSG_MOVE_SET_SWIM_SPEED
+        || opcode == MSG_MOVE_SET_SWIM_BACK_SPEED
+        || opcode == MSG_MOVE_SET_TURN_RATE
+        || opcode == MSG_MOVE_SET_FLIGHT_SPEED
+        || opcode == MSG_MOVE_SET_FLIGHT_BACK_SPEED
+        || opcode == MSG_MOVE_KNOCK_BACK) {
+        MovementInfo info;
+    }
+    if (opcode == SMSG_SPLINE_SET_RUN_SPEED
+        || opcode == SMSG_SPLINE_SET_RUN_BACK_SPEED
+        || opcode == SMSG_SPLINE_SET_SWIM_SPEED
+        || opcode == SMSG_SPLINE_SET_WALK_SPEED
+        || opcode == SMSG_SPLINE_SET_SWIM_BACK_SPEED
+        || opcode == SMSG_SPLINE_SET_TURN_RATE
+        || opcode == SMSG_SPLINE_SET_FLIGHT_SPEED
+        || opcode == SMSG_SPLINE_SET_FLIGHT_BACK_SPEED
+        || opcode == MSG_MOVE_SET_RUN_SPEED
+        || opcode == MSG_MOVE_SET_RUN_BACK_SPEED
+        || opcode == MSG_MOVE_SET_WALK_SPEED
+        || opcode == MSG_MOVE_SET_SWIM_SPEED
+        || opcode == MSG_MOVE_SET_SWIM_BACK_SPEED
+        || opcode == MSG_MOVE_SET_TURN_RATE
+        || opcode == MSG_MOVE_SET_FLIGHT_SPEED
+        || opcode == MSG_MOVE_SET_FLIGHT_BACK_SPEED) {
+        /// Turn rate is in radians per second.
+        f32 speed;
+    } else if (opcode == MSG_MOVE_KNOCK_BACK) {
+        /// mangos-tbc: `movementInfo.jump.cosAngle`
+        f32 cos_angle;
+        /// mangos-tbc: `movementInfo.jump.sinAngle`
+        f32 sin_angle;
+        f32 x_y_speed;
+        f32 z_speed;
+    } else if (opcode == MSG_MOVE_TIME_SKIPPED) {
+        u32 time_skipped;
+    } else if (opcode == SMSG_MONSTER_MOVE) {
+        MonsterMove monster_move;
+    } else if (opcode == SMSG_MONSTER_MOVE_TRANSPORT) {
+        PackedGuid transport;
+        MonsterMove monster_move_transport;
+    }
+}
+
+smsg SMSG_COMPRESSED_MOVES = 0x02FB {
+    CompressedMove[-] moves;
+} {
+    compressed = "true";
+}

@@ -284,7 +284,7 @@ mod test {
 
     }
 
-    // Generated from `wow_message_parser/wowm/world/movement/smsg/smsg_multiple_moves.wowm` line 35.
+    // Generated from `wow_message_parser/wowm/world/movement/smsg/smsg_multiple_moves.wowm` line 34.
     #[cfg(feature = "sync")]
     #[cfg_attr(feature = "sync", test)]
     fn smsg_compressed_moves0() {
@@ -308,7 +308,7 @@ mod test {
         assert_eq!(t, s);
     }
 
-    // Generated from `wow_message_parser/wowm/world/movement/smsg/smsg_multiple_moves.wowm` line 35.
+    // Generated from `wow_message_parser/wowm/world/movement/smsg/smsg_multiple_moves.wowm` line 34.
     #[cfg(feature = "tokio")]
     #[cfg_attr(feature = "tokio", tokio::test)]
     async fn tokio_smsg_compressed_moves0() {
@@ -332,7 +332,7 @@ mod test {
         assert_eq!(t, s);
     }
 
-    // Generated from `wow_message_parser/wowm/world/movement/smsg/smsg_multiple_moves.wowm` line 35.
+    // Generated from `wow_message_parser/wowm/world/movement/smsg/smsg_multiple_moves.wowm` line 34.
     #[cfg(feature = "async-std")]
     #[cfg_attr(feature = "async-std", async_std::test)]
     async fn astd_smsg_compressed_moves0() {
@@ -408,7 +408,7 @@ mod test {
 
     }
 
-    // Generated from `wow_message_parser/wowm/world/movement/smsg/smsg_multiple_moves.wowm` line 74.
+    // Generated from `wow_message_parser/wowm/world/movement/smsg/smsg_multiple_moves.wowm` line 73.
     #[cfg(feature = "sync")]
     #[cfg_attr(feature = "sync", test)]
     fn smsg_compressed_moves1() {
@@ -432,7 +432,7 @@ mod test {
         assert_eq!(t, s);
     }
 
-    // Generated from `wow_message_parser/wowm/world/movement/smsg/smsg_multiple_moves.wowm` line 74.
+    // Generated from `wow_message_parser/wowm/world/movement/smsg/smsg_multiple_moves.wowm` line 73.
     #[cfg(feature = "tokio")]
     #[cfg_attr(feature = "tokio", tokio::test)]
     async fn tokio_smsg_compressed_moves1() {
@@ -456,7 +456,7 @@ mod test {
         assert_eq!(t, s);
     }
 
-    // Generated from `wow_message_parser/wowm/world/movement/smsg/smsg_multiple_moves.wowm` line 74.
+    // Generated from `wow_message_parser/wowm/world/movement/smsg/smsg_multiple_moves.wowm` line 73.
     #[cfg(feature = "async-std")]
     #[cfg_attr(feature = "async-std", async_std::test)]
     async fn astd_smsg_compressed_moves1() {

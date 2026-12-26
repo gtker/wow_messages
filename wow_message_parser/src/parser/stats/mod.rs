@@ -62,25 +62,11 @@ impl Data {
         }
     }
 
-    const fn direct(name: &'static str, opcode: usize, reason: Reason) -> Self {
-        Self {
-            name,
-            opcode,
-            definition: false,
-            tests: 0,
-            reason,
-        }
-    }
-
     const fn reason(&self) -> Option<&'static str> {
         Some(match self.reason {
             Reason::None => return None,
             Reason::NotImplementedInAnyEmulator => "Not implemented in any emulator yet",
         })
-    }
-
-    pub(crate) const fn nyi(name: &'static str, opcode: usize) -> Self {
-        Self::direct(name, opcode, Reason::NotImplementedInAnyEmulator)
     }
 
     pub(crate) fn needs_work(&self) -> bool {

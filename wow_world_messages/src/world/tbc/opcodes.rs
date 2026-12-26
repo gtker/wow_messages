@@ -6844,6 +6844,7 @@ pub enum ServerOpcodeMessage {
     SMSG_PARTY_MEMBER_STATS_FULL(Box<SMSG_PARTY_MEMBER_STATS_FULL>),
     SMSG_WEATHER(Box<SMSG_WEATHER>),
     SMSG_RAID_INSTANCE_MESSAGE(Box<SMSG_RAID_INSTANCE_MESSAGE>),
+    SMSG_COMPRESSED_MOVES(Box<SMSG_COMPRESSED_MOVES>),
     SMSG_CHAT_RESTRICTED(SMSG_CHAT_RESTRICTED),
     SMSG_SPLINE_SET_RUN_SPEED(Box<SMSG_SPLINE_SET_RUN_SPEED>),
     SMSG_SPLINE_SET_RUN_BACK_SPEED(Box<SMSG_SPLINE_SET_RUN_BACK_SPEED>),
@@ -7269,6 +7270,7 @@ impl ServerOpcodeMessage {
             0x02F2 => Ok(Self::SMSG_PARTY_MEMBER_STATS_FULL(Box::new(<SMSG_PARTY_MEMBER_STATS_FULL as crate::Message>::read_body::<crate::traits::private::Internal>(&mut r, body_size).map_err(|a| a.opcode_convert())?))),
             0x02F4 => Ok(Self::SMSG_WEATHER(Box::new(<SMSG_WEATHER as crate::Message>::read_body::<crate::traits::private::Internal>(&mut r, body_size).map_err(|a| a.opcode_convert())?))),
             0x02FA => Ok(Self::SMSG_RAID_INSTANCE_MESSAGE(Box::new(<SMSG_RAID_INSTANCE_MESSAGE as crate::Message>::read_body::<crate::traits::private::Internal>(&mut r, body_size).map_err(|a| a.opcode_convert())?))),
+            0x02FB => Ok(Self::SMSG_COMPRESSED_MOVES(Box::new(<SMSG_COMPRESSED_MOVES as crate::Message>::read_body::<crate::traits::private::Internal>(&mut r, body_size).map_err(|a| a.opcode_convert())?))),
             0x02FD => Ok(Self::SMSG_CHAT_RESTRICTED(<SMSG_CHAT_RESTRICTED as crate::Message>::read_body::<crate::traits::private::Internal>(&mut r, body_size).map_err(|a| a.opcode_convert())?)),
             0x02FE => Ok(Self::SMSG_SPLINE_SET_RUN_SPEED(Box::new(<SMSG_SPLINE_SET_RUN_SPEED as crate::Message>::read_body::<crate::traits::private::Internal>(&mut r, body_size).map_err(|a| a.opcode_convert())?))),
             0x02FF => Ok(Self::SMSG_SPLINE_SET_RUN_BACK_SPEED(Box::new(<SMSG_SPLINE_SET_RUN_BACK_SPEED as crate::Message>::read_body::<crate::traits::private::Internal>(&mut r, body_size).map_err(|a| a.opcode_convert())?))),
@@ -7762,6 +7764,7 @@ impl ServerOpcodeMessage {
             Self::SMSG_PARTY_MEMBER_STATS_FULL(c) => c.write_encrypted_server(w, e),
             Self::SMSG_WEATHER(c) => c.write_encrypted_server(w, e),
             Self::SMSG_RAID_INSTANCE_MESSAGE(c) => c.write_encrypted_server(w, e),
+            Self::SMSG_COMPRESSED_MOVES(c) => c.write_encrypted_server(w, e),
             Self::SMSG_CHAT_RESTRICTED(c) => c.write_encrypted_server(w, e),
             Self::SMSG_SPLINE_SET_RUN_SPEED(c) => c.write_encrypted_server(w, e),
             Self::SMSG_SPLINE_SET_RUN_BACK_SPEED(c) => c.write_encrypted_server(w, e),
@@ -8188,6 +8191,7 @@ impl ServerOpcodeMessage {
             Self::SMSG_PARTY_MEMBER_STATS_FULL(c) => c.write_unencrypted_server(w),
             Self::SMSG_WEATHER(c) => c.write_unencrypted_server(w),
             Self::SMSG_RAID_INSTANCE_MESSAGE(c) => c.write_unencrypted_server(w),
+            Self::SMSG_COMPRESSED_MOVES(c) => c.write_unencrypted_server(w),
             Self::SMSG_CHAT_RESTRICTED(c) => c.write_unencrypted_server(w),
             Self::SMSG_SPLINE_SET_RUN_SPEED(c) => c.write_unencrypted_server(w),
             Self::SMSG_SPLINE_SET_RUN_BACK_SPEED(c) => c.write_unencrypted_server(w),
@@ -8614,6 +8618,7 @@ impl ServerOpcodeMessage {
             Self::SMSG_PARTY_MEMBER_STATS_FULL(c) => c.tokio_write_encrypted_server(w, e).await,
             Self::SMSG_WEATHER(c) => c.tokio_write_encrypted_server(w, e).await,
             Self::SMSG_RAID_INSTANCE_MESSAGE(c) => c.tokio_write_encrypted_server(w, e).await,
+            Self::SMSG_COMPRESSED_MOVES(c) => c.tokio_write_encrypted_server(w, e).await,
             Self::SMSG_CHAT_RESTRICTED(c) => c.tokio_write_encrypted_server(w, e).await,
             Self::SMSG_SPLINE_SET_RUN_SPEED(c) => c.tokio_write_encrypted_server(w, e).await,
             Self::SMSG_SPLINE_SET_RUN_BACK_SPEED(c) => c.tokio_write_encrypted_server(w, e).await,
@@ -9040,6 +9045,7 @@ impl ServerOpcodeMessage {
             Self::SMSG_PARTY_MEMBER_STATS_FULL(c) => c.tokio_write_unencrypted_server(w).await,
             Self::SMSG_WEATHER(c) => c.tokio_write_unencrypted_server(w).await,
             Self::SMSG_RAID_INSTANCE_MESSAGE(c) => c.tokio_write_unencrypted_server(w).await,
+            Self::SMSG_COMPRESSED_MOVES(c) => c.tokio_write_unencrypted_server(w).await,
             Self::SMSG_CHAT_RESTRICTED(c) => c.tokio_write_unencrypted_server(w).await,
             Self::SMSG_SPLINE_SET_RUN_SPEED(c) => c.tokio_write_unencrypted_server(w).await,
             Self::SMSG_SPLINE_SET_RUN_BACK_SPEED(c) => c.tokio_write_unencrypted_server(w).await,
@@ -9466,6 +9472,7 @@ impl ServerOpcodeMessage {
             Self::SMSG_PARTY_MEMBER_STATS_FULL(c) => c.astd_write_encrypted_server(w, e).await,
             Self::SMSG_WEATHER(c) => c.astd_write_encrypted_server(w, e).await,
             Self::SMSG_RAID_INSTANCE_MESSAGE(c) => c.astd_write_encrypted_server(w, e).await,
+            Self::SMSG_COMPRESSED_MOVES(c) => c.astd_write_encrypted_server(w, e).await,
             Self::SMSG_CHAT_RESTRICTED(c) => c.astd_write_encrypted_server(w, e).await,
             Self::SMSG_SPLINE_SET_RUN_SPEED(c) => c.astd_write_encrypted_server(w, e).await,
             Self::SMSG_SPLINE_SET_RUN_BACK_SPEED(c) => c.astd_write_encrypted_server(w, e).await,
@@ -9892,6 +9899,7 @@ impl ServerOpcodeMessage {
             Self::SMSG_PARTY_MEMBER_STATS_FULL(c) => c.astd_write_unencrypted_server(w).await,
             Self::SMSG_WEATHER(c) => c.astd_write_unencrypted_server(w).await,
             Self::SMSG_RAID_INSTANCE_MESSAGE(c) => c.astd_write_unencrypted_server(w).await,
+            Self::SMSG_COMPRESSED_MOVES(c) => c.astd_write_unencrypted_server(w).await,
             Self::SMSG_CHAT_RESTRICTED(c) => c.astd_write_unencrypted_server(w).await,
             Self::SMSG_SPLINE_SET_RUN_SPEED(c) => c.astd_write_unencrypted_server(w).await,
             Self::SMSG_SPLINE_SET_RUN_BACK_SPEED(c) => c.astd_write_unencrypted_server(w).await,
@@ -10269,6 +10277,7 @@ impl ServerOpcodeMessage {
             Self::SMSG_PARTY_MEMBER_STATS_FULL(c) => crate::Message::to_test_case_string(c.as_ref()),
             Self::SMSG_WEATHER(c) => crate::Message::to_test_case_string(c.as_ref()),
             Self::SMSG_RAID_INSTANCE_MESSAGE(c) => crate::Message::to_test_case_string(c.as_ref()),
+            Self::SMSG_COMPRESSED_MOVES(c) => crate::Message::to_test_case_string(c.as_ref()),
             Self::SMSG_CHAT_RESTRICTED(c) => crate::Message::to_test_case_string(c),
             Self::SMSG_SPLINE_SET_SWIM_BACK_SPEED(c) => crate::Message::to_test_case_string(c.as_ref()),
             Self::SMSG_SPLINE_SET_TURN_RATE(c) => crate::Message::to_test_case_string(c.as_ref()),
@@ -10684,6 +10693,7 @@ impl ServerOpcodeMessage {
             Self::SMSG_PARTY_MEMBER_STATS_FULL(_) => "SMSG_PARTY_MEMBER_STATS_FULL",
             Self::SMSG_WEATHER(_) => "SMSG_WEATHER",
             Self::SMSG_RAID_INSTANCE_MESSAGE(_) => "SMSG_RAID_INSTANCE_MESSAGE",
+            Self::SMSG_COMPRESSED_MOVES(_) => "SMSG_COMPRESSED_MOVES",
             Self::SMSG_CHAT_RESTRICTED(_) => "SMSG_CHAT_RESTRICTED",
             Self::SMSG_SPLINE_SET_RUN_SPEED(_) => "SMSG_SPLINE_SET_RUN_SPEED",
             Self::SMSG_SPLINE_SET_RUN_BACK_SPEED(_) => "SMSG_SPLINE_SET_RUN_BACK_SPEED",
@@ -11112,6 +11122,7 @@ impl std::fmt::Display for ServerOpcodeMessage {
             ServerOpcodeMessage::SMSG_PARTY_MEMBER_STATS_FULL(_) => "SMSG_PARTY_MEMBER_STATS_FULL",
             ServerOpcodeMessage::SMSG_WEATHER(_) => "SMSG_WEATHER",
             ServerOpcodeMessage::SMSG_RAID_INSTANCE_MESSAGE(_) => "SMSG_RAID_INSTANCE_MESSAGE",
+            ServerOpcodeMessage::SMSG_COMPRESSED_MOVES(_) => "SMSG_COMPRESSED_MOVES",
             ServerOpcodeMessage::SMSG_CHAT_RESTRICTED(_) => "SMSG_CHAT_RESTRICTED",
             ServerOpcodeMessage::SMSG_SPLINE_SET_RUN_SPEED(_) => "SMSG_SPLINE_SET_RUN_SPEED",
             ServerOpcodeMessage::SMSG_SPLINE_SET_RUN_BACK_SPEED(_) => "SMSG_SPLINE_SET_RUN_BACK_SPEED",
@@ -13103,6 +13114,12 @@ impl From<SMSG_WEATHER> for ServerOpcodeMessage {
 impl From<SMSG_RAID_INSTANCE_MESSAGE> for ServerOpcodeMessage {
     fn from(c: SMSG_RAID_INSTANCE_MESSAGE) -> Self {
         Self::SMSG_RAID_INSTANCE_MESSAGE(Box::new(c))
+    }
+}
+
+impl From<SMSG_COMPRESSED_MOVES> for ServerOpcodeMessage {
+    fn from(c: SMSG_COMPRESSED_MOVES) -> Self {
+        Self::SMSG_COMPRESSED_MOVES(Box::new(c))
     }
 }
 

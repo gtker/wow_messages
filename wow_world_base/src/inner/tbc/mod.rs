@@ -50,6 +50,8 @@ pub use crate::shared::class_vanilla_tbc::*;
 pub use crate::shared::commentator_enable_option_tbc_wrath::*;
 pub use crate::shared::complain_result_window_tbc_wrath::*;
 pub use crate::shared::complaint_status_tbc_wrath::*;
+pub(crate) mod compressed_move_opcode;
+pub use compressed_move_opcode::*;
 pub use crate::shared::corpse_query_result_vanilla_tbc_wrath::*;
 pub(crate) mod creature_family;
 pub use creature_family::*;

@@ -237,6 +237,7 @@ Used in:
 * [CMSG_MOVE_SET_FLY](cmsg_move_set_fly.md)
 * [CMSG_MOVE_SPLINE_DONE](cmsg_move_spline_done.md)
 * [CMSG_MOVE_WATER_WALK_ACK](cmsg_move_water_walk_ack.md)
+* [CompressedMove](compressedmove.md)
 * [MSG_MOVE_FALL_LAND_Client](msg_move_fall_land_client.md)
 * [MSG_MOVE_FALL_LAND_Server](msg_move_fall_land_server.md)
 * [MSG_MOVE_FEATHER_FALL_Server](msg_move_feather_fall_server.md)
