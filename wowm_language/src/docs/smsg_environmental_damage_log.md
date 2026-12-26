@@ -35,3 +35,16 @@ SMSG have a header of 4 bytes.
 | 0x11 | 4 / Little | u32 | absorb |  |
 | 0x15 | 4 / Little | u32 | resist |  |
 
+### Examples
+
+#### Example 1
+
+```c
+0, 23, // size
+252, 1, // opcode (508)
+1, 0, 0, 0, 0, 0, 0, 0, // guid: Guid
+2, // damage_type: EnvironmentalDamageType FALL (2)
+2, 0, 0, 0, // damage: u32
+0, 0, 0, 0, // absorb: u32
+0, 0, 0, 0, // resist: u32
+```

@@ -1,3 +1,10 @@
-#tag_all versions "1 2 3";
+cmsg CMSG_ATTACKSTOP = 0x0142 {} {
+    versions = "1 2 3";
+}
 
-cmsg CMSG_ATTACKSTOP = 0x0142 {}
+test CMSG_ATTACKSTOP {} [
+    0x00, 0x04, /* size */
+    0x42, 0x01, 0x00, 0x00, /* opcode */
+] {
+    versions = "1.12";
+}

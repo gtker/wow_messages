@@ -5,3 +5,17 @@ smsg SMSG_SET_FLAT_SPELL_MODIFIER = 0x0266 {
 } {
     versions = "1 2 3";
 }
+
+test SMSG_SET_FLAT_SPELL_MODIFIER {
+    eff = 3;
+    op = 1;
+    value = 1000;
+} [
+    0x00, 0x08, /* size */
+    0x66, 0x02, /* opcode */
+    0x03, /* eff */
+    0x01, /* op */
+    0xE8, 0x03, 0x00, 0x00, /* value */
+] {
+    versions = "1.12";
+}

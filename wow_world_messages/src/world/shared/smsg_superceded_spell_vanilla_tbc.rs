@@ -42,39 +42,6 @@ impl crate::Message for SMSG_SUPERCEDED_SPELL {
         "SMSG_SUPERCEDED_SPELL"
     }
 
-    #[cfg(feature = "print-testcase")]
-    fn to_test_case_string(&self) -> Option<String> {
-        use std::fmt::Write;
-        use crate::traits::Message;
-
-        let mut s = String::new();
-
-        writeln!(s, "test SMSG_SUPERCEDED_SPELL {{").unwrap();
-        // Members
-        writeln!(s, "    new_spell_id = {};", self.new_spell_id).unwrap();
-        writeln!(s, "    old_spell_id = {};", self.old_spell_id).unwrap();
-
-        writeln!(s, "}} [").unwrap();
-
-        let [a, b] = 6_u16.to_be_bytes();
-        writeln!(s, "    {a:#04X}, {b:#04X}, /* size */").unwrap();
-        let [a, b] = 300_u16.to_le_bytes();
-        writeln!(s, "    {a:#04X}, {b:#04X}, /* opcode */").unwrap();
-        let mut bytes: Vec<u8> = Vec::new();
-        self.write_into_vec(&mut bytes).unwrap();
-        let mut bytes = bytes.into_iter();
-
-        crate::util::write_bytes(&mut s, &mut bytes, 2, "new_spell_id", "    ");
-        crate::util::write_bytes(&mut s, &mut bytes, 2, "old_spell_id", "    ");
-
-
-        writeln!(s, "] {{").unwrap();
-        writeln!(s, "    versions = \"{}\";", std::env::var("WOWM_TEST_CASE_WORLD_VERSION").unwrap_or("1 2".to_string())).unwrap();
-        writeln!(s, "}}\n").unwrap();
-
-        Some(s)
-    }
-
     fn size_without_header(&self) -> u32 {
         4
     }
@@ -100,4 +67,166 @@ impl crate::vanilla::ServerMessage for SMSG_SUPERCEDED_SPELL {}
 
 #[cfg(feature = "tbc")]
 impl crate::tbc::ServerMessage for SMSG_SUPERCEDED_SPELL {}
+
+#[cfg(all(feature = "vanilla", test))]
+mod test_vanilla {
+    #![allow(clippy::missing_const_for_fn)]
+    use super::*;
+    use super::super::*;
+    use crate::vanilla::opcodes::ServerOpcodeMessage;
+    use crate::vanilla::*;
+
+    const HEADER_SIZE: usize = 2 + 2;
+    const RAW0: [u8; 8] = [ 0x00, 0x06, 0x2C, 0x01, 0x4E, 0x00, 0x1C, 0x01, ];
+
+    pub(crate) fn expected0() -> SMSG_SUPERCEDED_SPELL {
+        SMSG_SUPERCEDED_SPELL {
+            new_spell_id: 0x4E,
+            old_spell_id: 0x11C,
+        }
+
+    }
+
+    // Generated from `wow_message_parser/wowm/world/spell/smsg_superceded_spell.wowm` line 15.
+    #[cfg(feature = "sync")]
+    #[cfg_attr(feature = "sync", test)]
+    fn smsg_superceded_spell0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::read_unencrypted(&mut std::io::Cursor::new(&RAW0)).unwrap();
+        let t = match t {
+            ServerOpcodeMessage::SMSG_SUPERCEDED_SPELL(t) => t,
+            opcode => panic!("incorrect opcode. Expected SMSG_SUPERCEDED_SPELL, got {opcode:#?}"),
+        };
+
+        assert_eq!(&t, &expected);
+        assert_eq!(4 + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.write_unencrypted_server(&mut std::io::Cursor::new(&mut dest)).unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+    // Generated from `wow_message_parser/wowm/world/spell/smsg_superceded_spell.wowm` line 15.
+    #[cfg(feature = "tokio")]
+    #[cfg_attr(feature = "tokio", tokio::test)]
+    async fn tokio_smsg_superceded_spell0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::tokio_read_unencrypted(&mut std::io::Cursor::new(&RAW0)).await.unwrap();
+        let t = match t {
+            ServerOpcodeMessage::SMSG_SUPERCEDED_SPELL(t) => t,
+            opcode => panic!("incorrect opcode. Expected SMSG_SUPERCEDED_SPELL, got {opcode:#?}"),
+        };
+
+        assert_eq!(&t, &expected);
+        assert_eq!(4 + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.tokio_write_unencrypted_server(&mut std::io::Cursor::new(&mut dest)).await.unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+    // Generated from `wow_message_parser/wowm/world/spell/smsg_superceded_spell.wowm` line 15.
+    #[cfg(feature = "async-std")]
+    #[cfg_attr(feature = "async-std", async_std::test)]
+    async fn astd_smsg_superceded_spell0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::astd_read_unencrypted(&mut async_std::io::Cursor::new(&RAW0)).await.unwrap();
+        let t = match t {
+            ServerOpcodeMessage::SMSG_SUPERCEDED_SPELL(t) => t,
+            opcode => panic!("incorrect opcode. Expected SMSG_SUPERCEDED_SPELL, got {opcode:#?}"),
+        };
+
+        assert_eq!(&t, &expected);
+        assert_eq!(4 + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.astd_write_unencrypted_server(&mut async_std::io::Cursor::new(&mut dest)).await.unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+}
+
+#[cfg(all(feature = "tbc", test))]
+mod test_tbc {
+    #![allow(clippy::missing_const_for_fn)]
+    use super::*;
+    use super::super::*;
+    use crate::tbc::opcodes::ServerOpcodeMessage;
+    use crate::tbc::*;
+
+    const HEADER_SIZE: usize = 2 + 2;
+    const RAW0: [u8; 8] = [ 0x00, 0x06, 0x2C, 0x01, 0x4E, 0x00, 0x1C, 0x01, ];
+
+    pub(crate) fn expected0() -> SMSG_SUPERCEDED_SPELL {
+        SMSG_SUPERCEDED_SPELL {
+            new_spell_id: 0x4E,
+            old_spell_id: 0x11C,
+        }
+
+    }
+
+    // Generated from `wow_message_parser/wowm/world/spell/smsg_superceded_spell.wowm` line 15.
+    #[cfg(feature = "sync")]
+    #[cfg_attr(feature = "sync", test)]
+    fn smsg_superceded_spell0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::read_unencrypted(&mut std::io::Cursor::new(&RAW0)).unwrap();
+        let t = match t {
+            ServerOpcodeMessage::SMSG_SUPERCEDED_SPELL(t) => t,
+            opcode => panic!("incorrect opcode. Expected SMSG_SUPERCEDED_SPELL, got {opcode:#?}"),
+        };
+
+        assert_eq!(&t, &expected);
+        assert_eq!(4 + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.write_unencrypted_server(&mut std::io::Cursor::new(&mut dest)).unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+    // Generated from `wow_message_parser/wowm/world/spell/smsg_superceded_spell.wowm` line 15.
+    #[cfg(feature = "tokio")]
+    #[cfg_attr(feature = "tokio", tokio::test)]
+    async fn tokio_smsg_superceded_spell0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::tokio_read_unencrypted(&mut std::io::Cursor::new(&RAW0)).await.unwrap();
+        let t = match t {
+            ServerOpcodeMessage::SMSG_SUPERCEDED_SPELL(t) => t,
+            opcode => panic!("incorrect opcode. Expected SMSG_SUPERCEDED_SPELL, got {opcode:#?}"),
+        };
+
+        assert_eq!(&t, &expected);
+        assert_eq!(4 + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.tokio_write_unencrypted_server(&mut std::io::Cursor::new(&mut dest)).await.unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+    // Generated from `wow_message_parser/wowm/world/spell/smsg_superceded_spell.wowm` line 15.
+    #[cfg(feature = "async-std")]
+    #[cfg_attr(feature = "async-std", async_std::test)]
+    async fn astd_smsg_superceded_spell0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::astd_read_unencrypted(&mut async_std::io::Cursor::new(&RAW0)).await.unwrap();
+        let t = match t {
+            ServerOpcodeMessage::SMSG_SUPERCEDED_SPELL(t) => t,
+            opcode => panic!("incorrect opcode. Expected SMSG_SUPERCEDED_SPELL, got {opcode:#?}"),
+        };
+
+        assert_eq!(&t, &expected);
+        assert_eq!(4 + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.astd_write_unencrypted_server(&mut async_std::io::Cursor::new(&mut dest)).await.unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+}
 

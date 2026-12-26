@@ -1,5 +1,3 @@
-#tag_all versions "1 2 3";
-
 enum EnvironmentalDamageType : u8 {
     EXHAUSTED = 0;
     DROWNING  = 1;
@@ -7,6 +5,8 @@ enum EnvironmentalDamageType : u8 {
     LAVA      = 3;
     SLIME     = 4;
     FIRE      = 5;
+} {
+    versions = "1 2 3";
 }
 
 smsg SMSG_ENVIRONMENTAL_DAMAGE_LOG = 0x01FC {
@@ -15,4 +15,24 @@ smsg SMSG_ENVIRONMENTAL_DAMAGE_LOG = 0x01FC {
     u32 damage;
     u32 absorb;
     u32 resist;
+} {
+    versions = "1 2 3";
+}
+
+test SMSG_ENVIRONMENTAL_DAMAGE_LOG {
+    guid = 1;
+    damage_type = FALL;
+    damage = 2;
+    absorb = 0;
+    resist = 0;
+} [
+    0x00, 0x17, /* size */
+    0xFC, 0x01, /* opcode */
+    0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, /* guid */
+    0x02, /* damage_type */
+    0x02, 0x00, 0x00, 0x00, /* damage */
+    0x00, 0x00, 0x00, 0x00, /* absorb */
+    0x00, 0x00, 0x00, 0x00, /* resist */
+] {
+    versions = "1.12";
 }

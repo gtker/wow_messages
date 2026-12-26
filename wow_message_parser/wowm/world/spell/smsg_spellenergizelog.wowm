@@ -17,3 +17,21 @@ smsg SMSG_SPELLENERGIZELOG = 0x0151 {
 } {
     versions = "3";
 }
+
+test SMSG_SPELLENERGIZELOG {
+    victim = 1;
+    caster = 1;
+    spell = 12964;
+    power = RAGE;
+    damage = 10;
+} [
+    0x00, 0x12, /* size */
+    0x51, 0x01, /* opcode */
+    0x01, 0x01, /* victim */
+    0x01, 0x01, /* caster */
+    0xA4, 0x32, 0x00, 0x00, /* spell */
+    0x01, 0x00, 0x00, 0x00, /* power */
+    0x0A, 0x00, 0x00, 0x00, /* damage */
+] {
+    versions = "1.12";
+}

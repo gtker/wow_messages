@@ -1,9 +1,23 @@
-#tag_all versions "1 2 3";
-
 smsg SMSG_SET_PCT_SPELL_MODIFIER = 0x0267 {
     /* TODO CORRECT_LAYOUT What does this mean? */
     u8 eff;
     u8 op;
     /* TODO NARROW_TYPE Possibly AuraMod? */
     u32 value;
+} {
+    versions = "1 2 3";
+}
+
+test SMSG_SET_PCT_SPELL_MODIFIER {
+    eff = 5;
+    op = 8;
+    value = 35;
+} [
+    0x00, 0x08, /* size */
+    0x67, 0x02, /* opcode */
+    0x05, /* eff */
+    0x08, /* op */
+    0x23, 0x00, 0x00, 0x00, /* value */
+] {
+    versions = "1.12";
 }

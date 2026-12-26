@@ -110,59 +110,6 @@ impl crate::Message for SMSG_SPELLNONMELEEDAMAGELOG {
         "SMSG_SPELLNONMELEEDAMAGELOG"
     }
 
-    #[cfg(feature = "print-testcase")]
-    fn to_test_case_string(&self) -> Option<String> {
-        use std::fmt::Write;
-        use crate::traits::Message;
-
-        let mut s = String::new();
-
-        writeln!(s, "test SMSG_SPELLNONMELEEDAMAGELOG {{").unwrap();
-        // Members
-        writeln!(s, "    target = {};", self.target.guid()).unwrap();
-        writeln!(s, "    attacker = {};", self.attacker.guid()).unwrap();
-        writeln!(s, "    spell = {};", self.spell).unwrap();
-        writeln!(s, "    damage = {};", self.damage).unwrap();
-        writeln!(s, "    school = {};", self.school.as_test_case_value()).unwrap();
-        writeln!(s, "    absorbed_damage = {};", self.absorbed_damage).unwrap();
-        writeln!(s, "    resisted = {};", self.resisted).unwrap();
-        writeln!(s, "    periodic_log = {};", if self.periodic_log { "TRUE" } else { "FALSE" }).unwrap();
-        writeln!(s, "    unused = {};", self.unused).unwrap();
-        writeln!(s, "    blocked = {};", self.blocked).unwrap();
-        writeln!(s, "    hit_info = {};", self.hit_info.as_test_case_value()).unwrap();
-        writeln!(s, "    extend_flag = {};", self.extend_flag).unwrap();
-
-        writeln!(s, "}} [").unwrap();
-
-        let [a, b] = (u16::try_from(self.size() + 2).unwrap()).to_be_bytes();
-        writeln!(s, "    {a:#04X}, {b:#04X}, /* size */").unwrap();
-        let [a, b] = 592_u16.to_le_bytes();
-        writeln!(s, "    {a:#04X}, {b:#04X}, /* opcode */").unwrap();
-        let mut bytes: Vec<u8> = Vec::new();
-        self.write_into_vec(&mut bytes).unwrap();
-        let mut bytes = bytes.into_iter();
-
-        crate::util::write_bytes(&mut s, &mut bytes, crate::util::packed_guid_size(&self.target), "target", "    ");
-        crate::util::write_bytes(&mut s, &mut bytes, crate::util::packed_guid_size(&self.attacker), "attacker", "    ");
-        crate::util::write_bytes(&mut s, &mut bytes, 4, "spell", "    ");
-        crate::util::write_bytes(&mut s, &mut bytes, 4, "damage", "    ");
-        crate::util::write_bytes(&mut s, &mut bytes, 1, "school", "    ");
-        crate::util::write_bytes(&mut s, &mut bytes, 4, "absorbed_damage", "    ");
-        crate::util::write_bytes(&mut s, &mut bytes, 4, "resisted", "    ");
-        crate::util::write_bytes(&mut s, &mut bytes, 1, "periodic_log", "    ");
-        crate::util::write_bytes(&mut s, &mut bytes, 1, "unused", "    ");
-        crate::util::write_bytes(&mut s, &mut bytes, 4, "blocked", "    ");
-        crate::util::write_bytes(&mut s, &mut bytes, 4, "hit_info", "    ");
-        crate::util::write_bytes(&mut s, &mut bytes, 1, "extend_flag", "    ");
-
-
-        writeln!(s, "] {{").unwrap();
-        writeln!(s, "    versions = \"{}\";", std::env::var("WOWM_TEST_CASE_WORLD_VERSION").unwrap_or("1.12".to_string())).unwrap();
-        writeln!(s, "}}\n").unwrap();
-
-        Some(s)
-    }
-
     fn size_without_header(&self) -> u32 {
         self.size() as u32
     }
@@ -231,5 +178,102 @@ impl SMSG_SPELLNONMELEEDAMAGELOG {
         + 4 // hit_info: HitInfo
         + 1 // extend_flag: u8
     }
+}
+
+#[cfg(test)]
+mod test {
+    #![allow(clippy::missing_const_for_fn)]
+    use super::*;
+    use super::super::*;
+    use crate::vanilla::opcodes::ServerOpcodeMessage;
+    use crate::Guid;
+    use crate::vanilla::*;
+
+    const HEADER_SIZE: usize = 2 + 2;
+    const RAW0: [u8; 42] = [ 0x00, 0x28, 0x50, 0x02, 0xDF, 0x58, 0x38, 0x01, 0x2B,
+         0x01, 0x30, 0xF1, 0x01, 0x01, 0x4E, 0x00, 0x00, 0x00, 0x20, 0x00, 0x00,
+         0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+         0x00, 0x00, 0x00, 0x00, 0x02, 0x00, 0x00, 0x00, 0x00, ];
+
+    pub(crate) fn expected0() -> SMSG_SPELLNONMELEEDAMAGELOG {
+        SMSG_SPELLNONMELEEDAMAGELOG {
+            target: Guid::new(0xF13000012B013858),
+            attacker: Guid::new(0x1),
+            spell: 0x4E,
+            damage: 0x20,
+            school: SpellSchool::Normal,
+            absorbed_damage: 0x0,
+            resisted: 0x0,
+            periodic_log: false, 
+            unused: 0x0,
+            blocked: 0x0,
+            hit_info: HitInfo::empty()
+                .set_affects_victim()
+                ,
+            extend_flag: 0x0,
+        }
+
+    }
+
+    // Generated from `wow_message_parser/wowm/world/spell/smsg_spellnonmeleedamagelog.wowm` line 42.
+    #[cfg(feature = "sync")]
+    #[cfg_attr(feature = "sync", test)]
+    fn smsg_spellnonmeleedamagelog0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::read_unencrypted(&mut std::io::Cursor::new(&RAW0)).unwrap();
+        let t = match t {
+            ServerOpcodeMessage::SMSG_SPELLNONMELEEDAMAGELOG(t) => t,
+            opcode => panic!("incorrect opcode. Expected SMSG_SPELLNONMELEEDAMAGELOG, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(t.size() + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.write_unencrypted_server(&mut std::io::Cursor::new(&mut dest)).unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+    // Generated from `wow_message_parser/wowm/world/spell/smsg_spellnonmeleedamagelog.wowm` line 42.
+    #[cfg(feature = "tokio")]
+    #[cfg_attr(feature = "tokio", tokio::test)]
+    async fn tokio_smsg_spellnonmeleedamagelog0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::tokio_read_unencrypted(&mut std::io::Cursor::new(&RAW0)).await.unwrap();
+        let t = match t {
+            ServerOpcodeMessage::SMSG_SPELLNONMELEEDAMAGELOG(t) => t,
+            opcode => panic!("incorrect opcode. Expected SMSG_SPELLNONMELEEDAMAGELOG, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(t.size() + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.tokio_write_unencrypted_server(&mut std::io::Cursor::new(&mut dest)).await.unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+    // Generated from `wow_message_parser/wowm/world/spell/smsg_spellnonmeleedamagelog.wowm` line 42.
+    #[cfg(feature = "async-std")]
+    #[cfg_attr(feature = "async-std", async_std::test)]
+    async fn astd_smsg_spellnonmeleedamagelog0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::astd_read_unencrypted(&mut async_std::io::Cursor::new(&RAW0)).await.unwrap();
+        let t = match t {
+            ServerOpcodeMessage::SMSG_SPELLNONMELEEDAMAGELOG(t) => t,
+            opcode => panic!("incorrect opcode. Expected SMSG_SPELLNONMELEEDAMAGELOG, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(t.size() + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.astd_write_unencrypted_server(&mut async_std::io::Cursor::new(&mut dest)).await.unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
 }
 

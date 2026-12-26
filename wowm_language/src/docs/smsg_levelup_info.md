@@ -49,6 +49,26 @@ SMSG have a header of 4 bytes.
 | 0x2C | 4 / Little | u32 | intellect |  |
 | 0x30 | 4 / Little | u32 | spirit |  |
 
+### Examples
+
+#### Example 1
+
+```c
+0, 50, // size
+212, 1, // opcode (468)
+2, 0, 0, 0, // new_level: Level32
+19, 0, 0, 0, // health: u32
+0, 0, 0, 0, // mana: u32
+0, 0, 0, 0, // rage: u32
+0, 0, 0, 0, // focus: u32
+0, 0, 0, 0, // energy: u32
+0, 0, 0, 0, // happiness: u32
+1, 0, 0, 0, // strength: u32
+1, 0, 0, 0, // agility: u32
+1, 0, 0, 0, // stamina: u32
+0, 0, 0, 0, // intellect: u32
+0, 0, 0, 0, // spirit: u32
+```
 ## Client Version 3
 
 ### Wowm Representation

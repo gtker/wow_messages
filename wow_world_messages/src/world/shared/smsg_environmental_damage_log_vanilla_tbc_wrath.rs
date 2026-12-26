@@ -63,45 +63,6 @@ impl crate::Message for SMSG_ENVIRONMENTAL_DAMAGE_LOG {
         "SMSG_ENVIRONMENTAL_DAMAGE_LOG"
     }
 
-    #[cfg(feature = "print-testcase")]
-    fn to_test_case_string(&self) -> Option<String> {
-        use std::fmt::Write;
-        use crate::traits::Message;
-
-        let mut s = String::new();
-
-        writeln!(s, "test SMSG_ENVIRONMENTAL_DAMAGE_LOG {{").unwrap();
-        // Members
-        writeln!(s, "    guid = {};", self.guid.guid()).unwrap();
-        writeln!(s, "    damage_type = {};", self.damage_type.as_test_case_value()).unwrap();
-        writeln!(s, "    damage = {};", self.damage).unwrap();
-        writeln!(s, "    absorb = {};", self.absorb).unwrap();
-        writeln!(s, "    resist = {};", self.resist).unwrap();
-
-        writeln!(s, "}} [").unwrap();
-
-        let [a, b] = 23_u16.to_be_bytes();
-        writeln!(s, "    {a:#04X}, {b:#04X}, /* size */").unwrap();
-        let [a, b] = 508_u16.to_le_bytes();
-        writeln!(s, "    {a:#04X}, {b:#04X}, /* opcode */").unwrap();
-        let mut bytes: Vec<u8> = Vec::new();
-        self.write_into_vec(&mut bytes).unwrap();
-        let mut bytes = bytes.into_iter();
-
-        crate::util::write_bytes(&mut s, &mut bytes, 8, "guid", "    ");
-        crate::util::write_bytes(&mut s, &mut bytes, 1, "damage_type", "    ");
-        crate::util::write_bytes(&mut s, &mut bytes, 4, "damage", "    ");
-        crate::util::write_bytes(&mut s, &mut bytes, 4, "absorb", "    ");
-        crate::util::write_bytes(&mut s, &mut bytes, 4, "resist", "    ");
-
-
-        writeln!(s, "] {{").unwrap();
-        writeln!(s, "    versions = \"{}\";", std::env::var("WOWM_TEST_CASE_WORLD_VERSION").unwrap_or("1 2 3".to_string())).unwrap();
-        writeln!(s, "}}\n").unwrap();
-
-        Some(s)
-    }
-
     fn size_without_header(&self) -> u32 {
         21
     }
@@ -139,4 +100,265 @@ impl crate::tbc::ServerMessage for SMSG_ENVIRONMENTAL_DAMAGE_LOG {}
 
 #[cfg(feature = "wrath")]
 impl crate::wrath::ServerMessage for SMSG_ENVIRONMENTAL_DAMAGE_LOG {}
+
+#[cfg(all(feature = "vanilla", test))]
+mod test_vanilla {
+    #![allow(clippy::missing_const_for_fn)]
+    use super::*;
+    use super::super::*;
+    use crate::vanilla::opcodes::ServerOpcodeMessage;
+    use crate::Guid;
+    use crate::vanilla::*;
+
+    const HEADER_SIZE: usize = 2 + 2;
+    const RAW0: [u8; 25] = [ 0x00, 0x17, 0xFC, 0x01, 0x01, 0x00, 0x00, 0x00, 0x00,
+         0x00, 0x00, 0x00, 0x02, 0x02, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+         0x00, 0x00, 0x00, 0x00, ];
+
+    pub(crate) fn expected0() -> SMSG_ENVIRONMENTAL_DAMAGE_LOG {
+        SMSG_ENVIRONMENTAL_DAMAGE_LOG {
+            guid: Guid::new(0x1),
+            damage_type: EnvironmentalDamageType::Fall,
+            damage: 0x2,
+            absorb: 0x0,
+            resist: 0x0,
+        }
+
+    }
+
+    // Generated from `wow_message_parser/wowm/world/combat/smsg_environmentaldamagelog.wowm` line 22.
+    #[cfg(feature = "sync")]
+    #[cfg_attr(feature = "sync", test)]
+    fn smsg_environmental_damage_log0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::read_unencrypted(&mut std::io::Cursor::new(&RAW0)).unwrap();
+        let t = match t {
+            ServerOpcodeMessage::SMSG_ENVIRONMENTAL_DAMAGE_LOG(t) => t,
+            opcode => panic!("incorrect opcode. Expected SMSG_ENVIRONMENTAL_DAMAGE_LOG, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(21 + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.write_unencrypted_server(&mut std::io::Cursor::new(&mut dest)).unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+    // Generated from `wow_message_parser/wowm/world/combat/smsg_environmentaldamagelog.wowm` line 22.
+    #[cfg(feature = "tokio")]
+    #[cfg_attr(feature = "tokio", tokio::test)]
+    async fn tokio_smsg_environmental_damage_log0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::tokio_read_unencrypted(&mut std::io::Cursor::new(&RAW0)).await.unwrap();
+        let t = match t {
+            ServerOpcodeMessage::SMSG_ENVIRONMENTAL_DAMAGE_LOG(t) => t,
+            opcode => panic!("incorrect opcode. Expected SMSG_ENVIRONMENTAL_DAMAGE_LOG, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(21 + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.tokio_write_unencrypted_server(&mut std::io::Cursor::new(&mut dest)).await.unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+    // Generated from `wow_message_parser/wowm/world/combat/smsg_environmentaldamagelog.wowm` line 22.
+    #[cfg(feature = "async-std")]
+    #[cfg_attr(feature = "async-std", async_std::test)]
+    async fn astd_smsg_environmental_damage_log0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::astd_read_unencrypted(&mut async_std::io::Cursor::new(&RAW0)).await.unwrap();
+        let t = match t {
+            ServerOpcodeMessage::SMSG_ENVIRONMENTAL_DAMAGE_LOG(t) => t,
+            opcode => panic!("incorrect opcode. Expected SMSG_ENVIRONMENTAL_DAMAGE_LOG, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(21 + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.astd_write_unencrypted_server(&mut async_std::io::Cursor::new(&mut dest)).await.unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+}
+
+#[cfg(all(feature = "tbc", test))]
+mod test_tbc {
+    #![allow(clippy::missing_const_for_fn)]
+    use super::*;
+    use super::super::*;
+    use crate::tbc::opcodes::ServerOpcodeMessage;
+    use crate::Guid;
+    use crate::tbc::*;
+
+    const HEADER_SIZE: usize = 2 + 2;
+    const RAW0: [u8; 25] = [ 0x00, 0x17, 0xFC, 0x01, 0x01, 0x00, 0x00, 0x00, 0x00,
+         0x00, 0x00, 0x00, 0x02, 0x02, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+         0x00, 0x00, 0x00, 0x00, ];
+
+    pub(crate) fn expected0() -> SMSG_ENVIRONMENTAL_DAMAGE_LOG {
+        SMSG_ENVIRONMENTAL_DAMAGE_LOG {
+            guid: Guid::new(0x1),
+            damage_type: EnvironmentalDamageType::Fall,
+            damage: 0x2,
+            absorb: 0x0,
+            resist: 0x0,
+        }
+
+    }
+
+    // Generated from `wow_message_parser/wowm/world/combat/smsg_environmentaldamagelog.wowm` line 22.
+    #[cfg(feature = "sync")]
+    #[cfg_attr(feature = "sync", test)]
+    fn smsg_environmental_damage_log0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::read_unencrypted(&mut std::io::Cursor::new(&RAW0)).unwrap();
+        let t = match t {
+            ServerOpcodeMessage::SMSG_ENVIRONMENTAL_DAMAGE_LOG(t) => t,
+            opcode => panic!("incorrect opcode. Expected SMSG_ENVIRONMENTAL_DAMAGE_LOG, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(21 + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.write_unencrypted_server(&mut std::io::Cursor::new(&mut dest)).unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+    // Generated from `wow_message_parser/wowm/world/combat/smsg_environmentaldamagelog.wowm` line 22.
+    #[cfg(feature = "tokio")]
+    #[cfg_attr(feature = "tokio", tokio::test)]
+    async fn tokio_smsg_environmental_damage_log0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::tokio_read_unencrypted(&mut std::io::Cursor::new(&RAW0)).await.unwrap();
+        let t = match t {
+            ServerOpcodeMessage::SMSG_ENVIRONMENTAL_DAMAGE_LOG(t) => t,
+            opcode => panic!("incorrect opcode. Expected SMSG_ENVIRONMENTAL_DAMAGE_LOG, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(21 + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.tokio_write_unencrypted_server(&mut std::io::Cursor::new(&mut dest)).await.unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+    // Generated from `wow_message_parser/wowm/world/combat/smsg_environmentaldamagelog.wowm` line 22.
+    #[cfg(feature = "async-std")]
+    #[cfg_attr(feature = "async-std", async_std::test)]
+    async fn astd_smsg_environmental_damage_log0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::astd_read_unencrypted(&mut async_std::io::Cursor::new(&RAW0)).await.unwrap();
+        let t = match t {
+            ServerOpcodeMessage::SMSG_ENVIRONMENTAL_DAMAGE_LOG(t) => t,
+            opcode => panic!("incorrect opcode. Expected SMSG_ENVIRONMENTAL_DAMAGE_LOG, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(21 + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.astd_write_unencrypted_server(&mut async_std::io::Cursor::new(&mut dest)).await.unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+}
+
+#[cfg(all(feature = "wrath", test))]
+mod test_wrath {
+    #![allow(clippy::missing_const_for_fn)]
+    use super::*;
+    use super::super::*;
+    use crate::wrath::opcodes::ServerOpcodeMessage;
+    use crate::Guid;
+    use crate::wrath::*;
+
+    const HEADER_SIZE: usize = 2 + 2;
+    const RAW0: [u8; 25] = [ 0x00, 0x17, 0xFC, 0x01, 0x01, 0x00, 0x00, 0x00, 0x00,
+         0x00, 0x00, 0x00, 0x02, 0x02, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+         0x00, 0x00, 0x00, 0x00, ];
+
+    pub(crate) fn expected0() -> SMSG_ENVIRONMENTAL_DAMAGE_LOG {
+        SMSG_ENVIRONMENTAL_DAMAGE_LOG {
+            guid: Guid::new(0x1),
+            damage_type: EnvironmentalDamageType::Fall,
+            damage: 0x2,
+            absorb: 0x0,
+            resist: 0x0,
+        }
+
+    }
+
+    // Generated from `wow_message_parser/wowm/world/combat/smsg_environmentaldamagelog.wowm` line 22.
+    #[cfg(feature = "sync")]
+    #[cfg_attr(feature = "sync", test)]
+    fn smsg_environmental_damage_log0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::read_unencrypted(&mut std::io::Cursor::new(&RAW0)).unwrap();
+        let t = match t {
+            ServerOpcodeMessage::SMSG_ENVIRONMENTAL_DAMAGE_LOG(t) => t,
+            opcode => panic!("incorrect opcode. Expected SMSG_ENVIRONMENTAL_DAMAGE_LOG, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(21 + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.write_unencrypted_server(&mut std::io::Cursor::new(&mut dest)).unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+    // Generated from `wow_message_parser/wowm/world/combat/smsg_environmentaldamagelog.wowm` line 22.
+    #[cfg(feature = "tokio")]
+    #[cfg_attr(feature = "tokio", tokio::test)]
+    async fn tokio_smsg_environmental_damage_log0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::tokio_read_unencrypted(&mut std::io::Cursor::new(&RAW0)).await.unwrap();
+        let t = match t {
+            ServerOpcodeMessage::SMSG_ENVIRONMENTAL_DAMAGE_LOG(t) => t,
+            opcode => panic!("incorrect opcode. Expected SMSG_ENVIRONMENTAL_DAMAGE_LOG, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(21 + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.tokio_write_unencrypted_server(&mut std::io::Cursor::new(&mut dest)).await.unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+    // Generated from `wow_message_parser/wowm/world/combat/smsg_environmentaldamagelog.wowm` line 22.
+    #[cfg(feature = "async-std")]
+    #[cfg_attr(feature = "async-std", async_std::test)]
+    async fn astd_smsg_environmental_damage_log0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::astd_read_unencrypted(&mut async_std::io::Cursor::new(&RAW0)).await.unwrap();
+        let t = match t {
+            ServerOpcodeMessage::SMSG_ENVIRONMENTAL_DAMAGE_LOG(t) => t,
+            opcode => panic!("incorrect opcode. Expected SMSG_ENVIRONMENTAL_DAMAGE_LOG, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(21 + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.astd_write_unencrypted_server(&mut async_std::io::Cursor::new(&mut dest)).await.unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+}
 

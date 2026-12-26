@@ -35,6 +35,19 @@ SMSG have a header of 4 bytes.
 | - | 4 / - | [Power](power.md) | power |  |
 | - | 4 / Little | u32 | damage |  |
 
+### Examples
+
+#### Example 1
+
+```c
+0, 18, // size
+81, 1, // opcode (337)
+1, 1, // victim: PackedGuid
+1, 1, // caster: PackedGuid
+164, 50, 0, 0, // spell: Spell
+1, 0, 0, 0, // power: Power RAGE (1)
+10, 0, 0, 0, // damage: u32
+```
 ## Client Version 3
 
 ### Wowm Representation

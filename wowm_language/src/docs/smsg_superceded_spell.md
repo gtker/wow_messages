@@ -29,6 +29,16 @@ SMSG have a header of 4 bytes.
 | 0x04 | 2 / Little | u16 | new_spell_id |  |
 | 0x06 | 2 / Little | u16 | old_spell_id |  |
 
+### Examples
+
+#### Example 1
+
+```c
+0, 6, // size
+44, 1, // opcode (300)
+78, 0, // new_spell_id: u16
+28, 1, // old_spell_id: u16
+```
 ## Client Version 3.3.5
 
 ### Wowm Representation

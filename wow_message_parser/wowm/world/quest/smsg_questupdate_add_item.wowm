@@ -1,8 +1,20 @@
-#tag_all versions "1 2 3";
-
 smsg SMSG_QUESTUPDATE_ADD_ITEM = 0x019A {
     u32 required_item_id;
     u32 items_required {
         valid_range = "0 63";
     }
+} {
+    versions = "1 2 3";
+}
+
+test SMSG_QUESTUPDATE_ADD_ITEM {
+    required_item_id = 750;
+    items_required = 1;
+} [
+    0x00, 0x0A, /* size */
+    0x9A, 0x01, /* opcode */
+    0xEE, 0x02, 0x00, 0x00, /* required_item_id */
+    0x01, 0x00, 0x00, 0x00, /* items_required */
+] {
+    versions = "1.12";
 }

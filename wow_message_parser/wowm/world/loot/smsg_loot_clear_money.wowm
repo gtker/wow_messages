@@ -1,3 +1,10 @@
-#tag_all versions "1 2 3";
+smsg SMSG_LOOT_CLEAR_MONEY = 0x0165 {} {
+    versions = "1 2 3";
+}
 
-smsg SMSG_LOOT_CLEAR_MONEY = 0x0165 {}
+test SMSG_LOOT_CLEAR_MONEY {} [
+    0x00, 0x02, /* size */
+    0x65, 0x01, /* opcode */
+] {
+    versions = "1.12";
+}

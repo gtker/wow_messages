@@ -1,6 +1,18 @@
-#tag_all versions "1 2 3";
-
 cmsg CMSG_GAMEOBJECT_QUERY = 0x5E {
     u32 entry_id;
     Guid guid;
+} {
+    versions = "1 2 3";
+}
+
+test CMSG_GAMEOBJECT_QUERY {
+    entry_id = 2061;
+    guid = 17370383797345871994;
+} [
+    0x00, 0x10, /* size */
+    0x5E, 0x00, 0x00, 0x00, /* opcode */
+    0x0D, 0x08, 0x00, 0x00, /* entry_id */
+    0x7A, 0x68, 0x00, 0x0D, 0x08, 0x00, 0x10, 0xF1, /* guid */
+] {
+    versions = "1.12";
 }

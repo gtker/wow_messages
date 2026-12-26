@@ -104,59 +104,6 @@ impl crate::Message for SMSG_LEVELUP_INFO {
         "SMSG_LEVELUP_INFO"
     }
 
-    #[cfg(feature = "print-testcase")]
-    fn to_test_case_string(&self) -> Option<String> {
-        use std::fmt::Write;
-        use crate::traits::Message;
-
-        let mut s = String::new();
-
-        writeln!(s, "test SMSG_LEVELUP_INFO {{").unwrap();
-        // Members
-        writeln!(s, "    new_level = {};", self.new_level.as_int()).unwrap();
-        writeln!(s, "    health = {};", self.health).unwrap();
-        writeln!(s, "    mana = {};", self.mana).unwrap();
-        writeln!(s, "    rage = {};", self.rage).unwrap();
-        writeln!(s, "    focus = {};", self.focus).unwrap();
-        writeln!(s, "    energy = {};", self.energy).unwrap();
-        writeln!(s, "    happiness = {};", self.happiness).unwrap();
-        writeln!(s, "    strength = {};", self.strength).unwrap();
-        writeln!(s, "    agility = {};", self.agility).unwrap();
-        writeln!(s, "    stamina = {};", self.stamina).unwrap();
-        writeln!(s, "    intellect = {};", self.intellect).unwrap();
-        writeln!(s, "    spirit = {};", self.spirit).unwrap();
-
-        writeln!(s, "}} [").unwrap();
-
-        let [a, b] = 50_u16.to_be_bytes();
-        writeln!(s, "    {a:#04X}, {b:#04X}, /* size */").unwrap();
-        let [a, b] = 468_u16.to_le_bytes();
-        writeln!(s, "    {a:#04X}, {b:#04X}, /* opcode */").unwrap();
-        let mut bytes: Vec<u8> = Vec::new();
-        self.write_into_vec(&mut bytes).unwrap();
-        let mut bytes = bytes.into_iter();
-
-        crate::util::write_bytes(&mut s, &mut bytes, 4, "new_level", "    ");
-        crate::util::write_bytes(&mut s, &mut bytes, 4, "health", "    ");
-        crate::util::write_bytes(&mut s, &mut bytes, 4, "mana", "    ");
-        crate::util::write_bytes(&mut s, &mut bytes, 4, "rage", "    ");
-        crate::util::write_bytes(&mut s, &mut bytes, 4, "focus", "    ");
-        crate::util::write_bytes(&mut s, &mut bytes, 4, "energy", "    ");
-        crate::util::write_bytes(&mut s, &mut bytes, 4, "happiness", "    ");
-        crate::util::write_bytes(&mut s, &mut bytes, 4, "strength", "    ");
-        crate::util::write_bytes(&mut s, &mut bytes, 4, "agility", "    ");
-        crate::util::write_bytes(&mut s, &mut bytes, 4, "stamina", "    ");
-        crate::util::write_bytes(&mut s, &mut bytes, 4, "intellect", "    ");
-        crate::util::write_bytes(&mut s, &mut bytes, 4, "spirit", "    ");
-
-
-        writeln!(s, "] {{").unwrap();
-        writeln!(s, "    versions = \"{}\";", std::env::var("WOWM_TEST_CASE_WORLD_VERSION").unwrap_or("1 2".to_string())).unwrap();
-        writeln!(s, "}}\n").unwrap();
-
-        Some(s)
-    }
-
     fn size_without_header(&self) -> u32 {
         48
     }
@@ -212,4 +159,194 @@ impl crate::vanilla::ServerMessage for SMSG_LEVELUP_INFO {}
 
 #[cfg(feature = "tbc")]
 impl crate::tbc::ServerMessage for SMSG_LEVELUP_INFO {}
+
+#[cfg(all(feature = "vanilla", test))]
+mod test_vanilla {
+    #![allow(clippy::missing_const_for_fn)]
+    use super::*;
+    use super::super::*;
+    use crate::vanilla::opcodes::ServerOpcodeMessage;
+    use crate::vanilla::*;
+
+    const HEADER_SIZE: usize = 2 + 2;
+    const RAW0: [u8; 52] = [ 0x00, 0x32, 0xD4, 0x01, 0x02, 0x00, 0x00, 0x00, 0x13,
+         0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+         0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x01,
+         0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00, 0x00,
+         0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, ];
+
+    pub(crate) fn expected0() -> SMSG_LEVELUP_INFO {
+        SMSG_LEVELUP_INFO {
+            new_level: Level::try_from(0x2).unwrap(),
+            health: 0x13,
+            mana: 0x0,
+            rage: 0x0,
+            focus: 0x0,
+            energy: 0x0,
+            happiness: 0x0,
+            strength: 0x1,
+            agility: 0x1,
+            stamina: 0x1,
+            intellect: 0x0,
+            spirit: 0x0,
+        }
+
+    }
+
+    // Generated from `wow_message_parser/wowm/world/exp/smsg_levelup_info.wowm` line 37.
+    #[cfg(feature = "sync")]
+    #[cfg_attr(feature = "sync", test)]
+    fn smsg_levelup_info0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::read_unencrypted(&mut std::io::Cursor::new(&RAW0)).unwrap();
+        let t = match t {
+            ServerOpcodeMessage::SMSG_LEVELUP_INFO(t) => t,
+            opcode => panic!("incorrect opcode. Expected SMSG_LEVELUP_INFO, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(48 + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.write_unencrypted_server(&mut std::io::Cursor::new(&mut dest)).unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+    // Generated from `wow_message_parser/wowm/world/exp/smsg_levelup_info.wowm` line 37.
+    #[cfg(feature = "tokio")]
+    #[cfg_attr(feature = "tokio", tokio::test)]
+    async fn tokio_smsg_levelup_info0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::tokio_read_unencrypted(&mut std::io::Cursor::new(&RAW0)).await.unwrap();
+        let t = match t {
+            ServerOpcodeMessage::SMSG_LEVELUP_INFO(t) => t,
+            opcode => panic!("incorrect opcode. Expected SMSG_LEVELUP_INFO, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(48 + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.tokio_write_unencrypted_server(&mut std::io::Cursor::new(&mut dest)).await.unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+    // Generated from `wow_message_parser/wowm/world/exp/smsg_levelup_info.wowm` line 37.
+    #[cfg(feature = "async-std")]
+    #[cfg_attr(feature = "async-std", async_std::test)]
+    async fn astd_smsg_levelup_info0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::astd_read_unencrypted(&mut async_std::io::Cursor::new(&RAW0)).await.unwrap();
+        let t = match t {
+            ServerOpcodeMessage::SMSG_LEVELUP_INFO(t) => t,
+            opcode => panic!("incorrect opcode. Expected SMSG_LEVELUP_INFO, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(48 + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.astd_write_unencrypted_server(&mut async_std::io::Cursor::new(&mut dest)).await.unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+}
+
+#[cfg(all(feature = "tbc", test))]
+mod test_tbc {
+    #![allow(clippy::missing_const_for_fn)]
+    use super::*;
+    use super::super::*;
+    use crate::tbc::opcodes::ServerOpcodeMessage;
+    use crate::tbc::*;
+
+    const HEADER_SIZE: usize = 2 + 2;
+    const RAW0: [u8; 52] = [ 0x00, 0x32, 0xD4, 0x01, 0x02, 0x00, 0x00, 0x00, 0x13,
+         0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+         0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x01,
+         0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00, 0x00,
+         0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, ];
+
+    pub(crate) fn expected0() -> SMSG_LEVELUP_INFO {
+        SMSG_LEVELUP_INFO {
+            new_level: Level::try_from(0x2).unwrap(),
+            health: 0x13,
+            mana: 0x0,
+            rage: 0x0,
+            focus: 0x0,
+            energy: 0x0,
+            happiness: 0x0,
+            strength: 0x1,
+            agility: 0x1,
+            stamina: 0x1,
+            intellect: 0x0,
+            spirit: 0x0,
+        }
+
+    }
+
+    // Generated from `wow_message_parser/wowm/world/exp/smsg_levelup_info.wowm` line 37.
+    #[cfg(feature = "sync")]
+    #[cfg_attr(feature = "sync", test)]
+    fn smsg_levelup_info0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::read_unencrypted(&mut std::io::Cursor::new(&RAW0)).unwrap();
+        let t = match t {
+            ServerOpcodeMessage::SMSG_LEVELUP_INFO(t) => t,
+            opcode => panic!("incorrect opcode. Expected SMSG_LEVELUP_INFO, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(48 + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.write_unencrypted_server(&mut std::io::Cursor::new(&mut dest)).unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+    // Generated from `wow_message_parser/wowm/world/exp/smsg_levelup_info.wowm` line 37.
+    #[cfg(feature = "tokio")]
+    #[cfg_attr(feature = "tokio", tokio::test)]
+    async fn tokio_smsg_levelup_info0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::tokio_read_unencrypted(&mut std::io::Cursor::new(&RAW0)).await.unwrap();
+        let t = match t {
+            ServerOpcodeMessage::SMSG_LEVELUP_INFO(t) => t,
+            opcode => panic!("incorrect opcode. Expected SMSG_LEVELUP_INFO, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(48 + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.tokio_write_unencrypted_server(&mut std::io::Cursor::new(&mut dest)).await.unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+    // Generated from `wow_message_parser/wowm/world/exp/smsg_levelup_info.wowm` line 37.
+    #[cfg(feature = "async-std")]
+    #[cfg_attr(feature = "async-std", async_std::test)]
+    async fn astd_smsg_levelup_info0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::astd_read_unencrypted(&mut async_std::io::Cursor::new(&RAW0)).await.unwrap();
+        let t = match t {
+            ServerOpcodeMessage::SMSG_LEVELUP_INFO(t) => t,
+            opcode => panic!("incorrect opcode. Expected SMSG_LEVELUP_INFO, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(48 + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.astd_write_unencrypted_server(&mut async_std::io::Cursor::new(&mut dest)).await.unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+}
 

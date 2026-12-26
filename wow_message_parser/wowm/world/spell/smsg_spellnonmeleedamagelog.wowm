@@ -38,3 +38,35 @@ smsg SMSG_SPELLNONMELEEDAMAGELOG = 0x0250 {
 } {
     versions = "3.3.5";
 }
+
+test SMSG_SPELLNONMELEEDAMAGELOG {
+    target = 17379390967039211608;
+    attacker = 1;
+    spell = 78;
+    damage = 32;
+    school = NORMAL;
+    absorbed_damage = 0;
+    resisted = 0;
+    periodic_log = FALSE;
+    unused = 0;
+    blocked = 0;
+    hit_info = AFFECTS_VICTIM;
+    extend_flag = 0;
+} [
+    0x00, 0x28, /* size */
+    0x50, 0x02, /* opcode */
+    0xDF, 0x58, 0x38, 0x01, 0x2B, 0x01, 0x30, 0xF1, /* target */
+    0x01, 0x01, /* attacker */
+    0x4E, 0x00, 0x00, 0x00, /* spell */
+    0x20, 0x00, 0x00, 0x00, /* damage */
+    0x00, /* school */
+    0x00, 0x00, 0x00, 0x00, /* absorbed_damage */
+    0x00, 0x00, 0x00, 0x00, /* resisted */
+    0x00, /* periodic_log */
+    0x00, /* unused */
+    0x00, 0x00, 0x00, 0x00, /* blocked */
+    0x02, 0x00, 0x00, 0x00, /* hit_info */
+    0x00, /* extend_flag */
+] {
+    versions = "1.12";
+}

@@ -35,6 +35,19 @@ SMSG have a header of 4 bytes.
 | - | 4 / Little | u32 | damage |  |
 | - | 1 / - | Bool | critical |  |
 
+### Examples
+
+#### Example 1
+
+```c
+0, 15, // size
+80, 1, // opcode (336)
+1, 1, // victim: PackedGuid
+1, 1, // caster: PackedGuid
+81, 93, 0, 0, // id: Spell
+13, 0, 0, 0, // damage: u32
+0, // critical: Bool
+```
 ## Client Version 2.4.3
 
 ### Wowm Representation

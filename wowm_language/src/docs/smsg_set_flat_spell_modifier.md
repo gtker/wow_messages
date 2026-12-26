@@ -31,3 +31,14 @@ SMSG have a header of 4 bytes.
 | 0x05 | 1 / - | u8 | op |  |
 | 0x06 | 4 / Little | u32 | value |  |
 
+### Examples
+
+#### Example 1
+
+```c
+0, 8, // size
+102, 2, // opcode (614)
+3, // eff: u8
+1, // op: u8
+232, 3, 0, 0, // value: u32
+```

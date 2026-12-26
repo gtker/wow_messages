@@ -49,6 +49,26 @@ SMSG have a header of 4 bytes.
 | - | 4 / - | [HitInfo](hitinfo.md) | hit_info |  |
 | - | 1 / - | u8 | extend_flag | cmangos has some that might be correct `https://github.com/cmangos/mangos-classic/blob/524a39412dae7946d06e4b8f319f45b615075815/src/game/Entities/Unit.cpp#L5497`. |
 
+### Examples
+
+#### Example 1
+
+```c
+0, 40, // size
+80, 2, // opcode (592)
+223, 88, 56, 1, 43, 1, 48, 241, // target: PackedGuid
+1, 1, // attacker: PackedGuid
+78, 0, 0, 0, // spell: Spell
+32, 0, 0, 0, // damage: u32
+0, // school: SpellSchool NORMAL (0)
+0, 0, 0, 0, // absorbed_damage: u32
+0, 0, 0, 0, // resisted: u32
+0, // periodic_log: Bool
+0, // unused: u8
+0, 0, 0, 0, // blocked: u32
+2, 0, 0, 0, // hit_info: HitInfo  AFFECTS_VICTIM (2)
+0, // extend_flag: u8
+```
 ## Client Version 2.4.3
 
 ### Wowm Representation

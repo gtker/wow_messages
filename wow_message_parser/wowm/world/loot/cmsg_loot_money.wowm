@@ -1,3 +1,10 @@
-#tag_all versions "1 2 3";
+cmsg CMSG_LOOT_MONEY = 0x015E {} {
+    versions = "1 2 3";
+}
 
-cmsg CMSG_LOOT_MONEY = 0x015E {}
+test CMSG_LOOT_MONEY {} [
+    0x00, 0x04, /* size */
+    0x5E, 0x01, 0x00, 0x00, /* opcode */
+] {
+    versions = "1.12";
+}

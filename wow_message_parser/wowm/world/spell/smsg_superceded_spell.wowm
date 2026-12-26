@@ -11,3 +11,15 @@ smsg SMSG_SUPERCEDED_SPELL = 0x012C {
 } {
     versions = "3.3.5";
 }
+
+test SMSG_SUPERCEDED_SPELL {
+    new_spell_id = 78;
+    old_spell_id = 284;
+} [
+    0x00, 0x06, /* size */
+    0x2C, 0x01, /* opcode */
+    0x4E, 0x00, /* new_spell_id */
+    0x1C, 0x01, /* old_spell_id */
+] {
+    versions = "1.12";
+}

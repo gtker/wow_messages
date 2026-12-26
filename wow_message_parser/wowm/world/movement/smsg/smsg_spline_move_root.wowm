@@ -1,5 +1,15 @@
-#tag_all versions "1.12 2 3";
-
 smsg SMSG_SPLINE_MOVE_ROOT = 0x031A {
     PackedGuid guid;
+} {
+    versions = "1.12 2 3";
+}
+
+test SMSG_SPLINE_MOVE_ROOT {
+    guid = 17379390967039211582;
+} [
+    0x00, 0x0A, /* size */
+    0x1A, 0x03, /* opcode */
+    0xDF, 0x3E, 0x38, 0x01, 0x2B, 0x01, 0x30, 0xF1, /* guid */
+] {
+    versions = "1.12";
 }
