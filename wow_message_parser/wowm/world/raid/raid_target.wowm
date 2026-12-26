@@ -1,8 +1,8 @@
-#tag_all versions "1 2 3";
-
 enum RaidTargetUpdateType : u8 {
     PARTIAL = 0;
     FULL    = 1;
+} {
+    versions = "1 2 3";
 }
 
 enum RaidTargetIndex : u8 {
@@ -16,11 +16,15 @@ enum RaidTargetIndex : u8 {
     UNKNOWN7      = 7;
     UNKNOWN8      = 8;
     REQUEST_ICONS = 0xFF;
+} {
+    versions = "1 2 3";
 }
 
 struct RaidTargetUpdate {
     RaidTargetIndex index;
     Guid guid;
+} {
+    versions = "1 2 3";
 }
 
 smsg MSG_RAID_TARGET_UPDATE_Server = 0x0321 {
@@ -30,6 +34,8 @@ smsg MSG_RAID_TARGET_UPDATE_Server = 0x0321 {
     } else if (update_type == PARTIAL) {
         RaidTargetUpdate raid_target;
     }
+} {
+    versions = "1 2 3";
 }
 
 cmsg MSG_RAID_TARGET_UPDATE_Client = 0x0321 {
@@ -37,4 +43,36 @@ cmsg MSG_RAID_TARGET_UPDATE_Client = 0x0321 {
     if (target_index != REQUEST_ICONS) {
         Guid target;
     }
+} {
+    versions = "1 2 3";
+}
+
+test MSG_RAID_TARGET_UPDATE_Client {
+    target_index = UNKNOWN0;
+    target = 3;
+} [
+    0x00, 0x0D, /* size */
+    0x21, 0x03, 0x00, 0x00, /* opcode */
+    0x00, /* target_index */
+    0x03, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, /* target */
+] {
+    versions = "1.12";
+}
+
+test MSG_RAID_TARGET_UPDATE_Server {
+    update_type = PARTIAL;
+    raid_target = {
+        index = UNKNOWN0;
+        guid = 3;
+    };
+} [
+    0x00, 0x0C, /* size */
+    0x21, 0x03, /* opcode */
+    0x00, /* update_type */
+    /* raid_target: RaidTargetUpdate start */
+    0x00, /* index */
+    0x03, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, /* guid */
+    /* raid_target: RaidTargetUpdate end */
+] {
+    versions = "1.12";
 }

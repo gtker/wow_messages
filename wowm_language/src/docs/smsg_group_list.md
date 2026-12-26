@@ -50,6 +50,32 @@ Optionally the following fields can be present. This can only be detected by loo
 | - | 1 / - | [ItemQuality](itemquality.md) | loot_threshold |  |
 | - | 1 / - | u8 | dungeon_difficulty |  |
 
+### Examples
+
+#### Example 1
+
+```c
+0, 66, // size
+125, 0, // opcode (125)
+0, // group_type: GroupType NORMAL (0)
+0, // flags: u8
+2, 0, 0, 0, // amount_of_members: u32
+72, 117, 109, 119, 97, 114, 108, 111, 99, 107, 0, // [0].GroupListMember.name: CString
+3, 0, 0, 0, 0, 0, 0, 0, // [0].GroupListMember.guid: Guid
+3, // [0].GroupListMember.status: GroupListMemberStatus  ONLINE| PVP (3)
+0, // [0].GroupListMember.flags: u8
+72, 117, 109, 109, 97, 103, 101, 0, // [1].GroupListMember.name: CString
+2, 0, 0, 0, 0, 0, 0, 0, // [1].GroupListMember.guid: Guid
+0, // [1].GroupListMember.status: GroupListMemberStatus  (0)
+0, // [1].GroupListMember.flags: u8
+// members: GroupListMember[amount_of_members]
+3, 0, 0, 0, 0, 0, 0, 0, // leader: Guid
+// Optional group_not_empty
+2, // loot_setting: GroupLootSetting MASTER_LOOT (2)
+3, 0, 0, 0, 0, 0, 0, 0, // master_loot: Guid
+2, // loot_threshold: ItemQuality UNCOMMON (2)
+0, // dungeon_difficulty: u8
+```
 ## Client Version 2.4.3
 
 ### Wowm Representation

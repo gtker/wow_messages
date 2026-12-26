@@ -10,3 +10,13 @@ cmsg CMSG_GROUP_INVITE = 0x6E {
 } {
     versions = "3.3.5";
 }
+
+test CMSG_GROUP_INVITE {
+    name = "Hummage";
+} [
+    0x00, 0x0C, /* size */
+    0x6E, 0x00, 0x00, 0x00, /* opcode */
+    0x48, 0x75, 0x6D, 0x6D, 0x61, 0x67, 0x65, 0x00, /* name */
+] {
+    versions = "1.12";
+}

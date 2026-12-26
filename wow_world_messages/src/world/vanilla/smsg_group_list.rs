@@ -2,7 +2,7 @@ use std::io::{Read, Write};
 
 use crate::Guid;
 use crate::vanilla::{
-    GroupListMember, GroupListMemberStatus, GroupLootSetting, GroupType, ItemQuality,
+    GroupListMember, GroupLootSetting, GroupType, ItemQuality,
 };
 
 /// Auto generated from the original `wowm` in file [`wow_message_parser/wowm/world/social/smsg_group_list.wowm:39`](https://github.com/gtker/wow_messages/tree/main/wow_message_parser/wowm/world/social/smsg_group_list.wowm#L39):
@@ -115,79 +115,6 @@ impl crate::Message for SMSG_GROUP_LIST {
         "SMSG_GROUP_LIST"
     }
 
-    #[cfg(feature = "print-testcase")]
-    fn to_test_case_string(&self) -> Option<String> {
-        use std::fmt::Write;
-        use crate::traits::Message;
-
-        let mut s = String::new();
-
-        writeln!(s, "test SMSG_GROUP_LIST {{").unwrap();
-        // Members
-        writeln!(s, "    group_type = {};", self.group_type.as_test_case_value()).unwrap();
-        writeln!(s, "    flags = {};", self.flags).unwrap();
-        writeln!(s, "    amount_of_members = {};", self.members.len()).unwrap();
-        writeln!(s, "    members = [").unwrap();
-        for v in self.members.as_slice() {
-            writeln!(s, "        {{").unwrap();
-            // Members
-            writeln!(s, "            name = \"{}\";", v.name).unwrap();
-            writeln!(s, "            guid = {};", v.guid.guid()).unwrap();
-            writeln!(s, "            status = {};", v.status.as_test_case_value()).unwrap();
-            writeln!(s, "            flags = {};", v.flags).unwrap();
-
-            writeln!(s, "        }},").unwrap();
-        }
-        writeln!(s, "    ];").unwrap();
-        writeln!(s, "    leader = {};", self.leader.guid()).unwrap();
-        if let Some(group_not_empty) = &self.group_not_empty {
-            writeln!(s, "    loot_setting = {};", group_not_empty.loot_setting.as_test_case_value()).unwrap();
-            writeln!(s, "    master_loot = {};", group_not_empty.master_loot.guid()).unwrap();
-            writeln!(s, "    loot_threshold = {};", group_not_empty.loot_threshold.as_test_case_value()).unwrap();
-            writeln!(s, "    dungeon_difficulty = {};", group_not_empty.dungeon_difficulty).unwrap();
-        }
-
-        writeln!(s, "}} [").unwrap();
-
-        let [a, b] = (u16::try_from(self.size() + 2).unwrap()).to_be_bytes();
-        writeln!(s, "    {a:#04X}, {b:#04X}, /* size */").unwrap();
-        let [a, b] = 125_u16.to_le_bytes();
-        writeln!(s, "    {a:#04X}, {b:#04X}, /* opcode */").unwrap();
-        let mut bytes: Vec<u8> = Vec::new();
-        self.write_into_vec(&mut bytes).unwrap();
-        let mut bytes = bytes.into_iter();
-
-        crate::util::write_bytes(&mut s, &mut bytes, 1, "group_type", "    ");
-        crate::util::write_bytes(&mut s, &mut bytes, 1, "flags", "    ");
-        crate::util::write_bytes(&mut s, &mut bytes, 4, "amount_of_members", "    ");
-        if !self.members.is_empty() {
-            writeln!(s, "    /* members: GroupListMember[amount_of_members] start */").unwrap();
-            for (i, v) in self.members.iter().enumerate() {
-                writeln!(s, "    /* members: GroupListMember[amount_of_members] {i} start */").unwrap();
-                crate::util::write_bytes(&mut s, &mut bytes, v.name.len() + 1, "name", "        ");
-                crate::util::write_bytes(&mut s, &mut bytes, 8, "guid", "        ");
-                crate::util::write_bytes(&mut s, &mut bytes, 1, "status", "        ");
-                crate::util::write_bytes(&mut s, &mut bytes, 1, "flags", "        ");
-                writeln!(s, "    /* members: GroupListMember[amount_of_members] {i} end */").unwrap();
-            }
-            writeln!(s, "    /* members: GroupListMember[amount_of_members] end */").unwrap();
-        }
-        crate::util::write_bytes(&mut s, &mut bytes, 8, "leader", "    ");
-        if let Some(group_not_empty) = &self.group_not_empty {
-            crate::util::write_bytes(&mut s, &mut bytes, 1, "loot_setting", "    ");
-            crate::util::write_bytes(&mut s, &mut bytes, 8, "master_loot", "    ");
-            crate::util::write_bytes(&mut s, &mut bytes, 1, "loot_threshold", "    ");
-            crate::util::write_bytes(&mut s, &mut bytes, 1, "dungeon_difficulty", "    ");
-        }
-
-
-        writeln!(s, "] {{").unwrap();
-        writeln!(s, "    versions = \"{}\";", std::env::var("WOWM_TEST_CASE_WORLD_VERSION").unwrap_or("1.12".to_string())).unwrap();
-        writeln!(s, "}}\n").unwrap();
-
-        Some(s)
-    }
-
     fn size_without_header(&self) -> u32 {
         self.size() as u32
     }
@@ -254,6 +181,118 @@ impl SMSG_GROUP_LIST {
             0
         }
     }
+}
+
+#[cfg(test)]
+mod test {
+    #![allow(clippy::missing_const_for_fn)]
+    use super::*;
+    use super::super::*;
+    use crate::vanilla::opcodes::ServerOpcodeMessage;
+    use crate::Guid;
+    use crate::vanilla::*;
+
+    const HEADER_SIZE: usize = 2 + 2;
+    const RAW0: [u8; 68] = [ 0x00, 0x42, 0x7D, 0x00, 0x00, 0x00, 0x02, 0x00, 0x00,
+         0x00, 0x48, 0x75, 0x6D, 0x77, 0x61, 0x72, 0x6C, 0x6F, 0x63, 0x6B, 0x00,
+         0x03, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x03, 0x00, 0x48, 0x75,
+         0x6D, 0x6D, 0x61, 0x67, 0x65, 0x00, 0x02, 0x00, 0x00, 0x00, 0x00, 0x00,
+         0x00, 0x00, 0x00, 0x00, 0x03, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+         0x02, 0x03, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x02, 0x00, ];
+
+    pub(crate) fn expected0() -> SMSG_GROUP_LIST {
+        SMSG_GROUP_LIST {
+            group_type: GroupType::Normal,
+            flags: 0x0,
+            members: vec![
+                GroupListMember {
+                    name: String::from("Humwarlock"),
+                    guid: Guid::new(0x3),
+                    status: GroupListMemberStatus::empty()
+                        .set_online()
+                        .set_pvp()
+                        ,
+                    flags: 0x0,
+                },
+                GroupListMember {
+                    name: String::from("Hummage"),
+                    guid: Guid::new(0x2),
+                    status: GroupListMemberStatus::empty()
+                        ,
+                    flags: 0x0,
+                },
+            ],
+            leader: Guid::new(0x3),
+            group_not_empty: Some(SMSG_GROUP_LIST_group_not_empty {
+                loot_setting: GroupLootSetting::MasterLoot,
+                master_loot: Guid::new(0x3),
+                loot_threshold: ItemQuality::Uncommon,
+                dungeon_difficulty: 0x0,
+            })
+        }
+
+    }
+
+    // Generated from `wow_message_parser/wowm/world/social/smsg_group_list.wowm` line 135.
+    #[cfg(feature = "sync")]
+    #[cfg_attr(feature = "sync", test)]
+    fn smsg_group_list0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::read_unencrypted(&mut std::io::Cursor::new(&RAW0)).unwrap();
+        let t = match t {
+            ServerOpcodeMessage::SMSG_GROUP_LIST(t) => t,
+            opcode => panic!("incorrect opcode. Expected SMSG_GROUP_LIST, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(t.size() + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.write_unencrypted_server(&mut std::io::Cursor::new(&mut dest)).unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+    // Generated from `wow_message_parser/wowm/world/social/smsg_group_list.wowm` line 135.
+    #[cfg(feature = "tokio")]
+    #[cfg_attr(feature = "tokio", tokio::test)]
+    async fn tokio_smsg_group_list0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::tokio_read_unencrypted(&mut std::io::Cursor::new(&RAW0)).await.unwrap();
+        let t = match t {
+            ServerOpcodeMessage::SMSG_GROUP_LIST(t) => t,
+            opcode => panic!("incorrect opcode. Expected SMSG_GROUP_LIST, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(t.size() + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.tokio_write_unencrypted_server(&mut std::io::Cursor::new(&mut dest)).await.unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+    // Generated from `wow_message_parser/wowm/world/social/smsg_group_list.wowm` line 135.
+    #[cfg(feature = "async-std")]
+    #[cfg_attr(feature = "async-std", async_std::test)]
+    async fn astd_smsg_group_list0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::astd_read_unencrypted(&mut async_std::io::Cursor::new(&RAW0)).await.unwrap();
+        let t = match t {
+            ServerOpcodeMessage::SMSG_GROUP_LIST(t) => t,
+            opcode => panic!("incorrect opcode. Expected SMSG_GROUP_LIST, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(t.size() + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.astd_write_unencrypted_server(&mut async_std::io::Cursor::new(&mut dest)).await.unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord, Default)]

@@ -1,5 +1,15 @@
-#tag_all versions "1 2 3";
-
 cmsg CMSG_REQUEST_PARTY_MEMBER_STATS = 0x027F {
     Guid guid;
+} {
+    versions = "1 2 3";
+}
+
+test CMSG_REQUEST_PARTY_MEMBER_STATS {
+    guid = 3;
+} [
+    0x00, 0x0C, /* size */
+    0x7F, 0x02, 0x00, 0x00, /* opcode */
+    0x03, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, /* guid */
+] {
+    versions = "1.12";
 }

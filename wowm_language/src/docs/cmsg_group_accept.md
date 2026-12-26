@@ -24,6 +24,14 @@ CMSG have a header of 6 bytes.
 
 This message has no fields in the body.
 
+### Examples
+
+#### Example 1
+
+```c
+0, 4, // size
+114, 0, 0, 0, // opcode (114)
+```
 ## Client Version 3.3.5
 
 ### Wowm Representation

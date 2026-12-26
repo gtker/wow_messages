@@ -31,6 +31,17 @@ CMSG have a header of 6 bytes.
 | 0x0A | 8 / Little | [Guid](../types/packed-guid.md) | loot_master |  |
 | 0x12 | 4 / - | [ItemQuality](itemquality.md) | loot_threshold |  |
 
+### Examples
+
+#### Example 1
+
+```c
+0, 20, // size
+122, 0, 0, 0, // opcode (122)
+2, 0, 0, 0, // loot_setting: GroupLootSetting MASTER_LOOT (2)
+3, 0, 0, 0, 0, 0, 0, 0, // loot_master: Guid
+2, 0, 0, 0, // loot_threshold: ItemQuality UNCOMMON (2)
+```
 ## Client Version 2.4.3
 
 ### Wowm Representation

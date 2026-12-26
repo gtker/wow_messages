@@ -21,3 +21,17 @@ cmsg CMSG_LOOT_METHOD = 0x007A {
 } {
     versions = "3.3.5";
 }
+
+test CMSG_LOOT_METHOD {
+    loot_setting = MASTER_LOOT;
+    loot_master = 3;
+    loot_threshold = UNCOMMON;
+} [
+    0x00, 0x14, /* size */
+    0x7A, 0x00, 0x00, 0x00, /* opcode */
+    0x02, 0x00, 0x00, 0x00, /* loot_setting */
+    0x03, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, /* loot_master */
+    0x02, 0x00, 0x00, 0x00, /* loot_threshold */
+] {
+    versions = "1.12";
+}

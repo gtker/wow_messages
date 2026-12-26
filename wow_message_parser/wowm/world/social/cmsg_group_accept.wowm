@@ -7,3 +7,10 @@ cmsg CMSG_GROUP_ACCEPT = 0x72 {
 } {
     versions = "3.3.5";
 }
+
+test CMSG_GROUP_ACCEPT {} [
+    0x00, 0x04, /* size */
+    0x72, 0x00, 0x00, 0x00, /* opcode */
+] {
+    versions = "1.12";
+}

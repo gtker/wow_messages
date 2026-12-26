@@ -27,6 +27,15 @@ SMSG have a header of 4 bytes.
 | ------ | ----------------- | ---- | ---- | ------- |
 | 0x04 | - / - | CString | name |  |
 
+### Examples
+
+#### Example 1
+
+```c
+0, 13, // size
+111, 0, // opcode (111)
+72, 117, 109, 119, 97, 114, 108, 111, 99, 107, 0, // name: CString
+```
 ## Client Version 3.3.5
 
 ### Wowm Representation

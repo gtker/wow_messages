@@ -131,3 +131,55 @@ smsg SMSG_GROUP_LIST = 0x007D {
 } {
     versions = "3.3.5";
 }
+
+test SMSG_GROUP_LIST {
+    group_type = NORMAL;
+    flags = 0;
+    amount_of_members = 2;
+    members = [
+        {
+            name = "Humwarlock";
+            guid = 3;
+            status = ONLINE | PVP;
+            flags = 0;
+        },
+        {
+            name = "Hummage";
+            guid = 2;
+            status = NONE;
+            flags = 0;
+        },
+    ];
+    leader = 3;
+    loot_setting = MASTER_LOOT;
+    master_loot = 3;
+    loot_threshold = UNCOMMON;
+    dungeon_difficulty = 0;
+} [
+    0x00, 0x42, /* size */
+    0x7D, 0x00, /* opcode */
+    0x00, /* group_type */
+    0x00, /* flags */
+    0x02, 0x00, 0x00, 0x00, /* amount_of_members */
+    /* members: GroupListMember[amount_of_members] start */
+    /* members: GroupListMember[amount_of_members] 0 start */
+    0x48, 0x75, 0x6D, 0x77, 0x61, 0x72, 0x6C, 0x6F, 0x63, 0x6B, 0x00, /* name */
+    0x03, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, /* guid */
+    0x03, /* status */
+    0x00, /* flags */
+    /* members: GroupListMember[amount_of_members] 0 end */
+    /* members: GroupListMember[amount_of_members] 1 start */
+    0x48, 0x75, 0x6D, 0x6D, 0x61, 0x67, 0x65, 0x00, /* name */
+    0x02, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, /* guid */
+    0x00, /* status */
+    0x00, /* flags */
+    /* members: GroupListMember[amount_of_members] 1 end */
+    /* members: GroupListMember[amount_of_members] end */
+    0x03, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, /* leader */
+    0x02, /* loot_setting */
+    0x03, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, /* master_loot */
+    0x02, /* loot_threshold */
+    0x00, /* dungeon_difficulty */
+] {
+    versions = "1.12";
+}

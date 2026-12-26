@@ -55,3 +55,17 @@ smsg SMSG_PARTY_COMMAND_RESULT = 0x007F {
 } {
     paste_versions = "2.4.3 3";
 }
+
+test SMSG_PARTY_COMMAND_RESULT {
+    operation = INVITE;
+    member = "Hummage";
+    result = SUCCESS;
+} [
+    0x00, 0x12, /* size */
+    0x7F, 0x00, /* opcode */
+    0x00, 0x00, 0x00, 0x00, /* operation */
+    0x48, 0x75, 0x6D, 0x6D, 0x61, 0x67, 0x65, 0x00, /* member */
+    0x00, 0x00, 0x00, 0x00, /* result */
+] {
+    versions = "1.12";
+}

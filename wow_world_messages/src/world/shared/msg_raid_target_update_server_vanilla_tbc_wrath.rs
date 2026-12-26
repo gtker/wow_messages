@@ -1,11 +1,9 @@
 use std::io::{Read, Write};
 
-use crate::Guid;
 use crate::shared::raid_target_update_vanilla_tbc_wrath::RaidTargetUpdate;
-use wow_world_base::shared::raid_target_index_vanilla_tbc_wrath::RaidTargetIndex;
 use wow_world_base::shared::raid_target_update_type_vanilla_tbc_wrath::RaidTargetUpdateType;
 
-/// Auto generated from the original `wowm` in file [`wow_message_parser/wowm/world/raid/raid_target.wowm:26`](https://github.com/gtker/wow_messages/tree/main/wow_message_parser/wowm/world/raid/raid_target.wowm#L26):
+/// Auto generated from the original `wowm` in file [`wow_message_parser/wowm/world/raid/raid_target.wowm:30`](https://github.com/gtker/wow_messages/tree/main/wow_message_parser/wowm/world/raid/raid_target.wowm#L30):
 /// ```text
 /// smsg MSG_RAID_TARGET_UPDATE_Server = 0x0321 {
 ///     RaidTargetUpdateType update_type;
@@ -73,88 +71,6 @@ impl crate::Message for MSG_RAID_TARGET_UPDATE_Server {
     #[cfg(feature = "print-testcase")]
     fn message_name(&self) -> &'static str {
         "MSG_RAID_TARGET_UPDATE_Server"
-    }
-
-    #[cfg(feature = "print-testcase")]
-    fn to_test_case_string(&self) -> Option<String> {
-        use std::fmt::Write;
-        use crate::traits::Message;
-
-        let mut s = String::new();
-
-        writeln!(s, "test MSG_RAID_TARGET_UPDATE_Server {{").unwrap();
-        // Members
-        writeln!(s, "    update_type = {};", RaidTargetUpdateType::try_from(self.as_int()).unwrap().as_test_case_value()).unwrap();
-        match &self {
-            crate::shared::msg_raid_target_update_server_vanilla_tbc_wrath::MSG_RAID_TARGET_UPDATE_Server::Partial {
-                raid_target,
-            } => {
-                // raid_target: RaidTargetUpdate
-                writeln!(s, "    raid_target = {{").unwrap();
-                // Members
-                writeln!(s, "        index = {};", raid_target.index.as_test_case_value()).unwrap();
-                writeln!(s, "        guid = {};", raid_target.guid.guid()).unwrap();
-
-                writeln!(s, "    }};").unwrap();
-            }
-            crate::shared::msg_raid_target_update_server_vanilla_tbc_wrath::MSG_RAID_TARGET_UPDATE_Server::Full {
-                raid_targets,
-            } => {
-                writeln!(s, "    raid_targets = [").unwrap();
-                for v in raid_targets.as_slice() {
-                    writeln!(s, "        {{").unwrap();
-                    // Members
-                    writeln!(s, "            index = {};", v.index.as_test_case_value()).unwrap();
-                    writeln!(s, "            guid = {};", v.guid.guid()).unwrap();
-
-                    writeln!(s, "        }},").unwrap();
-                }
-                writeln!(s, "    ];").unwrap();
-            }
-        }
-
-
-        writeln!(s, "}} [").unwrap();
-
-        let [a, b] = (u16::try_from(self.size() + 2).unwrap()).to_be_bytes();
-        writeln!(s, "    {a:#04X}, {b:#04X}, /* size */").unwrap();
-        let [a, b] = 801_u16.to_le_bytes();
-        writeln!(s, "    {a:#04X}, {b:#04X}, /* opcode */").unwrap();
-        let mut bytes: Vec<u8> = Vec::new();
-        self.write_into_vec(&mut bytes).unwrap();
-        let mut bytes = bytes.into_iter();
-
-        crate::util::write_bytes(&mut s, &mut bytes, 1, "update_type", "    ");
-        match &self {
-            crate::shared::msg_raid_target_update_server_vanilla_tbc_wrath::MSG_RAID_TARGET_UPDATE_Server::Partial {
-                raid_target,
-            } => {
-                writeln!(s, "    /* raid_target: RaidTargetUpdate start */").unwrap();
-                crate::util::write_bytes(&mut s, &mut bytes, 1, "index", "        ");
-                crate::util::write_bytes(&mut s, &mut bytes, 8, "guid", "        ");
-                writeln!(s, "    /* raid_target: RaidTargetUpdate end */").unwrap();
-            }
-            crate::shared::msg_raid_target_update_server_vanilla_tbc_wrath::MSG_RAID_TARGET_UPDATE_Server::Full {
-                raid_targets,
-            } => {
-                writeln!(s, "    /* raid_targets: RaidTargetUpdate[8] start */").unwrap();
-                for (i, v) in raid_targets.iter().enumerate() {
-                    writeln!(s, "    /* raid_targets: RaidTargetUpdate[8] {i} start */").unwrap();
-                    crate::util::write_bytes(&mut s, &mut bytes, 1, "index", "        ");
-                    crate::util::write_bytes(&mut s, &mut bytes, 8, "guid", "        ");
-                    writeln!(s, "    /* raid_targets: RaidTargetUpdate[8] {i} end */").unwrap();
-                }
-                writeln!(s, "    /* raid_targets: RaidTargetUpdate[8] end */").unwrap();
-            }
-        }
-
-
-
-        writeln!(s, "] {{").unwrap();
-        writeln!(s, "    versions = \"{}\";", std::env::var("WOWM_TEST_CASE_WORLD_VERSION").unwrap_or("1 2 3".to_string())).unwrap();
-        writeln!(s, "}}\n").unwrap();
-
-        Some(s)
     }
 
     fn size_without_header(&self) -> u32 {
@@ -247,5 +163,257 @@ impl std::fmt::Display for MSG_RAID_TARGET_UPDATE_Server {
             Self::Full{ .. } => f.write_str("Full"),
         }
     }
+}
+
+#[cfg(all(feature = "vanilla", test))]
+mod test_vanilla {
+    #![allow(clippy::missing_const_for_fn)]
+    use super::*;
+    use super::super::*;
+    use crate::vanilla::opcodes::ServerOpcodeMessage;
+    use crate::Guid;
+    use crate::vanilla::*;
+
+    const HEADER_SIZE: usize = 2 + 2;
+    const RAW0: [u8; 14] = [ 0x00, 0x0C, 0x21, 0x03, 0x00, 0x00, 0x03, 0x00, 0x00,
+         0x00, 0x00, 0x00, 0x00, 0x00, ];
+
+    pub(crate) fn expected0() -> MSG_RAID_TARGET_UPDATE_Server {
+        MSG_RAID_TARGET_UPDATE_Server::Partial {
+            raid_target: RaidTargetUpdate {
+                index: RaidTargetIndex::Unknown0,
+                guid: Guid::new(0x3),
+            },
+        }
+    }
+
+    // Generated from `wow_message_parser/wowm/world/raid/raid_target.wowm` line 62.
+    #[cfg(feature = "sync")]
+    #[cfg_attr(feature = "sync", test)]
+    fn msg_raid_target_update_server0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::read_unencrypted(&mut std::io::Cursor::new(&RAW0)).unwrap();
+        let t = match t {
+            ServerOpcodeMessage::MSG_RAID_TARGET_UPDATE(t) => t,
+            opcode => panic!("incorrect opcode. Expected MSG_RAID_TARGET_UPDATE, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(t.size() + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.write_unencrypted_server(&mut std::io::Cursor::new(&mut dest)).unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+    // Generated from `wow_message_parser/wowm/world/raid/raid_target.wowm` line 62.
+    #[cfg(feature = "tokio")]
+    #[cfg_attr(feature = "tokio", tokio::test)]
+    async fn tokio_msg_raid_target_update_server0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::tokio_read_unencrypted(&mut std::io::Cursor::new(&RAW0)).await.unwrap();
+        let t = match t {
+            ServerOpcodeMessage::MSG_RAID_TARGET_UPDATE(t) => t,
+            opcode => panic!("incorrect opcode. Expected MSG_RAID_TARGET_UPDATE, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(t.size() + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.tokio_write_unencrypted_server(&mut std::io::Cursor::new(&mut dest)).await.unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+    // Generated from `wow_message_parser/wowm/world/raid/raid_target.wowm` line 62.
+    #[cfg(feature = "async-std")]
+    #[cfg_attr(feature = "async-std", async_std::test)]
+    async fn astd_msg_raid_target_update_server0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::astd_read_unencrypted(&mut async_std::io::Cursor::new(&RAW0)).await.unwrap();
+        let t = match t {
+            ServerOpcodeMessage::MSG_RAID_TARGET_UPDATE(t) => t,
+            opcode => panic!("incorrect opcode. Expected MSG_RAID_TARGET_UPDATE, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(t.size() + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.astd_write_unencrypted_server(&mut async_std::io::Cursor::new(&mut dest)).await.unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+}
+
+#[cfg(all(feature = "tbc", test))]
+mod test_tbc {
+    #![allow(clippy::missing_const_for_fn)]
+    use super::*;
+    use super::super::*;
+    use crate::tbc::opcodes::ServerOpcodeMessage;
+    use crate::Guid;
+    use crate::tbc::*;
+
+    const HEADER_SIZE: usize = 2 + 2;
+    const RAW0: [u8; 14] = [ 0x00, 0x0C, 0x21, 0x03, 0x00, 0x00, 0x03, 0x00, 0x00,
+         0x00, 0x00, 0x00, 0x00, 0x00, ];
+
+    pub(crate) fn expected0() -> MSG_RAID_TARGET_UPDATE_Server {
+        MSG_RAID_TARGET_UPDATE_Server::Partial {
+            raid_target: RaidTargetUpdate {
+                index: RaidTargetIndex::Unknown0,
+                guid: Guid::new(0x3),
+            },
+        }
+    }
+
+    // Generated from `wow_message_parser/wowm/world/raid/raid_target.wowm` line 62.
+    #[cfg(feature = "sync")]
+    #[cfg_attr(feature = "sync", test)]
+    fn msg_raid_target_update_server0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::read_unencrypted(&mut std::io::Cursor::new(&RAW0)).unwrap();
+        let t = match t {
+            ServerOpcodeMessage::MSG_RAID_TARGET_UPDATE(t) => t,
+            opcode => panic!("incorrect opcode. Expected MSG_RAID_TARGET_UPDATE, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(t.size() + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.write_unencrypted_server(&mut std::io::Cursor::new(&mut dest)).unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+    // Generated from `wow_message_parser/wowm/world/raid/raid_target.wowm` line 62.
+    #[cfg(feature = "tokio")]
+    #[cfg_attr(feature = "tokio", tokio::test)]
+    async fn tokio_msg_raid_target_update_server0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::tokio_read_unencrypted(&mut std::io::Cursor::new(&RAW0)).await.unwrap();
+        let t = match t {
+            ServerOpcodeMessage::MSG_RAID_TARGET_UPDATE(t) => t,
+            opcode => panic!("incorrect opcode. Expected MSG_RAID_TARGET_UPDATE, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(t.size() + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.tokio_write_unencrypted_server(&mut std::io::Cursor::new(&mut dest)).await.unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+    // Generated from `wow_message_parser/wowm/world/raid/raid_target.wowm` line 62.
+    #[cfg(feature = "async-std")]
+    #[cfg_attr(feature = "async-std", async_std::test)]
+    async fn astd_msg_raid_target_update_server0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::astd_read_unencrypted(&mut async_std::io::Cursor::new(&RAW0)).await.unwrap();
+        let t = match t {
+            ServerOpcodeMessage::MSG_RAID_TARGET_UPDATE(t) => t,
+            opcode => panic!("incorrect opcode. Expected MSG_RAID_TARGET_UPDATE, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(t.size() + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.astd_write_unencrypted_server(&mut async_std::io::Cursor::new(&mut dest)).await.unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+}
+
+#[cfg(all(feature = "wrath", test))]
+mod test_wrath {
+    #![allow(clippy::missing_const_for_fn)]
+    use super::*;
+    use super::super::*;
+    use crate::wrath::opcodes::ServerOpcodeMessage;
+    use crate::Guid;
+    use crate::wrath::*;
+
+    const HEADER_SIZE: usize = 2 + 2;
+    const RAW0: [u8; 14] = [ 0x00, 0x0C, 0x21, 0x03, 0x00, 0x00, 0x03, 0x00, 0x00,
+         0x00, 0x00, 0x00, 0x00, 0x00, ];
+
+    pub(crate) fn expected0() -> MSG_RAID_TARGET_UPDATE_Server {
+        MSG_RAID_TARGET_UPDATE_Server::Partial {
+            raid_target: RaidTargetUpdate {
+                index: RaidTargetIndex::Unknown0,
+                guid: Guid::new(0x3),
+            },
+        }
+    }
+
+    // Generated from `wow_message_parser/wowm/world/raid/raid_target.wowm` line 62.
+    #[cfg(feature = "sync")]
+    #[cfg_attr(feature = "sync", test)]
+    fn msg_raid_target_update_server0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::read_unencrypted(&mut std::io::Cursor::new(&RAW0)).unwrap();
+        let t = match t {
+            ServerOpcodeMessage::MSG_RAID_TARGET_UPDATE(t) => t,
+            opcode => panic!("incorrect opcode. Expected MSG_RAID_TARGET_UPDATE, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(t.size() + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.write_unencrypted_server(&mut std::io::Cursor::new(&mut dest)).unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+    // Generated from `wow_message_parser/wowm/world/raid/raid_target.wowm` line 62.
+    #[cfg(feature = "tokio")]
+    #[cfg_attr(feature = "tokio", tokio::test)]
+    async fn tokio_msg_raid_target_update_server0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::tokio_read_unencrypted(&mut std::io::Cursor::new(&RAW0)).await.unwrap();
+        let t = match t {
+            ServerOpcodeMessage::MSG_RAID_TARGET_UPDATE(t) => t,
+            opcode => panic!("incorrect opcode. Expected MSG_RAID_TARGET_UPDATE, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(t.size() + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.tokio_write_unencrypted_server(&mut std::io::Cursor::new(&mut dest)).await.unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+    // Generated from `wow_message_parser/wowm/world/raid/raid_target.wowm` line 62.
+    #[cfg(feature = "async-std")]
+    #[cfg_attr(feature = "async-std", async_std::test)]
+    async fn astd_msg_raid_target_update_server0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::astd_read_unencrypted(&mut async_std::io::Cursor::new(&RAW0)).await.unwrap();
+        let t = match t {
+            ServerOpcodeMessage::MSG_RAID_TARGET_UPDATE(t) => t,
+            opcode => panic!("incorrect opcode. Expected MSG_RAID_TARGET_UPDATE, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(t.size() + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.astd_write_unencrypted_server(&mut async_std::io::Cursor::new(&mut dest)).await.unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
 }
 
