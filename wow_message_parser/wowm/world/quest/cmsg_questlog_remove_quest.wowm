@@ -1,5 +1,15 @@
-#tag_all versions "1 2 3";
-
 cmsg CMSG_QUESTLOG_REMOVE_QUEST = 0x0194 {
     u8 slot;
+} {
+    versions = "1 2 3";
+}
+
+test CMSG_QUESTLOG_REMOVE_QUEST {
+    slot = 0;
+} [
+    0x00, 0x05, /* size */
+    0x94, 0x01, 0x00, 0x00, /* opcode */
+    0x00, /* slot */
+] {
+    versions = "1.12";
 }

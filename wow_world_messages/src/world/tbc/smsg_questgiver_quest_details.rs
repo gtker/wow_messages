@@ -3,11 +3,11 @@ use std::io::{Read, Write};
 use crate::Guid;
 use crate::shared::gold_vanilla_tbc_wrath::Gold;
 use crate::tbc::{
-    QuestDetailsEmote, QuestItemReward,
+    QuestDetailsEmote, QuestGiverReward,
 };
 use std::time::Duration;
 
-/// Auto generated from the original `wowm` in file [`wow_message_parser/wowm/world/quest/smsg_questgiver_quest_details.wowm:27`](https://github.com/gtker/wow_messages/tree/main/wow_message_parser/wowm/world/quest/smsg_questgiver_quest_details.wowm#L27):
+/// Auto generated from the original `wowm` in file [`wow_message_parser/wowm/world/quest/smsg_questgiver_quest_details.wowm:35`](https://github.com/gtker/wow_messages/tree/main/wow_message_parser/wowm/world/quest/smsg_questgiver_quest_details.wowm#L35):
 /// ```text
 /// smsg SMSG_QUESTGIVER_QUEST_DETAILS = 0x0188 {
 ///     Guid guid;
@@ -18,9 +18,9 @@ use std::time::Duration;
 ///     Bool32 auto_finish;
 ///     u32 suggested_players;
 ///     u32 amount_of_choice_item_rewards;
-///     QuestItemReward[amount_of_choice_item_rewards] choice_item_rewards;
+///     QuestGiverReward[amount_of_choice_item_rewards] choice_item_rewards;
 ///     u32 amount_of_item_rewards;
-///     QuestItemReward[amount_of_item_rewards] item_rewards;
+///     QuestGiverReward[amount_of_item_rewards] item_rewards;
 ///     Gold money_reward;
 ///     u32 honor_reward;
 ///     Spell reward_spell;
@@ -39,8 +39,8 @@ pub struct SMSG_QUESTGIVER_QUEST_DETAILS {
     pub objectives: String,
     pub auto_finish: bool,
     pub suggested_players: u32,
-    pub choice_item_rewards: Vec<QuestItemReward>,
-    pub item_rewards: Vec<QuestItemReward>,
+    pub choice_item_rewards: Vec<QuestGiverReward>,
+    pub item_rewards: Vec<QuestGiverReward>,
     pub money_reward: Gold,
     pub honor_reward: u32,
     /// mangosone: reward spell, this spell will display (icon) (casted if RewSpellCast==0)
@@ -91,17 +91,17 @@ impl SMSG_QUESTGIVER_QUEST_DETAILS {
         // amount_of_choice_item_rewards: u32
         let amount_of_choice_item_rewards = crate::util::read_u32_le(&mut r)?;
 
-        // choice_item_rewards: QuestItemReward[amount_of_choice_item_rewards]
+        // choice_item_rewards: QuestGiverReward[amount_of_choice_item_rewards]
         let choice_item_rewards = {
             let mut choice_item_rewards = Vec::with_capacity(amount_of_choice_item_rewards as usize);
 
-            let allocation_size = u64::from(amount_of_choice_item_rewards) * 8;
+            let allocation_size = u64::from(amount_of_choice_item_rewards) * 12;
             if allocation_size > crate::errors::MAX_ALLOCATION_SIZE {
                 return Err(crate::errors::ParseErrorKind::AllocationTooLargeError(allocation_size));
             }
 
             for _ in 0..amount_of_choice_item_rewards {
-                choice_item_rewards.push(QuestItemReward::read(&mut r)?);
+                choice_item_rewards.push(QuestGiverReward::read(&mut r)?);
             }
             choice_item_rewards
         };
@@ -109,17 +109,17 @@ impl SMSG_QUESTGIVER_QUEST_DETAILS {
         // amount_of_item_rewards: u32
         let amount_of_item_rewards = crate::util::read_u32_le(&mut r)?;
 
-        // item_rewards: QuestItemReward[amount_of_item_rewards]
+        // item_rewards: QuestGiverReward[amount_of_item_rewards]
         let item_rewards = {
             let mut item_rewards = Vec::with_capacity(amount_of_item_rewards as usize);
 
-            let allocation_size = u64::from(amount_of_item_rewards) * 8;
+            let allocation_size = u64::from(amount_of_item_rewards) * 12;
             if allocation_size > crate::errors::MAX_ALLOCATION_SIZE {
                 return Err(crate::errors::ParseErrorKind::AllocationTooLargeError(allocation_size));
             }
 
             for _ in 0..amount_of_item_rewards {
-                item_rewards.push(QuestItemReward::read(&mut r)?);
+                item_rewards.push(QuestGiverReward::read(&mut r)?);
             }
             item_rewards
         };
@@ -209,6 +209,7 @@ impl crate::Message for SMSG_QUESTGIVER_QUEST_DETAILS {
             // Members
             writeln!(s, "            item = {};", v.item).unwrap();
             writeln!(s, "            item_count = {};", v.item_count).unwrap();
+            writeln!(s, "            display_id = {};", v.display_id).unwrap();
 
             writeln!(s, "        }},").unwrap();
         }
@@ -220,6 +221,7 @@ impl crate::Message for SMSG_QUESTGIVER_QUEST_DETAILS {
             // Members
             writeln!(s, "            item = {};", v.item).unwrap();
             writeln!(s, "            item_count = {};", v.item_count).unwrap();
+            writeln!(s, "            display_id = {};", v.display_id).unwrap();
 
             writeln!(s, "        }},").unwrap();
         }
@@ -260,25 +262,27 @@ impl crate::Message for SMSG_QUESTGIVER_QUEST_DETAILS {
         crate::util::write_bytes(&mut s, &mut bytes, 4, "suggested_players", "    ");
         crate::util::write_bytes(&mut s, &mut bytes, 4, "amount_of_choice_item_rewards", "    ");
         if !self.choice_item_rewards.is_empty() {
-            writeln!(s, "    /* choice_item_rewards: QuestItemReward[amount_of_choice_item_rewards] start */").unwrap();
+            writeln!(s, "    /* choice_item_rewards: QuestGiverReward[amount_of_choice_item_rewards] start */").unwrap();
             for (i, v) in self.choice_item_rewards.iter().enumerate() {
-                writeln!(s, "    /* choice_item_rewards: QuestItemReward[amount_of_choice_item_rewards] {i} start */").unwrap();
+                writeln!(s, "    /* choice_item_rewards: QuestGiverReward[amount_of_choice_item_rewards] {i} start */").unwrap();
                 crate::util::write_bytes(&mut s, &mut bytes, 4, "item", "        ");
                 crate::util::write_bytes(&mut s, &mut bytes, 4, "item_count", "        ");
-                writeln!(s, "    /* choice_item_rewards: QuestItemReward[amount_of_choice_item_rewards] {i} end */").unwrap();
+                crate::util::write_bytes(&mut s, &mut bytes, 4, "display_id", "        ");
+                writeln!(s, "    /* choice_item_rewards: QuestGiverReward[amount_of_choice_item_rewards] {i} end */").unwrap();
             }
-            writeln!(s, "    /* choice_item_rewards: QuestItemReward[amount_of_choice_item_rewards] end */").unwrap();
+            writeln!(s, "    /* choice_item_rewards: QuestGiverReward[amount_of_choice_item_rewards] end */").unwrap();
         }
         crate::util::write_bytes(&mut s, &mut bytes, 4, "amount_of_item_rewards", "    ");
         if !self.item_rewards.is_empty() {
-            writeln!(s, "    /* item_rewards: QuestItemReward[amount_of_item_rewards] start */").unwrap();
+            writeln!(s, "    /* item_rewards: QuestGiverReward[amount_of_item_rewards] start */").unwrap();
             for (i, v) in self.item_rewards.iter().enumerate() {
-                writeln!(s, "    /* item_rewards: QuestItemReward[amount_of_item_rewards] {i} start */").unwrap();
+                writeln!(s, "    /* item_rewards: QuestGiverReward[amount_of_item_rewards] {i} start */").unwrap();
                 crate::util::write_bytes(&mut s, &mut bytes, 4, "item", "        ");
                 crate::util::write_bytes(&mut s, &mut bytes, 4, "item_count", "        ");
-                writeln!(s, "    /* item_rewards: QuestItemReward[amount_of_item_rewards] {i} end */").unwrap();
+                crate::util::write_bytes(&mut s, &mut bytes, 4, "display_id", "        ");
+                writeln!(s, "    /* item_rewards: QuestGiverReward[amount_of_item_rewards] {i} end */").unwrap();
             }
-            writeln!(s, "    /* item_rewards: QuestItemReward[amount_of_item_rewards] end */").unwrap();
+            writeln!(s, "    /* item_rewards: QuestGiverReward[amount_of_item_rewards] end */").unwrap();
         }
         crate::util::write_bytes(&mut s, &mut bytes, 4, "money_reward", "    ");
         crate::util::write_bytes(&mut s, &mut bytes, 4, "honor_reward", "    ");
@@ -346,7 +350,7 @@ impl crate::Message for SMSG_QUESTGIVER_QUEST_DETAILS {
         // amount_of_choice_item_rewards: u32
         w.write_all(&(self.choice_item_rewards.len() as u32).to_le_bytes())?;
 
-        // choice_item_rewards: QuestItemReward[amount_of_choice_item_rewards]
+        // choice_item_rewards: QuestGiverReward[amount_of_choice_item_rewards]
         for i in self.choice_item_rewards.iter() {
             i.write_into_vec(&mut w)?;
         }
@@ -354,7 +358,7 @@ impl crate::Message for SMSG_QUESTGIVER_QUEST_DETAILS {
         // amount_of_item_rewards: u32
         w.write_all(&(self.item_rewards.len() as u32).to_le_bytes())?;
 
-        // item_rewards: QuestItemReward[amount_of_item_rewards]
+        // item_rewards: QuestGiverReward[amount_of_item_rewards]
         for i in self.item_rewards.iter() {
             i.write_into_vec(&mut w)?;
         }
@@ -404,9 +408,9 @@ impl SMSG_QUESTGIVER_QUEST_DETAILS {
         + 4 // auto_finish: Bool32
         + 4 // suggested_players: u32
         + 4 // amount_of_choice_item_rewards: u32
-        + self.choice_item_rewards.len() * 8 // choice_item_rewards: QuestItemReward[amount_of_choice_item_rewards]
+        + self.choice_item_rewards.len() * 12 // choice_item_rewards: QuestGiverReward[amount_of_choice_item_rewards]
         + 4 // amount_of_item_rewards: u32
-        + self.item_rewards.len() * 8 // item_rewards: QuestItemReward[amount_of_item_rewards]
+        + self.item_rewards.len() * 12 // item_rewards: QuestGiverReward[amount_of_item_rewards]
         + 4 // money_reward: Gold
         + 4 // honor_reward: u32
         + 4 // reward_spell: Spell

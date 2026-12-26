@@ -260744,9 +260744,21 @@
               "world_version_tag": "specific",
               "versions": [
                 {
+                  "major": 1,
+                  "minor": null,
+                  "patch": null,
+                  "build": null
+                },
+                {
+                  "major": 2,
+                  "minor": null,
+                  "patch": null,
+                  "build": null
+                },
+                {
                   "major": 3,
-                  "minor": 3,
-                  "patch": 5,
+                  "minor": null,
+                  "patch": null,
                   "build": null
                 }
               ]
@@ -260756,8 +260768,8 @@
         "tests": [],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/quest/smsg_questgiver_quest_details.wowm",
-          "start_position": 52,
-          "end_position": 58
+          "start_position": 8,
+          "end_position": 14
         },
         "only_has_io_error": true,
         "has_manual_size_field": false,
@@ -561929,14 +561941,14 @@
                 "inner_type": {
                   "array_type_tag": "Struct",
                   "struct_data": {
-                    "name": "QuestItemReward",
+                    "name": "QuestGiverReward",
                     "object_type": {
                       "container_type_tag": "Struct"
                     },
                     "sizes": {
                       "constant_sized": true,
-                      "minimum_size": 8,
-                      "maximum_size": 8
+                      "minimum_size": 12,
+                      "maximum_size": 12
                     },
                     "members": [
                       {
@@ -561957,6 +561969,21 @@
                         "struct_member_tag": "Definition",
                         "struct_member_content": {
                           "name": "item_count",
+                          "data_type": {
+                            "data_type_tag": "Integer",
+                            "integer_type": "U32"
+                          },
+                          "constant_value": null,
+                          "used_as_size_in": null,
+                          "size_of_fields_before_size": null,
+                          "used_in_if": false,
+                          "tags": {}
+                        }
+                      },
+                      {
+                        "struct_member_tag": "Definition",
+                        "struct_member_content": {
+                          "name": "display_id",
                           "data_type": {
                             "data_type_tag": "Integer",
                             "integer_type": "U32"
@@ -561999,9 +562026,9 @@
                     },
                     "tests": [],
                     "file_info": {
-                      "file_name": "wow_message_parser/wowm/world/quest/quest_common.wowm",
-                      "start_position": 134,
-                      "end_position": 139
+                      "file_name": "wow_message_parser/wowm/world/quest/smsg_questgiver_quest_details.wowm",
+                      "start_position": 8,
+                      "end_position": 14
                     },
                     "only_has_io_error": true,
                     "has_manual_size_field": false,
@@ -562014,6 +562041,11 @@
                       },
                       {
                         "name": "item_count",
+                        "is_elseif_flag": false,
+                        "enum_part_of_separate_statements": false
+                      },
+                      {
+                        "name": "display_id",
                         "is_elseif_flag": false,
                         "enum_part_of_separate_statements": false
                       }
@@ -562058,14 +562090,14 @@
                 "inner_type": {
                   "array_type_tag": "Struct",
                   "struct_data": {
-                    "name": "QuestItemReward",
+                    "name": "QuestGiverReward",
                     "object_type": {
                       "container_type_tag": "Struct"
                     },
                     "sizes": {
                       "constant_sized": true,
-                      "minimum_size": 8,
-                      "maximum_size": 8
+                      "minimum_size": 12,
+                      "maximum_size": 12
                     },
                     "members": [
                       {
@@ -562086,6 +562118,21 @@
                         "struct_member_tag": "Definition",
                         "struct_member_content": {
                           "name": "item_count",
+                          "data_type": {
+                            "data_type_tag": "Integer",
+                            "integer_type": "U32"
+                          },
+                          "constant_value": null,
+                          "used_as_size_in": null,
+                          "size_of_fields_before_size": null,
+                          "used_in_if": false,
+                          "tags": {}
+                        }
+                      },
+                      {
+                        "struct_member_tag": "Definition",
+                        "struct_member_content": {
+                          "name": "display_id",
                           "data_type": {
                             "data_type_tag": "Integer",
                             "integer_type": "U32"
@@ -562128,9 +562175,9 @@
                     },
                     "tests": [],
                     "file_info": {
-                      "file_name": "wow_message_parser/wowm/world/quest/quest_common.wowm",
-                      "start_position": 134,
-                      "end_position": 139
+                      "file_name": "wow_message_parser/wowm/world/quest/smsg_questgiver_quest_details.wowm",
+                      "start_position": 8,
+                      "end_position": 14
                     },
                     "only_has_io_error": true,
                     "has_manual_size_field": false,
@@ -562143,6 +562190,11 @@
                       },
                       {
                         "name": "item_count",
+                        "is_elseif_flag": false,
+                        "enum_part_of_separate_statements": false
+                      },
+                      {
+                        "name": "display_id",
                         "is_elseif_flag": false,
                         "enum_part_of_separate_statements": false
                       }
@@ -563205,12 +563257,842 @@
               "start_position": 103,
               "end_position": 171
             }
+          },
+          {
+            "subject": "SMSG_QUESTGIVER_QUEST_DETAILS",
+            "members": [
+              {
+                "variable_name": "guid",
+                "value": {
+                  "test_value_tag": "Guid",
+                  "content": {
+                    "value": "17379390986047797064",
+                    "original_string": "17379390986047797064"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "quest_id",
+                "value": {
+                  "test_value_tag": "Integer",
+                  "content": {
+                    "value": "332",
+                    "original_string": "332"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "title",
+                "value": {
+                  "test_value_tag": "String",
+                  "content": "Wine Shop Advert"
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "details",
+                "value": {
+                  "test_value_tag": "String",
+                  "content": "If you talk to anyone about wine, then you know we Gallinas sell the best wine in Stormwind.  And we're not far, still in the Trade District along the city's lovely canals.$B$BHere, take this pamphlet.  Bring it to my sister Suzetta at our shop for a complimentary bottle of our famous pinot noir.  You won't regret it!"
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "objectives",
+                "value": {
+                  "test_value_tag": "String",
+                  "content": "Go to the Gallina Winery, and bring Suzetta Gallina the Wine Ticket for a free bottle of wine."
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "auto_finish",
+                "value": {
+                  "test_value_tag": "Bool",
+                  "content": true
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "amount_of_choice_item_rewards",
+                "value": {
+                  "test_value_tag": "Integer",
+                  "content": {
+                    "value": "0",
+                    "original_string": "0"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "choice_item_rewards",
+                "value": {
+                  "test_value_tag": "Array",
+                  "content": {
+                    "values": [],
+                    "size": {
+                      "array_size_tag": "Variable",
+                      "size": "amount_of_choice_item_rewards"
+                    }
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "amount_of_item_rewards",
+                "value": {
+                  "test_value_tag": "Integer",
+                  "content": {
+                    "value": "1",
+                    "original_string": "1"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "item_rewards",
+                "value": {
+                  "test_value_tag": "ArrayOfSubObject",
+                  "content": {
+                    "type_name": "QuestGiverReward",
+                    "members": [
+                      [
+                        {
+                          "variable_name": "item",
+                          "value": {
+                            "test_value_tag": "Integer",
+                            "content": {
+                              "value": "2723",
+                              "original_string": "2723"
+                            }
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "item_count",
+                          "value": {
+                            "test_value_tag": "Integer",
+                            "content": {
+                              "value": "1",
+                              "original_string": "1"
+                            }
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "display_id",
+                          "value": {
+                            "test_value_tag": "Integer",
+                            "content": {
+                              "value": "18079",
+                              "original_string": "18079"
+                            }
+                          },
+                          "tags": {}
+                        }
+                      ]
+                    ],
+                    "size": {
+                      "array_size_tag": "Variable",
+                      "size": "amount_of_item_rewards"
+                    }
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "money_reward",
+                "value": {
+                  "test_value_tag": "Gold",
+                  "content": {
+                    "value": "0",
+                    "original_string": "0"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "reward_spell",
+                "value": {
+                  "test_value_tag": "Integer",
+                  "content": {
+                    "value": "0",
+                    "original_string": "0"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "amount_of_emotes",
+                "value": {
+                  "test_value_tag": "Integer",
+                  "content": {
+                    "value": "4",
+                    "original_string": "4"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "emotes",
+                "value": {
+                  "test_value_tag": "ArrayOfSubObject",
+                  "content": {
+                    "type_name": "QuestDetailsEmote",
+                    "members": [
+                      [
+                        {
+                          "variable_name": "emote",
+                          "value": {
+                            "test_value_tag": "Integer",
+                            "content": {
+                              "value": "0",
+                              "original_string": "0"
+                            }
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "emote_delay",
+                          "value": {
+                            "test_value_tag": "Milliseconds",
+                            "content": {
+                              "value": "0",
+                              "original_string": "0"
+                            }
+                          },
+                          "tags": {}
+                        }
+                      ],
+                      [
+                        {
+                          "variable_name": "emote",
+                          "value": {
+                            "test_value_tag": "Integer",
+                            "content": {
+                              "value": "0",
+                              "original_string": "0"
+                            }
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "emote_delay",
+                          "value": {
+                            "test_value_tag": "Milliseconds",
+                            "content": {
+                              "value": "0",
+                              "original_string": "0"
+                            }
+                          },
+                          "tags": {}
+                        }
+                      ],
+                      [
+                        {
+                          "variable_name": "emote",
+                          "value": {
+                            "test_value_tag": "Integer",
+                            "content": {
+                              "value": "0",
+                              "original_string": "0"
+                            }
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "emote_delay",
+                          "value": {
+                            "test_value_tag": "Milliseconds",
+                            "content": {
+                              "value": "0",
+                              "original_string": "0"
+                            }
+                          },
+                          "tags": {}
+                        }
+                      ],
+                      [
+                        {
+                          "variable_name": "emote",
+                          "value": {
+                            "test_value_tag": "Integer",
+                            "content": {
+                              "value": "0",
+                              "original_string": "0"
+                            }
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "emote_delay",
+                          "value": {
+                            "test_value_tag": "Milliseconds",
+                            "content": {
+                              "value": "0",
+                              "original_string": "0"
+                            }
+                          },
+                          "tags": {}
+                        }
+                      ]
+                    ],
+                    "size": {
+                      "array_size_tag": "Variable",
+                      "size": "amount_of_emotes"
+                    }
+                  }
+                },
+                "tags": {}
+              }
+            ],
+            "raw_bytes": [
+              2,
+              2,
+              136,
+              1,
+              72,
+              55,
+              1,
+              152,
+              5,
+              0,
+              48,
+              241,
+              76,
+              1,
+              0,
+              0,
+              87,
+              105,
+              110,
+              101,
+              32,
+              83,
+              104,
+              111,
+              112,
+              32,
+              65,
+              100,
+              118,
+              101,
+              114,
+              116,
+              0,
+              73,
+              102,
+              32,
+              121,
+              111,
+              117,
+              32,
+              116,
+              97,
+              108,
+              107,
+              32,
+              116,
+              111,
+              32,
+              97,
+              110,
+              121,
+              111,
+              110,
+              101,
+              32,
+              97,
+              98,
+              111,
+              117,
+              116,
+              32,
+              119,
+              105,
+              110,
+              101,
+              44,
+              32,
+              116,
+              104,
+              101,
+              110,
+              32,
+              121,
+              111,
+              117,
+              32,
+              107,
+              110,
+              111,
+              119,
+              32,
+              119,
+              101,
+              32,
+              71,
+              97,
+              108,
+              108,
+              105,
+              110,
+              97,
+              115,
+              32,
+              115,
+              101,
+              108,
+              108,
+              32,
+              116,
+              104,
+              101,
+              32,
+              98,
+              101,
+              115,
+              116,
+              32,
+              119,
+              105,
+              110,
+              101,
+              32,
+              105,
+              110,
+              32,
+              83,
+              116,
+              111,
+              114,
+              109,
+              119,
+              105,
+              110,
+              100,
+              46,
+              32,
+              32,
+              65,
+              110,
+              100,
+              32,
+              119,
+              101,
+              39,
+              114,
+              101,
+              32,
+              110,
+              111,
+              116,
+              32,
+              102,
+              97,
+              114,
+              44,
+              32,
+              115,
+              116,
+              105,
+              108,
+              108,
+              32,
+              105,
+              110,
+              32,
+              116,
+              104,
+              101,
+              32,
+              84,
+              114,
+              97,
+              100,
+              101,
+              32,
+              68,
+              105,
+              115,
+              116,
+              114,
+              105,
+              99,
+              116,
+              32,
+              97,
+              108,
+              111,
+              110,
+              103,
+              32,
+              116,
+              104,
+              101,
+              32,
+              99,
+              105,
+              116,
+              121,
+              39,
+              115,
+              32,
+              108,
+              111,
+              118,
+              101,
+              108,
+              121,
+              32,
+              99,
+              97,
+              110,
+              97,
+              108,
+              115,
+              46,
+              36,
+              66,
+              36,
+              66,
+              72,
+              101,
+              114,
+              101,
+              44,
+              32,
+              116,
+              97,
+              107,
+              101,
+              32,
+              116,
+              104,
+              105,
+              115,
+              32,
+              112,
+              97,
+              109,
+              112,
+              104,
+              108,
+              101,
+              116,
+              46,
+              32,
+              32,
+              66,
+              114,
+              105,
+              110,
+              103,
+              32,
+              105,
+              116,
+              32,
+              116,
+              111,
+              32,
+              109,
+              121,
+              32,
+              115,
+              105,
+              115,
+              116,
+              101,
+              114,
+              32,
+              83,
+              117,
+              122,
+              101,
+              116,
+              116,
+              97,
+              32,
+              97,
+              116,
+              32,
+              111,
+              117,
+              114,
+              32,
+              115,
+              104,
+              111,
+              112,
+              32,
+              102,
+              111,
+              114,
+              32,
+              97,
+              32,
+              99,
+              111,
+              109,
+              112,
+              108,
+              105,
+              109,
+              101,
+              110,
+              116,
+              97,
+              114,
+              121,
+              32,
+              98,
+              111,
+              116,
+              116,
+              108,
+              101,
+              32,
+              111,
+              102,
+              32,
+              111,
+              117,
+              114,
+              32,
+              102,
+              97,
+              109,
+              111,
+              117,
+              115,
+              32,
+              112,
+              105,
+              110,
+              111,
+              116,
+              32,
+              110,
+              111,
+              105,
+              114,
+              46,
+              32,
+              32,
+              89,
+              111,
+              117,
+              32,
+              119,
+              111,
+              110,
+              39,
+              116,
+              32,
+              114,
+              101,
+              103,
+              114,
+              101,
+              116,
+              32,
+              105,
+              116,
+              33,
+              0,
+              71,
+              111,
+              32,
+              116,
+              111,
+              32,
+              116,
+              104,
+              101,
+              32,
+              71,
+              97,
+              108,
+              108,
+              105,
+              110,
+              97,
+              32,
+              87,
+              105,
+              110,
+              101,
+              114,
+              121,
+              44,
+              32,
+              97,
+              110,
+              100,
+              32,
+              98,
+              114,
+              105,
+              110,
+              103,
+              32,
+              83,
+              117,
+              122,
+              101,
+              116,
+              116,
+              97,
+              32,
+              71,
+              97,
+              108,
+              108,
+              105,
+              110,
+              97,
+              32,
+              116,
+              104,
+              101,
+              32,
+              87,
+              105,
+              110,
+              101,
+              32,
+              84,
+              105,
+              99,
+              107,
+              101,
+              116,
+              32,
+              102,
+              111,
+              114,
+              32,
+              97,
+              32,
+              102,
+              114,
+              101,
+              101,
+              32,
+              98,
+              111,
+              116,
+              116,
+              108,
+              101,
+              32,
+              111,
+              102,
+              32,
+              119,
+              105,
+              110,
+              101,
+              46,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              163,
+              10,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              159,
+              70,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              4,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "tags": {
+              "version": {
+                "version_type_tag": "world",
+                "version_type": {
+                  "world_version_tag": "specific",
+                  "versions": [
+                    {
+                      "major": 1,
+                      "minor": 12,
+                      "patch": null,
+                      "build": null
+                    }
+                  ]
+                }
+              }
+            },
+            "file_info": {
+              "file_name": "wow_message_parser/wowm/world/quest/smsg_questgiver_quest_details.wowm",
+              "start_position": 173,
+              "end_position": 253
+            }
           }
         ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/quest/smsg_questgiver_quest_details.wowm",
-          "start_position": 8,
-          "end_position": 25
+          "start_position": 16,
+          "end_position": 33
         },
         "only_has_io_error": false,
         "has_manual_size_field": false,
@@ -563426,14 +564308,14 @@
                 "inner_type": {
                   "array_type_tag": "Struct",
                   "struct_data": {
-                    "name": "QuestItemReward",
+                    "name": "QuestGiverReward",
                     "object_type": {
                       "container_type_tag": "Struct"
                     },
                     "sizes": {
                       "constant_sized": true,
-                      "minimum_size": 8,
-                      "maximum_size": 8
+                      "minimum_size": 12,
+                      "maximum_size": 12
                     },
                     "members": [
                       {
@@ -563454,6 +564336,21 @@
                         "struct_member_tag": "Definition",
                         "struct_member_content": {
                           "name": "item_count",
+                          "data_type": {
+                            "data_type_tag": "Integer",
+                            "integer_type": "U32"
+                          },
+                          "constant_value": null,
+                          "used_as_size_in": null,
+                          "size_of_fields_before_size": null,
+                          "used_in_if": false,
+                          "tags": {}
+                        }
+                      },
+                      {
+                        "struct_member_tag": "Definition",
+                        "struct_member_content": {
+                          "name": "display_id",
                           "data_type": {
                             "data_type_tag": "Integer",
                             "integer_type": "U32"
@@ -563496,9 +564393,9 @@
                     },
                     "tests": [],
                     "file_info": {
-                      "file_name": "wow_message_parser/wowm/world/quest/quest_common.wowm",
-                      "start_position": 134,
-                      "end_position": 139
+                      "file_name": "wow_message_parser/wowm/world/quest/smsg_questgiver_quest_details.wowm",
+                      "start_position": 8,
+                      "end_position": 14
                     },
                     "only_has_io_error": true,
                     "has_manual_size_field": false,
@@ -563511,6 +564408,11 @@
                       },
                       {
                         "name": "item_count",
+                        "is_elseif_flag": false,
+                        "enum_part_of_separate_statements": false
+                      },
+                      {
+                        "name": "display_id",
                         "is_elseif_flag": false,
                         "enum_part_of_separate_statements": false
                       }
@@ -563555,14 +564457,14 @@
                 "inner_type": {
                   "array_type_tag": "Struct",
                   "struct_data": {
-                    "name": "QuestItemReward",
+                    "name": "QuestGiverReward",
                     "object_type": {
                       "container_type_tag": "Struct"
                     },
                     "sizes": {
                       "constant_sized": true,
-                      "minimum_size": 8,
-                      "maximum_size": 8
+                      "minimum_size": 12,
+                      "maximum_size": 12
                     },
                     "members": [
                       {
@@ -563583,6 +564485,21 @@
                         "struct_member_tag": "Definition",
                         "struct_member_content": {
                           "name": "item_count",
+                          "data_type": {
+                            "data_type_tag": "Integer",
+                            "integer_type": "U32"
+                          },
+                          "constant_value": null,
+                          "used_as_size_in": null,
+                          "size_of_fields_before_size": null,
+                          "used_in_if": false,
+                          "tags": {}
+                        }
+                      },
+                      {
+                        "struct_member_tag": "Definition",
+                        "struct_member_content": {
+                          "name": "display_id",
                           "data_type": {
                             "data_type_tag": "Integer",
                             "integer_type": "U32"
@@ -563625,9 +564542,9 @@
                     },
                     "tests": [],
                     "file_info": {
-                      "file_name": "wow_message_parser/wowm/world/quest/quest_common.wowm",
-                      "start_position": 134,
-                      "end_position": 139
+                      "file_name": "wow_message_parser/wowm/world/quest/smsg_questgiver_quest_details.wowm",
+                      "start_position": 8,
+                      "end_position": 14
                     },
                     "only_has_io_error": true,
                     "has_manual_size_field": false,
@@ -563640,6 +564557,11 @@
                       },
                       {
                         "name": "item_count",
+                        "is_elseif_flag": false,
+                        "enum_part_of_separate_statements": false
+                      },
+                      {
+                        "name": "display_id",
                         "is_elseif_flag": false,
                         "enum_part_of_separate_statements": false
                       }
@@ -563885,8 +564807,8 @@
         "tests": [],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/quest/smsg_questgiver_quest_details.wowm",
-          "start_position": 27,
-          "end_position": 50
+          "start_position": 35,
+          "end_position": 58
         },
         "only_has_io_error": false,
         "has_manual_size_field": false,
@@ -564232,9 +565154,21 @@
                           "world_version_tag": "specific",
                           "versions": [
                             {
+                              "major": 1,
+                              "minor": null,
+                              "patch": null,
+                              "build": null
+                            },
+                            {
+                              "major": 2,
+                              "minor": null,
+                              "patch": null,
+                              "build": null
+                            },
+                            {
                               "major": 3,
-                              "minor": 3,
-                              "patch": 5,
+                              "minor": null,
+                              "patch": null,
                               "build": null
                             }
                           ]
@@ -564244,8 +565178,8 @@
                     "tests": [],
                     "file_info": {
                       "file_name": "wow_message_parser/wowm/world/quest/smsg_questgiver_quest_details.wowm",
-                      "start_position": 52,
-                      "end_position": 58
+                      "start_position": 8,
+                      "end_position": 14
                     },
                     "only_has_io_error": true,
                     "has_manual_size_field": false,
@@ -564369,9 +565303,21 @@
                           "world_version_tag": "specific",
                           "versions": [
                             {
+                              "major": 1,
+                              "minor": null,
+                              "patch": null,
+                              "build": null
+                            },
+                            {
+                              "major": 2,
+                              "minor": null,
+                              "patch": null,
+                              "build": null
+                            },
+                            {
                               "major": 3,
-                              "minor": 3,
-                              "patch": 5,
+                              "minor": null,
+                              "patch": null,
                               "build": null
                             }
                           ]
@@ -564381,8 +565327,8 @@
                     "tests": [],
                     "file_info": {
                       "file_name": "wow_message_parser/wowm/world/quest/smsg_questgiver_quest_details.wowm",
-                      "start_position": 52,
-                      "end_position": 58
+                      "start_position": 8,
+                      "end_position": 14
                     },
                     "only_has_io_error": true,
                     "has_manual_size_field": false,
@@ -571744,11 +572690,58 @@
             }
           }
         },
-        "tests": [],
+        "tests": [
+          {
+            "subject": "CMSG_QUESTLOG_REMOVE_QUEST",
+            "members": [
+              {
+                "variable_name": "slot",
+                "value": {
+                  "test_value_tag": "Integer",
+                  "content": {
+                    "value": "0",
+                    "original_string": "0"
+                  }
+                },
+                "tags": {}
+              }
+            ],
+            "raw_bytes": [
+              0,
+              5,
+              148,
+              1,
+              0,
+              0,
+              0
+            ],
+            "tags": {
+              "version": {
+                "version_type_tag": "world",
+                "version_type": {
+                  "world_version_tag": "specific",
+                  "versions": [
+                    {
+                      "major": 1,
+                      "minor": 12,
+                      "patch": null,
+                      "build": null
+                    }
+                  ]
+                }
+              }
+            },
+            "file_info": {
+              "file_name": "wow_message_parser/wowm/world/quest/cmsg_questlog_remove_quest.wowm",
+              "start_position": 7,
+              "end_position": 15
+            }
+          }
+        ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/quest/cmsg_questlog_remove_quest.wowm",
-          "start_position": 3,
-          "end_position": 6
+          "start_position": 1,
+          "end_position": 5
         },
         "only_has_io_error": true,
         "has_manual_size_field": false,
@@ -617223,9 +618216,21 @@
                           "world_version_tag": "specific",
                           "versions": [
                             {
+                              "major": 1,
+                              "minor": null,
+                              "patch": null,
+                              "build": null
+                            },
+                            {
+                              "major": 2,
+                              "minor": null,
+                              "patch": null,
+                              "build": null
+                            },
+                            {
                               "major": 3,
-                              "minor": 3,
-                              "patch": 5,
+                              "minor": null,
+                              "patch": null,
                               "build": null
                             }
                           ]
@@ -617235,8 +618240,8 @@
                     "tests": [],
                     "file_info": {
                       "file_name": "wow_message_parser/wowm/world/quest/smsg_questgiver_quest_details.wowm",
-                      "start_position": 52,
-                      "end_position": 58
+                      "start_position": 8,
+                      "end_position": 14
                     },
                     "only_has_io_error": true,
                     "has_manual_size_field": false,

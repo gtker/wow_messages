@@ -154,6 +154,7 @@ pub(crate) mod petition_showlist;
 pub use petition_showlist::*;
 pub use crate::shared::petition_signature_vanilla_tbc_wrath::*;
 pub use crate::shared::quest_details_emote_vanilla_tbc_wrath::*;
+pub use crate::shared::quest_giver_reward_vanilla_tbc_wrath::*;
 pub use crate::shared::quest_item_vanilla_tbc::*;
 pub use crate::shared::quest_item_requirement_vanilla_tbc_wrath::*;
 pub use crate::shared::quest_item_reward_vanilla_tbc_wrath::*;

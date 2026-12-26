@@ -3,10 +3,10 @@ use std::io::{Read, Write};
 use crate::Guid;
 use crate::shared::gold_vanilla_tbc_wrath::Gold;
 use crate::vanilla::{
-    QuestDetailsEmote, QuestItemReward,
+    QuestDetailsEmote, QuestGiverReward,
 };
 
-/// Auto generated from the original `wowm` in file [`wow_message_parser/wowm/world/quest/smsg_questgiver_quest_details.wowm:8`](https://github.com/gtker/wow_messages/tree/main/wow_message_parser/wowm/world/quest/smsg_questgiver_quest_details.wowm#L8):
+/// Auto generated from the original `wowm` in file [`wow_message_parser/wowm/world/quest/smsg_questgiver_quest_details.wowm:16`](https://github.com/gtker/wow_messages/tree/main/wow_message_parser/wowm/world/quest/smsg_questgiver_quest_details.wowm#L16):
 /// ```text
 /// smsg SMSG_QUESTGIVER_QUEST_DETAILS = 0x0188 {
 ///     Guid guid;
@@ -16,9 +16,9 @@ use crate::vanilla::{
 ///     CString objectives;
 ///     Bool32 auto_finish;
 ///     u32 amount_of_choice_item_rewards;
-///     QuestItemReward[amount_of_choice_item_rewards] choice_item_rewards;
+///     QuestGiverReward[amount_of_choice_item_rewards] choice_item_rewards;
 ///     u32 amount_of_item_rewards;
-///     QuestItemReward[amount_of_item_rewards] item_rewards;
+///     QuestGiverReward[amount_of_item_rewards] item_rewards;
 ///     Gold money_reward;
 ///     Spell reward_spell;
 ///     u32 amount_of_emotes;
@@ -33,8 +33,8 @@ pub struct SMSG_QUESTGIVER_QUEST_DETAILS {
     pub details: String,
     pub objectives: String,
     pub auto_finish: bool,
-    pub choice_item_rewards: Vec<QuestItemReward>,
-    pub item_rewards: Vec<QuestItemReward>,
+    pub choice_item_rewards: Vec<QuestGiverReward>,
+    pub item_rewards: Vec<QuestGiverReward>,
     pub money_reward: Gold,
     pub reward_spell: u32,
     pub emotes: Vec<QuestDetailsEmote>,
@@ -77,17 +77,17 @@ impl SMSG_QUESTGIVER_QUEST_DETAILS {
         // amount_of_choice_item_rewards: u32
         let amount_of_choice_item_rewards = crate::util::read_u32_le(&mut r)?;
 
-        // choice_item_rewards: QuestItemReward[amount_of_choice_item_rewards]
+        // choice_item_rewards: QuestGiverReward[amount_of_choice_item_rewards]
         let choice_item_rewards = {
             let mut choice_item_rewards = Vec::with_capacity(amount_of_choice_item_rewards as usize);
 
-            let allocation_size = u64::from(amount_of_choice_item_rewards) * 8;
+            let allocation_size = u64::from(amount_of_choice_item_rewards) * 12;
             if allocation_size > crate::errors::MAX_ALLOCATION_SIZE {
                 return Err(crate::errors::ParseErrorKind::AllocationTooLargeError(allocation_size));
             }
 
             for _ in 0..amount_of_choice_item_rewards {
-                choice_item_rewards.push(QuestItemReward::read(&mut r)?);
+                choice_item_rewards.push(QuestGiverReward::read(&mut r)?);
             }
             choice_item_rewards
         };
@@ -95,17 +95,17 @@ impl SMSG_QUESTGIVER_QUEST_DETAILS {
         // amount_of_item_rewards: u32
         let amount_of_item_rewards = crate::util::read_u32_le(&mut r)?;
 
-        // item_rewards: QuestItemReward[amount_of_item_rewards]
+        // item_rewards: QuestGiverReward[amount_of_item_rewards]
         let item_rewards = {
             let mut item_rewards = Vec::with_capacity(amount_of_item_rewards as usize);
 
-            let allocation_size = u64::from(amount_of_item_rewards) * 8;
+            let allocation_size = u64::from(amount_of_item_rewards) * 12;
             if allocation_size > crate::errors::MAX_ALLOCATION_SIZE {
                 return Err(crate::errors::ParseErrorKind::AllocationTooLargeError(allocation_size));
             }
 
             for _ in 0..amount_of_item_rewards {
-                item_rewards.push(QuestItemReward::read(&mut r)?);
+                item_rewards.push(QuestGiverReward::read(&mut r)?);
             }
             item_rewards
         };
@@ -197,7 +197,7 @@ impl crate::Message for SMSG_QUESTGIVER_QUEST_DETAILS {
         // amount_of_choice_item_rewards: u32
         w.write_all(&(self.choice_item_rewards.len() as u32).to_le_bytes())?;
 
-        // choice_item_rewards: QuestItemReward[amount_of_choice_item_rewards]
+        // choice_item_rewards: QuestGiverReward[amount_of_choice_item_rewards]
         for i in self.choice_item_rewards.iter() {
             i.write_into_vec(&mut w)?;
         }
@@ -205,7 +205,7 @@ impl crate::Message for SMSG_QUESTGIVER_QUEST_DETAILS {
         // amount_of_item_rewards: u32
         w.write_all(&(self.item_rewards.len() as u32).to_le_bytes())?;
 
-        // item_rewards: QuestItemReward[amount_of_item_rewards]
+        // item_rewards: QuestGiverReward[amount_of_item_rewards]
         for i in self.item_rewards.iter() {
             i.write_into_vec(&mut w)?;
         }
@@ -245,9 +245,9 @@ impl SMSG_QUESTGIVER_QUEST_DETAILS {
         + self.objectives.len() + 1 // objectives: CString
         + 4 // auto_finish: Bool32
         + 4 // amount_of_choice_item_rewards: u32
-        + self.choice_item_rewards.len() * 8 // choice_item_rewards: QuestItemReward[amount_of_choice_item_rewards]
+        + self.choice_item_rewards.len() * 12 // choice_item_rewards: QuestGiverReward[amount_of_choice_item_rewards]
         + 4 // amount_of_item_rewards: u32
-        + self.item_rewards.len() * 8 // item_rewards: QuestItemReward[amount_of_item_rewards]
+        + self.item_rewards.len() * 12 // item_rewards: QuestGiverReward[amount_of_item_rewards]
         + 4 // money_reward: Gold
         + 4 // reward_spell: Spell
         + 4 // amount_of_emotes: u32
@@ -409,6 +409,151 @@ mod test {
         expected.astd_write_unencrypted_server(&mut async_std::io::Cursor::new(&mut dest)).await.unwrap();
 
         assert_eq!(dest, RAW0);
+    }
+
+    const RAW1: [u8; 516] = [ 0x02, 0x02, 0x88, 0x01, 0x48, 0x37, 0x01, 0x98, 0x05,
+         0x00, 0x30, 0xF1, 0x4C, 0x01, 0x00, 0x00, 0x57, 0x69, 0x6E, 0x65, 0x20,
+         0x53, 0x68, 0x6F, 0x70, 0x20, 0x41, 0x64, 0x76, 0x65, 0x72, 0x74, 0x00,
+         0x49, 0x66, 0x20, 0x79, 0x6F, 0x75, 0x20, 0x74, 0x61, 0x6C, 0x6B, 0x20,
+         0x74, 0x6F, 0x20, 0x61, 0x6E, 0x79, 0x6F, 0x6E, 0x65, 0x20, 0x61, 0x62,
+         0x6F, 0x75, 0x74, 0x20, 0x77, 0x69, 0x6E, 0x65, 0x2C, 0x20, 0x74, 0x68,
+         0x65, 0x6E, 0x20, 0x79, 0x6F, 0x75, 0x20, 0x6B, 0x6E, 0x6F, 0x77, 0x20,
+         0x77, 0x65, 0x20, 0x47, 0x61, 0x6C, 0x6C, 0x69, 0x6E, 0x61, 0x73, 0x20,
+         0x73, 0x65, 0x6C, 0x6C, 0x20, 0x74, 0x68, 0x65, 0x20, 0x62, 0x65, 0x73,
+         0x74, 0x20, 0x77, 0x69, 0x6E, 0x65, 0x20, 0x69, 0x6E, 0x20, 0x53, 0x74,
+         0x6F, 0x72, 0x6D, 0x77, 0x69, 0x6E, 0x64, 0x2E, 0x20, 0x20, 0x41, 0x6E,
+         0x64, 0x20, 0x77, 0x65, 0x27, 0x72, 0x65, 0x20, 0x6E, 0x6F, 0x74, 0x20,
+         0x66, 0x61, 0x72, 0x2C, 0x20, 0x73, 0x74, 0x69, 0x6C, 0x6C, 0x20, 0x69,
+         0x6E, 0x20, 0x74, 0x68, 0x65, 0x20, 0x54, 0x72, 0x61, 0x64, 0x65, 0x20,
+         0x44, 0x69, 0x73, 0x74, 0x72, 0x69, 0x63, 0x74, 0x20, 0x61, 0x6C, 0x6F,
+         0x6E, 0x67, 0x20, 0x74, 0x68, 0x65, 0x20, 0x63, 0x69, 0x74, 0x79, 0x27,
+         0x73, 0x20, 0x6C, 0x6F, 0x76, 0x65, 0x6C, 0x79, 0x20, 0x63, 0x61, 0x6E,
+         0x61, 0x6C, 0x73, 0x2E, 0x24, 0x42, 0x24, 0x42, 0x48, 0x65, 0x72, 0x65,
+         0x2C, 0x20, 0x74, 0x61, 0x6B, 0x65, 0x20, 0x74, 0x68, 0x69, 0x73, 0x20,
+         0x70, 0x61, 0x6D, 0x70, 0x68, 0x6C, 0x65, 0x74, 0x2E, 0x20, 0x20, 0x42,
+         0x72, 0x69, 0x6E, 0x67, 0x20, 0x69, 0x74, 0x20, 0x74, 0x6F, 0x20, 0x6D,
+         0x79, 0x20, 0x73, 0x69, 0x73, 0x74, 0x65, 0x72, 0x20, 0x53, 0x75, 0x7A,
+         0x65, 0x74, 0x74, 0x61, 0x20, 0x61, 0x74, 0x20, 0x6F, 0x75, 0x72, 0x20,
+         0x73, 0x68, 0x6F, 0x70, 0x20, 0x66, 0x6F, 0x72, 0x20, 0x61, 0x20, 0x63,
+         0x6F, 0x6D, 0x70, 0x6C, 0x69, 0x6D, 0x65, 0x6E, 0x74, 0x61, 0x72, 0x79,
+         0x20, 0x62, 0x6F, 0x74, 0x74, 0x6C, 0x65, 0x20, 0x6F, 0x66, 0x20, 0x6F,
+         0x75, 0x72, 0x20, 0x66, 0x61, 0x6D, 0x6F, 0x75, 0x73, 0x20, 0x70, 0x69,
+         0x6E, 0x6F, 0x74, 0x20, 0x6E, 0x6F, 0x69, 0x72, 0x2E, 0x20, 0x20, 0x59,
+         0x6F, 0x75, 0x20, 0x77, 0x6F, 0x6E, 0x27, 0x74, 0x20, 0x72, 0x65, 0x67,
+         0x72, 0x65, 0x74, 0x20, 0x69, 0x74, 0x21, 0x00, 0x47, 0x6F, 0x20, 0x74,
+         0x6F, 0x20, 0x74, 0x68, 0x65, 0x20, 0x47, 0x61, 0x6C, 0x6C, 0x69, 0x6E,
+         0x61, 0x20, 0x57, 0x69, 0x6E, 0x65, 0x72, 0x79, 0x2C, 0x20, 0x61, 0x6E,
+         0x64, 0x20, 0x62, 0x72, 0x69, 0x6E, 0x67, 0x20, 0x53, 0x75, 0x7A, 0x65,
+         0x74, 0x74, 0x61, 0x20, 0x47, 0x61, 0x6C, 0x6C, 0x69, 0x6E, 0x61, 0x20,
+         0x74, 0x68, 0x65, 0x20, 0x57, 0x69, 0x6E, 0x65, 0x20, 0x54, 0x69, 0x63,
+         0x6B, 0x65, 0x74, 0x20, 0x66, 0x6F, 0x72, 0x20, 0x61, 0x20, 0x66, 0x72,
+         0x65, 0x65, 0x20, 0x62, 0x6F, 0x74, 0x74, 0x6C, 0x65, 0x20, 0x6F, 0x66,
+         0x20, 0x77, 0x69, 0x6E, 0x65, 0x2E, 0x00, 0x01, 0x00, 0x00, 0x00, 0x00,
+         0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00, 0xA3, 0x0A, 0x00, 0x00, 0x01,
+         0x00, 0x00, 0x00, 0x9F, 0x46, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+         0x00, 0x00, 0x00, 0x04, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+         0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+         0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+         0x00, 0x00, 0x00, ];
+
+    pub(crate) fn expected1() -> SMSG_QUESTGIVER_QUEST_DETAILS {
+        SMSG_QUESTGIVER_QUEST_DETAILS {
+            guid: Guid::new(0xF130000598013748),
+            quest_id: 0x14C,
+            title: String::from("Wine Shop Advert"),
+            details: String::from("If you talk to anyone about wine, then you know we Gallinas sell the best wine in Stormwind.  And we're not far, still in the Trade District along the city's lovely canals.$B$BHere, take this pamphlet.  Bring it to my sister Suzetta at our shop for a complimentary bottle of our famous pinot noir.  You won't regret it!"),
+            objectives: String::from("Go to the Gallina Winery, and bring Suzetta Gallina the Wine Ticket for a free bottle of wine."),
+            auto_finish: true, 
+            choice_item_rewards: vec![ ],
+            item_rewards: vec![
+                QuestGiverReward {
+                    item: 0xAA3,
+                    item_count: 0x1,
+                    display_id: 0x469F,
+                },
+            ],
+            money_reward: Gold::try_from(0x0).unwrap(),
+            reward_spell: 0x0,
+            emotes: vec![
+                QuestDetailsEmote {
+                    emote: 0x0,
+                    emote_delay: Duration::from_millis(0x0),
+                },
+                QuestDetailsEmote {
+                    emote: 0x0,
+                    emote_delay: Duration::from_millis(0x0),
+                },
+                QuestDetailsEmote {
+                    emote: 0x0,
+                    emote_delay: Duration::from_millis(0x0),
+                },
+                QuestDetailsEmote {
+                    emote: 0x0,
+                    emote_delay: Duration::from_millis(0x0),
+                },
+            ],
+        }
+
+    }
+
+    // Generated from `wow_message_parser/wowm/world/quest/smsg_questgiver_quest_details.wowm` line 173.
+    #[cfg(feature = "sync")]
+    #[cfg_attr(feature = "sync", test)]
+    fn smsg_questgiver_quest_details1() {
+        let expected = expected1();
+        let t = ServerOpcodeMessage::read_unencrypted(&mut std::io::Cursor::new(&RAW1)).unwrap();
+        let t = match t {
+            ServerOpcodeMessage::SMSG_QUESTGIVER_QUEST_DETAILS(t) => t,
+            opcode => panic!("incorrect opcode. Expected SMSG_QUESTGIVER_QUEST_DETAILS, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(t.size() + HEADER_SIZE, RAW1.len());
+
+        let mut dest = Vec::with_capacity(RAW1.len());
+        expected.write_unencrypted_server(&mut std::io::Cursor::new(&mut dest)).unwrap();
+
+        assert_eq!(dest, RAW1);
+    }
+
+    // Generated from `wow_message_parser/wowm/world/quest/smsg_questgiver_quest_details.wowm` line 173.
+    #[cfg(feature = "tokio")]
+    #[cfg_attr(feature = "tokio", tokio::test)]
+    async fn tokio_smsg_questgiver_quest_details1() {
+        let expected = expected1();
+        let t = ServerOpcodeMessage::tokio_read_unencrypted(&mut std::io::Cursor::new(&RAW1)).await.unwrap();
+        let t = match t {
+            ServerOpcodeMessage::SMSG_QUESTGIVER_QUEST_DETAILS(t) => t,
+            opcode => panic!("incorrect opcode. Expected SMSG_QUESTGIVER_QUEST_DETAILS, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(t.size() + HEADER_SIZE, RAW1.len());
+
+        let mut dest = Vec::with_capacity(RAW1.len());
+        expected.tokio_write_unencrypted_server(&mut std::io::Cursor::new(&mut dest)).await.unwrap();
+
+        assert_eq!(dest, RAW1);
+    }
+
+    // Generated from `wow_message_parser/wowm/world/quest/smsg_questgiver_quest_details.wowm` line 173.
+    #[cfg(feature = "async-std")]
+    #[cfg_attr(feature = "async-std", async_std::test)]
+    async fn astd_smsg_questgiver_quest_details1() {
+        let expected = expected1();
+        let t = ServerOpcodeMessage::astd_read_unencrypted(&mut async_std::io::Cursor::new(&RAW1)).await.unwrap();
+        let t = match t {
+            ServerOpcodeMessage::SMSG_QUESTGIVER_QUEST_DETAILS(t) => t,
+            opcode => panic!("incorrect opcode. Expected SMSG_QUESTGIVER_QUEST_DETAILS, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(t.size() + HEADER_SIZE, RAW1.len());
+
+        let mut dest = Vec::with_capacity(RAW1.len());
+        expected.astd_write_unencrypted_server(&mut async_std::io::Cursor::new(&mut dest)).await.unwrap();
+
+        assert_eq!(dest, RAW1);
     }
 
 }

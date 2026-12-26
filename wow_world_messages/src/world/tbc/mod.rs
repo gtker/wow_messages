@@ -208,6 +208,7 @@ pub use crate::shared::pet_spell_cooldown_vanilla_tbc::*;
 pub use crate::shared::petition_showlist_tbc_wrath::*;
 pub use crate::shared::petition_signature_vanilla_tbc_wrath::*;
 pub use crate::shared::quest_details_emote_vanilla_tbc_wrath::*;
+pub use crate::shared::quest_giver_reward_vanilla_tbc_wrath::*;
 pub(crate) mod quest_giver_status_report;
 pub use quest_giver_status_report::*;
 pub use crate::shared::quest_item_vanilla_tbc::*;

@@ -33,7 +33,7 @@
     },
     {
       "name": "choice_item_rewards",
-      "type": "QuestItemReward",
+      "type": "QuestGiverReward",
       "array": {
         "count_field": "amount_of_choice_item_rewards"
       }
@@ -44,7 +44,7 @@
     },
     {
       "name": "item_rewards",
-      "type": "QuestItemReward",
+      "type": "QuestGiverReward",
       "array": {
         "count_field": "amount_of_item_rewards"
       }

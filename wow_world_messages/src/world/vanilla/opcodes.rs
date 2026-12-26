@@ -2702,7 +2702,6 @@ impl ClientOpcodeMessage {
             Self::CMSG_QUESTGIVER_REQUEST_REWARD(c) => crate::Message::to_test_case_string(c.as_ref()),
             Self::CMSG_QUESTGIVER_CANCEL => crate::Message::to_test_case_string(&CMSG_QUESTGIVER_CANCEL{}),
             Self::CMSG_QUESTLOG_SWAP_QUEST(c) => crate::Message::to_test_case_string(c),
-            Self::CMSG_QUESTLOG_REMOVE_QUEST(c) => crate::Message::to_test_case_string(c),
             Self::CMSG_QUEST_CONFIRM_ACCEPT(c) => crate::Message::to_test_case_string(c),
             Self::CMSG_PUSHQUESTTOPARTY(c) => crate::Message::to_test_case_string(c),
             Self::CMSG_SELL_ITEM(c) => crate::Message::to_test_case_string(c.as_ref()),

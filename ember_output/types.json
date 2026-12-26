@@ -6729,6 +6729,23 @@
         "QUEST_ONLY_ONE_TIMED": 12
       }
     },
+    "QuestGiverReward": {
+      "kind": "struct",
+      "fields": [
+        {
+          "name": "item",
+          "type": "Item"
+        },
+        {
+          "name": "item_count",
+          "type": "uint32"
+        },
+        {
+          "name": "display_id",
+          "type": "uint32"
+        }
+      ]
+    },
     "QuestGiverStatus": {
       "kind": "enum",
       "underlying": "uint8",
