@@ -383,379 +383,6 @@ impl crate::Message for SMSG_SEND_MAIL_RESULT {
         "SMSG_SEND_MAIL_RESULT"
     }
 
-    #[cfg(feature = "print-testcase")]
-    fn to_test_case_string(&self) -> Option<String> {
-        use std::fmt::Write;
-        use crate::traits::Message;
-
-        let mut s = String::new();
-
-        writeln!(s, "test SMSG_SEND_MAIL_RESULT {{").unwrap();
-        // Members
-        writeln!(s, "    mail_id = {};", self.mail_id).unwrap();
-        writeln!(s, "    action = {};", MailAction::try_from(self.action.as_int()).unwrap().as_test_case_value()).unwrap();
-        match &self.action {
-            crate::vanilla::SMSG_SEND_MAIL_RESULT_MailAction::Send {
-                result2,
-            } => {
-                writeln!(s, "    result2 = {};", MailResultTwo::try_from(result2.as_int()).unwrap().as_test_case_value()).unwrap();
-                match &result2 {
-                    crate::vanilla::SMSG_SEND_MAIL_RESULT_MailResultTwo::ErrEquipError {
-                        equip_error2,
-                    } => {
-                        writeln!(s, "    equip_error2 = {};", equip_error2).unwrap();
-                    }
-                    _ => {}
-                }
-
-            }
-            crate::vanilla::SMSG_SEND_MAIL_RESULT_MailAction::MoneyTaken {
-                result2,
-            } => {
-                writeln!(s, "    result2 = {};", MailResultTwo::try_from(result2.as_int()).unwrap().as_test_case_value()).unwrap();
-                match &result2 {
-                    crate::vanilla::SMSG_SEND_MAIL_RESULT_MailResultTwo::ErrEquipError {
-                        equip_error2,
-                    } => {
-                        writeln!(s, "    equip_error2 = {};", equip_error2).unwrap();
-                    }
-                    _ => {}
-                }
-
-            }
-            crate::vanilla::SMSG_SEND_MAIL_RESULT_MailAction::ItemTaken {
-                result,
-            } => {
-                writeln!(s, "    result = {};", MailResult::try_from(result.as_int()).unwrap().as_test_case_value()).unwrap();
-                match &result {
-                    crate::vanilla::SMSG_SEND_MAIL_RESULT_MailResult::Ok {
-                        item,
-                        item_count,
-                    } => {
-                        writeln!(s, "    item = {};", item).unwrap();
-                        writeln!(s, "    item_count = {};", item_count).unwrap();
-                    }
-                    crate::vanilla::SMSG_SEND_MAIL_RESULT_MailResult::ErrEquipError {
-                        equip_error,
-                    } => {
-                        writeln!(s, "    equip_error = {};", equip_error).unwrap();
-                    }
-                    crate::vanilla::SMSG_SEND_MAIL_RESULT_MailResult::ErrCannotSendToSelf {
-                        item,
-                        item_count,
-                    } => {
-                        writeln!(s, "    item = {};", item).unwrap();
-                        writeln!(s, "    item_count = {};", item_count).unwrap();
-                    }
-                    crate::vanilla::SMSG_SEND_MAIL_RESULT_MailResult::ErrNotEnoughMoney {
-                        item,
-                        item_count,
-                    } => {
-                        writeln!(s, "    item = {};", item).unwrap();
-                        writeln!(s, "    item_count = {};", item_count).unwrap();
-                    }
-                    crate::vanilla::SMSG_SEND_MAIL_RESULT_MailResult::ErrRecipientNotFound {
-                        item,
-                        item_count,
-                    } => {
-                        writeln!(s, "    item = {};", item).unwrap();
-                        writeln!(s, "    item_count = {};", item_count).unwrap();
-                    }
-                    crate::vanilla::SMSG_SEND_MAIL_RESULT_MailResult::ErrNotYourTeam {
-                        item,
-                        item_count,
-                    } => {
-                        writeln!(s, "    item = {};", item).unwrap();
-                        writeln!(s, "    item_count = {};", item_count).unwrap();
-                    }
-                    crate::vanilla::SMSG_SEND_MAIL_RESULT_MailResult::ErrInternalError {
-                        item,
-                        item_count,
-                    } => {
-                        writeln!(s, "    item = {};", item).unwrap();
-                        writeln!(s, "    item_count = {};", item_count).unwrap();
-                    }
-                    crate::vanilla::SMSG_SEND_MAIL_RESULT_MailResult::ErrDisabledForTrialAcc {
-                        item,
-                        item_count,
-                    } => {
-                        writeln!(s, "    item = {};", item).unwrap();
-                        writeln!(s, "    item_count = {};", item_count).unwrap();
-                    }
-                    crate::vanilla::SMSG_SEND_MAIL_RESULT_MailResult::ErrRecipientCapReached {
-                        item,
-                        item_count,
-                    } => {
-                        writeln!(s, "    item = {};", item).unwrap();
-                        writeln!(s, "    item_count = {};", item_count).unwrap();
-                    }
-                    crate::vanilla::SMSG_SEND_MAIL_RESULT_MailResult::ErrCantSendWrappedCod {
-                        item,
-                        item_count,
-                    } => {
-                        writeln!(s, "    item = {};", item).unwrap();
-                        writeln!(s, "    item_count = {};", item_count).unwrap();
-                    }
-                    crate::vanilla::SMSG_SEND_MAIL_RESULT_MailResult::ErrMailAndChatSuspended {
-                        item,
-                        item_count,
-                    } => {
-                        writeln!(s, "    item = {};", item).unwrap();
-                        writeln!(s, "    item_count = {};", item_count).unwrap();
-                    }
-                    crate::vanilla::SMSG_SEND_MAIL_RESULT_MailResult::ErrTooManyAttachments {
-                        item,
-                        item_count,
-                    } => {
-                        writeln!(s, "    item = {};", item).unwrap();
-                        writeln!(s, "    item_count = {};", item_count).unwrap();
-                    }
-                    crate::vanilla::SMSG_SEND_MAIL_RESULT_MailResult::ErrMailAttachmentInvalid {
-                        item,
-                        item_count,
-                    } => {
-                        writeln!(s, "    item = {};", item).unwrap();
-                        writeln!(s, "    item_count = {};", item_count).unwrap();
-                    }
-                }
-
-            }
-            crate::vanilla::SMSG_SEND_MAIL_RESULT_MailAction::ReturnedToSender {
-                result2,
-            } => {
-                writeln!(s, "    result2 = {};", MailResultTwo::try_from(result2.as_int()).unwrap().as_test_case_value()).unwrap();
-                match &result2 {
-                    crate::vanilla::SMSG_SEND_MAIL_RESULT_MailResultTwo::ErrEquipError {
-                        equip_error2,
-                    } => {
-                        writeln!(s, "    equip_error2 = {};", equip_error2).unwrap();
-                    }
-                    _ => {}
-                }
-
-            }
-            crate::vanilla::SMSG_SEND_MAIL_RESULT_MailAction::Deleted {
-                result2,
-            } => {
-                writeln!(s, "    result2 = {};", MailResultTwo::try_from(result2.as_int()).unwrap().as_test_case_value()).unwrap();
-                match &result2 {
-                    crate::vanilla::SMSG_SEND_MAIL_RESULT_MailResultTwo::ErrEquipError {
-                        equip_error2,
-                    } => {
-                        writeln!(s, "    equip_error2 = {};", equip_error2).unwrap();
-                    }
-                    _ => {}
-                }
-
-            }
-            crate::vanilla::SMSG_SEND_MAIL_RESULT_MailAction::MadePermanent {
-                result2,
-            } => {
-                writeln!(s, "    result2 = {};", MailResultTwo::try_from(result2.as_int()).unwrap().as_test_case_value()).unwrap();
-                match &result2 {
-                    crate::vanilla::SMSG_SEND_MAIL_RESULT_MailResultTwo::ErrEquipError {
-                        equip_error2,
-                    } => {
-                        writeln!(s, "    equip_error2 = {};", equip_error2).unwrap();
-                    }
-                    _ => {}
-                }
-
-            }
-        }
-
-
-        writeln!(s, "}} [").unwrap();
-
-        let [a, b] = (u16::try_from(self.size() + 2).unwrap()).to_be_bytes();
-        writeln!(s, "    {a:#04X}, {b:#04X}, /* size */").unwrap();
-        let [a, b] = 569_u16.to_le_bytes();
-        writeln!(s, "    {a:#04X}, {b:#04X}, /* opcode */").unwrap();
-        let mut bytes: Vec<u8> = Vec::new();
-        self.write_into_vec(&mut bytes).unwrap();
-        let mut bytes = bytes.into_iter();
-
-        crate::util::write_bytes(&mut s, &mut bytes, 4, "mail_id", "    ");
-        crate::util::write_bytes(&mut s, &mut bytes, 4, "action", "    ");
-        match &self.action {
-            crate::vanilla::SMSG_SEND_MAIL_RESULT_MailAction::Send {
-                result2,
-            } => {
-                crate::util::write_bytes(&mut s, &mut bytes, 4, "result2", "    ");
-                match &result2 {
-                    crate::vanilla::SMSG_SEND_MAIL_RESULT_MailResultTwo::ErrEquipError {
-                        equip_error2,
-                    } => {
-                        crate::util::write_bytes(&mut s, &mut bytes, 4, "equip_error2", "    ");
-                    }
-                    _ => {}
-                }
-
-            }
-            crate::vanilla::SMSG_SEND_MAIL_RESULT_MailAction::MoneyTaken {
-                result2,
-            } => {
-                crate::util::write_bytes(&mut s, &mut bytes, 4, "result2", "    ");
-                match &result2 {
-                    crate::vanilla::SMSG_SEND_MAIL_RESULT_MailResultTwo::ErrEquipError {
-                        equip_error2,
-                    } => {
-                        crate::util::write_bytes(&mut s, &mut bytes, 4, "equip_error2", "    ");
-                    }
-                    _ => {}
-                }
-
-            }
-            crate::vanilla::SMSG_SEND_MAIL_RESULT_MailAction::ItemTaken {
-                result,
-            } => {
-                crate::util::write_bytes(&mut s, &mut bytes, 4, "result", "    ");
-                match &result {
-                    crate::vanilla::SMSG_SEND_MAIL_RESULT_MailResult::Ok {
-                        item,
-                        item_count,
-                    } => {
-                        crate::util::write_bytes(&mut s, &mut bytes, 4, "item", "    ");
-                        crate::util::write_bytes(&mut s, &mut bytes, 4, "item_count", "    ");
-                    }
-                    crate::vanilla::SMSG_SEND_MAIL_RESULT_MailResult::ErrEquipError {
-                        equip_error,
-                    } => {
-                        crate::util::write_bytes(&mut s, &mut bytes, 4, "equip_error", "    ");
-                    }
-                    crate::vanilla::SMSG_SEND_MAIL_RESULT_MailResult::ErrCannotSendToSelf {
-                        item,
-                        item_count,
-                    } => {
-                        crate::util::write_bytes(&mut s, &mut bytes, 4, "item", "    ");
-                        crate::util::write_bytes(&mut s, &mut bytes, 4, "item_count", "    ");
-                    }
-                    crate::vanilla::SMSG_SEND_MAIL_RESULT_MailResult::ErrNotEnoughMoney {
-                        item,
-                        item_count,
-                    } => {
-                        crate::util::write_bytes(&mut s, &mut bytes, 4, "item", "    ");
-                        crate::util::write_bytes(&mut s, &mut bytes, 4, "item_count", "    ");
-                    }
-                    crate::vanilla::SMSG_SEND_MAIL_RESULT_MailResult::ErrRecipientNotFound {
-                        item,
-                        item_count,
-                    } => {
-                        crate::util::write_bytes(&mut s, &mut bytes, 4, "item", "    ");
-                        crate::util::write_bytes(&mut s, &mut bytes, 4, "item_count", "    ");
-                    }
-                    crate::vanilla::SMSG_SEND_MAIL_RESULT_MailResult::ErrNotYourTeam {
-                        item,
-                        item_count,
-                    } => {
-                        crate::util::write_bytes(&mut s, &mut bytes, 4, "item", "    ");
-                        crate::util::write_bytes(&mut s, &mut bytes, 4, "item_count", "    ");
-                    }
-                    crate::vanilla::SMSG_SEND_MAIL_RESULT_MailResult::ErrInternalError {
-                        item,
-                        item_count,
-                    } => {
-                        crate::util::write_bytes(&mut s, &mut bytes, 4, "item", "    ");
-                        crate::util::write_bytes(&mut s, &mut bytes, 4, "item_count", "    ");
-                    }
-                    crate::vanilla::SMSG_SEND_MAIL_RESULT_MailResult::ErrDisabledForTrialAcc {
-                        item,
-                        item_count,
-                    } => {
-                        crate::util::write_bytes(&mut s, &mut bytes, 4, "item", "    ");
-                        crate::util::write_bytes(&mut s, &mut bytes, 4, "item_count", "    ");
-                    }
-                    crate::vanilla::SMSG_SEND_MAIL_RESULT_MailResult::ErrRecipientCapReached {
-                        item,
-                        item_count,
-                    } => {
-                        crate::util::write_bytes(&mut s, &mut bytes, 4, "item", "    ");
-                        crate::util::write_bytes(&mut s, &mut bytes, 4, "item_count", "    ");
-                    }
-                    crate::vanilla::SMSG_SEND_MAIL_RESULT_MailResult::ErrCantSendWrappedCod {
-                        item,
-                        item_count,
-                    } => {
-                        crate::util::write_bytes(&mut s, &mut bytes, 4, "item", "    ");
-                        crate::util::write_bytes(&mut s, &mut bytes, 4, "item_count", "    ");
-                    }
-                    crate::vanilla::SMSG_SEND_MAIL_RESULT_MailResult::ErrMailAndChatSuspended {
-                        item,
-                        item_count,
-                    } => {
-                        crate::util::write_bytes(&mut s, &mut bytes, 4, "item", "    ");
-                        crate::util::write_bytes(&mut s, &mut bytes, 4, "item_count", "    ");
-                    }
-                    crate::vanilla::SMSG_SEND_MAIL_RESULT_MailResult::ErrTooManyAttachments {
-                        item,
-                        item_count,
-                    } => {
-                        crate::util::write_bytes(&mut s, &mut bytes, 4, "item", "    ");
-                        crate::util::write_bytes(&mut s, &mut bytes, 4, "item_count", "    ");
-                    }
-                    crate::vanilla::SMSG_SEND_MAIL_RESULT_MailResult::ErrMailAttachmentInvalid {
-                        item,
-                        item_count,
-                    } => {
-                        crate::util::write_bytes(&mut s, &mut bytes, 4, "item", "    ");
-                        crate::util::write_bytes(&mut s, &mut bytes, 4, "item_count", "    ");
-                    }
-                }
-
-            }
-            crate::vanilla::SMSG_SEND_MAIL_RESULT_MailAction::ReturnedToSender {
-                result2,
-            } => {
-                crate::util::write_bytes(&mut s, &mut bytes, 4, "result2", "    ");
-                match &result2 {
-                    crate::vanilla::SMSG_SEND_MAIL_RESULT_MailResultTwo::ErrEquipError {
-                        equip_error2,
-                    } => {
-                        crate::util::write_bytes(&mut s, &mut bytes, 4, "equip_error2", "    ");
-                    }
-                    _ => {}
-                }
-
-            }
-            crate::vanilla::SMSG_SEND_MAIL_RESULT_MailAction::Deleted {
-                result2,
-            } => {
-                crate::util::write_bytes(&mut s, &mut bytes, 4, "result2", "    ");
-                match &result2 {
-                    crate::vanilla::SMSG_SEND_MAIL_RESULT_MailResultTwo::ErrEquipError {
-                        equip_error2,
-                    } => {
-                        crate::util::write_bytes(&mut s, &mut bytes, 4, "equip_error2", "    ");
-                    }
-                    _ => {}
-                }
-
-            }
-            crate::vanilla::SMSG_SEND_MAIL_RESULT_MailAction::MadePermanent {
-                result2,
-            } => {
-                crate::util::write_bytes(&mut s, &mut bytes, 4, "result2", "    ");
-                match &result2 {
-                    crate::vanilla::SMSG_SEND_MAIL_RESULT_MailResultTwo::ErrEquipError {
-                        equip_error2,
-                    } => {
-                        crate::util::write_bytes(&mut s, &mut bytes, 4, "equip_error2", "    ");
-                    }
-                    _ => {}
-                }
-
-            }
-        }
-
-
-
-        writeln!(s, "] {{").unwrap();
-        writeln!(s, "    versions = \"{}\";", std::env::var("WOWM_TEST_CASE_WORLD_VERSION").unwrap_or("1.12".to_string())).unwrap();
-        writeln!(s, "}}\n").unwrap();
-
-        Some(s)
-    }
-
     fn size_without_header(&self) -> u32 {
         self.size() as u32
     }
@@ -1411,5 +1038,93 @@ impl SMSG_SEND_MAIL_RESULT_MailAction {
             }
         }
     }
+}
+
+#[cfg(test)]
+mod test {
+    #![allow(clippy::missing_const_for_fn)]
+    use super::*;
+    use super::super::*;
+    use crate::vanilla::opcodes::ServerOpcodeMessage;
+    use crate::vanilla::*;
+
+    const HEADER_SIZE: usize = 2 + 2;
+    const RAW0: [u8; 24] = [ 0x00, 0x16, 0x39, 0x02, 0x01, 0x00, 0x00, 0x00, 0x02,
+         0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0xFC, 0x11, 0x00, 0x00, 0x04,
+         0x00, 0x00, 0x00, ];
+
+    pub(crate) fn expected0() -> SMSG_SEND_MAIL_RESULT {
+        SMSG_SEND_MAIL_RESULT {
+            mail_id: 0x1,
+            action: SMSG_SEND_MAIL_RESULT_MailAction::ItemTaken {
+                result: SMSG_SEND_MAIL_RESULT_MailResult::Ok {
+                    item: 0x11FC,
+                    item_count: 0x4,
+                },
+            },
+        }
+
+    }
+
+    // Generated from `wow_message_parser/wowm/world/mail/smsg_send_mail_result.wowm` line 114.
+    #[cfg(feature = "sync")]
+    #[cfg_attr(feature = "sync", test)]
+    fn smsg_send_mail_result0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::read_unencrypted(&mut std::io::Cursor::new(&RAW0)).unwrap();
+        let t = match t {
+            ServerOpcodeMessage::SMSG_SEND_MAIL_RESULT(t) => t,
+            opcode => panic!("incorrect opcode. Expected SMSG_SEND_MAIL_RESULT, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(t.size() + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.write_unencrypted_server(&mut std::io::Cursor::new(&mut dest)).unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+    // Generated from `wow_message_parser/wowm/world/mail/smsg_send_mail_result.wowm` line 114.
+    #[cfg(feature = "tokio")]
+    #[cfg_attr(feature = "tokio", tokio::test)]
+    async fn tokio_smsg_send_mail_result0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::tokio_read_unencrypted(&mut std::io::Cursor::new(&RAW0)).await.unwrap();
+        let t = match t {
+            ServerOpcodeMessage::SMSG_SEND_MAIL_RESULT(t) => t,
+            opcode => panic!("incorrect opcode. Expected SMSG_SEND_MAIL_RESULT, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(t.size() + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.tokio_write_unencrypted_server(&mut std::io::Cursor::new(&mut dest)).await.unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+    // Generated from `wow_message_parser/wowm/world/mail/smsg_send_mail_result.wowm` line 114.
+    #[cfg(feature = "async-std")]
+    #[cfg_attr(feature = "async-std", async_std::test)]
+    async fn astd_smsg_send_mail_result0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::astd_read_unencrypted(&mut async_std::io::Cursor::new(&RAW0)).await.unwrap();
+        let t = match t {
+            ServerOpcodeMessage::SMSG_SEND_MAIL_RESULT(t) => t,
+            opcode => panic!("incorrect opcode. Expected SMSG_SEND_MAIL_RESULT, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(t.size() + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.astd_write_unencrypted_server(&mut async_std::io::Cursor::new(&mut dest)).await.unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
 }
 

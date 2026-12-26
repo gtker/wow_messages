@@ -62,45 +62,6 @@ impl crate::Message for CMSG_AUCTION_SELL_ITEM {
         "CMSG_AUCTION_SELL_ITEM"
     }
 
-    #[cfg(feature = "print-testcase")]
-    fn to_test_case_string(&self) -> Option<String> {
-        use std::fmt::Write;
-        use crate::traits::Message;
-
-        let mut s = String::new();
-
-        writeln!(s, "test CMSG_AUCTION_SELL_ITEM {{").unwrap();
-        // Members
-        writeln!(s, "    auctioneer = {};", self.auctioneer.guid()).unwrap();
-        writeln!(s, "    item = {};", self.item.guid()).unwrap();
-        writeln!(s, "    starting_bid = {};", self.starting_bid).unwrap();
-        writeln!(s, "    buyout = {};", self.buyout).unwrap();
-        writeln!(s, "    auction_duration_in_minutes = {};", self.auction_duration_in_minutes).unwrap();
-
-        writeln!(s, "}} [").unwrap();
-
-        let [a, b] = 32_u16.to_be_bytes();
-        writeln!(s, "    {a:#04X}, {b:#04X}, /* size */").unwrap();
-        let [a, b, c, d] = 598_u32.to_le_bytes();
-        writeln!(s, "    {a:#04X}, {b:#04X}, {c:#04X}, {d:#04X}, /* opcode */").unwrap();
-        let mut bytes: Vec<u8> = Vec::new();
-        self.write_into_vec(&mut bytes).unwrap();
-        let mut bytes = bytes.into_iter();
-
-        crate::util::write_bytes(&mut s, &mut bytes, 8, "auctioneer", "    ");
-        crate::util::write_bytes(&mut s, &mut bytes, 8, "item", "    ");
-        crate::util::write_bytes(&mut s, &mut bytes, 4, "starting_bid", "    ");
-        crate::util::write_bytes(&mut s, &mut bytes, 4, "buyout", "    ");
-        crate::util::write_bytes(&mut s, &mut bytes, 4, "auction_duration_in_minutes", "    ");
-
-
-        writeln!(s, "] {{").unwrap();
-        writeln!(s, "    versions = \"{}\";", std::env::var("WOWM_TEST_CASE_WORLD_VERSION").unwrap_or("1 2".to_string())).unwrap();
-        writeln!(s, "}}\n").unwrap();
-
-        Some(s)
-    }
-
     fn size_without_header(&self) -> u32 {
         28
     }
@@ -135,4 +96,180 @@ impl crate::vanilla::ClientMessage for CMSG_AUCTION_SELL_ITEM {}
 
 #[cfg(feature = "tbc")]
 impl crate::tbc::ClientMessage for CMSG_AUCTION_SELL_ITEM {}
+
+#[cfg(all(feature = "vanilla", test))]
+mod test_vanilla {
+    #![allow(clippy::missing_const_for_fn)]
+    use super::*;
+    use super::super::*;
+    use crate::vanilla::opcodes::ClientOpcodeMessage;
+    use crate::Guid;
+    use crate::vanilla::*;
+
+    const HEADER_SIZE: usize = 2 + 4;
+    const RAW0: [u8; 34] = [ 0x00, 0x20, 0x56, 0x02, 0x00, 0x00, 0x5B, 0x37, 0x01,
+         0x2B, 0x3D, 0x00, 0x30, 0xF1, 0x2A, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+         0x40, 0x64, 0x00, 0x00, 0x00, 0x64, 0x00, 0x00, 0x00, 0xE0, 0x01, 0x00,
+         0x00, ];
+
+    pub(crate) fn expected0() -> CMSG_AUCTION_SELL_ITEM {
+        CMSG_AUCTION_SELL_ITEM {
+            auctioneer: Guid::new(0xF130003D2B01375B),
+            item: Guid::new(0x400000000000002A),
+            starting_bid: 0x64,
+            buyout: 0x64,
+            auction_duration_in_minutes: 0x1E0,
+        }
+
+    }
+
+    // Generated from `wow_message_parser/wowm/world/auction/cmsg/cmsg_auction_sell_item.wowm` line 23.
+    #[cfg(feature = "sync")]
+    #[cfg_attr(feature = "sync", test)]
+    fn cmsg_auction_sell_item0() {
+        let expected = expected0();
+        let t = ClientOpcodeMessage::read_unencrypted(&mut std::io::Cursor::new(&RAW0)).unwrap();
+        let t = match t {
+            ClientOpcodeMessage::CMSG_AUCTION_SELL_ITEM(t) => t,
+            opcode => panic!("incorrect opcode. Expected CMSG_AUCTION_SELL_ITEM, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(28 + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.write_unencrypted_client(&mut std::io::Cursor::new(&mut dest)).unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+    // Generated from `wow_message_parser/wowm/world/auction/cmsg/cmsg_auction_sell_item.wowm` line 23.
+    #[cfg(feature = "tokio")]
+    #[cfg_attr(feature = "tokio", tokio::test)]
+    async fn tokio_cmsg_auction_sell_item0() {
+        let expected = expected0();
+        let t = ClientOpcodeMessage::tokio_read_unencrypted(&mut std::io::Cursor::new(&RAW0)).await.unwrap();
+        let t = match t {
+            ClientOpcodeMessage::CMSG_AUCTION_SELL_ITEM(t) => t,
+            opcode => panic!("incorrect opcode. Expected CMSG_AUCTION_SELL_ITEM, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(28 + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.tokio_write_unencrypted_client(&mut std::io::Cursor::new(&mut dest)).await.unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+    // Generated from `wow_message_parser/wowm/world/auction/cmsg/cmsg_auction_sell_item.wowm` line 23.
+    #[cfg(feature = "async-std")]
+    #[cfg_attr(feature = "async-std", async_std::test)]
+    async fn astd_cmsg_auction_sell_item0() {
+        let expected = expected0();
+        let t = ClientOpcodeMessage::astd_read_unencrypted(&mut async_std::io::Cursor::new(&RAW0)).await.unwrap();
+        let t = match t {
+            ClientOpcodeMessage::CMSG_AUCTION_SELL_ITEM(t) => t,
+            opcode => panic!("incorrect opcode. Expected CMSG_AUCTION_SELL_ITEM, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(28 + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.astd_write_unencrypted_client(&mut async_std::io::Cursor::new(&mut dest)).await.unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+}
+
+#[cfg(all(feature = "tbc", test))]
+mod test_tbc {
+    #![allow(clippy::missing_const_for_fn)]
+    use super::*;
+    use super::super::*;
+    use crate::tbc::opcodes::ClientOpcodeMessage;
+    use crate::Guid;
+    use crate::tbc::*;
+
+    const HEADER_SIZE: usize = 2 + 4;
+    const RAW0: [u8; 34] = [ 0x00, 0x20, 0x56, 0x02, 0x00, 0x00, 0x5B, 0x37, 0x01,
+         0x2B, 0x3D, 0x00, 0x30, 0xF1, 0x2A, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+         0x40, 0x64, 0x00, 0x00, 0x00, 0x64, 0x00, 0x00, 0x00, 0xE0, 0x01, 0x00,
+         0x00, ];
+
+    pub(crate) fn expected0() -> CMSG_AUCTION_SELL_ITEM {
+        CMSG_AUCTION_SELL_ITEM {
+            auctioneer: Guid::new(0xF130003D2B01375B),
+            item: Guid::new(0x400000000000002A),
+            starting_bid: 0x64,
+            buyout: 0x64,
+            auction_duration_in_minutes: 0x1E0,
+        }
+
+    }
+
+    // Generated from `wow_message_parser/wowm/world/auction/cmsg/cmsg_auction_sell_item.wowm` line 23.
+    #[cfg(feature = "sync")]
+    #[cfg_attr(feature = "sync", test)]
+    fn cmsg_auction_sell_item0() {
+        let expected = expected0();
+        let t = ClientOpcodeMessage::read_unencrypted(&mut std::io::Cursor::new(&RAW0)).unwrap();
+        let t = match t {
+            ClientOpcodeMessage::CMSG_AUCTION_SELL_ITEM(t) => t,
+            opcode => panic!("incorrect opcode. Expected CMSG_AUCTION_SELL_ITEM, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(28 + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.write_unencrypted_client(&mut std::io::Cursor::new(&mut dest)).unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+    // Generated from `wow_message_parser/wowm/world/auction/cmsg/cmsg_auction_sell_item.wowm` line 23.
+    #[cfg(feature = "tokio")]
+    #[cfg_attr(feature = "tokio", tokio::test)]
+    async fn tokio_cmsg_auction_sell_item0() {
+        let expected = expected0();
+        let t = ClientOpcodeMessage::tokio_read_unencrypted(&mut std::io::Cursor::new(&RAW0)).await.unwrap();
+        let t = match t {
+            ClientOpcodeMessage::CMSG_AUCTION_SELL_ITEM(t) => t,
+            opcode => panic!("incorrect opcode. Expected CMSG_AUCTION_SELL_ITEM, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(28 + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.tokio_write_unencrypted_client(&mut std::io::Cursor::new(&mut dest)).await.unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+    // Generated from `wow_message_parser/wowm/world/auction/cmsg/cmsg_auction_sell_item.wowm` line 23.
+    #[cfg(feature = "async-std")]
+    #[cfg_attr(feature = "async-std", async_std::test)]
+    async fn astd_cmsg_auction_sell_item0() {
+        let expected = expected0();
+        let t = ClientOpcodeMessage::astd_read_unencrypted(&mut async_std::io::Cursor::new(&RAW0)).await.unwrap();
+        let t = match t {
+            ClientOpcodeMessage::CMSG_AUCTION_SELL_ITEM(t) => t,
+            opcode => panic!("incorrect opcode. Expected CMSG_AUCTION_SELL_ITEM, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(28 + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.astd_write_unencrypted_client(&mut async_std::io::Cursor::new(&mut dest)).await.unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+}
 

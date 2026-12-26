@@ -1,8 +1,24 @@
-#tag_all versions "1 2 3";
-
 cmsg CMSG_AUCTION_LIST_BIDDER_ITEMS = 0x0264 {
     Guid auctioneer;
     u32 start_from_page;
     u32 amount_of_outbid_items;
     u32[amount_of_outbid_items] outbid_item_ids;
+} {
+    versions = "1 2 3";
+}
+
+test CMSG_AUCTION_LIST_BIDDER_ITEMS {
+    auctioneer = 17379391224737249115;
+    start_from_page = 0;
+    amount_of_outbid_items = 0;
+    outbid_item_ids = [
+    ];
+} [
+    0x00, 0x14, /* size */
+    0x64, 0x02, 0x00, 0x00, /* opcode */
+    0x5B, 0x37, 0x01, 0x2B, 0x3D, 0x00, 0x30, 0xF1, /* auctioneer */
+    0x00, 0x00, 0x00, 0x00, /* start_from_page */
+    0x00, 0x00, 0x00, 0x00, /* amount_of_outbid_items */
+] {
+    versions = "1.12";
 }

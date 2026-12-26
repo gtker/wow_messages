@@ -45,39 +45,6 @@ impl crate::Message for MSG_AUCTION_HELLO_Server {
         "MSG_AUCTION_HELLO_Server"
     }
 
-    #[cfg(feature = "print-testcase")]
-    fn to_test_case_string(&self) -> Option<String> {
-        use std::fmt::Write;
-        use crate::traits::Message;
-
-        let mut s = String::new();
-
-        writeln!(s, "test MSG_AUCTION_HELLO_Server {{").unwrap();
-        // Members
-        writeln!(s, "    auctioneer = {};", self.auctioneer.guid()).unwrap();
-        writeln!(s, "    auction_house = {};", self.auction_house.as_test_case_value()).unwrap();
-
-        writeln!(s, "}} [").unwrap();
-
-        let [a, b] = 14_u16.to_be_bytes();
-        writeln!(s, "    {a:#04X}, {b:#04X}, /* size */").unwrap();
-        let [a, b] = 597_u16.to_le_bytes();
-        writeln!(s, "    {a:#04X}, {b:#04X}, /* opcode */").unwrap();
-        let mut bytes: Vec<u8> = Vec::new();
-        self.write_into_vec(&mut bytes).unwrap();
-        let mut bytes = bytes.into_iter();
-
-        crate::util::write_bytes(&mut s, &mut bytes, 8, "auctioneer", "    ");
-        crate::util::write_bytes(&mut s, &mut bytes, 4, "auction_house", "    ");
-
-
-        writeln!(s, "] {{").unwrap();
-        writeln!(s, "    versions = \"{}\";", std::env::var("WOWM_TEST_CASE_WORLD_VERSION").unwrap_or("1.12 2 3.0 3.1 3.2 3.3.0 3.3.1 3.3.2".to_string())).unwrap();
-        writeln!(s, "}}\n").unwrap();
-
-        Some(s)
-    }
-
     fn size_without_header(&self) -> u32 {
         12
     }
@@ -103,4 +70,170 @@ impl crate::vanilla::ServerMessage for MSG_AUCTION_HELLO_Server {}
 
 #[cfg(feature = "tbc")]
 impl crate::tbc::ServerMessage for MSG_AUCTION_HELLO_Server {}
+
+#[cfg(all(feature = "vanilla", test))]
+mod test_vanilla {
+    #![allow(clippy::missing_const_for_fn)]
+    use super::*;
+    use super::super::*;
+    use crate::vanilla::opcodes::ServerOpcodeMessage;
+    use crate::Guid;
+    use crate::vanilla::*;
+
+    const HEADER_SIZE: usize = 2 + 2;
+    const RAW0: [u8; 16] = [ 0x00, 0x0E, 0x55, 0x02, 0x5B, 0x37, 0x01, 0x2B, 0x3D,
+         0x00, 0x30, 0xF1, 0x01, 0x00, 0x00, 0x00, ];
+
+    pub(crate) fn expected0() -> MSG_AUCTION_HELLO_Server {
+        MSG_AUCTION_HELLO_Server {
+            auctioneer: Guid::new(0xF130003D2B01375B),
+            auction_house: AuctionHouse::Stormwind,
+        }
+
+    }
+
+    // Generated from `wow_message_parser/wowm/world/auction/msg/msg_auction_hello_server.wowm` line 23.
+    #[cfg(feature = "sync")]
+    #[cfg_attr(feature = "sync", test)]
+    fn msg_auction_hello_server0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::read_unencrypted(&mut std::io::Cursor::new(&RAW0)).unwrap();
+        let t = match t {
+            ServerOpcodeMessage::MSG_AUCTION_HELLO(t) => t,
+            opcode => panic!("incorrect opcode. Expected MSG_AUCTION_HELLO, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(12 + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.write_unencrypted_server(&mut std::io::Cursor::new(&mut dest)).unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+    // Generated from `wow_message_parser/wowm/world/auction/msg/msg_auction_hello_server.wowm` line 23.
+    #[cfg(feature = "tokio")]
+    #[cfg_attr(feature = "tokio", tokio::test)]
+    async fn tokio_msg_auction_hello_server0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::tokio_read_unencrypted(&mut std::io::Cursor::new(&RAW0)).await.unwrap();
+        let t = match t {
+            ServerOpcodeMessage::MSG_AUCTION_HELLO(t) => t,
+            opcode => panic!("incorrect opcode. Expected MSG_AUCTION_HELLO, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(12 + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.tokio_write_unencrypted_server(&mut std::io::Cursor::new(&mut dest)).await.unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+    // Generated from `wow_message_parser/wowm/world/auction/msg/msg_auction_hello_server.wowm` line 23.
+    #[cfg(feature = "async-std")]
+    #[cfg_attr(feature = "async-std", async_std::test)]
+    async fn astd_msg_auction_hello_server0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::astd_read_unencrypted(&mut async_std::io::Cursor::new(&RAW0)).await.unwrap();
+        let t = match t {
+            ServerOpcodeMessage::MSG_AUCTION_HELLO(t) => t,
+            opcode => panic!("incorrect opcode. Expected MSG_AUCTION_HELLO, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(12 + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.astd_write_unencrypted_server(&mut async_std::io::Cursor::new(&mut dest)).await.unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+}
+
+#[cfg(all(feature = "tbc", test))]
+mod test_tbc {
+    #![allow(clippy::missing_const_for_fn)]
+    use super::*;
+    use super::super::*;
+    use crate::tbc::opcodes::ServerOpcodeMessage;
+    use crate::Guid;
+    use crate::tbc::*;
+
+    const HEADER_SIZE: usize = 2 + 2;
+    const RAW0: [u8; 16] = [ 0x00, 0x0E, 0x55, 0x02, 0x5B, 0x37, 0x01, 0x2B, 0x3D,
+         0x00, 0x30, 0xF1, 0x01, 0x00, 0x00, 0x00, ];
+
+    pub(crate) fn expected0() -> MSG_AUCTION_HELLO_Server {
+        MSG_AUCTION_HELLO_Server {
+            auctioneer: Guid::new(0xF130003D2B01375B),
+            auction_house: AuctionHouse::Stormwind,
+        }
+
+    }
+
+    // Generated from `wow_message_parser/wowm/world/auction/msg/msg_auction_hello_server.wowm` line 23.
+    #[cfg(feature = "sync")]
+    #[cfg_attr(feature = "sync", test)]
+    fn msg_auction_hello_server0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::read_unencrypted(&mut std::io::Cursor::new(&RAW0)).unwrap();
+        let t = match t {
+            ServerOpcodeMessage::MSG_AUCTION_HELLO(t) => t,
+            opcode => panic!("incorrect opcode. Expected MSG_AUCTION_HELLO, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(12 + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.write_unencrypted_server(&mut std::io::Cursor::new(&mut dest)).unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+    // Generated from `wow_message_parser/wowm/world/auction/msg/msg_auction_hello_server.wowm` line 23.
+    #[cfg(feature = "tokio")]
+    #[cfg_attr(feature = "tokio", tokio::test)]
+    async fn tokio_msg_auction_hello_server0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::tokio_read_unencrypted(&mut std::io::Cursor::new(&RAW0)).await.unwrap();
+        let t = match t {
+            ServerOpcodeMessage::MSG_AUCTION_HELLO(t) => t,
+            opcode => panic!("incorrect opcode. Expected MSG_AUCTION_HELLO, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(12 + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.tokio_write_unencrypted_server(&mut std::io::Cursor::new(&mut dest)).await.unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+    // Generated from `wow_message_parser/wowm/world/auction/msg/msg_auction_hello_server.wowm` line 23.
+    #[cfg(feature = "async-std")]
+    #[cfg_attr(feature = "async-std", async_std::test)]
+    async fn astd_msg_auction_hello_server0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::astd_read_unencrypted(&mut async_std::io::Cursor::new(&RAW0)).await.unwrap();
+        let t = match t {
+            ServerOpcodeMessage::MSG_AUCTION_HELLO(t) => t,
+            opcode => panic!("incorrect opcode. Expected MSG_AUCTION_HELLO, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(12 + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.astd_write_unencrypted_server(&mut async_std::io::Cursor::new(&mut dest)).await.unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+}
 

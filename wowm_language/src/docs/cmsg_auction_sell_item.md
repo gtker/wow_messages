@@ -35,6 +35,19 @@ CMSG have a header of 6 bytes.
 | 0x1A | 4 / Little | u32 | buyout |  |
 | 0x1E | 4 / Little | u32 | auction_duration_in_minutes |  |
 
+### Examples
+
+#### Example 1
+
+```c
+0, 32, // size
+86, 2, 0, 0, // opcode (598)
+91, 55, 1, 43, 61, 0, 48, 241, // auctioneer: Guid
+42, 0, 0, 0, 0, 0, 0, 64, // item: Guid
+100, 0, 0, 0, // starting_bid: u32
+100, 0, 0, 0, // buyout: u32
+224, 1, 0, 0, // auction_duration_in_minutes: u32
+```
 ## Client Version 3.3.5
 
 ### Wowm Representation

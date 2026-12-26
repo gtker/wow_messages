@@ -94,3 +94,17 @@ smsg SMSG_AUCTION_COMMAND_RESULT = 0x025B {
 } {
     paste_versions = "3.3.5";
 }
+
+test SMSG_AUCTION_COMMAND_RESULT {
+    auction_id = 1;
+    action = STARTED;
+    result2 = OK;
+} [
+    0x00, 0x0E, /* size */
+    0x5B, 0x02, /* opcode */
+    0x01, 0x00, 0x00, 0x00, /* auction_id */
+    0x00, 0x00, 0x00, 0x00, /* action */
+    0x00, 0x00, 0x00, 0x00, /* result2 */
+] {
+    versions = "1.12";
+}

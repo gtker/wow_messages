@@ -110,3 +110,21 @@ enum MailResultTwo : u32 {
 } {
     versions = "3.3.5";
 }
+
+test SMSG_SEND_MAIL_RESULT {
+    mail_id = 1;
+    action = ITEM_TAKEN;
+    result = OK;
+    item = 4604;
+    item_count = 4;
+} [
+    0x00, 0x16, /* size */
+    0x39, 0x02, /* opcode */
+    0x01, 0x00, 0x00, 0x00, /* mail_id */
+    0x02, 0x00, 0x00, 0x00, /* action */
+    0x00, 0x00, 0x00, 0x00, /* result */
+    0xFC, 0x11, 0x00, 0x00, /* item */
+    0x04, 0x00, 0x00, 0x00, /* item_count */
+] {
+    versions = "1.12";
+}

@@ -161,3 +161,61 @@ smsg SMSG_MAIL_LIST_RESULT = 0x023B {
 } {
     versions = "3.3.5";
 }
+
+test SMSG_MAIL_LIST_RESULT {
+    amount_of_mails = 1;
+    mails = [
+        {
+            message_id = 1;
+            message_type = AUCTION;
+            auction_id = 1;
+            subject = "4604:0:5";
+            item_text_id = 0;
+            unknown1 = 0;
+            stationery = 62;
+            item = 4604;
+            item_enchant_id = 0;
+            item_random_property_id = 0;
+            item_suffix_factor = 0;
+            item_stack_size = 4;
+            item_spell_charges = 4294967295;
+            max_durability = 0;
+            durability = 0;
+            money = 0;
+            cash_on_delivery_amount = 0;
+            checked_timestamp = 4;
+            expiration_time = 29.999943;
+            mail_template_id = 0;
+        },
+    ];
+} [
+    0x00, 0x52, /* size */
+    0x3B, 0x02, /* opcode */
+    0x01, /* amount_of_mails */
+    /* mails: Mail[amount_of_mails] start */
+    /* mails: Mail[amount_of_mails] 0 start */
+    0x01, 0x00, 0x00, 0x00, /* message_id */
+    0x02, /* message_type */
+    0x01, 0x00, 0x00, 0x00, /* auction_id */
+    0x34, 0x36, 0x30, 0x34, 0x3A, 0x30, 0x3A, 0x35, 0x00, /* subject */
+    0x00, 0x00, 0x00, 0x00, /* item_text_id */
+    0x00, 0x00, 0x00, 0x00, /* unknown1 */
+    0x3E, 0x00, 0x00, 0x00, /* stationery */
+    0xFC, 0x11, 0x00, 0x00, /* item */
+    0x00, 0x00, 0x00, 0x00, /* item_enchant_id */
+    0x00, 0x00, 0x00, 0x00, /* item_random_property_id */
+    0x00, 0x00, 0x00, 0x00, /* item_suffix_factor */
+    0x04, /* item_stack_size */
+    0xFF, 0xFF, 0xFF, 0xFF, /* item_spell_charges */
+    0x00, 0x00, 0x00, 0x00, /* max_durability */
+    0x00, 0x00, 0x00, 0x00, /* durability */
+    0x00, 0x00, 0x00, 0x00, /* money */
+    0x00, 0x00, 0x00, 0x00, /* cash_on_delivery_amount */
+    0x04, 0x00, 0x00, 0x00, /* checked_timestamp */
+    0xE2, 0xFF, 0xEF, 0x41, /* expiration_time */
+    0x00, 0x00, 0x00, 0x00, /* mail_template_id */
+    /* mails: Mail[amount_of_mails] 0 end */
+    /* mails: Mail[amount_of_mails] end */
+] {
+    versions = "1.12";
+}

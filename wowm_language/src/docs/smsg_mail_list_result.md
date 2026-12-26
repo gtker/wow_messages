@@ -29,6 +29,36 @@ SMSG have a header of 4 bytes.
 | 0x04 | 1 / - | u8 | amount_of_mails |  |
 | 0x05 | ? / - | [Mail](mail.md)[amount_of_mails] | mails |  |
 
+### Examples
+
+#### Example 1
+
+```c
+0, 82, // size
+59, 2, // opcode (571)
+1, // amount_of_mails: u8
+1, 0, 0, 0, // [0].Mail.message_id: u32
+2, // [0].Mail.message_type: MailType AUCTION (2)
+1, 0, 0, 0, // [0].Mail.auction_id: u32
+52, 54, 48, 52, 58, 48, 58, 53, 0, // [0].Mail.subject: CString
+0, 0, 0, 0, // [0].Mail.item_text_id: u32
+0, 0, 0, 0, // [0].Mail.unknown1: u32
+62, 0, 0, 0, // [0].Mail.stationery: u32
+252, 17, 0, 0, // [0].Mail.item: Item
+0, 0, 0, 0, // [0].Mail.item_enchant_id: u32
+0, 0, 0, 0, // [0].Mail.item_random_property_id: u32
+0, 0, 0, 0, // [0].Mail.item_suffix_factor: u32
+4, // [0].Mail.item_stack_size: u8
+255, 255, 255, 255, // [0].Mail.item_spell_charges: u32
+0, 0, 0, 0, // [0].Mail.max_durability: u32
+0, 0, 0, 0, // [0].Mail.durability: u32
+0, 0, 0, 0, // [0].Mail.money: Gold
+0, 0, 0, 0, // [0].Mail.cash_on_delivery_amount: u32
+4, 0, 0, 0, // [0].Mail.checked_timestamp: u32
+226, 255, 239, 65, // [0].Mail.expiration_time: f32
+0, 0, 0, 0, // [0].Mail.mail_template_id: u32
+// mails: Mail[amount_of_mails]
+```
 ## Client Version 2.4.3
 
 ### Wowm Representation

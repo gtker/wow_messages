@@ -14,3 +14,17 @@ smsg SMSG_AUCTION_BIDDER_LIST_RESULT = 0x0265 {
 } {
     paste_versions = "2.4.3 3.3.5";
 }
+
+test SMSG_AUCTION_BIDDER_LIST_RESULT {
+    count = 0;
+    auctions = [
+    ];
+    total_amount_of_auctions = 0;
+} [
+    0x00, 0x0A, /* size */
+    0x65, 0x02, /* opcode */
+    0x00, 0x00, 0x00, 0x00, /* count */
+    0x00, 0x00, 0x00, 0x00, /* total_amount_of_auctions */
+] {
+    versions = "1.12";
+}

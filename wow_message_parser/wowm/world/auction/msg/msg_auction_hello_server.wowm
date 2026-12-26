@@ -19,3 +19,15 @@ smsg MSG_AUCTION_HELLO_Server = 0x0255 {
 } {
     versions = "3.3.3 3.3.4 3.3.5";
 }
+
+test MSG_AUCTION_HELLO_Server {
+    auctioneer = 17379391224737249115;
+    auction_house = STORMWIND;
+} [
+    0x00, 0x0E, /* size */
+    0x55, 0x02, /* opcode */
+    0x5B, 0x37, 0x01, 0x2B, 0x3D, 0x00, 0x30, 0xF1, /* auctioneer */
+    0x01, 0x00, 0x00, 0x00, /* auction_house */
+] {
+    versions = "1.12";
+}

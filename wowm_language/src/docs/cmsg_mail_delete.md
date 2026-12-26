@@ -29,6 +29,16 @@ CMSG have a header of 6 bytes.
 | 0x06 | 8 / Little | [Guid](../types/packed-guid.md) | mailbox_id |  |
 | 0x0E | 4 / Little | u32 | mail_id |  |
 
+### Examples
+
+#### Example 1
+
+```c
+0, 16, // size
+73, 2, 0, 0, // opcode (585)
+19, 103, 0, 3, 51, 2, 16, 241, // mailbox_id: Guid
+1, 0, 0, 0, // mail_id: u32
+```
 ## Client Version 2.4.3, Client Version 3
 
 ### Wowm Representation

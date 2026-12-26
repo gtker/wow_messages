@@ -1,6 +1,18 @@
-#tag_all versions "1 2 3";
-
 cmsg CMSG_MAIL_MARK_AS_READ = 0x0247 {
     Guid mailbox;
     u32 mail_id;
+} {
+    versions = "1 2 3";
+}
+
+test CMSG_MAIL_MARK_AS_READ {
+    mailbox = 17370386180884948755;
+    mail_id = 1;
+} [
+    0x00, 0x10, /* size */
+    0x47, 0x02, 0x00, 0x00, /* opcode */
+    0x13, 0x67, 0x00, 0x03, 0x33, 0x02, 0x10, 0xF1, /* mailbox */
+    0x01, 0x00, 0x00, 0x00, /* mail_id */
+] {
+    versions = "1.12";
 }

@@ -38,6 +38,19 @@ SMSG have a header of 4 bytes.
 | 0x00   | 2 / Big           | uint16 | size   | Size of the rest of the message including the opcode field but not including the size field.|
 | 0x02   | 2 / Little        | uint16 | opcode | Opcode that determines which fields the message contains.|
 
+### Examples
+
+#### Example 1
+
+```c
+0, 22, // size
+57, 2, // opcode (569)
+1, 0, 0, 0, // mail_id: u32
+2, 0, 0, 0, // action: MailAction ITEM_TAKEN (2)
+0, 0, 0, 0, // result: MailResult OK (0)
+252, 17, 0, 0, // item: Item
+4, 0, 0, 0, // item_count: u32
+```
 ## Client Version 2
 
 ### Wowm Representation

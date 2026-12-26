@@ -634979,7 +634979,115 @@
             }
           }
         },
-        "tests": [],
+        "tests": [
+          {
+            "subject": "SMSG_SEND_MAIL_RESULT",
+            "members": [
+              {
+                "variable_name": "mail_id",
+                "value": {
+                  "test_value_tag": "Integer",
+                  "content": {
+                    "value": "1",
+                    "original_string": "1"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "action",
+                "value": {
+                  "test_value_tag": "Enum",
+                  "content": {
+                    "value": "2",
+                    "original_string": "ITEM_TAKEN"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "result",
+                "value": {
+                  "test_value_tag": "Enum",
+                  "content": {
+                    "value": "0",
+                    "original_string": "OK"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "item",
+                "value": {
+                  "test_value_tag": "Integer",
+                  "content": {
+                    "value": "4604",
+                    "original_string": "4604"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "item_count",
+                "value": {
+                  "test_value_tag": "Integer",
+                  "content": {
+                    "value": "4",
+                    "original_string": "4"
+                  }
+                },
+                "tags": {}
+              }
+            ],
+            "raw_bytes": [
+              0,
+              22,
+              57,
+              2,
+              1,
+              0,
+              0,
+              0,
+              2,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              252,
+              17,
+              0,
+              0,
+              4,
+              0,
+              0,
+              0
+            ],
+            "tags": {
+              "version": {
+                "version_type_tag": "world",
+                "version_type": {
+                  "world_version_tag": "specific",
+                  "versions": [
+                    {
+                      "major": 1,
+                      "minor": 12,
+                      "patch": null,
+                      "build": null
+                    }
+                  ]
+                }
+              }
+            },
+            "file_info": {
+              "file_name": "wow_message_parser/wowm/world/mail/smsg_send_mail_result.wowm",
+              "start_position": 114,
+              "end_position": 130
+            }
+          }
+        ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/mail/smsg_send_mail_result.wowm",
           "start_position": 51,
@@ -636775,11 +636883,65 @@
             }
           }
         },
-        "tests": [],
+        "tests": [
+          {
+            "subject": "CMSG_GET_MAIL_LIST",
+            "members": [
+              {
+                "variable_name": "mailbox",
+                "value": {
+                  "test_value_tag": "Guid",
+                  "content": {
+                    "value": "17370386180884948755",
+                    "original_string": "17370386180884948755"
+                  }
+                },
+                "tags": {}
+              }
+            ],
+            "raw_bytes": [
+              0,
+              12,
+              58,
+              2,
+              0,
+              0,
+              19,
+              103,
+              0,
+              3,
+              51,
+              2,
+              16,
+              241
+            ],
+            "tags": {
+              "version": {
+                "version_type_tag": "world",
+                "version_type": {
+                  "world_version_tag": "specific",
+                  "versions": [
+                    {
+                      "major": 1,
+                      "minor": 12,
+                      "patch": null,
+                      "build": null
+                    }
+                  ]
+                }
+              }
+            },
+            "file_info": {
+              "file_name": "wow_message_parser/wowm/world/mail/cmsg_get_mail_list.wowm",
+              "start_position": 7,
+              "end_position": 15
+            }
+          }
+        ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/mail/cmsg_get_mail_list.wowm",
-          "start_position": 3,
-          "end_position": 6
+          "start_position": 1,
+          "end_position": 5
         },
         "only_has_io_error": true,
         "has_manual_size_field": false,
@@ -637532,7 +637694,366 @@
             }
           }
         },
-        "tests": [],
+        "tests": [
+          {
+            "subject": "SMSG_MAIL_LIST_RESULT",
+            "members": [
+              {
+                "variable_name": "amount_of_mails",
+                "value": {
+                  "test_value_tag": "Integer",
+                  "content": {
+                    "value": "1",
+                    "original_string": "1"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "mails",
+                "value": {
+                  "test_value_tag": "ArrayOfSubObject",
+                  "content": {
+                    "type_name": "Mail",
+                    "members": [
+                      [
+                        {
+                          "variable_name": "message_id",
+                          "value": {
+                            "test_value_tag": "Integer",
+                            "content": {
+                              "value": "1",
+                              "original_string": "1"
+                            }
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "message_type",
+                          "value": {
+                            "test_value_tag": "Enum",
+                            "content": {
+                              "value": "2",
+                              "original_string": "AUCTION"
+                            }
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "auction_id",
+                          "value": {
+                            "test_value_tag": "Integer",
+                            "content": {
+                              "value": "1",
+                              "original_string": "1"
+                            }
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "subject",
+                          "value": {
+                            "test_value_tag": "String",
+                            "content": "4604:0:5"
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "item_text_id",
+                          "value": {
+                            "test_value_tag": "Integer",
+                            "content": {
+                              "value": "0",
+                              "original_string": "0"
+                            }
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "unknown1",
+                          "value": {
+                            "test_value_tag": "Integer",
+                            "content": {
+                              "value": "0",
+                              "original_string": "0"
+                            }
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "stationery",
+                          "value": {
+                            "test_value_tag": "Integer",
+                            "content": {
+                              "value": "62",
+                              "original_string": "62"
+                            }
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "item",
+                          "value": {
+                            "test_value_tag": "Integer",
+                            "content": {
+                              "value": "4604",
+                              "original_string": "4604"
+                            }
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "item_enchant_id",
+                          "value": {
+                            "test_value_tag": "Integer",
+                            "content": {
+                              "value": "0",
+                              "original_string": "0"
+                            }
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "item_random_property_id",
+                          "value": {
+                            "test_value_tag": "Integer",
+                            "content": {
+                              "value": "0",
+                              "original_string": "0"
+                            }
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "item_suffix_factor",
+                          "value": {
+                            "test_value_tag": "Integer",
+                            "content": {
+                              "value": "0",
+                              "original_string": "0"
+                            }
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "item_stack_size",
+                          "value": {
+                            "test_value_tag": "Integer",
+                            "content": {
+                              "value": "4",
+                              "original_string": "4"
+                            }
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "item_spell_charges",
+                          "value": {
+                            "test_value_tag": "Integer",
+                            "content": {
+                              "value": "4294967295",
+                              "original_string": "4294967295"
+                            }
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "max_durability",
+                          "value": {
+                            "test_value_tag": "Integer",
+                            "content": {
+                              "value": "0",
+                              "original_string": "0"
+                            }
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "durability",
+                          "value": {
+                            "test_value_tag": "Integer",
+                            "content": {
+                              "value": "0",
+                              "original_string": "0"
+                            }
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "money",
+                          "value": {
+                            "test_value_tag": "Gold",
+                            "content": {
+                              "value": "0",
+                              "original_string": "0"
+                            }
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "cash_on_delivery_amount",
+                          "value": {
+                            "test_value_tag": "Integer",
+                            "content": {
+                              "value": "0",
+                              "original_string": "0"
+                            }
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "checked_timestamp",
+                          "value": {
+                            "test_value_tag": "Integer",
+                            "content": {
+                              "value": "4",
+                              "original_string": "4"
+                            }
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "expiration_time",
+                          "value": {
+                            "test_value_tag": "FloatingPoint",
+                            "content": {
+                              "value": 29.999943,
+                              "original_string": "29.999943"
+                            }
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "mail_template_id",
+                          "value": {
+                            "test_value_tag": "Integer",
+                            "content": {
+                              "value": "0",
+                              "original_string": "0"
+                            }
+                          },
+                          "tags": {}
+                        }
+                      ]
+                    ],
+                    "size": {
+                      "array_size_tag": "Variable",
+                      "size": "amount_of_mails"
+                    }
+                  }
+                },
+                "tags": {}
+              }
+            ],
+            "raw_bytes": [
+              0,
+              82,
+              59,
+              2,
+              1,
+              1,
+              0,
+              0,
+              0,
+              2,
+              1,
+              0,
+              0,
+              0,
+              52,
+              54,
+              48,
+              52,
+              58,
+              48,
+              58,
+              53,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              62,
+              0,
+              0,
+              0,
+              252,
+              17,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              4,
+              255,
+              255,
+              255,
+              255,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              4,
+              0,
+              0,
+              0,
+              226,
+              255,
+              239,
+              65,
+              0,
+              0,
+              0,
+              0
+            ],
+            "tags": {
+              "version": {
+                "version_type_tag": "world",
+                "version_type": {
+                  "world_version_tag": "specific",
+                  "versions": [
+                    {
+                      "major": 1,
+                      "minor": 12,
+                      "patch": null,
+                      "build": null
+                    }
+                  ]
+                }
+              }
+            },
+            "file_info": {
+              "file_name": "wow_message_parser/wowm/world/mail/smsg_mail_list_result.wowm",
+              "start_position": 165,
+              "end_position": 221
+            }
+          }
+        ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/mail/smsg_mail_list_result.wowm",
           "start_position": 103,
@@ -641647,7 +642168,76 @@
             }
           }
         },
-        "tests": [],
+        "tests": [
+          {
+            "subject": "CMSG_MAIL_TAKE_ITEM",
+            "members": [
+              {
+                "variable_name": "mailbox",
+                "value": {
+                  "test_value_tag": "Guid",
+                  "content": {
+                    "value": "17370386180884948755",
+                    "original_string": "17370386180884948755"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "mail_id",
+                "value": {
+                  "test_value_tag": "Integer",
+                  "content": {
+                    "value": "1",
+                    "original_string": "1"
+                  }
+                },
+                "tags": {}
+              }
+            ],
+            "raw_bytes": [
+              0,
+              16,
+              70,
+              2,
+              0,
+              0,
+              19,
+              103,
+              0,
+              3,
+              51,
+              2,
+              16,
+              241,
+              1,
+              0,
+              0,
+              0
+            ],
+            "tags": {
+              "version": {
+                "version_type_tag": "world",
+                "version_type": {
+                  "world_version_tag": "specific",
+                  "versions": [
+                    {
+                      "major": 1,
+                      "minor": 12,
+                      "patch": null,
+                      "build": null
+                    }
+                  ]
+                }
+              }
+            },
+            "file_info": {
+              "file_name": "wow_message_parser/wowm/world/mail/cmsg_mail_take_item.wowm",
+              "start_position": 16,
+              "end_position": 26
+            }
+          }
+        ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/mail/cmsg_mail_take_item.wowm",
           "start_position": 1,
@@ -641846,11 +642436,80 @@
             }
           }
         },
-        "tests": [],
+        "tests": [
+          {
+            "subject": "CMSG_MAIL_MARK_AS_READ",
+            "members": [
+              {
+                "variable_name": "mailbox",
+                "value": {
+                  "test_value_tag": "Guid",
+                  "content": {
+                    "value": "17370386180884948755",
+                    "original_string": "17370386180884948755"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "mail_id",
+                "value": {
+                  "test_value_tag": "Integer",
+                  "content": {
+                    "value": "1",
+                    "original_string": "1"
+                  }
+                },
+                "tags": {}
+              }
+            ],
+            "raw_bytes": [
+              0,
+              16,
+              71,
+              2,
+              0,
+              0,
+              19,
+              103,
+              0,
+              3,
+              51,
+              2,
+              16,
+              241,
+              1,
+              0,
+              0,
+              0
+            ],
+            "tags": {
+              "version": {
+                "version_type_tag": "world",
+                "version_type": {
+                  "world_version_tag": "specific",
+                  "versions": [
+                    {
+                      "major": 1,
+                      "minor": 12,
+                      "patch": null,
+                      "build": null
+                    }
+                  ]
+                }
+              }
+            },
+            "file_info": {
+              "file_name": "wow_message_parser/wowm/world/mail/cmsg_mail_mark_as_read.wowm",
+              "start_position": 8,
+              "end_position": 18
+            }
+          }
+        ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/mail/cmsg_mail_mark_as_read.wowm",
-          "start_position": 3,
-          "end_position": 7
+          "start_position": 1,
+          "end_position": 6
         },
         "only_has_io_error": true,
         "has_manual_size_field": false,
@@ -642020,7 +642679,76 @@
             }
           }
         },
-        "tests": [],
+        "tests": [
+          {
+            "subject": "CMSG_MAIL_DELETE",
+            "members": [
+              {
+                "variable_name": "mailbox_id",
+                "value": {
+                  "test_value_tag": "Guid",
+                  "content": {
+                    "value": "17370386180884948755",
+                    "original_string": "17370386180884948755"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "mail_id",
+                "value": {
+                  "test_value_tag": "Integer",
+                  "content": {
+                    "value": "1",
+                    "original_string": "1"
+                  }
+                },
+                "tags": {}
+              }
+            ],
+            "raw_bytes": [
+              0,
+              16,
+              73,
+              2,
+              0,
+              0,
+              19,
+              103,
+              0,
+              3,
+              51,
+              2,
+              16,
+              241,
+              1,
+              0,
+              0,
+              0
+            ],
+            "tags": {
+              "version": {
+                "version_type_tag": "world",
+                "version_type": {
+                  "world_version_tag": "specific",
+                  "versions": [
+                    {
+                      "major": 1,
+                      "minor": 12,
+                      "patch": null,
+                      "build": null
+                    }
+                  ]
+                }
+              }
+            },
+            "file_info": {
+              "file_name": "wow_message_parser/wowm/world/mail/cmsg_mail_delete.wowm",
+              "start_position": 16,
+              "end_position": 26
+            }
+          }
+        ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/mail/cmsg_mail_delete.wowm",
           "start_position": 1,
@@ -651121,7 +651849,74 @@
             }
           }
         },
-        "tests": [],
+        "tests": [
+          {
+            "subject": "MSG_AUCTION_HELLO_Server",
+            "members": [
+              {
+                "variable_name": "auctioneer",
+                "value": {
+                  "test_value_tag": "Guid",
+                  "content": {
+                    "value": "17379391224737249115",
+                    "original_string": "17379391224737249115"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "auction_house",
+                "value": {
+                  "test_value_tag": "Enum",
+                  "content": {
+                    "value": "1",
+                    "original_string": "STORMWIND"
+                  }
+                },
+                "tags": {}
+              }
+            ],
+            "raw_bytes": [
+              0,
+              14,
+              85,
+              2,
+              91,
+              55,
+              1,
+              43,
+              61,
+              0,
+              48,
+              241,
+              1,
+              0,
+              0,
+              0
+            ],
+            "tags": {
+              "version": {
+                "version_type_tag": "world",
+                "version_type": {
+                  "world_version_tag": "specific",
+                  "versions": [
+                    {
+                      "major": 1,
+                      "minor": 12,
+                      "patch": null,
+                      "build": null
+                    }
+                  ]
+                }
+              }
+            },
+            "file_info": {
+              "file_name": "wow_message_parser/wowm/world/auction/msg/msg_auction_hello_server.wowm",
+              "start_position": 23,
+              "end_position": 33
+            }
+          }
+        ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/auction/msg/msg_auction_hello_server.wowm",
           "start_position": 8,
@@ -651397,7 +652192,125 @@
             }
           }
         },
-        "tests": [],
+        "tests": [
+          {
+            "subject": "CMSG_AUCTION_SELL_ITEM",
+            "members": [
+              {
+                "variable_name": "auctioneer",
+                "value": {
+                  "test_value_tag": "Guid",
+                  "content": {
+                    "value": "17379391224737249115",
+                    "original_string": "17379391224737249115"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "item",
+                "value": {
+                  "test_value_tag": "Guid",
+                  "content": {
+                    "value": "4611686018427387946",
+                    "original_string": "4611686018427387946"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "starting_bid",
+                "value": {
+                  "test_value_tag": "Integer",
+                  "content": {
+                    "value": "100",
+                    "original_string": "100"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "buyout",
+                "value": {
+                  "test_value_tag": "Integer",
+                  "content": {
+                    "value": "100",
+                    "original_string": "100"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "auction_duration_in_minutes",
+                "value": {
+                  "test_value_tag": "Integer",
+                  "content": {
+                    "value": "480",
+                    "original_string": "480"
+                  }
+                },
+                "tags": {}
+              }
+            ],
+            "raw_bytes": [
+              0,
+              32,
+              86,
+              2,
+              0,
+              0,
+              91,
+              55,
+              1,
+              43,
+              61,
+              0,
+              48,
+              241,
+              42,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              64,
+              100,
+              0,
+              0,
+              0,
+              100,
+              0,
+              0,
+              0,
+              224,
+              1,
+              0,
+              0
+            ],
+            "tags": {
+              "version": {
+                "version_type_tag": "world",
+                "version_type": {
+                  "world_version_tag": "specific",
+                  "versions": [
+                    {
+                      "major": 1,
+                      "minor": 12,
+                      "patch": null,
+                      "build": null
+                    }
+                  ]
+                }
+              }
+            },
+            "file_info": {
+              "file_name": "wow_message_parser/wowm/world/auction/cmsg/cmsg_auction_sell_item.wowm",
+              "start_position": 23,
+              "end_position": 39
+            }
+          }
+        ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/auction/cmsg/cmsg_auction_sell_item.wowm",
           "start_position": 1,
@@ -651685,11 +652598,80 @@
             }
           }
         },
-        "tests": [],
+        "tests": [
+          {
+            "subject": "CMSG_AUCTION_REMOVE_ITEM",
+            "members": [
+              {
+                "variable_name": "auctioneer",
+                "value": {
+                  "test_value_tag": "Guid",
+                  "content": {
+                    "value": "17379391224737249115",
+                    "original_string": "17379391224737249115"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "auction_id",
+                "value": {
+                  "test_value_tag": "Integer",
+                  "content": {
+                    "value": "1",
+                    "original_string": "1"
+                  }
+                },
+                "tags": {}
+              }
+            ],
+            "raw_bytes": [
+              0,
+              16,
+              87,
+              2,
+              0,
+              0,
+              91,
+              55,
+              1,
+              43,
+              61,
+              0,
+              48,
+              241,
+              1,
+              0,
+              0,
+              0
+            ],
+            "tags": {
+              "version": {
+                "version_type_tag": "world",
+                "version_type": {
+                  "world_version_tag": "specific",
+                  "versions": [
+                    {
+                      "major": 1,
+                      "minor": 12,
+                      "patch": null,
+                      "build": null
+                    }
+                  ]
+                }
+              }
+            },
+            "file_info": {
+              "file_name": "wow_message_parser/wowm/world/auction/cmsg/cmsg_auction_remove_item.wowm",
+              "start_position": 8,
+              "end_position": 18
+            }
+          }
+        ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/auction/cmsg/cmsg_auction_remove_item.wowm",
-          "start_position": 3,
-          "end_position": 7
+          "start_position": 1,
+          "end_position": 6
         },
         "only_has_io_error": true,
         "has_manual_size_field": false,
@@ -652885,11 +653867,80 @@
             }
           }
         },
-        "tests": [],
+        "tests": [
+          {
+            "subject": "CMSG_AUCTION_LIST_OWNER_ITEMS",
+            "members": [
+              {
+                "variable_name": "auctioneer",
+                "value": {
+                  "test_value_tag": "Guid",
+                  "content": {
+                    "value": "17379391224737249115",
+                    "original_string": "17379391224737249115"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "list_from",
+                "value": {
+                  "test_value_tag": "Integer",
+                  "content": {
+                    "value": "0",
+                    "original_string": "0"
+                  }
+                },
+                "tags": {}
+              }
+            ],
+            "raw_bytes": [
+              0,
+              16,
+              89,
+              2,
+              0,
+              0,
+              91,
+              55,
+              1,
+              43,
+              61,
+              0,
+              48,
+              241,
+              0,
+              0,
+              0,
+              0
+            ],
+            "tags": {
+              "version": {
+                "version_type_tag": "world",
+                "version_type": {
+                  "world_version_tag": "specific",
+                  "versions": [
+                    {
+                      "major": 1,
+                      "minor": 12,
+                      "patch": null,
+                      "build": null
+                    }
+                  ]
+                }
+              }
+            },
+            "file_info": {
+              "file_name": "wow_message_parser/wowm/world/auction/cmsg/cmsg_auction_list_owner_items.wowm",
+              "start_position": 8,
+              "end_position": 18
+            }
+          }
+        ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/auction/cmsg/cmsg_auction_list_owner_items.wowm",
-          "start_position": 3,
-          "end_position": 7
+          "start_position": 1,
+          "end_position": 6
         },
         "only_has_io_error": true,
         "has_manual_size_field": false,
@@ -653705,7 +654756,85 @@
             }
           }
         },
-        "tests": [],
+        "tests": [
+          {
+            "subject": "SMSG_AUCTION_COMMAND_RESULT",
+            "members": [
+              {
+                "variable_name": "auction_id",
+                "value": {
+                  "test_value_tag": "Integer",
+                  "content": {
+                    "value": "1",
+                    "original_string": "1"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "action",
+                "value": {
+                  "test_value_tag": "Enum",
+                  "content": {
+                    "value": "0",
+                    "original_string": "STARTED"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "result2",
+                "value": {
+                  "test_value_tag": "Enum",
+                  "content": {
+                    "value": "0",
+                    "original_string": "OK"
+                  }
+                },
+                "tags": {}
+              }
+            ],
+            "raw_bytes": [
+              0,
+              14,
+              91,
+              2,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "tags": {
+              "version": {
+                "version_type_tag": "world",
+                "version_type": {
+                  "world_version_tag": "specific",
+                  "versions": [
+                    {
+                      "major": 1,
+                      "minor": 12,
+                      "patch": null,
+                      "build": null
+                    }
+                  ]
+                }
+              }
+            },
+            "file_info": {
+              "file_name": "wow_message_parser/wowm/world/auction/smsg/smsg_auction_command_result.wowm",
+              "start_position": 98,
+              "end_position": 110
+            }
+          }
+        ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/auction/smsg/smsg_auction_command_result.wowm",
           "start_position": 35,
@@ -656908,7 +658037,84 @@
             }
           }
         },
-        "tests": [],
+        "tests": [
+          {
+            "subject": "SMSG_AUCTION_OWNER_LIST_RESULT",
+            "members": [
+              {
+                "variable_name": "count",
+                "value": {
+                  "test_value_tag": "Integer",
+                  "content": {
+                    "value": "0",
+                    "original_string": "0"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "auctions",
+                "value": {
+                  "test_value_tag": "Array",
+                  "content": {
+                    "values": [],
+                    "size": {
+                      "array_size_tag": "Variable",
+                      "size": "count"
+                    }
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "total_amount_of_auctions",
+                "value": {
+                  "test_value_tag": "Integer",
+                  "content": {
+                    "value": "0",
+                    "original_string": "0"
+                  }
+                },
+                "tags": {}
+              }
+            ],
+            "raw_bytes": [
+              0,
+              10,
+              93,
+              2,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "tags": {
+              "version": {
+                "version_type_tag": "world",
+                "version_type": {
+                  "world_version_tag": "specific",
+                  "versions": [
+                    {
+                      "major": 1,
+                      "minor": 12,
+                      "patch": null,
+                      "build": null
+                    }
+                  ]
+                }
+              }
+            },
+            "file_info": {
+              "file_name": "wow_message_parser/wowm/world/auction/smsg/smsg_auction_owner_list_result.wowm",
+              "start_position": 18,
+              "end_position": 30
+            }
+          }
+        ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/auction/smsg/smsg_auction_owner_list_result.wowm",
           "start_position": 1,
@@ -659664,11 +660870,109 @@
             }
           }
         },
-        "tests": [],
+        "tests": [
+          {
+            "subject": "CMSG_AUCTION_LIST_BIDDER_ITEMS",
+            "members": [
+              {
+                "variable_name": "auctioneer",
+                "value": {
+                  "test_value_tag": "Guid",
+                  "content": {
+                    "value": "17379391224737249115",
+                    "original_string": "17379391224737249115"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "start_from_page",
+                "value": {
+                  "test_value_tag": "Integer",
+                  "content": {
+                    "value": "0",
+                    "original_string": "0"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "amount_of_outbid_items",
+                "value": {
+                  "test_value_tag": "Integer",
+                  "content": {
+                    "value": "0",
+                    "original_string": "0"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "outbid_item_ids",
+                "value": {
+                  "test_value_tag": "Array",
+                  "content": {
+                    "values": [],
+                    "size": {
+                      "array_size_tag": "Variable",
+                      "size": "amount_of_outbid_items"
+                    }
+                  }
+                },
+                "tags": {}
+              }
+            ],
+            "raw_bytes": [
+              0,
+              20,
+              100,
+              2,
+              0,
+              0,
+              91,
+              55,
+              1,
+              43,
+              61,
+              0,
+              48,
+              241,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "tags": {
+              "version": {
+                "version_type_tag": "world",
+                "version_type": {
+                  "world_version_tag": "specific",
+                  "versions": [
+                    {
+                      "major": 1,
+                      "minor": 12,
+                      "patch": null,
+                      "build": null
+                    }
+                  ]
+                }
+              }
+            },
+            "file_info": {
+              "file_name": "wow_message_parser/wowm/world/auction/cmsg/cmsg_auction_list_bidder_items.wowm",
+              "start_position": 10,
+              "end_position": 24
+            }
+          }
+        ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/auction/cmsg/cmsg_auction_list_bidder_items.wowm",
-          "start_position": 3,
-          "end_position": 9
+          "start_position": 1,
+          "end_position": 8
         },
         "only_has_io_error": false,
         "has_manual_size_field": false,
@@ -660095,7 +661399,84 @@
             }
           }
         },
-        "tests": [],
+        "tests": [
+          {
+            "subject": "SMSG_AUCTION_BIDDER_LIST_RESULT",
+            "members": [
+              {
+                "variable_name": "count",
+                "value": {
+                  "test_value_tag": "Integer",
+                  "content": {
+                    "value": "0",
+                    "original_string": "0"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "auctions",
+                "value": {
+                  "test_value_tag": "Array",
+                  "content": {
+                    "values": [],
+                    "size": {
+                      "array_size_tag": "Variable",
+                      "size": "count"
+                    }
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "total_amount_of_auctions",
+                "value": {
+                  "test_value_tag": "Integer",
+                  "content": {
+                    "value": "0",
+                    "original_string": "0"
+                  }
+                },
+                "tags": {}
+              }
+            ],
+            "raw_bytes": [
+              0,
+              10,
+              101,
+              2,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "tags": {
+              "version": {
+                "version_type_tag": "world",
+                "version_type": {
+                  "world_version_tag": "specific",
+                  "versions": [
+                    {
+                      "major": 1,
+                      "minor": 12,
+                      "patch": null,
+                      "build": null
+                    }
+                  ]
+                }
+              }
+            },
+            "file_info": {
+              "file_name": "wow_message_parser/wowm/world/auction/smsg/smsg_auction_bidder_list_result.wowm",
+              "start_position": 18,
+              "end_position": 30
+            }
+          }
+        ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/auction/smsg/smsg_auction_bidder_list_result.wowm",
           "start_position": 1,
@@ -664945,11 +666326,59 @@
             }
           }
         },
-        "tests": [],
+        "tests": [
+          {
+            "subject": "SMSG_RECEIVED_MAIL",
+            "members": [
+              {
+                "variable_name": "unknown1",
+                "value": {
+                  "test_value_tag": "Integer",
+                  "content": {
+                    "value": "0",
+                    "original_string": "0"
+                  }
+                },
+                "tags": {}
+              }
+            ],
+            "raw_bytes": [
+              0,
+              6,
+              133,
+              2,
+              0,
+              0,
+              0,
+              0
+            ],
+            "tags": {
+              "version": {
+                "version_type_tag": "world",
+                "version_type": {
+                  "world_version_tag": "specific",
+                  "versions": [
+                    {
+                      "major": 1,
+                      "minor": 12,
+                      "patch": null,
+                      "build": null
+                    }
+                  ]
+                }
+              }
+            },
+            "file_info": {
+              "file_name": "wow_message_parser/wowm/world/mail/smsg_received_mail.wowm",
+              "start_position": 9,
+              "end_position": 17
+            }
+          }
+        ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/mail/smsg_received_mail.wowm",
-          "start_position": 4,
-          "end_position": 8
+          "start_position": 2,
+          "end_position": 7
         },
         "only_has_io_error": true,
         "has_manual_size_field": false,

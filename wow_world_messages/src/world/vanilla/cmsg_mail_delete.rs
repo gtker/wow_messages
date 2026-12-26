@@ -44,39 +44,6 @@ impl crate::Message for CMSG_MAIL_DELETE {
         "CMSG_MAIL_DELETE"
     }
 
-    #[cfg(feature = "print-testcase")]
-    fn to_test_case_string(&self) -> Option<String> {
-        use std::fmt::Write;
-        use crate::traits::Message;
-
-        let mut s = String::new();
-
-        writeln!(s, "test CMSG_MAIL_DELETE {{").unwrap();
-        // Members
-        writeln!(s, "    mailbox_id = {};", self.mailbox_id.guid()).unwrap();
-        writeln!(s, "    mail_id = {};", self.mail_id).unwrap();
-
-        writeln!(s, "}} [").unwrap();
-
-        let [a, b] = 16_u16.to_be_bytes();
-        writeln!(s, "    {a:#04X}, {b:#04X}, /* size */").unwrap();
-        let [a, b, c, d] = 585_u32.to_le_bytes();
-        writeln!(s, "    {a:#04X}, {b:#04X}, {c:#04X}, {d:#04X}, /* opcode */").unwrap();
-        let mut bytes: Vec<u8> = Vec::new();
-        self.write_into_vec(&mut bytes).unwrap();
-        let mut bytes = bytes.into_iter();
-
-        crate::util::write_bytes(&mut s, &mut bytes, 8, "mailbox_id", "    ");
-        crate::util::write_bytes(&mut s, &mut bytes, 4, "mail_id", "    ");
-
-
-        writeln!(s, "] {{").unwrap();
-        writeln!(s, "    versions = \"{}\";", std::env::var("WOWM_TEST_CASE_WORLD_VERSION").unwrap_or("1".to_string())).unwrap();
-        writeln!(s, "}}\n").unwrap();
-
-        Some(s)
-    }
-
     fn size_without_header(&self) -> u32 {
         12
     }
@@ -99,4 +66,87 @@ impl crate::Message for CMSG_MAIL_DELETE {
 
 #[cfg(feature = "vanilla")]
 impl crate::vanilla::ClientMessage for CMSG_MAIL_DELETE {}
+
+#[cfg(test)]
+mod test {
+    #![allow(clippy::missing_const_for_fn)]
+    use super::*;
+    use super::super::*;
+    use crate::vanilla::opcodes::ClientOpcodeMessage;
+    use crate::Guid;
+    use crate::vanilla::*;
+
+    const HEADER_SIZE: usize = 2 + 4;
+    const RAW0: [u8; 18] = [ 0x00, 0x10, 0x49, 0x02, 0x00, 0x00, 0x13, 0x67, 0x00,
+         0x03, 0x33, 0x02, 0x10, 0xF1, 0x01, 0x00, 0x00, 0x00, ];
+
+    pub(crate) fn expected0() -> CMSG_MAIL_DELETE {
+        CMSG_MAIL_DELETE {
+            mailbox_id: Guid::new(0xF110023303006713),
+            mail_id: 0x1,
+        }
+
+    }
+
+    // Generated from `wow_message_parser/wowm/world/mail/cmsg_mail_delete.wowm` line 16.
+    #[cfg(feature = "sync")]
+    #[cfg_attr(feature = "sync", test)]
+    fn cmsg_mail_delete0() {
+        let expected = expected0();
+        let t = ClientOpcodeMessage::read_unencrypted(&mut std::io::Cursor::new(&RAW0)).unwrap();
+        let t = match t {
+            ClientOpcodeMessage::CMSG_MAIL_DELETE(t) => t,
+            opcode => panic!("incorrect opcode. Expected CMSG_MAIL_DELETE, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(12 + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.write_unencrypted_client(&mut std::io::Cursor::new(&mut dest)).unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+    // Generated from `wow_message_parser/wowm/world/mail/cmsg_mail_delete.wowm` line 16.
+    #[cfg(feature = "tokio")]
+    #[cfg_attr(feature = "tokio", tokio::test)]
+    async fn tokio_cmsg_mail_delete0() {
+        let expected = expected0();
+        let t = ClientOpcodeMessage::tokio_read_unencrypted(&mut std::io::Cursor::new(&RAW0)).await.unwrap();
+        let t = match t {
+            ClientOpcodeMessage::CMSG_MAIL_DELETE(t) => t,
+            opcode => panic!("incorrect opcode. Expected CMSG_MAIL_DELETE, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(12 + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.tokio_write_unencrypted_client(&mut std::io::Cursor::new(&mut dest)).await.unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+    // Generated from `wow_message_parser/wowm/world/mail/cmsg_mail_delete.wowm` line 16.
+    #[cfg(feature = "async-std")]
+    #[cfg_attr(feature = "async-std", async_std::test)]
+    async fn astd_cmsg_mail_delete0() {
+        let expected = expected0();
+        let t = ClientOpcodeMessage::astd_read_unencrypted(&mut async_std::io::Cursor::new(&RAW0)).await.unwrap();
+        let t = match t {
+            ClientOpcodeMessage::CMSG_MAIL_DELETE(t) => t,
+            opcode => panic!("incorrect opcode. Expected CMSG_MAIL_DELETE, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(12 + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.astd_write_unencrypted_client(&mut async_std::io::Cursor::new(&mut dest)).await.unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+}
 

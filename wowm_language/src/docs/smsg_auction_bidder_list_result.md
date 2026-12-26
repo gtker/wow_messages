@@ -31,6 +31,17 @@ SMSG have a header of 4 bytes.
 | 0x08 | ? / - | [AuctionListItem](auctionlistitem.md)[count] | auctions |  |
 | - | 4 / Little | u32 | total_amount_of_auctions |  |
 
+### Examples
+
+#### Example 1
+
+```c
+0, 10, // size
+101, 2, // opcode (613)
+0, 0, 0, 0, // count: u32
+// auctions: AuctionListItem[count]
+0, 0, 0, 0, // total_amount_of_auctions: u32
+```
 ## Client Version 2.4.3
 
 ### Wowm Representation

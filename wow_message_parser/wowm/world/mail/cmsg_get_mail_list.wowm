@@ -1,5 +1,15 @@
-#tag_all versions "1 2 3";
-
 cmsg CMSG_GET_MAIL_LIST = 0x023A {
     Guid mailbox;
+} {
+    versions = "1 2 3";
+}
+
+test CMSG_GET_MAIL_LIST {
+    mailbox = 17370386180884948755;
+} [
+    0x00, 0x0C, /* size */
+    0x3A, 0x02, 0x00, 0x00, /* opcode */
+    0x13, 0x67, 0x00, 0x03, 0x33, 0x02, 0x10, 0xF1, /* mailbox */
+] {
+    versions = "1.12";
 }

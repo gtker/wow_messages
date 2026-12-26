@@ -1,10 +1,6 @@
 use std::io::{Read, Write};
 
-use crate::Guid;
-use crate::shared::gold_vanilla_tbc_wrath::Gold;
-use crate::vanilla::{
-    Mail, MailType,
-};
+use crate::vanilla::Mail;
 
 /// Auto generated from the original `wowm` in file [`wow_message_parser/wowm/world/mail/smsg_mail_list_result.wowm:103`](https://github.com/gtker/wow_messages/tree/main/wow_message_parser/wowm/world/mail/smsg_mail_list_result.wowm#L103):
 /// ```text
@@ -52,139 +48,6 @@ impl crate::Message for SMSG_MAIL_LIST_RESULT {
         "SMSG_MAIL_LIST_RESULT"
     }
 
-    #[cfg(feature = "print-testcase")]
-    fn to_test_case_string(&self) -> Option<String> {
-        use std::fmt::Write;
-        use crate::traits::Message;
-
-        let mut s = String::new();
-
-        writeln!(s, "test SMSG_MAIL_LIST_RESULT {{").unwrap();
-        // Members
-        writeln!(s, "    amount_of_mails = {};", self.mails.len()).unwrap();
-        writeln!(s, "    mails = [").unwrap();
-        for v in self.mails.as_slice() {
-            writeln!(s, "        {{").unwrap();
-            // Members
-            writeln!(s, "            message_id = {};", v.message_id).unwrap();
-            writeln!(s, "            message_type = {};", MailType::try_from(v.message_type.as_int()).unwrap().as_test_case_value()).unwrap();
-            match &v.message_type {
-                crate::vanilla::Mail_MailType::Normal {
-                    sender,
-                } => {
-                    writeln!(s, "            sender = {};", sender.guid()).unwrap();
-                }
-                crate::vanilla::Mail_MailType::Auction {
-                    auction_id,
-                } => {
-                    writeln!(s, "            auction_id = {};", auction_id).unwrap();
-                }
-                crate::vanilla::Mail_MailType::Creature {
-                    sender_id,
-                } => {
-                    writeln!(s, "            sender_id = {};", sender_id).unwrap();
-                }
-                crate::vanilla::Mail_MailType::Gameobject {
-                    sender_id,
-                } => {
-                    writeln!(s, "            sender_id = {};", sender_id).unwrap();
-                }
-                _ => {}
-            }
-
-            writeln!(s, "            subject = \"{}\";", v.subject).unwrap();
-            writeln!(s, "            item_text_id = {};", v.item_text_id).unwrap();
-            writeln!(s, "            unknown1 = {};", v.unknown1).unwrap();
-            writeln!(s, "            stationery = {};", v.stationery).unwrap();
-            writeln!(s, "            item = {};", v.item).unwrap();
-            writeln!(s, "            item_enchant_id = {};", v.item_enchant_id).unwrap();
-            writeln!(s, "            item_random_property_id = {};", v.item_random_property_id).unwrap();
-            writeln!(s, "            item_suffix_factor = {};", v.item_suffix_factor).unwrap();
-            writeln!(s, "            item_stack_size = {};", v.item_stack_size).unwrap();
-            writeln!(s, "            item_spell_charges = {};", v.item_spell_charges).unwrap();
-            writeln!(s, "            max_durability = {};", v.max_durability).unwrap();
-            writeln!(s, "            durability = {};", v.durability).unwrap();
-            writeln!(s, "            money = {};", v.money.as_int()).unwrap();
-            writeln!(s, "            cash_on_delivery_amount = {};", v.cash_on_delivery_amount).unwrap();
-            writeln!(s, "            checked_timestamp = {};", v.checked_timestamp).unwrap();
-            writeln!(s, "            expiration_time = {};", if v.expiration_time.to_string().contains('.') { v.expiration_time.to_string() } else { format!("{}.0", v.expiration_time) }).unwrap();
-            writeln!(s, "            mail_template_id = {};", v.mail_template_id).unwrap();
-
-            writeln!(s, "        }},").unwrap();
-        }
-        writeln!(s, "    ];").unwrap();
-
-        writeln!(s, "}} [").unwrap();
-
-        let [a, b] = (u16::try_from(self.size() + 2).unwrap()).to_be_bytes();
-        writeln!(s, "    {a:#04X}, {b:#04X}, /* size */").unwrap();
-        let [a, b] = 571_u16.to_le_bytes();
-        writeln!(s, "    {a:#04X}, {b:#04X}, /* opcode */").unwrap();
-        let mut bytes: Vec<u8> = Vec::new();
-        self.write_into_vec(&mut bytes).unwrap();
-        let mut bytes = bytes.into_iter();
-
-        crate::util::write_bytes(&mut s, &mut bytes, 1, "amount_of_mails", "    ");
-        if !self.mails.is_empty() {
-            writeln!(s, "    /* mails: Mail[amount_of_mails] start */").unwrap();
-            for (i, v) in self.mails.iter().enumerate() {
-                writeln!(s, "    /* mails: Mail[amount_of_mails] {i} start */").unwrap();
-                crate::util::write_bytes(&mut s, &mut bytes, 4, "message_id", "        ");
-                crate::util::write_bytes(&mut s, &mut bytes, 1, "message_type", "        ");
-                match &v.message_type {
-                    crate::vanilla::Mail_MailType::Normal {
-                        sender,
-                    } => {
-                        crate::util::write_bytes(&mut s, &mut bytes, 8, "sender", "        ");
-                    }
-                    crate::vanilla::Mail_MailType::Auction {
-                        auction_id,
-                    } => {
-                        crate::util::write_bytes(&mut s, &mut bytes, 4, "auction_id", "        ");
-                    }
-                    crate::vanilla::Mail_MailType::Creature {
-                        sender_id,
-                    } => {
-                        crate::util::write_bytes(&mut s, &mut bytes, 4, "sender_id", "        ");
-                    }
-                    crate::vanilla::Mail_MailType::Gameobject {
-                        sender_id,
-                    } => {
-                        crate::util::write_bytes(&mut s, &mut bytes, 4, "sender_id", "        ");
-                    }
-                    _ => {}
-                }
-
-                crate::util::write_bytes(&mut s, &mut bytes, v.subject.len() + 1, "subject", "        ");
-                crate::util::write_bytes(&mut s, &mut bytes, 4, "item_text_id", "        ");
-                crate::util::write_bytes(&mut s, &mut bytes, 4, "unknown1", "        ");
-                crate::util::write_bytes(&mut s, &mut bytes, 4, "stationery", "        ");
-                crate::util::write_bytes(&mut s, &mut bytes, 4, "item", "        ");
-                crate::util::write_bytes(&mut s, &mut bytes, 4, "item_enchant_id", "        ");
-                crate::util::write_bytes(&mut s, &mut bytes, 4, "item_random_property_id", "        ");
-                crate::util::write_bytes(&mut s, &mut bytes, 4, "item_suffix_factor", "        ");
-                crate::util::write_bytes(&mut s, &mut bytes, 1, "item_stack_size", "        ");
-                crate::util::write_bytes(&mut s, &mut bytes, 4, "item_spell_charges", "        ");
-                crate::util::write_bytes(&mut s, &mut bytes, 4, "max_durability", "        ");
-                crate::util::write_bytes(&mut s, &mut bytes, 4, "durability", "        ");
-                crate::util::write_bytes(&mut s, &mut bytes, 4, "money", "        ");
-                crate::util::write_bytes(&mut s, &mut bytes, 4, "cash_on_delivery_amount", "        ");
-                crate::util::write_bytes(&mut s, &mut bytes, 4, "checked_timestamp", "        ");
-                crate::util::write_bytes(&mut s, &mut bytes, 4, "expiration_time", "        ");
-                crate::util::write_bytes(&mut s, &mut bytes, 4, "mail_template_id", "        ");
-                writeln!(s, "    /* mails: Mail[amount_of_mails] {i} end */").unwrap();
-            }
-            writeln!(s, "    /* mails: Mail[amount_of_mails] end */").unwrap();
-        }
-
-
-        writeln!(s, "] {{").unwrap();
-        writeln!(s, "    versions = \"{}\";", std::env::var("WOWM_TEST_CASE_WORLD_VERSION").unwrap_or("1.12".to_string())).unwrap();
-        writeln!(s, "}}\n").unwrap();
-
-        Some(s)
-    }
-
     fn size_without_header(&self) -> u32 {
         self.size() as u32
     }
@@ -215,5 +78,117 @@ impl SMSG_MAIL_LIST_RESULT {
         1 // amount_of_mails: u8
         + self.mails.iter().fold(0, |acc, x| acc + x.size()) // mails: Mail[amount_of_mails]
     }
+}
+
+#[cfg(test)]
+mod test {
+    #![allow(clippy::missing_const_for_fn)]
+    use super::*;
+    use super::super::*;
+    use crate::vanilla::opcodes::ServerOpcodeMessage;
+    use crate::Guid;
+    use crate::vanilla::*;
+
+    const HEADER_SIZE: usize = 2 + 2;
+    const RAW0: [u8; 84] = [ 0x00, 0x52, 0x3B, 0x02, 0x01, 0x01, 0x00, 0x00, 0x00,
+         0x02, 0x01, 0x00, 0x00, 0x00, 0x34, 0x36, 0x30, 0x34, 0x3A, 0x30, 0x3A,
+         0x35, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x3E, 0x00,
+         0x00, 0x00, 0xFC, 0x11, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+         0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x04, 0xFF, 0xFF, 0xFF, 0xFF, 0x00,
+         0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+         0x00, 0x00, 0x00, 0x04, 0x00, 0x00, 0x00, 0xE2, 0xFF, 0xEF, 0x41, 0x00,
+         0x00, 0x00, 0x00, ];
+
+    pub(crate) fn expected0() -> SMSG_MAIL_LIST_RESULT {
+        SMSG_MAIL_LIST_RESULT {
+            mails: vec![
+                Mail {
+                    message_id: 0x1,
+                    message_type: Mail_MailType::Auction {
+                        auction_id: 0x1,
+                    },
+                    subject: String::from("4604:0:5"),
+                    item_text_id: 0x0,
+                    unknown1: 0x0,
+                    stationery: 0x3E,
+                    item: 0x11FC,
+                    item_enchant_id: 0x0,
+                    item_random_property_id: 0x0,
+                    item_suffix_factor: 0x0,
+                    item_stack_size: 0x4,
+                    item_spell_charges: 0xFFFFFFFF,
+                    max_durability: 0x0,
+                    durability: 0x0,
+                    money: Gold::try_from(0x0).unwrap(),
+                    cash_on_delivery_amount: 0x0,
+                    checked_timestamp: 0x4,
+                    expiration_time: 29.999943_f32,
+                    mail_template_id: 0x0,
+                },
+            ],
+        }
+
+    }
+
+    // Generated from `wow_message_parser/wowm/world/mail/smsg_mail_list_result.wowm` line 165.
+    #[cfg(feature = "sync")]
+    #[cfg_attr(feature = "sync", test)]
+    fn smsg_mail_list_result0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::read_unencrypted(&mut std::io::Cursor::new(&RAW0)).unwrap();
+        let t = match t {
+            ServerOpcodeMessage::SMSG_MAIL_LIST_RESULT(t) => t,
+            opcode => panic!("incorrect opcode. Expected SMSG_MAIL_LIST_RESULT, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(t.size() + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.write_unencrypted_server(&mut std::io::Cursor::new(&mut dest)).unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+    // Generated from `wow_message_parser/wowm/world/mail/smsg_mail_list_result.wowm` line 165.
+    #[cfg(feature = "tokio")]
+    #[cfg_attr(feature = "tokio", tokio::test)]
+    async fn tokio_smsg_mail_list_result0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::tokio_read_unencrypted(&mut std::io::Cursor::new(&RAW0)).await.unwrap();
+        let t = match t {
+            ServerOpcodeMessage::SMSG_MAIL_LIST_RESULT(t) => t,
+            opcode => panic!("incorrect opcode. Expected SMSG_MAIL_LIST_RESULT, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(t.size() + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.tokio_write_unencrypted_server(&mut std::io::Cursor::new(&mut dest)).await.unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+    // Generated from `wow_message_parser/wowm/world/mail/smsg_mail_list_result.wowm` line 165.
+    #[cfg(feature = "async-std")]
+    #[cfg_attr(feature = "async-std", async_std::test)]
+    async fn astd_smsg_mail_list_result0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::astd_read_unencrypted(&mut async_std::io::Cursor::new(&RAW0)).await.unwrap();
+        let t = match t {
+            ServerOpcodeMessage::SMSG_MAIL_LIST_RESULT(t) => t,
+            opcode => panic!("incorrect opcode. Expected SMSG_MAIL_LIST_RESULT, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(t.size() + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.astd_write_unencrypted_server(&mut async_std::io::Cursor::new(&mut dest)).await.unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
 }
 

@@ -58,6 +58,16 @@ SMSG have a header of 4 bytes.
 | 0x04 | 8 / Little | [Guid](../types/packed-guid.md) | auctioneer |  |
 | 0x0C | 4 / - | [AuctionHouse](auctionhouse.md) | auction_house |  |
 
+### Examples
+
+#### Example 1
+
+```c
+0, 14, // size
+85, 2, // opcode (597)
+91, 55, 1, 43, 61, 0, 48, 241, // auctioneer: Guid
+1, 0, 0, 0, // auction_house: AuctionHouse STORMWIND (1)
+```
 ## Client Version 3.3.3, Client Version 3.3.4, Client Version 3.3.5
 
 ### Wowm Representation
