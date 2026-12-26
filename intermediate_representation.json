@@ -232464,9 +232464,10 @@
           {
             "struct_member_tag": "Definition",
             "struct_member_content": {
-              "name": "item",
+              "name": "slot",
               "data_type": {
-                "data_type_tag": "Guid"
+                "data_type_tag": "Integer",
+                "integer_type": "U8"
               },
               "constant_value": null,
               "used_as_size_in": null,
@@ -232478,10 +232479,9 @@
           {
             "struct_member_tag": "Definition",
             "struct_member_content": {
-              "name": "slot",
+              "name": "item",
               "data_type": {
-                "data_type_tag": "Integer",
-                "integer_type": "U8"
+                "data_type_tag": "Guid"
               },
               "constant_value": null,
               "used_as_size_in": null,
@@ -232516,20 +232516,20 @@
         "tests": [],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/mail/cmsg_send_mail.wowm",
-          "start_position": 21,
-          "end_position": 26
+          "start_position": 53,
+          "end_position": 58
         },
         "only_has_io_error": true,
         "has_manual_size_field": false,
         "manual_size_subtraction": null,
         "prepared_objects": [
           {
-            "name": "item",
+            "name": "slot",
             "is_elseif_flag": false,
             "enum_part_of_separate_statements": false
           },
           {
-            "name": "slot",
+            "name": "item",
             "is_elseif_flag": false,
             "enum_part_of_separate_statements": false
           }
@@ -633868,8 +633868,8 @@
         },
         "sizes": {
           "constant_sized": false,
-          "minimum_size": 43,
-          "maximum_size": 12328
+          "minimum_size": 44,
+          "maximum_size": 12329
         },
         "members": [
           {
@@ -633931,7 +633931,7 @@
           {
             "struct_member_tag": "Definition",
             "struct_member_content": {
-              "name": "unknown1",
+              "name": "stationery",
               "data_type": {
                 "data_type_tag": "Integer",
                 "integer_type": "U32"
@@ -633940,15 +633940,13 @@
               "used_as_size_in": null,
               "size_of_fields_before_size": null,
               "used_in_if": false,
-              "tags": {
-                "comment": "cmangos: stationery?"
-              }
+              "tags": {}
             }
           },
           {
             "struct_member_tag": "Definition",
             "struct_member_content": {
-              "name": "unknown2",
+              "name": "package",
               "data_type": {
                 "data_type_tag": "Integer",
                 "integer_type": "U32"
@@ -633957,9 +633955,7 @@
               "used_as_size_in": null,
               "size_of_fields_before_size": null,
               "used_in_if": false,
-              "tags": {
-                "comment": "cmangos: 0x00000000"
-              }
+              "tags": {}
             }
           },
           {
@@ -634011,14 +634007,14 @@
               "name": "unknown3",
               "data_type": {
                 "data_type_tag": "Integer",
-                "integer_type": "U32"
+                "integer_type": "U64"
               },
               "constant_value": null,
               "used_as_size_in": null,
               "size_of_fields_before_size": null,
               "used_in_if": false,
               "tags": {
-                "comment": "cmangos: const 0"
+                "comment": "cmangos/vmangos/azerothcore: const 0"
               }
             }
           },
@@ -634028,14 +634024,14 @@
               "name": "unknown4",
               "data_type": {
                 "data_type_tag": "Integer",
-                "integer_type": "U32"
+                "integer_type": "U8"
               },
               "constant_value": null,
               "used_as_size_in": null,
               "size_of_fields_before_size": null,
               "used_in_if": false,
               "tags": {
-                "comment": "cmangos: const 0"
+                "comment": "cmangos/vmangos/azerothcore: const 0"
               }
             }
           }
@@ -634056,11 +634052,306 @@
             }
           }
         },
-        "tests": [],
+        "tests": [
+          {
+            "subject": "CMSG_SEND_MAIL",
+            "members": [
+              {
+                "variable_name": "mailbox",
+                "value": {
+                  "test_value_tag": "Guid",
+                  "content": {
+                    "value": "17370386180884948755",
+                    "original_string": "17370386180884948755"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "receiver",
+                "value": {
+                  "test_value_tag": "String",
+                  "content": "Humwar"
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "subject",
+                "value": {
+                  "test_value_tag": "String",
+                  "content": "This is my subject"
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "body",
+                "value": {
+                  "test_value_tag": "String",
+                  "content": "Hello,\n\nThis is my text inside my letter.\n\nI am sending an item as well as gold."
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "stationery",
+                "value": {
+                  "test_value_tag": "Integer",
+                  "content": {
+                    "value": "41",
+                    "original_string": "41"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "package",
+                "value": {
+                  "test_value_tag": "Integer",
+                  "content": {
+                    "value": "0",
+                    "original_string": "0"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "item",
+                "value": {
+                  "test_value_tag": "Guid",
+                  "content": {
+                    "value": "4611686018427387943",
+                    "original_string": "4611686018427387943"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "money",
+                "value": {
+                  "test_value_tag": "Gold",
+                  "content": {
+                    "value": "10203",
+                    "original_string": "10203"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "cash_on_delivery_amount",
+                "value": {
+                  "test_value_tag": "Integer",
+                  "content": {
+                    "value": "0",
+                    "original_string": "0"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "unknown3",
+                "value": {
+                  "test_value_tag": "Integer",
+                  "content": {
+                    "value": "0",
+                    "original_string": "0"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "unknown4",
+                "value": {
+                  "test_value_tag": "Integer",
+                  "content": {
+                    "value": "0",
+                    "original_string": "0"
+                  }
+                },
+                "tags": {}
+              }
+            ],
+            "raw_bytes": [
+              0,
+              152,
+              56,
+              2,
+              0,
+              0,
+              19,
+              103,
+              0,
+              3,
+              51,
+              2,
+              16,
+              241,
+              72,
+              117,
+              109,
+              119,
+              97,
+              114,
+              0,
+              84,
+              104,
+              105,
+              115,
+              32,
+              105,
+              115,
+              32,
+              109,
+              121,
+              32,
+              115,
+              117,
+              98,
+              106,
+              101,
+              99,
+              116,
+              0,
+              72,
+              101,
+              108,
+              108,
+              111,
+              44,
+              10,
+              10,
+              84,
+              104,
+              105,
+              115,
+              32,
+              105,
+              115,
+              32,
+              109,
+              121,
+              32,
+              116,
+              101,
+              120,
+              116,
+              32,
+              105,
+              110,
+              115,
+              105,
+              100,
+              101,
+              32,
+              109,
+              121,
+              32,
+              108,
+              101,
+              116,
+              116,
+              101,
+              114,
+              46,
+              10,
+              10,
+              73,
+              32,
+              97,
+              109,
+              32,
+              115,
+              101,
+              110,
+              100,
+              105,
+              110,
+              103,
+              32,
+              97,
+              110,
+              32,
+              105,
+              116,
+              101,
+              109,
+              32,
+              97,
+              115,
+              32,
+              119,
+              101,
+              108,
+              108,
+              32,
+              97,
+              115,
+              32,
+              103,
+              111,
+              108,
+              100,
+              46,
+              0,
+              41,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              39,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              64,
+              219,
+              39,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "tags": {
+              "version": {
+                "version_type_tag": "world",
+                "version_type": {
+                  "world_version_tag": "specific",
+                  "versions": [
+                    {
+                      "major": 1,
+                      "minor": 12,
+                      "patch": null,
+                      "build": null
+                    }
+                  ]
+                }
+              }
+            },
+            "file_info": {
+              "file_name": "wow_message_parser/wowm/world/mail/cmsg_send_mail.wowm",
+              "start_position": 19,
+              "end_position": 51
+            }
+          }
+        ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/mail/cmsg_send_mail.wowm",
           "start_position": 1,
-          "end_position": 19
+          "end_position": 17
         },
         "only_has_io_error": false,
         "has_manual_size_field": false,
@@ -634087,12 +634378,12 @@
             "enum_part_of_separate_statements": false
           },
           {
-            "name": "unknown1",
+            "name": "stationery",
             "is_elseif_flag": false,
             "enum_part_of_separate_statements": false
           },
           {
-            "name": "unknown2",
+            "name": "package",
             "is_elseif_flag": false,
             "enum_part_of_separate_statements": false
           },
@@ -634132,8 +634423,8 @@
         },
         "sizes": {
           "constant_sized": false,
-          "minimum_size": 36,
-          "maximum_size": 14625
+          "minimum_size": 37,
+          "maximum_size": 14626
         },
         "members": [
           {
@@ -634195,7 +634486,7 @@
           {
             "struct_member_tag": "Definition",
             "struct_member_content": {
-              "name": "unknown1",
+              "name": "stationery",
               "data_type": {
                 "data_type_tag": "Integer",
                 "integer_type": "U32"
@@ -634204,15 +634495,13 @@
               "used_as_size_in": null,
               "size_of_fields_before_size": null,
               "used_in_if": false,
-              "tags": {
-                "comment": "cmangos: stationery?"
-              }
+              "tags": {}
             }
           },
           {
             "struct_member_tag": "Definition",
             "struct_member_content": {
-              "name": "unknown2",
+              "name": "package",
               "data_type": {
                 "data_type_tag": "Integer",
                 "integer_type": "U32"
@@ -634221,9 +634510,7 @@
               "used_as_size_in": null,
               "size_of_fields_before_size": null,
               "used_in_if": false,
-              "tags": {
-                "comment": "cmangos: 0x00000000"
-              }
+              "tags": {}
             }
           },
           {
@@ -634263,9 +634550,10 @@
                       {
                         "struct_member_tag": "Definition",
                         "struct_member_content": {
-                          "name": "item",
+                          "name": "slot",
                           "data_type": {
-                            "data_type_tag": "Guid"
+                            "data_type_tag": "Integer",
+                            "integer_type": "U8"
                           },
                           "constant_value": null,
                           "used_as_size_in": null,
@@ -634277,10 +634565,9 @@
                       {
                         "struct_member_tag": "Definition",
                         "struct_member_content": {
-                          "name": "slot",
+                          "name": "item",
                           "data_type": {
-                            "data_type_tag": "Integer",
-                            "integer_type": "U8"
+                            "data_type_tag": "Guid"
                           },
                           "constant_value": null,
                           "used_as_size_in": null,
@@ -634315,20 +634602,20 @@
                     "tests": [],
                     "file_info": {
                       "file_name": "wow_message_parser/wowm/world/mail/cmsg_send_mail.wowm",
-                      "start_position": 21,
-                      "end_position": 26
+                      "start_position": 53,
+                      "end_position": 58
                     },
                     "only_has_io_error": true,
                     "has_manual_size_field": false,
                     "manual_size_subtraction": null,
                     "prepared_objects": [
                       {
-                        "name": "item",
+                        "name": "slot",
                         "is_elseif_flag": false,
                         "enum_part_of_separate_statements": false
                       },
                       {
-                        "name": "slot",
+                        "name": "item",
                         "is_elseif_flag": false,
                         "enum_part_of_separate_statements": false
                       }
@@ -634384,14 +634671,14 @@
               "name": "unknown3",
               "data_type": {
                 "data_type_tag": "Integer",
-                "integer_type": "U32"
+                "integer_type": "U64"
               },
               "constant_value": null,
               "used_as_size_in": null,
               "size_of_fields_before_size": null,
               "used_in_if": false,
               "tags": {
-                "comment": "mangosone: const 0"
+                "comment": "cmangos/azerothcore: const 0"
               }
             }
           },
@@ -634401,14 +634688,14 @@
               "name": "unknown4",
               "data_type": {
                 "data_type_tag": "Integer",
-                "integer_type": "U32"
+                "integer_type": "U8"
               },
               "constant_value": null,
               "used_as_size_in": null,
               "size_of_fields_before_size": null,
               "used_in_if": false,
               "tags": {
-                "comment": "mangosone: const 0"
+                "comment": "cmangos/azerothcore: const 0"
               }
             }
           }
@@ -634438,8 +634725,8 @@
         "tests": [],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/mail/cmsg_send_mail.wowm",
-          "start_position": 28,
-          "end_position": 47
+          "start_position": 60,
+          "end_position": 77
         },
         "only_has_io_error": false,
         "has_manual_size_field": false,
@@ -634466,12 +634753,12 @@
             "enum_part_of_separate_statements": false
           },
           {
-            "name": "unknown1",
+            "name": "stationery",
             "is_elseif_flag": false,
             "enum_part_of_separate_statements": false
           },
           {
-            "name": "unknown2",
+            "name": "package",
             "is_elseif_flag": false,
             "enum_part_of_separate_statements": false
           },

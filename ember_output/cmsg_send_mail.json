@@ -20,11 +20,11 @@
       "type": "CString"
     },
     {
-      "name": "unknown1",
+      "name": "stationery",
       "type": "uint32"
     },
     {
-      "name": "unknown2",
+      "name": "package",
       "type": "uint32"
     },
     {
@@ -41,11 +41,11 @@
     },
     {
       "name": "unknown3",
-      "type": "uint32"
+      "type": "uint64"
     },
     {
       "name": "unknown4",
-      "type": "uint32"
+      "type": "uint8"
     }
   ]
 }

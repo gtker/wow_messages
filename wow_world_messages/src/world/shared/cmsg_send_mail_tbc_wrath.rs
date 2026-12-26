@@ -4,21 +4,21 @@ use crate::Guid;
 use crate::shared::gold_vanilla_tbc_wrath::Gold;
 use crate::shared::mail_item_tbc_wrath::MailItem;
 
-/// Auto generated from the original `wowm` in file [`wow_message_parser/wowm/world/mail/cmsg_send_mail.wowm:28`](https://github.com/gtker/wow_messages/tree/main/wow_message_parser/wowm/world/mail/cmsg_send_mail.wowm#L28):
+/// Auto generated from the original `wowm` in file [`wow_message_parser/wowm/world/mail/cmsg_send_mail.wowm:60`](https://github.com/gtker/wow_messages/tree/main/wow_message_parser/wowm/world/mail/cmsg_send_mail.wowm#L60):
 /// ```text
 /// cmsg CMSG_SEND_MAIL = 0x0238 {
 ///     Guid mailbox;
 ///     CString receiver;
 ///     CString subject;
 ///     CString body;
-///     u32 unknown1;
-///     u32 unknown2;
+///     u32 stationery;
+///     u32 package;
 ///     u8 amount_of_items;
 ///     MailItem[amount_of_items] items;
 ///     Gold money;
 ///     u32 cash_on_delivery_amount;
-///     u32 unknown3;
-///     u32 unknown4;
+///     u64 unknown3;
+///     u8 unknown4;
 /// }
 /// ```
 #[derive(Debug, Clone, PartialEq, Eq, Hash, PartialOrd, Ord, Default)]
@@ -27,23 +27,21 @@ pub struct CMSG_SEND_MAIL {
     pub receiver: String,
     pub subject: String,
     pub body: String,
-    /// cmangos: stationery?
-    pub unknown1: u32,
-    /// cmangos: 0x00000000
-    pub unknown2: u32,
+    pub stationery: u32,
+    pub package: u32,
     pub items: Vec<MailItem>,
     pub money: Gold,
     pub cash_on_delivery_amount: u32,
-    /// mangosone: const 0
-    pub unknown3: u32,
-    /// mangosone: const 0
-    pub unknown4: u32,
+    /// cmangos/azerothcore: const 0
+    pub unknown3: u64,
+    /// cmangos/azerothcore: const 0
+    pub unknown4: u8,
 }
 
 impl crate::private::Sealed for CMSG_SEND_MAIL {}
 impl CMSG_SEND_MAIL {
     fn read_inner(mut r: &mut &[u8], body_size: u32) -> Result<Self, crate::errors::ParseErrorKind> {
-        if !(36..=14625).contains(&body_size) {
+        if !(37..=14626).contains(&body_size) {
             return Err(crate::errors::ParseErrorKind::InvalidSize);
         }
 
@@ -68,11 +66,11 @@ impl CMSG_SEND_MAIL {
             String::from_utf8(body)?
         };
 
-        // unknown1: u32
-        let unknown1 = crate::util::read_u32_le(&mut r)?;
+        // stationery: u32
+        let stationery = crate::util::read_u32_le(&mut r)?;
 
-        // unknown2: u32
-        let unknown2 = crate::util::read_u32_le(&mut r)?;
+        // package: u32
+        let package = crate::util::read_u32_le(&mut r)?;
 
         // amount_of_items: u8
         let amount_of_items = crate::util::read_u8_le(&mut r)?;
@@ -92,19 +90,19 @@ impl CMSG_SEND_MAIL {
         // cash_on_delivery_amount: u32
         let cash_on_delivery_amount = crate::util::read_u32_le(&mut r)?;
 
-        // unknown3: u32
-        let unknown3 = crate::util::read_u32_le(&mut r)?;
+        // unknown3: u64
+        let unknown3 = crate::util::read_u64_le(&mut r)?;
 
-        // unknown4: u32
-        let unknown4 = crate::util::read_u32_le(&mut r)?;
+        // unknown4: u8
+        let unknown4 = crate::util::read_u8_le(&mut r)?;
 
         Ok(Self {
             mailbox,
             receiver,
             subject,
             body,
-            unknown1,
-            unknown2,
+            stationery,
+            package,
             items,
             money,
             cash_on_delivery_amount,
@@ -136,15 +134,15 @@ impl crate::Message for CMSG_SEND_MAIL {
         writeln!(s, "    receiver = \"{}\";", self.receiver).unwrap();
         writeln!(s, "    subject = \"{}\";", self.subject).unwrap();
         writeln!(s, "    body = \"{}\";", self.body).unwrap();
-        writeln!(s, "    unknown1 = {};", self.unknown1).unwrap();
-        writeln!(s, "    unknown2 = {};", self.unknown2).unwrap();
+        writeln!(s, "    stationery = {};", self.stationery).unwrap();
+        writeln!(s, "    package = {};", self.package).unwrap();
         writeln!(s, "    amount_of_items = {};", self.items.len()).unwrap();
         writeln!(s, "    items = [").unwrap();
         for v in self.items.as_slice() {
             writeln!(s, "        {{").unwrap();
             // Members
-            writeln!(s, "            item = {};", v.item.guid()).unwrap();
             writeln!(s, "            slot = {};", v.slot).unwrap();
+            writeln!(s, "            item = {};", v.item.guid()).unwrap();
 
             writeln!(s, "        }},").unwrap();
         }
@@ -168,23 +166,23 @@ impl crate::Message for CMSG_SEND_MAIL {
         crate::util::write_bytes(&mut s, &mut bytes, self.receiver.len() + 1, "receiver", "    ");
         crate::util::write_bytes(&mut s, &mut bytes, self.subject.len() + 1, "subject", "    ");
         crate::util::write_bytes(&mut s, &mut bytes, self.body.len() + 1, "body", "    ");
-        crate::util::write_bytes(&mut s, &mut bytes, 4, "unknown1", "    ");
-        crate::util::write_bytes(&mut s, &mut bytes, 4, "unknown2", "    ");
+        crate::util::write_bytes(&mut s, &mut bytes, 4, "stationery", "    ");
+        crate::util::write_bytes(&mut s, &mut bytes, 4, "package", "    ");
         crate::util::write_bytes(&mut s, &mut bytes, 1, "amount_of_items", "    ");
         if !self.items.is_empty() {
             writeln!(s, "    /* items: MailItem[amount_of_items] start */").unwrap();
             for (i, v) in self.items.iter().enumerate() {
                 writeln!(s, "    /* items: MailItem[amount_of_items] {i} start */").unwrap();
-                crate::util::write_bytes(&mut s, &mut bytes, 8, "item", "        ");
                 crate::util::write_bytes(&mut s, &mut bytes, 1, "slot", "        ");
+                crate::util::write_bytes(&mut s, &mut bytes, 8, "item", "        ");
                 writeln!(s, "    /* items: MailItem[amount_of_items] {i} end */").unwrap();
             }
             writeln!(s, "    /* items: MailItem[amount_of_items] end */").unwrap();
         }
         crate::util::write_bytes(&mut s, &mut bytes, 4, "money", "    ");
         crate::util::write_bytes(&mut s, &mut bytes, 4, "cash_on_delivery_amount", "    ");
-        crate::util::write_bytes(&mut s, &mut bytes, 4, "unknown3", "    ");
-        crate::util::write_bytes(&mut s, &mut bytes, 4, "unknown4", "    ");
+        crate::util::write_bytes(&mut s, &mut bytes, 8, "unknown3", "    ");
+        crate::util::write_bytes(&mut s, &mut bytes, 1, "unknown4", "    ");
 
 
         writeln!(s, "] {{").unwrap();
@@ -223,11 +221,11 @@ impl crate::Message for CMSG_SEND_MAIL {
         // Null terminator
         w.write_all(&[0])?;
 
-        // unknown1: u32
-        w.write_all(&self.unknown1.to_le_bytes())?;
+        // stationery: u32
+        w.write_all(&self.stationery.to_le_bytes())?;
 
-        // unknown2: u32
-        w.write_all(&self.unknown2.to_le_bytes())?;
+        // package: u32
+        w.write_all(&self.package.to_le_bytes())?;
 
         // amount_of_items: u8
         w.write_all(&(self.items.len() as u8).to_le_bytes())?;
@@ -243,10 +241,10 @@ impl crate::Message for CMSG_SEND_MAIL {
         // cash_on_delivery_amount: u32
         w.write_all(&self.cash_on_delivery_amount.to_le_bytes())?;
 
-        // unknown3: u32
+        // unknown3: u64
         w.write_all(&self.unknown3.to_le_bytes())?;
 
-        // unknown4: u32
+        // unknown4: u8
         w.write_all(&self.unknown4.to_le_bytes())?;
 
         Ok(())
@@ -270,14 +268,14 @@ impl CMSG_SEND_MAIL {
         + self.receiver.len() + 1 // receiver: CString
         + self.subject.len() + 1 // subject: CString
         + self.body.len() + 1 // body: CString
-        + 4 // unknown1: u32
-        + 4 // unknown2: u32
+        + 4 // stationery: u32
+        + 4 // package: u32
         + 1 // amount_of_items: u8
         + self.items.len() * 9 // items: MailItem[amount_of_items]
         + 4 // money: Gold
         + 4 // cash_on_delivery_amount: u32
-        + 4 // unknown3: u32
-        + 4 // unknown4: u32
+        + 8 // unknown3: u64
+        + 1 // unknown4: u8
     }
 }
 

@@ -10,13 +10,13 @@ use crate::shared::gold_vanilla_tbc_wrath::Gold;
 ///     CString receiver;
 ///     CString subject;
 ///     CString body;
-///     u32 unknown1;
-///     u32 unknown2;
+///     u32 stationery;
+///     u32 package;
 ///     Guid item;
 ///     Gold money;
 ///     u32 cash_on_delivery_amount;
-///     u32 unknown3;
-///     u32 unknown4;
+///     u64 unknown3;
+///     u8 unknown4;
 /// }
 /// ```
 #[derive(Debug, Clone, PartialEq, Eq, Hash, PartialOrd, Ord, Default)]
@@ -25,23 +25,21 @@ pub struct CMSG_SEND_MAIL {
     pub receiver: String,
     pub subject: String,
     pub body: String,
-    /// cmangos: stationery?
-    pub unknown1: u32,
-    /// cmangos: 0x00000000
-    pub unknown2: u32,
+    pub stationery: u32,
+    pub package: u32,
     pub item: Guid,
     pub money: Gold,
     pub cash_on_delivery_amount: u32,
-    /// cmangos: const 0
-    pub unknown3: u32,
-    /// cmangos: const 0
-    pub unknown4: u32,
+    /// cmangos/vmangos/azerothcore: const 0
+    pub unknown3: u64,
+    /// cmangos/vmangos/azerothcore: const 0
+    pub unknown4: u8,
 }
 
 impl crate::private::Sealed for CMSG_SEND_MAIL {}
 impl CMSG_SEND_MAIL {
     fn read_inner(mut r: &mut &[u8], body_size: u32) -> Result<Self, crate::errors::ParseErrorKind> {
-        if !(43..=12328).contains(&body_size) {
+        if !(44..=12329).contains(&body_size) {
             return Err(crate::errors::ParseErrorKind::InvalidSize);
         }
 
@@ -66,11 +64,11 @@ impl CMSG_SEND_MAIL {
             String::from_utf8(body)?
         };
 
-        // unknown1: u32
-        let unknown1 = crate::util::read_u32_le(&mut r)?;
+        // stationery: u32
+        let stationery = crate::util::read_u32_le(&mut r)?;
 
-        // unknown2: u32
-        let unknown2 = crate::util::read_u32_le(&mut r)?;
+        // package: u32
+        let package = crate::util::read_u32_le(&mut r)?;
 
         // item: Guid
         let item = crate::util::read_guid(&mut r)?;
@@ -81,19 +79,19 @@ impl CMSG_SEND_MAIL {
         // cash_on_delivery_amount: u32
         let cash_on_delivery_amount = crate::util::read_u32_le(&mut r)?;
 
-        // unknown3: u32
-        let unknown3 = crate::util::read_u32_le(&mut r)?;
+        // unknown3: u64
+        let unknown3 = crate::util::read_u64_le(&mut r)?;
 
-        // unknown4: u32
-        let unknown4 = crate::util::read_u32_le(&mut r)?;
+        // unknown4: u8
+        let unknown4 = crate::util::read_u8_le(&mut r)?;
 
         Ok(Self {
             mailbox,
             receiver,
             subject,
             body,
-            unknown1,
-            unknown2,
+            stationery,
+            package,
             item,
             money,
             cash_on_delivery_amount,
@@ -110,57 +108,6 @@ impl crate::Message for CMSG_SEND_MAIL {
     #[cfg(feature = "print-testcase")]
     fn message_name(&self) -> &'static str {
         "CMSG_SEND_MAIL"
-    }
-
-    #[cfg(feature = "print-testcase")]
-    fn to_test_case_string(&self) -> Option<String> {
-        use std::fmt::Write;
-        use crate::traits::Message;
-
-        let mut s = String::new();
-
-        writeln!(s, "test CMSG_SEND_MAIL {{").unwrap();
-        // Members
-        writeln!(s, "    mailbox = {};", self.mailbox.guid()).unwrap();
-        writeln!(s, "    receiver = \"{}\";", self.receiver).unwrap();
-        writeln!(s, "    subject = \"{}\";", self.subject).unwrap();
-        writeln!(s, "    body = \"{}\";", self.body).unwrap();
-        writeln!(s, "    unknown1 = {};", self.unknown1).unwrap();
-        writeln!(s, "    unknown2 = {};", self.unknown2).unwrap();
-        writeln!(s, "    item = {};", self.item.guid()).unwrap();
-        writeln!(s, "    money = {};", self.money.as_int()).unwrap();
-        writeln!(s, "    cash_on_delivery_amount = {};", self.cash_on_delivery_amount).unwrap();
-        writeln!(s, "    unknown3 = {};", self.unknown3).unwrap();
-        writeln!(s, "    unknown4 = {};", self.unknown4).unwrap();
-
-        writeln!(s, "}} [").unwrap();
-
-        let [a, b] = (u16::try_from(self.size() + 4).unwrap()).to_be_bytes();
-        writeln!(s, "    {a:#04X}, {b:#04X}, /* size */").unwrap();
-        let [a, b, c, d] = 568_u32.to_le_bytes();
-        writeln!(s, "    {a:#04X}, {b:#04X}, {c:#04X}, {d:#04X}, /* opcode */").unwrap();
-        let mut bytes: Vec<u8> = Vec::new();
-        self.write_into_vec(&mut bytes).unwrap();
-        let mut bytes = bytes.into_iter();
-
-        crate::util::write_bytes(&mut s, &mut bytes, 8, "mailbox", "    ");
-        crate::util::write_bytes(&mut s, &mut bytes, self.receiver.len() + 1, "receiver", "    ");
-        crate::util::write_bytes(&mut s, &mut bytes, self.subject.len() + 1, "subject", "    ");
-        crate::util::write_bytes(&mut s, &mut bytes, self.body.len() + 1, "body", "    ");
-        crate::util::write_bytes(&mut s, &mut bytes, 4, "unknown1", "    ");
-        crate::util::write_bytes(&mut s, &mut bytes, 4, "unknown2", "    ");
-        crate::util::write_bytes(&mut s, &mut bytes, 8, "item", "    ");
-        crate::util::write_bytes(&mut s, &mut bytes, 4, "money", "    ");
-        crate::util::write_bytes(&mut s, &mut bytes, 4, "cash_on_delivery_amount", "    ");
-        crate::util::write_bytes(&mut s, &mut bytes, 4, "unknown3", "    ");
-        crate::util::write_bytes(&mut s, &mut bytes, 4, "unknown4", "    ");
-
-
-        writeln!(s, "] {{").unwrap();
-        writeln!(s, "    versions = \"{}\";", std::env::var("WOWM_TEST_CASE_WORLD_VERSION").unwrap_or("1".to_string())).unwrap();
-        writeln!(s, "}}\n").unwrap();
-
-        Some(s)
     }
 
     fn size_without_header(&self) -> u32 {
@@ -192,11 +139,11 @@ impl crate::Message for CMSG_SEND_MAIL {
         // Null terminator
         w.write_all(&[0])?;
 
-        // unknown1: u32
-        w.write_all(&self.unknown1.to_le_bytes())?;
+        // stationery: u32
+        w.write_all(&self.stationery.to_le_bytes())?;
 
-        // unknown2: u32
-        w.write_all(&self.unknown2.to_le_bytes())?;
+        // package: u32
+        w.write_all(&self.package.to_le_bytes())?;
 
         // item: Guid
         w.write_all(&self.item.guid().to_le_bytes())?;
@@ -207,10 +154,10 @@ impl crate::Message for CMSG_SEND_MAIL {
         // cash_on_delivery_amount: u32
         w.write_all(&self.cash_on_delivery_amount.to_le_bytes())?;
 
-        // unknown3: u32
+        // unknown3: u64
         w.write_all(&self.unknown3.to_le_bytes())?;
 
-        // unknown4: u32
+        // unknown4: u8
         w.write_all(&self.unknown4.to_le_bytes())?;
 
         Ok(())
@@ -231,13 +178,121 @@ impl CMSG_SEND_MAIL {
         + self.receiver.len() + 1 // receiver: CString
         + self.subject.len() + 1 // subject: CString
         + self.body.len() + 1 // body: CString
-        + 4 // unknown1: u32
-        + 4 // unknown2: u32
+        + 4 // stationery: u32
+        + 4 // package: u32
         + 8 // item: Guid
         + 4 // money: Gold
         + 4 // cash_on_delivery_amount: u32
-        + 4 // unknown3: u32
-        + 4 // unknown4: u32
+        + 8 // unknown3: u64
+        + 1 // unknown4: u8
     }
+}
+
+#[cfg(test)]
+mod test {
+    #![allow(clippy::missing_const_for_fn)]
+    use super::*;
+    use super::super::*;
+    use crate::vanilla::opcodes::ClientOpcodeMessage;
+    use crate::Guid;
+    use crate::vanilla::*;
+
+    const HEADER_SIZE: usize = 2 + 4;
+    const RAW0: [u8; 154] = [ 0x00, 0x98, 0x38, 0x02, 0x00, 0x00, 0x13, 0x67, 0x00,
+         0x03, 0x33, 0x02, 0x10, 0xF1, 0x48, 0x75, 0x6D, 0x77, 0x61, 0x72, 0x00,
+         0x54, 0x68, 0x69, 0x73, 0x20, 0x69, 0x73, 0x20, 0x6D, 0x79, 0x20, 0x73,
+         0x75, 0x62, 0x6A, 0x65, 0x63, 0x74, 0x00, 0x48, 0x65, 0x6C, 0x6C, 0x6F,
+         0x2C, 0x0A, 0x0A, 0x54, 0x68, 0x69, 0x73, 0x20, 0x69, 0x73, 0x20, 0x6D,
+         0x79, 0x20, 0x74, 0x65, 0x78, 0x74, 0x20, 0x69, 0x6E, 0x73, 0x69, 0x64,
+         0x65, 0x20, 0x6D, 0x79, 0x20, 0x6C, 0x65, 0x74, 0x74, 0x65, 0x72, 0x2E,
+         0x0A, 0x0A, 0x49, 0x20, 0x61, 0x6D, 0x20, 0x73, 0x65, 0x6E, 0x64, 0x69,
+         0x6E, 0x67, 0x20, 0x61, 0x6E, 0x20, 0x69, 0x74, 0x65, 0x6D, 0x20, 0x61,
+         0x73, 0x20, 0x77, 0x65, 0x6C, 0x6C, 0x20, 0x61, 0x73, 0x20, 0x67, 0x6F,
+         0x6C, 0x64, 0x2E, 0x00, 0x29, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+         0x27, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x40, 0xDB, 0x27, 0x00, 0x00,
+         0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+         0x00, ];
+
+    pub(crate) fn expected0() -> CMSG_SEND_MAIL {
+        CMSG_SEND_MAIL {
+            mailbox: Guid::new(0xF110023303006713),
+            receiver: String::from("Humwar"),
+            subject: String::from("This is my subject"),
+            body: String::from("Hello,
+
+This is my text inside my letter.
+
+I am sending an item as well as gold."),
+            stationery: 0x29,
+            package: 0x0,
+            item: Guid::new(0x4000000000000027),
+            money: Gold::try_from(0x27DB).unwrap(),
+            cash_on_delivery_amount: 0x0,
+            unknown3: 0x0,
+            unknown4: 0x0,
+        }
+
+    }
+
+    // Generated from `wow_message_parser/wowm/world/mail/cmsg_send_mail.wowm` line 19.
+    #[cfg(feature = "sync")]
+    #[cfg_attr(feature = "sync", test)]
+    fn cmsg_send_mail0() {
+        let expected = expected0();
+        let t = ClientOpcodeMessage::read_unencrypted(&mut std::io::Cursor::new(&RAW0)).unwrap();
+        let t = match t {
+            ClientOpcodeMessage::CMSG_SEND_MAIL(t) => t,
+            opcode => panic!("incorrect opcode. Expected CMSG_SEND_MAIL, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(t.size() + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.write_unencrypted_client(&mut std::io::Cursor::new(&mut dest)).unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+    // Generated from `wow_message_parser/wowm/world/mail/cmsg_send_mail.wowm` line 19.
+    #[cfg(feature = "tokio")]
+    #[cfg_attr(feature = "tokio", tokio::test)]
+    async fn tokio_cmsg_send_mail0() {
+        let expected = expected0();
+        let t = ClientOpcodeMessage::tokio_read_unencrypted(&mut std::io::Cursor::new(&RAW0)).await.unwrap();
+        let t = match t {
+            ClientOpcodeMessage::CMSG_SEND_MAIL(t) => t,
+            opcode => panic!("incorrect opcode. Expected CMSG_SEND_MAIL, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(t.size() + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.tokio_write_unencrypted_client(&mut std::io::Cursor::new(&mut dest)).await.unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+    // Generated from `wow_message_parser/wowm/world/mail/cmsg_send_mail.wowm` line 19.
+    #[cfg(feature = "async-std")]
+    #[cfg_attr(feature = "async-std", async_std::test)]
+    async fn astd_cmsg_send_mail0() {
+        let expected = expected0();
+        let t = ClientOpcodeMessage::astd_read_unencrypted(&mut async_std::io::Cursor::new(&RAW0)).await.unwrap();
+        let t = match t {
+            ClientOpcodeMessage::CMSG_SEND_MAIL(t) => t,
+            opcode => panic!("incorrect opcode. Expected CMSG_SEND_MAIL, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(t.size() + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.astd_write_unencrypted_client(&mut async_std::io::Cursor::new(&mut dest)).await.unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
 }
 

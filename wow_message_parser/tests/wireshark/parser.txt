@@ -1369,13 +1369,13 @@
             add_cstring(ptv, &hf_woww_receiver);
             add_cstring(ptv, &hf_woww_subject);
             add_cstring(ptv, &hf_woww_body);
-            ptvcursor_add(ptv, hf_woww_unknown_int, 4, ENC_LITTLE_ENDIAN);
-            ptvcursor_add(ptv, hf_woww_unknown_int, 4, ENC_LITTLE_ENDIAN);
+            ptvcursor_add(ptv, hf_woww_stationery, 4, ENC_LITTLE_ENDIAN);
+            ptvcursor_add(ptv, hf_woww_package, 4, ENC_LITTLE_ENDIAN);
             ptvcursor_add(ptv, hf_woww_item, 8, ENC_LITTLE_ENDIAN);
             ptvcursor_add(ptv, hf_woww_money, 4, ENC_LITTLE_ENDIAN);
             ptvcursor_add(ptv, hf_woww_cash_on_delivery_amount, 4, ENC_LITTLE_ENDIAN);
-            ptvcursor_add(ptv, hf_woww_unknown_int, 4, ENC_LITTLE_ENDIAN);
-            ptvcursor_add(ptv, hf_woww_unknown_int, 4, ENC_LITTLE_ENDIAN);
+            ptvcursor_add(ptv, hf_woww_unknown_int, 8, ENC_LITTLE_ENDIAN);
+            ptvcursor_add(ptv, hf_woww_unknown_int, 1, ENC_LITTLE_ENDIAN);
             break;
         case CMSG_SETSHEATHED:
             ptvcursor_add(ptv, hf_woww_sheath_state, 4, ENC_LITTLE_ENDIAN);

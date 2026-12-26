@@ -2740,7 +2740,6 @@ impl ClientOpcodeMessage {
             Self::CMSG_GUILD_DEL_RANK => crate::Message::to_test_case_string(&CMSG_GUILD_DEL_RANK{}),
             Self::CMSG_GUILD_SET_PUBLIC_NOTE(c) => crate::Message::to_test_case_string(c.as_ref()),
             Self::CMSG_GUILD_SET_OFFICER_NOTE(c) => crate::Message::to_test_case_string(c.as_ref()),
-            Self::CMSG_SEND_MAIL(c) => crate::Message::to_test_case_string(c.as_ref()),
             Self::CMSG_BATTLEFIELD_JOIN(c) => crate::Message::to_test_case_string(c),
             Self::CMSG_ITEM_TEXT_QUERY(c) => crate::Message::to_test_case_string(c.as_ref()),
             Self::CMSG_MAIL_TAKE_MONEY(c) => crate::Message::to_test_case_string(c.as_ref()),

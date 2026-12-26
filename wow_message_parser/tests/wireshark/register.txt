@@ -3028,6 +3028,12 @@
                 NULL, HFILL
             }
         },
+        { &hf_woww_package,
+            { "Package", "woww.package",
+                FT_UINT32, BASE_HEX_DEC, NULL, 0,
+                NULL, HFILL
+            }
+        },
         { &hf_woww_page_id,
             { "Page Id", "woww.page.id",
                 FT_UINT32, BASE_HEX_DEC, NULL, 0,
@@ -4596,7 +4602,7 @@
         },
         { &hf_woww_unknown_int,
             { "Unknown Int", "woww.unknown.int",
-                FT_UINT32, BASE_HEX_DEC, NULL, 0,
+                FT_UINT64, BASE_HEX_DEC, NULL, 0,
                 NULL, HFILL
             }
         },

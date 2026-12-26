@@ -503,6 +503,7 @@ static int hf_woww_outbid_item_ids;
 static int hf_woww_outfit_id;
 static int hf_woww_owner;
 static int hf_woww_owner_name;
+static int hf_woww_package;
 static int hf_woww_page_id;
 static int hf_woww_page_text;
 static int hf_woww_page_text_material;
