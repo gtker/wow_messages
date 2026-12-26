@@ -262,6 +262,8 @@ pub(crate) mod item_flag;
 pub use item_flag::*;
 pub(crate) mod movement_flags;
 pub use movement_flags::*;
+pub(crate) mod play_time_warning_flag;
+pub use play_time_warning_flag::*;
 pub(crate) mod pvp_flags;
 pub use pvp_flags::*;
 pub(crate) mod reputation_flags;

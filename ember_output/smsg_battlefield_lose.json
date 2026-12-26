@@ -1,0 +1,6 @@
+{
+  "name": "BattlefieldLose",
+  "opcode": "smsg_battlefield_lose",
+  "direction": "server",
+  "fields": []
+}

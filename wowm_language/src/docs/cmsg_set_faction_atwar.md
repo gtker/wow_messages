@@ -29,6 +29,16 @@ CMSG have a header of 6 bytes.
 | 0x06 | 4 / Little | u32 | reputation_id |  |
 | 0x0A | 1 / - | [FactionFlag](factionflag.md) | flags |  |
 
+### Examples
+
+#### Example 1
+
+```c
+0, 9, // size
+37, 1, 0, 0, // opcode (293)
+3, 0, 0, 0, // reputation_id: u32
+0, // flags: FactionFlag  (0)
+```
 ## Client Version 2
 
 ### Wowm Representation

@@ -828,8 +828,8 @@ pub mod smsg_group_invite_vanilla_tbc;
 pub mod smsg_group_set_leader_vanilla_tbc_wrath;
 #[cfg(any(feature = "vanilla", feature = "tbc", feature = "wrath"))]
 pub mod smsg_group_uninvite_vanilla_tbc_wrath;
-#[cfg(any(feature = "tbc", feature = "wrath"))]
-pub mod smsg_guild_decline_tbc_wrath;
+#[cfg(any(feature = "vanilla", feature = "tbc", feature = "wrath"))]
+pub mod smsg_guild_decline_vanilla_tbc_wrath;
 #[cfg(any(feature = "tbc", feature = "wrath"))]
 pub mod smsg_guild_event_tbc_wrath;
 #[cfg(any(feature = "vanilla", feature = "tbc"))]

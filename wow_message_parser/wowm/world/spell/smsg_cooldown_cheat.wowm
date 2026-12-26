@@ -1,0 +1,6 @@
+/// vmangos: clears all spell cooldowns of the unit.
+smsg SMSG_COOLDOWN_CHEAT = 0x01E1 {
+    Guid unit;
+} {
+    versions = "1.12";
+}

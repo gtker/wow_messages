@@ -2017,6 +2017,49 @@
                 ptvcursor_pop_subtree(ptv);
             }
             break;
+        case MSG_MOVE_KNOCK_BACK:
+            if (WOWW_SERVER_TO_CLIENT) {
+                add_packed_guid(ptv, pinfo);
+                ptvcursor_add_text_with_subtree(ptv, SUBTREE_UNDEFINED_LENGTH, ett_message, "MovementInfo");
+                ptvcursor_add_ret_uint(ptv, hf_woww_movement_flags, 4, ENC_LITTLE_ENDIAN, &flags);
+                ptvcursor_add(ptv, hf_woww_timestamp, 4, ENC_LITTLE_ENDIAN);
+                ptvcursor_add_text_with_subtree(ptv, SUBTREE_UNDEFINED_LENGTH, ett_message, "Vector4d");
+                ptvcursor_add(ptv, hf_woww_x, 4, ENC_LITTLE_ENDIAN);
+                ptvcursor_add(ptv, hf_woww_y, 4, ENC_LITTLE_ENDIAN);
+                ptvcursor_add(ptv, hf_woww_z, 4, ENC_LITTLE_ENDIAN);
+                ptvcursor_add(ptv, hf_woww_orientation, 4, ENC_LITTLE_ENDIAN);
+                ptvcursor_pop_subtree(ptv);
+                if (flags & MOVEMENT_FLAGS_ON_TRANSPORT) {
+                    ptvcursor_add_text_with_subtree(ptv, SUBTREE_UNDEFINED_LENGTH, ett_message, "TransportInfo");
+                    ptvcursor_add(ptv, hf_woww_guid, 8, ENC_LITTLE_ENDIAN);
+                    ptvcursor_add_text_with_subtree(ptv, SUBTREE_UNDEFINED_LENGTH, ett_message, "Vector4d");
+                    ptvcursor_add(ptv, hf_woww_x, 4, ENC_LITTLE_ENDIAN);
+                    ptvcursor_add(ptv, hf_woww_y, 4, ENC_LITTLE_ENDIAN);
+                    ptvcursor_add(ptv, hf_woww_z, 4, ENC_LITTLE_ENDIAN);
+                    ptvcursor_add(ptv, hf_woww_orientation, 4, ENC_LITTLE_ENDIAN);
+                    ptvcursor_pop_subtree(ptv);
+                    ptvcursor_pop_subtree(ptv);
+                }
+                if (flags & MOVEMENT_FLAGS_SWIMMING) {
+                    ptvcursor_add(ptv, hf_woww_pitch, 4, ENC_LITTLE_ENDIAN);
+                }
+                ptvcursor_add(ptv, hf_woww_fall_time, 4, ENC_LITTLE_ENDIAN);
+                if (flags & MOVEMENT_FLAGS_JUMPING) {
+                    ptvcursor_add(ptv, hf_woww_z_speed, 4, ENC_LITTLE_ENDIAN);
+                    ptvcursor_add(ptv, hf_woww_cos_angle, 4, ENC_LITTLE_ENDIAN);
+                    ptvcursor_add(ptv, hf_woww_sin_angle, 4, ENC_LITTLE_ENDIAN);
+                    ptvcursor_add(ptv, hf_woww_xy_speed, 4, ENC_LITTLE_ENDIAN);
+                }
+                if (flags & MOVEMENT_FLAGS_SPLINE_ELEVATION) {
+                    ptvcursor_add(ptv, hf_woww_spline_elevation, 4, ENC_LITTLE_ENDIAN);
+                }
+                ptvcursor_pop_subtree(ptv);
+                ptvcursor_add(ptv, hf_woww_v_cos, 4, ENC_LITTLE_ENDIAN);
+                ptvcursor_add(ptv, hf_woww_v_sin, 4, ENC_LITTLE_ENDIAN);
+                ptvcursor_add(ptv, hf_woww_horizontal_speed, 4, ENC_LITTLE_ENDIAN);
+                ptvcursor_add(ptv, hf_woww_vertical_speed, 4, ENC_LITTLE_ENDIAN);
+            }
+            break;
         case MSG_MOVE_ROOT:
             if (WOWW_SERVER_TO_CLIENT) {
                 add_packed_guid(ptv, pinfo);
@@ -2206,6 +2249,46 @@
                 ptvcursor_pop_subtree(ptv);
             }
             break;
+        case MSG_MOVE_SET_RUN_BACK_SPEED:
+            if (WOWW_SERVER_TO_CLIENT) {
+                add_packed_guid(ptv, pinfo);
+                ptvcursor_add_text_with_subtree(ptv, SUBTREE_UNDEFINED_LENGTH, ett_message, "MovementInfo");
+                ptvcursor_add_ret_uint(ptv, hf_woww_movement_flags, 4, ENC_LITTLE_ENDIAN, &flags);
+                ptvcursor_add(ptv, hf_woww_timestamp, 4, ENC_LITTLE_ENDIAN);
+                ptvcursor_add_text_with_subtree(ptv, SUBTREE_UNDEFINED_LENGTH, ett_message, "Vector4d");
+                ptvcursor_add(ptv, hf_woww_x, 4, ENC_LITTLE_ENDIAN);
+                ptvcursor_add(ptv, hf_woww_y, 4, ENC_LITTLE_ENDIAN);
+                ptvcursor_add(ptv, hf_woww_z, 4, ENC_LITTLE_ENDIAN);
+                ptvcursor_add(ptv, hf_woww_orientation, 4, ENC_LITTLE_ENDIAN);
+                ptvcursor_pop_subtree(ptv);
+                if (flags & MOVEMENT_FLAGS_ON_TRANSPORT) {
+                    ptvcursor_add_text_with_subtree(ptv, SUBTREE_UNDEFINED_LENGTH, ett_message, "TransportInfo");
+                    ptvcursor_add(ptv, hf_woww_guid, 8, ENC_LITTLE_ENDIAN);
+                    ptvcursor_add_text_with_subtree(ptv, SUBTREE_UNDEFINED_LENGTH, ett_message, "Vector4d");
+                    ptvcursor_add(ptv, hf_woww_x, 4, ENC_LITTLE_ENDIAN);
+                    ptvcursor_add(ptv, hf_woww_y, 4, ENC_LITTLE_ENDIAN);
+                    ptvcursor_add(ptv, hf_woww_z, 4, ENC_LITTLE_ENDIAN);
+                    ptvcursor_add(ptv, hf_woww_orientation, 4, ENC_LITTLE_ENDIAN);
+                    ptvcursor_pop_subtree(ptv);
+                    ptvcursor_pop_subtree(ptv);
+                }
+                if (flags & MOVEMENT_FLAGS_SWIMMING) {
+                    ptvcursor_add(ptv, hf_woww_pitch, 4, ENC_LITTLE_ENDIAN);
+                }
+                ptvcursor_add(ptv, hf_woww_fall_time, 4, ENC_LITTLE_ENDIAN);
+                if (flags & MOVEMENT_FLAGS_JUMPING) {
+                    ptvcursor_add(ptv, hf_woww_z_speed, 4, ENC_LITTLE_ENDIAN);
+                    ptvcursor_add(ptv, hf_woww_cos_angle, 4, ENC_LITTLE_ENDIAN);
+                    ptvcursor_add(ptv, hf_woww_sin_angle, 4, ENC_LITTLE_ENDIAN);
+                    ptvcursor_add(ptv, hf_woww_xy_speed, 4, ENC_LITTLE_ENDIAN);
+                }
+                if (flags & MOVEMENT_FLAGS_SPLINE_ELEVATION) {
+                    ptvcursor_add(ptv, hf_woww_spline_elevation, 4, ENC_LITTLE_ENDIAN);
+                }
+                ptvcursor_pop_subtree(ptv);
+                ptvcursor_add(ptv, hf_woww_new_speed, 4, ENC_LITTLE_ENDIAN);
+            }
+            break;
         case MSG_MOVE_SET_RUN_MODE:
             if (WOWW_SERVER_TO_CLIENT) {
                 add_packed_guid(ptv, pinfo);
@@ -2281,6 +2364,166 @@
                 ptvcursor_pop_subtree(ptv);
             }
             break;
+        case MSG_MOVE_SET_RUN_SPEED:
+            if (WOWW_SERVER_TO_CLIENT) {
+                add_packed_guid(ptv, pinfo);
+                ptvcursor_add_text_with_subtree(ptv, SUBTREE_UNDEFINED_LENGTH, ett_message, "MovementInfo");
+                ptvcursor_add_ret_uint(ptv, hf_woww_movement_flags, 4, ENC_LITTLE_ENDIAN, &flags);
+                ptvcursor_add(ptv, hf_woww_timestamp, 4, ENC_LITTLE_ENDIAN);
+                ptvcursor_add_text_with_subtree(ptv, SUBTREE_UNDEFINED_LENGTH, ett_message, "Vector4d");
+                ptvcursor_add(ptv, hf_woww_x, 4, ENC_LITTLE_ENDIAN);
+                ptvcursor_add(ptv, hf_woww_y, 4, ENC_LITTLE_ENDIAN);
+                ptvcursor_add(ptv, hf_woww_z, 4, ENC_LITTLE_ENDIAN);
+                ptvcursor_add(ptv, hf_woww_orientation, 4, ENC_LITTLE_ENDIAN);
+                ptvcursor_pop_subtree(ptv);
+                if (flags & MOVEMENT_FLAGS_ON_TRANSPORT) {
+                    ptvcursor_add_text_with_subtree(ptv, SUBTREE_UNDEFINED_LENGTH, ett_message, "TransportInfo");
+                    ptvcursor_add(ptv, hf_woww_guid, 8, ENC_LITTLE_ENDIAN);
+                    ptvcursor_add_text_with_subtree(ptv, SUBTREE_UNDEFINED_LENGTH, ett_message, "Vector4d");
+                    ptvcursor_add(ptv, hf_woww_x, 4, ENC_LITTLE_ENDIAN);
+                    ptvcursor_add(ptv, hf_woww_y, 4, ENC_LITTLE_ENDIAN);
+                    ptvcursor_add(ptv, hf_woww_z, 4, ENC_LITTLE_ENDIAN);
+                    ptvcursor_add(ptv, hf_woww_orientation, 4, ENC_LITTLE_ENDIAN);
+                    ptvcursor_pop_subtree(ptv);
+                    ptvcursor_pop_subtree(ptv);
+                }
+                if (flags & MOVEMENT_FLAGS_SWIMMING) {
+                    ptvcursor_add(ptv, hf_woww_pitch, 4, ENC_LITTLE_ENDIAN);
+                }
+                ptvcursor_add(ptv, hf_woww_fall_time, 4, ENC_LITTLE_ENDIAN);
+                if (flags & MOVEMENT_FLAGS_JUMPING) {
+                    ptvcursor_add(ptv, hf_woww_z_speed, 4, ENC_LITTLE_ENDIAN);
+                    ptvcursor_add(ptv, hf_woww_cos_angle, 4, ENC_LITTLE_ENDIAN);
+                    ptvcursor_add(ptv, hf_woww_sin_angle, 4, ENC_LITTLE_ENDIAN);
+                    ptvcursor_add(ptv, hf_woww_xy_speed, 4, ENC_LITTLE_ENDIAN);
+                }
+                if (flags & MOVEMENT_FLAGS_SPLINE_ELEVATION) {
+                    ptvcursor_add(ptv, hf_woww_spline_elevation, 4, ENC_LITTLE_ENDIAN);
+                }
+                ptvcursor_pop_subtree(ptv);
+                ptvcursor_add(ptv, hf_woww_new_speed, 4, ENC_LITTLE_ENDIAN);
+            }
+            break;
+        case MSG_MOVE_SET_SWIM_BACK_SPEED:
+            if (WOWW_SERVER_TO_CLIENT) {
+                add_packed_guid(ptv, pinfo);
+                ptvcursor_add_text_with_subtree(ptv, SUBTREE_UNDEFINED_LENGTH, ett_message, "MovementInfo");
+                ptvcursor_add_ret_uint(ptv, hf_woww_movement_flags, 4, ENC_LITTLE_ENDIAN, &flags);
+                ptvcursor_add(ptv, hf_woww_timestamp, 4, ENC_LITTLE_ENDIAN);
+                ptvcursor_add_text_with_subtree(ptv, SUBTREE_UNDEFINED_LENGTH, ett_message, "Vector4d");
+                ptvcursor_add(ptv, hf_woww_x, 4, ENC_LITTLE_ENDIAN);
+                ptvcursor_add(ptv, hf_woww_y, 4, ENC_LITTLE_ENDIAN);
+                ptvcursor_add(ptv, hf_woww_z, 4, ENC_LITTLE_ENDIAN);
+                ptvcursor_add(ptv, hf_woww_orientation, 4, ENC_LITTLE_ENDIAN);
+                ptvcursor_pop_subtree(ptv);
+                if (flags & MOVEMENT_FLAGS_ON_TRANSPORT) {
+                    ptvcursor_add_text_with_subtree(ptv, SUBTREE_UNDEFINED_LENGTH, ett_message, "TransportInfo");
+                    ptvcursor_add(ptv, hf_woww_guid, 8, ENC_LITTLE_ENDIAN);
+                    ptvcursor_add_text_with_subtree(ptv, SUBTREE_UNDEFINED_LENGTH, ett_message, "Vector4d");
+                    ptvcursor_add(ptv, hf_woww_x, 4, ENC_LITTLE_ENDIAN);
+                    ptvcursor_add(ptv, hf_woww_y, 4, ENC_LITTLE_ENDIAN);
+                    ptvcursor_add(ptv, hf_woww_z, 4, ENC_LITTLE_ENDIAN);
+                    ptvcursor_add(ptv, hf_woww_orientation, 4, ENC_LITTLE_ENDIAN);
+                    ptvcursor_pop_subtree(ptv);
+                    ptvcursor_pop_subtree(ptv);
+                }
+                if (flags & MOVEMENT_FLAGS_SWIMMING) {
+                    ptvcursor_add(ptv, hf_woww_pitch, 4, ENC_LITTLE_ENDIAN);
+                }
+                ptvcursor_add(ptv, hf_woww_fall_time, 4, ENC_LITTLE_ENDIAN);
+                if (flags & MOVEMENT_FLAGS_JUMPING) {
+                    ptvcursor_add(ptv, hf_woww_z_speed, 4, ENC_LITTLE_ENDIAN);
+                    ptvcursor_add(ptv, hf_woww_cos_angle, 4, ENC_LITTLE_ENDIAN);
+                    ptvcursor_add(ptv, hf_woww_sin_angle, 4, ENC_LITTLE_ENDIAN);
+                    ptvcursor_add(ptv, hf_woww_xy_speed, 4, ENC_LITTLE_ENDIAN);
+                }
+                if (flags & MOVEMENT_FLAGS_SPLINE_ELEVATION) {
+                    ptvcursor_add(ptv, hf_woww_spline_elevation, 4, ENC_LITTLE_ENDIAN);
+                }
+                ptvcursor_pop_subtree(ptv);
+                ptvcursor_add(ptv, hf_woww_new_speed, 4, ENC_LITTLE_ENDIAN);
+            }
+            break;
+        case MSG_MOVE_SET_SWIM_SPEED:
+            if (WOWW_SERVER_TO_CLIENT) {
+                add_packed_guid(ptv, pinfo);
+                ptvcursor_add_text_with_subtree(ptv, SUBTREE_UNDEFINED_LENGTH, ett_message, "MovementInfo");
+                ptvcursor_add_ret_uint(ptv, hf_woww_movement_flags, 4, ENC_LITTLE_ENDIAN, &flags);
+                ptvcursor_add(ptv, hf_woww_timestamp, 4, ENC_LITTLE_ENDIAN);
+                ptvcursor_add_text_with_subtree(ptv, SUBTREE_UNDEFINED_LENGTH, ett_message, "Vector4d");
+                ptvcursor_add(ptv, hf_woww_x, 4, ENC_LITTLE_ENDIAN);
+                ptvcursor_add(ptv, hf_woww_y, 4, ENC_LITTLE_ENDIAN);
+                ptvcursor_add(ptv, hf_woww_z, 4, ENC_LITTLE_ENDIAN);
+                ptvcursor_add(ptv, hf_woww_orientation, 4, ENC_LITTLE_ENDIAN);
+                ptvcursor_pop_subtree(ptv);
+                if (flags & MOVEMENT_FLAGS_ON_TRANSPORT) {
+                    ptvcursor_add_text_with_subtree(ptv, SUBTREE_UNDEFINED_LENGTH, ett_message, "TransportInfo");
+                    ptvcursor_add(ptv, hf_woww_guid, 8, ENC_LITTLE_ENDIAN);
+                    ptvcursor_add_text_with_subtree(ptv, SUBTREE_UNDEFINED_LENGTH, ett_message, "Vector4d");
+                    ptvcursor_add(ptv, hf_woww_x, 4, ENC_LITTLE_ENDIAN);
+                    ptvcursor_add(ptv, hf_woww_y, 4, ENC_LITTLE_ENDIAN);
+                    ptvcursor_add(ptv, hf_woww_z, 4, ENC_LITTLE_ENDIAN);
+                    ptvcursor_add(ptv, hf_woww_orientation, 4, ENC_LITTLE_ENDIAN);
+                    ptvcursor_pop_subtree(ptv);
+                    ptvcursor_pop_subtree(ptv);
+                }
+                if (flags & MOVEMENT_FLAGS_SWIMMING) {
+                    ptvcursor_add(ptv, hf_woww_pitch, 4, ENC_LITTLE_ENDIAN);
+                }
+                ptvcursor_add(ptv, hf_woww_fall_time, 4, ENC_LITTLE_ENDIAN);
+                if (flags & MOVEMENT_FLAGS_JUMPING) {
+                    ptvcursor_add(ptv, hf_woww_z_speed, 4, ENC_LITTLE_ENDIAN);
+                    ptvcursor_add(ptv, hf_woww_cos_angle, 4, ENC_LITTLE_ENDIAN);
+                    ptvcursor_add(ptv, hf_woww_sin_angle, 4, ENC_LITTLE_ENDIAN);
+                    ptvcursor_add(ptv, hf_woww_xy_speed, 4, ENC_LITTLE_ENDIAN);
+                }
+                if (flags & MOVEMENT_FLAGS_SPLINE_ELEVATION) {
+                    ptvcursor_add(ptv, hf_woww_spline_elevation, 4, ENC_LITTLE_ENDIAN);
+                }
+                ptvcursor_pop_subtree(ptv);
+                ptvcursor_add(ptv, hf_woww_new_speed, 4, ENC_LITTLE_ENDIAN);
+            }
+            break;
+        case MSG_MOVE_SET_TURN_RATE:
+            if (WOWW_SERVER_TO_CLIENT) {
+                add_packed_guid(ptv, pinfo);
+                ptvcursor_add_text_with_subtree(ptv, SUBTREE_UNDEFINED_LENGTH, ett_message, "MovementInfo");
+                ptvcursor_add_ret_uint(ptv, hf_woww_movement_flags, 4, ENC_LITTLE_ENDIAN, &flags);
+                ptvcursor_add(ptv, hf_woww_timestamp, 4, ENC_LITTLE_ENDIAN);
+                ptvcursor_add_text_with_subtree(ptv, SUBTREE_UNDEFINED_LENGTH, ett_message, "Vector4d");
+                ptvcursor_add(ptv, hf_woww_x, 4, ENC_LITTLE_ENDIAN);
+                ptvcursor_add(ptv, hf_woww_y, 4, ENC_LITTLE_ENDIAN);
+                ptvcursor_add(ptv, hf_woww_z, 4, ENC_LITTLE_ENDIAN);
+                ptvcursor_add(ptv, hf_woww_orientation, 4, ENC_LITTLE_ENDIAN);
+                ptvcursor_pop_subtree(ptv);
+                if (flags & MOVEMENT_FLAGS_ON_TRANSPORT) {
+                    ptvcursor_add_text_with_subtree(ptv, SUBTREE_UNDEFINED_LENGTH, ett_message, "TransportInfo");
+                    ptvcursor_add(ptv, hf_woww_guid, 8, ENC_LITTLE_ENDIAN);
+                    ptvcursor_add_text_with_subtree(ptv, SUBTREE_UNDEFINED_LENGTH, ett_message, "Vector4d");
+                    ptvcursor_add(ptv, hf_woww_x, 4, ENC_LITTLE_ENDIAN);
+                    ptvcursor_add(ptv, hf_woww_y, 4, ENC_LITTLE_ENDIAN);
+                    ptvcursor_add(ptv, hf_woww_z, 4, ENC_LITTLE_ENDIAN);
+                    ptvcursor_add(ptv, hf_woww_orientation, 4, ENC_LITTLE_ENDIAN);
+                    ptvcursor_pop_subtree(ptv);
+                    ptvcursor_pop_subtree(ptv);
+                }
+                if (flags & MOVEMENT_FLAGS_SWIMMING) {
+                    ptvcursor_add(ptv, hf_woww_pitch, 4, ENC_LITTLE_ENDIAN);
+                }
+                ptvcursor_add(ptv, hf_woww_fall_time, 4, ENC_LITTLE_ENDIAN);
+                if (flags & MOVEMENT_FLAGS_JUMPING) {
+                    ptvcursor_add(ptv, hf_woww_z_speed, 4, ENC_LITTLE_ENDIAN);
+                    ptvcursor_add(ptv, hf_woww_cos_angle, 4, ENC_LITTLE_ENDIAN);
+                    ptvcursor_add(ptv, hf_woww_sin_angle, 4, ENC_LITTLE_ENDIAN);
+                    ptvcursor_add(ptv, hf_woww_xy_speed, 4, ENC_LITTLE_ENDIAN);
+                }
+                if (flags & MOVEMENT_FLAGS_SPLINE_ELEVATION) {
+                    ptvcursor_add(ptv, hf_woww_spline_elevation, 4, ENC_LITTLE_ENDIAN);
+                }
+                ptvcursor_pop_subtree(ptv);
+                ptvcursor_add(ptv, hf_woww_new_turn_rate, 4, ENC_LITTLE_ENDIAN);
+            }
+            break;
         case MSG_MOVE_SET_WALK_MODE:
             if (WOWW_SERVER_TO_CLIENT) {
                 add_packed_guid(ptv, pinfo);
@@ -2354,6 +2597,46 @@
                     ptvcursor_add(ptv, hf_woww_spline_elevation, 4, ENC_LITTLE_ENDIAN);
                 }
                 ptvcursor_pop_subtree(ptv);
+            }
+            break;
+        case MSG_MOVE_SET_WALK_SPEED:
+            if (WOWW_SERVER_TO_CLIENT) {
+                add_packed_guid(ptv, pinfo);
+                ptvcursor_add_text_with_subtree(ptv, SUBTREE_UNDEFINED_LENGTH, ett_message, "MovementInfo");
+                ptvcursor_add_ret_uint(ptv, hf_woww_movement_flags, 4, ENC_LITTLE_ENDIAN, &flags);
+                ptvcursor_add(ptv, hf_woww_timestamp, 4, ENC_LITTLE_ENDIAN);
+                ptvcursor_add_text_with_subtree(ptv, SUBTREE_UNDEFINED_LENGTH, ett_message, "Vector4d");
+                ptvcursor_add(ptv, hf_woww_x, 4, ENC_LITTLE_ENDIAN);
+                ptvcursor_add(ptv, hf_woww_y, 4, ENC_LITTLE_ENDIAN);
+                ptvcursor_add(ptv, hf_woww_z, 4, ENC_LITTLE_ENDIAN);
+                ptvcursor_add(ptv, hf_woww_orientation, 4, ENC_LITTLE_ENDIAN);
+                ptvcursor_pop_subtree(ptv);
+                if (flags & MOVEMENT_FLAGS_ON_TRANSPORT) {
+                    ptvcursor_add_text_with_subtree(ptv, SUBTREE_UNDEFINED_LENGTH, ett_message, "TransportInfo");
+                    ptvcursor_add(ptv, hf_woww_guid, 8, ENC_LITTLE_ENDIAN);
+                    ptvcursor_add_text_with_subtree(ptv, SUBTREE_UNDEFINED_LENGTH, ett_message, "Vector4d");
+                    ptvcursor_add(ptv, hf_woww_x, 4, ENC_LITTLE_ENDIAN);
+                    ptvcursor_add(ptv, hf_woww_y, 4, ENC_LITTLE_ENDIAN);
+                    ptvcursor_add(ptv, hf_woww_z, 4, ENC_LITTLE_ENDIAN);
+                    ptvcursor_add(ptv, hf_woww_orientation, 4, ENC_LITTLE_ENDIAN);
+                    ptvcursor_pop_subtree(ptv);
+                    ptvcursor_pop_subtree(ptv);
+                }
+                if (flags & MOVEMENT_FLAGS_SWIMMING) {
+                    ptvcursor_add(ptv, hf_woww_pitch, 4, ENC_LITTLE_ENDIAN);
+                }
+                ptvcursor_add(ptv, hf_woww_fall_time, 4, ENC_LITTLE_ENDIAN);
+                if (flags & MOVEMENT_FLAGS_JUMPING) {
+                    ptvcursor_add(ptv, hf_woww_z_speed, 4, ENC_LITTLE_ENDIAN);
+                    ptvcursor_add(ptv, hf_woww_cos_angle, 4, ENC_LITTLE_ENDIAN);
+                    ptvcursor_add(ptv, hf_woww_sin_angle, 4, ENC_LITTLE_ENDIAN);
+                    ptvcursor_add(ptv, hf_woww_xy_speed, 4, ENC_LITTLE_ENDIAN);
+                }
+                if (flags & MOVEMENT_FLAGS_SPLINE_ELEVATION) {
+                    ptvcursor_add(ptv, hf_woww_spline_elevation, 4, ENC_LITTLE_ENDIAN);
+                }
+                ptvcursor_pop_subtree(ptv);
+                ptvcursor_add(ptv, hf_woww_new_speed, 4, ENC_LITTLE_ENDIAN);
             }
             break;
         case MSG_MOVE_START_BACKWARD:
@@ -3496,6 +3779,45 @@
                 ptvcursor_add(ptv, hf_woww_time_skipped, 4, ENC_LITTLE_ENDIAN);
             }
             break;
+        case MSG_MOVE_TOGGLE_GRAVITY_CHEAT:
+            if (WOWW_SERVER_TO_CLIENT) {
+                add_packed_guid(ptv, pinfo);
+                ptvcursor_add_text_with_subtree(ptv, SUBTREE_UNDEFINED_LENGTH, ett_message, "MovementInfo");
+                ptvcursor_add_ret_uint(ptv, hf_woww_movement_flags, 4, ENC_LITTLE_ENDIAN, &flags);
+                ptvcursor_add(ptv, hf_woww_timestamp, 4, ENC_LITTLE_ENDIAN);
+                ptvcursor_add_text_with_subtree(ptv, SUBTREE_UNDEFINED_LENGTH, ett_message, "Vector4d");
+                ptvcursor_add(ptv, hf_woww_x, 4, ENC_LITTLE_ENDIAN);
+                ptvcursor_add(ptv, hf_woww_y, 4, ENC_LITTLE_ENDIAN);
+                ptvcursor_add(ptv, hf_woww_z, 4, ENC_LITTLE_ENDIAN);
+                ptvcursor_add(ptv, hf_woww_orientation, 4, ENC_LITTLE_ENDIAN);
+                ptvcursor_pop_subtree(ptv);
+                if (flags & MOVEMENT_FLAGS_ON_TRANSPORT) {
+                    ptvcursor_add_text_with_subtree(ptv, SUBTREE_UNDEFINED_LENGTH, ett_message, "TransportInfo");
+                    ptvcursor_add(ptv, hf_woww_guid, 8, ENC_LITTLE_ENDIAN);
+                    ptvcursor_add_text_with_subtree(ptv, SUBTREE_UNDEFINED_LENGTH, ett_message, "Vector4d");
+                    ptvcursor_add(ptv, hf_woww_x, 4, ENC_LITTLE_ENDIAN);
+                    ptvcursor_add(ptv, hf_woww_y, 4, ENC_LITTLE_ENDIAN);
+                    ptvcursor_add(ptv, hf_woww_z, 4, ENC_LITTLE_ENDIAN);
+                    ptvcursor_add(ptv, hf_woww_orientation, 4, ENC_LITTLE_ENDIAN);
+                    ptvcursor_pop_subtree(ptv);
+                    ptvcursor_pop_subtree(ptv);
+                }
+                if (flags & MOVEMENT_FLAGS_SWIMMING) {
+                    ptvcursor_add(ptv, hf_woww_pitch, 4, ENC_LITTLE_ENDIAN);
+                }
+                ptvcursor_add(ptv, hf_woww_fall_time, 4, ENC_LITTLE_ENDIAN);
+                if (flags & MOVEMENT_FLAGS_JUMPING) {
+                    ptvcursor_add(ptv, hf_woww_z_speed, 4, ENC_LITTLE_ENDIAN);
+                    ptvcursor_add(ptv, hf_woww_cos_angle, 4, ENC_LITTLE_ENDIAN);
+                    ptvcursor_add(ptv, hf_woww_sin_angle, 4, ENC_LITTLE_ENDIAN);
+                    ptvcursor_add(ptv, hf_woww_xy_speed, 4, ENC_LITTLE_ENDIAN);
+                }
+                if (flags & MOVEMENT_FLAGS_SPLINE_ELEVATION) {
+                    ptvcursor_add(ptv, hf_woww_spline_elevation, 4, ENC_LITTLE_ENDIAN);
+                }
+                ptvcursor_pop_subtree(ptv);
+            }
+            break;
         case MSG_MOVE_UNROOT:
             if (WOWW_SERVER_TO_CLIENT) {
                 add_packed_guid(ptv, pinfo);
@@ -4492,6 +4814,9 @@
                 compressed_tvb = NULL;
             }
             break;
+        case SMSG_COOLDOWN_CHEAT:
+            ptvcursor_add(ptv, hf_woww_unit, 8, ENC_LITTLE_ENDIAN);
+            break;
         case SMSG_COOLDOWN_EVENT:
             ptvcursor_add(ptv, hf_woww_id, 4, ENC_LITTLE_ENDIAN);
             ptvcursor_add(ptv, hf_woww_guid, 8, ENC_LITTLE_ENDIAN);
@@ -4770,6 +5095,9 @@
             ptvcursor_add(ptv, hf_woww_guild_command, 4, ENC_LITTLE_ENDIAN);
             add_cstring(ptv, &hf_woww_string);
             ptvcursor_add(ptv, hf_woww_guild_command_result, 4, ENC_LITTLE_ENDIAN);
+            break;
+        case SMSG_GUILD_DECLINE:
+            add_cstring(ptv, &hf_woww_player_name);
             break;
         case SMSG_GUILD_EVENT:
             ptvcursor_add(ptv, hf_woww_guild_event, 1, ENC_LITTLE_ENDIAN);
@@ -5682,6 +6010,10 @@
             ptvcursor_add(ptv, hf_woww_guid, 8, ENC_LITTLE_ENDIAN);
             ptvcursor_add(ptv, hf_woww_spell_art_kit, 4, ENC_LITTLE_ENDIAN);
             break;
+        case SMSG_PLAY_TIME_WARNING:
+            ptvcursor_add(ptv, hf_woww_play_time_warning_flag, 4, ENC_LITTLE_ENDIAN);
+            ptvcursor_add(ptv, hf_woww_time_left_in_seconds, 4, ENC_LITTLE_ENDIAN);
+            break;
         case SMSG_PONG:
             ptvcursor_add(ptv, hf_woww_sequence_id, 4, ENC_LITTLE_ENDIAN);
             break;
@@ -5975,6 +6307,10 @@
         case SMSG_SERVER_MESSAGE:
             ptvcursor_add(ptv, hf_woww_server_message_type, 4, ENC_LITTLE_ENDIAN);
             add_cstring(ptv, &hf_woww_message);
+            break;
+        case SMSG_SET_FACTION_ATWAR:
+            ptvcursor_add(ptv, hf_woww_reputation_id, 4, ENC_LITTLE_ENDIAN);
+            ptvcursor_add(ptv, hf_woww_faction_flag, 1, ENC_LITTLE_ENDIAN);
             break;
         case SMSG_SET_FACTION_STANDING:
             ptvcursor_add_ret_uint(ptv, hf_woww_amount_of_faction_standings, 4, ENC_LITTLE_ENDIAN, &amount_of_faction_standings);

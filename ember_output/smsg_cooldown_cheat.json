@@ -1,0 +1,11 @@
+{
+  "name": "CooldownCheat",
+  "opcode": "smsg_cooldown_cheat",
+  "direction": "server",
+  "fields": [
+    {
+      "name": "unit",
+      "type": "uint64"
+    }
+  ]
+}

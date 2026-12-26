@@ -5,7 +5,7 @@ use crate::wrath::{
     MovementFlags, MovementInfo, TransportInfo, Vector4d,
 };
 
-/// Auto generated from the original `wowm` in file [`wow_message_parser/wowm/world/movement/msg/msg_move_knock_back.wowm:1`](https://github.com/gtker/wow_messages/tree/main/wow_message_parser/wowm/world/movement/msg/msg_move_knock_back.wowm#L1):
+/// Auto generated from the original `wowm` in file [`wow_message_parser/wowm/world/movement/msg/msg_move_knock_back.wowm:17`](https://github.com/gtker/wow_messages/tree/main/wow_message_parser/wowm/world/movement/msg/msg_move_knock_back.wowm#L17):
 /// ```text
 /// smsg MSG_MOVE_KNOCK_BACK_Server = 0x00F1 {
 ///     PackedGuid player;

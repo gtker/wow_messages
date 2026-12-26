@@ -34,6 +34,7 @@ Used in:
 * [CMSG_SET_FACTION_ATWAR](cmsg_set_faction_atwar.md)
 * [CMSG_SET_FACTION_ATWAR](cmsg_set_faction_atwar.md)
 * [FactionInitializer](factioninitializer.md)
+* [SMSG_SET_FACTION_ATWAR](smsg_set_faction_atwar.md)
 ## Client Version 3
 
 ### Wowm Representation

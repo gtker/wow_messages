@@ -1,0 +1,7 @@
+/// There does not appear to be a CMSG version of this MSG.
+smsg MSG_MOVE_TOGGLE_GRAVITY_CHEAT_Server = 0x02AD {
+    PackedGuid player;
+    MovementInfo info;
+} {
+    versions = "1.12";
+}

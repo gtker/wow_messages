@@ -1,0 +1,6 @@
+smsg SMSG_SET_FACTION_ATWAR = 0x0313 {
+    u32 reputation_id;
+    FactionFlag flags;
+} {
+    versions = "1.12";
+}

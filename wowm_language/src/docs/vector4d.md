@@ -26,6 +26,7 @@ struct Vector4d {
 Used in:
 * [CMSG_MOVE_SET_RAW_POSITION](cmsg_move_set_raw_position.md)
 * [CMSG_WORLD_TELEPORT](cmsg_world_teleport.md)
+* [MSG_MOVE_TELEPORT_CHEAT_Client](msg_move_teleport_cheat_client.md)
 * [MSG_MOVE_TELEPORT_CHEAT_Server](msg_move_teleport_cheat_server.md)
 * [MovementBlock](movementblock.md)
 * [MovementInfo](movementinfo.md)

@@ -100,6 +100,7 @@ pub enum ClientOpcodeMessage {
     MSG_MOVE_STOP_PITCH(Box<MSG_MOVE_STOP_PITCH_Client>),
     MSG_MOVE_SET_RUN_MODE(Box<MSG_MOVE_SET_RUN_MODE_Client>),
     MSG_MOVE_SET_WALK_MODE(Box<MSG_MOVE_SET_WALK_MODE_Client>),
+    MSG_MOVE_TELEPORT_CHEAT(Box<MSG_MOVE_TELEPORT_CHEAT_Client>),
     MSG_MOVE_TELEPORT_ACK(Box<MSG_MOVE_TELEPORT_ACK_Client>),
     MSG_MOVE_FALL_LAND(Box<MSG_MOVE_FALL_LAND_Client>),
     MSG_MOVE_START_SWIM(Box<MSG_MOVE_START_SWIM_Client>),
@@ -411,6 +412,7 @@ impl ClientOpcodeMessage {
             0x00C1 => Ok(Self::MSG_MOVE_STOP_PITCH(Box::new(<MSG_MOVE_STOP_PITCH_Client as crate::Message>::read_body::<crate::traits::private::Internal>(&mut r, body_size).map_err(|a| a.opcode_convert())?))),
             0x00C2 => Ok(Self::MSG_MOVE_SET_RUN_MODE(Box::new(<MSG_MOVE_SET_RUN_MODE_Client as crate::Message>::read_body::<crate::traits::private::Internal>(&mut r, body_size).map_err(|a| a.opcode_convert())?))),
             0x00C3 => Ok(Self::MSG_MOVE_SET_WALK_MODE(Box::new(<MSG_MOVE_SET_WALK_MODE_Client as crate::Message>::read_body::<crate::traits::private::Internal>(&mut r, body_size).map_err(|a| a.opcode_convert())?))),
+            0x00C6 => Ok(Self::MSG_MOVE_TELEPORT_CHEAT(Box::new(<MSG_MOVE_TELEPORT_CHEAT_Client as crate::Message>::read_body::<crate::traits::private::Internal>(&mut r, body_size).map_err(|a| a.opcode_convert())?))),
             0x00C7 => Ok(Self::MSG_MOVE_TELEPORT_ACK(Box::new(<MSG_MOVE_TELEPORT_ACK_Client as crate::Message>::read_body::<crate::traits::private::Internal>(&mut r, body_size).map_err(|a| a.opcode_convert())?))),
             0x00C9 => Ok(Self::MSG_MOVE_FALL_LAND(Box::new(<MSG_MOVE_FALL_LAND_Client as crate::Message>::read_body::<crate::traits::private::Internal>(&mut r, body_size).map_err(|a| a.opcode_convert())?))),
             0x00CA => Ok(Self::MSG_MOVE_START_SWIM(Box::new(<MSG_MOVE_START_SWIM_Client as crate::Message>::read_body::<crate::traits::private::Internal>(&mut r, body_size).map_err(|a| a.opcode_convert())?))),
@@ -790,6 +792,7 @@ impl ClientOpcodeMessage {
             Self::MSG_MOVE_STOP_PITCH(c) => c.write_encrypted_client(w, e),
             Self::MSG_MOVE_SET_RUN_MODE(c) => c.write_encrypted_client(w, e),
             Self::MSG_MOVE_SET_WALK_MODE(c) => c.write_encrypted_client(w, e),
+            Self::MSG_MOVE_TELEPORT_CHEAT(c) => c.write_encrypted_client(w, e),
             Self::MSG_MOVE_TELEPORT_ACK(c) => c.write_encrypted_client(w, e),
             Self::MSG_MOVE_FALL_LAND(c) => c.write_encrypted_client(w, e),
             Self::MSG_MOVE_START_SWIM(c) => c.write_encrypted_client(w, e),
@@ -1102,6 +1105,7 @@ impl ClientOpcodeMessage {
             Self::MSG_MOVE_STOP_PITCH(c) => c.write_unencrypted_client(w),
             Self::MSG_MOVE_SET_RUN_MODE(c) => c.write_unencrypted_client(w),
             Self::MSG_MOVE_SET_WALK_MODE(c) => c.write_unencrypted_client(w),
+            Self::MSG_MOVE_TELEPORT_CHEAT(c) => c.write_unencrypted_client(w),
             Self::MSG_MOVE_TELEPORT_ACK(c) => c.write_unencrypted_client(w),
             Self::MSG_MOVE_FALL_LAND(c) => c.write_unencrypted_client(w),
             Self::MSG_MOVE_START_SWIM(c) => c.write_unencrypted_client(w),
@@ -1414,6 +1418,7 @@ impl ClientOpcodeMessage {
             Self::MSG_MOVE_STOP_PITCH(c) => c.tokio_write_encrypted_client(w, e).await,
             Self::MSG_MOVE_SET_RUN_MODE(c) => c.tokio_write_encrypted_client(w, e).await,
             Self::MSG_MOVE_SET_WALK_MODE(c) => c.tokio_write_encrypted_client(w, e).await,
+            Self::MSG_MOVE_TELEPORT_CHEAT(c) => c.tokio_write_encrypted_client(w, e).await,
             Self::MSG_MOVE_TELEPORT_ACK(c) => c.tokio_write_encrypted_client(w, e).await,
             Self::MSG_MOVE_FALL_LAND(c) => c.tokio_write_encrypted_client(w, e).await,
             Self::MSG_MOVE_START_SWIM(c) => c.tokio_write_encrypted_client(w, e).await,
@@ -1726,6 +1731,7 @@ impl ClientOpcodeMessage {
             Self::MSG_MOVE_STOP_PITCH(c) => c.tokio_write_unencrypted_client(w).await,
             Self::MSG_MOVE_SET_RUN_MODE(c) => c.tokio_write_unencrypted_client(w).await,
             Self::MSG_MOVE_SET_WALK_MODE(c) => c.tokio_write_unencrypted_client(w).await,
+            Self::MSG_MOVE_TELEPORT_CHEAT(c) => c.tokio_write_unencrypted_client(w).await,
             Self::MSG_MOVE_TELEPORT_ACK(c) => c.tokio_write_unencrypted_client(w).await,
             Self::MSG_MOVE_FALL_LAND(c) => c.tokio_write_unencrypted_client(w).await,
             Self::MSG_MOVE_START_SWIM(c) => c.tokio_write_unencrypted_client(w).await,
@@ -2038,6 +2044,7 @@ impl ClientOpcodeMessage {
             Self::MSG_MOVE_STOP_PITCH(c) => c.astd_write_encrypted_client(w, e).await,
             Self::MSG_MOVE_SET_RUN_MODE(c) => c.astd_write_encrypted_client(w, e).await,
             Self::MSG_MOVE_SET_WALK_MODE(c) => c.astd_write_encrypted_client(w, e).await,
+            Self::MSG_MOVE_TELEPORT_CHEAT(c) => c.astd_write_encrypted_client(w, e).await,
             Self::MSG_MOVE_TELEPORT_ACK(c) => c.astd_write_encrypted_client(w, e).await,
             Self::MSG_MOVE_FALL_LAND(c) => c.astd_write_encrypted_client(w, e).await,
             Self::MSG_MOVE_START_SWIM(c) => c.astd_write_encrypted_client(w, e).await,
@@ -2350,6 +2357,7 @@ impl ClientOpcodeMessage {
             Self::MSG_MOVE_STOP_PITCH(c) => c.astd_write_unencrypted_client(w).await,
             Self::MSG_MOVE_SET_RUN_MODE(c) => c.astd_write_unencrypted_client(w).await,
             Self::MSG_MOVE_SET_WALK_MODE(c) => c.astd_write_unencrypted_client(w).await,
+            Self::MSG_MOVE_TELEPORT_CHEAT(c) => c.astd_write_unencrypted_client(w).await,
             Self::MSG_MOVE_TELEPORT_ACK(c) => c.astd_write_unencrypted_client(w).await,
             Self::MSG_MOVE_FALL_LAND(c) => c.astd_write_unencrypted_client(w).await,
             Self::MSG_MOVE_START_SWIM(c) => c.astd_write_unencrypted_client(w).await,
@@ -2659,6 +2667,7 @@ impl ClientOpcodeMessage {
             Self::MSG_MOVE_START_PITCH_UP(c) => crate::Message::to_test_case_string(c.as_ref()),
             Self::MSG_MOVE_START_PITCH_DOWN(c) => crate::Message::to_test_case_string(c.as_ref()),
             Self::MSG_MOVE_STOP_PITCH(c) => crate::Message::to_test_case_string(c.as_ref()),
+            Self::MSG_MOVE_TELEPORT_CHEAT(c) => crate::Message::to_test_case_string(c.as_ref()),
             Self::MSG_MOVE_START_SWIM(c) => crate::Message::to_test_case_string(c.as_ref()),
             Self::MSG_MOVE_STOP_SWIM(c) => crate::Message::to_test_case_string(c.as_ref()),
             Self::MSG_MOVE_SET_PITCH(c) => crate::Message::to_test_case_string(c.as_ref()),
@@ -2686,7 +2695,6 @@ impl ClientOpcodeMessage {
             Self::CMSG_SET_TRADE_ITEM(c) => crate::Message::to_test_case_string(c),
             Self::CMSG_CLEAR_TRADE_ITEM(c) => crate::Message::to_test_case_string(c),
             Self::CMSG_SET_TRADE_GOLD(c) => crate::Message::to_test_case_string(c),
-            Self::CMSG_SET_FACTION_ATWAR(c) => crate::Message::to_test_case_string(c),
             Self::CMSG_SET_TARGET_OBSOLETE(c) => crate::Message::to_test_case_string(c),
             Self::CMSG_REPOP_REQUEST => crate::Message::to_test_case_string(&CMSG_REPOP_REQUEST{}),
             Self::CMSG_RESURRECT_RESPONSE(c) => crate::Message::to_test_case_string(c.as_ref()),
@@ -2794,8 +2802,6 @@ impl ClientOpcodeMessage {
             Self::CMSG_PET_UNLEARN(c) => crate::Message::to_test_case_string(c),
             Self::CMSG_GUILD_INFO_TEXT(c) => crate::Message::to_test_case_string(c.as_ref()),
             Self::CMSG_ACTIVATETAXIEXPRESS(c) => crate::Message::to_test_case_string(c.as_ref()),
-            Self::CMSG_SET_FACTION_INACTIVE(c) => crate::Message::to_test_case_string(c),
-            Self::CMSG_SET_WATCHED_FACTION(c) => crate::Message::to_test_case_string(c),
             Self::CMSG_RESET_INSTANCES => crate::Message::to_test_case_string(&CMSG_RESET_INSTANCES{}),
             Self::MSG_RAID_TARGET_UPDATE(c) => crate::Message::to_test_case_string(c.as_ref()),
             Self::MSG_RAID_READY_CHECK(c) => crate::Message::to_test_case_string(c),
@@ -2897,6 +2903,7 @@ impl ClientOpcodeMessage {
             Self::MSG_MOVE_STOP_PITCH(_) => "MSG_MOVE_STOP_PITCH_Client",
             Self::MSG_MOVE_SET_RUN_MODE(_) => "MSG_MOVE_SET_RUN_MODE_Client",
             Self::MSG_MOVE_SET_WALK_MODE(_) => "MSG_MOVE_SET_WALK_MODE_Client",
+            Self::MSG_MOVE_TELEPORT_CHEAT(_) => "MSG_MOVE_TELEPORT_CHEAT_Client",
             Self::MSG_MOVE_TELEPORT_ACK(_) => "MSG_MOVE_TELEPORT_ACK_Client",
             Self::MSG_MOVE_FALL_LAND(_) => "MSG_MOVE_FALL_LAND_Client",
             Self::MSG_MOVE_START_SWIM(_) => "MSG_MOVE_START_SWIM_Client",
@@ -3211,6 +3218,7 @@ impl std::fmt::Display for ClientOpcodeMessage {
             ClientOpcodeMessage::MSG_MOVE_STOP_PITCH(_) => "MSG_MOVE_STOP_PITCH_Client",
             ClientOpcodeMessage::MSG_MOVE_SET_RUN_MODE(_) => "MSG_MOVE_SET_RUN_MODE_Client",
             ClientOpcodeMessage::MSG_MOVE_SET_WALK_MODE(_) => "MSG_MOVE_SET_WALK_MODE_Client",
+            ClientOpcodeMessage::MSG_MOVE_TELEPORT_CHEAT(_) => "MSG_MOVE_TELEPORT_CHEAT_Client",
             ClientOpcodeMessage::MSG_MOVE_TELEPORT_ACK(_) => "MSG_MOVE_TELEPORT_ACK_Client",
             ClientOpcodeMessage::MSG_MOVE_FALL_LAND(_) => "MSG_MOVE_FALL_LAND_Client",
             ClientOpcodeMessage::MSG_MOVE_START_SWIM(_) => "MSG_MOVE_START_SWIM_Client",
@@ -3968,6 +3976,12 @@ impl From<MSG_MOVE_SET_RUN_MODE_Client> for ClientOpcodeMessage {
 impl From<MSG_MOVE_SET_WALK_MODE_Client> for ClientOpcodeMessage {
     fn from(c: MSG_MOVE_SET_WALK_MODE_Client) -> Self {
         Self::MSG_MOVE_SET_WALK_MODE(Box::new(c))
+    }
+}
+
+impl From<MSG_MOVE_TELEPORT_CHEAT_Client> for ClientOpcodeMessage {
+    fn from(c: MSG_MOVE_TELEPORT_CHEAT_Client) -> Self {
+        Self::MSG_MOVE_TELEPORT_CHEAT(Box::new(c))
     }
 }
 
@@ -5309,6 +5323,7 @@ pub enum ServerOpcodeMessage {
     SMSG_PARTY_MEMBER_STATS(Box<SMSG_PARTY_MEMBER_STATS>),
     SMSG_PARTY_COMMAND_RESULT(Box<SMSG_PARTY_COMMAND_RESULT>),
     SMSG_GUILD_INVITE(Box<SMSG_GUILD_INVITE>),
+    SMSG_GUILD_DECLINE(Box<SMSG_GUILD_DECLINE>),
     SMSG_GUILD_INFO(Box<SMSG_GUILD_INFO>),
     SMSG_GUILD_ROSTER(Box<SMSG_GUILD_ROSTER>),
     SMSG_GUILD_EVENT(Box<SMSG_GUILD_EVENT>),
@@ -5342,6 +5357,12 @@ pub enum ServerOpcodeMessage {
     MSG_MOVE_FALL_LAND(Box<MSG_MOVE_FALL_LAND_Server>),
     MSG_MOVE_START_SWIM(Box<MSG_MOVE_START_SWIM_Server>),
     MSG_MOVE_STOP_SWIM(Box<MSG_MOVE_STOP_SWIM_Server>),
+    MSG_MOVE_SET_RUN_SPEED(Box<MSG_MOVE_SET_RUN_SPEED_Server>),
+    MSG_MOVE_SET_RUN_BACK_SPEED(Box<MSG_MOVE_SET_RUN_BACK_SPEED_Server>),
+    MSG_MOVE_SET_WALK_SPEED(Box<MSG_MOVE_SET_WALK_SPEED_Server>),
+    MSG_MOVE_SET_SWIM_SPEED(Box<MSG_MOVE_SET_SWIM_SPEED_Server>),
+    MSG_MOVE_SET_SWIM_BACK_SPEED(Box<MSG_MOVE_SET_SWIM_BACK_SPEED_Server>),
+    MSG_MOVE_SET_TURN_RATE(Box<MSG_MOVE_SET_TURN_RATE_Server>),
     MSG_MOVE_SET_FACING(Box<MSG_MOVE_SET_FACING_Server>),
     MSG_MOVE_SET_PITCH(Box<MSG_MOVE_SET_PITCH_Server>),
     SMSG_MONSTER_MOVE(Box<SMSG_MONSTER_MOVE>),
@@ -5356,6 +5377,7 @@ pub enum ServerOpcodeMessage {
     MSG_MOVE_UNROOT(Box<MSG_MOVE_UNROOT_Server>),
     MSG_MOVE_HEARTBEAT(Box<MSG_MOVE_HEARTBEAT_Server>),
     SMSG_MOVE_KNOCK_BACK(Box<SMSG_MOVE_KNOCK_BACK>),
+    MSG_MOVE_KNOCK_BACK(Box<MSG_MOVE_KNOCK_BACK_Server>),
     SMSG_MOVE_FEATHER_FALL(Box<SMSG_MOVE_FEATHER_FALL>),
     SMSG_MOVE_NORMAL_FALL(Box<SMSG_MOVE_NORMAL_FALL>),
     SMSG_MOVE_SET_HOVER(Box<SMSG_MOVE_SET_HOVER>),
@@ -5474,6 +5496,7 @@ pub enum ServerOpcodeMessage {
     SMSG_PONG(SMSG_PONG),
     SMSG_CLEAR_COOLDOWN(Box<SMSG_CLEAR_COOLDOWN>),
     SMSG_GAMEOBJECT_PAGETEXT(SMSG_GAMEOBJECT_PAGETEXT),
+    SMSG_COOLDOWN_CHEAT(SMSG_COOLDOWN_CHEAT),
     SMSG_SPELL_DELAYED(Box<SMSG_SPELL_DELAYED>),
     SMSG_ITEM_TIME_UPDATE(Box<SMSG_ITEM_TIME_UPDATE>),
     SMSG_ITEM_ENCHANT_TIME_UPDATE(Box<SMSG_ITEM_ENCHANT_TIME_UPDATE>),
@@ -5507,6 +5530,8 @@ pub enum ServerOpcodeMessage {
     SMSG_SEND_MAIL_RESULT(Box<SMSG_SEND_MAIL_RESULT>),
     SMSG_MAIL_LIST_RESULT(Box<SMSG_MAIL_LIST_RESULT>),
     SMSG_BATTLEFIELD_LIST(Box<SMSG_BATTLEFIELD_LIST>),
+    SMSG_BATTLEFIELD_WIN,
+    SMSG_BATTLEFIELD_LOSE,
     SMSG_ITEM_TEXT_QUERY_RESPONSE(Box<SMSG_ITEM_TEXT_QUERY_RESPONSE>),
     SMSG_SPELLLOGMISS(Box<SMSG_SPELLLOGMISS>),
     SMSG_SPELLLOGEXECUTE(Box<SMSG_SPELLLOGEXECUTE>),
@@ -5555,6 +5580,7 @@ pub enum ServerOpcodeMessage {
     SMSG_CHAT_PLAYER_NOT_FOUND(Box<SMSG_CHAT_PLAYER_NOT_FOUND>),
     MSG_TALENT_WIPE_CONFIRM(Box<MSG_TALENT_WIPE_CONFIRM_Server>),
     SMSG_SUMMON_REQUEST(Box<SMSG_SUMMON_REQUEST>),
+    MSG_MOVE_TOGGLE_GRAVITY_CHEAT(Box<MSG_MOVE_TOGGLE_GRAVITY_CHEAT_Server>),
     SMSG_MONSTER_MOVE_TRANSPORT(Box<SMSG_MONSTER_MOVE_TRANSPORT>),
     SMSG_PET_BROKEN,
     MSG_MOVE_FEATHER_FALL(Box<MSG_MOVE_FEATHER_FALL_Server>),
@@ -5589,6 +5615,7 @@ pub enum ServerOpcodeMessage {
     SMSG_PET_UNLEARN_CONFIRM(Box<SMSG_PET_UNLEARN_CONFIRM>),
     SMSG_PARTY_MEMBER_STATS_FULL(Box<SMSG_PARTY_MEMBER_STATS_FULL>),
     SMSG_WEATHER(Box<SMSG_WEATHER>),
+    SMSG_PLAY_TIME_WARNING(SMSG_PLAY_TIME_WARNING),
     SMSG_RAID_INSTANCE_MESSAGE(Box<SMSG_RAID_INSTANCE_MESSAGE>),
     SMSG_COMPRESSED_MOVES(Box<SMSG_COMPRESSED_MOVES>),
     SMSG_CHAT_RESTRICTED,
@@ -5609,6 +5636,7 @@ pub enum ServerOpcodeMessage {
     SMSG_SPLINE_MOVE_STOP_SWIM(SMSG_SPLINE_MOVE_STOP_SWIM),
     SMSG_SPLINE_MOVE_SET_RUN_MODE(SMSG_SPLINE_MOVE_SET_RUN_MODE),
     SMSG_SPLINE_MOVE_SET_WALK_MODE(SMSG_SPLINE_MOVE_SET_WALK_MODE),
+    SMSG_SET_FACTION_ATWAR(SMSG_SET_FACTION_ATWAR),
     MSG_MOVE_TIME_SKIPPED(Box<MSG_MOVE_TIME_SKIPPED_Server>),
     SMSG_SPLINE_MOVE_ROOT(SMSG_SPLINE_MOVE_ROOT),
     SMSG_INVALIDATE_PLAYER(SMSG_INVALIDATE_PLAYER),
@@ -5669,6 +5697,7 @@ impl ServerOpcodeMessage {
             0x007E => Ok(Self::SMSG_PARTY_MEMBER_STATS(Box::new(<SMSG_PARTY_MEMBER_STATS as crate::Message>::read_body::<crate::traits::private::Internal>(&mut r, body_size).map_err(|a| a.opcode_convert())?))),
             0x007F => Ok(Self::SMSG_PARTY_COMMAND_RESULT(Box::new(<SMSG_PARTY_COMMAND_RESULT as crate::Message>::read_body::<crate::traits::private::Internal>(&mut r, body_size).map_err(|a| a.opcode_convert())?))),
             0x0083 => Ok(Self::SMSG_GUILD_INVITE(Box::new(<SMSG_GUILD_INVITE as crate::Message>::read_body::<crate::traits::private::Internal>(&mut r, body_size).map_err(|a| a.opcode_convert())?))),
+            0x0086 => Ok(Self::SMSG_GUILD_DECLINE(Box::new(<SMSG_GUILD_DECLINE as crate::Message>::read_body::<crate::traits::private::Internal>(&mut r, body_size).map_err(|a| a.opcode_convert())?))),
             0x0088 => Ok(Self::SMSG_GUILD_INFO(Box::new(<SMSG_GUILD_INFO as crate::Message>::read_body::<crate::traits::private::Internal>(&mut r, body_size).map_err(|a| a.opcode_convert())?))),
             0x008A => Ok(Self::SMSG_GUILD_ROSTER(Box::new(<SMSG_GUILD_ROSTER as crate::Message>::read_body::<crate::traits::private::Internal>(&mut r, body_size).map_err(|a| a.opcode_convert())?))),
             0x0092 => Ok(Self::SMSG_GUILD_EVENT(Box::new(<SMSG_GUILD_EVENT as crate::Message>::read_body::<crate::traits::private::Internal>(&mut r, body_size).map_err(|a| a.opcode_convert())?))),
@@ -5702,6 +5731,12 @@ impl ServerOpcodeMessage {
             0x00C9 => Ok(Self::MSG_MOVE_FALL_LAND(Box::new(<MSG_MOVE_FALL_LAND_Server as crate::Message>::read_body::<crate::traits::private::Internal>(&mut r, body_size).map_err(|a| a.opcode_convert())?))),
             0x00CA => Ok(Self::MSG_MOVE_START_SWIM(Box::new(<MSG_MOVE_START_SWIM_Server as crate::Message>::read_body::<crate::traits::private::Internal>(&mut r, body_size).map_err(|a| a.opcode_convert())?))),
             0x00CB => Ok(Self::MSG_MOVE_STOP_SWIM(Box::new(<MSG_MOVE_STOP_SWIM_Server as crate::Message>::read_body::<crate::traits::private::Internal>(&mut r, body_size).map_err(|a| a.opcode_convert())?))),
+            0x00CD => Ok(Self::MSG_MOVE_SET_RUN_SPEED(Box::new(<MSG_MOVE_SET_RUN_SPEED_Server as crate::Message>::read_body::<crate::traits::private::Internal>(&mut r, body_size).map_err(|a| a.opcode_convert())?))),
+            0x00CF => Ok(Self::MSG_MOVE_SET_RUN_BACK_SPEED(Box::new(<MSG_MOVE_SET_RUN_BACK_SPEED_Server as crate::Message>::read_body::<crate::traits::private::Internal>(&mut r, body_size).map_err(|a| a.opcode_convert())?))),
+            0x00D1 => Ok(Self::MSG_MOVE_SET_WALK_SPEED(Box::new(<MSG_MOVE_SET_WALK_SPEED_Server as crate::Message>::read_body::<crate::traits::private::Internal>(&mut r, body_size).map_err(|a| a.opcode_convert())?))),
+            0x00D3 => Ok(Self::MSG_MOVE_SET_SWIM_SPEED(Box::new(<MSG_MOVE_SET_SWIM_SPEED_Server as crate::Message>::read_body::<crate::traits::private::Internal>(&mut r, body_size).map_err(|a| a.opcode_convert())?))),
+            0x00D5 => Ok(Self::MSG_MOVE_SET_SWIM_BACK_SPEED(Box::new(<MSG_MOVE_SET_SWIM_BACK_SPEED_Server as crate::Message>::read_body::<crate::traits::private::Internal>(&mut r, body_size).map_err(|a| a.opcode_convert())?))),
+            0x00D8 => Ok(Self::MSG_MOVE_SET_TURN_RATE(Box::new(<MSG_MOVE_SET_TURN_RATE_Server as crate::Message>::read_body::<crate::traits::private::Internal>(&mut r, body_size).map_err(|a| a.opcode_convert())?))),
             0x00DA => Ok(Self::MSG_MOVE_SET_FACING(Box::new(<MSG_MOVE_SET_FACING_Server as crate::Message>::read_body::<crate::traits::private::Internal>(&mut r, body_size).map_err(|a| a.opcode_convert())?))),
             0x00DB => Ok(Self::MSG_MOVE_SET_PITCH(Box::new(<MSG_MOVE_SET_PITCH_Server as crate::Message>::read_body::<crate::traits::private::Internal>(&mut r, body_size).map_err(|a| a.opcode_convert())?))),
             0x00DD => Ok(Self::SMSG_MONSTER_MOVE(Box::new(<SMSG_MONSTER_MOVE as crate::Message>::read_body::<crate::traits::private::Internal>(&mut r, body_size).map_err(|a| a.opcode_convert())?))),
@@ -5716,6 +5751,7 @@ impl ServerOpcodeMessage {
             0x00ED => Ok(Self::MSG_MOVE_UNROOT(Box::new(<MSG_MOVE_UNROOT_Server as crate::Message>::read_body::<crate::traits::private::Internal>(&mut r, body_size).map_err(|a| a.opcode_convert())?))),
             0x00EE => Ok(Self::MSG_MOVE_HEARTBEAT(Box::new(<MSG_MOVE_HEARTBEAT_Server as crate::Message>::read_body::<crate::traits::private::Internal>(&mut r, body_size).map_err(|a| a.opcode_convert())?))),
             0x00EF => Ok(Self::SMSG_MOVE_KNOCK_BACK(Box::new(<SMSG_MOVE_KNOCK_BACK as crate::Message>::read_body::<crate::traits::private::Internal>(&mut r, body_size).map_err(|a| a.opcode_convert())?))),
+            0x00F1 => Ok(Self::MSG_MOVE_KNOCK_BACK(Box::new(<MSG_MOVE_KNOCK_BACK_Server as crate::Message>::read_body::<crate::traits::private::Internal>(&mut r, body_size).map_err(|a| a.opcode_convert())?))),
             0x00F2 => Ok(Self::SMSG_MOVE_FEATHER_FALL(Box::new(<SMSG_MOVE_FEATHER_FALL as crate::Message>::read_body::<crate::traits::private::Internal>(&mut r, body_size).map_err(|a| a.opcode_convert())?))),
             0x00F3 => Ok(Self::SMSG_MOVE_NORMAL_FALL(Box::new(<SMSG_MOVE_NORMAL_FALL as crate::Message>::read_body::<crate::traits::private::Internal>(&mut r, body_size).map_err(|a| a.opcode_convert())?))),
             0x00F4 => Ok(Self::SMSG_MOVE_SET_HOVER(Box::new(<SMSG_MOVE_SET_HOVER as crate::Message>::read_body::<crate::traits::private::Internal>(&mut r, body_size).map_err(|a| a.opcode_convert())?))),
@@ -5834,6 +5870,7 @@ impl ServerOpcodeMessage {
             0x01DD => Ok(Self::SMSG_PONG(<SMSG_PONG as crate::Message>::read_body::<crate::traits::private::Internal>(&mut r, body_size).map_err(|a| a.opcode_convert())?)),
             0x01DE => Ok(Self::SMSG_CLEAR_COOLDOWN(Box::new(<SMSG_CLEAR_COOLDOWN as crate::Message>::read_body::<crate::traits::private::Internal>(&mut r, body_size).map_err(|a| a.opcode_convert())?))),
             0x01DF => Ok(Self::SMSG_GAMEOBJECT_PAGETEXT(<SMSG_GAMEOBJECT_PAGETEXT as crate::Message>::read_body::<crate::traits::private::Internal>(&mut r, body_size).map_err(|a| a.opcode_convert())?)),
+            0x01E1 => Ok(Self::SMSG_COOLDOWN_CHEAT(<SMSG_COOLDOWN_CHEAT as crate::Message>::read_body::<crate::traits::private::Internal>(&mut r, body_size).map_err(|a| a.opcode_convert())?)),
             0x01E2 => Ok(Self::SMSG_SPELL_DELAYED(Box::new(<SMSG_SPELL_DELAYED as crate::Message>::read_body::<crate::traits::private::Internal>(&mut r, body_size).map_err(|a| a.opcode_convert())?))),
             0x01EA => Ok(Self::SMSG_ITEM_TIME_UPDATE(Box::new(<SMSG_ITEM_TIME_UPDATE as crate::Message>::read_body::<crate::traits::private::Internal>(&mut r, body_size).map_err(|a| a.opcode_convert())?))),
             0x01EB => Ok(Self::SMSG_ITEM_ENCHANT_TIME_UPDATE(Box::new(<SMSG_ITEM_ENCHANT_TIME_UPDATE as crate::Message>::read_body::<crate::traits::private::Internal>(&mut r, body_size).map_err(|a| a.opcode_convert())?))),
@@ -5867,6 +5904,8 @@ impl ServerOpcodeMessage {
             0x0239 => Ok(Self::SMSG_SEND_MAIL_RESULT(Box::new(<SMSG_SEND_MAIL_RESULT as crate::Message>::read_body::<crate::traits::private::Internal>(&mut r, body_size).map_err(|a| a.opcode_convert())?))),
             0x023B => Ok(Self::SMSG_MAIL_LIST_RESULT(Box::new(<SMSG_MAIL_LIST_RESULT as crate::Message>::read_body::<crate::traits::private::Internal>(&mut r, body_size).map_err(|a| a.opcode_convert())?))),
             0x023D => Ok(Self::SMSG_BATTLEFIELD_LIST(Box::new(<SMSG_BATTLEFIELD_LIST as crate::Message>::read_body::<crate::traits::private::Internal>(&mut r, body_size).map_err(|a| a.opcode_convert())?))),
+            0x023F => crate::util::assert_empty(body_size, opcode, "SMSG_BATTLEFIELD_WIN").map(|_| Self::SMSG_BATTLEFIELD_WIN),
+            0x0240 => crate::util::assert_empty(body_size, opcode, "SMSG_BATTLEFIELD_LOSE").map(|_| Self::SMSG_BATTLEFIELD_LOSE),
             0x0244 => Ok(Self::SMSG_ITEM_TEXT_QUERY_RESPONSE(Box::new(<SMSG_ITEM_TEXT_QUERY_RESPONSE as crate::Message>::read_body::<crate::traits::private::Internal>(&mut r, body_size).map_err(|a| a.opcode_convert())?))),
             0x024B => Ok(Self::SMSG_SPELLLOGMISS(Box::new(<SMSG_SPELLLOGMISS as crate::Message>::read_body::<crate::traits::private::Internal>(&mut r, body_size).map_err(|a| a.opcode_convert())?))),
             0x024C => Ok(Self::SMSG_SPELLLOGEXECUTE(Box::new(<SMSG_SPELLLOGEXECUTE as crate::Message>::read_body::<crate::traits::private::Internal>(&mut r, body_size).map_err(|a| a.opcode_convert())?))),
@@ -5915,6 +5954,7 @@ impl ServerOpcodeMessage {
             0x02A9 => Ok(Self::SMSG_CHAT_PLAYER_NOT_FOUND(Box::new(<SMSG_CHAT_PLAYER_NOT_FOUND as crate::Message>::read_body::<crate::traits::private::Internal>(&mut r, body_size).map_err(|a| a.opcode_convert())?))),
             0x02AA => Ok(Self::MSG_TALENT_WIPE_CONFIRM(Box::new(<MSG_TALENT_WIPE_CONFIRM_Server as crate::Message>::read_body::<crate::traits::private::Internal>(&mut r, body_size).map_err(|a| a.opcode_convert())?))),
             0x02AB => Ok(Self::SMSG_SUMMON_REQUEST(Box::new(<SMSG_SUMMON_REQUEST as crate::Message>::read_body::<crate::traits::private::Internal>(&mut r, body_size).map_err(|a| a.opcode_convert())?))),
+            0x02AD => Ok(Self::MSG_MOVE_TOGGLE_GRAVITY_CHEAT(Box::new(<MSG_MOVE_TOGGLE_GRAVITY_CHEAT_Server as crate::Message>::read_body::<crate::traits::private::Internal>(&mut r, body_size).map_err(|a| a.opcode_convert())?))),
             0x02AE => Ok(Self::SMSG_MONSTER_MOVE_TRANSPORT(Box::new(<SMSG_MONSTER_MOVE_TRANSPORT as crate::Message>::read_body::<crate::traits::private::Internal>(&mut r, body_size).map_err(|a| a.opcode_convert())?))),
             0x02AF => crate::util::assert_empty(body_size, opcode, "SMSG_PET_BROKEN").map(|_| Self::SMSG_PET_BROKEN),
             0x02B0 => Ok(Self::MSG_MOVE_FEATHER_FALL(Box::new(<MSG_MOVE_FEATHER_FALL_Server as crate::Message>::read_body::<crate::traits::private::Internal>(&mut r, body_size).map_err(|a| a.opcode_convert())?))),
@@ -5949,6 +5989,7 @@ impl ServerOpcodeMessage {
             0x02F1 => Ok(Self::SMSG_PET_UNLEARN_CONFIRM(Box::new(<SMSG_PET_UNLEARN_CONFIRM as crate::Message>::read_body::<crate::traits::private::Internal>(&mut r, body_size).map_err(|a| a.opcode_convert())?))),
             0x02F2 => Ok(Self::SMSG_PARTY_MEMBER_STATS_FULL(Box::new(<SMSG_PARTY_MEMBER_STATS_FULL as crate::Message>::read_body::<crate::traits::private::Internal>(&mut r, body_size).map_err(|a| a.opcode_convert())?))),
             0x02F4 => Ok(Self::SMSG_WEATHER(Box::new(<SMSG_WEATHER as crate::Message>::read_body::<crate::traits::private::Internal>(&mut r, body_size).map_err(|a| a.opcode_convert())?))),
+            0x02F5 => Ok(Self::SMSG_PLAY_TIME_WARNING(<SMSG_PLAY_TIME_WARNING as crate::Message>::read_body::<crate::traits::private::Internal>(&mut r, body_size).map_err(|a| a.opcode_convert())?)),
             0x02FA => Ok(Self::SMSG_RAID_INSTANCE_MESSAGE(Box::new(<SMSG_RAID_INSTANCE_MESSAGE as crate::Message>::read_body::<crate::traits::private::Internal>(&mut r, body_size).map_err(|a| a.opcode_convert())?))),
             0x02FB => Ok(Self::SMSG_COMPRESSED_MOVES(Box::new(<SMSG_COMPRESSED_MOVES as crate::Message>::read_body::<crate::traits::private::Internal>(&mut r, body_size).map_err(|a| a.opcode_convert())?))),
             0x02FD => crate::util::assert_empty(body_size, opcode, "SMSG_CHAT_RESTRICTED").map(|_| Self::SMSG_CHAT_RESTRICTED),
@@ -5969,6 +6010,7 @@ impl ServerOpcodeMessage {
             0x030C => Ok(Self::SMSG_SPLINE_MOVE_STOP_SWIM(<SMSG_SPLINE_MOVE_STOP_SWIM as crate::Message>::read_body::<crate::traits::private::Internal>(&mut r, body_size).map_err(|a| a.opcode_convert())?)),
             0x030D => Ok(Self::SMSG_SPLINE_MOVE_SET_RUN_MODE(<SMSG_SPLINE_MOVE_SET_RUN_MODE as crate::Message>::read_body::<crate::traits::private::Internal>(&mut r, body_size).map_err(|a| a.opcode_convert())?)),
             0x030E => Ok(Self::SMSG_SPLINE_MOVE_SET_WALK_MODE(<SMSG_SPLINE_MOVE_SET_WALK_MODE as crate::Message>::read_body::<crate::traits::private::Internal>(&mut r, body_size).map_err(|a| a.opcode_convert())?)),
+            0x0313 => Ok(Self::SMSG_SET_FACTION_ATWAR(<SMSG_SET_FACTION_ATWAR as crate::Message>::read_body::<crate::traits::private::Internal>(&mut r, body_size).map_err(|a| a.opcode_convert())?)),
             0x0319 => Ok(Self::MSG_MOVE_TIME_SKIPPED(Box::new(<MSG_MOVE_TIME_SKIPPED_Server as crate::Message>::read_body::<crate::traits::private::Internal>(&mut r, body_size).map_err(|a| a.opcode_convert())?))),
             0x031A => Ok(Self::SMSG_SPLINE_MOVE_ROOT(<SMSG_SPLINE_MOVE_ROOT as crate::Message>::read_body::<crate::traits::private::Internal>(&mut r, body_size).map_err(|a| a.opcode_convert())?)),
             0x031C => Ok(Self::SMSG_INVALIDATE_PLAYER(<SMSG_INVALIDATE_PLAYER as crate::Message>::read_body::<crate::traits::private::Internal>(&mut r, body_size).map_err(|a| a.opcode_convert())?)),
@@ -6097,6 +6139,7 @@ impl ServerOpcodeMessage {
             Self::SMSG_PARTY_MEMBER_STATS(c) => c.write_encrypted_server(w, e),
             Self::SMSG_PARTY_COMMAND_RESULT(c) => c.write_encrypted_server(w, e),
             Self::SMSG_GUILD_INVITE(c) => c.write_encrypted_server(w, e),
+            Self::SMSG_GUILD_DECLINE(c) => c.write_encrypted_server(w, e),
             Self::SMSG_GUILD_INFO(c) => c.write_encrypted_server(w, e),
             Self::SMSG_GUILD_ROSTER(c) => c.write_encrypted_server(w, e),
             Self::SMSG_GUILD_EVENT(c) => c.write_encrypted_server(w, e),
@@ -6130,6 +6173,12 @@ impl ServerOpcodeMessage {
             Self::MSG_MOVE_FALL_LAND(c) => c.write_encrypted_server(w, e),
             Self::MSG_MOVE_START_SWIM(c) => c.write_encrypted_server(w, e),
             Self::MSG_MOVE_STOP_SWIM(c) => c.write_encrypted_server(w, e),
+            Self::MSG_MOVE_SET_RUN_SPEED(c) => c.write_encrypted_server(w, e),
+            Self::MSG_MOVE_SET_RUN_BACK_SPEED(c) => c.write_encrypted_server(w, e),
+            Self::MSG_MOVE_SET_WALK_SPEED(c) => c.write_encrypted_server(w, e),
+            Self::MSG_MOVE_SET_SWIM_SPEED(c) => c.write_encrypted_server(w, e),
+            Self::MSG_MOVE_SET_SWIM_BACK_SPEED(c) => c.write_encrypted_server(w, e),
+            Self::MSG_MOVE_SET_TURN_RATE(c) => c.write_encrypted_server(w, e),
             Self::MSG_MOVE_SET_FACING(c) => c.write_encrypted_server(w, e),
             Self::MSG_MOVE_SET_PITCH(c) => c.write_encrypted_server(w, e),
             Self::SMSG_MONSTER_MOVE(c) => c.write_encrypted_server(w, e),
@@ -6144,6 +6193,7 @@ impl ServerOpcodeMessage {
             Self::MSG_MOVE_UNROOT(c) => c.write_encrypted_server(w, e),
             Self::MSG_MOVE_HEARTBEAT(c) => c.write_encrypted_server(w, e),
             Self::SMSG_MOVE_KNOCK_BACK(c) => c.write_encrypted_server(w, e),
+            Self::MSG_MOVE_KNOCK_BACK(c) => c.write_encrypted_server(w, e),
             Self::SMSG_MOVE_FEATHER_FALL(c) => c.write_encrypted_server(w, e),
             Self::SMSG_MOVE_NORMAL_FALL(c) => c.write_encrypted_server(w, e),
             Self::SMSG_MOVE_SET_HOVER(c) => c.write_encrypted_server(w, e),
@@ -6262,6 +6312,7 @@ impl ServerOpcodeMessage {
             Self::SMSG_PONG(c) => c.write_encrypted_server(w, e),
             Self::SMSG_CLEAR_COOLDOWN(c) => c.write_encrypted_server(w, e),
             Self::SMSG_GAMEOBJECT_PAGETEXT(c) => c.write_encrypted_server(w, e),
+            Self::SMSG_COOLDOWN_CHEAT(c) => c.write_encrypted_server(w, e),
             Self::SMSG_SPELL_DELAYED(c) => c.write_encrypted_server(w, e),
             Self::SMSG_ITEM_TIME_UPDATE(c) => c.write_encrypted_server(w, e),
             Self::SMSG_ITEM_ENCHANT_TIME_UPDATE(c) => c.write_encrypted_server(w, e),
@@ -6295,6 +6346,8 @@ impl ServerOpcodeMessage {
             Self::SMSG_SEND_MAIL_RESULT(c) => c.write_encrypted_server(w, e),
             Self::SMSG_MAIL_LIST_RESULT(c) => c.write_encrypted_server(w, e),
             Self::SMSG_BATTLEFIELD_LIST(c) => c.write_encrypted_server(w, e),
+            Self::SMSG_BATTLEFIELD_WIN => SMSG_BATTLEFIELD_WIN{}.write_encrypted_server(w, e),
+            Self::SMSG_BATTLEFIELD_LOSE => SMSG_BATTLEFIELD_LOSE{}.write_encrypted_server(w, e),
             Self::SMSG_ITEM_TEXT_QUERY_RESPONSE(c) => c.write_encrypted_server(w, e),
             Self::SMSG_SPELLLOGMISS(c) => c.write_encrypted_server(w, e),
             Self::SMSG_SPELLLOGEXECUTE(c) => c.write_encrypted_server(w, e),
@@ -6343,6 +6396,7 @@ impl ServerOpcodeMessage {
             Self::SMSG_CHAT_PLAYER_NOT_FOUND(c) => c.write_encrypted_server(w, e),
             Self::MSG_TALENT_WIPE_CONFIRM(c) => c.write_encrypted_server(w, e),
             Self::SMSG_SUMMON_REQUEST(c) => c.write_encrypted_server(w, e),
+            Self::MSG_MOVE_TOGGLE_GRAVITY_CHEAT(c) => c.write_encrypted_server(w, e),
             Self::SMSG_MONSTER_MOVE_TRANSPORT(c) => c.write_encrypted_server(w, e),
             Self::SMSG_PET_BROKEN => SMSG_PET_BROKEN{}.write_encrypted_server(w, e),
             Self::MSG_MOVE_FEATHER_FALL(c) => c.write_encrypted_server(w, e),
@@ -6377,6 +6431,7 @@ impl ServerOpcodeMessage {
             Self::SMSG_PET_UNLEARN_CONFIRM(c) => c.write_encrypted_server(w, e),
             Self::SMSG_PARTY_MEMBER_STATS_FULL(c) => c.write_encrypted_server(w, e),
             Self::SMSG_WEATHER(c) => c.write_encrypted_server(w, e),
+            Self::SMSG_PLAY_TIME_WARNING(c) => c.write_encrypted_server(w, e),
             Self::SMSG_RAID_INSTANCE_MESSAGE(c) => c.write_encrypted_server(w, e),
             Self::SMSG_COMPRESSED_MOVES(c) => c.write_encrypted_server(w, e),
             Self::SMSG_CHAT_RESTRICTED => SMSG_CHAT_RESTRICTED{}.write_encrypted_server(w, e),
@@ -6397,6 +6452,7 @@ impl ServerOpcodeMessage {
             Self::SMSG_SPLINE_MOVE_STOP_SWIM(c) => c.write_encrypted_server(w, e),
             Self::SMSG_SPLINE_MOVE_SET_RUN_MODE(c) => c.write_encrypted_server(w, e),
             Self::SMSG_SPLINE_MOVE_SET_WALK_MODE(c) => c.write_encrypted_server(w, e),
+            Self::SMSG_SET_FACTION_ATWAR(c) => c.write_encrypted_server(w, e),
             Self::MSG_MOVE_TIME_SKIPPED(c) => c.write_encrypted_server(w, e),
             Self::SMSG_SPLINE_MOVE_ROOT(c) => c.write_encrypted_server(w, e),
             Self::SMSG_INVALIDATE_PLAYER(c) => c.write_encrypted_server(w, e),
@@ -6458,6 +6514,7 @@ impl ServerOpcodeMessage {
             Self::SMSG_PARTY_MEMBER_STATS(c) => c.write_unencrypted_server(w),
             Self::SMSG_PARTY_COMMAND_RESULT(c) => c.write_unencrypted_server(w),
             Self::SMSG_GUILD_INVITE(c) => c.write_unencrypted_server(w),
+            Self::SMSG_GUILD_DECLINE(c) => c.write_unencrypted_server(w),
             Self::SMSG_GUILD_INFO(c) => c.write_unencrypted_server(w),
             Self::SMSG_GUILD_ROSTER(c) => c.write_unencrypted_server(w),
             Self::SMSG_GUILD_EVENT(c) => c.write_unencrypted_server(w),
@@ -6491,6 +6548,12 @@ impl ServerOpcodeMessage {
             Self::MSG_MOVE_FALL_LAND(c) => c.write_unencrypted_server(w),
             Self::MSG_MOVE_START_SWIM(c) => c.write_unencrypted_server(w),
             Self::MSG_MOVE_STOP_SWIM(c) => c.write_unencrypted_server(w),
+            Self::MSG_MOVE_SET_RUN_SPEED(c) => c.write_unencrypted_server(w),
+            Self::MSG_MOVE_SET_RUN_BACK_SPEED(c) => c.write_unencrypted_server(w),
+            Self::MSG_MOVE_SET_WALK_SPEED(c) => c.write_unencrypted_server(w),
+            Self::MSG_MOVE_SET_SWIM_SPEED(c) => c.write_unencrypted_server(w),
+            Self::MSG_MOVE_SET_SWIM_BACK_SPEED(c) => c.write_unencrypted_server(w),
+            Self::MSG_MOVE_SET_TURN_RATE(c) => c.write_unencrypted_server(w),
             Self::MSG_MOVE_SET_FACING(c) => c.write_unencrypted_server(w),
             Self::MSG_MOVE_SET_PITCH(c) => c.write_unencrypted_server(w),
             Self::SMSG_MONSTER_MOVE(c) => c.write_unencrypted_server(w),
@@ -6505,6 +6568,7 @@ impl ServerOpcodeMessage {
             Self::MSG_MOVE_UNROOT(c) => c.write_unencrypted_server(w),
             Self::MSG_MOVE_HEARTBEAT(c) => c.write_unencrypted_server(w),
             Self::SMSG_MOVE_KNOCK_BACK(c) => c.write_unencrypted_server(w),
+            Self::MSG_MOVE_KNOCK_BACK(c) => c.write_unencrypted_server(w),
             Self::SMSG_MOVE_FEATHER_FALL(c) => c.write_unencrypted_server(w),
             Self::SMSG_MOVE_NORMAL_FALL(c) => c.write_unencrypted_server(w),
             Self::SMSG_MOVE_SET_HOVER(c) => c.write_unencrypted_server(w),
@@ -6623,6 +6687,7 @@ impl ServerOpcodeMessage {
             Self::SMSG_PONG(c) => c.write_unencrypted_server(w),
             Self::SMSG_CLEAR_COOLDOWN(c) => c.write_unencrypted_server(w),
             Self::SMSG_GAMEOBJECT_PAGETEXT(c) => c.write_unencrypted_server(w),
+            Self::SMSG_COOLDOWN_CHEAT(c) => c.write_unencrypted_server(w),
             Self::SMSG_SPELL_DELAYED(c) => c.write_unencrypted_server(w),
             Self::SMSG_ITEM_TIME_UPDATE(c) => c.write_unencrypted_server(w),
             Self::SMSG_ITEM_ENCHANT_TIME_UPDATE(c) => c.write_unencrypted_server(w),
@@ -6656,6 +6721,8 @@ impl ServerOpcodeMessage {
             Self::SMSG_SEND_MAIL_RESULT(c) => c.write_unencrypted_server(w),
             Self::SMSG_MAIL_LIST_RESULT(c) => c.write_unencrypted_server(w),
             Self::SMSG_BATTLEFIELD_LIST(c) => c.write_unencrypted_server(w),
+            Self::SMSG_BATTLEFIELD_WIN => SMSG_BATTLEFIELD_WIN{}.write_unencrypted_server(w),
+            Self::SMSG_BATTLEFIELD_LOSE => SMSG_BATTLEFIELD_LOSE{}.write_unencrypted_server(w),
             Self::SMSG_ITEM_TEXT_QUERY_RESPONSE(c) => c.write_unencrypted_server(w),
             Self::SMSG_SPELLLOGMISS(c) => c.write_unencrypted_server(w),
             Self::SMSG_SPELLLOGEXECUTE(c) => c.write_unencrypted_server(w),
@@ -6704,6 +6771,7 @@ impl ServerOpcodeMessage {
             Self::SMSG_CHAT_PLAYER_NOT_FOUND(c) => c.write_unencrypted_server(w),
             Self::MSG_TALENT_WIPE_CONFIRM(c) => c.write_unencrypted_server(w),
             Self::SMSG_SUMMON_REQUEST(c) => c.write_unencrypted_server(w),
+            Self::MSG_MOVE_TOGGLE_GRAVITY_CHEAT(c) => c.write_unencrypted_server(w),
             Self::SMSG_MONSTER_MOVE_TRANSPORT(c) => c.write_unencrypted_server(w),
             Self::SMSG_PET_BROKEN => SMSG_PET_BROKEN{}.write_unencrypted_server(w),
             Self::MSG_MOVE_FEATHER_FALL(c) => c.write_unencrypted_server(w),
@@ -6738,6 +6806,7 @@ impl ServerOpcodeMessage {
             Self::SMSG_PET_UNLEARN_CONFIRM(c) => c.write_unencrypted_server(w),
             Self::SMSG_PARTY_MEMBER_STATS_FULL(c) => c.write_unencrypted_server(w),
             Self::SMSG_WEATHER(c) => c.write_unencrypted_server(w),
+            Self::SMSG_PLAY_TIME_WARNING(c) => c.write_unencrypted_server(w),
             Self::SMSG_RAID_INSTANCE_MESSAGE(c) => c.write_unencrypted_server(w),
             Self::SMSG_COMPRESSED_MOVES(c) => c.write_unencrypted_server(w),
             Self::SMSG_CHAT_RESTRICTED => SMSG_CHAT_RESTRICTED{}.write_unencrypted_server(w),
@@ -6758,6 +6827,7 @@ impl ServerOpcodeMessage {
             Self::SMSG_SPLINE_MOVE_STOP_SWIM(c) => c.write_unencrypted_server(w),
             Self::SMSG_SPLINE_MOVE_SET_RUN_MODE(c) => c.write_unencrypted_server(w),
             Self::SMSG_SPLINE_MOVE_SET_WALK_MODE(c) => c.write_unencrypted_server(w),
+            Self::SMSG_SET_FACTION_ATWAR(c) => c.write_unencrypted_server(w),
             Self::MSG_MOVE_TIME_SKIPPED(c) => c.write_unencrypted_server(w),
             Self::SMSG_SPLINE_MOVE_ROOT(c) => c.write_unencrypted_server(w),
             Self::SMSG_INVALIDATE_PLAYER(c) => c.write_unencrypted_server(w),
@@ -6819,6 +6889,7 @@ impl ServerOpcodeMessage {
             Self::SMSG_PARTY_MEMBER_STATS(c) => c.tokio_write_encrypted_server(w, e).await,
             Self::SMSG_PARTY_COMMAND_RESULT(c) => c.tokio_write_encrypted_server(w, e).await,
             Self::SMSG_GUILD_INVITE(c) => c.tokio_write_encrypted_server(w, e).await,
+            Self::SMSG_GUILD_DECLINE(c) => c.tokio_write_encrypted_server(w, e).await,
             Self::SMSG_GUILD_INFO(c) => c.tokio_write_encrypted_server(w, e).await,
             Self::SMSG_GUILD_ROSTER(c) => c.tokio_write_encrypted_server(w, e).await,
             Self::SMSG_GUILD_EVENT(c) => c.tokio_write_encrypted_server(w, e).await,
@@ -6852,6 +6923,12 @@ impl ServerOpcodeMessage {
             Self::MSG_MOVE_FALL_LAND(c) => c.tokio_write_encrypted_server(w, e).await,
             Self::MSG_MOVE_START_SWIM(c) => c.tokio_write_encrypted_server(w, e).await,
             Self::MSG_MOVE_STOP_SWIM(c) => c.tokio_write_encrypted_server(w, e).await,
+            Self::MSG_MOVE_SET_RUN_SPEED(c) => c.tokio_write_encrypted_server(w, e).await,
+            Self::MSG_MOVE_SET_RUN_BACK_SPEED(c) => c.tokio_write_encrypted_server(w, e).await,
+            Self::MSG_MOVE_SET_WALK_SPEED(c) => c.tokio_write_encrypted_server(w, e).await,
+            Self::MSG_MOVE_SET_SWIM_SPEED(c) => c.tokio_write_encrypted_server(w, e).await,
+            Self::MSG_MOVE_SET_SWIM_BACK_SPEED(c) => c.tokio_write_encrypted_server(w, e).await,
+            Self::MSG_MOVE_SET_TURN_RATE(c) => c.tokio_write_encrypted_server(w, e).await,
             Self::MSG_MOVE_SET_FACING(c) => c.tokio_write_encrypted_server(w, e).await,
             Self::MSG_MOVE_SET_PITCH(c) => c.tokio_write_encrypted_server(w, e).await,
             Self::SMSG_MONSTER_MOVE(c) => c.tokio_write_encrypted_server(w, e).await,
@@ -6866,6 +6943,7 @@ impl ServerOpcodeMessage {
             Self::MSG_MOVE_UNROOT(c) => c.tokio_write_encrypted_server(w, e).await,
             Self::MSG_MOVE_HEARTBEAT(c) => c.tokio_write_encrypted_server(w, e).await,
             Self::SMSG_MOVE_KNOCK_BACK(c) => c.tokio_write_encrypted_server(w, e).await,
+            Self::MSG_MOVE_KNOCK_BACK(c) => c.tokio_write_encrypted_server(w, e).await,
             Self::SMSG_MOVE_FEATHER_FALL(c) => c.tokio_write_encrypted_server(w, e).await,
             Self::SMSG_MOVE_NORMAL_FALL(c) => c.tokio_write_encrypted_server(w, e).await,
             Self::SMSG_MOVE_SET_HOVER(c) => c.tokio_write_encrypted_server(w, e).await,
@@ -6984,6 +7062,7 @@ impl ServerOpcodeMessage {
             Self::SMSG_PONG(c) => c.tokio_write_encrypted_server(w, e).await,
             Self::SMSG_CLEAR_COOLDOWN(c) => c.tokio_write_encrypted_server(w, e).await,
             Self::SMSG_GAMEOBJECT_PAGETEXT(c) => c.tokio_write_encrypted_server(w, e).await,
+            Self::SMSG_COOLDOWN_CHEAT(c) => c.tokio_write_encrypted_server(w, e).await,
             Self::SMSG_SPELL_DELAYED(c) => c.tokio_write_encrypted_server(w, e).await,
             Self::SMSG_ITEM_TIME_UPDATE(c) => c.tokio_write_encrypted_server(w, e).await,
             Self::SMSG_ITEM_ENCHANT_TIME_UPDATE(c) => c.tokio_write_encrypted_server(w, e).await,
@@ -7017,6 +7096,8 @@ impl ServerOpcodeMessage {
             Self::SMSG_SEND_MAIL_RESULT(c) => c.tokio_write_encrypted_server(w, e).await,
             Self::SMSG_MAIL_LIST_RESULT(c) => c.tokio_write_encrypted_server(w, e).await,
             Self::SMSG_BATTLEFIELD_LIST(c) => c.tokio_write_encrypted_server(w, e).await,
+            Self::SMSG_BATTLEFIELD_WIN => SMSG_BATTLEFIELD_WIN{}.tokio_write_encrypted_server(w, e).await,
+            Self::SMSG_BATTLEFIELD_LOSE => SMSG_BATTLEFIELD_LOSE{}.tokio_write_encrypted_server(w, e).await,
             Self::SMSG_ITEM_TEXT_QUERY_RESPONSE(c) => c.tokio_write_encrypted_server(w, e).await,
             Self::SMSG_SPELLLOGMISS(c) => c.tokio_write_encrypted_server(w, e).await,
             Self::SMSG_SPELLLOGEXECUTE(c) => c.tokio_write_encrypted_server(w, e).await,
@@ -7065,6 +7146,7 @@ impl ServerOpcodeMessage {
             Self::SMSG_CHAT_PLAYER_NOT_FOUND(c) => c.tokio_write_encrypted_server(w, e).await,
             Self::MSG_TALENT_WIPE_CONFIRM(c) => c.tokio_write_encrypted_server(w, e).await,
             Self::SMSG_SUMMON_REQUEST(c) => c.tokio_write_encrypted_server(w, e).await,
+            Self::MSG_MOVE_TOGGLE_GRAVITY_CHEAT(c) => c.tokio_write_encrypted_server(w, e).await,
             Self::SMSG_MONSTER_MOVE_TRANSPORT(c) => c.tokio_write_encrypted_server(w, e).await,
             Self::SMSG_PET_BROKEN => SMSG_PET_BROKEN{}.tokio_write_encrypted_server(w, e).await,
             Self::MSG_MOVE_FEATHER_FALL(c) => c.tokio_write_encrypted_server(w, e).await,
@@ -7099,6 +7181,7 @@ impl ServerOpcodeMessage {
             Self::SMSG_PET_UNLEARN_CONFIRM(c) => c.tokio_write_encrypted_server(w, e).await,
             Self::SMSG_PARTY_MEMBER_STATS_FULL(c) => c.tokio_write_encrypted_server(w, e).await,
             Self::SMSG_WEATHER(c) => c.tokio_write_encrypted_server(w, e).await,
+            Self::SMSG_PLAY_TIME_WARNING(c) => c.tokio_write_encrypted_server(w, e).await,
             Self::SMSG_RAID_INSTANCE_MESSAGE(c) => c.tokio_write_encrypted_server(w, e).await,
             Self::SMSG_COMPRESSED_MOVES(c) => c.tokio_write_encrypted_server(w, e).await,
             Self::SMSG_CHAT_RESTRICTED => SMSG_CHAT_RESTRICTED{}.tokio_write_encrypted_server(w, e).await,
@@ -7119,6 +7202,7 @@ impl ServerOpcodeMessage {
             Self::SMSG_SPLINE_MOVE_STOP_SWIM(c) => c.tokio_write_encrypted_server(w, e).await,
             Self::SMSG_SPLINE_MOVE_SET_RUN_MODE(c) => c.tokio_write_encrypted_server(w, e).await,
             Self::SMSG_SPLINE_MOVE_SET_WALK_MODE(c) => c.tokio_write_encrypted_server(w, e).await,
+            Self::SMSG_SET_FACTION_ATWAR(c) => c.tokio_write_encrypted_server(w, e).await,
             Self::MSG_MOVE_TIME_SKIPPED(c) => c.tokio_write_encrypted_server(w, e).await,
             Self::SMSG_SPLINE_MOVE_ROOT(c) => c.tokio_write_encrypted_server(w, e).await,
             Self::SMSG_INVALIDATE_PLAYER(c) => c.tokio_write_encrypted_server(w, e).await,
@@ -7180,6 +7264,7 @@ impl ServerOpcodeMessage {
             Self::SMSG_PARTY_MEMBER_STATS(c) => c.tokio_write_unencrypted_server(w).await,
             Self::SMSG_PARTY_COMMAND_RESULT(c) => c.tokio_write_unencrypted_server(w).await,
             Self::SMSG_GUILD_INVITE(c) => c.tokio_write_unencrypted_server(w).await,
+            Self::SMSG_GUILD_DECLINE(c) => c.tokio_write_unencrypted_server(w).await,
             Self::SMSG_GUILD_INFO(c) => c.tokio_write_unencrypted_server(w).await,
             Self::SMSG_GUILD_ROSTER(c) => c.tokio_write_unencrypted_server(w).await,
             Self::SMSG_GUILD_EVENT(c) => c.tokio_write_unencrypted_server(w).await,
@@ -7213,6 +7298,12 @@ impl ServerOpcodeMessage {
             Self::MSG_MOVE_FALL_LAND(c) => c.tokio_write_unencrypted_server(w).await,
             Self::MSG_MOVE_START_SWIM(c) => c.tokio_write_unencrypted_server(w).await,
             Self::MSG_MOVE_STOP_SWIM(c) => c.tokio_write_unencrypted_server(w).await,
+            Self::MSG_MOVE_SET_RUN_SPEED(c) => c.tokio_write_unencrypted_server(w).await,
+            Self::MSG_MOVE_SET_RUN_BACK_SPEED(c) => c.tokio_write_unencrypted_server(w).await,
+            Self::MSG_MOVE_SET_WALK_SPEED(c) => c.tokio_write_unencrypted_server(w).await,
+            Self::MSG_MOVE_SET_SWIM_SPEED(c) => c.tokio_write_unencrypted_server(w).await,
+            Self::MSG_MOVE_SET_SWIM_BACK_SPEED(c) => c.tokio_write_unencrypted_server(w).await,
+            Self::MSG_MOVE_SET_TURN_RATE(c) => c.tokio_write_unencrypted_server(w).await,
             Self::MSG_MOVE_SET_FACING(c) => c.tokio_write_unencrypted_server(w).await,
             Self::MSG_MOVE_SET_PITCH(c) => c.tokio_write_unencrypted_server(w).await,
             Self::SMSG_MONSTER_MOVE(c) => c.tokio_write_unencrypted_server(w).await,
@@ -7227,6 +7318,7 @@ impl ServerOpcodeMessage {
             Self::MSG_MOVE_UNROOT(c) => c.tokio_write_unencrypted_server(w).await,
             Self::MSG_MOVE_HEARTBEAT(c) => c.tokio_write_unencrypted_server(w).await,
             Self::SMSG_MOVE_KNOCK_BACK(c) => c.tokio_write_unencrypted_server(w).await,
+            Self::MSG_MOVE_KNOCK_BACK(c) => c.tokio_write_unencrypted_server(w).await,
             Self::SMSG_MOVE_FEATHER_FALL(c) => c.tokio_write_unencrypted_server(w).await,
             Self::SMSG_MOVE_NORMAL_FALL(c) => c.tokio_write_unencrypted_server(w).await,
             Self::SMSG_MOVE_SET_HOVER(c) => c.tokio_write_unencrypted_server(w).await,
@@ -7345,6 +7437,7 @@ impl ServerOpcodeMessage {
             Self::SMSG_PONG(c) => c.tokio_write_unencrypted_server(w).await,
             Self::SMSG_CLEAR_COOLDOWN(c) => c.tokio_write_unencrypted_server(w).await,
             Self::SMSG_GAMEOBJECT_PAGETEXT(c) => c.tokio_write_unencrypted_server(w).await,
+            Self::SMSG_COOLDOWN_CHEAT(c) => c.tokio_write_unencrypted_server(w).await,
             Self::SMSG_SPELL_DELAYED(c) => c.tokio_write_unencrypted_server(w).await,
             Self::SMSG_ITEM_TIME_UPDATE(c) => c.tokio_write_unencrypted_server(w).await,
             Self::SMSG_ITEM_ENCHANT_TIME_UPDATE(c) => c.tokio_write_unencrypted_server(w).await,
@@ -7378,6 +7471,8 @@ impl ServerOpcodeMessage {
             Self::SMSG_SEND_MAIL_RESULT(c) => c.tokio_write_unencrypted_server(w).await,
             Self::SMSG_MAIL_LIST_RESULT(c) => c.tokio_write_unencrypted_server(w).await,
             Self::SMSG_BATTLEFIELD_LIST(c) => c.tokio_write_unencrypted_server(w).await,
+            Self::SMSG_BATTLEFIELD_WIN => SMSG_BATTLEFIELD_WIN{}.tokio_write_unencrypted_server(w).await,
+            Self::SMSG_BATTLEFIELD_LOSE => SMSG_BATTLEFIELD_LOSE{}.tokio_write_unencrypted_server(w).await,
             Self::SMSG_ITEM_TEXT_QUERY_RESPONSE(c) => c.tokio_write_unencrypted_server(w).await,
             Self::SMSG_SPELLLOGMISS(c) => c.tokio_write_unencrypted_server(w).await,
             Self::SMSG_SPELLLOGEXECUTE(c) => c.tokio_write_unencrypted_server(w).await,
@@ -7426,6 +7521,7 @@ impl ServerOpcodeMessage {
             Self::SMSG_CHAT_PLAYER_NOT_FOUND(c) => c.tokio_write_unencrypted_server(w).await,
             Self::MSG_TALENT_WIPE_CONFIRM(c) => c.tokio_write_unencrypted_server(w).await,
             Self::SMSG_SUMMON_REQUEST(c) => c.tokio_write_unencrypted_server(w).await,
+            Self::MSG_MOVE_TOGGLE_GRAVITY_CHEAT(c) => c.tokio_write_unencrypted_server(w).await,
             Self::SMSG_MONSTER_MOVE_TRANSPORT(c) => c.tokio_write_unencrypted_server(w).await,
             Self::SMSG_PET_BROKEN => SMSG_PET_BROKEN{}.tokio_write_unencrypted_server(w).await,
             Self::MSG_MOVE_FEATHER_FALL(c) => c.tokio_write_unencrypted_server(w).await,
@@ -7460,6 +7556,7 @@ impl ServerOpcodeMessage {
             Self::SMSG_PET_UNLEARN_CONFIRM(c) => c.tokio_write_unencrypted_server(w).await,
             Self::SMSG_PARTY_MEMBER_STATS_FULL(c) => c.tokio_write_unencrypted_server(w).await,
             Self::SMSG_WEATHER(c) => c.tokio_write_unencrypted_server(w).await,
+            Self::SMSG_PLAY_TIME_WARNING(c) => c.tokio_write_unencrypted_server(w).await,
             Self::SMSG_RAID_INSTANCE_MESSAGE(c) => c.tokio_write_unencrypted_server(w).await,
             Self::SMSG_COMPRESSED_MOVES(c) => c.tokio_write_unencrypted_server(w).await,
             Self::SMSG_CHAT_RESTRICTED => SMSG_CHAT_RESTRICTED{}.tokio_write_unencrypted_server(w).await,
@@ -7480,6 +7577,7 @@ impl ServerOpcodeMessage {
             Self::SMSG_SPLINE_MOVE_STOP_SWIM(c) => c.tokio_write_unencrypted_server(w).await,
             Self::SMSG_SPLINE_MOVE_SET_RUN_MODE(c) => c.tokio_write_unencrypted_server(w).await,
             Self::SMSG_SPLINE_MOVE_SET_WALK_MODE(c) => c.tokio_write_unencrypted_server(w).await,
+            Self::SMSG_SET_FACTION_ATWAR(c) => c.tokio_write_unencrypted_server(w).await,
             Self::MSG_MOVE_TIME_SKIPPED(c) => c.tokio_write_unencrypted_server(w).await,
             Self::SMSG_SPLINE_MOVE_ROOT(c) => c.tokio_write_unencrypted_server(w).await,
             Self::SMSG_INVALIDATE_PLAYER(c) => c.tokio_write_unencrypted_server(w).await,
@@ -7541,6 +7639,7 @@ impl ServerOpcodeMessage {
             Self::SMSG_PARTY_MEMBER_STATS(c) => c.astd_write_encrypted_server(w, e).await,
             Self::SMSG_PARTY_COMMAND_RESULT(c) => c.astd_write_encrypted_server(w, e).await,
             Self::SMSG_GUILD_INVITE(c) => c.astd_write_encrypted_server(w, e).await,
+            Self::SMSG_GUILD_DECLINE(c) => c.astd_write_encrypted_server(w, e).await,
             Self::SMSG_GUILD_INFO(c) => c.astd_write_encrypted_server(w, e).await,
             Self::SMSG_GUILD_ROSTER(c) => c.astd_write_encrypted_server(w, e).await,
             Self::SMSG_GUILD_EVENT(c) => c.astd_write_encrypted_server(w, e).await,
@@ -7574,6 +7673,12 @@ impl ServerOpcodeMessage {
             Self::MSG_MOVE_FALL_LAND(c) => c.astd_write_encrypted_server(w, e).await,
             Self::MSG_MOVE_START_SWIM(c) => c.astd_write_encrypted_server(w, e).await,
             Self::MSG_MOVE_STOP_SWIM(c) => c.astd_write_encrypted_server(w, e).await,
+            Self::MSG_MOVE_SET_RUN_SPEED(c) => c.astd_write_encrypted_server(w, e).await,
+            Self::MSG_MOVE_SET_RUN_BACK_SPEED(c) => c.astd_write_encrypted_server(w, e).await,
+            Self::MSG_MOVE_SET_WALK_SPEED(c) => c.astd_write_encrypted_server(w, e).await,
+            Self::MSG_MOVE_SET_SWIM_SPEED(c) => c.astd_write_encrypted_server(w, e).await,
+            Self::MSG_MOVE_SET_SWIM_BACK_SPEED(c) => c.astd_write_encrypted_server(w, e).await,
+            Self::MSG_MOVE_SET_TURN_RATE(c) => c.astd_write_encrypted_server(w, e).await,
             Self::MSG_MOVE_SET_FACING(c) => c.astd_write_encrypted_server(w, e).await,
             Self::MSG_MOVE_SET_PITCH(c) => c.astd_write_encrypted_server(w, e).await,
             Self::SMSG_MONSTER_MOVE(c) => c.astd_write_encrypted_server(w, e).await,
@@ -7588,6 +7693,7 @@ impl ServerOpcodeMessage {
             Self::MSG_MOVE_UNROOT(c) => c.astd_write_encrypted_server(w, e).await,
             Self::MSG_MOVE_HEARTBEAT(c) => c.astd_write_encrypted_server(w, e).await,
             Self::SMSG_MOVE_KNOCK_BACK(c) => c.astd_write_encrypted_server(w, e).await,
+            Self::MSG_MOVE_KNOCK_BACK(c) => c.astd_write_encrypted_server(w, e).await,
             Self::SMSG_MOVE_FEATHER_FALL(c) => c.astd_write_encrypted_server(w, e).await,
             Self::SMSG_MOVE_NORMAL_FALL(c) => c.astd_write_encrypted_server(w, e).await,
             Self::SMSG_MOVE_SET_HOVER(c) => c.astd_write_encrypted_server(w, e).await,
@@ -7706,6 +7812,7 @@ impl ServerOpcodeMessage {
             Self::SMSG_PONG(c) => c.astd_write_encrypted_server(w, e).await,
             Self::SMSG_CLEAR_COOLDOWN(c) => c.astd_write_encrypted_server(w, e).await,
             Self::SMSG_GAMEOBJECT_PAGETEXT(c) => c.astd_write_encrypted_server(w, e).await,
+            Self::SMSG_COOLDOWN_CHEAT(c) => c.astd_write_encrypted_server(w, e).await,
             Self::SMSG_SPELL_DELAYED(c) => c.astd_write_encrypted_server(w, e).await,
             Self::SMSG_ITEM_TIME_UPDATE(c) => c.astd_write_encrypted_server(w, e).await,
             Self::SMSG_ITEM_ENCHANT_TIME_UPDATE(c) => c.astd_write_encrypted_server(w, e).await,
@@ -7739,6 +7846,8 @@ impl ServerOpcodeMessage {
             Self::SMSG_SEND_MAIL_RESULT(c) => c.astd_write_encrypted_server(w, e).await,
             Self::SMSG_MAIL_LIST_RESULT(c) => c.astd_write_encrypted_server(w, e).await,
             Self::SMSG_BATTLEFIELD_LIST(c) => c.astd_write_encrypted_server(w, e).await,
+            Self::SMSG_BATTLEFIELD_WIN => SMSG_BATTLEFIELD_WIN{}.astd_write_encrypted_server(w, e).await,
+            Self::SMSG_BATTLEFIELD_LOSE => SMSG_BATTLEFIELD_LOSE{}.astd_write_encrypted_server(w, e).await,
             Self::SMSG_ITEM_TEXT_QUERY_RESPONSE(c) => c.astd_write_encrypted_server(w, e).await,
             Self::SMSG_SPELLLOGMISS(c) => c.astd_write_encrypted_server(w, e).await,
             Self::SMSG_SPELLLOGEXECUTE(c) => c.astd_write_encrypted_server(w, e).await,
@@ -7787,6 +7896,7 @@ impl ServerOpcodeMessage {
             Self::SMSG_CHAT_PLAYER_NOT_FOUND(c) => c.astd_write_encrypted_server(w, e).await,
             Self::MSG_TALENT_WIPE_CONFIRM(c) => c.astd_write_encrypted_server(w, e).await,
             Self::SMSG_SUMMON_REQUEST(c) => c.astd_write_encrypted_server(w, e).await,
+            Self::MSG_MOVE_TOGGLE_GRAVITY_CHEAT(c) => c.astd_write_encrypted_server(w, e).await,
             Self::SMSG_MONSTER_MOVE_TRANSPORT(c) => c.astd_write_encrypted_server(w, e).await,
             Self::SMSG_PET_BROKEN => SMSG_PET_BROKEN{}.astd_write_encrypted_server(w, e).await,
             Self::MSG_MOVE_FEATHER_FALL(c) => c.astd_write_encrypted_server(w, e).await,
@@ -7821,6 +7931,7 @@ impl ServerOpcodeMessage {
             Self::SMSG_PET_UNLEARN_CONFIRM(c) => c.astd_write_encrypted_server(w, e).await,
             Self::SMSG_PARTY_MEMBER_STATS_FULL(c) => c.astd_write_encrypted_server(w, e).await,
             Self::SMSG_WEATHER(c) => c.astd_write_encrypted_server(w, e).await,
+            Self::SMSG_PLAY_TIME_WARNING(c) => c.astd_write_encrypted_server(w, e).await,
             Self::SMSG_RAID_INSTANCE_MESSAGE(c) => c.astd_write_encrypted_server(w, e).await,
             Self::SMSG_COMPRESSED_MOVES(c) => c.astd_write_encrypted_server(w, e).await,
             Self::SMSG_CHAT_RESTRICTED => SMSG_CHAT_RESTRICTED{}.astd_write_encrypted_server(w, e).await,
@@ -7841,6 +7952,7 @@ impl ServerOpcodeMessage {
             Self::SMSG_SPLINE_MOVE_STOP_SWIM(c) => c.astd_write_encrypted_server(w, e).await,
             Self::SMSG_SPLINE_MOVE_SET_RUN_MODE(c) => c.astd_write_encrypted_server(w, e).await,
             Self::SMSG_SPLINE_MOVE_SET_WALK_MODE(c) => c.astd_write_encrypted_server(w, e).await,
+            Self::SMSG_SET_FACTION_ATWAR(c) => c.astd_write_encrypted_server(w, e).await,
             Self::MSG_MOVE_TIME_SKIPPED(c) => c.astd_write_encrypted_server(w, e).await,
             Self::SMSG_SPLINE_MOVE_ROOT(c) => c.astd_write_encrypted_server(w, e).await,
             Self::SMSG_INVALIDATE_PLAYER(c) => c.astd_write_encrypted_server(w, e).await,
@@ -7902,6 +8014,7 @@ impl ServerOpcodeMessage {
             Self::SMSG_PARTY_MEMBER_STATS(c) => c.astd_write_unencrypted_server(w).await,
             Self::SMSG_PARTY_COMMAND_RESULT(c) => c.astd_write_unencrypted_server(w).await,
             Self::SMSG_GUILD_INVITE(c) => c.astd_write_unencrypted_server(w).await,
+            Self::SMSG_GUILD_DECLINE(c) => c.astd_write_unencrypted_server(w).await,
             Self::SMSG_GUILD_INFO(c) => c.astd_write_unencrypted_server(w).await,
             Self::SMSG_GUILD_ROSTER(c) => c.astd_write_unencrypted_server(w).await,
             Self::SMSG_GUILD_EVENT(c) => c.astd_write_unencrypted_server(w).await,
@@ -7935,6 +8048,12 @@ impl ServerOpcodeMessage {
             Self::MSG_MOVE_FALL_LAND(c) => c.astd_write_unencrypted_server(w).await,
             Self::MSG_MOVE_START_SWIM(c) => c.astd_write_unencrypted_server(w).await,
             Self::MSG_MOVE_STOP_SWIM(c) => c.astd_write_unencrypted_server(w).await,
+            Self::MSG_MOVE_SET_RUN_SPEED(c) => c.astd_write_unencrypted_server(w).await,
+            Self::MSG_MOVE_SET_RUN_BACK_SPEED(c) => c.astd_write_unencrypted_server(w).await,
+            Self::MSG_MOVE_SET_WALK_SPEED(c) => c.astd_write_unencrypted_server(w).await,
+            Self::MSG_MOVE_SET_SWIM_SPEED(c) => c.astd_write_unencrypted_server(w).await,
+            Self::MSG_MOVE_SET_SWIM_BACK_SPEED(c) => c.astd_write_unencrypted_server(w).await,
+            Self::MSG_MOVE_SET_TURN_RATE(c) => c.astd_write_unencrypted_server(w).await,
             Self::MSG_MOVE_SET_FACING(c) => c.astd_write_unencrypted_server(w).await,
             Self::MSG_MOVE_SET_PITCH(c) => c.astd_write_unencrypted_server(w).await,
             Self::SMSG_MONSTER_MOVE(c) => c.astd_write_unencrypted_server(w).await,
@@ -7949,6 +8068,7 @@ impl ServerOpcodeMessage {
             Self::MSG_MOVE_UNROOT(c) => c.astd_write_unencrypted_server(w).await,
             Self::MSG_MOVE_HEARTBEAT(c) => c.astd_write_unencrypted_server(w).await,
             Self::SMSG_MOVE_KNOCK_BACK(c) => c.astd_write_unencrypted_server(w).await,
+            Self::MSG_MOVE_KNOCK_BACK(c) => c.astd_write_unencrypted_server(w).await,
             Self::SMSG_MOVE_FEATHER_FALL(c) => c.astd_write_unencrypted_server(w).await,
             Self::SMSG_MOVE_NORMAL_FALL(c) => c.astd_write_unencrypted_server(w).await,
             Self::SMSG_MOVE_SET_HOVER(c) => c.astd_write_unencrypted_server(w).await,
@@ -8067,6 +8187,7 @@ impl ServerOpcodeMessage {
             Self::SMSG_PONG(c) => c.astd_write_unencrypted_server(w).await,
             Self::SMSG_CLEAR_COOLDOWN(c) => c.astd_write_unencrypted_server(w).await,
             Self::SMSG_GAMEOBJECT_PAGETEXT(c) => c.astd_write_unencrypted_server(w).await,
+            Self::SMSG_COOLDOWN_CHEAT(c) => c.astd_write_unencrypted_server(w).await,
             Self::SMSG_SPELL_DELAYED(c) => c.astd_write_unencrypted_server(w).await,
             Self::SMSG_ITEM_TIME_UPDATE(c) => c.astd_write_unencrypted_server(w).await,
             Self::SMSG_ITEM_ENCHANT_TIME_UPDATE(c) => c.astd_write_unencrypted_server(w).await,
@@ -8100,6 +8221,8 @@ impl ServerOpcodeMessage {
             Self::SMSG_SEND_MAIL_RESULT(c) => c.astd_write_unencrypted_server(w).await,
             Self::SMSG_MAIL_LIST_RESULT(c) => c.astd_write_unencrypted_server(w).await,
             Self::SMSG_BATTLEFIELD_LIST(c) => c.astd_write_unencrypted_server(w).await,
+            Self::SMSG_BATTLEFIELD_WIN => SMSG_BATTLEFIELD_WIN{}.astd_write_unencrypted_server(w).await,
+            Self::SMSG_BATTLEFIELD_LOSE => SMSG_BATTLEFIELD_LOSE{}.astd_write_unencrypted_server(w).await,
             Self::SMSG_ITEM_TEXT_QUERY_RESPONSE(c) => c.astd_write_unencrypted_server(w).await,
             Self::SMSG_SPELLLOGMISS(c) => c.astd_write_unencrypted_server(w).await,
             Self::SMSG_SPELLLOGEXECUTE(c) => c.astd_write_unencrypted_server(w).await,
@@ -8148,6 +8271,7 @@ impl ServerOpcodeMessage {
             Self::SMSG_CHAT_PLAYER_NOT_FOUND(c) => c.astd_write_unencrypted_server(w).await,
             Self::MSG_TALENT_WIPE_CONFIRM(c) => c.astd_write_unencrypted_server(w).await,
             Self::SMSG_SUMMON_REQUEST(c) => c.astd_write_unencrypted_server(w).await,
+            Self::MSG_MOVE_TOGGLE_GRAVITY_CHEAT(c) => c.astd_write_unencrypted_server(w).await,
             Self::SMSG_MONSTER_MOVE_TRANSPORT(c) => c.astd_write_unencrypted_server(w).await,
             Self::SMSG_PET_BROKEN => SMSG_PET_BROKEN{}.astd_write_unencrypted_server(w).await,
             Self::MSG_MOVE_FEATHER_FALL(c) => c.astd_write_unencrypted_server(w).await,
@@ -8182,6 +8306,7 @@ impl ServerOpcodeMessage {
             Self::SMSG_PET_UNLEARN_CONFIRM(c) => c.astd_write_unencrypted_server(w).await,
             Self::SMSG_PARTY_MEMBER_STATS_FULL(c) => c.astd_write_unencrypted_server(w).await,
             Self::SMSG_WEATHER(c) => c.astd_write_unencrypted_server(w).await,
+            Self::SMSG_PLAY_TIME_WARNING(c) => c.astd_write_unencrypted_server(w).await,
             Self::SMSG_RAID_INSTANCE_MESSAGE(c) => c.astd_write_unencrypted_server(w).await,
             Self::SMSG_COMPRESSED_MOVES(c) => c.astd_write_unencrypted_server(w).await,
             Self::SMSG_CHAT_RESTRICTED => SMSG_CHAT_RESTRICTED{}.astd_write_unencrypted_server(w).await,
@@ -8202,6 +8327,7 @@ impl ServerOpcodeMessage {
             Self::SMSG_SPLINE_MOVE_STOP_SWIM(c) => c.astd_write_unencrypted_server(w).await,
             Self::SMSG_SPLINE_MOVE_SET_RUN_MODE(c) => c.astd_write_unencrypted_server(w).await,
             Self::SMSG_SPLINE_MOVE_SET_WALK_MODE(c) => c.astd_write_unencrypted_server(w).await,
+            Self::SMSG_SET_FACTION_ATWAR(c) => c.astd_write_unencrypted_server(w).await,
             Self::MSG_MOVE_TIME_SKIPPED(c) => c.astd_write_unencrypted_server(w).await,
             Self::SMSG_SPLINE_MOVE_ROOT(c) => c.astd_write_unencrypted_server(w).await,
             Self::SMSG_INVALIDATE_PLAYER(c) => c.astd_write_unencrypted_server(w).await,
@@ -8246,6 +8372,7 @@ impl ServerOpcodeMessage {
             Self::SMSG_PARTY_MEMBER_STATS(c) => crate::Message::to_test_case_string(c.as_ref()),
             Self::SMSG_PARTY_COMMAND_RESULT(c) => crate::Message::to_test_case_string(c.as_ref()),
             Self::SMSG_GUILD_INVITE(c) => crate::Message::to_test_case_string(c.as_ref()),
+            Self::SMSG_GUILD_DECLINE(c) => crate::Message::to_test_case_string(c.as_ref()),
             Self::SMSG_GUILD_INFO(c) => crate::Message::to_test_case_string(c.as_ref()),
             Self::SMSG_GUILD_ROSTER(c) => crate::Message::to_test_case_string(c.as_ref()),
             Self::SMSG_GUILD_EVENT(c) => crate::Message::to_test_case_string(c.as_ref()),
@@ -8260,6 +8387,11 @@ impl ServerOpcodeMessage {
             Self::MSG_MOVE_STOP_PITCH(c) => crate::Message::to_test_case_string(c.as_ref()),
             Self::MSG_MOVE_START_SWIM(c) => crate::Message::to_test_case_string(c.as_ref()),
             Self::MSG_MOVE_STOP_SWIM(c) => crate::Message::to_test_case_string(c.as_ref()),
+            Self::MSG_MOVE_SET_RUN_BACK_SPEED(c) => crate::Message::to_test_case_string(c.as_ref()),
+            Self::MSG_MOVE_SET_WALK_SPEED(c) => crate::Message::to_test_case_string(c.as_ref()),
+            Self::MSG_MOVE_SET_SWIM_SPEED(c) => crate::Message::to_test_case_string(c.as_ref()),
+            Self::MSG_MOVE_SET_SWIM_BACK_SPEED(c) => crate::Message::to_test_case_string(c.as_ref()),
+            Self::MSG_MOVE_SET_TURN_RATE(c) => crate::Message::to_test_case_string(c.as_ref()),
             Self::MSG_MOVE_SET_PITCH(c) => crate::Message::to_test_case_string(c.as_ref()),
             Self::SMSG_MOVE_WATER_WALK(c) => crate::Message::to_test_case_string(c.as_ref()),
             Self::SMSG_MOVE_LAND_WALK(c) => crate::Message::to_test_case_string(c.as_ref()),
@@ -8268,6 +8400,7 @@ impl ServerOpcodeMessage {
             Self::SMSG_FORCE_MOVE_ROOT(c) => crate::Message::to_test_case_string(c.as_ref()),
             Self::SMSG_FORCE_MOVE_UNROOT(c) => crate::Message::to_test_case_string(c.as_ref()),
             Self::SMSG_MOVE_KNOCK_BACK(c) => crate::Message::to_test_case_string(c.as_ref()),
+            Self::MSG_MOVE_KNOCK_BACK(c) => crate::Message::to_test_case_string(c.as_ref()),
             Self::SMSG_MOVE_FEATHER_FALL(c) => crate::Message::to_test_case_string(c.as_ref()),
             Self::SMSG_MOVE_NORMAL_FALL(c) => crate::Message::to_test_case_string(c.as_ref()),
             Self::SMSG_MOVE_SET_HOVER(c) => crate::Message::to_test_case_string(c.as_ref()),
@@ -8329,6 +8462,7 @@ impl ServerOpcodeMessage {
             Self::SMSG_PAUSE_MIRROR_TIMER(c) => crate::Message::to_test_case_string(c),
             Self::SMSG_STOP_MIRROR_TIMER(c) => crate::Message::to_test_case_string(c),
             Self::SMSG_GAMEOBJECT_PAGETEXT(c) => crate::Message::to_test_case_string(c),
+            Self::SMSG_COOLDOWN_CHEAT(c) => crate::Message::to_test_case_string(c),
             Self::SMSG_SPELL_DELAYED(c) => crate::Message::to_test_case_string(c.as_ref()),
             Self::SMSG_ITEM_TIME_UPDATE(c) => crate::Message::to_test_case_string(c.as_ref()),
             Self::SMSG_ITEM_ENCHANT_TIME_UPDATE(c) => crate::Message::to_test_case_string(c.as_ref()),
@@ -8347,6 +8481,8 @@ impl ServerOpcodeMessage {
             Self::SMSG_GMTICKET_SYSTEMSTATUS(c) => crate::Message::to_test_case_string(c),
             Self::SMSG_SPIRIT_HEALER_CONFIRM(c) => crate::Message::to_test_case_string(c),
             Self::SMSG_GOSSIP_POI(c) => crate::Message::to_test_case_string(c.as_ref()),
+            Self::SMSG_BATTLEFIELD_WIN => crate::Message::to_test_case_string(&SMSG_BATTLEFIELD_WIN{}),
+            Self::SMSG_BATTLEFIELD_LOSE => crate::Message::to_test_case_string(&SMSG_BATTLEFIELD_LOSE{}),
             Self::SMSG_ITEM_TEXT_QUERY_RESPONSE(c) => crate::Message::to_test_case_string(c.as_ref()),
             Self::SMSG_SPELLLOGMISS(c) => crate::Message::to_test_case_string(c.as_ref()),
             Self::SMSG_SPELLDAMAGESHIELD(c) => crate::Message::to_test_case_string(c.as_ref()),
@@ -8381,6 +8517,7 @@ impl ServerOpcodeMessage {
             Self::SMSG_CHAT_PLAYER_NOT_FOUND(c) => crate::Message::to_test_case_string(c.as_ref()),
             Self::MSG_TALENT_WIPE_CONFIRM(c) => crate::Message::to_test_case_string(c.as_ref()),
             Self::SMSG_SUMMON_REQUEST(c) => crate::Message::to_test_case_string(c.as_ref()),
+            Self::MSG_MOVE_TOGGLE_GRAVITY_CHEAT(c) => crate::Message::to_test_case_string(c.as_ref()),
             Self::SMSG_MONSTER_MOVE_TRANSPORT(c) => crate::Message::to_test_case_string(c.as_ref()),
             Self::SMSG_PET_BROKEN => crate::Message::to_test_case_string(&SMSG_PET_BROKEN{}),
             Self::MSG_MOVE_FEATHER_FALL(c) => crate::Message::to_test_case_string(c.as_ref()),
@@ -8407,6 +8544,7 @@ impl ServerOpcodeMessage {
             Self::SMSG_BATTLEGROUND_PLAYER_LEFT(c) => crate::Message::to_test_case_string(c),
             Self::SMSG_PET_UNLEARN_CONFIRM(c) => crate::Message::to_test_case_string(c.as_ref()),
             Self::SMSG_PARTY_MEMBER_STATS_FULL(c) => crate::Message::to_test_case_string(c.as_ref()),
+            Self::SMSG_PLAY_TIME_WARNING(c) => crate::Message::to_test_case_string(c),
             Self::SMSG_RAID_INSTANCE_MESSAGE(c) => crate::Message::to_test_case_string(c.as_ref()),
             Self::SMSG_CHAT_RESTRICTED => crate::Message::to_test_case_string(&SMSG_CHAT_RESTRICTED{}),
             Self::SMSG_SPLINE_SET_SWIM_BACK_SPEED(c) => crate::Message::to_test_case_string(c.as_ref()),
@@ -8419,6 +8557,7 @@ impl ServerOpcodeMessage {
             Self::SMSG_SPLINE_MOVE_LAND_WALK(c) => crate::Message::to_test_case_string(c),
             Self::SMSG_SPLINE_MOVE_START_SWIM(c) => crate::Message::to_test_case_string(c),
             Self::SMSG_SPLINE_MOVE_STOP_SWIM(c) => crate::Message::to_test_case_string(c),
+            Self::SMSG_SET_FACTION_ATWAR(c) => crate::Message::to_test_case_string(c),
             Self::SMSG_INVALIDATE_PLAYER(c) => crate::Message::to_test_case_string(c),
             Self::SMSG_INSTANCE_RESET(c) => crate::Message::to_test_case_string(c),
             Self::SMSG_INSTANCE_RESET_FAILED(c) => crate::Message::to_test_case_string(c),
@@ -8477,6 +8616,7 @@ impl ServerOpcodeMessage {
             Self::SMSG_PARTY_MEMBER_STATS(_) => "SMSG_PARTY_MEMBER_STATS",
             Self::SMSG_PARTY_COMMAND_RESULT(_) => "SMSG_PARTY_COMMAND_RESULT",
             Self::SMSG_GUILD_INVITE(_) => "SMSG_GUILD_INVITE",
+            Self::SMSG_GUILD_DECLINE(_) => "SMSG_GUILD_DECLINE",
             Self::SMSG_GUILD_INFO(_) => "SMSG_GUILD_INFO",
             Self::SMSG_GUILD_ROSTER(_) => "SMSG_GUILD_ROSTER",
             Self::SMSG_GUILD_EVENT(_) => "SMSG_GUILD_EVENT",
@@ -8510,6 +8650,12 @@ impl ServerOpcodeMessage {
             Self::MSG_MOVE_FALL_LAND(_) => "MSG_MOVE_FALL_LAND_Server",
             Self::MSG_MOVE_START_SWIM(_) => "MSG_MOVE_START_SWIM_Server",
             Self::MSG_MOVE_STOP_SWIM(_) => "MSG_MOVE_STOP_SWIM_Server",
+            Self::MSG_MOVE_SET_RUN_SPEED(_) => "MSG_MOVE_SET_RUN_SPEED_Server",
+            Self::MSG_MOVE_SET_RUN_BACK_SPEED(_) => "MSG_MOVE_SET_RUN_BACK_SPEED_Server",
+            Self::MSG_MOVE_SET_WALK_SPEED(_) => "MSG_MOVE_SET_WALK_SPEED_Server",
+            Self::MSG_MOVE_SET_SWIM_SPEED(_) => "MSG_MOVE_SET_SWIM_SPEED_Server",
+            Self::MSG_MOVE_SET_SWIM_BACK_SPEED(_) => "MSG_MOVE_SET_SWIM_BACK_SPEED_Server",
+            Self::MSG_MOVE_SET_TURN_RATE(_) => "MSG_MOVE_SET_TURN_RATE_Server",
             Self::MSG_MOVE_SET_FACING(_) => "MSG_MOVE_SET_FACING_Server",
             Self::MSG_MOVE_SET_PITCH(_) => "MSG_MOVE_SET_PITCH_Server",
             Self::SMSG_MONSTER_MOVE(_) => "SMSG_MONSTER_MOVE",
@@ -8524,6 +8670,7 @@ impl ServerOpcodeMessage {
             Self::MSG_MOVE_UNROOT(_) => "MSG_MOVE_UNROOT_Server",
             Self::MSG_MOVE_HEARTBEAT(_) => "MSG_MOVE_HEARTBEAT_Server",
             Self::SMSG_MOVE_KNOCK_BACK(_) => "SMSG_MOVE_KNOCK_BACK",
+            Self::MSG_MOVE_KNOCK_BACK(_) => "MSG_MOVE_KNOCK_BACK_Server",
             Self::SMSG_MOVE_FEATHER_FALL(_) => "SMSG_MOVE_FEATHER_FALL",
             Self::SMSG_MOVE_NORMAL_FALL(_) => "SMSG_MOVE_NORMAL_FALL",
             Self::SMSG_MOVE_SET_HOVER(_) => "SMSG_MOVE_SET_HOVER",
@@ -8642,6 +8789,7 @@ impl ServerOpcodeMessage {
             Self::SMSG_PONG(_) => "SMSG_PONG",
             Self::SMSG_CLEAR_COOLDOWN(_) => "SMSG_CLEAR_COOLDOWN",
             Self::SMSG_GAMEOBJECT_PAGETEXT(_) => "SMSG_GAMEOBJECT_PAGETEXT",
+            Self::SMSG_COOLDOWN_CHEAT(_) => "SMSG_COOLDOWN_CHEAT",
             Self::SMSG_SPELL_DELAYED(_) => "SMSG_SPELL_DELAYED",
             Self::SMSG_ITEM_TIME_UPDATE(_) => "SMSG_ITEM_TIME_UPDATE",
             Self::SMSG_ITEM_ENCHANT_TIME_UPDATE(_) => "SMSG_ITEM_ENCHANT_TIME_UPDATE",
@@ -8675,6 +8823,8 @@ impl ServerOpcodeMessage {
             Self::SMSG_SEND_MAIL_RESULT(_) => "SMSG_SEND_MAIL_RESULT",
             Self::SMSG_MAIL_LIST_RESULT(_) => "SMSG_MAIL_LIST_RESULT",
             Self::SMSG_BATTLEFIELD_LIST(_) => "SMSG_BATTLEFIELD_LIST",
+            Self::SMSG_BATTLEFIELD_WIN => "SMSG_BATTLEFIELD_WIN",
+            Self::SMSG_BATTLEFIELD_LOSE => "SMSG_BATTLEFIELD_LOSE",
             Self::SMSG_ITEM_TEXT_QUERY_RESPONSE(_) => "SMSG_ITEM_TEXT_QUERY_RESPONSE",
             Self::SMSG_SPELLLOGMISS(_) => "SMSG_SPELLLOGMISS",
             Self::SMSG_SPELLLOGEXECUTE(_) => "SMSG_SPELLLOGEXECUTE",
@@ -8723,6 +8873,7 @@ impl ServerOpcodeMessage {
             Self::SMSG_CHAT_PLAYER_NOT_FOUND(_) => "SMSG_CHAT_PLAYER_NOT_FOUND",
             Self::MSG_TALENT_WIPE_CONFIRM(_) => "MSG_TALENT_WIPE_CONFIRM_Server",
             Self::SMSG_SUMMON_REQUEST(_) => "SMSG_SUMMON_REQUEST",
+            Self::MSG_MOVE_TOGGLE_GRAVITY_CHEAT(_) => "MSG_MOVE_TOGGLE_GRAVITY_CHEAT_Server",
             Self::SMSG_MONSTER_MOVE_TRANSPORT(_) => "SMSG_MONSTER_MOVE_TRANSPORT",
             Self::SMSG_PET_BROKEN => "SMSG_PET_BROKEN",
             Self::MSG_MOVE_FEATHER_FALL(_) => "MSG_MOVE_FEATHER_FALL_Server",
@@ -8757,6 +8908,7 @@ impl ServerOpcodeMessage {
             Self::SMSG_PET_UNLEARN_CONFIRM(_) => "SMSG_PET_UNLEARN_CONFIRM",
             Self::SMSG_PARTY_MEMBER_STATS_FULL(_) => "SMSG_PARTY_MEMBER_STATS_FULL",
             Self::SMSG_WEATHER(_) => "SMSG_WEATHER",
+            Self::SMSG_PLAY_TIME_WARNING(_) => "SMSG_PLAY_TIME_WARNING",
             Self::SMSG_RAID_INSTANCE_MESSAGE(_) => "SMSG_RAID_INSTANCE_MESSAGE",
             Self::SMSG_COMPRESSED_MOVES(_) => "SMSG_COMPRESSED_MOVES",
             Self::SMSG_CHAT_RESTRICTED => "SMSG_CHAT_RESTRICTED",
@@ -8777,6 +8929,7 @@ impl ServerOpcodeMessage {
             Self::SMSG_SPLINE_MOVE_STOP_SWIM(_) => "SMSG_SPLINE_MOVE_STOP_SWIM",
             Self::SMSG_SPLINE_MOVE_SET_RUN_MODE(_) => "SMSG_SPLINE_MOVE_SET_RUN_MODE",
             Self::SMSG_SPLINE_MOVE_SET_WALK_MODE(_) => "SMSG_SPLINE_MOVE_SET_WALK_MODE",
+            Self::SMSG_SET_FACTION_ATWAR(_) => "SMSG_SET_FACTION_ATWAR",
             Self::MSG_MOVE_TIME_SKIPPED(_) => "MSG_MOVE_TIME_SKIPPED_Server",
             Self::SMSG_SPLINE_MOVE_ROOT(_) => "SMSG_SPLINE_MOVE_ROOT",
             Self::SMSG_INVALIDATE_PLAYER(_) => "SMSG_INVALIDATE_PLAYER",
@@ -8840,6 +8993,7 @@ impl std::fmt::Display for ServerOpcodeMessage {
             ServerOpcodeMessage::SMSG_PARTY_MEMBER_STATS(_) => "SMSG_PARTY_MEMBER_STATS",
             ServerOpcodeMessage::SMSG_PARTY_COMMAND_RESULT(_) => "SMSG_PARTY_COMMAND_RESULT",
             ServerOpcodeMessage::SMSG_GUILD_INVITE(_) => "SMSG_GUILD_INVITE",
+            ServerOpcodeMessage::SMSG_GUILD_DECLINE(_) => "SMSG_GUILD_DECLINE",
             ServerOpcodeMessage::SMSG_GUILD_INFO(_) => "SMSG_GUILD_INFO",
             ServerOpcodeMessage::SMSG_GUILD_ROSTER(_) => "SMSG_GUILD_ROSTER",
             ServerOpcodeMessage::SMSG_GUILD_EVENT(_) => "SMSG_GUILD_EVENT",
@@ -8873,6 +9027,12 @@ impl std::fmt::Display for ServerOpcodeMessage {
             ServerOpcodeMessage::MSG_MOVE_FALL_LAND(_) => "MSG_MOVE_FALL_LAND_Server",
             ServerOpcodeMessage::MSG_MOVE_START_SWIM(_) => "MSG_MOVE_START_SWIM_Server",
             ServerOpcodeMessage::MSG_MOVE_STOP_SWIM(_) => "MSG_MOVE_STOP_SWIM_Server",
+            ServerOpcodeMessage::MSG_MOVE_SET_RUN_SPEED(_) => "MSG_MOVE_SET_RUN_SPEED_Server",
+            ServerOpcodeMessage::MSG_MOVE_SET_RUN_BACK_SPEED(_) => "MSG_MOVE_SET_RUN_BACK_SPEED_Server",
+            ServerOpcodeMessage::MSG_MOVE_SET_WALK_SPEED(_) => "MSG_MOVE_SET_WALK_SPEED_Server",
+            ServerOpcodeMessage::MSG_MOVE_SET_SWIM_SPEED(_) => "MSG_MOVE_SET_SWIM_SPEED_Server",
+            ServerOpcodeMessage::MSG_MOVE_SET_SWIM_BACK_SPEED(_) => "MSG_MOVE_SET_SWIM_BACK_SPEED_Server",
+            ServerOpcodeMessage::MSG_MOVE_SET_TURN_RATE(_) => "MSG_MOVE_SET_TURN_RATE_Server",
             ServerOpcodeMessage::MSG_MOVE_SET_FACING(_) => "MSG_MOVE_SET_FACING_Server",
             ServerOpcodeMessage::MSG_MOVE_SET_PITCH(_) => "MSG_MOVE_SET_PITCH_Server",
             ServerOpcodeMessage::SMSG_MONSTER_MOVE(_) => "SMSG_MONSTER_MOVE",
@@ -8887,6 +9047,7 @@ impl std::fmt::Display for ServerOpcodeMessage {
             ServerOpcodeMessage::MSG_MOVE_UNROOT(_) => "MSG_MOVE_UNROOT_Server",
             ServerOpcodeMessage::MSG_MOVE_HEARTBEAT(_) => "MSG_MOVE_HEARTBEAT_Server",
             ServerOpcodeMessage::SMSG_MOVE_KNOCK_BACK(_) => "SMSG_MOVE_KNOCK_BACK",
+            ServerOpcodeMessage::MSG_MOVE_KNOCK_BACK(_) => "MSG_MOVE_KNOCK_BACK_Server",
             ServerOpcodeMessage::SMSG_MOVE_FEATHER_FALL(_) => "SMSG_MOVE_FEATHER_FALL",
             ServerOpcodeMessage::SMSG_MOVE_NORMAL_FALL(_) => "SMSG_MOVE_NORMAL_FALL",
             ServerOpcodeMessage::SMSG_MOVE_SET_HOVER(_) => "SMSG_MOVE_SET_HOVER",
@@ -9005,6 +9166,7 @@ impl std::fmt::Display for ServerOpcodeMessage {
             ServerOpcodeMessage::SMSG_PONG(_) => "SMSG_PONG",
             ServerOpcodeMessage::SMSG_CLEAR_COOLDOWN(_) => "SMSG_CLEAR_COOLDOWN",
             ServerOpcodeMessage::SMSG_GAMEOBJECT_PAGETEXT(_) => "SMSG_GAMEOBJECT_PAGETEXT",
+            ServerOpcodeMessage::SMSG_COOLDOWN_CHEAT(_) => "SMSG_COOLDOWN_CHEAT",
             ServerOpcodeMessage::SMSG_SPELL_DELAYED(_) => "SMSG_SPELL_DELAYED",
             ServerOpcodeMessage::SMSG_ITEM_TIME_UPDATE(_) => "SMSG_ITEM_TIME_UPDATE",
             ServerOpcodeMessage::SMSG_ITEM_ENCHANT_TIME_UPDATE(_) => "SMSG_ITEM_ENCHANT_TIME_UPDATE",
@@ -9038,6 +9200,8 @@ impl std::fmt::Display for ServerOpcodeMessage {
             ServerOpcodeMessage::SMSG_SEND_MAIL_RESULT(_) => "SMSG_SEND_MAIL_RESULT",
             ServerOpcodeMessage::SMSG_MAIL_LIST_RESULT(_) => "SMSG_MAIL_LIST_RESULT",
             ServerOpcodeMessage::SMSG_BATTLEFIELD_LIST(_) => "SMSG_BATTLEFIELD_LIST",
+            ServerOpcodeMessage::SMSG_BATTLEFIELD_WIN => "SMSG_BATTLEFIELD_WIN",
+            ServerOpcodeMessage::SMSG_BATTLEFIELD_LOSE => "SMSG_BATTLEFIELD_LOSE",
             ServerOpcodeMessage::SMSG_ITEM_TEXT_QUERY_RESPONSE(_) => "SMSG_ITEM_TEXT_QUERY_RESPONSE",
             ServerOpcodeMessage::SMSG_SPELLLOGMISS(_) => "SMSG_SPELLLOGMISS",
             ServerOpcodeMessage::SMSG_SPELLLOGEXECUTE(_) => "SMSG_SPELLLOGEXECUTE",
@@ -9086,6 +9250,7 @@ impl std::fmt::Display for ServerOpcodeMessage {
             ServerOpcodeMessage::SMSG_CHAT_PLAYER_NOT_FOUND(_) => "SMSG_CHAT_PLAYER_NOT_FOUND",
             ServerOpcodeMessage::MSG_TALENT_WIPE_CONFIRM(_) => "MSG_TALENT_WIPE_CONFIRM_Server",
             ServerOpcodeMessage::SMSG_SUMMON_REQUEST(_) => "SMSG_SUMMON_REQUEST",
+            ServerOpcodeMessage::MSG_MOVE_TOGGLE_GRAVITY_CHEAT(_) => "MSG_MOVE_TOGGLE_GRAVITY_CHEAT_Server",
             ServerOpcodeMessage::SMSG_MONSTER_MOVE_TRANSPORT(_) => "SMSG_MONSTER_MOVE_TRANSPORT",
             ServerOpcodeMessage::SMSG_PET_BROKEN => "SMSG_PET_BROKEN",
             ServerOpcodeMessage::MSG_MOVE_FEATHER_FALL(_) => "MSG_MOVE_FEATHER_FALL_Server",
@@ -9120,6 +9285,7 @@ impl std::fmt::Display for ServerOpcodeMessage {
             ServerOpcodeMessage::SMSG_PET_UNLEARN_CONFIRM(_) => "SMSG_PET_UNLEARN_CONFIRM",
             ServerOpcodeMessage::SMSG_PARTY_MEMBER_STATS_FULL(_) => "SMSG_PARTY_MEMBER_STATS_FULL",
             ServerOpcodeMessage::SMSG_WEATHER(_) => "SMSG_WEATHER",
+            ServerOpcodeMessage::SMSG_PLAY_TIME_WARNING(_) => "SMSG_PLAY_TIME_WARNING",
             ServerOpcodeMessage::SMSG_RAID_INSTANCE_MESSAGE(_) => "SMSG_RAID_INSTANCE_MESSAGE",
             ServerOpcodeMessage::SMSG_COMPRESSED_MOVES(_) => "SMSG_COMPRESSED_MOVES",
             ServerOpcodeMessage::SMSG_CHAT_RESTRICTED => "SMSG_CHAT_RESTRICTED",
@@ -9140,6 +9306,7 @@ impl std::fmt::Display for ServerOpcodeMessage {
             ServerOpcodeMessage::SMSG_SPLINE_MOVE_STOP_SWIM(_) => "SMSG_SPLINE_MOVE_STOP_SWIM",
             ServerOpcodeMessage::SMSG_SPLINE_MOVE_SET_RUN_MODE(_) => "SMSG_SPLINE_MOVE_SET_RUN_MODE",
             ServerOpcodeMessage::SMSG_SPLINE_MOVE_SET_WALK_MODE(_) => "SMSG_SPLINE_MOVE_SET_WALK_MODE",
+            ServerOpcodeMessage::SMSG_SET_FACTION_ATWAR(_) => "SMSG_SET_FACTION_ATWAR",
             ServerOpcodeMessage::MSG_MOVE_TIME_SKIPPED(_) => "MSG_MOVE_TIME_SKIPPED_Server",
             ServerOpcodeMessage::SMSG_SPLINE_MOVE_ROOT(_) => "SMSG_SPLINE_MOVE_ROOT",
             ServerOpcodeMessage::SMSG_INVALIDATE_PLAYER(_) => "SMSG_INVALIDATE_PLAYER",
@@ -9394,6 +9561,12 @@ impl From<SMSG_GUILD_INVITE> for ServerOpcodeMessage {
     }
 }
 
+impl From<SMSG_GUILD_DECLINE> for ServerOpcodeMessage {
+    fn from(c: SMSG_GUILD_DECLINE) -> Self {
+        Self::SMSG_GUILD_DECLINE(Box::new(c))
+    }
+}
+
 impl From<SMSG_GUILD_INFO> for ServerOpcodeMessage {
     fn from(c: SMSG_GUILD_INFO) -> Self {
         Self::SMSG_GUILD_INFO(Box::new(c))
@@ -9592,6 +9765,42 @@ impl From<MSG_MOVE_STOP_SWIM_Server> for ServerOpcodeMessage {
     }
 }
 
+impl From<MSG_MOVE_SET_RUN_SPEED_Server> for ServerOpcodeMessage {
+    fn from(c: MSG_MOVE_SET_RUN_SPEED_Server) -> Self {
+        Self::MSG_MOVE_SET_RUN_SPEED(Box::new(c))
+    }
+}
+
+impl From<MSG_MOVE_SET_RUN_BACK_SPEED_Server> for ServerOpcodeMessage {
+    fn from(c: MSG_MOVE_SET_RUN_BACK_SPEED_Server) -> Self {
+        Self::MSG_MOVE_SET_RUN_BACK_SPEED(Box::new(c))
+    }
+}
+
+impl From<MSG_MOVE_SET_WALK_SPEED_Server> for ServerOpcodeMessage {
+    fn from(c: MSG_MOVE_SET_WALK_SPEED_Server) -> Self {
+        Self::MSG_MOVE_SET_WALK_SPEED(Box::new(c))
+    }
+}
+
+impl From<MSG_MOVE_SET_SWIM_SPEED_Server> for ServerOpcodeMessage {
+    fn from(c: MSG_MOVE_SET_SWIM_SPEED_Server) -> Self {
+        Self::MSG_MOVE_SET_SWIM_SPEED(Box::new(c))
+    }
+}
+
+impl From<MSG_MOVE_SET_SWIM_BACK_SPEED_Server> for ServerOpcodeMessage {
+    fn from(c: MSG_MOVE_SET_SWIM_BACK_SPEED_Server) -> Self {
+        Self::MSG_MOVE_SET_SWIM_BACK_SPEED(Box::new(c))
+    }
+}
+
+impl From<MSG_MOVE_SET_TURN_RATE_Server> for ServerOpcodeMessage {
+    fn from(c: MSG_MOVE_SET_TURN_RATE_Server) -> Self {
+        Self::MSG_MOVE_SET_TURN_RATE(Box::new(c))
+    }
+}
+
 impl From<MSG_MOVE_SET_FACING_Server> for ServerOpcodeMessage {
     fn from(c: MSG_MOVE_SET_FACING_Server) -> Self {
         Self::MSG_MOVE_SET_FACING(Box::new(c))
@@ -9673,6 +9882,12 @@ impl From<MSG_MOVE_HEARTBEAT_Server> for ServerOpcodeMessage {
 impl From<SMSG_MOVE_KNOCK_BACK> for ServerOpcodeMessage {
     fn from(c: SMSG_MOVE_KNOCK_BACK) -> Self {
         Self::SMSG_MOVE_KNOCK_BACK(Box::new(c))
+    }
+}
+
+impl From<MSG_MOVE_KNOCK_BACK_Server> for ServerOpcodeMessage {
+    fn from(c: MSG_MOVE_KNOCK_BACK_Server) -> Self {
+        Self::MSG_MOVE_KNOCK_BACK(Box::new(c))
     }
 }
 
@@ -10384,6 +10599,12 @@ impl From<SMSG_GAMEOBJECT_PAGETEXT> for ServerOpcodeMessage {
     }
 }
 
+impl From<SMSG_COOLDOWN_CHEAT> for ServerOpcodeMessage {
+    fn from(c: SMSG_COOLDOWN_CHEAT) -> Self {
+        Self::SMSG_COOLDOWN_CHEAT(c)
+    }
+}
+
 impl From<SMSG_SPELL_DELAYED> for ServerOpcodeMessage {
     fn from(c: SMSG_SPELL_DELAYED) -> Self {
         Self::SMSG_SPELL_DELAYED(Box::new(c))
@@ -10579,6 +10800,18 @@ impl From<SMSG_MAIL_LIST_RESULT> for ServerOpcodeMessage {
 impl From<SMSG_BATTLEFIELD_LIST> for ServerOpcodeMessage {
     fn from(c: SMSG_BATTLEFIELD_LIST) -> Self {
         Self::SMSG_BATTLEFIELD_LIST(Box::new(c))
+    }
+}
+
+impl From<SMSG_BATTLEFIELD_WIN> for ServerOpcodeMessage {
+    fn from(_: SMSG_BATTLEFIELD_WIN) -> Self {
+        Self::SMSG_BATTLEFIELD_WIN
+    }
+}
+
+impl From<SMSG_BATTLEFIELD_LOSE> for ServerOpcodeMessage {
+    fn from(_: SMSG_BATTLEFIELD_LOSE) -> Self {
+        Self::SMSG_BATTLEFIELD_LOSE
     }
 }
 
@@ -10870,6 +11103,12 @@ impl From<SMSG_SUMMON_REQUEST> for ServerOpcodeMessage {
     }
 }
 
+impl From<MSG_MOVE_TOGGLE_GRAVITY_CHEAT_Server> for ServerOpcodeMessage {
+    fn from(c: MSG_MOVE_TOGGLE_GRAVITY_CHEAT_Server) -> Self {
+        Self::MSG_MOVE_TOGGLE_GRAVITY_CHEAT(Box::new(c))
+    }
+}
+
 impl From<SMSG_MONSTER_MOVE_TRANSPORT> for ServerOpcodeMessage {
     fn from(c: SMSG_MONSTER_MOVE_TRANSPORT) -> Self {
         Self::SMSG_MONSTER_MOVE_TRANSPORT(Box::new(c))
@@ -11074,6 +11313,12 @@ impl From<SMSG_WEATHER> for ServerOpcodeMessage {
     }
 }
 
+impl From<SMSG_PLAY_TIME_WARNING> for ServerOpcodeMessage {
+    fn from(c: SMSG_PLAY_TIME_WARNING) -> Self {
+        Self::SMSG_PLAY_TIME_WARNING(c)
+    }
+}
+
 impl From<SMSG_RAID_INSTANCE_MESSAGE> for ServerOpcodeMessage {
     fn from(c: SMSG_RAID_INSTANCE_MESSAGE) -> Self {
         Self::SMSG_RAID_INSTANCE_MESSAGE(Box::new(c))
@@ -11191,6 +11436,12 @@ impl From<SMSG_SPLINE_MOVE_SET_RUN_MODE> for ServerOpcodeMessage {
 impl From<SMSG_SPLINE_MOVE_SET_WALK_MODE> for ServerOpcodeMessage {
     fn from(c: SMSG_SPLINE_MOVE_SET_WALK_MODE) -> Self {
         Self::SMSG_SPLINE_MOVE_SET_WALK_MODE(c)
+    }
+}
+
+impl From<SMSG_SET_FACTION_ATWAR> for ServerOpcodeMessage {
+    fn from(c: SMSG_SET_FACTION_ATWAR) -> Self {
+        Self::SMSG_SET_FACTION_ATWAR(c)
     }
 }
 

@@ -1,0 +1,3 @@
+smsg SMSG_BATTLEFIELD_LOSE = 0x0240 {} {
+    versions = "1.12";
+}

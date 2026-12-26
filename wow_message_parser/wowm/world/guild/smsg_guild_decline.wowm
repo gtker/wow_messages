@@ -1,5 +1,5 @@
 smsg SMSG_GUILD_DECLINE = 0x0086 {
-    CString player;
+    CString player_name;
 } {
-    versions = "2.4.3 3";
+    versions = "1 2 3";
 }

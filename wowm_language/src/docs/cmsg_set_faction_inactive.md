@@ -29,3 +29,13 @@ CMSG have a header of 6 bytes.
 | 0x06 | 4 / Little | u32 | reputation_id |  |
 | 0x0A | 1 / - | Bool | inactive |  |
 
+### Examples
+
+#### Example 1
+
+```c
+0, 9, // size
+23, 3, 0, 0, // opcode (791)
+3, 0, 0, 0, // reputation_id: u32
+1, // inactive: Bool
+```

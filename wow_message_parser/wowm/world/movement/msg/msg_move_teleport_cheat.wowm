@@ -1,3 +1,9 @@
+cmsg MSG_MOVE_TELEPORT_CHEAT_Client = 0x00C6 {
+    Vector4d position;
+} {
+    versions = "1.12";
+}
+
 /// There does not appear to be a CMSG version of this MSG.
 smsg MSG_MOVE_TELEPORT_CHEAT_Server = 0x00C6 {
     Vector4d position;

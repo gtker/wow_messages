@@ -1,0 +1,44 @@
+/// Sent to observers after the mover has acknowledged the change.
+/// There does not appear to be a CMSG version of this MSG.
+smsg MSG_MOVE_SET_RUN_SPEED_Server = 0x00CD {
+    PackedGuid player;
+    MovementInfo info;
+    /// In yards per second.
+    f32 new_speed;
+} {
+    versions = "1.12";
+}
+
+test MSG_MOVE_SET_RUN_SPEED_Server {
+    player = 2;
+    info = {
+        flags = NONE;
+        timestamp = 37337349;
+        position = {
+            x = -8807.108;
+            y = 666.9492;
+            z = 96.202;
+            orientation = 5.157678;
+        };
+        fall_time = 0.0;
+    };
+    new_speed = 49.0;
+} [
+    0x00, 0x24, /* size */
+    0xCD, 0x00, /* opcode */
+    0x01, 0x02, /* player */
+    /* info: MovementInfo start */
+    0x00, 0x00, 0x00, 0x00, /* flags */
+    0x05, 0xB9, 0x39, 0x02, /* timestamp */
+    /* position: Vector4d start */
+    0x6F, 0x9C, 0x09, 0xC6, /* x */
+    0xC0, 0xBC, 0x26, 0x44, /* y */
+    0x6D, 0x67, 0xC0, 0x42, /* z */
+    0xB3, 0x0B, 0xA5, 0x40, /* orientation */
+    /* position: Vector4d end */
+    0x00, 0x00, 0x00, 0x00, /* fall_time */
+    /* info: MovementInfo end */
+    0x00, 0x00, 0x44, 0x42, /* new_speed */
+] {
+    versions = "1.12";
+}

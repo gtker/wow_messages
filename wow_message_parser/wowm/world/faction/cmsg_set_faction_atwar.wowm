@@ -53,3 +53,15 @@ cmsg CMSG_SET_FACTION_ATWAR = 0x0125 {
 } {
     versions = "3.3.5";
 }
+
+test CMSG_SET_FACTION_ATWAR {
+    reputation_id = 3;
+    flags = NONE;
+} [
+    0x00, 0x09, /* size */
+    0x25, 0x01, 0x00, 0x00, /* opcode */
+    0x03, 0x00, 0x00, 0x00, /* reputation_id */
+    0x00, /* flags */
+] {
+    versions = "1.12";
+}

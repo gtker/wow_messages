@@ -1,0 +1,10 @@
+/// Sent to observers after the mover has acknowledged the change.
+/// There does not appear to be a CMSG version of this MSG.
+smsg MSG_MOVE_SET_TURN_RATE_Server = 0x00D8 {
+    PackedGuid player;
+    MovementInfo info;
+    /// In radians per second.
+    f32 new_turn_rate;
+} {
+    versions = "1.12";
+}

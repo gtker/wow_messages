@@ -1,0 +1,15 @@
+{
+  "name": "PlayTimeWarning",
+  "opcode": "smsg_play_time_warning",
+  "direction": "server",
+  "fields": [
+    {
+      "name": "flag",
+      "type": "PlayTimeWarningFlag"
+    },
+    {
+      "name": "time_left_in_seconds",
+      "type": "int32"
+    }
+  ]
+}

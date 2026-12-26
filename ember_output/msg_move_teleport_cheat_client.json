@@ -1,0 +1,11 @@
+{
+  "name": "MoveTeleportCheatClient",
+  "opcode": "msg_move_teleport_cheat_client",
+  "direction": "server",
+  "fields": [
+    {
+      "name": "position",
+      "type": "Vector4d"
+    }
+  ]
+}

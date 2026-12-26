@@ -3,12 +3,12 @@ use std::io::{Read, Write};
 /// Auto generated from the original `wowm` in file [`wow_message_parser/wowm/world/guild/smsg_guild_decline.wowm:1`](https://github.com/gtker/wow_messages/tree/main/wow_message_parser/wowm/world/guild/smsg_guild_decline.wowm#L1):
 /// ```text
 /// smsg SMSG_GUILD_DECLINE = 0x0086 {
-///     CString player;
+///     CString player_name;
 /// }
 /// ```
 #[derive(Debug, Clone, PartialEq, Eq, Hash, PartialOrd, Ord, Default)]
 pub struct SMSG_GUILD_DECLINE {
-    pub player: String,
+    pub player_name: String,
 }
 
 impl crate::private::Sealed for SMSG_GUILD_DECLINE {}
@@ -18,14 +18,14 @@ impl SMSG_GUILD_DECLINE {
             return Err(crate::errors::ParseErrorKind::InvalidSize);
         }
 
-        // player: CString
-        let player = {
-            let player = crate::util::read_c_string_to_vec(&mut r)?;
-            String::from_utf8(player)?
+        // player_name: CString
+        let player_name = {
+            let player_name = crate::util::read_c_string_to_vec(&mut r)?;
+            String::from_utf8(player_name)?
         };
 
         Ok(Self {
-            player,
+            player_name,
         })
     }
 
@@ -48,7 +48,7 @@ impl crate::Message for SMSG_GUILD_DECLINE {
 
         writeln!(s, "test SMSG_GUILD_DECLINE {{").unwrap();
         // Members
-        writeln!(s, "    player = \"{}\";", self.player).unwrap();
+        writeln!(s, "    player_name = \"{}\";", self.player_name).unwrap();
 
         writeln!(s, "}} [").unwrap();
 
@@ -60,11 +60,11 @@ impl crate::Message for SMSG_GUILD_DECLINE {
         self.write_into_vec(&mut bytes).unwrap();
         let mut bytes = bytes.into_iter();
 
-        crate::util::write_bytes(&mut s, &mut bytes, self.player.len() + 1, "player", "    ");
+        crate::util::write_bytes(&mut s, &mut bytes, self.player_name.len() + 1, "player_name", "    ");
 
 
         writeln!(s, "] {{").unwrap();
-        writeln!(s, "    versions = \"{}\";", std::env::var("WOWM_TEST_CASE_WORLD_VERSION").unwrap_or("2.4.3 3".to_string())).unwrap();
+        writeln!(s, "    versions = \"{}\";", std::env::var("WOWM_TEST_CASE_WORLD_VERSION").unwrap_or("1 2 3".to_string())).unwrap();
         writeln!(s, "}}\n").unwrap();
 
         Some(s)
@@ -75,10 +75,10 @@ impl crate::Message for SMSG_GUILD_DECLINE {
     }
 
     fn write_into_vec(&self, mut w: impl Write) -> Result<(), std::io::Error> {
-        // player: CString
+        // player_name: CString
         // TODO: Guard against strings that are already null-terminated
-        assert_ne!(self.player.as_bytes().iter().next_back(), Some(&0_u8), "String `player` must not be null-terminated.");
-        w.write_all(self.player.as_bytes())?;
+        assert_ne!(self.player_name.as_bytes().iter().next_back(), Some(&0_u8), "String `player_name` must not be null-terminated.");
+        w.write_all(self.player_name.as_bytes())?;
         // Null terminator
         w.write_all(&[0])?;
 
@@ -91,6 +91,9 @@ impl crate::Message for SMSG_GUILD_DECLINE {
 
 }
 
+#[cfg(feature = "vanilla")]
+impl crate::vanilla::ServerMessage for SMSG_GUILD_DECLINE {}
+
 #[cfg(feature = "tbc")]
 impl crate::tbc::ServerMessage for SMSG_GUILD_DECLINE {}
 
@@ -99,7 +102,7 @@ impl crate::wrath::ServerMessage for SMSG_GUILD_DECLINE {}
 
 impl SMSG_GUILD_DECLINE {
     pub(crate) fn size(&self) -> usize {
-        self.player.len() + 1 // player: CString
+        self.player_name.len() + 1 // player_name: CString
     }
 }
 

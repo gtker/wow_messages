@@ -3415,8 +3415,6 @@ impl ClientOpcodeMessage {
             Self::CMSG_PET_UNLEARN(c) => crate::Message::to_test_case_string(c),
             Self::CMSG_GUILD_INFO_TEXT(c) => crate::Message::to_test_case_string(c.as_ref()),
             Self::CMSG_ACTIVATETAXIEXPRESS(c) => crate::Message::to_test_case_string(c.as_ref()),
-            Self::CMSG_SET_FACTION_INACTIVE(c) => crate::Message::to_test_case_string(c),
-            Self::CMSG_SET_WATCHED_FACTION(c) => crate::Message::to_test_case_string(c),
             Self::CMSG_RESET_INSTANCES => crate::Message::to_test_case_string(&CMSG_RESET_INSTANCES{}),
             Self::MSG_RAID_TARGET_UPDATE(c) => crate::Message::to_test_case_string(c.as_ref()),
             Self::MSG_RAID_READY_CHECK(c) => crate::Message::to_test_case_string(c),

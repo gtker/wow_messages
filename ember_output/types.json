@@ -6632,6 +6632,15 @@
         }
       ]
     },
+    "PlayTimeWarningFlag": {
+      "kind": "flags",
+      "underlying": "uint32",
+      "values": {
+        "APPROACHING_NO_PLAY_TIME": 8192,
+        "APPROACHING_PARTIAL_PLAY_TIME": 4096,
+        "UNHEALTHY_TIME": 2147483648
+      }
+    },
     "PlayerChatTag": {
       "kind": "enum",
       "underlying": "uint8",

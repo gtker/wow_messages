@@ -1,0 +1,3 @@
+smsg SMSG_BATTLEFIELD_WIN = 0x023F {} {
+    versions = "1.12";
+}

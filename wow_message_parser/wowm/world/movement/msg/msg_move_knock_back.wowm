@@ -1,3 +1,19 @@
+/// Sent to observers of a knocked back player after [CMSG_MOVE_KNOCK_BACK_ACK].
+smsg MSG_MOVE_KNOCK_BACK_Server = 0x00F1 {
+    PackedGuid player;
+    MovementInfo info;
+    /// vmangos: x direction
+    f32 v_cos;
+    /// vmangos: y direction
+    f32 v_sin;
+    /// vmangos: horizontal speed
+    f32 horizontal_speed;
+    /// vmangos: vertical speed, negative is up
+    f32 vertical_speed;
+} {
+    versions = "1.12";
+}
+
 smsg MSG_MOVE_KNOCK_BACK_Server = 0x00F1 {
     PackedGuid player;
     MovementInfo info;

@@ -1,0 +1,19 @@
+{
+  "name": "MoveSetWalkSpeedServer",
+  "opcode": "msg_move_set_walk_speed_server",
+  "direction": "server",
+  "fields": [
+    {
+      "name": "player",
+      "type": "PackedGuid"
+    },
+    {
+      "name": "info",
+      "type": "MovementInfo"
+    },
+    {
+      "name": "new_speed",
+      "type": "float"
+    }
+  ]
+}

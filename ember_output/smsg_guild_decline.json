@@ -1,0 +1,11 @@
+{
+  "name": "GuildDecline",
+  "opcode": "smsg_guild_decline",
+  "direction": "server",
+  "fields": [
+    {
+      "name": "player_name",
+      "type": "CString"
+    }
+  ]
+}

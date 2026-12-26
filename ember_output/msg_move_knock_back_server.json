@@ -1,0 +1,31 @@
+{
+  "name": "MoveKnockBackServer",
+  "opcode": "msg_move_knock_back_server",
+  "direction": "server",
+  "fields": [
+    {
+      "name": "player",
+      "type": "PackedGuid"
+    },
+    {
+      "name": "info",
+      "type": "MovementInfo"
+    },
+    {
+      "name": "v_cos",
+      "type": "float"
+    },
+    {
+      "name": "v_sin",
+      "type": "float"
+    },
+    {
+      "name": "horizontal_speed",
+      "type": "float"
+    },
+    {
+      "name": "vertical_speed",
+      "type": "float"
+    }
+  ]
+}

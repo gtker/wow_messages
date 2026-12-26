@@ -2866,6 +2866,12 @@
                 NULL, HFILL
             }
         },
+        { &hf_woww_new_turn_rate,
+            { "New Turn Rate", "woww.new.turn.rate",
+                FT_FLOAT, BASE_NONE, NULL, 0,
+                NULL, HFILL
+            }
+        },
         { &hf_woww_next_page_id,
             { "Next Page Id", "woww.next.page.id",
                 FT_UINT32, BASE_HEX_DEC, NULL, 0,
@@ -3199,6 +3205,12 @@
         { &hf_woww_pitch,
             { "Pitch", "woww.pitch",
                 FT_FLOAT, BASE_NONE, NULL, 0,
+                NULL, HFILL
+            }
+        },
+        { &hf_woww_play_time_warning_flag,
+            { "Play Time Warning Flag", "woww.play.time.warning.flag",
+                FT_UINT32, BASE_HEX_DEC, NULL, 0,
                 NULL, HFILL
             }
         },
@@ -4360,6 +4372,12 @@
                 NULL, HFILL
             }
         },
+        { &hf_woww_time_left_in_seconds,
+            { "Time Left In Seconds", "woww.time.left.in.seconds",
+                FT_INT32, BASE_DEC, NULL, 0,
+                NULL, HFILL
+            }
+        },
         { &hf_woww_time_offline,
             { "Time Offline", "woww.time.offline",
                 FT_FLOAT, BASE_NONE, NULL, 0,
@@ -4573,6 +4591,12 @@
         { &hf_woww_type_flags,
             { "Type Flags", "woww.type.flags",
                 FT_UINT32, BASE_HEX_DEC, NULL, 0,
+                NULL, HFILL
+            }
+        },
+        { &hf_woww_unit,
+            { "Unit", "woww.unit",
+                FT_UINT64, BASE_HEX_DEC, NULL, 0,
                 NULL, HFILL
             }
         },

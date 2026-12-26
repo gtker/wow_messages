@@ -993,7 +993,7 @@ pub(crate) mod smsg_guild_bank_list;
 pub use smsg_guild_bank_list::*;
 pub(crate) mod smsg_guild_command_result;
 pub use smsg_guild_command_result::*;
-pub use crate::shared::smsg_guild_decline_tbc_wrath::*;
+pub use crate::shared::smsg_guild_decline_vanilla_tbc_wrath::*;
 pub use crate::shared::smsg_guild_event_tbc_wrath::*;
 pub use crate::shared::smsg_guild_info_vanilla_tbc::*;
 pub use crate::shared::smsg_guild_invite_vanilla_tbc_wrath::*;

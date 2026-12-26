@@ -1,0 +1,10 @@
+/// Sent to observers after the mover has acknowledged the change.
+/// There does not appear to be a CMSG version of this MSG.
+smsg MSG_MOVE_SET_SWIM_SPEED_Server = 0x00D3 {
+    PackedGuid player;
+    MovementInfo info;
+    /// In yards per second.
+    f32 new_speed;
+} {
+    versions = "1.12";
+}

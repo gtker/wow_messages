@@ -3,7 +3,7 @@ use std::io::{Read, Write};
 use wow_world_base::shared::vector4d_vanilla_tbc_wrath::Vector4d;
 
 /// There does not appear to be a CMSG version of this MSG.
-/// Auto generated from the original `wowm` in file [`wow_message_parser/wowm/world/movement/msg/msg_move_teleport_cheat.wowm:2`](https://github.com/gtker/wow_messages/tree/main/wow_message_parser/wowm/world/movement/msg/msg_move_teleport_cheat.wowm#L2):
+/// Auto generated from the original `wowm` in file [`wow_message_parser/wowm/world/movement/msg/msg_move_teleport_cheat.wowm:8`](https://github.com/gtker/wow_messages/tree/main/wow_message_parser/wowm/world/movement/msg/msg_move_teleport_cheat.wowm#L8):
 /// ```text
 /// smsg MSG_MOVE_TELEPORT_CHEAT_Server = 0x00C6 {
 ///     Vector4d position;

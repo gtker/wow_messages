@@ -4,3 +4,15 @@ cmsg CMSG_SET_FACTION_INACTIVE = 0x0317 {
 } {
     versions = "1.12 2 3";
 }
+
+test CMSG_SET_FACTION_INACTIVE {
+    reputation_id = 3;
+    inactive = TRUE;
+} [
+    0x00, 0x09, /* size */
+    0x17, 0x03, 0x00, 0x00, /* opcode */
+    0x03, 0x00, 0x00, 0x00, /* reputation_id */
+    0x01, /* inactive */
+] {
+    versions = "1.12";
+}

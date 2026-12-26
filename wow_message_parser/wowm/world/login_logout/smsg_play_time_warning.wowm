@@ -1,0 +1,15 @@
+flag PlayTimeWarningFlag : u32 {
+    APPROACHING_PARTIAL_PLAY_TIME = 0x1000;
+    APPROACHING_NO_PLAY_TIME      = 0x2000;
+    UNHEALTHY_TIME                = 0x80000000;
+} {
+    versions = "1.12";
+}
+
+/// vmangos: sent for the chinese play time limit.
+smsg SMSG_PLAY_TIME_WARNING = 0x02F5 {
+    PlayTimeWarningFlag flag;
+    i32 time_left_in_seconds;
+} {
+    versions = "1.12";
+}
