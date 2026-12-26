@@ -2,7 +2,6 @@ use std::io::{Read, Write};
 
 use crate::Guid;
 use crate::shared::pet_spell_cooldown_vanilla_tbc::PetSpellCooldown;
-use std::time::Duration;
 use wow_world_base::shared::pet_command_state_vanilla_tbc_wrath::PetCommandState;
 use wow_world_base::shared::pet_enabled_vanilla_tbc_wrath::PetEnabled;
 use wow_world_base::shared::pet_react_state_vanilla_tbc_wrath::PetReactState;
@@ -124,101 +123,6 @@ impl crate::Message for SMSG_PET_SPELLS {
         "SMSG_PET_SPELLS"
     }
 
-    #[cfg(feature = "print-testcase")]
-    fn to_test_case_string(&self) -> Option<String> {
-        use std::fmt::Write;
-        use crate::traits::Message;
-
-        let mut s = String::new();
-
-        writeln!(s, "test SMSG_PET_SPELLS {{").unwrap();
-        // Members
-        writeln!(s, "    pet = {};", self.pet.guid()).unwrap();
-        if let Some(action_bars) = &self.action_bars {
-            writeln!(s, "    duration = {};", action_bars.duration).unwrap();
-            writeln!(s, "    react = {};", action_bars.react.as_test_case_value()).unwrap();
-            writeln!(s, "    command = {};", action_bars.command.as_test_case_value()).unwrap();
-            writeln!(s, "    unknown = {};", action_bars.unknown).unwrap();
-            writeln!(s, "    pet_enabled = {};", action_bars.pet_enabled.as_test_case_value()).unwrap();
-            writeln!(s, "    action_bars = [").unwrap();
-            for v in action_bars.action_bars.as_slice() {
-                write!(s, "{v:#04X}, ").unwrap();
-            }
-            writeln!(s, "    ];").unwrap();
-            writeln!(s, "    amount_of_spells = {};", action_bars.spells.len()).unwrap();
-            writeln!(s, "    spells = [").unwrap();
-            for v in action_bars.spells.as_slice() {
-                write!(s, "{v:#04X}, ").unwrap();
-            }
-            writeln!(s, "    ];").unwrap();
-            writeln!(s, "    amount_of_cooldowns = {};", action_bars.cooldowns.len()).unwrap();
-            writeln!(s, "    cooldowns = [").unwrap();
-            for v in action_bars.cooldowns.as_slice() {
-                writeln!(s, "        {{").unwrap();
-                // Members
-                writeln!(s, "            spell = {};", v.spell).unwrap();
-                writeln!(s, "            spell_category = {};", v.spell_category).unwrap();
-                writeln!(s, "            cooldown = {};", v.cooldown.as_millis()).unwrap();
-                writeln!(s, "            category_cooldown = {};", v.category_cooldown.as_millis()).unwrap();
-
-                writeln!(s, "        }},").unwrap();
-            }
-            writeln!(s, "    ];").unwrap();
-        }
-
-        writeln!(s, "}} [").unwrap();
-
-        let [a, b] = (u16::try_from(self.size() + 2).unwrap()).to_be_bytes();
-        writeln!(s, "    {a:#04X}, {b:#04X}, /* size */").unwrap();
-        let [a, b] = 377_u16.to_le_bytes();
-        writeln!(s, "    {a:#04X}, {b:#04X}, /* opcode */").unwrap();
-        let mut bytes: Vec<u8> = Vec::new();
-        self.write_into_vec(&mut bytes).unwrap();
-        let mut bytes = bytes.into_iter();
-
-        crate::util::write_bytes(&mut s, &mut bytes, 8, "pet", "    ");
-        if let Some(action_bars) = &self.action_bars {
-            crate::util::write_bytes(&mut s, &mut bytes, 4, "duration", "    ");
-            crate::util::write_bytes(&mut s, &mut bytes, 1, "react", "    ");
-            crate::util::write_bytes(&mut s, &mut bytes, 1, "command", "    ");
-            crate::util::write_bytes(&mut s, &mut bytes, 1, "unknown", "    ");
-            crate::util::write_bytes(&mut s, &mut bytes, 1, "pet_enabled", "    ");
-            writeln!(s, "    /* action_bars: u32[10] start */").unwrap();
-            for (i, v) in action_bars.action_bars.iter().enumerate() {
-                crate::util::write_bytes(&mut s, &mut bytes, 4, &format!("action_bars {i}"), "    ");
-            }
-            writeln!(s, "    /* action_bars: u32[10] end */").unwrap();
-            crate::util::write_bytes(&mut s, &mut bytes, 1, "amount_of_spells", "    ");
-            if !action_bars.spells.is_empty() {
-                writeln!(s, "    /* spells: u32[amount_of_spells] start */").unwrap();
-                for (i, v) in action_bars.spells.iter().enumerate() {
-                    crate::util::write_bytes(&mut s, &mut bytes, 4, &format!("spells {i}"), "    ");
-                }
-                writeln!(s, "    /* spells: u32[amount_of_spells] end */").unwrap();
-            }
-            crate::util::write_bytes(&mut s, &mut bytes, 1, "amount_of_cooldowns", "    ");
-            if !action_bars.cooldowns.is_empty() {
-                writeln!(s, "    /* cooldowns: PetSpellCooldown[amount_of_cooldowns] start */").unwrap();
-                for (i, v) in action_bars.cooldowns.iter().enumerate() {
-                    writeln!(s, "    /* cooldowns: PetSpellCooldown[amount_of_cooldowns] {i} start */").unwrap();
-                    crate::util::write_bytes(&mut s, &mut bytes, 2, "spell", "        ");
-                    crate::util::write_bytes(&mut s, &mut bytes, 2, "spell_category", "        ");
-                    crate::util::write_bytes(&mut s, &mut bytes, 4, "cooldown", "        ");
-                    crate::util::write_bytes(&mut s, &mut bytes, 4, "category_cooldown", "        ");
-                    writeln!(s, "    /* cooldowns: PetSpellCooldown[amount_of_cooldowns] {i} end */").unwrap();
-                }
-                writeln!(s, "    /* cooldowns: PetSpellCooldown[amount_of_cooldowns] end */").unwrap();
-            }
-        }
-
-
-        writeln!(s, "] {{").unwrap();
-        writeln!(s, "    versions = \"{}\";", std::env::var("WOWM_TEST_CASE_WORLD_VERSION").unwrap_or("1 2".to_string())).unwrap();
-        writeln!(s, "}}\n").unwrap();
-
-        Some(s)
-    }
-
     fn size_without_header(&self) -> u32 {
         self.size() as u32
     }
@@ -300,6 +204,204 @@ impl SMSG_PET_SPELLS {
             0
         }
     }
+}
+
+#[cfg(all(feature = "vanilla", test))]
+mod test_vanilla {
+    #![allow(clippy::missing_const_for_fn)]
+    use super::*;
+    use super::super::*;
+    use crate::vanilla::opcodes::ServerOpcodeMessage;
+    use crate::Guid;
+    use core::time::Duration;
+    use crate::vanilla::*;
+
+    const HEADER_SIZE: usize = 2 + 2;
+    const RAW0: [u8; 78] = [ 0x00, 0x4C, 0x79, 0x01, 0x19, 0x00, 0x00, 0x2A, 0x00,
+         0x00, 0x40, 0xF1, 0x00, 0x00, 0x00, 0x00, 0x01, 0x01, 0x00, 0x00, 0x02,
+         0x00, 0x00, 0x07, 0x01, 0x00, 0x00, 0x07, 0x00, 0x00, 0x00, 0x07, 0x26,
+         0x0C, 0x00, 0x81, 0x00, 0x00, 0x00, 0x81, 0x00, 0x00, 0x00, 0x81, 0x00,
+         0x00, 0x00, 0x81, 0x02, 0x00, 0x00, 0x06, 0x01, 0x00, 0x00, 0x06, 0x00,
+         0x00, 0x00, 0x06, 0x04, 0x28, 0x49, 0x00, 0x01, 0x31, 0x49, 0x00, 0x01,
+         0x34, 0x49, 0x00, 0x01, 0x26, 0x0C, 0x00, 0x81, 0x00, ];
+
+    pub(crate) fn expected0() -> SMSG_PET_SPELLS {
+        SMSG_PET_SPELLS {
+            pet: Guid::new(0xF14000002A000019),
+            action_bars: Some(SMSG_PET_SPELLS_action_bars {
+                duration: 0x0,
+                react: PetReactState::Defensive,
+                command: PetCommandState::Follow,
+                unknown: 0x0,
+                pet_enabled: PetEnabled::Disabled,
+                action_bars: [ 0x7000002, 0x7000001, 0x7000000, 0x81000C26, 0x81000000,
+                     0x81000000, 0x81000000, 0x6000002, 0x6000001, 0x6000000, ],
+                spells: vec![ 0x1004928, 0x1004931, 0x1004934, 0x81000C26, ],
+                cooldowns: vec![ ],
+            })
+        }
+
+    }
+
+    // Generated from `wow_message_parser/wowm/world/pet/smsg_pet_spells.wowm` line 60.
+    #[cfg(feature = "sync")]
+    #[cfg_attr(feature = "sync", test)]
+    fn smsg_pet_spells0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::read_unencrypted(&mut std::io::Cursor::new(&RAW0)).unwrap();
+        let t = match t {
+            ServerOpcodeMessage::SMSG_PET_SPELLS(t) => t,
+            opcode => panic!("incorrect opcode. Expected SMSG_PET_SPELLS, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(t.size() + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.write_unencrypted_server(&mut std::io::Cursor::new(&mut dest)).unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+    // Generated from `wow_message_parser/wowm/world/pet/smsg_pet_spells.wowm` line 60.
+    #[cfg(feature = "tokio")]
+    #[cfg_attr(feature = "tokio", tokio::test)]
+    async fn tokio_smsg_pet_spells0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::tokio_read_unencrypted(&mut std::io::Cursor::new(&RAW0)).await.unwrap();
+        let t = match t {
+            ServerOpcodeMessage::SMSG_PET_SPELLS(t) => t,
+            opcode => panic!("incorrect opcode. Expected SMSG_PET_SPELLS, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(t.size() + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.tokio_write_unencrypted_server(&mut std::io::Cursor::new(&mut dest)).await.unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+    // Generated from `wow_message_parser/wowm/world/pet/smsg_pet_spells.wowm` line 60.
+    #[cfg(feature = "async-std")]
+    #[cfg_attr(feature = "async-std", async_std::test)]
+    async fn astd_smsg_pet_spells0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::astd_read_unencrypted(&mut async_std::io::Cursor::new(&RAW0)).await.unwrap();
+        let t = match t {
+            ServerOpcodeMessage::SMSG_PET_SPELLS(t) => t,
+            opcode => panic!("incorrect opcode. Expected SMSG_PET_SPELLS, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(t.size() + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.astd_write_unencrypted_server(&mut async_std::io::Cursor::new(&mut dest)).await.unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+}
+
+#[cfg(all(feature = "tbc", test))]
+mod test_tbc {
+    #![allow(clippy::missing_const_for_fn)]
+    use super::*;
+    use super::super::*;
+    use crate::tbc::opcodes::ServerOpcodeMessage;
+    use crate::Guid;
+    use core::time::Duration;
+    use crate::tbc::*;
+
+    const HEADER_SIZE: usize = 2 + 2;
+    const RAW0: [u8; 78] = [ 0x00, 0x4C, 0x79, 0x01, 0x19, 0x00, 0x00, 0x2A, 0x00,
+         0x00, 0x40, 0xF1, 0x00, 0x00, 0x00, 0x00, 0x01, 0x01, 0x00, 0x00, 0x02,
+         0x00, 0x00, 0x07, 0x01, 0x00, 0x00, 0x07, 0x00, 0x00, 0x00, 0x07, 0x26,
+         0x0C, 0x00, 0x81, 0x00, 0x00, 0x00, 0x81, 0x00, 0x00, 0x00, 0x81, 0x00,
+         0x00, 0x00, 0x81, 0x02, 0x00, 0x00, 0x06, 0x01, 0x00, 0x00, 0x06, 0x00,
+         0x00, 0x00, 0x06, 0x04, 0x28, 0x49, 0x00, 0x01, 0x31, 0x49, 0x00, 0x01,
+         0x34, 0x49, 0x00, 0x01, 0x26, 0x0C, 0x00, 0x81, 0x00, ];
+
+    pub(crate) fn expected0() -> SMSG_PET_SPELLS {
+        SMSG_PET_SPELLS {
+            pet: Guid::new(0xF14000002A000019),
+            action_bars: Some(SMSG_PET_SPELLS_action_bars {
+                duration: 0x0,
+                react: PetReactState::Defensive,
+                command: PetCommandState::Follow,
+                unknown: 0x0,
+                pet_enabled: PetEnabled::Disabled,
+                action_bars: [ 0x7000002, 0x7000001, 0x7000000, 0x81000C26, 0x81000000,
+                     0x81000000, 0x81000000, 0x6000002, 0x6000001, 0x6000000, ],
+                spells: vec![ 0x1004928, 0x1004931, 0x1004934, 0x81000C26, ],
+                cooldowns: vec![ ],
+            })
+        }
+
+    }
+
+    // Generated from `wow_message_parser/wowm/world/pet/smsg_pet_spells.wowm` line 60.
+    #[cfg(feature = "sync")]
+    #[cfg_attr(feature = "sync", test)]
+    fn smsg_pet_spells0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::read_unencrypted(&mut std::io::Cursor::new(&RAW0)).unwrap();
+        let t = match t {
+            ServerOpcodeMessage::SMSG_PET_SPELLS(t) => t,
+            opcode => panic!("incorrect opcode. Expected SMSG_PET_SPELLS, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(t.size() + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.write_unencrypted_server(&mut std::io::Cursor::new(&mut dest)).unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+    // Generated from `wow_message_parser/wowm/world/pet/smsg_pet_spells.wowm` line 60.
+    #[cfg(feature = "tokio")]
+    #[cfg_attr(feature = "tokio", tokio::test)]
+    async fn tokio_smsg_pet_spells0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::tokio_read_unencrypted(&mut std::io::Cursor::new(&RAW0)).await.unwrap();
+        let t = match t {
+            ServerOpcodeMessage::SMSG_PET_SPELLS(t) => t,
+            opcode => panic!("incorrect opcode. Expected SMSG_PET_SPELLS, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(t.size() + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.tokio_write_unencrypted_server(&mut std::io::Cursor::new(&mut dest)).await.unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+    // Generated from `wow_message_parser/wowm/world/pet/smsg_pet_spells.wowm` line 60.
+    #[cfg(feature = "async-std")]
+    #[cfg_attr(feature = "async-std", async_std::test)]
+    async fn astd_smsg_pet_spells0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::astd_read_unencrypted(&mut async_std::io::Cursor::new(&RAW0)).await.unwrap();
+        let t = match t {
+            ServerOpcodeMessage::SMSG_PET_SPELLS(t) => t,
+            opcode => panic!("incorrect opcode. Expected SMSG_PET_SPELLS, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(t.size() + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.astd_write_unencrypted_server(&mut async_std::io::Cursor::new(&mut dest)).await.unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Hash, PartialOrd, Ord, Default)]

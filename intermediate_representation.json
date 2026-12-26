@@ -162205,8 +162205,8 @@
         ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/pet/smsg_pet_action_feedback.wowm",
-          "start_position": 3,
-          "end_position": 10
+          "start_position": 1,
+          "end_position": 8
         }
       },
       {
@@ -503030,7 +503030,55 @@
             }
           }
         },
-        "tests": [],
+        "tests": [
+          {
+            "subject": "SMSG_TRIGGER_CINEMATIC",
+            "members": [
+              {
+                "variable_name": "cinematic_sequence_id",
+                "value": {
+                  "test_value_tag": "Enum",
+                  "content": {
+                    "value": "81",
+                    "original_string": "HUMAN"
+                  }
+                },
+                "tags": {}
+              }
+            ],
+            "raw_bytes": [
+              0,
+              6,
+              250,
+              0,
+              81,
+              0,
+              0,
+              0
+            ],
+            "tags": {
+              "version": {
+                "version_type_tag": "world",
+                "version_type": {
+                  "world_version_tag": "specific",
+                  "versions": [
+                    {
+                      "major": 1,
+                      "minor": 12,
+                      "patch": null,
+                      "build": null
+                    }
+                  ]
+                }
+              }
+            },
+            "file_info": {
+              "file_name": "wow_message_parser/wowm/world/cinematic/smsg_trigger_cinematic.wowm",
+              "start_position": 72,
+              "end_position": 80
+            }
+          }
+        ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/cinematic/smsg_trigger_cinematic.wowm",
           "start_position": 15,
@@ -503224,7 +503272,7 @@
         },
         "members": [],
         "tags": {
-          "comment": "Sent by client when cinematic beings.",
+          "comment": "Sent by client when cinematic begins.",
           "version": {
             "version_type_tag": "world",
             "version_type": {
@@ -503252,11 +503300,45 @@
             }
           }
         },
-        "tests": [],
+        "tests": [
+          {
+            "subject": "CMSG_NEXT_CINEMATIC_CAMERA",
+            "members": [],
+            "raw_bytes": [
+              0,
+              4,
+              251,
+              0,
+              0,
+              0
+            ],
+            "tags": {
+              "version": {
+                "version_type_tag": "world",
+                "version_type": {
+                  "world_version_tag": "specific",
+                  "versions": [
+                    {
+                      "major": 1,
+                      "minor": 12,
+                      "patch": null,
+                      "build": null
+                    }
+                  ]
+                }
+              }
+            },
+            "file_info": {
+              "file_name": "wow_message_parser/wowm/world/cinematic/cmsg_next_cinematic_camera.wowm",
+              "start_position": 6,
+              "end_position": 11
+            }
+          }
+        ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/cinematic/cmsg_next_cinematic_camera.wowm",
-          "start_position": 4,
-          "end_position": 5
+          "start_position": 2,
+          "end_position": 4
         },
         "only_has_io_error": true,
         "has_manual_size_field": false,
@@ -503304,11 +503386,45 @@
             }
           }
         },
-        "tests": [],
+        "tests": [
+          {
+            "subject": "CMSG_COMPLETE_CINEMATIC",
+            "members": [],
+            "raw_bytes": [
+              0,
+              4,
+              252,
+              0,
+              0,
+              0
+            ],
+            "tags": {
+              "version": {
+                "version_type_tag": "world",
+                "version_type": {
+                  "world_version_tag": "specific",
+                  "versions": [
+                    {
+                      "major": 1,
+                      "minor": 12,
+                      "patch": null,
+                      "build": null
+                    }
+                  ]
+                }
+              }
+            },
+            "file_info": {
+              "file_name": "wow_message_parser/wowm/world/cinematic/cmsg_complete_cinematic.wowm",
+              "start_position": 5,
+              "end_position": 10
+            }
+          }
+        ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/cinematic/cmsg_complete_cinematic.wowm",
-          "start_position": 3,
-          "end_position": 4
+          "start_position": 1,
+          "end_position": 3
         },
         "only_has_io_error": true,
         "has_manual_size_field": false,
@@ -538725,11 +538841,78 @@
             }
           }
         },
-        "tests": [],
+        "tests": [
+          {
+            "subject": "SMSG_COOLDOWN_EVENT",
+            "members": [
+              {
+                "variable_name": "id",
+                "value": {
+                  "test_value_tag": "Integer",
+                  "content": {
+                    "value": "18288",
+                    "original_string": "18288"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "guid",
+                "value": {
+                  "test_value_tag": "Guid",
+                  "content": {
+                    "value": "3",
+                    "original_string": "3"
+                  }
+                },
+                "tags": {}
+              }
+            ],
+            "raw_bytes": [
+              0,
+              14,
+              53,
+              1,
+              112,
+              71,
+              0,
+              0,
+              3,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "tags": {
+              "version": {
+                "version_type_tag": "world",
+                "version_type": {
+                  "world_version_tag": "specific",
+                  "versions": [
+                    {
+                      "major": 1,
+                      "minor": 12,
+                      "patch": null,
+                      "build": null
+                    }
+                  ]
+                }
+              }
+            },
+            "file_info": {
+              "file_name": "wow_message_parser/wowm/world/spell/smsg_cooldown_event.wowm",
+              "start_position": 8,
+              "end_position": 18
+            }
+          }
+        ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/spell/smsg_cooldown_event.wowm",
-          "start_position": 3,
-          "end_position": 7
+          "start_position": 1,
+          "end_position": 6
         },
         "only_has_io_error": true,
         "has_manual_size_field": false,
@@ -540643,7 +540826,70 @@
             }
           }
         },
-        "tests": [],
+        "tests": [
+          {
+            "subject": "MSG_CHANNEL_START_Server",
+            "members": [
+              {
+                "variable_name": "spell",
+                "value": {
+                  "test_value_tag": "Integer",
+                  "content": {
+                    "value": "11684",
+                    "original_string": "11684"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "duration",
+                "value": {
+                  "test_value_tag": "Integer",
+                  "content": {
+                    "value": "15000",
+                    "original_string": "15000"
+                  }
+                },
+                "tags": {}
+              }
+            ],
+            "raw_bytes": [
+              0,
+              10,
+              57,
+              1,
+              164,
+              45,
+              0,
+              0,
+              152,
+              58,
+              0,
+              0
+            ],
+            "tags": {
+              "version": {
+                "version_type_tag": "world",
+                "version_type": {
+                  "world_version_tag": "specific",
+                  "versions": [
+                    {
+                      "major": 1,
+                      "minor": 12,
+                      "patch": null,
+                      "build": null
+                    }
+                  ]
+                }
+              }
+            },
+            "file_info": {
+              "file_name": "wow_message_parser/wowm/world/spell/msg_channel_start.wowm",
+              "start_position": 16,
+              "end_position": 26
+            }
+          }
+        ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/spell/msg_channel_start.wowm",
           "start_position": 1,
@@ -540816,7 +541062,55 @@
             }
           }
         },
-        "tests": [],
+        "tests": [
+          {
+            "subject": "MSG_CHANNEL_UPDATE_Server",
+            "members": [
+              {
+                "variable_name": "time",
+                "value": {
+                  "test_value_tag": "Integer",
+                  "content": {
+                    "value": "0",
+                    "original_string": "0"
+                  }
+                },
+                "tags": {}
+              }
+            ],
+            "raw_bytes": [
+              0,
+              6,
+              58,
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "tags": {
+              "version": {
+                "version_type_tag": "world",
+                "version_type": {
+                  "world_version_tag": "specific",
+                  "versions": [
+                    {
+                      "major": 1,
+                      "minor": 12,
+                      "patch": null,
+                      "build": null
+                    }
+                  ]
+                }
+              }
+            },
+            "file_info": {
+              "file_name": "wow_message_parser/wowm/world/spell/msg_channel_update.wowm",
+              "start_position": 14,
+              "end_position": 22
+            }
+          }
+        ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/spell/msg_channel_update.wowm",
           "start_position": 1,
@@ -540976,11 +541270,61 @@
             }
           }
         },
-        "tests": [],
+        "tests": [
+          {
+            "subject": "CMSG_CANCEL_CHANNELLING",
+            "members": [
+              {
+                "variable_name": "id",
+                "value": {
+                  "test_value_tag": "Integer",
+                  "content": {
+                    "value": "11684",
+                    "original_string": "11684"
+                  }
+                },
+                "tags": {}
+              }
+            ],
+            "raw_bytes": [
+              0,
+              8,
+              59,
+              1,
+              0,
+              0,
+              164,
+              45,
+              0,
+              0
+            ],
+            "tags": {
+              "version": {
+                "version_type_tag": "world",
+                "version_type": {
+                  "world_version_tag": "specific",
+                  "versions": [
+                    {
+                      "major": 1,
+                      "minor": 12,
+                      "patch": null,
+                      "build": null
+                    }
+                  ]
+                }
+              }
+            },
+            "file_info": {
+              "file_name": "wow_message_parser/wowm/world/chat/cmsg_cancel_channelling.wowm",
+              "start_position": 7,
+              "end_position": 15
+            }
+          }
+        ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/chat/cmsg_cancel_channelling.wowm",
-          "start_position": 3,
-          "end_position": 6
+          "start_position": 1,
+          "end_position": 5
         },
         "only_has_io_error": true,
         "has_manual_size_field": false,
@@ -551568,11 +551912,99 @@
             }
           }
         },
-        "tests": [],
+        "tests": [
+          {
+            "subject": "CMSG_PET_ACTION",
+            "members": [
+              {
+                "variable_name": "pet",
+                "value": {
+                  "test_value_tag": "Guid",
+                  "content": {
+                    "value": "17383894562354757657",
+                    "original_string": "17383894562354757657"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "data",
+                "value": {
+                  "test_value_tag": "Integer",
+                  "content": {
+                    "value": "16780326",
+                    "original_string": "16780326"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "target",
+                "value": {
+                  "test_value_tag": "Guid",
+                  "content": {
+                    "value": "0",
+                    "original_string": "0"
+                  }
+                },
+                "tags": {}
+              }
+            ],
+            "raw_bytes": [
+              0,
+              24,
+              117,
+              1,
+              0,
+              0,
+              25,
+              0,
+              0,
+              42,
+              0,
+              0,
+              64,
+              241,
+              38,
+              12,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "tags": {
+              "version": {
+                "version_type_tag": "world",
+                "version_type": {
+                  "world_version_tag": "specific",
+                  "versions": [
+                    {
+                      "major": 1,
+                      "minor": 12,
+                      "patch": null,
+                      "build": null
+                    }
+                  ]
+                }
+              }
+            },
+            "file_info": {
+              "file_name": "wow_message_parser/wowm/world/pet/cmsg_pet_action.wowm",
+              "start_position": 10,
+              "end_position": 22
+            }
+          }
+        ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/pet/cmsg_pet_action.wowm",
-          "start_position": 3,
-          "end_position": 9
+          "start_position": 1,
+          "end_position": 8
         },
         "only_has_io_error": true,
         "has_manual_size_field": false,
@@ -552177,7 +552609,260 @@
             }
           }
         },
-        "tests": [],
+        "tests": [
+          {
+            "subject": "SMSG_PET_SPELLS",
+            "members": [
+              {
+                "variable_name": "pet",
+                "value": {
+                  "test_value_tag": "Guid",
+                  "content": {
+                    "value": "17383894562354757657",
+                    "original_string": "17383894562354757657"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "duration",
+                "value": {
+                  "test_value_tag": "Integer",
+                  "content": {
+                    "value": "0",
+                    "original_string": "0"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "react",
+                "value": {
+                  "test_value_tag": "Enum",
+                  "content": {
+                    "value": "1",
+                    "original_string": "DEFENSIVE"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "command",
+                "value": {
+                  "test_value_tag": "Enum",
+                  "content": {
+                    "value": "1",
+                    "original_string": "FOLLOW"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "unknown",
+                "value": {
+                  "test_value_tag": "Integer",
+                  "content": {
+                    "value": "0",
+                    "original_string": "0"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "pet_enabled",
+                "value": {
+                  "test_value_tag": "Enum",
+                  "content": {
+                    "value": "0",
+                    "original_string": "DISABLED"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "action_bars",
+                "value": {
+                  "test_value_tag": "Array",
+                  "content": {
+                    "values": [
+                      "117440514",
+                      "117440513",
+                      "117440512",
+                      "2164263974",
+                      "2164260864",
+                      "2164260864",
+                      "2164260864",
+                      "100663298",
+                      "100663297",
+                      "100663296"
+                    ],
+                    "size": {
+                      "array_size_tag": "Fixed",
+                      "size": "10"
+                    }
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "amount_of_spells",
+                "value": {
+                  "test_value_tag": "Integer",
+                  "content": {
+                    "value": "4",
+                    "original_string": "4"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "spells",
+                "value": {
+                  "test_value_tag": "Array",
+                  "content": {
+                    "values": [
+                      "16795944",
+                      "16795953",
+                      "16795956",
+                      "2164263974"
+                    ],
+                    "size": {
+                      "array_size_tag": "Variable",
+                      "size": "amount_of_spells"
+                    }
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "amount_of_cooldowns",
+                "value": {
+                  "test_value_tag": "Integer",
+                  "content": {
+                    "value": "0",
+                    "original_string": "0"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "cooldowns",
+                "value": {
+                  "test_value_tag": "Array",
+                  "content": {
+                    "values": [],
+                    "size": {
+                      "array_size_tag": "Variable",
+                      "size": "amount_of_cooldowns"
+                    }
+                  }
+                },
+                "tags": {}
+              }
+            ],
+            "raw_bytes": [
+              0,
+              76,
+              121,
+              1,
+              25,
+              0,
+              0,
+              42,
+              0,
+              0,
+              64,
+              241,
+              0,
+              0,
+              0,
+              0,
+              1,
+              1,
+              0,
+              0,
+              2,
+              0,
+              0,
+              7,
+              1,
+              0,
+              0,
+              7,
+              0,
+              0,
+              0,
+              7,
+              38,
+              12,
+              0,
+              129,
+              0,
+              0,
+              0,
+              129,
+              0,
+              0,
+              0,
+              129,
+              0,
+              0,
+              0,
+              129,
+              2,
+              0,
+              0,
+              6,
+              1,
+              0,
+              0,
+              6,
+              0,
+              0,
+              0,
+              6,
+              4,
+              40,
+              73,
+              0,
+              1,
+              49,
+              73,
+              0,
+              1,
+              52,
+              73,
+              0,
+              1,
+              38,
+              12,
+              0,
+              129,
+              0
+            ],
+            "tags": {
+              "version": {
+                "version_type_tag": "world",
+                "version_type": {
+                  "world_version_tag": "specific",
+                  "versions": [
+                    {
+                      "major": 1,
+                      "minor": 12,
+                      "patch": null,
+                      "build": null
+                    }
+                  ]
+                }
+              }
+            },
+            "file_info": {
+              "file_name": "wow_message_parser/wowm/world/pet/smsg_pet_spells.wowm",
+              "start_position": 60,
+              "end_position": 108
+            }
+          }
+        ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/pet/smsg_pet_spells.wowm",
           "start_position": 11,
@@ -683756,11 +684441,56 @@
             }
           }
         },
-        "tests": [],
+        "tests": [
+          {
+            "subject": "SMSG_PET_ACTION_FEEDBACK",
+            "members": [
+              {
+                "variable_name": "feedback",
+                "value": {
+                  "test_value_tag": "Enum",
+                  "content": {
+                    "value": "2",
+                    "original_string": "NOTHING_TO_ATTACK"
+                  }
+                },
+                "tags": {}
+              }
+            ],
+            "raw_bytes": [
+              0,
+              3,
+              198,
+              2,
+              2
+            ],
+            "tags": {
+              "version": {
+                "version_type_tag": "world",
+                "version_type": {
+                  "world_version_tag": "specific",
+                  "versions": [
+                    {
+                      "major": 1,
+                      "minor": 12,
+                      "patch": null,
+                      "build": null
+                    }
+                  ]
+                }
+              }
+            },
+            "file_info": {
+              "file_name": "wow_message_parser/wowm/world/pet/smsg_pet_action_feedback.wowm",
+              "start_position": 16,
+              "end_position": 24
+            }
+          }
+        ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/pet/smsg_pet_action_feedback.wowm",
           "start_position": 10,
-          "end_position": 13
+          "end_position": 14
         },
         "only_has_io_error": false,
         "has_manual_size_field": false,
@@ -724819,11 +725549,89 @@
             }
           }
         },
-        "tests": [],
+        "tests": [
+          {
+            "subject": "CMSG_PET_SPELL_AUTOCAST",
+            "members": [
+              {
+                "variable_name": "guid",
+                "value": {
+                  "test_value_tag": "Guid",
+                  "content": {
+                    "value": "17383894562354757657",
+                    "original_string": "17383894562354757657"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "id",
+                "value": {
+                  "test_value_tag": "Integer",
+                  "content": {
+                    "value": "3110",
+                    "original_string": "3110"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "autocast_enabled",
+                "value": {
+                  "test_value_tag": "Bool",
+                  "content": true
+                },
+                "tags": {}
+              }
+            ],
+            "raw_bytes": [
+              0,
+              17,
+              243,
+              2,
+              0,
+              0,
+              25,
+              0,
+              0,
+              42,
+              0,
+              0,
+              64,
+              241,
+              38,
+              12,
+              0,
+              0,
+              1
+            ],
+            "tags": {
+              "version": {
+                "version_type_tag": "world",
+                "version_type": {
+                  "world_version_tag": "specific",
+                  "versions": [
+                    {
+                      "major": 1,
+                      "minor": 12,
+                      "patch": null,
+                      "build": null
+                    }
+                  ]
+                }
+              }
+            },
+            "file_info": {
+              "file_name": "wow_message_parser/wowm/world/pet/cmsg_pet_spell_autocast.wowm",
+              "start_position": 9,
+              "end_position": 21
+            }
+          }
+        ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/pet/cmsg_pet_spell_autocast.wowm",
-          "start_position": 3,
-          "end_position": 8
+          "start_position": 1,
+          "end_position": 7
         },
         "only_has_io_error": true,
         "has_manual_size_field": false,

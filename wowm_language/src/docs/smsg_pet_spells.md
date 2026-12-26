@@ -54,6 +54,27 @@ Optionally the following fields can be present. This can only be detected by loo
 | - | 1 / - | u8 | amount_of_cooldowns |  |
 | - | ? / - | [PetSpellCooldown](petspellcooldown.md)[amount_of_cooldowns] | cooldowns |  |
 
+### Examples
+
+#### Example 1
+
+```c
+0, 76, // size
+121, 1, // opcode (377)
+25, 0, 0, 42, 0, 0, 64, 241, // pet: Guid
+// Optional action_bars
+0, 0, 0, 0, // duration: u32
+1, // react: PetReactState DEFENSIVE (1)
+1, // command: PetCommandState FOLLOW (1)
+0, // unknown: u8
+0, // pet_enabled: PetEnabled DISABLED (0x0)
+2, 0, 0, 7, 1, 0, 0, 7, 0, 0, 0, 7, 38, 12, 0, 129, 0, 0, 0, 129, 0, 0, 0, 129, 
+0, 0, 0, 129, 2, 0, 0, 6, 1, 0, 0, 6, 0, 0, 0, 6, // action_bars: u32[10]
+4, // amount_of_spells: u8
+40, 73, 0, 1, 49, 73, 0, 1, 52, 73, 0, 1, 38, 12, 0, 129, // spells: u32[amount_of_spells]
+0, // amount_of_cooldowns: u8
+// cooldowns: PetSpellCooldown[amount_of_cooldowns]
+```
 ## Client Version 3.3.5
 
 ### Wowm Representation

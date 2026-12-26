@@ -12,3 +12,15 @@ smsg MSG_CHANNEL_START_Server = 0x0139 {
 } {
     versions = "2.4.3 3";
 }
+
+test MSG_CHANNEL_START_Server {
+    spell = 11684;
+    duration = 15000;
+} [
+    0x00, 0x0A, /* size */
+    0x39, 0x01, /* opcode */
+    0xA4, 0x2D, 0x00, 0x00, /* spell */
+    0x98, 0x3A, 0x00, 0x00, /* duration */
+] {
+    versions = "1.12";
+}

@@ -68,3 +68,13 @@ smsg SMSG_TRIGGER_CINEMATIC = 0x00FA {
 } {
     versions = "3.3.5";
 }
+
+test SMSG_TRIGGER_CINEMATIC {
+    cinematic_sequence_id = HUMAN;
+} [
+    0x00, 0x06, /* size */
+    0xFA, 0x00, /* opcode */
+    0x51, 0x00, 0x00, 0x00, /* cinematic_sequence_id */
+] {
+    versions = "1.12";
+}

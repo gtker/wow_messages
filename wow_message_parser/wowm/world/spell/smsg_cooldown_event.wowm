@@ -1,6 +1,18 @@
-#tag_all versions "1 2 3";
-
 smsg SMSG_COOLDOWN_EVENT = 0x0135 {
     Spell id;
     Guid guid;
+} {
+    versions = "1 2 3";
+}
+
+test SMSG_COOLDOWN_EVENT {
+    id = 18288;
+    guid = 3;
+} [
+    0x00, 0x0E, /* size */
+    0x35, 0x01, /* opcode */
+    0x70, 0x47, 0x00, 0x00, /* id */
+    0x03, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, /* guid */
+] {
+    versions = "1.12";
 }

@@ -1,3 +1,10 @@
-#tag_all versions "1 2 3";
+cmsg CMSG_COMPLETE_CINEMATIC = 0x00FC {} {
+    versions = "1 2 3";
+}
 
-cmsg CMSG_COMPLETE_CINEMATIC = 0x00FC {}
+test CMSG_COMPLETE_CINEMATIC {} [
+    0x00, 0x04, /* size */
+    0xFC, 0x00, 0x00, 0x00, /* opcode */
+] {
+    versions = "1.12";
+}

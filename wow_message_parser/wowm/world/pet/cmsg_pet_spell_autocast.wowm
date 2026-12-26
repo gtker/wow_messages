@@ -1,7 +1,21 @@
-#tag_all versions "1 2 3";
-
 cmsg CMSG_PET_SPELL_AUTOCAST = 0x02F3 {
     Guid guid;
     Spell id;
     Bool autocast_enabled;
+} {
+    versions = "1 2 3";
+}
+
+test CMSG_PET_SPELL_AUTOCAST {
+    guid = 17383894562354757657;
+    id = 3110;
+    autocast_enabled = TRUE;
+} [
+    0x00, 0x11, /* size */
+    0xF3, 0x02, 0x00, 0x00, /* opcode */
+    0x19, 0x00, 0x00, 0x2A, 0x00, 0x00, 0x40, 0xF1, /* guid */
+    0x26, 0x0C, 0x00, 0x00, /* id */
+    0x01, /* autocast_enabled */
+] {
+    versions = "1.12";
 }

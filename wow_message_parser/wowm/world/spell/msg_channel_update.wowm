@@ -10,3 +10,13 @@ smsg MSG_CHANNEL_UPDATE_Server = 0x013A {
 } {
     versions = "2.4.3 3";
 }
+
+test MSG_CHANNEL_UPDATE_Server {
+    time = 0;
+} [
+    0x00, 0x06, /* size */
+    0x3A, 0x01, /* opcode */
+    0x00, 0x00, 0x00, 0x00, /* time */
+] {
+    versions = "1.12";
+}

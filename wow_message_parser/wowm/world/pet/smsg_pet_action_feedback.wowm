@@ -1,12 +1,24 @@
-#tag_all versions "1 2 3";
-
 enum PetFeedback : u8 {
     PET_DEAD           = 1;
     NOTHING_TO_ATTACK  = 2;
     CANT_ATTACK_TARGET = 3;
     NO_PATH_TO         = 4;
+} {
+    versions = "1 2 3";
 }
 
 smsg SMSG_PET_ACTION_FEEDBACK = 0x02C6 {
     PetFeedback feedback;
+} {
+    versions = "1 2 3";
+}
+
+test SMSG_PET_ACTION_FEEDBACK {
+    feedback = NOTHING_TO_ATTACK;
+} [
+    0x00, 0x03, /* size */
+    0xC6, 0x02, /* opcode */
+    0x02, /* feedback */
+] {
+    versions = "1.12";
 }

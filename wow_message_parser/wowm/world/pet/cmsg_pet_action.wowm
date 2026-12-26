@@ -1,8 +1,22 @@
-#tag_all versions "1 2 3";
-
 cmsg CMSG_PET_ACTION = 0x0175 {
     Guid pet;
     /* data? */
     u32 data;
     Guid target;
+} {
+    versions = "1 2 3";
+}
+
+test CMSG_PET_ACTION {
+    pet = 17383894562354757657;
+    data = 16780326;
+    target = 0;
+} [
+    0x00, 0x18, /* size */
+    0x75, 0x01, 0x00, 0x00, /* opcode */
+    0x19, 0x00, 0x00, 0x2A, 0x00, 0x00, 0x40, 0xF1, /* pet */
+    0x26, 0x0C, 0x00, 0x01, /* data */
+    0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, /* target */
+] {
+    versions = "1.12";
 }

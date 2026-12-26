@@ -27,3 +27,12 @@ SMSG have a header of 4 bytes.
 | ------ | ----------------- | ---- | ---- | ------- |
 | 0x04 | 1 / - | [PetFeedback](petfeedback.md) | feedback |  |
 
+### Examples
+
+#### Example 1
+
+```c
+0, 3, // size
+198, 2, // opcode (710)
+2, // feedback: PetFeedback NOTHING_TO_ATTACK (2)
+```

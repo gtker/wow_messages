@@ -27,6 +27,15 @@ SMSG have a header of 4 bytes.
 | ------ | ----------------- | ---- | ---- | ------- |
 | 0x04 | 4 / - | [CinematicSequenceId](cinematicsequenceid.md) | cinematic_sequence_id |  |
 
+### Examples
+
+#### Example 1
+
+```c
+0, 6, // size
+250, 0, // opcode (250)
+81, 0, 0, 0, // cinematic_sequence_id: CinematicSequenceId HUMAN (81)
+```
 ## Client Version 2.4.3
 
 ### Wowm Representation

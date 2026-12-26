@@ -1,4 +1,11 @@
-#tag_all versions "1 2 3";
+/// Sent by client when cinematic begins.
+cmsg CMSG_NEXT_CINEMATIC_CAMERA = 0x00FB {} {
+    versions = "1 2 3";
+}
 
-/// Sent by client when cinematic beings.
-cmsg CMSG_NEXT_CINEMATIC_CAMERA = 0x00FB {}
+test CMSG_NEXT_CINEMATIC_CAMERA {} [
+    0x00, 0x04, /* size */
+    0xFB, 0x00, 0x00, 0x00, /* opcode */
+] {
+    versions = "1.12";
+}
