@@ -1,5 +1,15 @@
-#tag_all versions "1 2 3";
-
 cmsg CMSG_GAMEOBJ_USE = 0x00B1 {
     Guid guid;
+} {
+    versions = "1 2 3";
+}
+
+test CMSG_GAMEOBJ_USE {
+    guid = 17370386720528074973;
+} [
+    0x00, 0x0C, /* size */
+    0xB1, 0x00, 0x00, 0x00, /* opcode */
+    0xDD, 0x08, 0x3D, 0xA8, 0xB0, 0x02, 0x10, 0xF1, /* guid */
+] {
+    versions = "1.12";
 }

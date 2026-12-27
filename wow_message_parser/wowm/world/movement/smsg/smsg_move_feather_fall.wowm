@@ -1,6 +1,18 @@
-#tag_all versions "1.12 2 3";
-
 smsg SMSG_MOVE_FEATHER_FALL = 0x00F2 {
     PackedGuid guid;
     u32 counter;
+} {
+    versions = "1.12 2 3";
+}
+
+test SMSG_MOVE_FEATHER_FALL {
+    guid = 2;
+    counter = 0;
+} [
+    0x00, 0x08, /* size */
+    0xF2, 0x00, /* opcode */
+    0x01, 0x02, /* guid */
+    0x00, 0x00, 0x00, 0x00, /* counter */
+] {
+    versions = "1.12";
 }

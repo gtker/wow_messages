@@ -1,5 +1,15 @@
-#tag_all versions "1 2 3";
-
 smsg SMSG_DUEL_COMPLETE = 0x016A {
     Bool ended_without_interruption;
+} {
+    versions = "1 2 3";
+}
+
+test SMSG_DUEL_COMPLETE {
+    ended_without_interruption = TRUE;
+} [
+    0x00, 0x03, /* size */
+    0x6A, 0x01, /* opcode */
+    0x01, /* ended_without_interruption */
+] {
+    versions = "1.12";
 }

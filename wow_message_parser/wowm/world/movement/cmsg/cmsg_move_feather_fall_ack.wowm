@@ -6,3 +6,39 @@ cmsg CMSG_MOVE_FEATHER_FALL_ACK = 0x02CF {
 } {
     paste_versions = "1.12 2.4.3 3.3.5";
 }
+
+test CMSG_MOVE_FEATHER_FALL_ACK {
+    guid = 2;
+    movement_counter = 0;
+    info = {
+        flags = SAFE_FALL;
+        timestamp = 37805174;
+        position = {
+            x = -8803.234;
+            y = 663.8239;
+            z = 96.20162;
+            orientation = 3.076371;
+        };
+        fall_time = 0.000000000000000000000000000000000000000000376;
+    };
+    apply = 1065353216;
+} [
+    0x00, 0x30, /* size */
+    0xCF, 0x02, 0x00, 0x00, /* opcode */
+    0x02, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, /* guid */
+    0x00, 0x00, 0x00, 0x00, /* movement_counter */
+    /* info: MovementInfo start */
+    0x00, 0x00, 0x00, 0x20, /* flags */
+    0x76, 0xDC, 0x40, 0x02, /* timestamp */
+    /* position: Vector4d start */
+    0xF0, 0x8C, 0x09, 0xC6, /* x */
+    0xBB, 0xF4, 0x25, 0x44, /* y */
+    0x3B, 0x67, 0xC0, 0x42, /* z */
+    0x43, 0xE3, 0x44, 0x40, /* orientation */
+    /* position: Vector4d end */
+    0x0C, 0x01, 0x00, 0x00, /* fall_time */
+    /* info: MovementInfo end */
+    0x00, 0x00, 0x80, 0x3F, /* apply */
+] {
+    versions = "1.12";
+}

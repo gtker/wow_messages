@@ -29,6 +29,22 @@ SMSG have a header of 4 bytes.
 | 0x04 | - / - | [PackedGuid](../types/packed-guid.md) | player |  |
 | - | - / - | [MovementInfo](movementinfo.md) | info |  |
 
+### Examples
+
+#### Example 1
+
+```c
+0, 32, // size
+176, 2, // opcode (688)
+1, 2, // player: PackedGuid
+0, 0, 0, 32, // MovementInfo.flags: MovementFlags  SAFE_FALL (536870912)
+203, 77, 64, 2, // MovementInfo.timestamp: u32
+240, 140, 9, 198, // Vector4d.x: f32
+187, 244, 37, 68, // Vector4d.y: f32
+59, 103, 192, 66, // Vector4d.z: f32
+67, 227, 68, 64, // Vector4d.orientation: f32
+12, 1, 0, 0, // MovementInfo.fall_time: f32
+```
 ## Client Version 2.4.3
 
 ### Wowm Representation

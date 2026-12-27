@@ -32,3 +32,23 @@ struct DispelledSpell {
 } {
     versions = "2.4.3 3";
 }
+
+test SMSG_SPELLDISPELLOG {
+    victim = 7;
+    caster = 6;
+    amount_of_spells = 1;
+    spells = [
+        0x3D4,
+    ];
+} [
+    0x00, 0x0E, /* size */
+    0x7B, 0x02, /* opcode */
+    0x01, 0x07, /* victim */
+    0x01, 0x06, /* caster */
+    0x01, 0x00, 0x00, 0x00, /* amount_of_spells */
+    /* spells: Spell[amount_of_spells] start */
+    0xD4, 0x03, 0x00, 0x00, /* spells 0 */
+    /* spells: Spell[amount_of_spells] end */
+] {
+    versions = "1.12";
+}

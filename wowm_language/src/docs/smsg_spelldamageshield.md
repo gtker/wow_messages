@@ -33,6 +33,18 @@ SMSG have a header of 4 bytes.
 | 0x14 | 4 / Little | u32 | damage |  |
 | 0x18 | 4 / - | [SpellSchool](spellschool.md) | school |  |
 
+### Examples
+
+#### Example 1
+
+```c
+0, 26, // size
+79, 2, // opcode (591)
+7, 0, 0, 0, 0, 0, 0, 0, // victim: Guid
+235, 5, 0, 193, 2, 0, 48, 241, // caster: Guid
+30, 0, 0, 0, // damage: u32
+1, 0, 0, 0, // school: SpellSchool HOLY (1)
+```
 ## Client Version 2.4.3
 
 ### Wowm Representation

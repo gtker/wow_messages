@@ -22272,9 +22272,9 @@
       },
       "messages": 634,
       "implemented_messages": 634,
-      "messages_with_tests": 299,
+      "messages_with_tests": 316,
       "implemented_percentage": 100.0,
-      "tests_percentage": 47.160885
+      "tests_percentage": 49.84227
     },
     {
       "version": {
@@ -22285,9 +22285,9 @@
       },
       "messages": 746,
       "implemented_messages": 746,
-      "messages_with_tests": 166,
+      "messages_with_tests": 176,
       "implemented_percentage": 100.0,
-      "tests_percentage": 22.25201
+      "tests_percentage": 23.592493
     },
     {
       "version": {
@@ -22298,9 +22298,9 @@
       },
       "messages": 907,
       "implemented_messages": 907,
-      "messages_with_tests": 152,
+      "messages_with_tests": 161,
       "implemented_percentage": 100.0,
-      "tests_percentage": 16.758545
+      "tests_percentage": 17.750826
     }
   ],
   "integer_type_information": {
@@ -121829,8 +121829,8 @@
         ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/duel/smsg_duel_winner.wowm",
-          "start_position": 3,
-          "end_position": 8
+          "start_position": 1,
+          "end_position": 6
         }
       },
       {
@@ -364532,11 +364532,65 @@
             }
           }
         },
-        "tests": [],
+        "tests": [
+          {
+            "subject": "CMSG_GAMEOBJ_USE",
+            "members": [
+              {
+                "variable_name": "guid",
+                "value": {
+                  "test_value_tag": "Guid",
+                  "content": {
+                    "value": "17370386720528074973",
+                    "original_string": "17370386720528074973"
+                  }
+                },
+                "tags": {}
+              }
+            ],
+            "raw_bytes": [
+              0,
+              12,
+              177,
+              0,
+              0,
+              0,
+              221,
+              8,
+              61,
+              168,
+              176,
+              2,
+              16,
+              241
+            ],
+            "tags": {
+              "version": {
+                "version_type_tag": "world",
+                "version_type": {
+                  "world_version_tag": "specific",
+                  "versions": [
+                    {
+                      "major": 1,
+                      "minor": 12,
+                      "patch": null,
+                      "build": null
+                    }
+                  ]
+                }
+              }
+            },
+            "file_info": {
+              "file_name": "wow_message_parser/wowm/world/gameobject/cmsg_gameobj_use.wowm",
+              "start_position": 7,
+              "end_position": 15
+            }
+          }
+        ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/gameobject/cmsg_gameobj_use.wowm",
-          "start_position": 3,
-          "end_position": 6
+          "start_position": 1,
+          "end_position": 5
         },
         "only_has_io_error": true,
         "has_manual_size_field": false,
@@ -462387,7 +462441,196 @@
             }
           }
         },
-        "tests": [],
+        "tests": [
+          {
+            "subject": "MSG_MOVE_SET_RUN_BACK_SPEED_Server",
+            "members": [
+              {
+                "variable_name": "player",
+                "value": {
+                  "test_value_tag": "Guid",
+                  "content": {
+                    "value": "3",
+                    "original_string": "3"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "info",
+                "value": {
+                  "test_value_tag": "SubObject",
+                  "content": {
+                    "type_name": "MovementInfo",
+                    "members": [
+                      {
+                        "variable_name": "flags",
+                        "value": {
+                          "test_value_tag": "Flag",
+                          "content": [
+                            "NONE"
+                          ]
+                        },
+                        "tags": {}
+                      },
+                      {
+                        "variable_name": "timestamp",
+                        "value": {
+                          "test_value_tag": "Integer",
+                          "content": {
+                            "value": "38007072",
+                            "original_string": "38007072"
+                          }
+                        },
+                        "tags": {}
+                      },
+                      {
+                        "variable_name": "position",
+                        "value": {
+                          "test_value_tag": "SubObject",
+                          "content": {
+                            "type_name": "Vector4d",
+                            "members": [
+                              {
+                                "variable_name": "x",
+                                "value": {
+                                  "test_value_tag": "FloatingPoint",
+                                  "content": {
+                                    "value": -9115.491,
+                                    "original_string": "-9115.491"
+                                  }
+                                },
+                                "tags": {}
+                              },
+                              {
+                                "variable_name": "y",
+                                "value": {
+                                  "test_value_tag": "FloatingPoint",
+                                  "content": {
+                                    "value": 376.16638,
+                                    "original_string": "376.16638"
+                                  }
+                                },
+                                "tags": {}
+                              },
+                              {
+                                "variable_name": "z",
+                                "value": {
+                                  "test_value_tag": "FloatingPoint",
+                                  "content": {
+                                    "value": 93.349205,
+                                    "original_string": "93.349205"
+                                  }
+                                },
+                                "tags": {}
+                              },
+                              {
+                                "variable_name": "orientation",
+                                "value": {
+                                  "test_value_tag": "FloatingPoint",
+                                  "content": {
+                                    "value": 5.6932955,
+                                    "original_string": "5.6932955"
+                                  }
+                                },
+                                "tags": {}
+                              }
+                            ]
+                          }
+                        },
+                        "tags": {}
+                      },
+                      {
+                        "variable_name": "fall_time",
+                        "value": {
+                          "test_value_tag": "FloatingPoint",
+                          "content": {
+                            "value": 0.0,
+                            "original_string": "0.0"
+                          }
+                        },
+                        "tags": {}
+                      }
+                    ]
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "new_speed",
+                "value": {
+                  "test_value_tag": "FloatingPoint",
+                  "content": {
+                    "value": 1.125,
+                    "original_string": "1.125"
+                  }
+                },
+                "tags": {}
+              }
+            ],
+            "raw_bytes": [
+              0,
+              36,
+              207,
+              0,
+              1,
+              3,
+              0,
+              0,
+              0,
+              0,
+              32,
+              241,
+              67,
+              2,
+              247,
+              109,
+              14,
+              198,
+              76,
+              21,
+              188,
+              67,
+              203,
+              178,
+              186,
+              66,
+              122,
+              47,
+              182,
+              64,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              144,
+              63
+            ],
+            "tags": {
+              "version": {
+                "version_type_tag": "world",
+                "version_type": {
+                  "world_version_tag": "specific",
+                  "versions": [
+                    {
+                      "major": 1,
+                      "minor": 12,
+                      "patch": null,
+                      "build": null
+                    }
+                  ]
+                }
+              }
+            },
+            "file_info": {
+              "file_name": "wow_message_parser/wowm/world/movement/msg/msg_move_set_run_back_speed.wowm",
+              "start_position": 12,
+              "end_position": 44
+            }
+          }
+        ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/movement/msg/msg_move_set_run_back_speed.wowm",
           "start_position": 3,
@@ -464043,7 +464286,196 @@
             }
           }
         },
-        "tests": [],
+        "tests": [
+          {
+            "subject": "MSG_MOVE_SET_SWIM_SPEED_Server",
+            "members": [
+              {
+                "variable_name": "player",
+                "value": {
+                  "test_value_tag": "Guid",
+                  "content": {
+                    "value": "3",
+                    "original_string": "3"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "info",
+                "value": {
+                  "test_value_tag": "SubObject",
+                  "content": {
+                    "type_name": "MovementInfo",
+                    "members": [
+                      {
+                        "variable_name": "flags",
+                        "value": {
+                          "test_value_tag": "Flag",
+                          "content": [
+                            "NONE"
+                          ]
+                        },
+                        "tags": {}
+                      },
+                      {
+                        "variable_name": "timestamp",
+                        "value": {
+                          "test_value_tag": "Integer",
+                          "content": {
+                            "value": "38007079",
+                            "original_string": "38007079"
+                          }
+                        },
+                        "tags": {}
+                      },
+                      {
+                        "variable_name": "position",
+                        "value": {
+                          "test_value_tag": "SubObject",
+                          "content": {
+                            "type_name": "Vector4d",
+                            "members": [
+                              {
+                                "variable_name": "x",
+                                "value": {
+                                  "test_value_tag": "FloatingPoint",
+                                  "content": {
+                                    "value": -9115.491,
+                                    "original_string": "-9115.491"
+                                  }
+                                },
+                                "tags": {}
+                              },
+                              {
+                                "variable_name": "y",
+                                "value": {
+                                  "test_value_tag": "FloatingPoint",
+                                  "content": {
+                                    "value": 376.16638,
+                                    "original_string": "376.16638"
+                                  }
+                                },
+                                "tags": {}
+                              },
+                              {
+                                "variable_name": "z",
+                                "value": {
+                                  "test_value_tag": "FloatingPoint",
+                                  "content": {
+                                    "value": 93.349205,
+                                    "original_string": "93.349205"
+                                  }
+                                },
+                                "tags": {}
+                              },
+                              {
+                                "variable_name": "orientation",
+                                "value": {
+                                  "test_value_tag": "FloatingPoint",
+                                  "content": {
+                                    "value": 5.6932955,
+                                    "original_string": "5.6932955"
+                                  }
+                                },
+                                "tags": {}
+                              }
+                            ]
+                          }
+                        },
+                        "tags": {}
+                      },
+                      {
+                        "variable_name": "fall_time",
+                        "value": {
+                          "test_value_tag": "FloatingPoint",
+                          "content": {
+                            "value": 0.0,
+                            "original_string": "0.0"
+                          }
+                        },
+                        "tags": {}
+                      }
+                    ]
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "new_speed",
+                "value": {
+                  "test_value_tag": "FloatingPoint",
+                  "content": {
+                    "value": 1.1805555,
+                    "original_string": "1.1805555"
+                  }
+                },
+                "tags": {}
+              }
+            ],
+            "raw_bytes": [
+              0,
+              36,
+              211,
+              0,
+              1,
+              3,
+              0,
+              0,
+              0,
+              0,
+              39,
+              241,
+              67,
+              2,
+              247,
+              109,
+              14,
+              198,
+              76,
+              21,
+              188,
+              67,
+              203,
+              178,
+              186,
+              66,
+              122,
+              47,
+              182,
+              64,
+              0,
+              0,
+              0,
+              0,
+              113,
+              28,
+              151,
+              63
+            ],
+            "tags": {
+              "version": {
+                "version_type_tag": "world",
+                "version_type": {
+                  "world_version_tag": "specific",
+                  "versions": [
+                    {
+                      "major": 1,
+                      "minor": 12,
+                      "patch": null,
+                      "build": null
+                    }
+                  ]
+                }
+              }
+            },
+            "file_info": {
+              "file_name": "wow_message_parser/wowm/world/movement/msg/msg_move_set_swim_speed.wowm",
+              "start_position": 12,
+              "end_position": 44
+            }
+          }
+        ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/movement/msg/msg_move_set_swim_speed.wowm",
           "start_position": 3,
@@ -513446,11 +513878,72 @@
             }
           }
         },
-        "tests": [],
+        "tests": [
+          {
+            "subject": "SMSG_MOVE_FEATHER_FALL",
+            "members": [
+              {
+                "variable_name": "guid",
+                "value": {
+                  "test_value_tag": "Guid",
+                  "content": {
+                    "value": "2",
+                    "original_string": "2"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "counter",
+                "value": {
+                  "test_value_tag": "Integer",
+                  "content": {
+                    "value": "0",
+                    "original_string": "0"
+                  }
+                },
+                "tags": {}
+              }
+            ],
+            "raw_bytes": [
+              0,
+              8,
+              242,
+              0,
+              1,
+              2,
+              0,
+              0,
+              0,
+              0
+            ],
+            "tags": {
+              "version": {
+                "version_type_tag": "world",
+                "version_type": {
+                  "world_version_tag": "specific",
+                  "versions": [
+                    {
+                      "major": 1,
+                      "minor": 12,
+                      "patch": null,
+                      "build": null
+                    }
+                  ]
+                }
+              }
+            },
+            "file_info": {
+              "file_name": "wow_message_parser/wowm/world/movement/smsg/smsg_move_feather_fall.wowm",
+              "start_position": 8,
+              "end_position": 18
+            }
+          }
+        ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/movement/smsg/smsg_move_feather_fall.wowm",
-          "start_position": 3,
-          "end_position": 7
+          "start_position": 1,
+          "end_position": 6
         },
         "only_has_io_error": true,
         "has_manual_size_field": false,
@@ -513539,11 +514032,72 @@
             }
           }
         },
-        "tests": [],
+        "tests": [
+          {
+            "subject": "SMSG_MOVE_NORMAL_FALL",
+            "members": [
+              {
+                "variable_name": "guid",
+                "value": {
+                  "test_value_tag": "Guid",
+                  "content": {
+                    "value": "2",
+                    "original_string": "2"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "counter",
+                "value": {
+                  "test_value_tag": "Integer",
+                  "content": {
+                    "value": "1",
+                    "original_string": "1"
+                  }
+                },
+                "tags": {}
+              }
+            ],
+            "raw_bytes": [
+              0,
+              8,
+              243,
+              0,
+              1,
+              2,
+              1,
+              0,
+              0,
+              0
+            ],
+            "tags": {
+              "version": {
+                "version_type_tag": "world",
+                "version_type": {
+                  "world_version_tag": "specific",
+                  "versions": [
+                    {
+                      "major": 1,
+                      "minor": 12,
+                      "patch": null,
+                      "build": null
+                    }
+                  ]
+                }
+              }
+            },
+            "file_info": {
+              "file_name": "wow_message_parser/wowm/world/movement/smsg/smsg_move_normal_fall.wowm",
+              "start_position": 8,
+              "end_position": 18
+            }
+          }
+        ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/movement/smsg/smsg_move_normal_fall.wowm",
-          "start_position": 3,
-          "end_position": 7
+          "start_position": 1,
+          "end_position": 6
         },
         "only_has_io_error": true,
         "has_manual_size_field": false,
@@ -564846,11 +565400,66 @@
             }
           }
         },
-        "tests": [],
+        "tests": [
+          {
+            "subject": "SMSG_CLIENT_CONTROL_UPDATE",
+            "members": [
+              {
+                "variable_name": "guid",
+                "value": {
+                  "test_value_tag": "Guid",
+                  "content": {
+                    "value": "3",
+                    "original_string": "3"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "allow_movement",
+                "value": {
+                  "test_value_tag": "Bool",
+                  "content": false
+                },
+                "tags": {}
+              }
+            ],
+            "raw_bytes": [
+              0,
+              5,
+              89,
+              1,
+              1,
+              3,
+              0
+            ],
+            "tags": {
+              "version": {
+                "version_type_tag": "world",
+                "version_type": {
+                  "world_version_tag": "specific",
+                  "versions": [
+                    {
+                      "major": 1,
+                      "minor": 12,
+                      "patch": null,
+                      "build": null
+                    }
+                  ]
+                }
+              }
+            },
+            "file_info": {
+              "file_name": "wow_message_parser/wowm/world/movement/smsg/smsg_client_control_update.wowm",
+              "start_position": 8,
+              "end_position": 18
+            }
+          }
+        ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/movement/smsg/smsg_client_control_update.wowm",
-          "start_position": 3,
-          "end_position": 7
+          "start_position": 1,
+          "end_position": 6
         },
         "only_has_io_error": true,
         "has_manual_size_field": false,
@@ -568156,11 +568765,82 @@
             }
           }
         },
-        "tests": [],
+        "tests": [
+          {
+            "subject": "SMSG_DUEL_REQUESTED",
+            "members": [
+              {
+                "variable_name": "initiator",
+                "value": {
+                  "test_value_tag": "Guid",
+                  "content": {
+                    "value": "17370384126502045919",
+                    "original_string": "17370384126502045919"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "target",
+                "value": {
+                  "test_value_tag": "Guid",
+                  "content": {
+                    "value": "2",
+                    "original_string": "2"
+                  }
+                },
+                "tags": {}
+              }
+            ],
+            "raw_bytes": [
+              0,
+              18,
+              103,
+              1,
+              223,
+              8,
+              61,
+              176,
+              84,
+              0,
+              16,
+              241,
+              2,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "tags": {
+              "version": {
+                "version_type_tag": "world",
+                "version_type": {
+                  "world_version_tag": "specific",
+                  "versions": [
+                    {
+                      "major": 1,
+                      "minor": 12,
+                      "patch": null,
+                      "build": null
+                    }
+                  ]
+                }
+              }
+            },
+            "file_info": {
+              "file_name": "wow_message_parser/wowm/world/duel/smsg_duel_requested.wowm",
+              "start_position": 8,
+              "end_position": 18
+            }
+          }
+        ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/duel/smsg_duel_requested.wowm",
-          "start_position": 3,
-          "end_position": 7
+          "start_position": 1,
+          "end_position": 6
         },
         "only_has_io_error": true,
         "has_manual_size_field": false,
@@ -568339,11 +569019,53 @@
             }
           }
         },
-        "tests": [],
+        "tests": [
+          {
+            "subject": "SMSG_DUEL_COMPLETE",
+            "members": [
+              {
+                "variable_name": "ended_without_interruption",
+                "value": {
+                  "test_value_tag": "Bool",
+                  "content": true
+                },
+                "tags": {}
+              }
+            ],
+            "raw_bytes": [
+              0,
+              3,
+              106,
+              1,
+              1
+            ],
+            "tags": {
+              "version": {
+                "version_type_tag": "world",
+                "version_type": {
+                  "world_version_tag": "specific",
+                  "versions": [
+                    {
+                      "major": 1,
+                      "minor": 12,
+                      "patch": null,
+                      "build": null
+                    }
+                  ]
+                }
+              }
+            },
+            "file_info": {
+              "file_name": "wow_message_parser/wowm/world/duel/smsg_duel_complete.wowm",
+              "start_position": 7,
+              "end_position": 15
+            }
+          }
+        ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/duel/smsg_duel_complete.wowm",
-          "start_position": 3,
-          "end_position": 6
+          "start_position": 1,
+          "end_position": 5
         },
         "only_has_io_error": true,
         "has_manual_size_field": false,
@@ -568471,11 +569193,91 @@
             }
           }
         },
-        "tests": [],
+        "tests": [
+          {
+            "subject": "SMSG_DUEL_WINNER",
+            "members": [
+              {
+                "variable_name": "reason",
+                "value": {
+                  "test_value_tag": "Enum",
+                  "content": {
+                    "value": "0",
+                    "original_string": "WON"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "opponent_name",
+                "value": {
+                  "test_value_tag": "String",
+                  "content": "Hummage"
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "initiator_name",
+                "value": {
+                  "test_value_tag": "String",
+                  "content": "Humwarlock"
+                },
+                "tags": {}
+              }
+            ],
+            "raw_bytes": [
+              0,
+              22,
+              107,
+              1,
+              0,
+              72,
+              117,
+              109,
+              109,
+              97,
+              103,
+              101,
+              0,
+              72,
+              117,
+              109,
+              119,
+              97,
+              114,
+              108,
+              111,
+              99,
+              107,
+              0
+            ],
+            "tags": {
+              "version": {
+                "version_type_tag": "world",
+                "version_type": {
+                  "world_version_tag": "specific",
+                  "versions": [
+                    {
+                      "major": 1,
+                      "minor": 12,
+                      "patch": null,
+                      "build": null
+                    }
+                  ]
+                }
+              }
+            },
+            "file_info": {
+              "file_name": "wow_message_parser/wowm/world/duel/smsg_duel_winner.wowm",
+              "start_position": 16,
+              "end_position": 28
+            }
+          }
+        ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/duel/smsg_duel_winner.wowm",
           "start_position": 8,
-          "end_position": 13
+          "end_position": 14
         },
         "only_has_io_error": false,
         "has_manual_size_field": false,
@@ -568555,11 +569357,65 @@
             }
           }
         },
-        "tests": [],
+        "tests": [
+          {
+            "subject": "CMSG_DUEL_ACCEPTED",
+            "members": [
+              {
+                "variable_name": "guid",
+                "value": {
+                  "test_value_tag": "Guid",
+                  "content": {
+                    "value": "17370384126502045919",
+                    "original_string": "17370384126502045919"
+                  }
+                },
+                "tags": {}
+              }
+            ],
+            "raw_bytes": [
+              0,
+              12,
+              108,
+              1,
+              0,
+              0,
+              223,
+              8,
+              61,
+              176,
+              84,
+              0,
+              16,
+              241
+            ],
+            "tags": {
+              "version": {
+                "version_type_tag": "world",
+                "version_type": {
+                  "world_version_tag": "specific",
+                  "versions": [
+                    {
+                      "major": 1,
+                      "minor": 12,
+                      "patch": null,
+                      "build": null
+                    }
+                  ]
+                }
+              }
+            },
+            "file_info": {
+              "file_name": "wow_message_parser/wowm/world/duel/cmsg_duel_accepted.wowm",
+              "start_position": 7,
+              "end_position": 15
+            }
+          }
+        ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/duel/cmsg_duel_accepted.wowm",
-          "start_position": 3,
-          "end_position": 6
+          "start_position": 1,
+          "end_position": 5
         },
         "only_has_io_error": true,
         "has_manual_size_field": false,
@@ -637918,7 +638774,53 @@
             }
           }
         },
-        "tests": [],
+        "tests": [
+          {
+            "subject": "SMSG_REMOVED_SPELL",
+            "members": [
+              {
+                "variable_name": "spell",
+                "value": {
+                  "test_value_tag": "Integer",
+                  "content": {
+                    "value": "17329",
+                    "original_string": "17329"
+                  }
+                },
+                "tags": {}
+              }
+            ],
+            "raw_bytes": [
+              0,
+              4,
+              3,
+              2,
+              177,
+              67
+            ],
+            "tags": {
+              "version": {
+                "version_type_tag": "world",
+                "version_type": {
+                  "world_version_tag": "specific",
+                  "versions": [
+                    {
+                      "major": 1,
+                      "minor": 12,
+                      "patch": null,
+                      "build": null
+                    }
+                  ]
+                }
+              }
+            },
+            "file_info": {
+              "file_name": "wow_message_parser/wowm/world/spell/smsg_removed_spell.wowm",
+              "start_position": 13,
+              "end_position": 21
+            }
+          }
+        ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/spell/smsg_removed_spell.wowm",
           "start_position": 1,
@@ -668360,7 +669262,108 @@
             }
           }
         },
-        "tests": [],
+        "tests": [
+          {
+            "subject": "SMSG_SPELLDAMAGESHIELD",
+            "members": [
+              {
+                "variable_name": "victim",
+                "value": {
+                  "test_value_tag": "Guid",
+                  "content": {
+                    "value": "7",
+                    "original_string": "7"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "caster",
+                "value": {
+                  "test_value_tag": "Guid",
+                  "content": {
+                    "value": "17379390973850682859",
+                    "original_string": "17379390973850682859"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "damage",
+                "value": {
+                  "test_value_tag": "Integer",
+                  "content": {
+                    "value": "30",
+                    "original_string": "30"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "school",
+                "value": {
+                  "test_value_tag": "Enum",
+                  "content": {
+                    "value": "1",
+                    "original_string": "HOLY"
+                  }
+                },
+                "tags": {}
+              }
+            ],
+            "raw_bytes": [
+              0,
+              26,
+              79,
+              2,
+              7,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              235,
+              5,
+              0,
+              193,
+              2,
+              0,
+              48,
+              241,
+              30,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0
+            ],
+            "tags": {
+              "version": {
+                "version_type_tag": "world",
+                "version_type": {
+                  "world_version_tag": "specific",
+                  "versions": [
+                    {
+                      "major": 1,
+                      "minor": 12,
+                      "patch": null,
+                      "build": null
+                    }
+                  ]
+                }
+              }
+            },
+            "file_info": {
+              "file_name": "wow_message_parser/wowm/world/spell/smsg_spelldamageshield.wowm",
+              "start_position": 31,
+              "end_position": 45
+            }
+          }
+        ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/spell/smsg_spelldamageshield.wowm",
           "start_position": 1,
@@ -684956,7 +685959,101 @@
             }
           }
         },
-        "tests": [],
+        "tests": [
+          {
+            "subject": "SMSG_SPELLDISPELLOG",
+            "members": [
+              {
+                "variable_name": "victim",
+                "value": {
+                  "test_value_tag": "Guid",
+                  "content": {
+                    "value": "7",
+                    "original_string": "7"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "caster",
+                "value": {
+                  "test_value_tag": "Guid",
+                  "content": {
+                    "value": "6",
+                    "original_string": "6"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "amount_of_spells",
+                "value": {
+                  "test_value_tag": "Integer",
+                  "content": {
+                    "value": "1",
+                    "original_string": "1"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "spells",
+                "value": {
+                  "test_value_tag": "Array",
+                  "content": {
+                    "values": [
+                      "980"
+                    ],
+                    "size": {
+                      "array_size_tag": "Variable",
+                      "size": "amount_of_spells"
+                    }
+                  }
+                },
+                "tags": {}
+              }
+            ],
+            "raw_bytes": [
+              0,
+              14,
+              123,
+              2,
+              1,
+              7,
+              1,
+              6,
+              1,
+              0,
+              0,
+              0,
+              212,
+              3,
+              0,
+              0
+            ],
+            "tags": {
+              "version": {
+                "version_type_tag": "world",
+                "version_type": {
+                  "world_version_tag": "specific",
+                  "versions": [
+                    {
+                      "major": 1,
+                      "minor": 12,
+                      "patch": null,
+                      "build": null
+                    }
+                  ]
+                }
+              }
+            },
+            "file_info": {
+              "file_name": "wow_message_parser/wowm/world/spell/smsg_spelldispellog.wowm",
+              "start_position": 36,
+              "end_position": 54
+            }
+          }
+        ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/spell/smsg_spelldispellog.wowm",
           "start_position": 1,
@@ -696012,7 +697109,181 @@
             }
           }
         },
-        "tests": [],
+        "tests": [
+          {
+            "subject": "MSG_MOVE_FEATHER_FALL_Server",
+            "members": [
+              {
+                "variable_name": "player",
+                "value": {
+                  "test_value_tag": "Guid",
+                  "content": {
+                    "value": "2",
+                    "original_string": "2"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "info",
+                "value": {
+                  "test_value_tag": "SubObject",
+                  "content": {
+                    "type_name": "MovementInfo",
+                    "members": [
+                      {
+                        "variable_name": "flags",
+                        "value": {
+                          "test_value_tag": "Flag",
+                          "content": [
+                            "SAFE_FALL"
+                          ]
+                        },
+                        "tags": {}
+                      },
+                      {
+                        "variable_name": "timestamp",
+                        "value": {
+                          "test_value_tag": "Integer",
+                          "content": {
+                            "value": "37768651",
+                            "original_string": "37768651"
+                          }
+                        },
+                        "tags": {}
+                      },
+                      {
+                        "variable_name": "position",
+                        "value": {
+                          "test_value_tag": "SubObject",
+                          "content": {
+                            "type_name": "Vector4d",
+                            "members": [
+                              {
+                                "variable_name": "x",
+                                "value": {
+                                  "test_value_tag": "FloatingPoint",
+                                  "content": {
+                                    "value": -8803.234,
+                                    "original_string": "-8803.234"
+                                  }
+                                },
+                                "tags": {}
+                              },
+                              {
+                                "variable_name": "y",
+                                "value": {
+                                  "test_value_tag": "FloatingPoint",
+                                  "content": {
+                                    "value": 663.8239,
+                                    "original_string": "663.8239"
+                                  }
+                                },
+                                "tags": {}
+                              },
+                              {
+                                "variable_name": "z",
+                                "value": {
+                                  "test_value_tag": "FloatingPoint",
+                                  "content": {
+                                    "value": 96.20162,
+                                    "original_string": "96.20162"
+                                  }
+                                },
+                                "tags": {}
+                              },
+                              {
+                                "variable_name": "orientation",
+                                "value": {
+                                  "test_value_tag": "FloatingPoint",
+                                  "content": {
+                                    "value": 3.076371,
+                                    "original_string": "3.076371"
+                                  }
+                                },
+                                "tags": {}
+                              }
+                            ]
+                          }
+                        },
+                        "tags": {}
+                      },
+                      {
+                        "variable_name": "fall_time",
+                        "value": {
+                          "test_value_tag": "FloatingPoint",
+                          "content": {
+                            "value": 3.76e-43,
+                            "original_string": "0.000000000000000000000000000000000000000000376"
+                          }
+                        },
+                        "tags": {}
+                      }
+                    ]
+                  }
+                },
+                "tags": {}
+              }
+            ],
+            "raw_bytes": [
+              0,
+              32,
+              176,
+              2,
+              1,
+              2,
+              0,
+              0,
+              0,
+              32,
+              203,
+              77,
+              64,
+              2,
+              240,
+              140,
+              9,
+              198,
+              187,
+              244,
+              37,
+              68,
+              59,
+              103,
+              192,
+              66,
+              67,
+              227,
+              68,
+              64,
+              12,
+              1,
+              0,
+              0
+            ],
+            "tags": {
+              "version": {
+                "version_type_tag": "world",
+                "version_type": {
+                  "world_version_tag": "specific",
+                  "versions": [
+                    {
+                      "major": 1,
+                      "minor": 12,
+                      "patch": null,
+                      "build": null
+                    }
+                  ]
+                }
+              }
+            },
+            "file_info": {
+              "file_name": "wow_message_parser/wowm/world/movement/msg/msg_move_feather_fall.wowm",
+              "start_position": 8,
+              "end_position": 38
+            }
+          }
+        ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/movement/msg/msg_move_feather_fall.wowm",
           "start_position": 1,
@@ -701386,11 +702657,59 @@
             }
           }
         },
-        "tests": [],
+        "tests": [
+          {
+            "subject": "SMSG_DUEL_COUNTDOWN",
+            "members": [
+              {
+                "variable_name": "time",
+                "value": {
+                  "test_value_tag": "Seconds",
+                  "content": {
+                    "value": "3000",
+                    "original_string": "3000"
+                  }
+                },
+                "tags": {}
+              }
+            ],
+            "raw_bytes": [
+              0,
+              6,
+              183,
+              2,
+              184,
+              11,
+              0,
+              0
+            ],
+            "tags": {
+              "version": {
+                "version_type_tag": "world",
+                "version_type": {
+                  "world_version_tag": "specific",
+                  "versions": [
+                    {
+                      "major": 1,
+                      "minor": 12,
+                      "patch": null,
+                      "build": null
+                    }
+                  ]
+                }
+              }
+            },
+            "file_info": {
+              "file_name": "wow_message_parser/wowm/world/duel/smsg_duel_countdown.wowm",
+              "start_position": 7,
+              "end_position": 15
+            }
+          }
+        ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/duel/smsg_duel_countdown.wowm",
-          "start_position": 3,
-          "end_position": 6
+          "start_position": 1,
+          "end_position": 5
         },
         "only_has_io_error": true,
         "has_manual_size_field": false,
@@ -718072,7 +719391,219 @@
             }
           }
         },
-        "tests": [],
+        "tests": [
+          {
+            "subject": "CMSG_MOVE_FEATHER_FALL_ACK",
+            "members": [
+              {
+                "variable_name": "guid",
+                "value": {
+                  "test_value_tag": "Guid",
+                  "content": {
+                    "value": "2",
+                    "original_string": "2"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "movement_counter",
+                "value": {
+                  "test_value_tag": "Integer",
+                  "content": {
+                    "value": "0",
+                    "original_string": "0"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "info",
+                "value": {
+                  "test_value_tag": "SubObject",
+                  "content": {
+                    "type_name": "MovementInfo",
+                    "members": [
+                      {
+                        "variable_name": "flags",
+                        "value": {
+                          "test_value_tag": "Flag",
+                          "content": [
+                            "SAFE_FALL"
+                          ]
+                        },
+                        "tags": {}
+                      },
+                      {
+                        "variable_name": "timestamp",
+                        "value": {
+                          "test_value_tag": "Integer",
+                          "content": {
+                            "value": "37805174",
+                            "original_string": "37805174"
+                          }
+                        },
+                        "tags": {}
+                      },
+                      {
+                        "variable_name": "position",
+                        "value": {
+                          "test_value_tag": "SubObject",
+                          "content": {
+                            "type_name": "Vector4d",
+                            "members": [
+                              {
+                                "variable_name": "x",
+                                "value": {
+                                  "test_value_tag": "FloatingPoint",
+                                  "content": {
+                                    "value": -8803.234,
+                                    "original_string": "-8803.234"
+                                  }
+                                },
+                                "tags": {}
+                              },
+                              {
+                                "variable_name": "y",
+                                "value": {
+                                  "test_value_tag": "FloatingPoint",
+                                  "content": {
+                                    "value": 663.8239,
+                                    "original_string": "663.8239"
+                                  }
+                                },
+                                "tags": {}
+                              },
+                              {
+                                "variable_name": "z",
+                                "value": {
+                                  "test_value_tag": "FloatingPoint",
+                                  "content": {
+                                    "value": 96.20162,
+                                    "original_string": "96.20162"
+                                  }
+                                },
+                                "tags": {}
+                              },
+                              {
+                                "variable_name": "orientation",
+                                "value": {
+                                  "test_value_tag": "FloatingPoint",
+                                  "content": {
+                                    "value": 3.076371,
+                                    "original_string": "3.076371"
+                                  }
+                                },
+                                "tags": {}
+                              }
+                            ]
+                          }
+                        },
+                        "tags": {}
+                      },
+                      {
+                        "variable_name": "fall_time",
+                        "value": {
+                          "test_value_tag": "FloatingPoint",
+                          "content": {
+                            "value": 3.76e-43,
+                            "original_string": "0.000000000000000000000000000000000000000000376"
+                          }
+                        },
+                        "tags": {}
+                      }
+                    ]
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "apply",
+                "value": {
+                  "test_value_tag": "Integer",
+                  "content": {
+                    "value": "1065353216",
+                    "original_string": "1065353216"
+                  }
+                },
+                "tags": {}
+              }
+            ],
+            "raw_bytes": [
+              0,
+              48,
+              207,
+              2,
+              0,
+              0,
+              2,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              32,
+              118,
+              220,
+              64,
+              2,
+              240,
+              140,
+              9,
+              198,
+              187,
+              244,
+              37,
+              68,
+              59,
+              103,
+              192,
+              66,
+              67,
+              227,
+              68,
+              64,
+              12,
+              1,
+              0,
+              0,
+              0,
+              0,
+              128,
+              63
+            ],
+            "tags": {
+              "version": {
+                "version_type_tag": "world",
+                "version_type": {
+                  "world_version_tag": "specific",
+                  "versions": [
+                    {
+                      "major": 1,
+                      "minor": 12,
+                      "patch": null,
+                      "build": null
+                    }
+                  ]
+                }
+              }
+            },
+            "file_info": {
+              "file_name": "wow_message_parser/wowm/world/movement/cmsg/cmsg_move_feather_fall_ack.wowm",
+              "start_position": 10,
+              "end_position": 44
+            }
+          }
+        ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/movement/cmsg/cmsg_move_feather_fall_ack.wowm",
           "start_position": 1,
@@ -724280,11 +725811,193 @@
             }
           }
         },
-        "tests": [],
+        "tests": [
+          {
+            "subject": "CMSG_MOVE_NOT_ACTIVE_MOVER",
+            "members": [
+              {
+                "variable_name": "old_mover",
+                "value": {
+                  "test_value_tag": "Guid",
+                  "content": {
+                    "value": "3",
+                    "original_string": "3"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "info",
+                "value": {
+                  "test_value_tag": "SubObject",
+                  "content": {
+                    "type_name": "MovementInfo",
+                    "members": [
+                      {
+                        "variable_name": "flags",
+                        "value": {
+                          "test_value_tag": "Flag",
+                          "content": [
+                            "NONE"
+                          ]
+                        },
+                        "tags": {}
+                      },
+                      {
+                        "variable_name": "timestamp",
+                        "value": {
+                          "test_value_tag": "Integer",
+                          "content": {
+                            "value": "37984546",
+                            "original_string": "37984546"
+                          }
+                        },
+                        "tags": {}
+                      },
+                      {
+                        "variable_name": "position",
+                        "value": {
+                          "test_value_tag": "SubObject",
+                          "content": {
+                            "type_name": "Vector4d",
+                            "members": [
+                              {
+                                "variable_name": "x",
+                                "value": {
+                                  "test_value_tag": "FloatingPoint",
+                                  "content": {
+                                    "value": -9114.386,
+                                    "original_string": "-9114.386"
+                                  }
+                                },
+                                "tags": {}
+                              },
+                              {
+                                "variable_name": "y",
+                                "value": {
+                                  "test_value_tag": "FloatingPoint",
+                                  "content": {
+                                    "value": 374.2203,
+                                    "original_string": "374.2203"
+                                  }
+                                },
+                                "tags": {}
+                              },
+                              {
+                                "variable_name": "z",
+                                "value": {
+                                  "test_value_tag": "FloatingPoint",
+                                  "content": {
+                                    "value": 93.737274,
+                                    "original_string": "93.737274"
+                                  }
+                                },
+                                "tags": {}
+                              },
+                              {
+                                "variable_name": "orientation",
+                                "value": {
+                                  "test_value_tag": "FloatingPoint",
+                                  "content": {
+                                    "value": 4.8891125,
+                                    "original_string": "4.8891125"
+                                  }
+                                },
+                                "tags": {}
+                              }
+                            ]
+                          }
+                        },
+                        "tags": {}
+                      },
+                      {
+                        "variable_name": "fall_time",
+                        "value": {
+                          "test_value_tag": "FloatingPoint",
+                          "content": {
+                            "value": 7.8e-44,
+                            "original_string": "0.000000000000000000000000000000000000000000078"
+                          }
+                        },
+                        "tags": {}
+                      }
+                    ]
+                  }
+                },
+                "tags": {}
+              }
+            ],
+            "raw_bytes": [
+              0,
+              40,
+              209,
+              2,
+              0,
+              0,
+              3,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              34,
+              153,
+              67,
+              2,
+              139,
+              105,
+              14,
+              198,
+              51,
+              28,
+              187,
+              67,
+              124,
+              121,
+              187,
+              66,
+              156,
+              115,
+              156,
+              64,
+              56,
+              0,
+              0,
+              0
+            ],
+            "tags": {
+              "version": {
+                "version_type_tag": "world",
+                "version_type": {
+                  "world_version_tag": "specific",
+                  "versions": [
+                    {
+                      "major": 1,
+                      "minor": 12,
+                      "patch": null,
+                      "build": null
+                    }
+                  ]
+                }
+              }
+            },
+            "file_info": {
+              "file_name": "wow_message_parser/wowm/world/movement/cmsg/cmsg_move_not_active_mover.wowm",
+              "start_position": 8,
+              "end_position": 38
+            }
+          }
+        ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/movement/cmsg/cmsg_move_not_active_mover.wowm",
           "start_position": 3,
-          "end_position": 7
+          "end_position": 8
         },
         "only_has_io_error": true,
         "has_manual_size_field": false,
@@ -725196,7 +726909,7 @@
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/movement/cmsg/cmsg_move_not_active_mover.wowm",
           "start_position": 3,
-          "end_position": 7
+          "end_position": 8
         },
         "only_has_io_error": true,
         "has_manual_size_field": false,
@@ -726477,7 +728190,7 @@
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/movement/cmsg/cmsg_move_not_active_mover.wowm",
           "start_position": 3,
-          "end_position": 7
+          "end_position": 8
         },
         "only_has_io_error": true,
         "has_manual_size_field": false,

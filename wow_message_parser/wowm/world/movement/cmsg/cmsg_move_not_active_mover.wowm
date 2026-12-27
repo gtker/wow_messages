@@ -4,3 +4,35 @@ cmsg CMSG_MOVE_NOT_ACTIVE_MOVER = 0x02D1 {
     Guid old_mover;
     MovementInfo info;
 }
+
+test CMSG_MOVE_NOT_ACTIVE_MOVER {
+    old_mover = 3;
+    info = {
+        flags = NONE;
+        timestamp = 37984546;
+        position = {
+            x = -9114.386;
+            y = 374.2203;
+            z = 93.737274;
+            orientation = 4.8891125;
+        };
+        fall_time = 0.000000000000000000000000000000000000000000078;
+    };
+} [
+    0x00, 0x28, /* size */
+    0xD1, 0x02, 0x00, 0x00, /* opcode */
+    0x03, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, /* old_mover */
+    /* info: MovementInfo start */
+    0x00, 0x00, 0x00, 0x00, /* flags */
+    0x22, 0x99, 0x43, 0x02, /* timestamp */
+    /* position: Vector4d start */
+    0x8B, 0x69, 0x0E, 0xC6, /* x */
+    0x33, 0x1C, 0xBB, 0x43, /* y */
+    0x7C, 0x79, 0xBB, 0x42, /* z */
+    0x9C, 0x73, 0x9C, 0x40, /* orientation */
+    /* position: Vector4d end */
+    0x38, 0x00, 0x00, 0x00, /* fall_time */
+    /* info: MovementInfo end */
+] {
+    versions = "1.12";
+}

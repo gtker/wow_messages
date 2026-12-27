@@ -9,3 +9,13 @@ smsg SMSG_REMOVED_SPELL = 0x0203 {
 } {
     versions = "3.3.5";
 }
+
+test SMSG_REMOVED_SPELL {
+    spell = 17329;
+} [
+    0x00, 0x04, /* size */
+    0x03, 0x02, /* opcode */
+    0xB1, 0x43, /* spell */
+] {
+    versions = "1.12";
+}

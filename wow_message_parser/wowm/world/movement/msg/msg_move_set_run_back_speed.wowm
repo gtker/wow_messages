@@ -8,3 +8,37 @@ smsg MSG_MOVE_SET_RUN_BACK_SPEED_Server = 0x00CF {
 } {
     versions = "1.12";
 }
+
+test MSG_MOVE_SET_RUN_BACK_SPEED_Server {
+    player = 3;
+    info = {
+        flags = NONE;
+        timestamp = 38007072;
+        position = {
+            x = -9115.491;
+            y = 376.16638;
+            z = 93.349205;
+            orientation = 5.6932955;
+        };
+        fall_time = 0.0;
+    };
+    new_speed = 1.125;
+} [
+    0x00, 0x24, /* size */
+    0xCF, 0x00, /* opcode */
+    0x01, 0x03, /* player */
+    /* info: MovementInfo start */
+    0x00, 0x00, 0x00, 0x00, /* flags */
+    0x20, 0xF1, 0x43, 0x02, /* timestamp */
+    /* position: Vector4d start */
+    0xF7, 0x6D, 0x0E, 0xC6, /* x */
+    0x4C, 0x15, 0xBC, 0x43, /* y */
+    0xCB, 0xB2, 0xBA, 0x42, /* z */
+    0x7A, 0x2F, 0xB6, 0x40, /* orientation */
+    /* position: Vector4d end */
+    0x00, 0x00, 0x00, 0x00, /* fall_time */
+    /* info: MovementInfo end */
+    0x00, 0x00, 0x90, 0x3F, /* new_speed */
+] {
+    versions = "1.12";
+}

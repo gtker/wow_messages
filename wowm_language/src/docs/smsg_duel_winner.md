@@ -31,3 +31,14 @@ SMSG have a header of 4 bytes.
 | - | - / - | CString | opponent_name |  |
 | - | - / - | CString | initiator_name |  |
 
+### Examples
+
+#### Example 1
+
+```c
+0, 22, // size
+107, 1, // opcode (363)
+0, // reason: DuelWinnerReason WON (0)
+72, 117, 109, 109, 97, 103, 101, 0, // opponent_name: CString
+72, 117, 109, 119, 97, 114, 108, 111, 99, 107, 0, // initiator_name: CString
+```

@@ -33,6 +33,18 @@ SMSG have a header of 4 bytes.
 | - | 4 / Little | u32 | amount_of_spells |  |
 | - | ? / - | Spell[amount_of_spells] | spells |  |
 
+### Examples
+
+#### Example 1
+
+```c
+0, 14, // size
+123, 2, // opcode (635)
+1, 7, // victim: PackedGuid
+1, 6, // caster: PackedGuid
+1, 0, 0, 0, // amount_of_spells: u32
+212, 3, 0, 0, // spells: Spell[amount_of_spells]
+```
 ## Client Version 2.4.3, Client Version 3
 
 ### Wowm Representation

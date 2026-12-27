@@ -35,3 +35,20 @@ SMSG have a header of 4 bytes.
 | - | - / - | [MovementInfo](movementinfo.md) | info |  |
 | - | 4 / Little | f32 | new_speed | In yards per second. |
 
+### Examples
+
+#### Example 1
+
+```c
+0, 36, // size
+211, 0, // opcode (211)
+1, 3, // player: PackedGuid
+0, 0, 0, 0, // MovementInfo.flags: MovementFlags  NONE (0)
+39, 241, 67, 2, // MovementInfo.timestamp: u32
+247, 109, 14, 198, // Vector4d.x: f32
+76, 21, 188, 67, // Vector4d.y: f32
+203, 178, 186, 66, // Vector4d.z: f32
+122, 47, 182, 64, // Vector4d.orientation: f32
+0, 0, 0, 0, // MovementInfo.fall_time: f32
+113, 28, 151, 63, // new_speed: f32
+```

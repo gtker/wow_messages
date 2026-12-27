@@ -1,6 +1,18 @@
-#tag_all versions "1 2 3";
-
 smsg SMSG_DUEL_REQUESTED = 0x0167 {
     Guid initiator;
     Guid target;
+} {
+    versions = "1 2 3";
+}
+
+test SMSG_DUEL_REQUESTED {
+    initiator = 17370384126502045919;
+    target = 2;
+} [
+    0x00, 0x12, /* size */
+    0x67, 0x01, /* opcode */
+    0xDF, 0x08, 0x3D, 0xB0, 0x54, 0x00, 0x10, 0xF1, /* initiator */
+    0x02, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, /* target */
+] {
+    versions = "1.12";
 }

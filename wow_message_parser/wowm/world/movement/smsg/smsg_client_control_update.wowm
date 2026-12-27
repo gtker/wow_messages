@@ -1,6 +1,18 @@
-#tag_all versions "1.9 1.10 1.11 1.12 2 3";
-
 smsg SMSG_CLIENT_CONTROL_UPDATE = 0x0159 {
     PackedGuid guid;
     Bool allow_movement;
+} {
+    versions = "1.9 1.10 1.11 1.12 2 3";
+}
+
+test SMSG_CLIENT_CONTROL_UPDATE {
+    guid = 3;
+    allow_movement = FALSE;
+} [
+    0x00, 0x05, /* size */
+    0x59, 0x01, /* opcode */
+    0x01, 0x03, /* guid */
+    0x00, /* allow_movement */
+] {
+    versions = "1.12";
 }

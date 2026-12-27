@@ -29,6 +29,22 @@ CMSG have a header of 6 bytes.
 | 0x06 | 8 / Little | [Guid](../types/packed-guid.md) | old_mover |  |
 | 0x0E | - / - | [MovementInfo](movementinfo.md) | info |  |
 
+### Examples
+
+#### Example 1
+
+```c
+0, 40, // size
+209, 2, 0, 0, // opcode (721)
+3, 0, 0, 0, 0, 0, 0, 0, // old_mover: Guid
+0, 0, 0, 0, // MovementInfo.flags: MovementFlags  NONE (0)
+34, 153, 67, 2, // MovementInfo.timestamp: u32
+139, 105, 14, 198, // Vector4d.x: f32
+51, 28, 187, 67, // Vector4d.y: f32
+124, 121, 187, 66, // Vector4d.z: f32
+156, 115, 156, 64, // Vector4d.orientation: f32
+56, 0, 0, 0, // MovementInfo.fall_time: f32
+```
 ## Client Version 2.4.3
 
 ### Wowm Representation
