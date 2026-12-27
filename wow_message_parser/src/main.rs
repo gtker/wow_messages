@@ -116,18 +116,17 @@ const CONTAINER_SELF_SIZE_FIELD: &str = "self.size";
 const GITHUB_REPO_URL: &str = "https://github.com/gtker/wow_messages";
 
 fn main() {
-    let write_flatbuffer_data = std::env::args().any(|a| a == "--write-flatbuffer-data");
     // Rewrites every read .wowm file with consistent formatting.
     let format = std::env::args().any(|a| a == "--format");
 
     let base = std::thread::spawn(base_printer::print_base);
 
-    load_and_print_wowm_files(write_flatbuffer_data, format);
+    load_and_print_wowm_files(format);
 
     base.join().unwrap();
 }
 
-fn load_and_print_wowm_files(write_flatbuffer_data: bool, format: bool) {
+fn load_and_print_wowm_files(format: bool) {
     let o = parse_objects_in_directory(&wowm_directory(), format);
 
     wireshark_printer::print_wireshark(&o);
@@ -140,7 +139,7 @@ fn load_and_print_wowm_files(write_flatbuffer_data: bool, format: bool) {
 
     write_world_opcodes(&o);
 
-    write_intermediate_representation(&o, write_flatbuffer_data);
+    write_intermediate_representation(&o);
 
     write_ember_schema(&o);
 

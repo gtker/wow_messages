@@ -662,6 +662,26 @@
               }
             }
           }
+        },
+        "Mask": {
+          "metadata": {
+            "description": "One element per bit in the mask. Unset bits are null. Set bits contain exactly one of `Integer` or `SubObject`."
+          },
+          "properties": {
+            "content": {
+              "elements": {
+                "nullable": true,
+                "optionalProperties": {
+                  "Integer": {
+                    "type": "string"
+                  },
+                  "SubObject": {
+                    "ref": "test_case_member"
+                  }
+                }
+              }
+            }
+          }
         }
       }
     },
