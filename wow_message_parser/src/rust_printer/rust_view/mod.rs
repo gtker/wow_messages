@@ -491,6 +491,7 @@ fn create_struct_member_definition(
             max_size: *max_size,
         },
         Type::AuraMask => RustType::AuraMask,
+        Type::NegativeAuraMask => RustType::NegativeAuraMask,
         Type::SizedCString => RustType::SizedCString,
         Type::AchievementDoneArray => RustType::AchievementDoneArray,
         Type::AchievementInProgressArray => RustType::AchievementInProgressArray,

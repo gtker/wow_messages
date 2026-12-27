@@ -261,7 +261,87 @@ fn print_container_example_definition(
                 }
             }
         }
-        Type::AuraMask => unimplemented!("AuraMask example"),
+        Type::AuraMask | Type::NegativeAuraMask => {
+            let is_negative = matches!(d.ty(), Type::NegativeAuraMask);
+
+            let (mask_size, parse_body): (
+                IntegerType,
+                fn(&mut Writer, &StructMemberDefinition, &mut Iter<u8>, &mut HashMap<String, i128>),
+            ) = if tags.contains_vanilla() && !is_negative {
+                (IntegerType::U32, |s, d, bytes, values| {
+                    print_container_example_integer_definition(
+                        s,
+                        d,
+                        bytes,
+                        values,
+                        &IntegerType::U16,
+                    );
+                    s.wln(" // AuraMask.aura");
+                }
+                    as _)
+            } else if tags.contains_vanilla() && is_negative {
+                (IntegerType::U16, |s, d, bytes, values| {
+                    print_container_example_integer_definition(
+                        s,
+                        d,
+                        bytes,
+                        values,
+                        &IntegerType::U16,
+                    );
+                    s.wln(" // AuraMask.aura");
+                }
+                    as _)
+            } else if tags.contains_tbc() {
+                (IntegerType::U64, |s, d, bytes, values| {
+                    print_container_example_integer_definition(
+                        s,
+                        d,
+                        bytes,
+                        values,
+                        &IntegerType::U16,
+                    );
+                    s.wln(" // AuraMask.aura");
+                    print_container_example_integer_definition(
+                        s,
+                        d,
+                        bytes,
+                        values,
+                        &IntegerType::U8,
+                    );
+                    s.wln(" // AuraMask.unknown");
+                }
+                    as _)
+            } else {
+                (IntegerType::U64, |s, d, bytes, values| {
+                    print_container_example_integer_definition(
+                        s,
+                        d,
+                        bytes,
+                        values,
+                        &IntegerType::U32,
+                    );
+                    s.wln(" // AuraMask.aura");
+                    print_container_example_integer_definition(
+                        s,
+                        d,
+                        bytes,
+                        values,
+                        &IntegerType::U8,
+                    );
+                    s.wln(" // AuraMask.unknown");
+                }
+                    as _)
+            };
+
+            let mask = print_container_example_integer_definition(s, d, bytes, values, &mask_size);
+            s.wln(" // AuraMask.mask");
+
+            for bit in 0..(mask_size.size() * 8) {
+                if (mask & 1 << bit) != 0 {
+                    parse_body(s, d, bytes, values);
+                }
+            }
+        }
         Type::SizedCString => {
             let b = bytes.take(4).cloned().collect::<Vec<u8>>();
 
@@ -613,7 +693,7 @@ fn print_container_field(
                 Type::InspectTalentGearMask => {
                     format!("[{}](../types/inspect-talent-gear-mask.md)", d.ty().str())
                 }
-                Type::AuraMask => {
+                Type::AuraMask | Type::NegativeAuraMask => {
                     format!("[{}](../types/aura-mask.md)", d.ty().str())
                 }
                 Type::Array(array) => match array.ty() {

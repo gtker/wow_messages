@@ -330,7 +330,8 @@ pub(crate) fn print_write_definition(
         | Type::EnchantMask
         | Type::InspectTalentGearMask
         | Type::UpdateMask { .. }
-        | Type::AuraMask => {
+        | Type::AuraMask
+        | Type::NegativeAuraMask => {
             s.wln(format!("{variable}.write_into_vec(&mut w){postfix}?;",));
         }
 

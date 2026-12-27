@@ -6,6 +6,10 @@ pub struct EnchantMask {
 impl EnchantMask {
     const MAX_CAPACITY: usize = 16;
 
+    pub fn new(inners: [Option<u16>; Self::MAX_CAPACITY]) -> Self {
+        Self { inners }
+    }
+
     pub(crate) fn read(mut r: impl std::io::Read) -> Result<Self, std::io::Error> {
         let mut inners = [None; Self::MAX_CAPACITY];
         let bit_pattern: u16 = crate::util::read_u16_le(&mut r)?;

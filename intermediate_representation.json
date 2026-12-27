@@ -208464,8 +208464,8 @@
         "tests": [],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/social/smsg_party_member_stats.wowm",
-          "start_position": 140,
-          "end_position": 146
+          "start_position": 143,
+          "end_position": 149
         },
         "only_has_io_error": true,
         "has_manual_size_field": false,
@@ -208545,8 +208545,8 @@
         "tests": [],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/social/smsg_party_member_stats.wowm",
-          "start_position": 219,
-          "end_position": 225
+          "start_position": 222,
+          "end_position": 228
         },
         "only_has_io_error": true,
         "has_manual_size_field": false,
@@ -318205,7 +318205,61 @@
             }
           }
         },
-        "tests": [],
+        "tests": [
+          {
+            "subject": "CMSG_GROUP_UNINVITE_GUID",
+            "members": [
+              {
+                "variable_name": "guid",
+                "value": {
+                  "test_value_tag": "Guid",
+                  "content": {
+                    "value": "2",
+                    "original_string": "2"
+                  }
+                },
+                "tags": {}
+              }
+            ],
+            "raw_bytes": [
+              0,
+              12,
+              118,
+              0,
+              0,
+              0,
+              2,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "tags": {
+              "version": {
+                "version_type_tag": "world",
+                "version_type": {
+                  "world_version_tag": "specific",
+                  "versions": [
+                    {
+                      "major": 1,
+                      "minor": 12,
+                      "patch": null,
+                      "build": null
+                    }
+                  ]
+                }
+              }
+            },
+            "file_info": {
+              "file_name": "wow_message_parser/wowm/world/social/cmsg_group_uninvite_guid.wowm",
+              "start_position": 14,
+              "end_position": 22
+            }
+          }
+        ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/social/cmsg_group_uninvite_guid.wowm",
           "start_position": 1,
@@ -321286,7 +321340,7 @@
         "sizes": {
           "constant_sized": false,
           "minimum_size": 5,
-          "maximum_size": 4542
+          "maximum_size": 4478
         },
         "members": [
           {
@@ -321960,7 +322014,7 @@
                   "struct_member_content": {
                     "name": "negative_auras",
                     "data_type": {
-                      "data_type_tag": "AuraMask"
+                      "data_type_tag": "NegativeAuraMask"
                     },
                     "constant_value": null,
                     "used_as_size_in": null,
@@ -322486,6 +322540,57 @@
               "part_of_separate_if_statement": false,
               "is_else_if_flag": false
             }
+          },
+          {
+            "struct_member_tag": "IfStatement",
+            "struct_member_content": {
+              "variable_name": "mask",
+              "values": [
+                "PET_AURAS_NEGATIVE"
+              ],
+              "members": [
+                {
+                  "struct_member_tag": "Definition",
+                  "struct_member_content": {
+                    "name": "pet_negative_auras",
+                    "data_type": {
+                      "data_type_tag": "NegativeAuraMask"
+                    },
+                    "constant_value": null,
+                    "used_as_size_in": null,
+                    "size_of_fields_before_size": null,
+                    "used_in_if": false,
+                    "tags": {}
+                  }
+                }
+              ],
+              "else_if_statements": [],
+              "original_type": {
+                "data_type_tag": "Flag",
+                "type_name": "GroupUpdateFlags",
+                "integer_type": "U32",
+                "tags": {
+                  "version": {
+                    "version_type_tag": "world",
+                    "version_type": {
+                      "world_version_tag": "specific",
+                      "versions": [
+                        {
+                          "major": 1,
+                          "minor": 12,
+                          "patch": null,
+                          "build": null
+                        }
+                      ]
+                    }
+                  }
+                },
+                "upcast": false
+              },
+              "definer_type": "Flag",
+              "part_of_separate_if_statement": false,
+              "is_else_if_flag": false
+            }
           }
         ],
         "tags": {
@@ -322504,11 +322609,553 @@
             }
           }
         },
-        "tests": [],
+        "tests": [
+          {
+            "subject": "SMSG_PARTY_MEMBER_STATS",
+            "members": [
+              {
+                "variable_name": "guid",
+                "value": {
+                  "test_value_tag": "Guid",
+                  "content": {
+                    "value": "4",
+                    "original_string": "4"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "mask",
+                "value": {
+                  "test_value_tag": "Flag",
+                  "content": [
+                    "STATUS"
+                  ]
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "status",
+                "value": {
+                  "test_value_tag": "Flag",
+                  "content": [
+                    "OFFLINE"
+                  ]
+                },
+                "tags": {}
+              }
+            ],
+            "raw_bytes": [
+              0,
+              9,
+              126,
+              0,
+              1,
+              4,
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "tags": {
+              "version": {
+                "version_type_tag": "world",
+                "version_type": {
+                  "world_version_tag": "specific",
+                  "versions": [
+                    {
+                      "major": 1,
+                      "minor": 12,
+                      "patch": null,
+                      "build": null
+                    }
+                  ]
+                }
+              }
+            },
+            "file_info": {
+              "file_name": "wow_message_parser/wowm/world/social/smsg_party_member_stats.wowm",
+              "start_position": 230,
+              "end_position": 242
+            }
+          },
+          {
+            "subject": "SMSG_PARTY_MEMBER_STATS",
+            "members": [
+              {
+                "variable_name": "guid",
+                "value": {
+                  "test_value_tag": "Guid",
+                  "content": {
+                    "value": "3",
+                    "original_string": "3"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "mask",
+                "value": {
+                  "test_value_tag": "Flag",
+                  "content": [
+                    "STATUS",
+                    "CUR_HP",
+                    "MAX_HP",
+                    "POWER_TYPE",
+                    "CUR_POWER",
+                    "MAX_POWER",
+                    "LEVEL",
+                    "ZONE",
+                    "POSITION",
+                    "AURAS",
+                    "AURAS_NEGATIVE",
+                    "PET_GUID",
+                    "PET_NAME",
+                    "PET_MODEL_ID",
+                    "PET_CUR_HP",
+                    "PET_MAX_HP",
+                    "PET_POWER_TYPE",
+                    "PET_CUR_POWER",
+                    "PET_MAX_POWER",
+                    "PET_AURAS",
+                    "PET_AURAS_NEGATIVE"
+                  ]
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "status",
+                "value": {
+                  "test_value_tag": "Flag",
+                  "content": [
+                    "ONLINE"
+                  ]
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "current_health",
+                "value": {
+                  "test_value_tag": "Integer",
+                  "content": {
+                    "value": "1974",
+                    "original_string": "1974"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "max_health",
+                "value": {
+                  "test_value_tag": "Integer",
+                  "content": {
+                    "value": "1974",
+                    "original_string": "1974"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "power",
+                "value": {
+                  "test_value_tag": "Enum",
+                  "content": {
+                    "value": "0",
+                    "original_string": "MANA"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "current_power",
+                "value": {
+                  "test_value_tag": "Integer",
+                  "content": {
+                    "value": "2743",
+                    "original_string": "2743"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "max_power",
+                "value": {
+                  "test_value_tag": "Integer",
+                  "content": {
+                    "value": "2743",
+                    "original_string": "2743"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "level",
+                "value": {
+                  "test_value_tag": "Level",
+                  "content": {
+                    "value": "60",
+                    "original_string": "60"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "area",
+                "value": {
+                  "test_value_tag": "Enum",
+                  "content": {
+                    "value": "1519",
+                    "original_string": "STORMWIND_CITY"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "position_x",
+                "value": {
+                  "test_value_tag": "Integer",
+                  "content": {
+                    "value": "56696",
+                    "original_string": "56696"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "position_y",
+                "value": {
+                  "test_value_tag": "Integer",
+                  "content": {
+                    "value": "615",
+                    "original_string": "615"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "auras",
+                "value": {
+                  "test_value_tag": "Mask",
+                  "content": [
+                    {
+                      "Integer": "687"
+                    },
+                    {
+                      "Integer": "5784"
+                    },
+                    {
+                      "Integer": "20763"
+                    },
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null
+                  ]
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "negative_auras",
+                "value": {
+                  "test_value_tag": "Mask",
+                  "content": [
+                    {
+                      "Integer": "122"
+                    },
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null
+                  ]
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "pet",
+                "value": {
+                  "test_value_tag": "Guid",
+                  "content": {
+                    "value": "0",
+                    "original_string": "0"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "pet_name",
+                "value": {
+                  "test_value_tag": "String",
+                  "content": ""
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "pet_display_id",
+                "value": {
+                  "test_value_tag": "Integer",
+                  "content": {
+                    "value": "0",
+                    "original_string": "0"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "pet_current_health",
+                "value": {
+                  "test_value_tag": "Integer",
+                  "content": {
+                    "value": "0",
+                    "original_string": "0"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "pet_max_health",
+                "value": {
+                  "test_value_tag": "Integer",
+                  "content": {
+                    "value": "0",
+                    "original_string": "0"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "pet_power_type",
+                "value": {
+                  "test_value_tag": "Enum",
+                  "content": {
+                    "value": "0",
+                    "original_string": "MANA"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "pet_current_power",
+                "value": {
+                  "test_value_tag": "Integer",
+                  "content": {
+                    "value": "0",
+                    "original_string": "0"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "pet_max_power",
+                "value": {
+                  "test_value_tag": "Integer",
+                  "content": {
+                    "value": "0",
+                    "original_string": "0"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "pet_auras",
+                "value": {
+                  "test_value_tag": "Mask",
+                  "content": [
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null
+                  ]
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "pet_negative_auras",
+                "value": {
+                  "test_value_tag": "Mask",
+                  "content": [
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null
+                  ]
+                },
+                "tags": {}
+              }
+            ],
+            "raw_bytes": [
+              0,
+              66,
+              126,
+              0,
+              1,
+              3,
+              255,
+              255,
+              31,
+              0,
+              1,
+              182,
+              7,
+              182,
+              7,
+              0,
+              183,
+              10,
+              183,
+              10,
+              60,
+              0,
+              239,
+              5,
+              120,
+              221,
+              103,
+              2,
+              7,
+              0,
+              0,
+              0,
+              175,
+              2,
+              152,
+              22,
+              27,
+              81,
+              1,
+              0,
+              122,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "tags": {
+              "version": {
+                "version_type_tag": "world",
+                "version_type": {
+                  "world_version_tag": "specific",
+                  "versions": [
+                    {
+                      "major": 1,
+                      "minor": 12,
+                      "patch": null,
+                      "build": null
+                    }
+                  ]
+                }
+              }
+            },
+            "file_info": {
+              "file_name": "wow_message_parser/wowm/world/social/smsg_party_member_stats.wowm",
+              "start_position": 244,
+              "end_position": 402
+            }
+          }
+        ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/social/smsg_party_member_stats.wowm",
           "start_position": 1,
-          "end_position": 70
+          "end_position": 73
         },
         "only_has_io_error": false,
         "has_manual_size_field": false,
@@ -322574,6 +323221,13 @@
               "PET_AURAS": [
                 {
                   "name": "pet_auras",
+                  "is_elseif_flag": false,
+                  "enum_part_of_separate_statements": false
+                }
+              ],
+              "PET_AURAS_NEGATIVE": [
+                {
+                  "name": "pet_negative_auras",
                   "is_elseif_flag": false,
                   "enum_part_of_separate_statements": false
                 }
@@ -323858,8 +324512,8 @@
         "tests": [],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/social/smsg_party_member_stats.wowm",
-          "start_position": 72,
-          "end_position": 138
+          "start_position": 75,
+          "end_position": 141
         },
         "only_has_io_error": false,
         "has_manual_size_field": false,
@@ -325242,8 +325896,8 @@
         "tests": [],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/social/smsg_party_member_stats.wowm",
-          "start_position": 148,
-          "end_position": 217
+          "start_position": 151,
+          "end_position": 220
         },
         "only_has_io_error": false,
         "has_manual_size_field": false,
@@ -478259,11 +478913,87 @@
             }
           }
         },
-        "tests": [],
+        "tests": [
+          {
+            "subject": "SMSG_FORCE_RUN_BACK_SPEED_CHANGE",
+            "members": [
+              {
+                "variable_name": "guid",
+                "value": {
+                  "test_value_tag": "Guid",
+                  "content": {
+                    "value": "4",
+                    "original_string": "4"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "move_event",
+                "value": {
+                  "test_value_tag": "Integer",
+                  "content": {
+                    "value": "1",
+                    "original_string": "1"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "speed",
+                "value": {
+                  "test_value_tag": "FloatingPoint",
+                  "content": {
+                    "value": 3.825,
+                    "original_string": "3.825"
+                  }
+                },
+                "tags": {}
+              }
+            ],
+            "raw_bytes": [
+              0,
+              12,
+              228,
+              0,
+              1,
+              4,
+              1,
+              0,
+              0,
+              0,
+              205,
+              204,
+              116,
+              64
+            ],
+            "tags": {
+              "version": {
+                "version_type_tag": "world",
+                "version_type": {
+                  "world_version_tag": "specific",
+                  "versions": [
+                    {
+                      "major": 1,
+                      "minor": 12,
+                      "patch": null,
+                      "build": null
+                    }
+                  ]
+                }
+              }
+            },
+            "file_info": {
+              "file_name": "wow_message_parser/wowm/world/movement/smsg/smsg_force_run_back_speed_change.wowm",
+              "start_position": 11,
+              "end_position": 23
+            }
+          }
+        ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/movement/smsg/smsg_force_run_back_speed_change.wowm",
-          "start_position": 3,
-          "end_position": 10
+          "start_position": 1,
+          "end_position": 9
         },
         "only_has_io_error": true,
         "has_manual_size_field": false,
@@ -479099,7 +479829,219 @@
             }
           }
         },
-        "tests": [],
+        "tests": [
+          {
+            "subject": "CMSG_FORCE_RUN_BACK_SPEED_CHANGE_ACK",
+            "members": [
+              {
+                "variable_name": "guid",
+                "value": {
+                  "test_value_tag": "Guid",
+                  "content": {
+                    "value": "4",
+                    "original_string": "4"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "movement_counter",
+                "value": {
+                  "test_value_tag": "Integer",
+                  "content": {
+                    "value": "1",
+                    "original_string": "1"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "info",
+                "value": {
+                  "test_value_tag": "SubObject",
+                  "content": {
+                    "type_name": "MovementInfo",
+                    "members": [
+                      {
+                        "variable_name": "flags",
+                        "value": {
+                          "test_value_tag": "Flag",
+                          "content": [
+                            "NONE"
+                          ]
+                        },
+                        "tags": {}
+                      },
+                      {
+                        "variable_name": "timestamp",
+                        "value": {
+                          "test_value_tag": "Integer",
+                          "content": {
+                            "value": "33905035",
+                            "original_string": "33905035"
+                          }
+                        },
+                        "tags": {}
+                      },
+                      {
+                        "variable_name": "position",
+                        "value": {
+                          "test_value_tag": "SubObject",
+                          "content": {
+                            "type_name": "Vector4d",
+                            "members": [
+                              {
+                                "variable_name": "x",
+                                "value": {
+                                  "test_value_tag": "FloatingPoint",
+                                  "content": {
+                                    "value": 10364.041,
+                                    "original_string": "10364.041"
+                                  }
+                                },
+                                "tags": {}
+                              },
+                              {
+                                "variable_name": "y",
+                                "value": {
+                                  "test_value_tag": "FloatingPoint",
+                                  "content": {
+                                    "value": 858.27185,
+                                    "original_string": "858.27185"
+                                  }
+                                },
+                                "tags": {}
+                              },
+                              {
+                                "variable_name": "z",
+                                "value": {
+                                  "test_value_tag": "FloatingPoint",
+                                  "content": {
+                                    "value": 1324.983,
+                                    "original_string": "1324.983"
+                                  }
+                                },
+                                "tags": {}
+                              },
+                              {
+                                "variable_name": "orientation",
+                                "value": {
+                                  "test_value_tag": "FloatingPoint",
+                                  "content": {
+                                    "value": 1.9844953,
+                                    "original_string": "1.9844953"
+                                  }
+                                },
+                                "tags": {}
+                              }
+                            ]
+                          }
+                        },
+                        "tags": {}
+                      },
+                      {
+                        "variable_name": "fall_time",
+                        "value": {
+                          "test_value_tag": "FloatingPoint",
+                          "content": {
+                            "value": 0.0,
+                            "original_string": "0.0"
+                          }
+                        },
+                        "tags": {}
+                      }
+                    ]
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "new_speed",
+                "value": {
+                  "test_value_tag": "FloatingPoint",
+                  "content": {
+                    "value": 3.825,
+                    "original_string": "3.825"
+                  }
+                },
+                "tags": {}
+              }
+            ],
+            "raw_bytes": [
+              0,
+              48,
+              229,
+              0,
+              0,
+              0,
+              4,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              139,
+              89,
+              5,
+              2,
+              42,
+              240,
+              33,
+              70,
+              102,
+              145,
+              86,
+              68,
+              117,
+              159,
+              165,
+              68,
+              241,
+              3,
+              254,
+              63,
+              0,
+              0,
+              0,
+              0,
+              205,
+              204,
+              116,
+              64
+            ],
+            "tags": {
+              "version": {
+                "version_type_tag": "world",
+                "version_type": {
+                  "world_version_tag": "specific",
+                  "versions": [
+                    {
+                      "major": 1,
+                      "minor": 12,
+                      "patch": null,
+                      "build": null
+                    }
+                  ]
+                }
+              }
+            },
+            "file_info": {
+              "file_name": "wow_message_parser/wowm/world/movement/cmsg/cmsg_force_run_back_speed_change_ack.wowm",
+              "start_position": 28,
+              "end_position": 62
+            }
+          }
+        ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/movement/cmsg/cmsg_force_run_back_speed_change_ack.wowm",
           "start_position": 1,
@@ -481489,11 +482431,87 @@
             }
           }
         },
-        "tests": [],
+        "tests": [
+          {
+            "subject": "SMSG_FORCE_SWIM_SPEED_CHANGE",
+            "members": [
+              {
+                "variable_name": "guid",
+                "value": {
+                  "test_value_tag": "Guid",
+                  "content": {
+                    "value": "4",
+                    "original_string": "4"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "move_event",
+                "value": {
+                  "test_value_tag": "Integer",
+                  "content": {
+                    "value": "2",
+                    "original_string": "2"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "speed",
+                "value": {
+                  "test_value_tag": "FloatingPoint",
+                  "content": {
+                    "value": 4.013889,
+                    "original_string": "4.013889"
+                  }
+                },
+                "tags": {}
+              }
+            ],
+            "raw_bytes": [
+              0,
+              12,
+              230,
+              0,
+              1,
+              4,
+              2,
+              0,
+              0,
+              0,
+              199,
+              113,
+              128,
+              64
+            ],
+            "tags": {
+              "version": {
+                "version_type_tag": "world",
+                "version_type": {
+                  "world_version_tag": "specific",
+                  "versions": [
+                    {
+                      "major": 1,
+                      "minor": 12,
+                      "patch": null,
+                      "build": null
+                    }
+                  ]
+                }
+              }
+            },
+            "file_info": {
+              "file_name": "wow_message_parser/wowm/world/movement/smsg/smsg_force_swim_speed_change.wowm",
+              "start_position": 11,
+              "end_position": 23
+            }
+          }
+        ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/movement/smsg/smsg_force_swim_speed_change.wowm",
-          "start_position": 3,
-          "end_position": 10
+          "start_position": 1,
+          "end_position": 9
         },
         "only_has_io_error": true,
         "has_manual_size_field": false,
@@ -482329,7 +483347,219 @@
             }
           }
         },
-        "tests": [],
+        "tests": [
+          {
+            "subject": "CMSG_FORCE_SWIM_SPEED_CHANGE_ACK",
+            "members": [
+              {
+                "variable_name": "guid",
+                "value": {
+                  "test_value_tag": "Guid",
+                  "content": {
+                    "value": "4",
+                    "original_string": "4"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "counter",
+                "value": {
+                  "test_value_tag": "Integer",
+                  "content": {
+                    "value": "2",
+                    "original_string": "2"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "info",
+                "value": {
+                  "test_value_tag": "SubObject",
+                  "content": {
+                    "type_name": "MovementInfo",
+                    "members": [
+                      {
+                        "variable_name": "flags",
+                        "value": {
+                          "test_value_tag": "Flag",
+                          "content": [
+                            "NONE"
+                          ]
+                        },
+                        "tags": {}
+                      },
+                      {
+                        "variable_name": "timestamp",
+                        "value": {
+                          "test_value_tag": "Integer",
+                          "content": {
+                            "value": "33905118",
+                            "original_string": "33905118"
+                          }
+                        },
+                        "tags": {}
+                      },
+                      {
+                        "variable_name": "position",
+                        "value": {
+                          "test_value_tag": "SubObject",
+                          "content": {
+                            "type_name": "Vector4d",
+                            "members": [
+                              {
+                                "variable_name": "x",
+                                "value": {
+                                  "test_value_tag": "FloatingPoint",
+                                  "content": {
+                                    "value": 10364.041,
+                                    "original_string": "10364.041"
+                                  }
+                                },
+                                "tags": {}
+                              },
+                              {
+                                "variable_name": "y",
+                                "value": {
+                                  "test_value_tag": "FloatingPoint",
+                                  "content": {
+                                    "value": 858.27185,
+                                    "original_string": "858.27185"
+                                  }
+                                },
+                                "tags": {}
+                              },
+                              {
+                                "variable_name": "z",
+                                "value": {
+                                  "test_value_tag": "FloatingPoint",
+                                  "content": {
+                                    "value": 1324.983,
+                                    "original_string": "1324.983"
+                                  }
+                                },
+                                "tags": {}
+                              },
+                              {
+                                "variable_name": "orientation",
+                                "value": {
+                                  "test_value_tag": "FloatingPoint",
+                                  "content": {
+                                    "value": 1.9844953,
+                                    "original_string": "1.9844953"
+                                  }
+                                },
+                                "tags": {}
+                              }
+                            ]
+                          }
+                        },
+                        "tags": {}
+                      },
+                      {
+                        "variable_name": "fall_time",
+                        "value": {
+                          "test_value_tag": "FloatingPoint",
+                          "content": {
+                            "value": 0.0,
+                            "original_string": "0.0"
+                          }
+                        },
+                        "tags": {}
+                      }
+                    ]
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "new_speed",
+                "value": {
+                  "test_value_tag": "FloatingPoint",
+                  "content": {
+                    "value": 4.013889,
+                    "original_string": "4.013889"
+                  }
+                },
+                "tags": {}
+              }
+            ],
+            "raw_bytes": [
+              0,
+              48,
+              231,
+              0,
+              0,
+              0,
+              4,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              2,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              222,
+              89,
+              5,
+              2,
+              42,
+              240,
+              33,
+              70,
+              102,
+              145,
+              86,
+              68,
+              117,
+              159,
+              165,
+              68,
+              241,
+              3,
+              254,
+              63,
+              0,
+              0,
+              0,
+              0,
+              199,
+              113,
+              128,
+              64
+            ],
+            "tags": {
+              "version": {
+                "version_type_tag": "world",
+                "version_type": {
+                  "world_version_tag": "specific",
+                  "versions": [
+                    {
+                      "major": 1,
+                      "minor": 12,
+                      "patch": null,
+                      "build": null
+                    }
+                  ]
+                }
+              }
+            },
+            "file_info": {
+              "file_name": "wow_message_parser/wowm/world/movement/cmsg/cmsg_force_swim_speed_change_ack.wowm",
+              "start_position": 28,
+              "end_position": 62
+            }
+          }
+        ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/movement/cmsg/cmsg_force_swim_speed_change_ack.wowm",
           "start_position": 1,
@@ -484879,7 +486109,68 @@
             }
           }
         },
-        "tests": [],
+        "tests": [
+          {
+            "subject": "SMSG_FORCE_MOVE_ROOT",
+            "members": [
+              {
+                "variable_name": "guid",
+                "value": {
+                  "test_value_tag": "Guid",
+                  "content": {
+                    "value": "3",
+                    "original_string": "3"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "counter",
+                "value": {
+                  "test_value_tag": "Integer",
+                  "content": {
+                    "value": "3",
+                    "original_string": "3"
+                  }
+                },
+                "tags": {}
+              }
+            ],
+            "raw_bytes": [
+              0,
+              8,
+              232,
+              0,
+              1,
+              3,
+              3,
+              0,
+              0,
+              0
+            ],
+            "tags": {
+              "version": {
+                "version_type_tag": "world",
+                "version_type": {
+                  "world_version_tag": "specific",
+                  "versions": [
+                    {
+                      "major": 1,
+                      "minor": 12,
+                      "patch": null,
+                      "build": null
+                    }
+                  ]
+                }
+              }
+            },
+            "file_info": {
+              "file_name": "wow_message_parser/wowm/world/movement/smsg/smsg_force_move_root.wowm",
+              "start_position": 20,
+              "end_position": 30
+            }
+          }
+        ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/movement/smsg/smsg_force_move_root.wowm",
           "start_position": 13,
@@ -485700,7 +486991,204 @@
             }
           }
         },
-        "tests": [],
+        "tests": [
+          {
+            "subject": "CMSG_FORCE_MOVE_ROOT_ACK",
+            "members": [
+              {
+                "variable_name": "guid",
+                "value": {
+                  "test_value_tag": "Guid",
+                  "content": {
+                    "value": "3",
+                    "original_string": "3"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "movement_counter",
+                "value": {
+                  "test_value_tag": "Integer",
+                  "content": {
+                    "value": "3",
+                    "original_string": "3"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "info",
+                "value": {
+                  "test_value_tag": "SubObject",
+                  "content": {
+                    "type_name": "MovementInfo",
+                    "members": [
+                      {
+                        "variable_name": "flags",
+                        "value": {
+                          "test_value_tag": "Flag",
+                          "content": [
+                            "ROOT"
+                          ]
+                        },
+                        "tags": {}
+                      },
+                      {
+                        "variable_name": "timestamp",
+                        "value": {
+                          "test_value_tag": "Integer",
+                          "content": {
+                            "value": "33788189",
+                            "original_string": "33788189"
+                          }
+                        },
+                        "tags": {}
+                      },
+                      {
+                        "variable_name": "position",
+                        "value": {
+                          "test_value_tag": "SubObject",
+                          "content": {
+                            "type_name": "Vector4d",
+                            "members": [
+                              {
+                                "variable_name": "x",
+                                "value": {
+                                  "test_value_tag": "FloatingPoint",
+                                  "content": {
+                                    "value": -8840.781,
+                                    "original_string": "-8840.781"
+                                  }
+                                },
+                                "tags": {}
+                              },
+                              {
+                                "variable_name": "y",
+                                "value": {
+                                  "test_value_tag": "FloatingPoint",
+                                  "content": {
+                                    "value": 615.5274,
+                                    "original_string": "615.5274"
+                                  }
+                                },
+                                "tags": {}
+                              },
+                              {
+                                "variable_name": "z",
+                                "value": {
+                                  "test_value_tag": "FloatingPoint",
+                                  "content": {
+                                    "value": 92.82315,
+                                    "original_string": "92.82315"
+                                  }
+                                },
+                                "tags": {}
+                              },
+                              {
+                                "variable_name": "orientation",
+                                "value": {
+                                  "test_value_tag": "FloatingPoint",
+                                  "content": {
+                                    "value": 3.837476,
+                                    "original_string": "3.837476"
+                                  }
+                                },
+                                "tags": {}
+                              }
+                            ]
+                          }
+                        },
+                        "tags": {}
+                      },
+                      {
+                        "variable_name": "fall_time",
+                        "value": {
+                          "test_value_tag": "FloatingPoint",
+                          "content": {
+                            "value": 2.72e-43,
+                            "original_string": "0.000000000000000000000000000000000000000000272"
+                          }
+                        },
+                        "tags": {}
+                      }
+                    ]
+                  }
+                },
+                "tags": {}
+              }
+            ],
+            "raw_bytes": [
+              0,
+              44,
+              233,
+              0,
+              0,
+              0,
+              3,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              3,
+              0,
+              0,
+              0,
+              0,
+              16,
+              0,
+              0,
+              29,
+              145,
+              3,
+              2,
+              32,
+              35,
+              10,
+              198,
+              193,
+              225,
+              25,
+              68,
+              116,
+              165,
+              185,
+              66,
+              53,
+              153,
+              117,
+              64,
+              194,
+              0,
+              0,
+              0
+            ],
+            "tags": {
+              "version": {
+                "version_type_tag": "world",
+                "version_type": {
+                  "world_version_tag": "specific",
+                  "versions": [
+                    {
+                      "major": 1,
+                      "minor": 12,
+                      "patch": null,
+                      "build": null
+                    }
+                  ]
+                }
+              }
+            },
+            "file_info": {
+              "file_name": "wow_message_parser/wowm/world/movement/cmsg/cmsg_force_move_root_ack.wowm",
+              "start_position": 25,
+              "end_position": 57
+            }
+          }
+        ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/movement/cmsg/cmsg_force_move_root_ack.wowm",
           "start_position": 1,
@@ -488207,7 +489695,68 @@
             }
           }
         },
-        "tests": [],
+        "tests": [
+          {
+            "subject": "SMSG_FORCE_MOVE_UNROOT",
+            "members": [
+              {
+                "variable_name": "guid",
+                "value": {
+                  "test_value_tag": "Guid",
+                  "content": {
+                    "value": "3",
+                    "original_string": "3"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "counter",
+                "value": {
+                  "test_value_tag": "Integer",
+                  "content": {
+                    "value": "4",
+                    "original_string": "4"
+                  }
+                },
+                "tags": {}
+              }
+            ],
+            "raw_bytes": [
+              0,
+              8,
+              234,
+              0,
+              1,
+              3,
+              4,
+              0,
+              0,
+              0
+            ],
+            "tags": {
+              "version": {
+                "version_type_tag": "world",
+                "version_type": {
+                  "world_version_tag": "specific",
+                  "versions": [
+                    {
+                      "major": 1,
+                      "minor": 12,
+                      "patch": null,
+                      "build": null
+                    }
+                  ]
+                }
+              }
+            },
+            "file_info": {
+              "file_name": "wow_message_parser/wowm/world/movement/smsg/smsg_force_move_unroot.wowm",
+              "start_position": 20,
+              "end_position": 30
+            }
+          }
+        ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/movement/smsg/smsg_force_move_unroot.wowm",
           "start_position": 13,
@@ -489028,7 +490577,264 @@
             }
           }
         },
-        "tests": [],
+        "tests": [
+          {
+            "subject": "CMSG_FORCE_MOVE_UNROOT_ACK",
+            "members": [
+              {
+                "variable_name": "guid",
+                "value": {
+                  "test_value_tag": "Guid",
+                  "content": {
+                    "value": "3",
+                    "original_string": "3"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "movement_counter",
+                "value": {
+                  "test_value_tag": "Integer",
+                  "content": {
+                    "value": "4",
+                    "original_string": "4"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "info",
+                "value": {
+                  "test_value_tag": "SubObject",
+                  "content": {
+                    "type_name": "MovementInfo",
+                    "members": [
+                      {
+                        "variable_name": "flags",
+                        "value": {
+                          "test_value_tag": "Flag",
+                          "content": [
+                            "JUMPING"
+                          ]
+                        },
+                        "tags": {}
+                      },
+                      {
+                        "variable_name": "timestamp",
+                        "value": {
+                          "test_value_tag": "Integer",
+                          "content": {
+                            "value": "33796146",
+                            "original_string": "33796146"
+                          }
+                        },
+                        "tags": {}
+                      },
+                      {
+                        "variable_name": "position",
+                        "value": {
+                          "test_value_tag": "SubObject",
+                          "content": {
+                            "type_name": "Vector4d",
+                            "members": [
+                              {
+                                "variable_name": "x",
+                                "value": {
+                                  "test_value_tag": "FloatingPoint",
+                                  "content": {
+                                    "value": -8840.781,
+                                    "original_string": "-8840.781"
+                                  }
+                                },
+                                "tags": {}
+                              },
+                              {
+                                "variable_name": "y",
+                                "value": {
+                                  "test_value_tag": "FloatingPoint",
+                                  "content": {
+                                    "value": 615.5274,
+                                    "original_string": "615.5274"
+                                  }
+                                },
+                                "tags": {}
+                              },
+                              {
+                                "variable_name": "z",
+                                "value": {
+                                  "test_value_tag": "FloatingPoint",
+                                  "content": {
+                                    "value": 92.82315,
+                                    "original_string": "92.82315"
+                                  }
+                                },
+                                "tags": {}
+                              },
+                              {
+                                "variable_name": "orientation",
+                                "value": {
+                                  "test_value_tag": "FloatingPoint",
+                                  "content": {
+                                    "value": 3.837476,
+                                    "original_string": "3.837476"
+                                  }
+                                },
+                                "tags": {}
+                              }
+                            ]
+                          }
+                        },
+                        "tags": {}
+                      },
+                      {
+                        "variable_name": "fall_time",
+                        "value": {
+                          "test_value_tag": "FloatingPoint",
+                          "content": {
+                            "value": 0.0,
+                            "original_string": "0.0"
+                          }
+                        },
+                        "tags": {}
+                      },
+                      {
+                        "variable_name": "z_speed",
+                        "value": {
+                          "test_value_tag": "FloatingPoint",
+                          "content": {
+                            "value": 0.0,
+                            "original_string": "0.0"
+                          }
+                        },
+                        "tags": {}
+                      },
+                      {
+                        "variable_name": "cos_angle",
+                        "value": {
+                          "test_value_tag": "FloatingPoint",
+                          "content": {
+                            "value": -0.7674877,
+                            "original_string": "-0.7674877"
+                          }
+                        },
+                        "tags": {}
+                      },
+                      {
+                        "variable_name": "sin_angle",
+                        "value": {
+                          "test_value_tag": "FloatingPoint",
+                          "content": {
+                            "value": -0.64106363,
+                            "original_string": "-0.64106363"
+                          }
+                        },
+                        "tags": {}
+                      },
+                      {
+                        "variable_name": "xy_speed",
+                        "value": {
+                          "test_value_tag": "FloatingPoint",
+                          "content": {
+                            "value": 0.0,
+                            "original_string": "0.0"
+                          }
+                        },
+                        "tags": {}
+                      }
+                    ]
+                  }
+                },
+                "tags": {}
+              }
+            ],
+            "raw_bytes": [
+              0,
+              60,
+              235,
+              0,
+              0,
+              0,
+              3,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              4,
+              0,
+              0,
+              0,
+              0,
+              32,
+              0,
+              0,
+              50,
+              176,
+              3,
+              2,
+              32,
+              35,
+              10,
+              198,
+              193,
+              225,
+              25,
+              68,
+              116,
+              165,
+              185,
+              66,
+              53,
+              153,
+              117,
+              64,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              19,
+              122,
+              68,
+              191,
+              191,
+              28,
+              36,
+              191,
+              0,
+              0,
+              0,
+              0
+            ],
+            "tags": {
+              "version": {
+                "version_type_tag": "world",
+                "version_type": {
+                  "world_version_tag": "specific",
+                  "versions": [
+                    {
+                      "major": 1,
+                      "minor": 12,
+                      "patch": null,
+                      "build": null
+                    }
+                  ]
+                }
+              }
+            },
+            "file_info": {
+              "file_name": "wow_message_parser/wowm/world/movement/cmsg/cmsg_force_move_unroot_ack.wowm",
+              "start_position": 25,
+              "end_position": 65
+            }
+          }
+        ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/movement/cmsg/cmsg_force_move_unroot_ack.wowm",
           "start_position": 1,
@@ -586430,11 +588236,123 @@
             }
           }
         },
-        "tests": [],
+        "tests": [
+          {
+            "subject": "SMSG_QUESTUPDATE_ADD_KILL",
+            "members": [
+              {
+                "variable_name": "quest_id",
+                "value": {
+                  "test_value_tag": "Integer",
+                  "content": {
+                    "value": "456",
+                    "original_string": "456"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "creature_id",
+                "value": {
+                  "test_value_tag": "Integer",
+                  "content": {
+                    "value": "1984",
+                    "original_string": "1984"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "kill_count",
+                "value": {
+                  "test_value_tag": "Integer",
+                  "content": {
+                    "value": "1",
+                    "original_string": "1"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "required_kill_count",
+                "value": {
+                  "test_value_tag": "Integer",
+                  "content": {
+                    "value": "4",
+                    "original_string": "4"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "guid",
+                "value": {
+                  "test_value_tag": "Guid",
+                  "content": {
+                    "value": "17379390995308787523",
+                    "original_string": "17379390995308787523"
+                  }
+                },
+                "tags": {}
+              }
+            ],
+            "raw_bytes": [
+              0,
+              26,
+              153,
+              1,
+              200,
+              1,
+              0,
+              0,
+              192,
+              7,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              4,
+              0,
+              0,
+              0,
+              67,
+              183,
+              0,
+              192,
+              7,
+              0,
+              48,
+              241
+            ],
+            "tags": {
+              "version": {
+                "version_type_tag": "world",
+                "version_type": {
+                  "world_version_tag": "specific",
+                  "versions": [
+                    {
+                      "major": 1,
+                      "minor": 12,
+                      "patch": null,
+                      "build": null
+                    }
+                  ]
+                }
+              }
+            },
+            "file_info": {
+              "file_name": "wow_message_parser/wowm/world/quest/smsg_questupdate_add_kill.wowm",
+              "start_position": 12,
+              "end_position": 28
+            }
+          }
+        ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/quest/smsg_questupdate_add_kill.wowm",
-          "start_position": 3,
-          "end_position": 11
+          "start_position": 1,
+          "end_position": 10
         },
         "only_has_io_error": true,
         "has_manual_size_field": false,
@@ -742018,7 +743936,7 @@
         "sizes": {
           "constant_sized": false,
           "minimum_size": 5,
-          "maximum_size": 4410
+          "maximum_size": 4478
         },
         "members": [
           {
@@ -742684,6 +744602,57 @@
             "struct_member_content": {
               "variable_name": "mask",
               "values": [
+                "AURAS_NEGATIVE"
+              ],
+              "members": [
+                {
+                  "struct_member_tag": "Definition",
+                  "struct_member_content": {
+                    "name": "negative_auras",
+                    "data_type": {
+                      "data_type_tag": "NegativeAuraMask"
+                    },
+                    "constant_value": null,
+                    "used_as_size_in": null,
+                    "size_of_fields_before_size": null,
+                    "used_in_if": false,
+                    "tags": {}
+                  }
+                }
+              ],
+              "else_if_statements": [],
+              "original_type": {
+                "data_type_tag": "Flag",
+                "type_name": "GroupUpdateFlags",
+                "integer_type": "U32",
+                "tags": {
+                  "version": {
+                    "version_type_tag": "world",
+                    "version_type": {
+                      "world_version_tag": "specific",
+                      "versions": [
+                        {
+                          "major": 1,
+                          "minor": 12,
+                          "patch": null,
+                          "build": null
+                        }
+                      ]
+                    }
+                  }
+                },
+                "upcast": false
+              },
+              "definer_type": "Flag",
+              "part_of_separate_if_statement": false,
+              "is_else_if_flag": false
+            }
+          },
+          {
+            "struct_member_tag": "IfStatement",
+            "struct_member_content": {
+              "variable_name": "mask",
+              "values": [
                 "PET_GUID"
               ],
               "members": [
@@ -743167,6 +745136,57 @@
               "part_of_separate_if_statement": false,
               "is_else_if_flag": false
             }
+          },
+          {
+            "struct_member_tag": "IfStatement",
+            "struct_member_content": {
+              "variable_name": "mask",
+              "values": [
+                "PET_AURAS_NEGATIVE"
+              ],
+              "members": [
+                {
+                  "struct_member_tag": "Definition",
+                  "struct_member_content": {
+                    "name": "pet_negative_auras",
+                    "data_type": {
+                      "data_type_tag": "NegativeAuraMask"
+                    },
+                    "constant_value": null,
+                    "used_as_size_in": null,
+                    "size_of_fields_before_size": null,
+                    "used_in_if": false,
+                    "tags": {}
+                  }
+                }
+              ],
+              "else_if_statements": [],
+              "original_type": {
+                "data_type_tag": "Flag",
+                "type_name": "GroupUpdateFlags",
+                "integer_type": "U32",
+                "tags": {
+                  "version": {
+                    "version_type_tag": "world",
+                    "version_type": {
+                      "world_version_tag": "specific",
+                      "versions": [
+                        {
+                          "major": 1,
+                          "minor": 12,
+                          "patch": null,
+                          "build": null
+                        }
+                      ]
+                    }
+                  }
+                },
+                "upcast": false
+              },
+              "definer_type": "Flag",
+              "part_of_separate_if_statement": false,
+              "is_else_if_flag": false
+            }
           }
         ],
         "tags": {
@@ -743185,11 +745205,514 @@
             }
           }
         },
-        "tests": [],
+        "tests": [
+          {
+            "subject": "SMSG_PARTY_MEMBER_STATS_FULL",
+            "members": [
+              {
+                "variable_name": "player",
+                "value": {
+                  "test_value_tag": "Guid",
+                  "content": {
+                    "value": "3",
+                    "original_string": "3"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "mask",
+                "value": {
+                  "test_value_tag": "Flag",
+                  "content": [
+                    "STATUS",
+                    "CUR_HP",
+                    "MAX_HP",
+                    "POWER_TYPE",
+                    "CUR_POWER",
+                    "MAX_POWER",
+                    "LEVEL",
+                    "ZONE",
+                    "POSITION",
+                    "AURAS",
+                    "AURAS_NEGATIVE",
+                    "PET_GUID",
+                    "PET_NAME",
+                    "PET_MODEL_ID",
+                    "PET_CUR_HP",
+                    "PET_MAX_HP",
+                    "PET_POWER_TYPE",
+                    "PET_CUR_POWER",
+                    "PET_MAX_POWER",
+                    "PET_AURAS",
+                    "PET_AURAS_NEGATIVE"
+                  ]
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "status",
+                "value": {
+                  "test_value_tag": "Flag",
+                  "content": [
+                    "ONLINE",
+                    "PVP"
+                  ]
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "current_health",
+                "value": {
+                  "test_value_tag": "Integer",
+                  "content": {
+                    "value": "1974",
+                    "original_string": "1974"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "max_health",
+                "value": {
+                  "test_value_tag": "Integer",
+                  "content": {
+                    "value": "1974",
+                    "original_string": "1974"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "power",
+                "value": {
+                  "test_value_tag": "Enum",
+                  "content": {
+                    "value": "0",
+                    "original_string": "MANA"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "current_power",
+                "value": {
+                  "test_value_tag": "Integer",
+                  "content": {
+                    "value": "2405",
+                    "original_string": "2405"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "max_power",
+                "value": {
+                  "test_value_tag": "Integer",
+                  "content": {
+                    "value": "2743",
+                    "original_string": "2743"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "level",
+                "value": {
+                  "test_value_tag": "Level",
+                  "content": {
+                    "value": "60",
+                    "original_string": "60"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "area",
+                "value": {
+                  "test_value_tag": "Enum",
+                  "content": {
+                    "value": "1519",
+                    "original_string": "STORMWIND_CITY"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "position_x",
+                "value": {
+                  "test_value_tag": "Integer",
+                  "content": {
+                    "value": "56696",
+                    "original_string": "56696"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "position_y",
+                "value": {
+                  "test_value_tag": "Integer",
+                  "content": {
+                    "value": "615",
+                    "original_string": "615"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "auras",
+                "value": {
+                  "test_value_tag": "Mask",
+                  "content": [
+                    {
+                      "Integer": "23829"
+                    },
+                    {
+                      "Integer": "687"
+                    },
+                    {
+                      "Integer": "25228"
+                    },
+                    {
+                      "Integer": "20763"
+                    },
+                    {
+                      "Integer": "5784"
+                    },
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null
+                  ]
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "negative_auras",
+                "value": {
+                  "test_value_tag": "Mask",
+                  "content": [
+                    {
+                      "Integer": "122"
+                    },
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null
+                  ]
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "pet",
+                "value": {
+                  "test_value_tag": "Guid",
+                  "content": {
+                    "value": "17383894562354757678",
+                    "original_string": "17383894562354757678"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "pet_name",
+                "value": {
+                  "test_value_tag": "String",
+                  "content": "Piprai"
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "pet_display_id",
+                "value": {
+                  "test_value_tag": "Integer",
+                  "content": {
+                    "value": "4449",
+                    "original_string": "4449"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "pet_current_health",
+                "value": {
+                  "test_value_tag": "Integer",
+                  "content": {
+                    "value": "884",
+                    "original_string": "884"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "pet_max_health",
+                "value": {
+                  "test_value_tag": "Integer",
+                  "content": {
+                    "value": "884",
+                    "original_string": "884"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "pet_power_type",
+                "value": {
+                  "test_value_tag": "Enum",
+                  "content": {
+                    "value": "0",
+                    "original_string": "MANA"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "pet_current_power",
+                "value": {
+                  "test_value_tag": "Integer",
+                  "content": {
+                    "value": "2182",
+                    "original_string": "2182"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "pet_max_power",
+                "value": {
+                  "test_value_tag": "Integer",
+                  "content": {
+                    "value": "2182",
+                    "original_string": "2182"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "pet_auras",
+                "value": {
+                  "test_value_tag": "Mask",
+                  "content": [
+                    {
+                      "Integer": "23829"
+                    },
+                    {
+                      "Integer": "4511"
+                    },
+                    {
+                      "Integer": "25228"
+                    },
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null
+                  ]
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "pet_negative_auras",
+                "value": {
+                  "test_value_tag": "Mask",
+                  "content": [
+                    {
+                      "Integer": "122"
+                    },
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null
+                  ]
+                },
+                "tags": {}
+              }
+            ],
+            "raw_bytes": [
+              0,
+              84,
+              242,
+              2,
+              1,
+              3,
+              255,
+              255,
+              31,
+              0,
+              3,
+              182,
+              7,
+              182,
+              7,
+              0,
+              101,
+              9,
+              183,
+              10,
+              60,
+              0,
+              239,
+              5,
+              120,
+              221,
+              103,
+              2,
+              31,
+              0,
+              0,
+              0,
+              21,
+              93,
+              175,
+              2,
+              140,
+              98,
+              27,
+              81,
+              152,
+              22,
+              1,
+              0,
+              122,
+              0,
+              46,
+              0,
+              0,
+              42,
+              0,
+              0,
+              64,
+              241,
+              80,
+              105,
+              112,
+              114,
+              97,
+              105,
+              0,
+              97,
+              17,
+              116,
+              3,
+              116,
+              3,
+              0,
+              134,
+              8,
+              134,
+              8,
+              7,
+              0,
+              0,
+              0,
+              21,
+              93,
+              159,
+              17,
+              140,
+              98,
+              1,
+              0,
+              122,
+              0
+            ],
+            "tags": {
+              "version": {
+                "version_type_tag": "world",
+                "version_type": {
+                  "world_version_tag": "specific",
+                  "versions": [
+                    {
+                      "major": 1,
+                      "minor": 12,
+                      "patch": null,
+                      "build": null
+                    }
+                  ]
+                }
+              }
+            },
+            "file_info": {
+              "file_name": "wow_message_parser/wowm/world/social/smsg_party_member_stats_full.wowm",
+              "start_position": 215,
+              "end_position": 379
+            }
+          }
+        ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/social/smsg_party_member_stats_full.wowm",
           "start_position": 1,
-          "end_position": 67
+          "end_position": 73
         },
         "only_has_io_error": false,
         "has_manual_size_field": false,
@@ -743206,6 +745729,13 @@
               "AURAS": [
                 {
                   "name": "auras",
+                  "is_elseif_flag": false,
+                  "enum_part_of_separate_statements": false
+                }
+              ],
+              "AURAS_NEGATIVE": [
+                {
+                  "name": "negative_auras",
                   "is_elseif_flag": false,
                   "enum_part_of_separate_statements": false
                 }
@@ -743248,6 +745778,13 @@
               "PET_AURAS": [
                 {
                   "name": "pet_auras",
+                  "is_elseif_flag": false,
+                  "enum_part_of_separate_statements": false
+                }
+              ],
+              "PET_AURAS_NEGATIVE": [
+                {
+                  "name": "pet_negative_auras",
                   "is_elseif_flag": false,
                   "enum_part_of_separate_statements": false
                 }
@@ -744532,8 +747069,8 @@
         "tests": [],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/social/smsg_party_member_stats_full.wowm",
-          "start_position": 69,
-          "end_position": 135
+          "start_position": 75,
+          "end_position": 141
         },
         "only_has_io_error": false,
         "has_manual_size_field": false,
@@ -745931,8 +748468,8 @@
         "tests": [],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/social/smsg_party_member_stats_full.wowm",
-          "start_position": 137,
-          "end_position": 207
+          "start_position": 143,
+          "end_position": 213
         },
         "only_has_io_error": false,
         "has_manual_size_field": false,

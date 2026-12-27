@@ -102,6 +102,13 @@ impl TestCaseMember {
 }
 
 #[derive(Debug, Clone)]
+pub(crate) enum TestMaskValue {
+    Integer(i128),
+    #[allow(unused)]
+    SubObject(TestCaseMember),
+}
+
+#[derive(Debug, Clone)]
 pub(crate) struct TestUpdateMaskValue {
     ty: UpdateMaskObjectType,
     name: String,
@@ -168,4 +175,5 @@ pub(crate) enum TestValue {
     Milliseconds(ContainerValue),
     Gold(ContainerValue),
     Level(ContainerValue),
+    Mask(Vec<Option<TestMaskValue>>),
 }

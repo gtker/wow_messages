@@ -746,6 +746,11 @@ fn data_type<'a>(fbb: &mut Fbb<'a>, v: &IrType) -> WIPOffset<fb::DataType<'a>> {
         IrType::Spell16 => empty!(Spell16, DataTypeSpell16, DataTypeSpell16Args),
         IrType::Item => empty!(Item, DataTypeItem, DataTypeItemArgs),
         IrType::CacheMask => empty!(CacheMask, DataTypeCacheMask, DataTypeCacheMaskArgs),
+        IrType::NegativeAuraMask => empty!(
+            NegativeAuraMask,
+            DataTypeNegativeAuraMask,
+            DataTypeNegativeAuraMaskArgs
+        ),
     };
 
     fb::DataType::create(
@@ -1079,6 +1084,9 @@ fn test_value<'a>(fbb: &mut Fbb<'a>, v: &IrTestValue) -> WIPOffset<fb::TestCaseV
                 )
                 .as_union_value(),
             )
+        }
+        IrTestValue::Mask(_) => {
+            todo!()
         }
     };
 

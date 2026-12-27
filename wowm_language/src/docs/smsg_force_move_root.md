@@ -83,3 +83,13 @@ SMSG have a header of 4 bytes.
 | - | - / - | [PackedGuid](../types/packed-guid.md) | guid |  |
 | - | 4 / Little | u32 | counter |  |
 
+### Examples
+
+#### Example 1
+
+```c
+0, 8, // size
+232, 0, // opcode (232)
+1, 3, // guid: PackedGuid
+3, 0, 0, 0, // counter: u32
+```

@@ -16,6 +16,7 @@ pub(crate) enum RustType {
         max_size: i128,
     },
     AuraMask,
+    NegativeAuraMask,
     Guid,
     NamedGuid,
     PackedGuid,
@@ -146,6 +147,7 @@ impl RustType {
                 max_size: *max_size,
             },
             RustType::AuraMask => Type::AuraMask,
+            RustType::NegativeAuraMask => Type::NegativeAuraMask,
             RustType::Guid => Type::Guid,
             RustType::NamedGuid => Type::NamedGuid,
             RustType::PackedGuid => Type::PackedGuid,
@@ -201,6 +203,7 @@ impl RustType {
             RustType::CacheMask
             | RustType::UpdateMask { .. }
             | RustType::AuraMask
+            | RustType::NegativeAuraMask
             | RustType::NamedGuid
             | RustType::PackedGuid
             | RustType::String

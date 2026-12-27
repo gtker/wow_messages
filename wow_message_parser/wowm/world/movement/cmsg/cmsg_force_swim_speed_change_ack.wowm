@@ -24,3 +24,39 @@ cmsg CMSG_FORCE_SWIM_SPEED_CHANGE_ACK = 0x00E7 {
 } {
     versions = "3.3.5";
 }
+
+test CMSG_FORCE_SWIM_SPEED_CHANGE_ACK {
+    guid = 4;
+    counter = 2;
+    info = {
+        flags = NONE;
+        timestamp = 33905118;
+        position = {
+            x = 10364.041;
+            y = 858.27185;
+            z = 1324.983;
+            orientation = 1.9844953;
+        };
+        fall_time = 0.0;
+    };
+    new_speed = 4.013889;
+} [
+    0x00, 0x30, /* size */
+    0xE7, 0x00, 0x00, 0x00, /* opcode */
+    0x04, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, /* guid */
+    0x02, 0x00, 0x00, 0x00, /* counter */
+    /* info: MovementInfo start */
+    0x00, 0x00, 0x00, 0x00, /* flags */
+    0xDE, 0x59, 0x05, 0x02, /* timestamp */
+    /* position: Vector4d start */
+    0x2A, 0xF0, 0x21, 0x46, /* x */
+    0x66, 0x91, 0x56, 0x44, /* y */
+    0x75, 0x9F, 0xA5, 0x44, /* z */
+    0xF1, 0x03, 0xFE, 0x3F, /* orientation */
+    /* position: Vector4d end */
+    0x00, 0x00, 0x00, 0x00, /* fall_time */
+    /* info: MovementInfo end */
+    0xC7, 0x71, 0x80, 0x40, /* new_speed */
+] {
+    versions = "1.12";
+}

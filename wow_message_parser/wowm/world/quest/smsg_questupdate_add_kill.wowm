@@ -1,5 +1,3 @@
-#tag_all versions "1 2 3";
-
 smsg SMSG_QUESTUPDATE_ADD_KILL = 0x0199 {
     u32 quest_id;
     /// Unsure of name
@@ -7,4 +5,24 @@ smsg SMSG_QUESTUPDATE_ADD_KILL = 0x0199 {
     u32 kill_count;
     u32 required_kill_count;
     Guid guid;
+} {
+    versions = "1 2 3";
+}
+
+test SMSG_QUESTUPDATE_ADD_KILL {
+    quest_id = 456;
+    creature_id = 1984;
+    kill_count = 1;
+    required_kill_count = 4;
+    guid = 17379390995308787523;
+} [
+    0x00, 0x1A, /* size */
+    0x99, 0x01, /* opcode */
+    0xC8, 0x01, 0x00, 0x00, /* quest_id */
+    0xC0, 0x07, 0x00, 0x00, /* creature_id */
+    0x01, 0x00, 0x00, 0x00, /* kill_count */
+    0x04, 0x00, 0x00, 0x00, /* required_kill_count */
+    0x43, 0xB7, 0x00, 0xC0, 0x07, 0x00, 0x30, 0xF1, /* guid */
+] {
+    versions = "1.12";
 }

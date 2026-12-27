@@ -6,7 +6,7 @@ use crate::parser::types::parsed::parsed_array::{ParsedArray, ParsedArraySize, P
 use crate::parser::types::parsed::parsed_container::ParsedContainer;
 use crate::parser::types::sizes::{
     update_mask_max, Sizes, ADDON_ARRAY_MAX, ADDON_ARRAY_MIN, AURA_MASK_MAX_SIZE,
-    AURA_MASK_MIN_SIZE, CACHE_MASK_MAX, CACHE_MASK_MIN, DATETIME_SIZE, F32_SIZE, GOLD_SIZE,
+    AURA_MASK_MIN_SIZE, NEGATIVE_AURA_MASK_MAX_SIZE, NEGATIVE_AURA_MASK_MIN_SIZE, CACHE_MASK_MAX, CACHE_MASK_MIN, DATETIME_SIZE, F32_SIZE, GOLD_SIZE,
     GUID_SIZE, IP_ADDRESS_SIZE, ITEM_SIZE, LEVEL16_SIZE, LEVEL32_SIZE, LEVEL_SIZE,
     MILLISECONDS_SIZE, NAMED_GUID_MAX_SIZE, NAMED_GUID_MIN_SIZE, PACKED_GUID_MAX_SIZE,
     PACKED_GUID_MIN_SIZE, POPULATION_SIZE, SECONDS_SIZE, SPELL16_SIZE, SPELL_SIZE,
@@ -43,6 +43,7 @@ pub(crate) enum ParsedType {
     },
     UpdateMask,
     AuraMask,
+    NegativeAuraMask,
     MonsterMoveSpline,
     AchievementDoneArray,
     AchievementInProgressArray,
@@ -77,6 +78,7 @@ impl ParsedType {
             ParsedType::Guid => Type::GUID_NAME.to_string(),
             ParsedType::UpdateMask => Type::UPDATE_MASK_NAME.to_string(),
             ParsedType::AuraMask => Type::AURA_MASK_NAME.to_string(),
+            ParsedType::NegativeAuraMask => Type::NEGATIVE_AURA_MASK_NAME.to_string(),
             ParsedType::SizedCString => Type::SIZED_C_STRING_NAME.to_string(),
             ParsedType::Bool(i) => bool_ty_to_string(i),
             ParsedType::DateTime => Type::DATE_TIME_NAME.to_string(),
@@ -148,6 +150,7 @@ impl ParsedType {
             ParsedType::Guid => "uint64".to_string(),
             ParsedType::UpdateMask => Type::UPDATE_MASK_NAME.to_string(),
             ParsedType::AuraMask => Type::AURA_MASK_NAME.to_string(),
+            ParsedType::NegativeAuraMask => Type::NEGATIVE_AURA_MASK_NAME.to_string(),
             ParsedType::SizedCString => "PrefixedString32".to_string(),
             ParsedType::Bool(i) => bool_ty_to_string(i),
             ParsedType::DateTime => Type::DATE_TIME_NAME.to_string(),
@@ -186,6 +189,10 @@ impl ParsedType {
             ParsedType::FloatingPoint => (F32_SIZE.into(), F32_SIZE.into()),
             ParsedType::PackedGuid => (PACKED_GUID_MIN_SIZE.into(), PACKED_GUID_MAX_SIZE.into()),
             ParsedType::AuraMask => (AURA_MASK_MIN_SIZE.into(), AURA_MASK_MAX_SIZE.into()),
+            ParsedType::NegativeAuraMask => (
+                NEGATIVE_AURA_MASK_MIN_SIZE.into(),
+                NEGATIVE_AURA_MASK_MAX_SIZE.into(),
+            ),
             ParsedType::CString => (
                 CSTRING_SMALLEST_ALLOWED.into(),
                 CSTRING_LARGEST_ALLOWED.into(),
@@ -381,6 +388,7 @@ impl ParsedType {
             Type::PACKED_GUID_NAME => Self::PackedGuid,
             Type::NAMED_GUID_NAME => Self::NamedGuid,
             Type::AURA_MASK_NAME => Self::AuraMask,
+            Type::NEGATIVE_AURA_MASK_NAME => Self::NegativeAuraMask,
             Type::UPDATE_MASK_NAME => Self::UpdateMask,
             Type::C_STRING_NAME => Self::CString,
             Type::SIZED_C_STRING_NAME => Self::SizedCString,

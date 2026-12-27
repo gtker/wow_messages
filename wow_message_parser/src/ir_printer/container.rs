@@ -8,7 +8,7 @@ use crate::parser::types::optional::OptionalStatement;
 use crate::parser::types::sizes::Sizes;
 use crate::parser::types::struct_member::{StructMember, StructMemberDefinition};
 use crate::parser::types::test_case::{
-    TestCase, TestCaseMember, TestUpdateMaskValue, TestValue, TestVector3d,
+    TestCase, TestCaseMember, TestMaskValue, TestUpdateMaskValue, TestValue, TestVector3d,
 };
 use crate::parser::types::ty::Type;
 use crate::parser::types::ContainerValue;
@@ -457,6 +457,7 @@ pub(crate) enum IrType {
     },
     UpdateMask,
     AuraMask,
+    NegativeAuraMask,
     MonsterMoveSpline,
     AchievementDoneArray,
     AchievementInProgressArray,
@@ -492,6 +493,7 @@ impl IrType {
             Type::String => Self::String,
             Type::UpdateMask { .. } => Self::UpdateMask,
             Type::AuraMask => Self::AuraMask,
+            Type::NegativeAuraMask => Self::NegativeAuraMask,
             Type::Array(array) => Self::Array(IrArray::from_array(array)),
             Type::Enum { e, upcast } => {
                 let (upcast, integer_type) = if let Some(c) = upcast {
@@ -613,6 +615,12 @@ impl IrArraySize {
             ArraySize::Endless => Self::Endless,
         }
     }
+}
+
+#[derive(Clone, Debug, Serialize)]
+pub(crate) enum IrTestMaskValue {
+    Integer(String),
+    SubObject(IrTestCaseMember),
 }
 
 #[derive(Clone, Debug, Serialize)]
@@ -757,6 +765,7 @@ pub(crate) enum IrTestValue {
     Population(f32),
     Gold(IrIntegerEnumValue),
     Level(IrIntegerEnumValue),
+    Mask(Vec<Option<IrTestMaskValue>>),
 }
 
 impl IrTestValue {
@@ -827,6 +836,19 @@ impl IrTestValue {
                 values: values.iter().map(|a| a.to_string()).collect(),
                 size: IrArraySize::from_array_size(size.clone()),
             },
+            TestValue::Mask(i) => Self::Mask(
+                i.iter()
+                    .cloned()
+                    .map(|a| {
+                        a.map(|a| match a {
+                            TestMaskValue::Integer(i) => IrTestMaskValue::Integer(i.to_string()),
+                            TestMaskValue::SubObject(e) => IrTestMaskValue::SubObject(
+                                IrTestCaseMember::from_test_case_member(&e),
+                            ),
+                        })
+                    })
+                    .collect(),
+            ),
         }
     }
 }

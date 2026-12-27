@@ -5738,7 +5738,7 @@
                 add_aura_mask(ptv);
             }
             if (mask & GROUP_UPDATE_FLAGS_AURAS_NEGATIVE) {
-                add_aura_mask(ptv);
+                add_negative_aura_mask(ptv);
             }
             if (mask & GROUP_UPDATE_FLAGS_PET_GUID) {
                 ptvcursor_add(ptv, hf_woww_pet, 8, ENC_LITTLE_ENDIAN);
@@ -5766,6 +5766,9 @@
             }
             if (mask & GROUP_UPDATE_FLAGS_PET_AURAS) {
                 add_aura_mask(ptv);
+            }
+            if (mask & GROUP_UPDATE_FLAGS_PET_AURAS_NEGATIVE) {
+                add_negative_aura_mask(ptv);
             }
             break;
         case SMSG_PARTY_MEMBER_STATS_FULL:
@@ -5802,6 +5805,9 @@
             if (mask & GROUP_UPDATE_FLAGS_AURAS) {
                 add_aura_mask(ptv);
             }
+            if (mask & GROUP_UPDATE_FLAGS_AURAS_NEGATIVE) {
+                add_negative_aura_mask(ptv);
+            }
             if (mask & GROUP_UPDATE_FLAGS_PET_GUID) {
                 ptvcursor_add(ptv, hf_woww_pet, 8, ENC_LITTLE_ENDIAN);
             }
@@ -5828,6 +5834,9 @@
             }
             if (mask & GROUP_UPDATE_FLAGS_PET_AURAS) {
                 add_aura_mask(ptv);
+            }
+            if (mask & GROUP_UPDATE_FLAGS_PET_AURAS_NEGATIVE) {
+                add_negative_aura_mask(ptv);
             }
             break;
         case SMSG_PAUSE_MIRROR_TIMER:

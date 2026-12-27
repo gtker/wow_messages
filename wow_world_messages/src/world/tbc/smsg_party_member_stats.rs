@@ -6,7 +6,7 @@ use crate::tbc::{
     Area, AuraMask, GroupMemberOnlineStatus, GroupUpdateFlags, Power,
 };
 
-/// Auto generated from the original `wowm` in file [`wow_message_parser/wowm/world/social/smsg_party_member_stats.wowm:72`](https://github.com/gtker/wow_messages/tree/main/wow_message_parser/wowm/world/social/smsg_party_member_stats.wowm#L72):
+/// Auto generated from the original `wowm` in file [`wow_message_parser/wowm/world/social/smsg_party_member_stats.wowm:75`](https://github.com/gtker/wow_messages/tree/main/wow_message_parser/wowm/world/social/smsg_party_member_stats.wowm#L75):
 /// ```text
 /// smsg SMSG_PARTY_MEMBER_STATS = 0x007E {
 ///     PackedGuid guid;

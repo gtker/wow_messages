@@ -128,6 +128,13 @@ fn print_implementation_type(table: &mut WriterTable<3>, ty: &Type) {
                 "-",
             ]);
         }
+        Type::NegativeAuraMask => {
+            table.add_row([
+                name.as_ref(),
+                "Negative aura values sent using a mask. See [Masks](../types/aura-mask.md).",
+                "-",
+            ]);
+        }
         Type::AchievementDoneArray => {
             table.add_row([
                 name.as_ref(),

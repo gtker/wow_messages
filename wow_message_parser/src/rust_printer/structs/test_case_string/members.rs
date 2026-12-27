@@ -370,7 +370,7 @@ fn print_member_definition(
             test_case_string::wln(s, format!("{prefix}];"));
         }
 
-        Type::AuraMask => {
+        Type::AuraMask | Type::NegativeAuraMask => {
             test_case_string::wln(s, format!("{prefix}{name} = ["));
             s.bodyn(format!("for aura in {var_name}.auras()"), |s| {
                 let prefix = format!("{prefix}    ");

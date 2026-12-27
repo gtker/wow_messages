@@ -21,3 +21,45 @@ cmsg CMSG_FORCE_MOVE_UNROOT_ACK = 0x00EB {
 } {
     versions = "3.3.5";
 }
+
+test CMSG_FORCE_MOVE_UNROOT_ACK {
+    guid = 3;
+    movement_counter = 4;
+    info = {
+        flags = JUMPING;
+        timestamp = 33796146;
+        position = {
+            x = -8840.781;
+            y = 615.5274;
+            z = 92.82315;
+            orientation = 3.837476;
+        };
+        fall_time = 0.0;
+        z_speed = 0.0;
+        cos_angle = -0.7674877;
+        sin_angle = -0.64106363;
+        xy_speed = 0.0;
+    };
+} [
+    0x00, 0x3C, /* size */
+    0xEB, 0x00, 0x00, 0x00, /* opcode */
+    0x03, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, /* guid */
+    0x04, 0x00, 0x00, 0x00, /* movement_counter */
+    /* info: MovementInfo start */
+    0x00, 0x20, 0x00, 0x00, /* flags */
+    0x32, 0xB0, 0x03, 0x02, /* timestamp */
+    /* position: Vector4d start */
+    0x20, 0x23, 0x0A, 0xC6, /* x */
+    0xC1, 0xE1, 0x19, 0x44, /* y */
+    0x74, 0xA5, 0xB9, 0x42, /* z */
+    0x35, 0x99, 0x75, 0x40, /* orientation */
+    /* position: Vector4d end */
+    0x00, 0x00, 0x00, 0x00, /* fall_time */
+    0x00, 0x00, 0x00, 0x00, /* z_speed */
+    0x13, 0x7A, 0x44, 0xBF, /* cos_angle */
+    0xBF, 0x1C, 0x24, 0xBF, /* sin_angle */
+    0x00, 0x00, 0x00, 0x00, /* xy_speed */
+    /* info: MovementInfo end */
+] {
+    versions = "1.12";
+}

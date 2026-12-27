@@ -35,6 +35,9 @@ smsg SMSG_PARTY_MEMBER_STATS_FULL = 0x02F2 {
         /// cmangos: In all checked pre-2.x data of packets included only positive auras
         AuraMask auras;
     }
+    if (mask & AURAS_NEGATIVE) {
+        NegativeAuraMask negative_auras;
+    }
     if (mask & PET_GUID) {
         Guid pet;
     }
@@ -61,6 +64,9 @@ smsg SMSG_PARTY_MEMBER_STATS_FULL = 0x02F2 {
     }
     if (mask & PET_AURAS) {
         AuraMask pet_auras;
+    }
+    if (mask & PET_AURAS_NEGATIVE) {
+        NegativeAuraMask pet_negative_auras;
     }
 } {
     versions = "1.12";
@@ -204,4 +210,170 @@ smsg SMSG_PARTY_MEMBER_STATS_FULL = 0x02F2 {
     }
 } {
     paste_versions = "3.3.5";
+}
+
+test SMSG_PARTY_MEMBER_STATS_FULL {
+    player = 3;
+    mask = STATUS | CUR_HP | MAX_HP | POWER_TYPE | CUR_POWER | MAX_POWER | LEVEL | ZONE | POSITION | AURAS | AURAS_NEGATIVE | PET_GUID | PET_NAME | PET_MODEL_ID | PET_CUR_HP | PET_MAX_HP | PET_POWER_TYPE | PET_CUR_POWER | PET_MAX_POWER | PET_AURAS | PET_AURAS_NEGATIVE;
+    status = ONLINE | PVP;
+    current_health = 1974;
+    max_health = 1974;
+    power = MANA;
+    current_power = 2405;
+    max_power = 2743;
+    level = 60;
+    area = STORMWIND_CITY;
+    position_x = 56696;
+    position_y = 615;
+    auras = [
+        23829,
+        687,
+        25228,
+        20763,
+        5784,
+        _,
+        _,
+        _,
+        _,
+        _,
+        _,
+        _,
+        _,
+        _,
+        _,
+        _,
+        _,
+        _,
+        _,
+        _,
+        _,
+        _,
+        _,
+        _,
+        _,
+        _,
+        _,
+        _,
+        _,
+        _,
+        _,
+        _,
+    ];
+    negative_auras = [
+        122,
+        _,
+        _,
+        _,
+        _,
+        _,
+        _,
+        _,
+        _,
+        _,
+        _,
+        _,
+        _,
+        _,
+        _,
+        _,
+    ];
+    pet = 17383894562354757678;
+    pet_name = "Piprai";
+    pet_display_id = 4449;
+    pet_current_health = 884;
+    pet_max_health = 884;
+    pet_power_type = MANA;
+    pet_current_power = 2182;
+    pet_max_power = 2182;
+    pet_auras = [
+        23829,
+        4511,
+        25228,
+        _,
+        _,
+        _,
+        _,
+        _,
+        _,
+        _,
+        _,
+        _,
+        _,
+        _,
+        _,
+        _,
+        _,
+        _,
+        _,
+        _,
+        _,
+        _,
+        _,
+        _,
+        _,
+        _,
+        _,
+        _,
+        _,
+        _,
+        _,
+        _,
+    ];
+    pet_negative_auras = [
+        122,
+        _,
+        _,
+        _,
+        _,
+        _,
+        _,
+        _,
+        _,
+        _,
+        _,
+        _,
+        _,
+        _,
+        _,
+        _,
+    ];
+} [
+    0x00, 0x54, /* size */
+    0xF2, 0x02, /* opcode */
+    0x01, 0x03, /* player */
+    0xFF, 0xFF, 0x1F, 0x00, /* mask */
+    0x03, /* status */
+    0xB6, 0x07, /* current_health */
+    0xB6, 0x07, /* max_health */
+    0x00, /* power */
+    0x65, 0x09, /* current_power */
+    0xB7, 0x0A, /* max_power */
+    0x3C, 0x00, /* level */
+    0xEF, 0x05, /* area */
+    0x78, 0xDD, /* position_x */
+    0x67, 0x02, /* position_y */
+    0x1F, 0x00, 0x00, 0x00, /* auras_mask */
+    0x15, 0x5D, /* auras_aura */
+    0xAF, 0x02, /* auras_aura */
+    0x8C, 0x62, /* auras_aura */
+    0x1B, 0x51, /* auras_aura */
+    0x98, 0x16, /* auras_aura */
+    0x01, 0x00, /* negative_auras_mask */
+    0x7A, 0x00, /* negative_auras_aura */
+    0x2E, 0x00, 0x00, 0x2A, 0x00, 0x00, 0x40, 0xF1, /* pet */
+    0x50, 0x69, 0x70, 0x72, 0x61, 0x69, 0x00, /* pet_name */
+    0x61, 0x11, /* pet_display_id */
+    0x74, 0x03, /* pet_current_health */
+    0x74, 0x03, /* pet_max_health */
+    0x00, /* pet_power_type */
+    0x86, 0x08, /* pet_current_power */
+    0x86, 0x08, /* pet_max_power */
+    0x07, 0x00, 0x00, 0x00, /* pet_auras_mask */
+    0x15, 0x5D, /* pet_auras_aura */
+    0x9F, 0x11, /* pet_auras_aura */
+    0x8C, 0x62, /* pet_auras_aura */
+    0x01, 0x00, /* pet_negative_auras_mask */
+    0x7A, 0x00, /* pet_negative_auras_aura */
+] {
+    versions = "1.12";
 }

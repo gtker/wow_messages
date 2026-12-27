@@ -16,3 +16,15 @@ smsg SMSG_FORCE_MOVE_UNROOT = 0x00EA {
 } {
     versions = "1.10 1.11 1.12 2 3";
 }
+
+test SMSG_FORCE_MOVE_UNROOT {
+    guid = 3;
+    counter = 4;
+} [
+    0x00, 0x08, /* size */
+    0xEA, 0x00, /* opcode */
+    0x01, 0x03, /* guid */
+    0x04, 0x00, 0x00, 0x00, /* counter */
+] {
+    versions = "1.12";
+}

@@ -21,3 +21,37 @@ cmsg CMSG_FORCE_MOVE_ROOT_ACK = 0x00E9 {
 } {
     versions = "3.3.5";
 }
+
+test CMSG_FORCE_MOVE_ROOT_ACK {
+    guid = 3;
+    movement_counter = 3;
+    info = {
+        flags = ROOT;
+        timestamp = 33788189;
+        position = {
+            x = -8840.781;
+            y = 615.5274;
+            z = 92.82315;
+            orientation = 3.837476;
+        };
+        fall_time = 0.000000000000000000000000000000000000000000272;
+    };
+} [
+    0x00, 0x2C, /* size */
+    0xE9, 0x00, 0x00, 0x00, /* opcode */
+    0x03, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, /* guid */
+    0x03, 0x00, 0x00, 0x00, /* movement_counter */
+    /* info: MovementInfo start */
+    0x00, 0x10, 0x00, 0x00, /* flags */
+    0x1D, 0x91, 0x03, 0x02, /* timestamp */
+    /* position: Vector4d start */
+    0x20, 0x23, 0x0A, 0xC6, /* x */
+    0xC1, 0xE1, 0x19, 0x44, /* y */
+    0x74, 0xA5, 0xB9, 0x42, /* z */
+    0x35, 0x99, 0x75, 0x40, /* orientation */
+    /* position: Vector4d end */
+    0xC2, 0x00, 0x00, 0x00, /* fall_time */
+    /* info: MovementInfo end */
+] {
+    versions = "1.12";
+}

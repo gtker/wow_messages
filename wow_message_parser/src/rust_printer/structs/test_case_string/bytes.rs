@@ -347,6 +347,20 @@ fn print_bytes_definition(
             });
         }
 
+        Type::NegativeAuraMask => {
+            s.wln(format!(
+                "crate::util::write_bytes(&mut s, &mut bytes, 2, \"{name}_mask\", {prefix_text});"
+            ));
+
+            s.bodyn(format!("for aura in {var_name}.auras()"), |s| {
+                s.body("if let Some(aura) = aura", |s| {
+                    s.wln(format!(
+                        "crate::util::write_bytes(&mut s, &mut bytes, 2, \"{name}_aura\", {prefix_text});"
+                    ));
+                });
+            });
+        }
+
         Type::CacheMask
         | Type::UpdateMask { .. }
         | Type::AchievementDoneArray

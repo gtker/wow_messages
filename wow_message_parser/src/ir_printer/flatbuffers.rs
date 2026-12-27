@@ -762,13 +762,13 @@ pub mod wow_messages {
         since = "2.0.0",
         note = "Use associated constants instead. This will no longer be generated in 2021."
     )]
-    pub const ENUM_MAX_DATA_TYPE_KIND: u8 = 35;
+    pub const ENUM_MAX_DATA_TYPE_KIND: u8 = 36;
     #[deprecated(
         since = "2.0.0",
         note = "Use associated constants instead. This will no longer be generated in 2021."
     )]
     #[allow(non_camel_case_types)]
-    pub const ENUM_VALUES_DATA_TYPE_KIND: [DataTypeKind; 36] = [
+    pub const ENUM_VALUES_DATA_TYPE_KIND: [DataTypeKind; 37] = [
         DataTypeKind::NONE,
         DataTypeKind::Integer,
         DataTypeKind::Bool,
@@ -805,6 +805,7 @@ pub mod wow_messages {
         DataTypeKind::Seconds,
         DataTypeKind::Milliseconds,
         DataTypeKind::CacheMask,
+        DataTypeKind::NegativeAuraMask,
     ];
 
     #[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Default)]
@@ -848,9 +849,10 @@ pub mod wow_messages {
         pub const Seconds: Self = Self(33);
         pub const Milliseconds: Self = Self(34);
         pub const CacheMask: Self = Self(35);
+        pub const NegativeAuraMask: Self = Self(36);
 
         pub const ENUM_MIN: u8 = 0;
-        pub const ENUM_MAX: u8 = 35;
+        pub const ENUM_MAX: u8 = 36;
         pub const ENUM_VALUES: &'static [Self] = &[
             Self::NONE,
             Self::Integer,
@@ -888,6 +890,7 @@ pub mod wow_messages {
             Self::Seconds,
             Self::Milliseconds,
             Self::CacheMask,
+            Self::NegativeAuraMask,
         ];
         /// Returns the variant's name or "" if unknown.
         pub fn variant_name(self) -> Option<&'static str> {
@@ -928,6 +931,7 @@ pub mod wow_messages {
                 Self::Seconds => Some("Seconds"),
                 Self::Milliseconds => Some("Milliseconds"),
                 Self::CacheMask => Some("CacheMask"),
+                Self::NegativeAuraMask => Some("NegativeAuraMask"),
                 _ => None,
             }
         }
@@ -4677,6 +4681,21 @@ pub mod wow_messages {
                 None
             }
         }
+
+        #[inline]
+        #[allow(non_snake_case)]
+        pub fn kind_as_negative_aura_mask(&self) -> Option<DataTypeNegativeAuraMask<'a>> {
+            if self.kind_type() == DataTypeKind::NegativeAuraMask {
+                self.kind().map(|t| {
+                    // Safety:
+                    // Created from a valid Table for this object
+                    // Which contains a valid union in this slot
+                    unsafe { DataTypeNegativeAuraMask::init_from_table(t) }
+                })
+            } else {
+                None
+            }
+        }
     }
 
     impl flatbuffers::Verifiable for DataType<'_> {
@@ -4724,6 +4743,7 @@ pub mod wow_messages {
           DataTypeKind::Seconds => v.verify_union_variant::<flatbuffers::ForwardsUOffset<DataTypeSeconds>>("DataTypeKind::Seconds", pos),
           DataTypeKind::Milliseconds => v.verify_union_variant::<flatbuffers::ForwardsUOffset<DataTypeMilliseconds>>("DataTypeKind::Milliseconds", pos),
           DataTypeKind::CacheMask => v.verify_union_variant::<flatbuffers::ForwardsUOffset<DataTypeCacheMask>>("DataTypeKind::CacheMask", pos),
+          DataTypeKind::NegativeAuraMask => v.verify_union_variant::<flatbuffers::ForwardsUOffset<DataTypeNegativeAuraMask>>("DataTypeKind::NegativeAuraMask", pos),
           _ => Ok(()),
         }
      })?
@@ -5125,6 +5145,16 @@ pub mod wow_messages {
                 }
                 DataTypeKind::CacheMask => {
                     if let Some(x) = self.kind_as_cache_mask() {
+                        ds.field("kind", &x)
+                    } else {
+                        ds.field(
+                            "kind",
+                            &"InvalidFlatbuffer: Union discriminant does not match value.",
+                        )
+                    }
+                }
+                DataTypeKind::NegativeAuraMask => {
+                    if let Some(x) = self.kind_as_negative_aura_mask() {
                         ds.field("kind", &x)
                     } else {
                         ds.field(
@@ -7484,6 +7514,85 @@ pub mod wow_messages {
     impl core::fmt::Debug for DataTypeNamedGuid<'_> {
         fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
             let mut ds = f.debug_struct("DataTypeNamedGuid");
+            ds.finish()
+        }
+    }
+    pub enum DataTypeNegativeAuraMaskOffset {}
+    #[derive(Copy, Clone, PartialEq)]
+
+    pub struct DataTypeNegativeAuraMask<'a> {
+        pub _tab: flatbuffers::Table<'a>,
+    }
+
+    impl<'a> flatbuffers::Follow<'a> for DataTypeNegativeAuraMask<'a> {
+        type Inner = DataTypeNegativeAuraMask<'a>;
+        #[inline]
+        unsafe fn follow(buf: &'a [u8], loc: usize) -> Self::Inner {
+            Self {
+                _tab: flatbuffers::Table::new(buf, loc),
+            }
+        }
+    }
+
+    impl<'a> DataTypeNegativeAuraMask<'a> {
+        #[inline]
+        pub unsafe fn init_from_table(table: flatbuffers::Table<'a>) -> Self {
+            DataTypeNegativeAuraMask { _tab: table }
+        }
+        #[allow(unused_mut)]
+        pub fn create<'bldr: 'args, 'args: 'mut_bldr, 'mut_bldr>(
+            _fbb: &'mut_bldr mut flatbuffers::FlatBufferBuilder<'bldr>,
+            _args: &'args DataTypeNegativeAuraMaskArgs,
+        ) -> flatbuffers::WIPOffset<DataTypeNegativeAuraMask<'bldr>> {
+            let mut builder = DataTypeNegativeAuraMaskBuilder::new(_fbb);
+            builder.finish()
+        }
+    }
+
+    impl flatbuffers::Verifiable for DataTypeNegativeAuraMask<'_> {
+        #[inline]
+        fn run_verifier(
+            v: &mut flatbuffers::Verifier,
+            pos: usize,
+        ) -> Result<(), flatbuffers::InvalidFlatbuffer> {
+            use self::flatbuffers::Verifiable;
+            v.visit_table(pos)?.finish();
+            Ok(())
+        }
+    }
+    pub struct DataTypeNegativeAuraMaskArgs {}
+    impl<'a> Default for DataTypeNegativeAuraMaskArgs {
+        #[inline]
+        fn default() -> Self {
+            DataTypeNegativeAuraMaskArgs {}
+        }
+    }
+
+    pub struct DataTypeNegativeAuraMaskBuilder<'a: 'b, 'b> {
+        fbb_: &'b mut flatbuffers::FlatBufferBuilder<'a>,
+        start_: flatbuffers::WIPOffset<flatbuffers::TableUnfinishedWIPOffset>,
+    }
+    impl<'a: 'b, 'b> DataTypeNegativeAuraMaskBuilder<'a, 'b> {
+        #[inline]
+        pub fn new(
+            _fbb: &'b mut flatbuffers::FlatBufferBuilder<'a>,
+        ) -> DataTypeNegativeAuraMaskBuilder<'a, 'b> {
+            let start = _fbb.start_table();
+            DataTypeNegativeAuraMaskBuilder {
+                fbb_: _fbb,
+                start_: start,
+            }
+        }
+        #[inline]
+        pub fn finish(self) -> flatbuffers::WIPOffset<DataTypeNegativeAuraMask<'a>> {
+            let o = self.fbb_.end_table(self.start_);
+            flatbuffers::WIPOffset::new(o.value())
+        }
+    }
+
+    impl core::fmt::Debug for DataTypeNegativeAuraMask<'_> {
+        fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
+            let mut ds = f.debug_struct("DataTypeNegativeAuraMask");
             ds.finish()
         }
     }

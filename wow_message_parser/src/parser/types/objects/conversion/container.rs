@@ -25,13 +25,14 @@ use crate::parser::types::parsed::parsed_ty::ParsedType;
 use crate::parser::types::sizes::update_mask_max;
 use crate::parser::types::struct_member::{StructMember, StructMemberDefinition};
 use crate::parser::types::test_case::{
-    TestCase, TestCaseMember, TestUpdateMaskValue, TestValue, TestVector3d,
+    TestCase, TestCaseMember, TestMaskValue, TestUpdateMaskValue, TestValue, TestVector3d,
 };
 use crate::parser::types::ty::Type;
 use crate::parser::types::ContainerValue;
 use crate::parser::utility::parse_value;
 use crate::rust_printer::UpdateMaskObjectType;
 use crate::{DefinerType, ObjectTags, CONTAINER_SELF_SIZE_FIELD};
+use std::str::FromStr;
 
 pub(crate) fn verify_and_set_members(
     members: &mut [ParsedStructMember],
@@ -99,6 +100,7 @@ fn parsed_type_to_type(
             max_size: update_mask_max(tags.main_versions().next().unwrap().as_major_world()),
         },
         ParsedType::AuraMask => Type::AuraMask,
+        ParsedType::NegativeAuraMask => Type::NegativeAuraMask,
         ParsedType::AchievementDoneArray => Type::AchievementDoneArray,
         ParsedType::AchievementInProgressArray => Type::AchievementInProgressArray,
         ParsedType::MonsterMoveSpline => Type::MonsterMoveSplines,
@@ -718,6 +720,28 @@ fn convert_parsed_test_case_value_to_test_case_value(
                 complex_not_found(c.name(), c.tags(), &c.file_info, s, &related);
             }
         }
+        ParsedType::AuraMask | ParsedType::NegativeAuraMask => {
+            assert!(value.contains('['));
+            assert!(value.contains(']'));
+            let mut mask_values = Vec::new();
+            let value = value.replace("[", "").replace("]", "");
+            let value = value.trim();
+            for value in value.split(",") {
+                let value = value.trim();
+                if value.is_empty() {
+                    continue;
+                }
+                if value == "_" {
+                    mask_values.push(None);
+                } else {
+                    mask_values.push(Some(TestMaskValue::Integer(
+                        i128::from_str(value).expect(&format!("unable to parse '{value}'")),
+                    )));
+                }
+            }
+
+            TestValue::Mask(mask_values)
+        }
         ParsedType::CacheMask
         | ParsedType::AddonArray
         | ParsedType::VariableItemRandomProperty
@@ -727,8 +751,7 @@ fn convert_parsed_test_case_value_to_test_case_value(
         | ParsedType::MonsterMoveSpline
         | ParsedType::AchievementDoneArray
         | ParsedType::AchievementInProgressArray
-        | ParsedType::UpdateMask
-        | ParsedType::AuraMask => {
+        | ParsedType::UpdateMask => {
             unimplemented!()
         }
     };

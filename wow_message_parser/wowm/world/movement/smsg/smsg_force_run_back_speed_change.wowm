@@ -1,9 +1,23 @@
-#tag_all versions "1.12 2 3";
-
 smsg SMSG_FORCE_RUN_BACK_SPEED_CHANGE = 0x00E4 {
     PackedGuid guid;
     /// cmangos/mangoszero/vmangos: set to 0
     /// cmangos/mangoszero/vmangos: moveEvent, NUM_PMOVE_EVTS = 0x39
     u32 move_event;
     f32 speed;
+} {
+    versions = "1.12 2 3";
+}
+
+test SMSG_FORCE_RUN_BACK_SPEED_CHANGE {
+    guid = 4;
+    move_event = 1;
+    speed = 3.825;
+} [
+    0x00, 0x0C, /* size */
+    0xE4, 0x00, /* opcode */
+    0x01, 0x04, /* guid */
+    0x01, 0x00, 0x00, 0x00, /* move_event */
+    0xCD, 0xCC, 0x74, 0x40, /* speed */
+] {
+    versions = "1.12";
 }

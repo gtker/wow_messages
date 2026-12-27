@@ -3,7 +3,7 @@ use crate::float_format;
 use crate::parser::types::array::ArraySize;
 use crate::parser::types::container::{Container, ContainerType};
 use crate::parser::types::objects::Objects;
-use crate::parser::types::test_case::{TestCase, TestCaseMember, TestValue};
+use crate::parser::types::test_case::{TestCase, TestCaseMember, TestMaskValue, TestValue};
 use crate::parser::types::version::Version;
 use crate::parser::utility::parse_value;
 use crate::rust_printer::opcodes::get_enumerator_name;
@@ -743,6 +743,31 @@ fn print_value(
 
             s.dec_indent();
             s.wln("),")
+        }
+        TestValue::Mask(mask) => {
+            s.w_no_indent(format!(
+                "{}::new([",
+                if matches!(m.ty(), RustType::NegativeAuraMask) {
+                    "NegativeAuraMask"
+                } else {
+                    "AuraMask"
+                }
+            ));
+
+            for value in mask {
+                if let Some(value) = value {
+                    match value {
+                        TestMaskValue::Integer(i) => {
+                            s.w_no_indent(format!("Some({i}), "));
+                        }
+                        TestMaskValue::SubObject(_) => todo!(),
+                    }
+                } else {
+                    s.w_no_indent("None, ");
+                }
+            }
+
+            s.wln_no_indent("]),");
         }
     }
 }

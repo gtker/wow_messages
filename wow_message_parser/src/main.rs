@@ -170,12 +170,20 @@ struct MaskType {
 fn print_custom_types(o: &Objects) -> ModFiles {
     let mut n = ModFiles::new();
 
-    let vanilla_types = [MaskType {
-        name: "AuraMask".to_string(),
-        capacity: 32,
-        member: AuraMaskMember::Integer(IntegerType::U16),
-        access_function_name: "auras".to_string(),
-    }];
+    let vanilla_types = [
+        MaskType {
+            name: "AuraMask".to_string(),
+            capacity: 32,
+            member: AuraMaskMember::Integer(IntegerType::U16),
+            access_function_name: "auras".to_string(),
+        },
+        MaskType {
+            name: "NegativeAuraMask".to_string(),
+            capacity: 16,
+            member: AuraMaskMember::Integer(IntegerType::U16),
+            access_function_name: "auras".to_string(),
+        },
+    ];
     let tbc_types = [MaskType {
         name: "AuraMask".to_string(),
         capacity: 64,
@@ -260,6 +268,10 @@ fn print_custom_type(s: &mut Writer, t: &MaskType, version: MajorWorldVersion) {
         s.newline();
 
         let bit_pattern_type = format!("u{}", t.capacity);
+        s.bodyn(format!("pub fn new(inners: [Option<{ty_name}>; Self::MAX_CAPACITY]) -> Self"), |s| {
+            s.wln("Self { inners }");
+        });
+
         s.body(
             "pub(crate) fn read(mut r: impl std::io::Read) -> Result<Self, std::io::Error>",
             |s| {

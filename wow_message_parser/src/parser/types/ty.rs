@@ -36,6 +36,7 @@ pub(crate) enum Type {
     },
     MonsterMoveSplines,
     AuraMask,
+    NegativeAuraMask,
     AchievementDoneArray,
     AchievementInProgressArray,
     EnchantMask,
@@ -69,6 +70,7 @@ impl Type {
     pub(crate) const GUID_NAME: &'static str = "Guid";
     pub(crate) const PACKED_GUID_NAME: &'static str = "PackedGuid";
     pub(crate) const AURA_MASK_NAME: &'static str = "AuraMask";
+    pub(crate) const NEGATIVE_AURA_MASK_NAME: &'static str = "NegativeAuraMask";
     pub(crate) const UPDATE_MASK_NAME: &'static str = "UpdateMask";
     pub(crate) const CACHE_MASK_NAME: &'static str = "CacheMask";
     pub(crate) const DATE_TIME_NAME: &'static str = "DateTime";
@@ -151,6 +153,7 @@ impl Type {
             Type::UpdateMask { .. } => ParsedType::UpdateMask,
             Type::MonsterMoveSplines => ParsedType::MonsterMoveSpline,
             Type::AuraMask => ParsedType::AuraMask,
+            Type::NegativeAuraMask => ParsedType::NegativeAuraMask,
             Type::AchievementDoneArray => ParsedType::AchievementDoneArray,
             Type::AchievementInProgressArray => ParsedType::AchievementInProgressArray,
             Type::EnchantMask => ParsedType::EnchantMask,
@@ -307,6 +310,7 @@ impl Type {
             | Type::Struct { .. }
             | Type::UpdateMask { .. }
             | Type::AuraMask
+            | Type::NegativeAuraMask
             | Type::CString
             | Type::PackedGuid => "-".to_string(),
         }

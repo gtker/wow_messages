@@ -6,6 +6,9 @@ Masks consist of an integer pattern mask and a member for every set bit in the p
 
 AuraMask has a pattern of 32 bits, with `u16` members.
 
+NegativeAuraMask has a pattern of 16 bits, with `u16` members, for the negative aura slots 32 to 47.
+`NegativeAuraMask` is only for Vanilla.
+
 # TBC
 
 AuraMask has a pattern of 64 bits with [`Aura`](../docs/aura.md) struct members.

@@ -10,3 +10,13 @@ cmsg CMSG_GROUP_UNINVITE_GUID = 0x76 {
 } {
     versions = "3.3.5";
 }
+
+test CMSG_GROUP_UNINVITE_GUID {
+    guid = 2;
+} [
+    0x00, 0x0C, /* size */
+    0x76, 0x00, 0x00, 0x00, /* opcode */
+    0x02, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, /* guid */
+] {
+    versions = "1.12";
+}

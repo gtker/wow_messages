@@ -101,6 +101,7 @@ pub(crate) fn create_from_range(s: &mut Writer, words: &[Vec<UpdateMaskMember>])
                     | Type::UpdateMask { .. }
                     | Type::MonsterMoveSplines
                     | Type::AuraMask
+                    | Type::NegativeAuraMask
                     | Type::AchievementDoneArray
                     | Type::AchievementInProgressArray
                     | Type::EnchantMask
@@ -164,6 +165,7 @@ pub(crate) fn create_from_range(s: &mut Writer, words: &[Vec<UpdateMaskMember>])
                         | Type::UpdateMask { .. }
                         | Type::MonsterMoveSplines
                         | Type::AuraMask
+                        | Type::NegativeAuraMask
                         | Type::AchievementDoneArray
                         | Type::AchievementInProgressArray
                         | Type::EnchantMask

@@ -504,6 +504,7 @@ fn print_read_definition(
         | Type::NamedGuid
         | Type::UpdateMask { .. }
         | Type::AuraMask
+        | Type::NegativeAuraMask
         | Type::EnchantMask
         | Type::InspectTalentGearMask => {
             s.wln_no_indent(format!("{type_name}::{prefix}read(&mut r){postfix}?;",));

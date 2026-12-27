@@ -9,6 +9,8 @@ pub(crate) struct Sizes {
 
 pub(crate) const AURA_MASK_MAX_SIZE: u8 = 4 + 32 * 4;
 pub(crate) const AURA_MASK_MIN_SIZE: u8 = 4;
+pub(crate) const NEGATIVE_AURA_MASK_MAX_SIZE: u8 = 2 + 16 * 2;
+pub(crate) const NEGATIVE_AURA_MASK_MIN_SIZE: u8 = 2;
 
 pub(crate) fn update_mask_max(version: MajorWorldVersion) -> i128 {
     let data = version.update_mask();

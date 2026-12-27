@@ -3,7 +3,8 @@ use std::io::{Read, Write};
 use crate::Guid;
 use crate::shared::level_vanilla_tbc_wrath::Level;
 use crate::vanilla::{
-    Area, AuraMask, GroupMemberOnlineStatus, GroupUpdateFlags, Power,
+    Area, AuraMask, GroupMemberOnlineStatus, GroupUpdateFlags, NegativeAuraMask, 
+    Power,
 };
 
 /// Auto generated from the original `wowm` in file [`wow_message_parser/wowm/world/social/smsg_party_member_stats.wowm:1`](https://github.com/gtker/wow_messages/tree/main/wow_message_parser/wowm/world/social/smsg_party_member_stats.wowm#L1):
@@ -43,7 +44,7 @@ use crate::vanilla::{
 ///         AuraMask auras;
 ///     }
 ///     if (mask & AURAS_NEGATIVE) {
-///         AuraMask negative_auras;
+///         NegativeAuraMask negative_auras;
 ///     }
 ///     if (mask & PET_GUID) {
 ///         Guid pet;
@@ -72,6 +73,9 @@ use crate::vanilla::{
 ///     if (mask & PET_AURAS) {
 ///         AuraMask pet_auras;
 ///     }
+///     if (mask & PET_AURAS_NEGATIVE) {
+///         NegativeAuraMask pet_negative_auras;
+///     }
 /// }
 /// ```
 #[derive(Debug, Clone, PartialEq, Eq, Hash, PartialOrd, Ord, Default)]
@@ -83,7 +87,7 @@ pub struct SMSG_PARTY_MEMBER_STATS {
 impl crate::private::Sealed for SMSG_PARTY_MEMBER_STATS {}
 impl SMSG_PARTY_MEMBER_STATS {
     fn read_inner(mut r: &mut &[u8], body_size: u32) -> Result<Self, crate::errors::ParseErrorKind> {
-        if !(5..=4542).contains(&body_size) {
+        if !(5..=4478).contains(&body_size) {
             return Err(crate::errors::ParseErrorKind::InvalidSize);
         }
 
@@ -218,8 +222,8 @@ impl SMSG_PARTY_MEMBER_STATS {
         };
 
         let mask_auras_negative = if mask.is_auras_negative() {
-            // negative_auras: AuraMask
-            let negative_auras = AuraMask::read(&mut r)?;
+            // negative_auras: NegativeAuraMask
+            let negative_auras = NegativeAuraMask::read(&mut r)?;
 
             Some(SMSG_PARTY_MEMBER_STATS_GroupUpdateFlags_AurasNegative {
                 negative_auras,
@@ -340,6 +344,18 @@ impl SMSG_PARTY_MEMBER_STATS {
             None
         };
 
+        let mask_pet_auras_negative = if mask.is_pet_auras_negative() {
+            // pet_negative_auras: NegativeAuraMask
+            let pet_negative_auras = NegativeAuraMask::read(&mut r)?;
+
+            Some(SMSG_PARTY_MEMBER_STATS_GroupUpdateFlags_PetAurasNegative {
+                pet_negative_auras,
+            })
+        }
+        else {
+            None
+        };
+
         let mask = SMSG_PARTY_MEMBER_STATS_GroupUpdateFlags {
             inner: mask.as_int(),
             status: mask_status,
@@ -362,6 +378,7 @@ impl SMSG_PARTY_MEMBER_STATS {
             pet_cur_power: mask_pet_cur_power,
             pet_max_power: mask_pet_max_power,
             pet_auras: mask_pet_auras,
+            pet_auras_negative: mask_pet_auras_negative,
         };
 
         Ok(Self {
@@ -378,246 +395,6 @@ impl crate::Message for SMSG_PARTY_MEMBER_STATS {
     #[cfg(feature = "print-testcase")]
     fn message_name(&self) -> &'static str {
         "SMSG_PARTY_MEMBER_STATS"
-    }
-
-    #[cfg(feature = "print-testcase")]
-    fn to_test_case_string(&self) -> Option<String> {
-        use std::fmt::Write;
-        use crate::traits::Message;
-
-        let mut s = String::new();
-
-        writeln!(s, "test SMSG_PARTY_MEMBER_STATS {{").unwrap();
-        // Members
-        writeln!(s, "    guid = {};", self.guid.guid()).unwrap();
-        writeln!(s, "    mask = {};", GroupUpdateFlags::new(self.mask.as_int()).as_test_case_value()).unwrap();
-        if let Some(if_statement) = &self.mask.get_status() {
-            writeln!(s, "    status = {};", if_statement.status.as_test_case_value()).unwrap();
-        }
-
-        if let Some(if_statement) = &self.mask.get_cur_hp() {
-            writeln!(s, "    current_health = {};", if_statement.current_health).unwrap();
-        }
-
-        if let Some(if_statement) = &self.mask.get_max_hp() {
-            writeln!(s, "    max_health = {};", if_statement.max_health).unwrap();
-        }
-
-        if let Some(if_statement) = &self.mask.get_power_type() {
-            writeln!(s, "    power = {};", if_statement.power.as_test_case_value()).unwrap();
-        }
-
-        if let Some(if_statement) = &self.mask.get_cur_power() {
-            writeln!(s, "    current_power = {};", if_statement.current_power).unwrap();
-        }
-
-        if let Some(if_statement) = &self.mask.get_max_power() {
-            writeln!(s, "    max_power = {};", if_statement.max_power).unwrap();
-        }
-
-        if let Some(if_statement) = &self.mask.get_level() {
-            writeln!(s, "    level = {};", if_statement.level.as_int()).unwrap();
-        }
-
-        if let Some(if_statement) = &self.mask.get_zone() {
-            writeln!(s, "    area = {};", if_statement.area.as_test_case_value()).unwrap();
-        }
-
-        if let Some(if_statement) = &self.mask.get_position() {
-            writeln!(s, "    position_x = {};", if_statement.position_x).unwrap();
-            writeln!(s, "    position_y = {};", if_statement.position_y).unwrap();
-        }
-
-        if let Some(if_statement) = &self.mask.get_auras() {
-            writeln!(s, "    auras = [").unwrap();
-            for aura in if_statement.auras.auras() {
-                if let Some(aura) = aura {
-                    writeln!(s, "        {},", aura).unwrap();
-                } else {
-                    writeln!(s, "        _,").unwrap();
-                }
-            }
-
-            writeln!(s, "    ];").unwrap();
-        }
-
-        if let Some(if_statement) = &self.mask.get_auras_negative() {
-            writeln!(s, "    negative_auras = [").unwrap();
-            for aura in if_statement.negative_auras.auras() {
-                if let Some(aura) = aura {
-                    writeln!(s, "        {},", aura).unwrap();
-                } else {
-                    writeln!(s, "        _,").unwrap();
-                }
-            }
-
-            writeln!(s, "    ];").unwrap();
-        }
-
-        if let Some(if_statement) = &self.mask.get_pet_guid() {
-            writeln!(s, "    pet = {};", if_statement.pet.guid()).unwrap();
-        }
-
-        if let Some(if_statement) = &self.mask.get_pet_name() {
-            writeln!(s, "    pet_name = \"{}\";", if_statement.pet_name).unwrap();
-        }
-
-        if let Some(if_statement) = &self.mask.get_pet_model_id() {
-            writeln!(s, "    pet_display_id = {};", if_statement.pet_display_id).unwrap();
-        }
-
-        if let Some(if_statement) = &self.mask.get_pet_cur_hp() {
-            writeln!(s, "    pet_current_health = {};", if_statement.pet_current_health).unwrap();
-        }
-
-        if let Some(if_statement) = &self.mask.get_pet_max_hp() {
-            writeln!(s, "    pet_max_health = {};", if_statement.pet_max_health).unwrap();
-        }
-
-        if let Some(if_statement) = &self.mask.get_pet_power_type() {
-            writeln!(s, "    pet_power_type = {};", if_statement.pet_power_type.as_test_case_value()).unwrap();
-        }
-
-        if let Some(if_statement) = &self.mask.get_pet_cur_power() {
-            writeln!(s, "    pet_current_power = {};", if_statement.pet_current_power).unwrap();
-        }
-
-        if let Some(if_statement) = &self.mask.get_pet_max_power() {
-            writeln!(s, "    pet_max_power = {};", if_statement.pet_max_power).unwrap();
-        }
-
-        if let Some(if_statement) = &self.mask.get_pet_auras() {
-            writeln!(s, "    pet_auras = [").unwrap();
-            for aura in if_statement.pet_auras.auras() {
-                if let Some(aura) = aura {
-                    writeln!(s, "        {},", aura).unwrap();
-                } else {
-                    writeln!(s, "        _,").unwrap();
-                }
-            }
-
-            writeln!(s, "    ];").unwrap();
-        }
-
-
-        writeln!(s, "}} [").unwrap();
-
-        let [a, b] = (u16::try_from(self.size() + 2).unwrap()).to_be_bytes();
-        writeln!(s, "    {a:#04X}, {b:#04X}, /* size */").unwrap();
-        let [a, b] = 126_u16.to_le_bytes();
-        writeln!(s, "    {a:#04X}, {b:#04X}, /* opcode */").unwrap();
-        let mut bytes: Vec<u8> = Vec::new();
-        self.write_into_vec(&mut bytes).unwrap();
-        let mut bytes = bytes.into_iter();
-
-        crate::util::write_bytes(&mut s, &mut bytes, crate::util::packed_guid_size(&self.guid), "guid", "    ");
-        crate::util::write_bytes(&mut s, &mut bytes, 4, "mask", "    ");
-        if let Some(if_statement) = &self.mask.get_status() {
-            crate::util::write_bytes(&mut s, &mut bytes, 1, "status", "    ");
-        }
-
-        if let Some(if_statement) = &self.mask.get_cur_hp() {
-            crate::util::write_bytes(&mut s, &mut bytes, 2, "current_health", "    ");
-        }
-
-        if let Some(if_statement) = &self.mask.get_max_hp() {
-            crate::util::write_bytes(&mut s, &mut bytes, 2, "max_health", "    ");
-        }
-
-        if let Some(if_statement) = &self.mask.get_power_type() {
-            crate::util::write_bytes(&mut s, &mut bytes, 1, "power", "    ");
-        }
-
-        if let Some(if_statement) = &self.mask.get_cur_power() {
-            crate::util::write_bytes(&mut s, &mut bytes, 2, "current_power", "    ");
-        }
-
-        if let Some(if_statement) = &self.mask.get_max_power() {
-            crate::util::write_bytes(&mut s, &mut bytes, 2, "max_power", "    ");
-        }
-
-        if let Some(if_statement) = &self.mask.get_level() {
-            crate::util::write_bytes(&mut s, &mut bytes, 2, "level", "    ");
-        }
-
-        if let Some(if_statement) = &self.mask.get_zone() {
-            crate::util::write_bytes(&mut s, &mut bytes, 2, "area", "    ");
-        }
-
-        if let Some(if_statement) = &self.mask.get_position() {
-            crate::util::write_bytes(&mut s, &mut bytes, 2, "position_x", "    ");
-            crate::util::write_bytes(&mut s, &mut bytes, 2, "position_y", "    ");
-        }
-
-        if let Some(if_statement) = &self.mask.get_auras() {
-            crate::util::write_bytes(&mut s, &mut bytes, 4, "auras_mask", "    ");
-            for aura in if_statement.auras.auras() {
-                if let Some(aura) = aura {
-                    crate::util::write_bytes(&mut s, &mut bytes, 2, "auras_aura", "    ");
-                }
-            }
-
-        }
-
-        if let Some(if_statement) = &self.mask.get_auras_negative() {
-            crate::util::write_bytes(&mut s, &mut bytes, 4, "negative_auras_mask", "    ");
-            for aura in if_statement.negative_auras.auras() {
-                if let Some(aura) = aura {
-                    crate::util::write_bytes(&mut s, &mut bytes, 2, "negative_auras_aura", "    ");
-                }
-            }
-
-        }
-
-        if let Some(if_statement) = &self.mask.get_pet_guid() {
-            crate::util::write_bytes(&mut s, &mut bytes, 8, "pet", "    ");
-        }
-
-        if let Some(if_statement) = &self.mask.get_pet_name() {
-            crate::util::write_bytes(&mut s, &mut bytes, if_statement.pet_name.len() + 1, "pet_name", "    ");
-        }
-
-        if let Some(if_statement) = &self.mask.get_pet_model_id() {
-            crate::util::write_bytes(&mut s, &mut bytes, 2, "pet_display_id", "    ");
-        }
-
-        if let Some(if_statement) = &self.mask.get_pet_cur_hp() {
-            crate::util::write_bytes(&mut s, &mut bytes, 2, "pet_current_health", "    ");
-        }
-
-        if let Some(if_statement) = &self.mask.get_pet_max_hp() {
-            crate::util::write_bytes(&mut s, &mut bytes, 2, "pet_max_health", "    ");
-        }
-
-        if let Some(if_statement) = &self.mask.get_pet_power_type() {
-            crate::util::write_bytes(&mut s, &mut bytes, 1, "pet_power_type", "    ");
-        }
-
-        if let Some(if_statement) = &self.mask.get_pet_cur_power() {
-            crate::util::write_bytes(&mut s, &mut bytes, 2, "pet_current_power", "    ");
-        }
-
-        if let Some(if_statement) = &self.mask.get_pet_max_power() {
-            crate::util::write_bytes(&mut s, &mut bytes, 2, "pet_max_power", "    ");
-        }
-
-        if let Some(if_statement) = &self.mask.get_pet_auras() {
-            crate::util::write_bytes(&mut s, &mut bytes, 4, "pet_auras_mask", "    ");
-            for aura in if_statement.pet_auras.auras() {
-                if let Some(aura) = aura {
-                    crate::util::write_bytes(&mut s, &mut bytes, 2, "pet_auras_aura", "    ");
-                }
-            }
-
-        }
-
-
-
-        writeln!(s, "] {{").unwrap();
-        writeln!(s, "    versions = \"{}\";", std::env::var("WOWM_TEST_CASE_WORLD_VERSION").unwrap_or("1.12".to_string())).unwrap();
-        writeln!(s, "}}\n").unwrap();
-
-        Some(s)
     }
 
     fn size_without_header(&self) -> u32 {
@@ -695,7 +472,7 @@ impl crate::Message for SMSG_PARTY_MEMBER_STATS {
         }
 
         if let Some(if_statement) = &self.mask.auras_negative {
-            // negative_auras: AuraMask
+            // negative_auras: NegativeAuraMask
             if_statement.negative_auras.write_into_vec(&mut w)?;
 
         }
@@ -758,6 +535,12 @@ impl crate::Message for SMSG_PARTY_MEMBER_STATS {
 
         }
 
+        if let Some(if_statement) = &self.mask.pet_auras_negative {
+            // pet_negative_auras: NegativeAuraMask
+            if_statement.pet_negative_auras.write_into_vec(&mut w)?;
+
+        }
+
         Ok(())
     }
 
@@ -800,10 +583,11 @@ pub struct SMSG_PARTY_MEMBER_STATS_GroupUpdateFlags {
     pet_cur_power: Option<SMSG_PARTY_MEMBER_STATS_GroupUpdateFlags_PetCurPower>,
     pet_max_power: Option<SMSG_PARTY_MEMBER_STATS_GroupUpdateFlags_PetMaxPower>,
     pet_auras: Option<SMSG_PARTY_MEMBER_STATS_GroupUpdateFlags_PetAuras>,
+    pet_auras_negative: Option<SMSG_PARTY_MEMBER_STATS_GroupUpdateFlags_PetAurasNegative>,
 }
 
 impl SMSG_PARTY_MEMBER_STATS_GroupUpdateFlags {
-    pub const fn new(inner: u32, status: Option<SMSG_PARTY_MEMBER_STATS_GroupUpdateFlags_Status>,cur_hp: Option<SMSG_PARTY_MEMBER_STATS_GroupUpdateFlags_CurHp>,max_hp: Option<SMSG_PARTY_MEMBER_STATS_GroupUpdateFlags_MaxHp>,power_type: Option<SMSG_PARTY_MEMBER_STATS_GroupUpdateFlags_PowerType>,cur_power: Option<SMSG_PARTY_MEMBER_STATS_GroupUpdateFlags_CurPower>,max_power: Option<SMSG_PARTY_MEMBER_STATS_GroupUpdateFlags_MaxPower>,level: Option<SMSG_PARTY_MEMBER_STATS_GroupUpdateFlags_Level>,zone: Option<SMSG_PARTY_MEMBER_STATS_GroupUpdateFlags_Zone>,position: Option<SMSG_PARTY_MEMBER_STATS_GroupUpdateFlags_Position>,auras: Option<SMSG_PARTY_MEMBER_STATS_GroupUpdateFlags_Auras>,auras_negative: Option<SMSG_PARTY_MEMBER_STATS_GroupUpdateFlags_AurasNegative>,pet_guid: Option<SMSG_PARTY_MEMBER_STATS_GroupUpdateFlags_PetGuid>,pet_name: Option<SMSG_PARTY_MEMBER_STATS_GroupUpdateFlags_PetName>,pet_model_id: Option<SMSG_PARTY_MEMBER_STATS_GroupUpdateFlags_PetModelId>,pet_cur_hp: Option<SMSG_PARTY_MEMBER_STATS_GroupUpdateFlags_PetCurHp>,pet_max_hp: Option<SMSG_PARTY_MEMBER_STATS_GroupUpdateFlags_PetMaxHp>,pet_power_type: Option<SMSG_PARTY_MEMBER_STATS_GroupUpdateFlags_PetPowerType>,pet_cur_power: Option<SMSG_PARTY_MEMBER_STATS_GroupUpdateFlags_PetCurPower>,pet_max_power: Option<SMSG_PARTY_MEMBER_STATS_GroupUpdateFlags_PetMaxPower>,pet_auras: Option<SMSG_PARTY_MEMBER_STATS_GroupUpdateFlags_PetAuras>,) -> Self {
+    pub const fn new(inner: u32, status: Option<SMSG_PARTY_MEMBER_STATS_GroupUpdateFlags_Status>,cur_hp: Option<SMSG_PARTY_MEMBER_STATS_GroupUpdateFlags_CurHp>,max_hp: Option<SMSG_PARTY_MEMBER_STATS_GroupUpdateFlags_MaxHp>,power_type: Option<SMSG_PARTY_MEMBER_STATS_GroupUpdateFlags_PowerType>,cur_power: Option<SMSG_PARTY_MEMBER_STATS_GroupUpdateFlags_CurPower>,max_power: Option<SMSG_PARTY_MEMBER_STATS_GroupUpdateFlags_MaxPower>,level: Option<SMSG_PARTY_MEMBER_STATS_GroupUpdateFlags_Level>,zone: Option<SMSG_PARTY_MEMBER_STATS_GroupUpdateFlags_Zone>,position: Option<SMSG_PARTY_MEMBER_STATS_GroupUpdateFlags_Position>,auras: Option<SMSG_PARTY_MEMBER_STATS_GroupUpdateFlags_Auras>,auras_negative: Option<SMSG_PARTY_MEMBER_STATS_GroupUpdateFlags_AurasNegative>,pet_guid: Option<SMSG_PARTY_MEMBER_STATS_GroupUpdateFlags_PetGuid>,pet_name: Option<SMSG_PARTY_MEMBER_STATS_GroupUpdateFlags_PetName>,pet_model_id: Option<SMSG_PARTY_MEMBER_STATS_GroupUpdateFlags_PetModelId>,pet_cur_hp: Option<SMSG_PARTY_MEMBER_STATS_GroupUpdateFlags_PetCurHp>,pet_max_hp: Option<SMSG_PARTY_MEMBER_STATS_GroupUpdateFlags_PetMaxHp>,pet_power_type: Option<SMSG_PARTY_MEMBER_STATS_GroupUpdateFlags_PetPowerType>,pet_cur_power: Option<SMSG_PARTY_MEMBER_STATS_GroupUpdateFlags_PetCurPower>,pet_max_power: Option<SMSG_PARTY_MEMBER_STATS_GroupUpdateFlags_PetMaxPower>,pet_auras: Option<SMSG_PARTY_MEMBER_STATS_GroupUpdateFlags_PetAuras>,pet_auras_negative: Option<SMSG_PARTY_MEMBER_STATS_GroupUpdateFlags_PetAurasNegative>,) -> Self {
         Self {
             inner,
             status, 
@@ -826,6 +610,7 @@ impl SMSG_PARTY_MEMBER_STATS_GroupUpdateFlags {
             pet_cur_power, 
             pet_max_power, 
             pet_auras, 
+            pet_auras_negative, 
         }
     }
 
@@ -852,6 +637,7 @@ impl SMSG_PARTY_MEMBER_STATS_GroupUpdateFlags {
             pet_cur_power: None,
             pet_max_power: None,
             pet_auras: None,
+            pet_auras_negative: None,
         }
     }
 
@@ -877,6 +663,7 @@ impl SMSG_PARTY_MEMBER_STATS_GroupUpdateFlags {
         && self.pet_cur_power.is_none()
         && self.pet_max_power.is_none()
         && self.pet_auras.is_none()
+        && self.pet_auras_negative.is_none()
     }
 
     pub const fn new_status(status: SMSG_PARTY_MEMBER_STATS_GroupUpdateFlags_Status) -> Self {
@@ -902,6 +689,7 @@ impl SMSG_PARTY_MEMBER_STATS_GroupUpdateFlags {
             pet_cur_power: None,
             pet_max_power: None,
             pet_auras: None,
+            pet_auras_negative: None,
         }
     }
 
@@ -946,6 +734,7 @@ impl SMSG_PARTY_MEMBER_STATS_GroupUpdateFlags {
             pet_cur_power: None,
             pet_max_power: None,
             pet_auras: None,
+            pet_auras_negative: None,
         }
     }
 
@@ -990,6 +779,7 @@ impl SMSG_PARTY_MEMBER_STATS_GroupUpdateFlags {
             pet_cur_power: None,
             pet_max_power: None,
             pet_auras: None,
+            pet_auras_negative: None,
         }
     }
 
@@ -1034,6 +824,7 @@ impl SMSG_PARTY_MEMBER_STATS_GroupUpdateFlags {
             pet_cur_power: None,
             pet_max_power: None,
             pet_auras: None,
+            pet_auras_negative: None,
         }
     }
 
@@ -1078,6 +869,7 @@ impl SMSG_PARTY_MEMBER_STATS_GroupUpdateFlags {
             pet_cur_power: None,
             pet_max_power: None,
             pet_auras: None,
+            pet_auras_negative: None,
         }
     }
 
@@ -1122,6 +914,7 @@ impl SMSG_PARTY_MEMBER_STATS_GroupUpdateFlags {
             pet_cur_power: None,
             pet_max_power: None,
             pet_auras: None,
+            pet_auras_negative: None,
         }
     }
 
@@ -1166,6 +959,7 @@ impl SMSG_PARTY_MEMBER_STATS_GroupUpdateFlags {
             pet_cur_power: None,
             pet_max_power: None,
             pet_auras: None,
+            pet_auras_negative: None,
         }
     }
 
@@ -1210,6 +1004,7 @@ impl SMSG_PARTY_MEMBER_STATS_GroupUpdateFlags {
             pet_cur_power: None,
             pet_max_power: None,
             pet_auras: None,
+            pet_auras_negative: None,
         }
     }
 
@@ -1254,6 +1049,7 @@ impl SMSG_PARTY_MEMBER_STATS_GroupUpdateFlags {
             pet_cur_power: None,
             pet_max_power: None,
             pet_auras: None,
+            pet_auras_negative: None,
         }
     }
 
@@ -1298,6 +1094,7 @@ impl SMSG_PARTY_MEMBER_STATS_GroupUpdateFlags {
             pet_cur_power: None,
             pet_max_power: None,
             pet_auras: None,
+            pet_auras_negative: None,
         }
     }
 
@@ -1342,6 +1139,7 @@ impl SMSG_PARTY_MEMBER_STATS_GroupUpdateFlags {
             pet_cur_power: None,
             pet_max_power: None,
             pet_auras: None,
+            pet_auras_negative: None,
         }
     }
 
@@ -1386,6 +1184,7 @@ impl SMSG_PARTY_MEMBER_STATS_GroupUpdateFlags {
             pet_cur_power: None,
             pet_max_power: None,
             pet_auras: None,
+            pet_auras_negative: None,
         }
     }
 
@@ -1430,6 +1229,7 @@ impl SMSG_PARTY_MEMBER_STATS_GroupUpdateFlags {
             pet_cur_power: None,
             pet_max_power: None,
             pet_auras: None,
+            pet_auras_negative: None,
         }
     }
 
@@ -1474,6 +1274,7 @@ impl SMSG_PARTY_MEMBER_STATS_GroupUpdateFlags {
             pet_cur_power: None,
             pet_max_power: None,
             pet_auras: None,
+            pet_auras_negative: None,
         }
     }
 
@@ -1518,6 +1319,7 @@ impl SMSG_PARTY_MEMBER_STATS_GroupUpdateFlags {
             pet_cur_power: None,
             pet_max_power: None,
             pet_auras: None,
+            pet_auras_negative: None,
         }
     }
 
@@ -1562,6 +1364,7 @@ impl SMSG_PARTY_MEMBER_STATS_GroupUpdateFlags {
             pet_cur_power: None,
             pet_max_power: None,
             pet_auras: None,
+            pet_auras_negative: None,
         }
     }
 
@@ -1606,6 +1409,7 @@ impl SMSG_PARTY_MEMBER_STATS_GroupUpdateFlags {
             pet_cur_power: None,
             pet_max_power: None,
             pet_auras: None,
+            pet_auras_negative: None,
         }
     }
 
@@ -1650,6 +1454,7 @@ impl SMSG_PARTY_MEMBER_STATS_GroupUpdateFlags {
             pet_cur_power: Some(pet_cur_power),
             pet_max_power: None,
             pet_auras: None,
+            pet_auras_negative: None,
         }
     }
 
@@ -1694,6 +1499,7 @@ impl SMSG_PARTY_MEMBER_STATS_GroupUpdateFlags {
             pet_cur_power: None,
             pet_max_power: Some(pet_max_power),
             pet_auras: None,
+            pet_auras_negative: None,
         }
     }
 
@@ -1738,6 +1544,7 @@ impl SMSG_PARTY_MEMBER_STATS_GroupUpdateFlags {
             pet_cur_power: None,
             pet_max_power: None,
             pet_auras: Some(pet_auras),
+            pet_auras_negative: None,
         }
     }
 
@@ -1759,7 +1566,7 @@ impl SMSG_PARTY_MEMBER_STATS_GroupUpdateFlags {
         self
     }
 
-    pub const fn new_pet_auras_negative() -> Self {
+    pub const fn new_pet_auras_negative(pet_auras_negative: SMSG_PARTY_MEMBER_STATS_GroupUpdateFlags_PetAurasNegative) -> Self {
         Self {
             inner: GroupUpdateFlags::PET_AURAS_NEGATIVE,
             status: None,
@@ -1782,22 +1589,25 @@ impl SMSG_PARTY_MEMBER_STATS_GroupUpdateFlags {
             pet_cur_power: None,
             pet_max_power: None,
             pet_auras: None,
+            pet_auras_negative: Some(pet_auras_negative),
         }
     }
 
     #[allow(clippy::missing_const_for_fn)] // false positive
-    pub fn set_pet_auras_negative(mut self) -> Self {
+    pub fn set_pet_auras_negative(mut self, pet_auras_negative: SMSG_PARTY_MEMBER_STATS_GroupUpdateFlags_PetAurasNegative) -> Self {
         self.inner |= GroupUpdateFlags::PET_AURAS_NEGATIVE;
+        self.pet_auras_negative = Some(pet_auras_negative);
         self
     }
 
-    pub const fn get_pet_auras_negative(&self) -> bool {
-        (self.inner & GroupUpdateFlags::PET_AURAS_NEGATIVE) != 0
+    pub const fn get_pet_auras_negative(&self) -> Option<&SMSG_PARTY_MEMBER_STATS_GroupUpdateFlags_PetAurasNegative> {
+        self.pet_auras_negative.as_ref()
     }
 
     #[allow(clippy::missing_const_for_fn)] // false positive
     pub fn clear_pet_auras_negative(mut self) -> Self {
         self.inner &= GroupUpdateFlags::PET_AURAS_NEGATIVE.reverse_bits();
+        self.pet_auras_negative = None;
         self
     }
 
@@ -1824,6 +1634,7 @@ impl SMSG_PARTY_MEMBER_STATS_GroupUpdateFlags {
             pet_cur_power: None,
             pet_max_power: None,
             pet_auras: None,
+            pet_auras_negative: None,
         }
     }
 
@@ -1991,6 +1802,13 @@ impl SMSG_PARTY_MEMBER_STATS_GroupUpdateFlags {
                 0
             }
         }
+        + {
+            if let Some(s) = &self.pet_auras_negative {
+                s.size()
+            } else {
+                0
+            }
+        }
     }
 }
 
@@ -2053,12 +1871,12 @@ impl SMSG_PARTY_MEMBER_STATS_GroupUpdateFlags_Auras {
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord, Default)]
 pub struct SMSG_PARTY_MEMBER_STATS_GroupUpdateFlags_AurasNegative {
-    pub negative_auras: AuraMask,
+    pub negative_auras: NegativeAuraMask,
 }
 
 impl SMSG_PARTY_MEMBER_STATS_GroupUpdateFlags_AurasNegative {
     pub(crate) const fn size(&self) -> usize {
-        self.negative_auras.size() // negative_auras: AuraMask
+        self.negative_auras.size() // negative_auras: NegativeAuraMask
     }
 }
 
@@ -2117,5 +1935,246 @@ impl SMSG_PARTY_MEMBER_STATS_GroupUpdateFlags_PetAuras {
     pub(crate) const fn size(&self) -> usize {
         self.pet_auras.size() // pet_auras: AuraMask
     }
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord, Default)]
+pub struct SMSG_PARTY_MEMBER_STATS_GroupUpdateFlags_PetAurasNegative {
+    pub pet_negative_auras: NegativeAuraMask,
+}
+
+impl SMSG_PARTY_MEMBER_STATS_GroupUpdateFlags_PetAurasNegative {
+    pub(crate) const fn size(&self) -> usize {
+        self.pet_negative_auras.size() // pet_negative_auras: NegativeAuraMask
+    }
+}
+
+#[cfg(test)]
+mod test {
+    #![allow(clippy::missing_const_for_fn)]
+    use super::*;
+    use super::super::*;
+    use crate::vanilla::opcodes::ServerOpcodeMessage;
+    use crate::Guid;
+    use crate::vanilla::*;
+
+    const HEADER_SIZE: usize = 2 + 2;
+    const RAW0: [u8; 11] = [ 0x00, 0x09, 0x7E, 0x00, 0x01, 0x04, 0x01, 0x00, 0x00,
+         0x00, 0x00, ];
+
+    pub(crate) fn expected0() -> SMSG_PARTY_MEMBER_STATS {
+        SMSG_PARTY_MEMBER_STATS {
+            guid: Guid::new(0x4),
+            mask: SMSG_PARTY_MEMBER_STATS_GroupUpdateFlags::empty()
+                .set_status(SMSG_PARTY_MEMBER_STATS_GroupUpdateFlags_Status {
+                    status: GroupMemberOnlineStatus::empty()
+                        ,
+                })
+                ,
+        }
+
+    }
+
+    // Generated from `wow_message_parser/wowm/world/social/smsg_party_member_stats.wowm` line 230.
+    #[cfg(feature = "sync")]
+    #[cfg_attr(feature = "sync", test)]
+    fn smsg_party_member_stats0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::read_unencrypted(&mut std::io::Cursor::new(&RAW0)).unwrap();
+        let t = match t {
+            ServerOpcodeMessage::SMSG_PARTY_MEMBER_STATS(t) => t,
+            opcode => panic!("incorrect opcode. Expected SMSG_PARTY_MEMBER_STATS, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(t.size() + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.write_unencrypted_server(&mut std::io::Cursor::new(&mut dest)).unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+    // Generated from `wow_message_parser/wowm/world/social/smsg_party_member_stats.wowm` line 230.
+    #[cfg(feature = "tokio")]
+    #[cfg_attr(feature = "tokio", tokio::test)]
+    async fn tokio_smsg_party_member_stats0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::tokio_read_unencrypted(&mut std::io::Cursor::new(&RAW0)).await.unwrap();
+        let t = match t {
+            ServerOpcodeMessage::SMSG_PARTY_MEMBER_STATS(t) => t,
+            opcode => panic!("incorrect opcode. Expected SMSG_PARTY_MEMBER_STATS, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(t.size() + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.tokio_write_unencrypted_server(&mut std::io::Cursor::new(&mut dest)).await.unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+    // Generated from `wow_message_parser/wowm/world/social/smsg_party_member_stats.wowm` line 230.
+    #[cfg(feature = "async-std")]
+    #[cfg_attr(feature = "async-std", async_std::test)]
+    async fn astd_smsg_party_member_stats0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::astd_read_unencrypted(&mut async_std::io::Cursor::new(&RAW0)).await.unwrap();
+        let t = match t {
+            ServerOpcodeMessage::SMSG_PARTY_MEMBER_STATS(t) => t,
+            opcode => panic!("incorrect opcode. Expected SMSG_PARTY_MEMBER_STATS, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(t.size() + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.astd_write_unencrypted_server(&mut async_std::io::Cursor::new(&mut dest)).await.unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+    const RAW1: [u8; 68] = [ 0x00, 0x42, 0x7E, 0x00, 0x01, 0x03, 0xFF, 0xFF, 0x1F,
+         0x00, 0x01, 0xB6, 0x07, 0xB6, 0x07, 0x00, 0xB7, 0x0A, 0xB7, 0x0A, 0x3C,
+         0x00, 0xEF, 0x05, 0x78, 0xDD, 0x67, 0x02, 0x07, 0x00, 0x00, 0x00, 0xAF,
+         0x02, 0x98, 0x16, 0x1B, 0x51, 0x01, 0x00, 0x7A, 0x00, 0x00, 0x00, 0x00,
+         0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+         0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, ];
+
+    pub(crate) fn expected1() -> SMSG_PARTY_MEMBER_STATS {
+        SMSG_PARTY_MEMBER_STATS {
+            guid: Guid::new(0x3),
+            mask: SMSG_PARTY_MEMBER_STATS_GroupUpdateFlags::empty()
+                .set_status(SMSG_PARTY_MEMBER_STATS_GroupUpdateFlags_Status {
+                    status: GroupMemberOnlineStatus::empty()
+                        .set_online()
+                        ,
+                })
+                .set_cur_hp(SMSG_PARTY_MEMBER_STATS_GroupUpdateFlags_CurHp {
+                    current_health: 0x7B6,
+                })
+                .set_max_hp(SMSG_PARTY_MEMBER_STATS_GroupUpdateFlags_MaxHp {
+                    max_health: 0x7B6,
+                })
+                .set_power_type(SMSG_PARTY_MEMBER_STATS_GroupUpdateFlags_PowerType {
+                    power: Power::Mana,
+                })
+                .set_cur_power(SMSG_PARTY_MEMBER_STATS_GroupUpdateFlags_CurPower {
+                    current_power: 0xAB7,
+                })
+                .set_max_power(SMSG_PARTY_MEMBER_STATS_GroupUpdateFlags_MaxPower {
+                    max_power: 0xAB7,
+                })
+                .set_level(SMSG_PARTY_MEMBER_STATS_GroupUpdateFlags_Level {
+                    level: Level::try_from(0x3C).unwrap(),
+                })
+                .set_zone(SMSG_PARTY_MEMBER_STATS_GroupUpdateFlags_Zone {
+                    area: Area::StormwindCity,
+                })
+                .set_position(SMSG_PARTY_MEMBER_STATS_GroupUpdateFlags_Position {
+                    position_x: 0xDD78,
+                    position_y: 0x267,
+                })
+                .set_auras(SMSG_PARTY_MEMBER_STATS_GroupUpdateFlags_Auras {
+                    auras: AuraMask::new([Some(687), Some(5784), Some(20763), None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, ]),
+                })
+                .set_auras_negative(SMSG_PARTY_MEMBER_STATS_GroupUpdateFlags_AurasNegative {
+                    negative_auras: NegativeAuraMask::new([Some(122), None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, ]),
+                })
+                .set_pet_guid(SMSG_PARTY_MEMBER_STATS_GroupUpdateFlags_PetGuid {
+                    pet: Guid::new(0x0),
+                })
+                .set_pet_name(SMSG_PARTY_MEMBER_STATS_GroupUpdateFlags_PetName {
+                    pet_name: String::from(""),
+                })
+                .set_pet_model_id(SMSG_PARTY_MEMBER_STATS_GroupUpdateFlags_PetModelId {
+                    pet_display_id: 0x0,
+                })
+                .set_pet_cur_hp(SMSG_PARTY_MEMBER_STATS_GroupUpdateFlags_PetCurHp {
+                    pet_current_health: 0x0,
+                })
+                .set_pet_max_hp(SMSG_PARTY_MEMBER_STATS_GroupUpdateFlags_PetMaxHp {
+                    pet_max_health: 0x0,
+                })
+                .set_pet_power_type(SMSG_PARTY_MEMBER_STATS_GroupUpdateFlags_PetPowerType {
+                    pet_power_type: Power::Mana,
+                })
+                .set_pet_cur_power(SMSG_PARTY_MEMBER_STATS_GroupUpdateFlags_PetCurPower {
+                    pet_current_power: 0x0,
+                })
+                .set_pet_max_power(SMSG_PARTY_MEMBER_STATS_GroupUpdateFlags_PetMaxPower {
+                    pet_max_power: 0x0,
+                })
+                .set_pet_auras(SMSG_PARTY_MEMBER_STATS_GroupUpdateFlags_PetAuras {
+                    pet_auras: AuraMask::new([None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, ]),
+                })
+                .set_pet_auras_negative(SMSG_PARTY_MEMBER_STATS_GroupUpdateFlags_PetAurasNegative {
+                    pet_negative_auras: NegativeAuraMask::new([None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, ]),
+                })
+                ,
+        }
+
+    }
+
+    // Generated from `wow_message_parser/wowm/world/social/smsg_party_member_stats.wowm` line 244.
+    #[cfg(feature = "sync")]
+    #[cfg_attr(feature = "sync", test)]
+    fn smsg_party_member_stats1() {
+        let expected = expected1();
+        let t = ServerOpcodeMessage::read_unencrypted(&mut std::io::Cursor::new(&RAW1)).unwrap();
+        let t = match t {
+            ServerOpcodeMessage::SMSG_PARTY_MEMBER_STATS(t) => t,
+            opcode => panic!("incorrect opcode. Expected SMSG_PARTY_MEMBER_STATS, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(t.size() + HEADER_SIZE, RAW1.len());
+
+        let mut dest = Vec::with_capacity(RAW1.len());
+        expected.write_unencrypted_server(&mut std::io::Cursor::new(&mut dest)).unwrap();
+
+        assert_eq!(dest, RAW1);
+    }
+
+    // Generated from `wow_message_parser/wowm/world/social/smsg_party_member_stats.wowm` line 244.
+    #[cfg(feature = "tokio")]
+    #[cfg_attr(feature = "tokio", tokio::test)]
+    async fn tokio_smsg_party_member_stats1() {
+        let expected = expected1();
+        let t = ServerOpcodeMessage::tokio_read_unencrypted(&mut std::io::Cursor::new(&RAW1)).await.unwrap();
+        let t = match t {
+            ServerOpcodeMessage::SMSG_PARTY_MEMBER_STATS(t) => t,
+            opcode => panic!("incorrect opcode. Expected SMSG_PARTY_MEMBER_STATS, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(t.size() + HEADER_SIZE, RAW1.len());
+
+        let mut dest = Vec::with_capacity(RAW1.len());
+        expected.tokio_write_unencrypted_server(&mut std::io::Cursor::new(&mut dest)).await.unwrap();
+
+        assert_eq!(dest, RAW1);
+    }
+
+    // Generated from `wow_message_parser/wowm/world/social/smsg_party_member_stats.wowm` line 244.
+    #[cfg(feature = "async-std")]
+    #[cfg_attr(feature = "async-std", async_std::test)]
+    async fn astd_smsg_party_member_stats1() {
+        let expected = expected1();
+        let t = ServerOpcodeMessage::astd_read_unencrypted(&mut async_std::io::Cursor::new(&RAW1)).await.unwrap();
+        let t = match t {
+            ServerOpcodeMessage::SMSG_PARTY_MEMBER_STATS(t) => t,
+            opcode => panic!("incorrect opcode. Expected SMSG_PARTY_MEMBER_STATS, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(t.size() + HEADER_SIZE, RAW1.len());
+
+        let mut dest = Vec::with_capacity(RAW1.len());
+        expected.astd_write_unencrypted_server(&mut async_std::io::Cursor::new(&mut dest)).await.unwrap();
+
+        assert_eq!(dest, RAW1);
+    }
+
 }
 

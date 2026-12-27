@@ -1243,6 +1243,9 @@
         "AuraMask": {
           "properties": {}
         },
+        "NegativeAuraMask": {
+          "properties": {}
+        },
         "MonsterMoveSpline": {
           "properties": {}
         },

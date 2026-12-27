@@ -207,7 +207,7 @@
           "fields": [
             {
               "name": "negative_auras",
-              "type": "AuraMask"
+              "type": "NegativeAuraMask"
             }
           ]
         }
@@ -370,6 +370,24 @@
             {
               "name": "pet_auras",
               "type": "AuraMask"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "if_chain",
+      "branches": [
+        {
+          "when": {
+            "op": "has_flag",
+            "field": "mask",
+            "value": "PET_AURAS_NEGATIVE"
+          },
+          "fields": [
+            {
+              "name": "pet_negative_auras",
+              "type": "NegativeAuraMask"
             }
           ]
         }

@@ -63,7 +63,8 @@ pub(crate) fn print_size_of_ty_rust_view(s: &mut Writer, m: &RustMember, prefix:
         | RustType::EnchantMask
         | RustType::InspectTalentGearMask
         | RustType::UpdateMask { .. }
-        | RustType::AuraMask => {
+        | RustType::AuraMask
+        | RustType::NegativeAuraMask => {
             format!("{prefix}{name}.size()")
         }
         RustType::Enum {

@@ -36,7 +36,7 @@ smsg SMSG_PARTY_MEMBER_STATS = 0x007E {
         AuraMask auras;
     }
     if (mask & AURAS_NEGATIVE) {
-        AuraMask negative_auras;
+        NegativeAuraMask negative_auras;
     }
     if (mask & PET_GUID) {
         Guid pet;
@@ -64,6 +64,9 @@ smsg SMSG_PARTY_MEMBER_STATS = 0x007E {
     }
     if (mask & PET_AURAS) {
         AuraMask pet_auras;
+    }
+    if (mask & PET_AURAS_NEGATIVE) {
+        NegativeAuraMask pet_negative_auras;
     }
 } {
     versions = "1.12";
@@ -222,4 +225,178 @@ struct Aura {
 } {
     versions = "3.3.5";
     rust_base_type = "true";
+}
+
+test SMSG_PARTY_MEMBER_STATS {
+    guid = 4;
+    mask = STATUS;
+    status = OFFLINE;
+} [
+    0x00, 0x09, /* size */
+    0x7E, 0x00, /* opcode */
+    0x01, 0x04, /* guid */
+    0x01, 0x00, 0x00, 0x00, /* mask */
+    0x00, /* status */
+] {
+    versions = "1.12";
+}
+
+test SMSG_PARTY_MEMBER_STATS {
+    guid = 3;
+    mask = STATUS | CUR_HP | MAX_HP | POWER_TYPE | CUR_POWER | MAX_POWER | LEVEL | ZONE | POSITION | AURAS | AURAS_NEGATIVE | PET_GUID | PET_NAME | PET_MODEL_ID | PET_CUR_HP | PET_MAX_HP | PET_POWER_TYPE | PET_CUR_POWER | PET_MAX_POWER | PET_AURAS | PET_AURAS_NEGATIVE;
+    status = ONLINE;
+    current_health = 1974;
+    max_health = 1974;
+    power = MANA;
+    current_power = 2743;
+    max_power = 2743;
+    level = 60;
+    area = STORMWIND_CITY;
+    position_x = 56696;
+    position_y = 615;
+    auras = [
+        687,
+        5784,
+        20763,
+        _,
+        _,
+        _,
+        _,
+        _,
+        _,
+        _,
+        _,
+        _,
+        _,
+        _,
+        _,
+        _,
+        _,
+        _,
+        _,
+        _,
+        _,
+        _,
+        _,
+        _,
+        _,
+        _,
+        _,
+        _,
+        _,
+        _,
+        _,
+        _,
+    ];
+    negative_auras = [
+        122,
+        _,
+        _,
+        _,
+        _,
+        _,
+        _,
+        _,
+        _,
+        _,
+        _,
+        _,
+        _,
+        _,
+        _,
+        _,
+    ];
+    pet = 0;
+    pet_name = "";
+    pet_display_id = 0;
+    pet_current_health = 0;
+    pet_max_health = 0;
+    pet_power_type = MANA;
+    pet_current_power = 0;
+    pet_max_power = 0;
+    pet_auras = [
+        _,
+        _,
+        _,
+        _,
+        _,
+        _,
+        _,
+        _,
+        _,
+        _,
+        _,
+        _,
+        _,
+        _,
+        _,
+        _,
+        _,
+        _,
+        _,
+        _,
+        _,
+        _,
+        _,
+        _,
+        _,
+        _,
+        _,
+        _,
+        _,
+        _,
+        _,
+        _,
+    ];
+    pet_negative_auras = [
+        _,
+        _,
+        _,
+        _,
+        _,
+        _,
+        _,
+        _,
+        _,
+        _,
+        _,
+        _,
+        _,
+        _,
+        _,
+        _,
+    ];
+} [
+    0x00, 0x42, /* size */
+    0x7E, 0x00, /* opcode */
+    0x01, 0x03, /* guid */
+    0xFF, 0xFF, 0x1F, 0x00, /* mask */
+    0x01, /* status */
+    0xB6, 0x07, /* current_health */
+    0xB6, 0x07, /* max_health */
+    0x00, /* power */
+    0xB7, 0x0A, /* current_power */
+    0xB7, 0x0A, /* max_power */
+    0x3C, 0x00, /* level */
+    0xEF, 0x05, /* area */
+    0x78, 0xDD, /* position_x */
+    0x67, 0x02, /* position_y */
+    0x07, 0x00, 0x00, 0x00, /* auras_mask */
+    0xAF, 0x02, /* auras_aura */
+    0x98, 0x16, /* auras_aura */
+    0x1B, 0x51, /* auras_aura */
+    0x01, 0x00, /* negative_auras_mask */
+    0x7A, 0x00, /* negative_auras_aura */
+    0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, /* pet */
+    0x00, /* pet_name */
+    0x00, 0x00, /* pet_display_id */
+    0x00, 0x00, /* pet_current_health */
+    0x00, 0x00, /* pet_max_health */
+    0x00, /* pet_power_type */
+    0x00, 0x00, /* pet_current_power */
+    0x00, 0x00, /* pet_max_power */
+    0x00, 0x00, 0x00, 0x00, /* pet_auras_mask */
+    0x00, 0x00, /* pet_negative_auras_mask */
+] {
+    versions = "1.12";
 }

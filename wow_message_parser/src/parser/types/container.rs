@@ -173,6 +173,7 @@ impl Container {
 
                 Type::MonsterMoveSplines => size_of::<Vec<[f32; 3]>>(),
                 Type::AuraMask => size_of::<[Option<u16>; 32]>(),
+                Type::NegativeAuraMask => size_of::<[Option<u16>; 16]>(),
                 Type::EnchantMask => size_of::<[Option<u16>; 32]>(),
 
                 Type::AchievementDoneArray => size_of::<Vec<u8>>(),
@@ -657,6 +658,7 @@ impl Container {
                 | Type::EnchantMask
                 | Type::InspectTalentGearMask
                 | Type::AuraMask
+                | Type::NegativeAuraMask
                 | Type::UpdateMask { .. } => (
                     format!("crate::{}", version.as_major_world().module_name()),
                     name,
@@ -912,6 +914,7 @@ impl Container {
                         | Type::SizedCString
                         | Type::String
                         | Type::AuraMask
+                        | Type::NegativeAuraMask
                         | Type::AchievementDoneArray
                         | Type::AchievementInProgressArray
                         | Type::EnchantMask

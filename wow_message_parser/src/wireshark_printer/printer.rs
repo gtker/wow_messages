@@ -558,6 +558,9 @@ fn print_definition(
         Type::AuraMask => {
             s.wln("add_aura_mask(ptv);");
         }
+        Type::NegativeAuraMask => {
+            s.wln("add_negative_aura_mask(ptv);");
+        }
         Type::UpdateMask { .. } => {
             s.wln("add_update_mask(ptv, pinfo);");
         }
