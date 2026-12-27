@@ -74,7 +74,7 @@ impl Data {
     }
 }
 
-pub(crate) fn print_message_stats(o: &Objects) {
+pub(crate) fn print_message_stats(o: &Objects, print_missing_tests_instead: bool) {
     let vanilla = {
         let version = MajorWorldVersion::Vanilla;
         (get_data_for(version, vanilla_messages::DATA, o), version)
@@ -106,7 +106,11 @@ pub(crate) fn print_message_stats(o: &Objects) {
         );
     } else {
         for (data, version) in [&vanilla, &tbc, &wrath] {
-            print_missing_definitions(data, *version);
+            if print_missing_tests_instead && version == &MajorWorldVersion::Vanilla {
+                print_missing_tests(data, *version);
+            } else {
+                print_missing_definitions(data, *version);
+            }
         }
 
         for (data, version) in [&vanilla, &tbc, &wrath] {
@@ -213,6 +217,25 @@ fn print_missing_definitions(data: &[Data], version: MajorWorldVersion) {
     for d in data {
         if d.needs_work() {
             println!("    {}: {}", d.name, d.reason().unwrap_or_default());
+        }
+    }
+
+    println!();
+}
+
+fn print_missing_tests(data: &[Data], version: MajorWorldVersion) {
+    if !data.iter().any(|a| a.tests == 0) {
+        return;
+    }
+
+    println!(
+        "{} Messages without definition:",
+        version.as_version_string(),
+    );
+
+    for d in data {
+        if d.tests == 0 {
+            println!("    {}", d.name);
         }
     }
 

@@ -440,7 +440,7 @@ fn incorrect_opcode_errors() {
     should_panic(
         || {
             let o = must_err_load("incorrect_opcode.wowm");
-            print_message_stats(&o);
+            print_message_stats(&o, false);
         },
         INCORRECT_OPCODE_FOR_MESSAGE,
     );
@@ -462,7 +462,7 @@ fn invalid_definer_value() {
     should_panic(
         || {
             let o = must_err_load("invalid_definer_value.wowm");
-            print_message_stats(&o);
+            print_message_stats(&o, false);
         },
         INVALID_DEFINER_VALUE,
     );
@@ -473,7 +473,7 @@ fn duplicate_definer_value() {
     should_panic(
         || {
             let o = must_err_load("duplicate_definer_value.wowm");
-            print_message_stats(&o);
+            print_message_stats(&o, false);
         },
         DUPLICATE_DEFINER_VALUES,
     );
@@ -484,7 +484,7 @@ fn invalid_integer_type() {
     should_panic(
         || {
             let o = must_err_load("invalid_integer_type.wowm");
-            print_message_stats(&o);
+            print_message_stats(&o, false);
         },
         INVALID_INTEGER_TYPE,
     );
@@ -495,7 +495,7 @@ fn non_matching_if_statement_variable() {
     should_panic(
         || {
             let o = must_err_load("different_if_statement_variables.wowm");
-            print_message_stats(&o);
+            print_message_stats(&o, false);
         },
         NON_MATCHING_IF_VARIABLES,
     );
@@ -506,7 +506,7 @@ fn unsupported_upcast() {
     should_panic(
         || {
             let o = must_err_load("unsupported_upcast.wowm");
-            print_message_stats(&o);
+            print_message_stats(&o, false);
         },
         UNSUPPORTED_UPCAST,
     );
@@ -546,7 +546,7 @@ fn duplicate_field_names() {
 fn not_in_index() {
     should_panic(
         || {
-            print_message_stats(&must_err_load("not_in_index.wowm"));
+            print_message_stats(&must_err_load("not_in_index.wowm"), false);
         },
         MESSAGE_NOT_IN_INDEX,
     );
@@ -556,7 +556,7 @@ fn not_in_index() {
 fn incorrect_name_in_index() {
     should_panic(
         || {
-            print_message_stats(&must_err_load("incorrect_name_in_index.wowm"));
+            print_message_stats(&must_err_load("incorrect_name_in_index.wowm"), false);
         },
         OPCODE_HAS_INCORRECT_NAME,
     );

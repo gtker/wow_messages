@@ -118,15 +118,16 @@ const GITHUB_REPO_URL: &str = "https://github.com/gtker/wow_messages";
 fn main() {
     // Rewrites every read .wowm file with consistent formatting.
     let format = std::env::args().any(|a| a == "--format");
+    let print_missing_tests = std::env::args().any(|a| a == "--output-tests");
 
     let base = std::thread::spawn(base_printer::print_base);
 
-    load_and_print_wowm_files(format);
+    load_and_print_wowm_files(format, print_missing_tests);
 
     base.join().unwrap();
 }
 
-fn load_and_print_wowm_files(format: bool) {
+fn load_and_print_wowm_files(format: bool, print_missing_tests: bool) {
     let o = parse_objects_in_directory(&wowm_directory(), format);
 
     wireshark_printer::print_wireshark(&o);
@@ -151,7 +152,7 @@ fn load_and_print_wowm_files(format: bool) {
 
     print_opcode_to_name();
 
-    print_message_stats(&o);
+    print_message_stats(&o, print_missing_tests);
 }
 
 pub(crate) enum AuraMaskMember {
