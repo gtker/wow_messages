@@ -78,57 +78,6 @@ impl crate::Message for SMSG_GUILD_EVENT {
         "SMSG_GUILD_EVENT"
     }
 
-    #[cfg(feature = "print-testcase")]
-    fn to_test_case_string(&self) -> Option<String> {
-        use std::fmt::Write;
-        use crate::traits::Message;
-
-        let mut s = String::new();
-
-        writeln!(s, "test SMSG_GUILD_EVENT {{").unwrap();
-        // Members
-        writeln!(s, "    event = {};", self.event.as_test_case_value()).unwrap();
-        writeln!(s, "    amount_of_events = {};", self.event_descriptions.len()).unwrap();
-        writeln!(s, "    event_descriptions = [").unwrap();
-        for v in self.event_descriptions.as_slice() {
-            write!(s, "\"{v}\", ").unwrap();
-        }
-        writeln!(s, "    ];").unwrap();
-        if let Some(has_guid) = &self.has_guid {
-            writeln!(s, "    guid = {};", has_guid.guid.guid()).unwrap();
-        }
-
-        writeln!(s, "}} [").unwrap();
-
-        let [a, b] = (u16::try_from(self.size() + 2).unwrap()).to_be_bytes();
-        writeln!(s, "    {a:#04X}, {b:#04X}, /* size */").unwrap();
-        let [a, b] = 146_u16.to_le_bytes();
-        writeln!(s, "    {a:#04X}, {b:#04X}, /* opcode */").unwrap();
-        let mut bytes: Vec<u8> = Vec::new();
-        self.write_into_vec(&mut bytes).unwrap();
-        let mut bytes = bytes.into_iter();
-
-        crate::util::write_bytes(&mut s, &mut bytes, 1, "event", "    ");
-        crate::util::write_bytes(&mut s, &mut bytes, 1, "amount_of_events", "    ");
-        if !self.event_descriptions.is_empty() {
-            writeln!(s, "    /* event_descriptions: CString[amount_of_events] start */").unwrap();
-            for (i, v) in self.event_descriptions.iter().enumerate() {
-                crate::util::write_bytes(&mut s, &mut bytes, v.len() + 1, &format!("event_descriptions {i}"), "    ");
-            }
-            writeln!(s, "    /* event_descriptions: CString[amount_of_events] end */").unwrap();
-        }
-        if let Some(has_guid) = &self.has_guid {
-            crate::util::write_bytes(&mut s, &mut bytes, 8, "guid", "    ");
-        }
-
-
-        writeln!(s, "] {{").unwrap();
-        writeln!(s, "    versions = \"{}\";", std::env::var("WOWM_TEST_CASE_WORLD_VERSION").unwrap_or("1".to_string())).unwrap();
-        writeln!(s, "}}\n").unwrap();
-
-        Some(s)
-    }
-
     fn size_without_header(&self) -> u32 {
         self.size() as u32
     }
@@ -176,6 +125,93 @@ impl SMSG_GUILD_EVENT {
             0
         }
     }
+}
+
+#[cfg(test)]
+mod test {
+    #![allow(clippy::missing_const_for_fn)]
+    use super::*;
+    use super::super::*;
+    use crate::vanilla::opcodes::ServerOpcodeMessage;
+    use crate::Guid;
+    use crate::vanilla::*;
+
+    const HEADER_SIZE: usize = 2 + 2;
+    const RAW0: [u8; 22] = [ 0x00, 0x14, 0x92, 0x00, 0x03, 0x01, 0x4E, 0x65, 0x72,
+         0x6F, 0x67, 0x75, 0x65, 0x00, 0x04, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+         0x00, ];
+
+    pub(crate) fn expected0() -> SMSG_GUILD_EVENT {
+        SMSG_GUILD_EVENT {
+            event: GuildEvent::Joined,
+            event_descriptions: vec![ "Nerogue".to_string(), ],
+            has_guid: Some(SMSG_GUILD_EVENT_has_guid {
+                guid: Guid::new(0x4),
+            })
+        }
+
+    }
+
+    // Generated from `wow_message_parser/wowm/world/guild/smsg_guild_event.wowm` line 77.
+    #[cfg(feature = "sync")]
+    #[cfg_attr(feature = "sync", test)]
+    fn smsg_guild_event0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::read_unencrypted(&mut std::io::Cursor::new(&RAW0)).unwrap();
+        let t = match t {
+            ServerOpcodeMessage::SMSG_GUILD_EVENT(t) => t,
+            opcode => panic!("incorrect opcode. Expected SMSG_GUILD_EVENT, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(t.size() + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.write_unencrypted_server(&mut std::io::Cursor::new(&mut dest)).unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+    // Generated from `wow_message_parser/wowm/world/guild/smsg_guild_event.wowm` line 77.
+    #[cfg(feature = "tokio")]
+    #[cfg_attr(feature = "tokio", tokio::test)]
+    async fn tokio_smsg_guild_event0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::tokio_read_unencrypted(&mut std::io::Cursor::new(&RAW0)).await.unwrap();
+        let t = match t {
+            ServerOpcodeMessage::SMSG_GUILD_EVENT(t) => t,
+            opcode => panic!("incorrect opcode. Expected SMSG_GUILD_EVENT, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(t.size() + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.tokio_write_unencrypted_server(&mut std::io::Cursor::new(&mut dest)).await.unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+    // Generated from `wow_message_parser/wowm/world/guild/smsg_guild_event.wowm` line 77.
+    #[cfg(feature = "async-std")]
+    #[cfg_attr(feature = "async-std", async_std::test)]
+    async fn astd_smsg_guild_event0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::astd_read_unencrypted(&mut async_std::io::Cursor::new(&RAW0)).await.unwrap();
+        let t = match t {
+            ServerOpcodeMessage::SMSG_GUILD_EVENT(t) => t,
+            opcode => panic!("incorrect opcode. Expected SMSG_GUILD_EVENT, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(t.size() + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.astd_write_unencrypted_server(&mut async_std::io::Cursor::new(&mut dest)).await.unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord, Default)]

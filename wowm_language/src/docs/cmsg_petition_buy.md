@@ -63,6 +63,32 @@ CMSG have a header of 6 bytes.
 | - | 4 / Little | u32 | index | cmangos/vmangos/mangoszero: Named but never used |
 | - | 4 / Little | u32 | unknown15 |  |
 
+### Examples
+
+#### Example 1
+
+```c
+0, 89, // size
+189, 1, 0, 0, // opcode (445)
+65, 55, 1, 110, 19, 0, 48, 241, // npc: Guid
+0, 0, 0, 0, // unknown1: u32
+0, 0, 0, 0, 0, 0, 0, 0, // unknown2: Guid
+77, 121, 32, 71, 117, 105, 108, 100, 32, 78, 97, 109, 101, 0, // name: CString
+0, 0, 0, 0, // unknown3: u32
+0, 0, 0, 0, // unknown4: u32
+0, 0, 0, 0, // unknown5: u32
+0, 0, 0, 0, // unknown6: u32
+0, 0, 0, 0, // unknown7: u32
+0, 0, 0, 0, // unknown8: u32
+0, 0, 0, 0, // unknown9: u32
+0, 0, 0, 0, // unknown10: u32
+0, 0, 0, 0, // unknown11: u32
+0, 0, 0, 0, // unknown12: u32
+0, 0, // unknown13: u16
+0, // unknown14: u8
+0, 0, 0, 0, // index: u32
+1, 0, 0, 0, // unknown15: u32
+```
 ## Client Version 3.3.5
 
 cmangos/vmangos/mangoszero: All fields with 'skip' are completely unused

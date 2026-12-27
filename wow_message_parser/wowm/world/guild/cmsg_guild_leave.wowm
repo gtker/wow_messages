@@ -1,3 +1,10 @@
-#tag_all versions "1 2 3";
+cmsg CMSG_GUILD_LEAVE = 0x008D {} {
+    versions = "1 2 3";
+}
 
-cmsg CMSG_GUILD_LEAVE = 0x008D {}
+test CMSG_GUILD_LEAVE {} [
+    0x00, 0x04, /* size */
+    0x8D, 0x00, 0x00, 0x00, /* opcode */
+] {
+    versions = "1.12";
+}

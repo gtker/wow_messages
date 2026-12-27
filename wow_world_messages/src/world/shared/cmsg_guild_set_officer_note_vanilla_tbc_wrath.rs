@@ -1,6 +1,6 @@
 use std::io::{Read, Write};
 
-/// Auto generated from the original `wowm` in file [`wow_message_parser/wowm/world/guild/cmsg_guild_set_officer_note.wowm:3`](https://github.com/gtker/wow_messages/tree/main/wow_message_parser/wowm/world/guild/cmsg_guild_set_officer_note.wowm#L3):
+/// Auto generated from the original `wowm` in file [`wow_message_parser/wowm/world/guild/cmsg_guild_set_officer_note.wowm:1`](https://github.com/gtker/wow_messages/tree/main/wow_message_parser/wowm/world/guild/cmsg_guild_set_officer_note.wowm#L1):
 /// ```text
 /// cmsg CMSG_GUILD_SET_OFFICER_NOTE = 0x0235 {
 ///     CString player_name;
@@ -49,39 +49,6 @@ impl crate::Message for CMSG_GUILD_SET_OFFICER_NOTE {
         "CMSG_GUILD_SET_OFFICER_NOTE"
     }
 
-    #[cfg(feature = "print-testcase")]
-    fn to_test_case_string(&self) -> Option<String> {
-        use std::fmt::Write;
-        use crate::traits::Message;
-
-        let mut s = String::new();
-
-        writeln!(s, "test CMSG_GUILD_SET_OFFICER_NOTE {{").unwrap();
-        // Members
-        writeln!(s, "    player_name = \"{}\";", self.player_name).unwrap();
-        writeln!(s, "    note = \"{}\";", self.note).unwrap();
-
-        writeln!(s, "}} [").unwrap();
-
-        let [a, b] = (u16::try_from(self.size() + 4).unwrap()).to_be_bytes();
-        writeln!(s, "    {a:#04X}, {b:#04X}, /* size */").unwrap();
-        let [a, b, c, d] = 565_u32.to_le_bytes();
-        writeln!(s, "    {a:#04X}, {b:#04X}, {c:#04X}, {d:#04X}, /* opcode */").unwrap();
-        let mut bytes: Vec<u8> = Vec::new();
-        self.write_into_vec(&mut bytes).unwrap();
-        let mut bytes = bytes.into_iter();
-
-        crate::util::write_bytes(&mut s, &mut bytes, self.player_name.len() + 1, "player_name", "    ");
-        crate::util::write_bytes(&mut s, &mut bytes, self.note.len() + 1, "note", "    ");
-
-
-        writeln!(s, "] {{").unwrap();
-        writeln!(s, "    versions = \"{}\";", std::env::var("WOWM_TEST_CASE_WORLD_VERSION").unwrap_or("1 2 3".to_string())).unwrap();
-        writeln!(s, "}}\n").unwrap();
-
-        Some(s)
-    }
-
     fn size_without_header(&self) -> u32 {
         self.size() as u32
     }
@@ -124,5 +91,257 @@ impl CMSG_GUILD_SET_OFFICER_NOTE {
         self.player_name.len() + 1 // player_name: CString
         + self.note.len() + 1 // note: CString
     }
+}
+
+#[cfg(all(feature = "vanilla", test))]
+mod test_vanilla {
+    #![allow(clippy::missing_const_for_fn)]
+    use super::*;
+    use super::super::*;
+    use crate::vanilla::opcodes::ClientOpcodeMessage;
+    use crate::vanilla::*;
+
+    const HEADER_SIZE: usize = 2 + 4;
+    const RAW0: [u8; 40] = [ 0x00, 0x26, 0x35, 0x02, 0x00, 0x00, 0x4E, 0x65, 0x72,
+         0x6F, 0x67, 0x75, 0x65, 0x00, 0x54, 0x68, 0x69, 0x73, 0x20, 0x69, 0x73,
+         0x20, 0x61, 0x6E, 0x20, 0x6F, 0x66, 0x66, 0x69, 0x63, 0x65, 0x72, 0x73,
+         0x20, 0x6E, 0x6F, 0x74, 0x65, 0x2E, 0x00, ];
+
+    pub(crate) fn expected0() -> CMSG_GUILD_SET_OFFICER_NOTE {
+        CMSG_GUILD_SET_OFFICER_NOTE {
+            player_name: String::from("Nerogue"),
+            note: String::from("This is an officers note."),
+        }
+
+    }
+
+    // Generated from `wow_message_parser/wowm/world/guild/cmsg_guild_set_officer_note.wowm` line 9.
+    #[cfg(feature = "sync")]
+    #[cfg_attr(feature = "sync", test)]
+    fn cmsg_guild_set_officer_note0() {
+        let expected = expected0();
+        let t = ClientOpcodeMessage::read_unencrypted(&mut std::io::Cursor::new(&RAW0)).unwrap();
+        let t = match t {
+            ClientOpcodeMessage::CMSG_GUILD_SET_OFFICER_NOTE(t) => t,
+            opcode => panic!("incorrect opcode. Expected CMSG_GUILD_SET_OFFICER_NOTE, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(t.size() + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.write_unencrypted_client(&mut std::io::Cursor::new(&mut dest)).unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+    // Generated from `wow_message_parser/wowm/world/guild/cmsg_guild_set_officer_note.wowm` line 9.
+    #[cfg(feature = "tokio")]
+    #[cfg_attr(feature = "tokio", tokio::test)]
+    async fn tokio_cmsg_guild_set_officer_note0() {
+        let expected = expected0();
+        let t = ClientOpcodeMessage::tokio_read_unencrypted(&mut std::io::Cursor::new(&RAW0)).await.unwrap();
+        let t = match t {
+            ClientOpcodeMessage::CMSG_GUILD_SET_OFFICER_NOTE(t) => t,
+            opcode => panic!("incorrect opcode. Expected CMSG_GUILD_SET_OFFICER_NOTE, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(t.size() + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.tokio_write_unencrypted_client(&mut std::io::Cursor::new(&mut dest)).await.unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+    // Generated from `wow_message_parser/wowm/world/guild/cmsg_guild_set_officer_note.wowm` line 9.
+    #[cfg(feature = "async-std")]
+    #[cfg_attr(feature = "async-std", async_std::test)]
+    async fn astd_cmsg_guild_set_officer_note0() {
+        let expected = expected0();
+        let t = ClientOpcodeMessage::astd_read_unencrypted(&mut async_std::io::Cursor::new(&RAW0)).await.unwrap();
+        let t = match t {
+            ClientOpcodeMessage::CMSG_GUILD_SET_OFFICER_NOTE(t) => t,
+            opcode => panic!("incorrect opcode. Expected CMSG_GUILD_SET_OFFICER_NOTE, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(t.size() + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.astd_write_unencrypted_client(&mut async_std::io::Cursor::new(&mut dest)).await.unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+}
+
+#[cfg(all(feature = "tbc", test))]
+mod test_tbc {
+    #![allow(clippy::missing_const_for_fn)]
+    use super::*;
+    use super::super::*;
+    use crate::tbc::opcodes::ClientOpcodeMessage;
+    use crate::tbc::*;
+
+    const HEADER_SIZE: usize = 2 + 4;
+    const RAW0: [u8; 40] = [ 0x00, 0x26, 0x35, 0x02, 0x00, 0x00, 0x4E, 0x65, 0x72,
+         0x6F, 0x67, 0x75, 0x65, 0x00, 0x54, 0x68, 0x69, 0x73, 0x20, 0x69, 0x73,
+         0x20, 0x61, 0x6E, 0x20, 0x6F, 0x66, 0x66, 0x69, 0x63, 0x65, 0x72, 0x73,
+         0x20, 0x6E, 0x6F, 0x74, 0x65, 0x2E, 0x00, ];
+
+    pub(crate) fn expected0() -> CMSG_GUILD_SET_OFFICER_NOTE {
+        CMSG_GUILD_SET_OFFICER_NOTE {
+            player_name: String::from("Nerogue"),
+            note: String::from("This is an officers note."),
+        }
+
+    }
+
+    // Generated from `wow_message_parser/wowm/world/guild/cmsg_guild_set_officer_note.wowm` line 9.
+    #[cfg(feature = "sync")]
+    #[cfg_attr(feature = "sync", test)]
+    fn cmsg_guild_set_officer_note0() {
+        let expected = expected0();
+        let t = ClientOpcodeMessage::read_unencrypted(&mut std::io::Cursor::new(&RAW0)).unwrap();
+        let t = match t {
+            ClientOpcodeMessage::CMSG_GUILD_SET_OFFICER_NOTE(t) => t,
+            opcode => panic!("incorrect opcode. Expected CMSG_GUILD_SET_OFFICER_NOTE, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(t.size() + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.write_unencrypted_client(&mut std::io::Cursor::new(&mut dest)).unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+    // Generated from `wow_message_parser/wowm/world/guild/cmsg_guild_set_officer_note.wowm` line 9.
+    #[cfg(feature = "tokio")]
+    #[cfg_attr(feature = "tokio", tokio::test)]
+    async fn tokio_cmsg_guild_set_officer_note0() {
+        let expected = expected0();
+        let t = ClientOpcodeMessage::tokio_read_unencrypted(&mut std::io::Cursor::new(&RAW0)).await.unwrap();
+        let t = match t {
+            ClientOpcodeMessage::CMSG_GUILD_SET_OFFICER_NOTE(t) => t,
+            opcode => panic!("incorrect opcode. Expected CMSG_GUILD_SET_OFFICER_NOTE, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(t.size() + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.tokio_write_unencrypted_client(&mut std::io::Cursor::new(&mut dest)).await.unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+    // Generated from `wow_message_parser/wowm/world/guild/cmsg_guild_set_officer_note.wowm` line 9.
+    #[cfg(feature = "async-std")]
+    #[cfg_attr(feature = "async-std", async_std::test)]
+    async fn astd_cmsg_guild_set_officer_note0() {
+        let expected = expected0();
+        let t = ClientOpcodeMessage::astd_read_unencrypted(&mut async_std::io::Cursor::new(&RAW0)).await.unwrap();
+        let t = match t {
+            ClientOpcodeMessage::CMSG_GUILD_SET_OFFICER_NOTE(t) => t,
+            opcode => panic!("incorrect opcode. Expected CMSG_GUILD_SET_OFFICER_NOTE, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(t.size() + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.astd_write_unencrypted_client(&mut async_std::io::Cursor::new(&mut dest)).await.unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+}
+
+#[cfg(all(feature = "wrath", test))]
+mod test_wrath {
+    #![allow(clippy::missing_const_for_fn)]
+    use super::*;
+    use super::super::*;
+    use crate::wrath::opcodes::ClientOpcodeMessage;
+    use crate::wrath::*;
+
+    const HEADER_SIZE: usize = 2 + 4;
+    const RAW0: [u8; 40] = [ 0x00, 0x26, 0x35, 0x02, 0x00, 0x00, 0x4E, 0x65, 0x72,
+         0x6F, 0x67, 0x75, 0x65, 0x00, 0x54, 0x68, 0x69, 0x73, 0x20, 0x69, 0x73,
+         0x20, 0x61, 0x6E, 0x20, 0x6F, 0x66, 0x66, 0x69, 0x63, 0x65, 0x72, 0x73,
+         0x20, 0x6E, 0x6F, 0x74, 0x65, 0x2E, 0x00, ];
+
+    pub(crate) fn expected0() -> CMSG_GUILD_SET_OFFICER_NOTE {
+        CMSG_GUILD_SET_OFFICER_NOTE {
+            player_name: String::from("Nerogue"),
+            note: String::from("This is an officers note."),
+        }
+
+    }
+
+    // Generated from `wow_message_parser/wowm/world/guild/cmsg_guild_set_officer_note.wowm` line 9.
+    #[cfg(feature = "sync")]
+    #[cfg_attr(feature = "sync", test)]
+    fn cmsg_guild_set_officer_note0() {
+        let expected = expected0();
+        let t = ClientOpcodeMessage::read_unencrypted(&mut std::io::Cursor::new(&RAW0)).unwrap();
+        let t = match t {
+            ClientOpcodeMessage::CMSG_GUILD_SET_OFFICER_NOTE(t) => t,
+            opcode => panic!("incorrect opcode. Expected CMSG_GUILD_SET_OFFICER_NOTE, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(t.size() + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.write_unencrypted_client(&mut std::io::Cursor::new(&mut dest)).unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+    // Generated from `wow_message_parser/wowm/world/guild/cmsg_guild_set_officer_note.wowm` line 9.
+    #[cfg(feature = "tokio")]
+    #[cfg_attr(feature = "tokio", tokio::test)]
+    async fn tokio_cmsg_guild_set_officer_note0() {
+        let expected = expected0();
+        let t = ClientOpcodeMessage::tokio_read_unencrypted(&mut std::io::Cursor::new(&RAW0)).await.unwrap();
+        let t = match t {
+            ClientOpcodeMessage::CMSG_GUILD_SET_OFFICER_NOTE(t) => t,
+            opcode => panic!("incorrect opcode. Expected CMSG_GUILD_SET_OFFICER_NOTE, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(t.size() + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.tokio_write_unencrypted_client(&mut std::io::Cursor::new(&mut dest)).await.unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+    // Generated from `wow_message_parser/wowm/world/guild/cmsg_guild_set_officer_note.wowm` line 9.
+    #[cfg(feature = "async-std")]
+    #[cfg_attr(feature = "async-std", async_std::test)]
+    async fn astd_cmsg_guild_set_officer_note0() {
+        let expected = expected0();
+        let t = ClientOpcodeMessage::astd_read_unencrypted(&mut async_std::io::Cursor::new(&RAW0)).await.unwrap();
+        let t = match t {
+            ClientOpcodeMessage::CMSG_GUILD_SET_OFFICER_NOTE(t) => t,
+            opcode => panic!("incorrect opcode. Expected CMSG_GUILD_SET_OFFICER_NOTE, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(t.size() + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.astd_write_unencrypted_client(&mut async_std::io::Cursor::new(&mut dest)).await.unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
 }
 

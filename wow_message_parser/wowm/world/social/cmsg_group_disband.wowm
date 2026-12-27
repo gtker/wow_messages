@@ -1,3 +1,10 @@
-#tag_all versions "1 2 3";
+cmsg CMSG_GROUP_DISBAND = 0x007B {} {
+    versions = "1 2 3";
+}
 
-cmsg CMSG_GROUP_DISBAND = 0x007B {}
+test CMSG_GROUP_DISBAND {} [
+    0x00, 0x04, /* size */
+    0x7B, 0x00, 0x00, 0x00, /* opcode */
+] {
+    versions = "1.12";
+}

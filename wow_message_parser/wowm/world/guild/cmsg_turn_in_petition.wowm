@@ -1,5 +1,15 @@
-#tag_all versions "1 2 3";
-
 cmsg CMSG_TURN_IN_PETITION = 0x01C4 {
     Guid petition;
+} {
+    versions = "1 2 3";
+}
+
+test CMSG_TURN_IN_PETITION {
+    petition = 4611686018427387932;
+} [
+    0x00, 0x0C, /* size */
+    0xC4, 0x01, 0x00, 0x00, /* opcode */
+    0x1C, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x40, /* petition */
+] {
+    versions = "1.12";
 }

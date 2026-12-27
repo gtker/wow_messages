@@ -9,3 +9,13 @@ smsg SMSG_TURN_IN_PETITION_RESULTS = 0x01C5 {
 } {
     versions = "2.4.3 3";
 }
+
+test SMSG_TURN_IN_PETITION_RESULTS {
+    result = NEED_MORE;
+} [
+    0x00, 0x06, /* size */
+    0xC5, 0x01, /* opcode */
+    0x04, 0x00, 0x00, 0x00, /* result */
+] {
+    versions = "1.12";
+}

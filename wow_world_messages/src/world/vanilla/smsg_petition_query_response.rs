@@ -159,69 +159,6 @@ impl crate::Message for SMSG_PETITION_QUERY_RESPONSE {
         "SMSG_PETITION_QUERY_RESPONSE"
     }
 
-    #[cfg(feature = "print-testcase")]
-    fn to_test_case_string(&self) -> Option<String> {
-        use std::fmt::Write;
-        use crate::traits::Message;
-
-        let mut s = String::new();
-
-        writeln!(s, "test SMSG_PETITION_QUERY_RESPONSE {{").unwrap();
-        // Members
-        writeln!(s, "    petition_id = {};", self.petition_id).unwrap();
-        writeln!(s, "    charter_owner = {};", self.charter_owner.guid()).unwrap();
-        writeln!(s, "    guild_name = \"{}\";", self.guild_name).unwrap();
-        writeln!(s, "    body_text = \"{}\";", self.body_text).unwrap();
-        writeln!(s, "    unknown_flags = {};", self.unknown_flags).unwrap();
-        writeln!(s, "    minimum_signatures = {};", self.minimum_signatures).unwrap();
-        writeln!(s, "    maximum_signatures = {};", self.maximum_signatures).unwrap();
-        writeln!(s, "    deadline = {};", self.deadline).unwrap();
-        writeln!(s, "    issue_date = {};", self.issue_date).unwrap();
-        writeln!(s, "    allowed_guild_id = {};", self.allowed_guild_id).unwrap();
-        writeln!(s, "    allowed_class = {};", self.allowed_class.as_test_case_value()).unwrap();
-        writeln!(s, "    allowed_race = {};", self.allowed_race.as_test_case_value()).unwrap();
-        writeln!(s, "    allowed_genders = {};", self.allowed_genders).unwrap();
-        writeln!(s, "    allowed_minimum_level = {};", self.allowed_minimum_level.as_int()).unwrap();
-        writeln!(s, "    allowed_maximum_level = {};", self.allowed_maximum_level.as_int()).unwrap();
-        writeln!(s, "    todo_amount_of_signers = {};", self.todo_amount_of_signers).unwrap();
-        writeln!(s, "    number_of_choices = {};", self.number_of_choices).unwrap();
-
-        writeln!(s, "}} [").unwrap();
-
-        let [a, b] = (u16::try_from(self.size() + 2).unwrap()).to_be_bytes();
-        writeln!(s, "    {a:#04X}, {b:#04X}, /* size */").unwrap();
-        let [a, b] = 455_u16.to_le_bytes();
-        writeln!(s, "    {a:#04X}, {b:#04X}, /* opcode */").unwrap();
-        let mut bytes: Vec<u8> = Vec::new();
-        self.write_into_vec(&mut bytes).unwrap();
-        let mut bytes = bytes.into_iter();
-
-        crate::util::write_bytes(&mut s, &mut bytes, 4, "petition_id", "    ");
-        crate::util::write_bytes(&mut s, &mut bytes, 8, "charter_owner", "    ");
-        crate::util::write_bytes(&mut s, &mut bytes, self.guild_name.len() + 1, "guild_name", "    ");
-        crate::util::write_bytes(&mut s, &mut bytes, self.body_text.len() + 1, "body_text", "    ");
-        crate::util::write_bytes(&mut s, &mut bytes, 4, "unknown_flags", "    ");
-        crate::util::write_bytes(&mut s, &mut bytes, 4, "minimum_signatures", "    ");
-        crate::util::write_bytes(&mut s, &mut bytes, 4, "maximum_signatures", "    ");
-        crate::util::write_bytes(&mut s, &mut bytes, 4, "deadline", "    ");
-        crate::util::write_bytes(&mut s, &mut bytes, 4, "issue_date", "    ");
-        crate::util::write_bytes(&mut s, &mut bytes, 4, "allowed_guild_id", "    ");
-        crate::util::write_bytes(&mut s, &mut bytes, 4, "allowed_class", "    ");
-        crate::util::write_bytes(&mut s, &mut bytes, 4, "allowed_race", "    ");
-        crate::util::write_bytes(&mut s, &mut bytes, 2, "allowed_genders", "    ");
-        crate::util::write_bytes(&mut s, &mut bytes, 4, "allowed_minimum_level", "    ");
-        crate::util::write_bytes(&mut s, &mut bytes, 4, "allowed_maximum_level", "    ");
-        crate::util::write_bytes(&mut s, &mut bytes, 4, "todo_amount_of_signers", "    ");
-        crate::util::write_bytes(&mut s, &mut bytes, 4, "number_of_choices", "    ");
-
-
-        writeln!(s, "] {{").unwrap();
-        writeln!(s, "    versions = \"{}\";", std::env::var("WOWM_TEST_CASE_WORLD_VERSION").unwrap_or("1.12".to_string())).unwrap();
-        writeln!(s, "}}\n").unwrap();
-
-        Some(s)
-    }
-
     fn size_without_header(&self) -> u32 {
         self.size() as u32
     }
@@ -318,5 +255,110 @@ impl SMSG_PETITION_QUERY_RESPONSE {
         + 4 // todo_amount_of_signers: u32
         + 4 // number_of_choices: u32
     }
+}
+
+#[cfg(test)]
+mod test {
+    #![allow(clippy::missing_const_for_fn)]
+    use super::*;
+    use super::super::*;
+    use crate::vanilla::opcodes::ServerOpcodeMessage;
+    use crate::Guid;
+    use crate::vanilla::*;
+
+    const HEADER_SIZE: usize = 2 + 2;
+    const RAW0: [u8; 81] = [ 0x00, 0x4F, 0xC7, 0x01, 0x01, 0x00, 0x00, 0x00, 0x03,
+         0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x4D, 0x79, 0x20, 0x47, 0x75,
+         0x69, 0x6C, 0x64, 0x20, 0x4E, 0x61, 0x6D, 0x65, 0x00, 0x00, 0x01, 0x00,
+         0x00, 0x00, 0x09, 0x00, 0x00, 0x00, 0x09, 0x00, 0x00, 0x00, 0x00, 0x00,
+         0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+         0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+         0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, ];
+
+    pub(crate) fn expected0() -> SMSG_PETITION_QUERY_RESPONSE {
+        SMSG_PETITION_QUERY_RESPONSE {
+            petition_id: 0x1,
+            charter_owner: Guid::new(0x3),
+            guild_name: String::from("My Guild Name"),
+            body_text: String::from(""),
+            unknown_flags: 0x1,
+            minimum_signatures: 0x9,
+            maximum_signatures: 0x9,
+            deadline: 0x0,
+            issue_date: 0x0,
+            allowed_guild_id: 0x0,
+            allowed_class: AllowedClass::empty()
+                ,
+            allowed_race: AllowedRace::empty()
+                ,
+            allowed_genders: 0x0,
+            allowed_minimum_level: Level::try_from(0x0).unwrap(),
+            allowed_maximum_level: Level::try_from(0x0).unwrap(),
+            todo_amount_of_signers: 0x0,
+            number_of_choices: 0x0,
+        }
+
+    }
+
+    // Generated from `wow_message_parser/wowm/world/queries/smsg_petition_query_response.wowm` line 99.
+    #[cfg(feature = "sync")]
+    #[cfg_attr(feature = "sync", test)]
+    fn smsg_petition_query_response0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::read_unencrypted(&mut std::io::Cursor::new(&RAW0)).unwrap();
+        let t = match t {
+            ServerOpcodeMessage::SMSG_PETITION_QUERY_RESPONSE(t) => t,
+            opcode => panic!("incorrect opcode. Expected SMSG_PETITION_QUERY_RESPONSE, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(t.size() + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.write_unencrypted_server(&mut std::io::Cursor::new(&mut dest)).unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+    // Generated from `wow_message_parser/wowm/world/queries/smsg_petition_query_response.wowm` line 99.
+    #[cfg(feature = "tokio")]
+    #[cfg_attr(feature = "tokio", tokio::test)]
+    async fn tokio_smsg_petition_query_response0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::tokio_read_unencrypted(&mut std::io::Cursor::new(&RAW0)).await.unwrap();
+        let t = match t {
+            ServerOpcodeMessage::SMSG_PETITION_QUERY_RESPONSE(t) => t,
+            opcode => panic!("incorrect opcode. Expected SMSG_PETITION_QUERY_RESPONSE, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(t.size() + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.tokio_write_unencrypted_server(&mut std::io::Cursor::new(&mut dest)).await.unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+    // Generated from `wow_message_parser/wowm/world/queries/smsg_petition_query_response.wowm` line 99.
+    #[cfg(feature = "async-std")]
+    #[cfg_attr(feature = "async-std", async_std::test)]
+    async fn astd_smsg_petition_query_response0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::astd_read_unencrypted(&mut async_std::io::Cursor::new(&RAW0)).await.unwrap();
+        let t = match t {
+            ServerOpcodeMessage::SMSG_PETITION_QUERY_RESPONSE(t) => t,
+            opcode => panic!("incorrect opcode. Expected SMSG_PETITION_QUERY_RESPONSE, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(t.size() + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.astd_write_unencrypted_server(&mut async_std::io::Cursor::new(&mut dest)).await.unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
 }
 

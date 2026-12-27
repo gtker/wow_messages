@@ -31,6 +31,22 @@ SMSG have a header of 4 bytes.
 | 0x0C | 1 / - | u8 | amount_of_petitions |  |
 | 0x0D | ? / - | [PetitionShowlist](petitionshowlist.md)[amount_of_petitions] | petitions |  |
 
+### Examples
+
+#### Example 1
+
+```c
+0, 31, // size
+188, 1, // opcode (444)
+65, 55, 1, 110, 19, 0, 48, 241, // npc: Guid
+1, // amount_of_petitions: u8
+1, 0, 0, 0, // [0].PetitionShowlist.index: u32
+231, 22, 0, 0, // [0].PetitionShowlist.charter_entry: u32
+33, 63, 0, 0, // [0].PetitionShowlist.charter_display_id: u32
+232, 3, 0, 0, // [0].PetitionShowlist.guild_charter_cost: u32
+1, 0, 0, 0, // [0].PetitionShowlist.unknown1: u32
+// petitions: PetitionShowlist[amount_of_petitions]
+```
 ## Client Version 2.4.3, Client Version 3.3.5
 
 ### Wowm Representation

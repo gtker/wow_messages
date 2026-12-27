@@ -73,3 +73,23 @@ smsg SMSG_GUILD_EVENT = 0x0092 {
 } {
     versions = "2.4.3 3";
 }
+
+test SMSG_GUILD_EVENT {
+    event = JOINED;
+    amount_of_events = 1;
+    event_descriptions = [
+        "Nerogue",
+    ];
+    guid = 4;
+} [
+    0x00, 0x14, /* size */
+    0x92, 0x00, /* opcode */
+    0x03, /* event */
+    0x01, /* amount_of_events */
+    /* event_descriptions: CString[amount_of_events] start */
+    0x4E, 0x65, 0x72, 0x6F, 0x67, 0x75, 0x65, 0x00, /* event_descriptions 0 */
+    /* event_descriptions: CString[amount_of_events] end */
+    0x04, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, /* guid */
+] {
+    versions = "1.12";
+}

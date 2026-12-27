@@ -34,3 +34,11 @@ Optionally the following fields can be present. This can only be detected by loo
 | - | 8 / Little | [Guid](../types/packed-guid.md) | guid |  |
 | - | 1 / - | u8 | state |  |
 
+### Examples
+
+#### Example 1
+
+```c
+0, 2, // size
+34, 3, // opcode (802)
+```

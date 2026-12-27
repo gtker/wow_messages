@@ -1,3 +1,10 @@
-#tag_all versions "1 2 3";
+cmsg CMSG_GROUP_RAID_CONVERT = 0x028E {} {
+    versions = "1 2 3";
+}
 
-cmsg CMSG_GROUP_RAID_CONVERT = 0x028E {}
+test CMSG_GROUP_RAID_CONVERT {} [
+    0x00, 0x04, /* size */
+    0x8E, 0x02, 0x00, 0x00, /* opcode */
+] {
+    versions = "1.12";
+}

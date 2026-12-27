@@ -43,3 +43,33 @@ smsg SMSG_PETITION_SHOWLIST = 0x01BC {
 } {
     versions = "2.4.3 3.3.5";
 }
+
+test SMSG_PETITION_SHOWLIST {
+    npc = 17379391045472696129;
+    amount_of_petitions = 1;
+    petitions = [
+        {
+            index = 1;
+            charter_entry = 5863;
+            charter_display_id = 16161;
+            guild_charter_cost = 1000;
+            unknown1 = 1;
+        },
+    ];
+} [
+    0x00, 0x1F, /* size */
+    0xBC, 0x01, /* opcode */
+    0x41, 0x37, 0x01, 0x6E, 0x13, 0x00, 0x30, 0xF1, /* npc */
+    0x01, /* amount_of_petitions */
+    /* petitions: PetitionShowlist[amount_of_petitions] start */
+    /* petitions: PetitionShowlist[amount_of_petitions] 0 start */
+    0x01, 0x00, 0x00, 0x00, /* index */
+    0xE7, 0x16, 0x00, 0x00, /* charter_entry */
+    0x21, 0x3F, 0x00, 0x00, /* charter_display_id */
+    0xE8, 0x03, 0x00, 0x00, /* guild_charter_cost */
+    0x01, 0x00, 0x00, 0x00, /* unknown1 */
+    /* petitions: PetitionShowlist[amount_of_petitions] 0 end */
+    /* petitions: PetitionShowlist[amount_of_petitions] end */
+] {
+    versions = "1.12";
+}

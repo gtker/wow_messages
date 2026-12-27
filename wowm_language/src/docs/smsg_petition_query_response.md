@@ -59,6 +59,31 @@ SMSG have a header of 4 bytes.
 | - | 4 / Little | u32 | todo_amount_of_signers | cmangos/vmangos/mangoszero: Set to 0, only info is comment from vmangos<br/>vmangos: char m_choicetext[10](./10.md)[64](./64.md) |
 | - | 4 / Little | u32 | number_of_choices | cmangos/vmangos/mangoszero: Set to 0, only info is comment from vmangos |
 
+### Examples
+
+#### Example 1
+
+```c
+0, 79, // size
+199, 1, // opcode (455)
+1, 0, 0, 0, // petition_id: u32
+3, 0, 0, 0, 0, 0, 0, 0, // charter_owner: Guid
+77, 121, 32, 71, 117, 105, 108, 100, 32, 78, 97, 109, 101, 0, // guild_name: CString
+0, // body_text: CString
+1, 0, 0, 0, // unknown_flags: u32
+9, 0, 0, 0, // minimum_signatures: u32
+9, 0, 0, 0, // maximum_signatures: u32
+0, 0, 0, 0, // deadline: u32
+0, 0, 0, 0, // issue_date: u32
+0, 0, 0, 0, // allowed_guild_id: u32
+0, 0, 0, 0, // allowed_class: AllowedClass  ALL (0)
+0, 0, 0, 0, // allowed_race: AllowedRace  ALL (0)
+0, 0, // allowed_genders: u16
+0, 0, 0, 0, // allowed_minimum_level: Level32
+0, 0, 0, 0, // allowed_maximum_level: Level32
+0, 0, 0, 0, // todo_amount_of_signers: u32
+0, 0, 0, 0, // number_of_choices: u32
+```
 ## Client Version 2.4.3
 
 ### Wowm Representation

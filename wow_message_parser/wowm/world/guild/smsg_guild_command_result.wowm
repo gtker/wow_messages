@@ -111,3 +111,17 @@ smsg SMSG_GUILD_COMMAND_RESULT = 0x0093 {
 } {
     paste_versions = "1 2.4.3 3.3.5";
 }
+
+test SMSG_GUILD_COMMAND_RESULT {
+    command = INVITE;
+    string = "Asdff";
+    result = ALREADY_INVITED_TO_GUILD_S;
+} [
+    0x00, 0x10, /* size */
+    0x93, 0x00, /* opcode */
+    0x01, 0x00, 0x00, 0x00, /* command */
+    0x41, 0x73, 0x64, 0x66, 0x66, 0x00, /* string */
+    0x05, 0x00, 0x00, 0x00, /* result */
+] {
+    versions = "1.12";
+}

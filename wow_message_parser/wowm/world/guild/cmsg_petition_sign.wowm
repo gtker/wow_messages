@@ -1,6 +1,18 @@
-#tag_all versions "1 2 3";
-
 cmsg CMSG_PETITION_SIGN = 0x01C0 {
     Guid petition;
     u8 unknown1;
+} {
+    versions = "1 2 3";
+}
+
+test CMSG_PETITION_SIGN {
+    petition = 4611686018427387932;
+    unknown1 = 1;
+} [
+    0x00, 0x0D, /* size */
+    0xC0, 0x01, 0x00, 0x00, /* opcode */
+    0x1C, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x40, /* petition */
+    0x01, /* unknown1 */
+] {
+    versions = "1.12";
 }

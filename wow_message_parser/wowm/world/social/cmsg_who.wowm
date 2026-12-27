@@ -1,5 +1,3 @@
-#tag_all versions "1 2 3";
-
 cmsg CMSG_WHO = 0x62 {
     Level32 minimum_level;
     Level32 maximum_level;
@@ -15,4 +13,34 @@ cmsg CMSG_WHO = 0x62 {
         valid_range = "0 4";
     }
     CString[amount_of_strings] search_strings;
+} {
+    versions = "1 2 3";
+}
+
+test CMSG_WHO {
+    minimum_level = 0;
+    maximum_level = 100;
+    player_name = "";
+    guild_name = "";
+    race_mask = 4294967295;
+    class_mask = 4294967295;
+    amount_of_zones = 0;
+    zones = [
+    ];
+    amount_of_strings = 0;
+    search_strings = [
+    ];
+} [
+    0x00, 0x1E, /* size */
+    0x62, 0x00, 0x00, 0x00, /* opcode */
+    0x00, 0x00, 0x00, 0x00, /* minimum_level */
+    0x64, 0x00, 0x00, 0x00, /* maximum_level */
+    0x00, /* player_name */
+    0x00, /* guild_name */
+    0xFF, 0xFF, 0xFF, 0xFF, /* race_mask */
+    0xFF, 0xFF, 0xFF, 0xFF, /* class_mask */
+    0x00, 0x00, 0x00, 0x00, /* amount_of_zones */
+    0x00, 0x00, 0x00, 0x00, /* amount_of_strings */
+] {
+    versions = "1.12";
 }

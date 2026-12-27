@@ -31,6 +31,17 @@ SMSG have a header of 4 bytes.
 | 0x08 | - / - | CString | string |  |
 | - | 4 / - | [GuildCommandResult](guildcommandresult.md) | result |  |
 
+### Examples
+
+#### Example 1
+
+```c
+0, 16, // size
+147, 0, // opcode (147)
+1, 0, 0, 0, // command: GuildCommand INVITE (0x01)
+65, 115, 100, 102, 102, 0, // string: CString
+5, 0, 0, 0, // result: GuildCommandResult ALREADY_INVITED_TO_GUILD_S (0x05)
+```
 ## Client Version 2.4.3
 
 ### Wowm Representation

@@ -1,6 +1,18 @@
-#tag_all versions "1 2 3";
-
 cmsg CMSG_PETITION_QUERY = 0x01C6 {
     u32 guild_id;
     Guid petition;
+} {
+    versions = "1 2 3";
+}
+
+test CMSG_PETITION_QUERY {
+    guild_id = 1;
+    petition = 4611686018427387932;
+} [
+    0x00, 0x10, /* size */
+    0xC6, 0x01, 0x00, 0x00, /* opcode */
+    0x01, 0x00, 0x00, 0x00, /* guild_id */
+    0x1C, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x40, /* petition */
+] {
+    versions = "1.12";
 }

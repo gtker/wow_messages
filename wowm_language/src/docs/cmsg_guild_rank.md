@@ -31,6 +31,17 @@ CMSG have a header of 6 bytes.
 | 0x0A | 4 / Little | u32 | rights |  |
 | 0x0E | - / - | CString | rank_name |  |
 
+### Examples
+
+#### Example 1
+
+```c
+0, 27, // size
+49, 2, 0, 0, // opcode (561)
+5, 0, 0, 0, // rank_id: u32
+199, 0, 0, 0, // rights: u32
+78, 101, 119, 32, 71, 117, 105, 108, 100, 32, 82, 97, 110, 107, 0, // rank_name: CString
+```
 ## Client Version 2.4.3, Client Version 3
 
 ### Wowm Representation

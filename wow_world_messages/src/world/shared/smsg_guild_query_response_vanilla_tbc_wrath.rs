@@ -88,59 +88,6 @@ impl crate::Message for SMSG_GUILD_QUERY_RESPONSE {
         "SMSG_GUILD_QUERY_RESPONSE"
     }
 
-    #[cfg(feature = "print-testcase")]
-    fn to_test_case_string(&self) -> Option<String> {
-        use std::fmt::Write;
-        use crate::traits::Message;
-
-        let mut s = String::new();
-
-        writeln!(s, "test SMSG_GUILD_QUERY_RESPONSE {{").unwrap();
-        // Members
-        writeln!(s, "    id = {};", self.id).unwrap();
-        writeln!(s, "    name = \"{}\";", self.name).unwrap();
-        writeln!(s, "    rank_names = [").unwrap();
-        for v in self.rank_names.as_slice() {
-            write!(s, "\"{v}\", ").unwrap();
-        }
-        writeln!(s, "    ];").unwrap();
-        writeln!(s, "    emblem_style = {};", self.emblem_style).unwrap();
-        writeln!(s, "    emblem_color = {};", self.emblem_color).unwrap();
-        writeln!(s, "    border_style = {};", self.border_style).unwrap();
-        writeln!(s, "    border_color = {};", self.border_color).unwrap();
-        writeln!(s, "    background_color = {};", self.background_color).unwrap();
-
-        writeln!(s, "}} [").unwrap();
-
-        let [a, b] = (u16::try_from(self.size() + 2).unwrap()).to_be_bytes();
-        writeln!(s, "    {a:#04X}, {b:#04X}, /* size */").unwrap();
-        let [a, b] = 85_u16.to_le_bytes();
-        writeln!(s, "    {a:#04X}, {b:#04X}, /* opcode */").unwrap();
-        let mut bytes: Vec<u8> = Vec::new();
-        self.write_into_vec(&mut bytes).unwrap();
-        let mut bytes = bytes.into_iter();
-
-        crate::util::write_bytes(&mut s, &mut bytes, 4, "id", "    ");
-        crate::util::write_bytes(&mut s, &mut bytes, self.name.len() + 1, "name", "    ");
-        writeln!(s, "    /* rank_names: CString[10] start */").unwrap();
-        for (i, v) in self.rank_names.iter().enumerate() {
-            crate::util::write_bytes(&mut s, &mut bytes, v.len() + 1, &format!("rank_names {i}"), "    ");
-        }
-        writeln!(s, "    /* rank_names: CString[10] end */").unwrap();
-        crate::util::write_bytes(&mut s, &mut bytes, 4, "emblem_style", "    ");
-        crate::util::write_bytes(&mut s, &mut bytes, 4, "emblem_color", "    ");
-        crate::util::write_bytes(&mut s, &mut bytes, 4, "border_style", "    ");
-        crate::util::write_bytes(&mut s, &mut bytes, 4, "border_color", "    ");
-        crate::util::write_bytes(&mut s, &mut bytes, 4, "background_color", "    ");
-
-
-        writeln!(s, "] {{").unwrap();
-        writeln!(s, "    versions = \"{}\";", std::env::var("WOWM_TEST_CASE_WORLD_VERSION").unwrap_or("1 2 3".to_string())).unwrap();
-        writeln!(s, "}}\n").unwrap();
-
-        Some(s)
-    }
-
     fn size_without_header(&self) -> u32 {
         self.size() as u32
     }
@@ -206,5 +153,293 @@ impl SMSG_GUILD_QUERY_RESPONSE {
         + 4 // border_color: u32
         + 4 // background_color: u32
     }
+}
+
+#[cfg(all(feature = "vanilla", test))]
+mod test_vanilla {
+    #![allow(clippy::missing_const_for_fn)]
+    use super::*;
+    use super::super::*;
+    use crate::vanilla::opcodes::ServerOpcodeMessage;
+    use crate::vanilla::*;
+
+    const HEADER_SIZE: usize = 2 + 2;
+    const RAW0: [u8; 92] = [ 0x00, 0x5A, 0x55, 0x00, 0x01, 0x00, 0x00, 0x00, 0x4D,
+         0x79, 0x20, 0x47, 0x75, 0x69, 0x6C, 0x64, 0x20, 0x4E, 0x61, 0x6D, 0x65,
+         0x00, 0x47, 0x75, 0x69, 0x6C, 0x64, 0x20, 0x4D, 0x61, 0x73, 0x74, 0x65,
+         0x72, 0x00, 0x4F, 0x66, 0x66, 0x69, 0x63, 0x65, 0x72, 0x00, 0x56, 0x65,
+         0x74, 0x65, 0x72, 0x61, 0x6E, 0x00, 0x4D, 0x65, 0x6D, 0x62, 0x65, 0x72,
+         0x00, 0x49, 0x6E, 0x69, 0x74, 0x69, 0x61, 0x74, 0x65, 0x00, 0x00, 0x00,
+         0x00, 0x00, 0x00, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF,
+         0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, ];
+
+    pub(crate) fn expected0() -> SMSG_GUILD_QUERY_RESPONSE {
+        SMSG_GUILD_QUERY_RESPONSE {
+            id: 0x1,
+            name: String::from("My Guild Name"),
+            rank_names: [ "Guild Master".to_string(), "Officer".to_string(), "Veteran".to_string(),
+                 "Member".to_string(), "Initiate".to_string(), "".to_string(), "".to_string(),
+                 "".to_string(), "".to_string(), "".to_string(), ],
+            emblem_style: 0xFFFFFFFF,
+            emblem_color: 0xFFFFFFFF,
+            border_style: 0xFFFFFFFF,
+            border_color: 0xFFFFFFFF,
+            background_color: 0xFFFFFFFF,
+        }
+
+    }
+
+    // Generated from `wow_message_parser/wowm/world/queries/smsg_guild_query_response.wowm` line 14.
+    #[cfg(feature = "sync")]
+    #[cfg_attr(feature = "sync", test)]
+    fn smsg_guild_query_response0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::read_unencrypted(&mut std::io::Cursor::new(&RAW0)).unwrap();
+        let t = match t {
+            ServerOpcodeMessage::SMSG_GUILD_QUERY_RESPONSE(t) => t,
+            opcode => panic!("incorrect opcode. Expected SMSG_GUILD_QUERY_RESPONSE, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(t.size() + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.write_unencrypted_server(&mut std::io::Cursor::new(&mut dest)).unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+    // Generated from `wow_message_parser/wowm/world/queries/smsg_guild_query_response.wowm` line 14.
+    #[cfg(feature = "tokio")]
+    #[cfg_attr(feature = "tokio", tokio::test)]
+    async fn tokio_smsg_guild_query_response0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::tokio_read_unencrypted(&mut std::io::Cursor::new(&RAW0)).await.unwrap();
+        let t = match t {
+            ServerOpcodeMessage::SMSG_GUILD_QUERY_RESPONSE(t) => t,
+            opcode => panic!("incorrect opcode. Expected SMSG_GUILD_QUERY_RESPONSE, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(t.size() + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.tokio_write_unencrypted_server(&mut std::io::Cursor::new(&mut dest)).await.unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+    // Generated from `wow_message_parser/wowm/world/queries/smsg_guild_query_response.wowm` line 14.
+    #[cfg(feature = "async-std")]
+    #[cfg_attr(feature = "async-std", async_std::test)]
+    async fn astd_smsg_guild_query_response0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::astd_read_unencrypted(&mut async_std::io::Cursor::new(&RAW0)).await.unwrap();
+        let t = match t {
+            ServerOpcodeMessage::SMSG_GUILD_QUERY_RESPONSE(t) => t,
+            opcode => panic!("incorrect opcode. Expected SMSG_GUILD_QUERY_RESPONSE, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(t.size() + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.astd_write_unencrypted_server(&mut async_std::io::Cursor::new(&mut dest)).await.unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+}
+
+#[cfg(all(feature = "tbc", test))]
+mod test_tbc {
+    #![allow(clippy::missing_const_for_fn)]
+    use super::*;
+    use super::super::*;
+    use crate::tbc::opcodes::ServerOpcodeMessage;
+    use crate::tbc::*;
+
+    const HEADER_SIZE: usize = 2 + 2;
+    const RAW0: [u8; 92] = [ 0x00, 0x5A, 0x55, 0x00, 0x01, 0x00, 0x00, 0x00, 0x4D,
+         0x79, 0x20, 0x47, 0x75, 0x69, 0x6C, 0x64, 0x20, 0x4E, 0x61, 0x6D, 0x65,
+         0x00, 0x47, 0x75, 0x69, 0x6C, 0x64, 0x20, 0x4D, 0x61, 0x73, 0x74, 0x65,
+         0x72, 0x00, 0x4F, 0x66, 0x66, 0x69, 0x63, 0x65, 0x72, 0x00, 0x56, 0x65,
+         0x74, 0x65, 0x72, 0x61, 0x6E, 0x00, 0x4D, 0x65, 0x6D, 0x62, 0x65, 0x72,
+         0x00, 0x49, 0x6E, 0x69, 0x74, 0x69, 0x61, 0x74, 0x65, 0x00, 0x00, 0x00,
+         0x00, 0x00, 0x00, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF,
+         0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, ];
+
+    pub(crate) fn expected0() -> SMSG_GUILD_QUERY_RESPONSE {
+        SMSG_GUILD_QUERY_RESPONSE {
+            id: 0x1,
+            name: String::from("My Guild Name"),
+            rank_names: [ "Guild Master".to_string(), "Officer".to_string(), "Veteran".to_string(),
+                 "Member".to_string(), "Initiate".to_string(), "".to_string(), "".to_string(),
+                 "".to_string(), "".to_string(), "".to_string(), ],
+            emblem_style: 0xFFFFFFFF,
+            emblem_color: 0xFFFFFFFF,
+            border_style: 0xFFFFFFFF,
+            border_color: 0xFFFFFFFF,
+            background_color: 0xFFFFFFFF,
+        }
+
+    }
+
+    // Generated from `wow_message_parser/wowm/world/queries/smsg_guild_query_response.wowm` line 14.
+    #[cfg(feature = "sync")]
+    #[cfg_attr(feature = "sync", test)]
+    fn smsg_guild_query_response0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::read_unencrypted(&mut std::io::Cursor::new(&RAW0)).unwrap();
+        let t = match t {
+            ServerOpcodeMessage::SMSG_GUILD_QUERY_RESPONSE(t) => t,
+            opcode => panic!("incorrect opcode. Expected SMSG_GUILD_QUERY_RESPONSE, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(t.size() + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.write_unencrypted_server(&mut std::io::Cursor::new(&mut dest)).unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+    // Generated from `wow_message_parser/wowm/world/queries/smsg_guild_query_response.wowm` line 14.
+    #[cfg(feature = "tokio")]
+    #[cfg_attr(feature = "tokio", tokio::test)]
+    async fn tokio_smsg_guild_query_response0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::tokio_read_unencrypted(&mut std::io::Cursor::new(&RAW0)).await.unwrap();
+        let t = match t {
+            ServerOpcodeMessage::SMSG_GUILD_QUERY_RESPONSE(t) => t,
+            opcode => panic!("incorrect opcode. Expected SMSG_GUILD_QUERY_RESPONSE, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(t.size() + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.tokio_write_unencrypted_server(&mut std::io::Cursor::new(&mut dest)).await.unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+    // Generated from `wow_message_parser/wowm/world/queries/smsg_guild_query_response.wowm` line 14.
+    #[cfg(feature = "async-std")]
+    #[cfg_attr(feature = "async-std", async_std::test)]
+    async fn astd_smsg_guild_query_response0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::astd_read_unencrypted(&mut async_std::io::Cursor::new(&RAW0)).await.unwrap();
+        let t = match t {
+            ServerOpcodeMessage::SMSG_GUILD_QUERY_RESPONSE(t) => t,
+            opcode => panic!("incorrect opcode. Expected SMSG_GUILD_QUERY_RESPONSE, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(t.size() + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.astd_write_unencrypted_server(&mut async_std::io::Cursor::new(&mut dest)).await.unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+}
+
+#[cfg(all(feature = "wrath", test))]
+mod test_wrath {
+    #![allow(clippy::missing_const_for_fn)]
+    use super::*;
+    use super::super::*;
+    use crate::wrath::opcodes::ServerOpcodeMessage;
+    use crate::wrath::*;
+
+    const HEADER_SIZE: usize = 2 + 2;
+    const RAW0: [u8; 92] = [ 0x00, 0x5A, 0x55, 0x00, 0x01, 0x00, 0x00, 0x00, 0x4D,
+         0x79, 0x20, 0x47, 0x75, 0x69, 0x6C, 0x64, 0x20, 0x4E, 0x61, 0x6D, 0x65,
+         0x00, 0x47, 0x75, 0x69, 0x6C, 0x64, 0x20, 0x4D, 0x61, 0x73, 0x74, 0x65,
+         0x72, 0x00, 0x4F, 0x66, 0x66, 0x69, 0x63, 0x65, 0x72, 0x00, 0x56, 0x65,
+         0x74, 0x65, 0x72, 0x61, 0x6E, 0x00, 0x4D, 0x65, 0x6D, 0x62, 0x65, 0x72,
+         0x00, 0x49, 0x6E, 0x69, 0x74, 0x69, 0x61, 0x74, 0x65, 0x00, 0x00, 0x00,
+         0x00, 0x00, 0x00, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF,
+         0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, ];
+
+    pub(crate) fn expected0() -> SMSG_GUILD_QUERY_RESPONSE {
+        SMSG_GUILD_QUERY_RESPONSE {
+            id: 0x1,
+            name: String::from("My Guild Name"),
+            rank_names: [ "Guild Master".to_string(), "Officer".to_string(), "Veteran".to_string(),
+                 "Member".to_string(), "Initiate".to_string(), "".to_string(), "".to_string(),
+                 "".to_string(), "".to_string(), "".to_string(), ],
+            emblem_style: 0xFFFFFFFF,
+            emblem_color: 0xFFFFFFFF,
+            border_style: 0xFFFFFFFF,
+            border_color: 0xFFFFFFFF,
+            background_color: 0xFFFFFFFF,
+        }
+
+    }
+
+    // Generated from `wow_message_parser/wowm/world/queries/smsg_guild_query_response.wowm` line 14.
+    #[cfg(feature = "sync")]
+    #[cfg_attr(feature = "sync", test)]
+    fn smsg_guild_query_response0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::read_unencrypted(&mut std::io::Cursor::new(&RAW0)).unwrap();
+        let t = match t {
+            ServerOpcodeMessage::SMSG_GUILD_QUERY_RESPONSE(t) => t,
+            opcode => panic!("incorrect opcode. Expected SMSG_GUILD_QUERY_RESPONSE, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(t.size() + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.write_unencrypted_server(&mut std::io::Cursor::new(&mut dest)).unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+    // Generated from `wow_message_parser/wowm/world/queries/smsg_guild_query_response.wowm` line 14.
+    #[cfg(feature = "tokio")]
+    #[cfg_attr(feature = "tokio", tokio::test)]
+    async fn tokio_smsg_guild_query_response0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::tokio_read_unencrypted(&mut std::io::Cursor::new(&RAW0)).await.unwrap();
+        let t = match t {
+            ServerOpcodeMessage::SMSG_GUILD_QUERY_RESPONSE(t) => t,
+            opcode => panic!("incorrect opcode. Expected SMSG_GUILD_QUERY_RESPONSE, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(t.size() + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.tokio_write_unencrypted_server(&mut std::io::Cursor::new(&mut dest)).await.unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+    // Generated from `wow_message_parser/wowm/world/queries/smsg_guild_query_response.wowm` line 14.
+    #[cfg(feature = "async-std")]
+    #[cfg_attr(feature = "async-std", async_std::test)]
+    async fn astd_smsg_guild_query_response0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::astd_read_unencrypted(&mut async_std::io::Cursor::new(&RAW0)).await.unwrap();
+        let t = match t {
+            ServerOpcodeMessage::SMSG_GUILD_QUERY_RESPONSE(t) => t,
+            opcode => panic!("incorrect opcode. Expected SMSG_GUILD_QUERY_RESPONSE, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(t.size() + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.astd_write_unencrypted_server(&mut async_std::io::Cursor::new(&mut dest)).await.unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
 }
 

@@ -31,6 +31,29 @@ SMSG have a header of 4 bytes.
 | 0x08 | 4 / Little | u32 | online_players |  |
 | 0x0C | ? / - | [WhoPlayer](whoplayer.md)[listed_players] | players |  |
 
+### Examples
+
+#### Example 1
+
+```c
+0, 89, // size
+99, 0, // opcode (99)
+2, 0, 0, 0, // listed_players: u32
+2, 0, 0, 0, // online_players: u32
+78, 101, 114, 111, 103, 117, 101, 0, // [0].WhoPlayer.name: CString
+77, 121, 32, 71, 117, 105, 108, 100, 32, 78, 97, 109, 101, 0, // [0].WhoPlayer.guild: CString
+60, 0, 0, 0, // [0].WhoPlayer.level: Level32
+4, 0, 0, 0, // [0].WhoPlayer.class: Class ROGUE (4)
+4, 0, 0, 0, // [0].WhoPlayer.race: Race NIGHT_ELF (4)
+239, 5, 0, 0, // [0].WhoPlayer.area: Area STORMWIND_CITY (1519)
+72, 117, 109, 119, 97, 114, 108, 111, 99, 107, 0, // [1].WhoPlayer.name: CString
+77, 121, 32, 71, 117, 105, 108, 100, 32, 78, 97, 109, 101, 0, // [1].WhoPlayer.guild: CString
+60, 0, 0, 0, // [1].WhoPlayer.level: Level32
+9, 0, 0, 0, // [1].WhoPlayer.class: Class WARLOCK (9)
+1, 0, 0, 0, // [1].WhoPlayer.race: Race HUMAN (1)
+12, 0, 0, 0, // [1].WhoPlayer.area: Area ELWYNN_FOREST (12)
+// players: WhoPlayer[listed_players]
+```
 ## Client Version 2.4.3
 
 ### Wowm Representation

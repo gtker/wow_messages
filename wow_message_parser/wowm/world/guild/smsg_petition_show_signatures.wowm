@@ -1,8 +1,8 @@
-#tag_all versions "1 2 3";
-
 struct PetitionSignature {
     Guid signer;
     u32 unknown1;
+} {
+    versions = "1 2 3";
 }
 
 smsg SMSG_PETITION_SHOW_SIGNATURES = 0x01BF {
@@ -11,4 +11,24 @@ smsg SMSG_PETITION_SHOW_SIGNATURES = 0x01BF {
     u32 petition;
     u8 amount_of_signatures;
     PetitionSignature[amount_of_signatures] signatures;
+} {
+    versions = "1 2 3";
+}
+
+test SMSG_PETITION_SHOW_SIGNATURES {
+    item = 4611686018427387932;
+    owner = 3;
+    petition = 1;
+    amount_of_signatures = 0;
+    signatures = [
+    ];
+} [
+    0x00, 0x17, /* size */
+    0xBF, 0x01, /* opcode */
+    0x1C, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x40, /* item */
+    0x03, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, /* owner */
+    0x01, 0x00, 0x00, 0x00, /* petition */
+    0x00, /* amount_of_signatures */
+] {
+    versions = "1.12";
 }

@@ -1,3 +1,10 @@
-#tag_all versions "1.12";
+cmsg CMSG_FRIEND_LIST = 0x66 {} {
+    versions = "1.12";
+}
 
-cmsg CMSG_FRIEND_LIST = 0x66 {}
+test CMSG_FRIEND_LIST {} [
+    0x00, 0x04, /* size */
+    0x66, 0x00, 0x00, 0x00, /* opcode */
+] {
+    versions = "1.12";
+}

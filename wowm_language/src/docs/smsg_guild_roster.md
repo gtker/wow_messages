@@ -37,6 +37,38 @@ SMSG have a header of 4 bytes.
 | - | ? / - | u32[amount_of_rights] | rights |  |
 | - | ? / - | [GuildMember](guildmember.md)[amount_of_members] | members |  |
 
+### Examples
+
+#### Example 1
+
+```c
+0, 206, // size
+138, 0, // opcode (138)
+2, 0, 0, 0, // amount_of_members: u32
+78, 111, 32, 109, 101, 115, 115, 97, 103, 101, 32, 115, 101, 116, 46, 0, // motd: CString
+84, 104, 105, 115, 32, 105, 115, 32, 116, 104, 101, 32, 103, 117, 105, 108, 100, 32, 105, 110, 102, 111, 114, 109, 97, 116, 105, 111, 110, 46, 10, 10, 84, 104, 105, 115, 32, 105, 115, 32, 97, 32, 110, 101, 119, 32, 108, 105, 110, 101, 46, 0, // guild_info: CString
+5, 0, 0, 0, // amount_of_rights: u32
+255, 241, 15, 0, 255, 241, 15, 0, 67, 0, 0, 0, 67, 0, 0, 0, 67, 0, 0, 0, // rights: u32[amount_of_rights]
+4, 0, 0, 0, 0, 0, 0, 0, // [0].GuildMember.guid: Guid
+1, // [0].GuildMember.status: GuildMemberStatus ONLINE (1)
+78, 101, 114, 111, 103, 117, 101, 0, // [0].GuildMember.name: CString
+1, 0, 0, 0, // [0].GuildMember.rank: u32
+60, // [0].GuildMember.level: Level
+4, // [0].GuildMember.class: Class ROGUE (4)
+239, 5, 0, 0, // [0].GuildMember.area: Area STORMWIND_CITY (1519)
+84, 104, 105, 115, 32, 105, 115, 32, 97, 32, 112, 117, 98, 108, 105, 99, 32, 110, 111, 116, 101, 46, 0, // [0].GuildMember.public_note: CString
+84, 104, 105, 115, 32, 105, 115, 32, 97, 110, 32, 111, 102, 102, 105, 99, 101, 114, 115, 32, 110, 111, 116, 101, 46, 0, // [0].GuildMember.officer_note: CString
+3, 0, 0, 0, 0, 0, 0, 0, // [1].GuildMember.guid: Guid
+1, // [1].GuildMember.status: GuildMemberStatus ONLINE (1)
+72, 117, 109, 119, 97, 114, 108, 111, 99, 107, 0, // [1].GuildMember.name: CString
+0, 0, 0, 0, // [1].GuildMember.rank: u32
+60, // [1].GuildMember.level: Level
+9, // [1].GuildMember.class: Class WARLOCK (9)
+12, 0, 0, 0, // [1].GuildMember.area: Area ELWYNN_FOREST (12)
+0, // [1].GuildMember.public_note: CString
+0, // [1].GuildMember.officer_note: CString
+// members: GuildMember[amount_of_members]
+```
 ## Client Version 2.4.3
 
 ### Wowm Representation

@@ -1,3 +1,10 @@
-#tag_all versions "1 2 3";
+cmsg CMSG_GUILD_DEL_RANK = 0x0233 {} {
+    versions = "1 2 3";
+}
 
-cmsg CMSG_GUILD_DEL_RANK = 0x0233 {}
+test CMSG_GUILD_DEL_RANK {} [
+    0x00, 0x04, /* size */
+    0x33, 0x02, 0x00, 0x00, /* opcode */
+] {
+    versions = "1.12";
+}

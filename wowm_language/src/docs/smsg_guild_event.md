@@ -40,6 +40,19 @@ Optionally the following fields can be present. This can only be detected by loo
 | ------ | ----------------- | ---- | ---- | ------- |
 | - | 8 / Little | [Guid](../types/packed-guid.md) | guid |  |
 
+### Examples
+
+#### Example 1
+
+```c
+0, 20, // size
+146, 0, // opcode (146)
+3, // event: GuildEvent JOINED (3)
+1, // amount_of_events: u8
+78, 101, 114, 111, 103, 117, 101, 0, // event_descriptions: CString[amount_of_events]
+// Optional has_guid
+4, 0, 0, 0, 0, 0, 0, 0, // guid: Guid
+```
 ## Client Version 2.4.3, Client Version 3
 
 ### Wowm Representation

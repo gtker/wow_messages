@@ -145,71 +145,6 @@ impl crate::Message for CMSG_PETITION_BUY {
         "CMSG_PETITION_BUY"
     }
 
-    #[cfg(feature = "print-testcase")]
-    fn to_test_case_string(&self) -> Option<String> {
-        use std::fmt::Write;
-        use crate::traits::Message;
-
-        let mut s = String::new();
-
-        writeln!(s, "test CMSG_PETITION_BUY {{").unwrap();
-        // Members
-        writeln!(s, "    npc = {};", self.npc.guid()).unwrap();
-        writeln!(s, "    unknown1 = {};", self.unknown1).unwrap();
-        writeln!(s, "    unknown2 = {};", self.unknown2.guid()).unwrap();
-        writeln!(s, "    name = \"{}\";", self.name).unwrap();
-        writeln!(s, "    unknown3 = {};", self.unknown3).unwrap();
-        writeln!(s, "    unknown4 = {};", self.unknown4).unwrap();
-        writeln!(s, "    unknown5 = {};", self.unknown5).unwrap();
-        writeln!(s, "    unknown6 = {};", self.unknown6).unwrap();
-        writeln!(s, "    unknown7 = {};", self.unknown7).unwrap();
-        writeln!(s, "    unknown8 = {};", self.unknown8).unwrap();
-        writeln!(s, "    unknown9 = {};", self.unknown9).unwrap();
-        writeln!(s, "    unknown10 = {};", self.unknown10).unwrap();
-        writeln!(s, "    unknown11 = {};", self.unknown11).unwrap();
-        writeln!(s, "    unknown12 = {};", self.unknown12).unwrap();
-        writeln!(s, "    unknown13 = {};", self.unknown13).unwrap();
-        writeln!(s, "    unknown14 = {};", self.unknown14).unwrap();
-        writeln!(s, "    index = {};", self.index).unwrap();
-        writeln!(s, "    unknown15 = {};", self.unknown15).unwrap();
-
-        writeln!(s, "}} [").unwrap();
-
-        let [a, b] = (u16::try_from(self.size() + 4).unwrap()).to_be_bytes();
-        writeln!(s, "    {a:#04X}, {b:#04X}, /* size */").unwrap();
-        let [a, b, c, d] = 445_u32.to_le_bytes();
-        writeln!(s, "    {a:#04X}, {b:#04X}, {c:#04X}, {d:#04X}, /* opcode */").unwrap();
-        let mut bytes: Vec<u8> = Vec::new();
-        self.write_into_vec(&mut bytes).unwrap();
-        let mut bytes = bytes.into_iter();
-
-        crate::util::write_bytes(&mut s, &mut bytes, 8, "npc", "    ");
-        crate::util::write_bytes(&mut s, &mut bytes, 4, "unknown1", "    ");
-        crate::util::write_bytes(&mut s, &mut bytes, 8, "unknown2", "    ");
-        crate::util::write_bytes(&mut s, &mut bytes, self.name.len() + 1, "name", "    ");
-        crate::util::write_bytes(&mut s, &mut bytes, 4, "unknown3", "    ");
-        crate::util::write_bytes(&mut s, &mut bytes, 4, "unknown4", "    ");
-        crate::util::write_bytes(&mut s, &mut bytes, 4, "unknown5", "    ");
-        crate::util::write_bytes(&mut s, &mut bytes, 4, "unknown6", "    ");
-        crate::util::write_bytes(&mut s, &mut bytes, 4, "unknown7", "    ");
-        crate::util::write_bytes(&mut s, &mut bytes, 4, "unknown8", "    ");
-        crate::util::write_bytes(&mut s, &mut bytes, 4, "unknown9", "    ");
-        crate::util::write_bytes(&mut s, &mut bytes, 4, "unknown10", "    ");
-        crate::util::write_bytes(&mut s, &mut bytes, 4, "unknown11", "    ");
-        crate::util::write_bytes(&mut s, &mut bytes, 4, "unknown12", "    ");
-        crate::util::write_bytes(&mut s, &mut bytes, 2, "unknown13", "    ");
-        crate::util::write_bytes(&mut s, &mut bytes, 1, "unknown14", "    ");
-        crate::util::write_bytes(&mut s, &mut bytes, 4, "index", "    ");
-        crate::util::write_bytes(&mut s, &mut bytes, 4, "unknown15", "    ");
-
-
-        writeln!(s, "] {{").unwrap();
-        writeln!(s, "    versions = \"{}\";", std::env::var("WOWM_TEST_CASE_WORLD_VERSION").unwrap_or("1 2".to_string())).unwrap();
-        writeln!(s, "}}\n").unwrap();
-
-        Some(s)
-    }
-
     fn size_without_header(&self) -> u32 {
         self.size() as u32
     }
@@ -309,5 +244,215 @@ impl CMSG_PETITION_BUY {
         + 4 // index: u32
         + 4 // unknown15: u32
     }
+}
+
+#[cfg(all(feature = "vanilla", test))]
+mod test_vanilla {
+    #![allow(clippy::missing_const_for_fn)]
+    use super::*;
+    use super::super::*;
+    use crate::vanilla::opcodes::ClientOpcodeMessage;
+    use crate::Guid;
+    use crate::vanilla::*;
+
+    const HEADER_SIZE: usize = 2 + 4;
+    const RAW0: [u8; 91] = [ 0x00, 0x59, 0xBD, 0x01, 0x00, 0x00, 0x41, 0x37, 0x01,
+         0x6E, 0x13, 0x00, 0x30, 0xF1, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+         0x00, 0x00, 0x00, 0x00, 0x00, 0x4D, 0x79, 0x20, 0x47, 0x75, 0x69, 0x6C,
+         0x64, 0x20, 0x4E, 0x61, 0x6D, 0x65, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+         0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+         0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+         0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+         0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00, ];
+
+    pub(crate) fn expected0() -> CMSG_PETITION_BUY {
+        CMSG_PETITION_BUY {
+            npc: Guid::new(0xF13000136E013741),
+            unknown1: 0x0,
+            unknown2: Guid::new(0x0),
+            name: String::from("My Guild Name"),
+            unknown3: 0x0,
+            unknown4: 0x0,
+            unknown5: 0x0,
+            unknown6: 0x0,
+            unknown7: 0x0,
+            unknown8: 0x0,
+            unknown9: 0x0,
+            unknown10: 0x0,
+            unknown11: 0x0,
+            unknown12: 0x0,
+            unknown13: 0x0,
+            unknown14: 0x0,
+            index: 0x0,
+            unknown15: 0x1,
+        }
+
+    }
+
+    // Generated from `wow_message_parser/wowm/world/guild/cmsg_petition_buy.wowm` line 51.
+    #[cfg(feature = "sync")]
+    #[cfg_attr(feature = "sync", test)]
+    fn cmsg_petition_buy0() {
+        let expected = expected0();
+        let t = ClientOpcodeMessage::read_unencrypted(&mut std::io::Cursor::new(&RAW0)).unwrap();
+        let t = match t {
+            ClientOpcodeMessage::CMSG_PETITION_BUY(t) => t,
+            opcode => panic!("incorrect opcode. Expected CMSG_PETITION_BUY, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(t.size() + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.write_unencrypted_client(&mut std::io::Cursor::new(&mut dest)).unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+    // Generated from `wow_message_parser/wowm/world/guild/cmsg_petition_buy.wowm` line 51.
+    #[cfg(feature = "tokio")]
+    #[cfg_attr(feature = "tokio", tokio::test)]
+    async fn tokio_cmsg_petition_buy0() {
+        let expected = expected0();
+        let t = ClientOpcodeMessage::tokio_read_unencrypted(&mut std::io::Cursor::new(&RAW0)).await.unwrap();
+        let t = match t {
+            ClientOpcodeMessage::CMSG_PETITION_BUY(t) => t,
+            opcode => panic!("incorrect opcode. Expected CMSG_PETITION_BUY, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(t.size() + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.tokio_write_unencrypted_client(&mut std::io::Cursor::new(&mut dest)).await.unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+    // Generated from `wow_message_parser/wowm/world/guild/cmsg_petition_buy.wowm` line 51.
+    #[cfg(feature = "async-std")]
+    #[cfg_attr(feature = "async-std", async_std::test)]
+    async fn astd_cmsg_petition_buy0() {
+        let expected = expected0();
+        let t = ClientOpcodeMessage::astd_read_unencrypted(&mut async_std::io::Cursor::new(&RAW0)).await.unwrap();
+        let t = match t {
+            ClientOpcodeMessage::CMSG_PETITION_BUY(t) => t,
+            opcode => panic!("incorrect opcode. Expected CMSG_PETITION_BUY, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(t.size() + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.astd_write_unencrypted_client(&mut async_std::io::Cursor::new(&mut dest)).await.unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+}
+
+#[cfg(all(feature = "tbc", test))]
+mod test_tbc {
+    #![allow(clippy::missing_const_for_fn)]
+    use super::*;
+    use super::super::*;
+    use crate::tbc::opcodes::ClientOpcodeMessage;
+    use crate::Guid;
+    use crate::tbc::*;
+
+    const HEADER_SIZE: usize = 2 + 4;
+    const RAW0: [u8; 91] = [ 0x00, 0x59, 0xBD, 0x01, 0x00, 0x00, 0x41, 0x37, 0x01,
+         0x6E, 0x13, 0x00, 0x30, 0xF1, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+         0x00, 0x00, 0x00, 0x00, 0x00, 0x4D, 0x79, 0x20, 0x47, 0x75, 0x69, 0x6C,
+         0x64, 0x20, 0x4E, 0x61, 0x6D, 0x65, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+         0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+         0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+         0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+         0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00, ];
+
+    pub(crate) fn expected0() -> CMSG_PETITION_BUY {
+        CMSG_PETITION_BUY {
+            npc: Guid::new(0xF13000136E013741),
+            unknown1: 0x0,
+            unknown2: Guid::new(0x0),
+            name: String::from("My Guild Name"),
+            unknown3: 0x0,
+            unknown4: 0x0,
+            unknown5: 0x0,
+            unknown6: 0x0,
+            unknown7: 0x0,
+            unknown8: 0x0,
+            unknown9: 0x0,
+            unknown10: 0x0,
+            unknown11: 0x0,
+            unknown12: 0x0,
+            unknown13: 0x0,
+            unknown14: 0x0,
+            index: 0x0,
+            unknown15: 0x1,
+        }
+
+    }
+
+    // Generated from `wow_message_parser/wowm/world/guild/cmsg_petition_buy.wowm` line 51.
+    #[cfg(feature = "sync")]
+    #[cfg_attr(feature = "sync", test)]
+    fn cmsg_petition_buy0() {
+        let expected = expected0();
+        let t = ClientOpcodeMessage::read_unencrypted(&mut std::io::Cursor::new(&RAW0)).unwrap();
+        let t = match t {
+            ClientOpcodeMessage::CMSG_PETITION_BUY(t) => t,
+            opcode => panic!("incorrect opcode. Expected CMSG_PETITION_BUY, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(t.size() + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.write_unencrypted_client(&mut std::io::Cursor::new(&mut dest)).unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+    // Generated from `wow_message_parser/wowm/world/guild/cmsg_petition_buy.wowm` line 51.
+    #[cfg(feature = "tokio")]
+    #[cfg_attr(feature = "tokio", tokio::test)]
+    async fn tokio_cmsg_petition_buy0() {
+        let expected = expected0();
+        let t = ClientOpcodeMessage::tokio_read_unencrypted(&mut std::io::Cursor::new(&RAW0)).await.unwrap();
+        let t = match t {
+            ClientOpcodeMessage::CMSG_PETITION_BUY(t) => t,
+            opcode => panic!("incorrect opcode. Expected CMSG_PETITION_BUY, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(t.size() + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.tokio_write_unencrypted_client(&mut std::io::Cursor::new(&mut dest)).await.unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+    // Generated from `wow_message_parser/wowm/world/guild/cmsg_petition_buy.wowm` line 51.
+    #[cfg(feature = "async-std")]
+    #[cfg_attr(feature = "async-std", async_std::test)]
+    async fn astd_cmsg_petition_buy0() {
+        let expected = expected0();
+        let t = ClientOpcodeMessage::astd_read_unencrypted(&mut async_std::io::Cursor::new(&RAW0)).await.unwrap();
+        let t = match t {
+            ClientOpcodeMessage::CMSG_PETITION_BUY(t) => t,
+            opcode => panic!("incorrect opcode. Expected CMSG_PETITION_BUY, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(t.size() + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.astd_write_unencrypted_client(&mut async_std::io::Cursor::new(&mut dest)).await.unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
 }
 

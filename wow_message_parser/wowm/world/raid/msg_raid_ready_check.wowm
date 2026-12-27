@@ -1,9 +1,9 @@
-#tag_all versions "1 2 3";
-
 cmsg MSG_RAID_READY_CHECK_Client = 0x0322 {
     optional answer {
         u8 state;
     }
+} {
+    versions = "1 2 3";
 }
 
 smsg MSG_RAID_READY_CHECK_Server = 0x0322 {
@@ -11,4 +11,20 @@ smsg MSG_RAID_READY_CHECK_Server = 0x0322 {
         Guid guid;
         u8 state;
     }
+} {
+    versions = "1 2 3";
+}
+
+test MSG_RAID_READY_CHECK_Client {} [
+    0x00, 0x04, /* size */
+    0x22, 0x03, 0x00, 0x00, /* opcode */
+] {
+    versions = "1.12";
+}
+
+test MSG_RAID_READY_CHECK_Server {} [
+    0x00, 0x02, /* size */
+    0x22, 0x03, /* opcode */
+] {
+    versions = "1.12";
 }

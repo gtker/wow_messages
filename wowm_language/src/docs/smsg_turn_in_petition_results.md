@@ -27,6 +27,15 @@ SMSG have a header of 4 bytes.
 | ------ | ----------------- | ---- | ---- | ------- |
 | 0x04 | 4 / - | [PetitionResult](petitionresult.md) | result |  |
 
+### Examples
+
+#### Example 1
+
+```c
+0, 6, // size
+197, 1, // opcode (453)
+4, 0, 0, 0, // result: PetitionResult NEED_MORE (4)
+```
 ## Client Version 2.4.3, Client Version 3
 
 ### Wowm Representation

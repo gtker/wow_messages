@@ -22272,9 +22272,9 @@
       },
       "messages": 634,
       "implemented_messages": 634,
-      "messages_with_tests": 261,
+      "messages_with_tests": 299,
       "implemented_percentage": 100.0,
-      "tests_percentage": 41.167194
+      "tests_percentage": 47.160885
     },
     {
       "version": {
@@ -22285,9 +22285,9 @@
       },
       "messages": 746,
       "implemented_messages": 746,
-      "messages_with_tests": 139,
+      "messages_with_tests": 166,
       "implemented_percentage": 100.0,
-      "tests_percentage": 18.632708
+      "tests_percentage": 22.25201
     },
     {
       "version": {
@@ -22298,9 +22298,9 @@
       },
       "messages": 907,
       "implemented_messages": 907,
-      "messages_with_tests": 126,
+      "messages_with_tests": 152,
       "implemented_percentage": 100.0,
-      "tests_percentage": 13.891952
+      "tests_percentage": 16.758545
     }
   ],
   "integer_type_information": {
@@ -265700,8 +265700,8 @@
         "tests": [],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/guild/smsg_petition_show_signatures.wowm",
-          "start_position": 3,
-          "end_position": 8
+          "start_position": 1,
+          "end_position": 6
         },
         "only_has_io_error": true,
         "has_manual_size_field": false,
@@ -295724,11 +295724,61 @@
             }
           }
         },
-        "tests": [],
+        "tests": [
+          {
+            "subject": "CMSG_GUILD_QUERY",
+            "members": [
+              {
+                "variable_name": "guild_id",
+                "value": {
+                  "test_value_tag": "Integer",
+                  "content": {
+                    "value": "1",
+                    "original_string": "1"
+                  }
+                },
+                "tags": {}
+              }
+            ],
+            "raw_bytes": [
+              0,
+              8,
+              84,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0
+            ],
+            "tags": {
+              "version": {
+                "version_type_tag": "world",
+                "version_type": {
+                  "world_version_tag": "specific",
+                  "versions": [
+                    {
+                      "major": 1,
+                      "minor": 12,
+                      "patch": null,
+                      "build": null
+                    }
+                  ]
+                }
+              }
+            },
+            "file_info": {
+              "file_name": "wow_message_parser/wowm/world/queries/cmsg_guild_query.wowm",
+              "start_position": 7,
+              "end_position": 15
+            }
+          }
+        ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/queries/cmsg_guild_query.wowm",
-          "start_position": 3,
-          "end_position": 6
+          "start_position": 1,
+          "end_position": 5
         },
         "only_has_io_error": true,
         "has_manual_size_field": false,
@@ -295909,7 +295959,227 @@
             }
           }
         },
-        "tests": [],
+        "tests": [
+          {
+            "subject": "SMSG_GUILD_QUERY_RESPONSE",
+            "members": [
+              {
+                "variable_name": "id",
+                "value": {
+                  "test_value_tag": "Integer",
+                  "content": {
+                    "value": "1",
+                    "original_string": "1"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "name",
+                "value": {
+                  "test_value_tag": "String",
+                  "content": "My Guild Name"
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "rank_names",
+                "value": {
+                  "test_value_tag": "Array",
+                  "content": {
+                    "values": [
+                      "Guild Master",
+                      "Officer",
+                      "Veteran",
+                      "Member",
+                      "Initiate",
+                      "",
+                      "",
+                      "",
+                      "",
+                      ""
+                    ],
+                    "size": {
+                      "array_size_tag": "Fixed",
+                      "size": "10"
+                    }
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "emblem_style",
+                "value": {
+                  "test_value_tag": "Integer",
+                  "content": {
+                    "value": "4294967295",
+                    "original_string": "4294967295"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "emblem_color",
+                "value": {
+                  "test_value_tag": "Integer",
+                  "content": {
+                    "value": "4294967295",
+                    "original_string": "4294967295"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "border_style",
+                "value": {
+                  "test_value_tag": "Integer",
+                  "content": {
+                    "value": "4294967295",
+                    "original_string": "4294967295"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "border_color",
+                "value": {
+                  "test_value_tag": "Integer",
+                  "content": {
+                    "value": "4294967295",
+                    "original_string": "4294967295"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "background_color",
+                "value": {
+                  "test_value_tag": "Integer",
+                  "content": {
+                    "value": "4294967295",
+                    "original_string": "4294967295"
+                  }
+                },
+                "tags": {}
+              }
+            ],
+            "raw_bytes": [
+              0,
+              90,
+              85,
+              0,
+              1,
+              0,
+              0,
+              0,
+              77,
+              121,
+              32,
+              71,
+              117,
+              105,
+              108,
+              100,
+              32,
+              78,
+              97,
+              109,
+              101,
+              0,
+              71,
+              117,
+              105,
+              108,
+              100,
+              32,
+              77,
+              97,
+              115,
+              116,
+              101,
+              114,
+              0,
+              79,
+              102,
+              102,
+              105,
+              99,
+              101,
+              114,
+              0,
+              86,
+              101,
+              116,
+              101,
+              114,
+              97,
+              110,
+              0,
+              77,
+              101,
+              109,
+              98,
+              101,
+              114,
+              0,
+              73,
+              110,
+              105,
+              116,
+              105,
+              97,
+              116,
+              101,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              255,
+              255,
+              255,
+              255,
+              255,
+              255,
+              255,
+              255,
+              255,
+              255,
+              255,
+              255,
+              255,
+              255,
+              255,
+              255,
+              255,
+              255,
+              255,
+              255
+            ],
+            "tags": {
+              "version": {
+                "version_type_tag": "world",
+                "version_type": {
+                  "world_version_tag": "specific",
+                  "versions": [
+                    {
+                      "major": 1,
+                      "minor": 12,
+                      "patch": null,
+                      "build": null
+                    }
+                  ]
+                }
+              }
+            },
+            "file_info": {
+              "file_name": "wow_message_parser/wowm/world/queries/smsg_guild_query_response.wowm",
+              "start_position": 14,
+              "end_position": 49
+            }
+          }
+        ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/queries/smsg_guild_query_response.wowm",
           "start_position": 1,
@@ -313276,11 +313546,182 @@
             }
           }
         },
-        "tests": [],
+        "tests": [
+          {
+            "subject": "CMSG_WHO",
+            "members": [
+              {
+                "variable_name": "minimum_level",
+                "value": {
+                  "test_value_tag": "Level",
+                  "content": {
+                    "value": "0",
+                    "original_string": "0"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "maximum_level",
+                "value": {
+                  "test_value_tag": "Level",
+                  "content": {
+                    "value": "100",
+                    "original_string": "100"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "player_name",
+                "value": {
+                  "test_value_tag": "String",
+                  "content": ""
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "guild_name",
+                "value": {
+                  "test_value_tag": "String",
+                  "content": ""
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "race_mask",
+                "value": {
+                  "test_value_tag": "Integer",
+                  "content": {
+                    "value": "4294967295",
+                    "original_string": "4294967295"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "class_mask",
+                "value": {
+                  "test_value_tag": "Integer",
+                  "content": {
+                    "value": "4294967295",
+                    "original_string": "4294967295"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "amount_of_zones",
+                "value": {
+                  "test_value_tag": "Integer",
+                  "content": {
+                    "value": "0",
+                    "original_string": "0"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "zones",
+                "value": {
+                  "test_value_tag": "Array",
+                  "content": {
+                    "values": [],
+                    "size": {
+                      "array_size_tag": "Variable",
+                      "size": "amount_of_zones"
+                    }
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "amount_of_strings",
+                "value": {
+                  "test_value_tag": "Integer",
+                  "content": {
+                    "value": "0",
+                    "original_string": "0"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "search_strings",
+                "value": {
+                  "test_value_tag": "Array",
+                  "content": {
+                    "values": [],
+                    "size": {
+                      "array_size_tag": "Variable",
+                      "size": "amount_of_strings"
+                    }
+                  }
+                },
+                "tags": {}
+              }
+            ],
+            "raw_bytes": [
+              0,
+              30,
+              98,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              100,
+              0,
+              0,
+              0,
+              0,
+              0,
+              255,
+              255,
+              255,
+              255,
+              255,
+              255,
+              255,
+              255,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "tags": {
+              "version": {
+                "version_type_tag": "world",
+                "version_type": {
+                  "world_version_tag": "specific",
+                  "versions": [
+                    {
+                      "major": 1,
+                      "minor": 12,
+                      "patch": null,
+                      "build": null
+                    }
+                  ]
+                }
+              }
+            },
+            "file_info": {
+              "file_name": "wow_message_parser/wowm/world/social/cmsg_who.wowm",
+              "start_position": 20,
+              "end_position": 46
+            }
+          }
+        ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/social/cmsg_who.wowm",
-          "start_position": 3,
-          "end_position": 19
+          "start_position": 1,
+          "end_position": 18
         },
         "only_has_io_error": false,
         "has_manual_size_field": false,
@@ -313689,7 +314130,289 @@
             }
           }
         },
-        "tests": [],
+        "tests": [
+          {
+            "subject": "SMSG_WHO",
+            "members": [
+              {
+                "variable_name": "listed_players",
+                "value": {
+                  "test_value_tag": "Integer",
+                  "content": {
+                    "value": "2",
+                    "original_string": "2"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "online_players",
+                "value": {
+                  "test_value_tag": "Integer",
+                  "content": {
+                    "value": "2",
+                    "original_string": "2"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "players",
+                "value": {
+                  "test_value_tag": "ArrayOfSubObject",
+                  "content": {
+                    "type_name": "WhoPlayer",
+                    "members": [
+                      [
+                        {
+                          "variable_name": "name",
+                          "value": {
+                            "test_value_tag": "String",
+                            "content": "Nerogue"
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "guild",
+                          "value": {
+                            "test_value_tag": "String",
+                            "content": "My Guild Name"
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "level",
+                          "value": {
+                            "test_value_tag": "Level",
+                            "content": {
+                              "value": "60",
+                              "original_string": "60"
+                            }
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "class",
+                          "value": {
+                            "test_value_tag": "Enum",
+                            "content": {
+                              "value": "4",
+                              "original_string": "ROGUE"
+                            }
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "race",
+                          "value": {
+                            "test_value_tag": "Enum",
+                            "content": {
+                              "value": "4",
+                              "original_string": "NIGHT_ELF"
+                            }
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "area",
+                          "value": {
+                            "test_value_tag": "Enum",
+                            "content": {
+                              "value": "1519",
+                              "original_string": "STORMWIND_CITY"
+                            }
+                          },
+                          "tags": {}
+                        }
+                      ],
+                      [
+                        {
+                          "variable_name": "name",
+                          "value": {
+                            "test_value_tag": "String",
+                            "content": "Humwarlock"
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "guild",
+                          "value": {
+                            "test_value_tag": "String",
+                            "content": "My Guild Name"
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "level",
+                          "value": {
+                            "test_value_tag": "Level",
+                            "content": {
+                              "value": "60",
+                              "original_string": "60"
+                            }
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "class",
+                          "value": {
+                            "test_value_tag": "Enum",
+                            "content": {
+                              "value": "9",
+                              "original_string": "WARLOCK"
+                            }
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "race",
+                          "value": {
+                            "test_value_tag": "Enum",
+                            "content": {
+                              "value": "1",
+                              "original_string": "HUMAN"
+                            }
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "area",
+                          "value": {
+                            "test_value_tag": "Enum",
+                            "content": {
+                              "value": "12",
+                              "original_string": "ELWYNN_FOREST"
+                            }
+                          },
+                          "tags": {}
+                        }
+                      ]
+                    ],
+                    "size": {
+                      "array_size_tag": "Variable",
+                      "size": "listed_players"
+                    }
+                  }
+                },
+                "tags": {}
+              }
+            ],
+            "raw_bytes": [
+              0,
+              89,
+              99,
+              0,
+              2,
+              0,
+              0,
+              0,
+              2,
+              0,
+              0,
+              0,
+              78,
+              101,
+              114,
+              111,
+              103,
+              117,
+              101,
+              0,
+              77,
+              121,
+              32,
+              71,
+              117,
+              105,
+              108,
+              100,
+              32,
+              78,
+              97,
+              109,
+              101,
+              0,
+              60,
+              0,
+              0,
+              0,
+              4,
+              0,
+              0,
+              0,
+              4,
+              0,
+              0,
+              0,
+              239,
+              5,
+              0,
+              0,
+              72,
+              117,
+              109,
+              119,
+              97,
+              114,
+              108,
+              111,
+              99,
+              107,
+              0,
+              77,
+              121,
+              32,
+              71,
+              117,
+              105,
+              108,
+              100,
+              32,
+              78,
+              97,
+              109,
+              101,
+              0,
+              60,
+              0,
+              0,
+              0,
+              9,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              12,
+              0,
+              0,
+              0
+            ],
+            "tags": {
+              "version": {
+                "version_type_tag": "world",
+                "version_type": {
+                  "world_version_tag": "specific",
+                  "versions": [
+                    {
+                      "major": 1,
+                      "minor": 12,
+                      "patch": null,
+                      "build": null
+                    }
+                  ]
+                }
+              }
+            },
+            "file_info": {
+              "file_name": "wow_message_parser/wowm/world/social/smsg_who.wowm",
+              "start_position": 32,
+              "end_position": 78
+            }
+          }
+        ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/social/smsg_who.wowm",
           "start_position": 24,
@@ -314667,11 +315390,45 @@
             }
           }
         },
-        "tests": [],
+        "tests": [
+          {
+            "subject": "CMSG_FRIEND_LIST",
+            "members": [],
+            "raw_bytes": [
+              0,
+              4,
+              102,
+              0,
+              0,
+              0
+            ],
+            "tags": {
+              "version": {
+                "version_type_tag": "world",
+                "version_type": {
+                  "world_version_tag": "specific",
+                  "versions": [
+                    {
+                      "major": 1,
+                      "minor": 12,
+                      "patch": null,
+                      "build": null
+                    }
+                  ]
+                }
+              }
+            },
+            "file_info": {
+              "file_name": "wow_message_parser/wowm/world/social/cmsg_friend_list.wowm",
+              "start_position": 5,
+              "end_position": 10
+            }
+          }
+        ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/social/cmsg_friend_list.wowm",
-          "start_position": 3,
-          "end_position": 4
+          "start_position": 1,
+          "end_position": 3
         },
         "only_has_io_error": true,
         "has_manual_size_field": false,
@@ -319708,11 +320465,45 @@
             }
           }
         },
-        "tests": [],
+        "tests": [
+          {
+            "subject": "CMSG_GROUP_DISBAND",
+            "members": [],
+            "raw_bytes": [
+              0,
+              4,
+              123,
+              0,
+              0,
+              0
+            ],
+            "tags": {
+              "version": {
+                "version_type_tag": "world",
+                "version_type": {
+                  "world_version_tag": "specific",
+                  "versions": [
+                    {
+                      "major": 1,
+                      "minor": 12,
+                      "patch": null,
+                      "build": null
+                    }
+                  ]
+                }
+              }
+            },
+            "file_info": {
+              "file_name": "wow_message_parser/wowm/world/social/cmsg_group_disband.wowm",
+              "start_position": 5,
+              "end_position": 10
+            }
+          }
+        ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/social/cmsg_group_disband.wowm",
-          "start_position": 3,
-          "end_position": 4
+          "start_position": 1,
+          "end_position": 3
         },
         "only_has_io_error": true,
         "has_manual_size_field": false,
@@ -327281,11 +328072,62 @@
             }
           }
         },
-        "tests": [],
+        "tests": [
+          {
+            "subject": "CMSG_GUILD_INVITE",
+            "members": [
+              {
+                "variable_name": "invited_player",
+                "value": {
+                  "test_value_tag": "String",
+                  "content": "nerogue"
+                },
+                "tags": {}
+              }
+            ],
+            "raw_bytes": [
+              0,
+              12,
+              130,
+              0,
+              0,
+              0,
+              110,
+              101,
+              114,
+              111,
+              103,
+              117,
+              101,
+              0
+            ],
+            "tags": {
+              "version": {
+                "version_type_tag": "world",
+                "version_type": {
+                  "world_version_tag": "specific",
+                  "versions": [
+                    {
+                      "major": 1,
+                      "minor": 12,
+                      "patch": null,
+                      "build": null
+                    }
+                  ]
+                }
+              }
+            },
+            "file_info": {
+              "file_name": "wow_message_parser/wowm/world/guild/cmsg_guild_invite.wowm",
+              "start_position": 7,
+              "end_position": 15
+            }
+          }
+        ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/guild/cmsg_guild_invite.wowm",
-          "start_position": 3,
-          "end_position": 6
+          "start_position": 1,
+          "end_position": 5
         },
         "only_has_io_error": false,
         "has_manual_size_field": false,
@@ -327368,11 +328210,85 @@
             }
           }
         },
-        "tests": [],
+        "tests": [
+          {
+            "subject": "SMSG_GUILD_INVITE",
+            "members": [
+              {
+                "variable_name": "player_name",
+                "value": {
+                  "test_value_tag": "String",
+                  "content": "Humwarlock"
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "guild_name",
+                "value": {
+                  "test_value_tag": "String",
+                  "content": "My Guild Name"
+                },
+                "tags": {}
+              }
+            ],
+            "raw_bytes": [
+              0,
+              27,
+              131,
+              0,
+              72,
+              117,
+              109,
+              119,
+              97,
+              114,
+              108,
+              111,
+              99,
+              107,
+              0,
+              77,
+              121,
+              32,
+              71,
+              117,
+              105,
+              108,
+              100,
+              32,
+              78,
+              97,
+              109,
+              101,
+              0
+            ],
+            "tags": {
+              "version": {
+                "version_type_tag": "world",
+                "version_type": {
+                  "world_version_tag": "specific",
+                  "versions": [
+                    {
+                      "major": 1,
+                      "minor": 12,
+                      "patch": null,
+                      "build": null
+                    }
+                  ]
+                }
+              }
+            },
+            "file_info": {
+              "file_name": "wow_message_parser/wowm/world/guild/smsg_guild_invite.wowm",
+              "start_position": 8,
+              "end_position": 18
+            }
+          }
+        ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/guild/smsg_guild_invite.wowm",
-          "start_position": 3,
-          "end_position": 7
+          "start_position": 1,
+          "end_position": 6
         },
         "only_has_io_error": false,
         "has_manual_size_field": false,
@@ -327431,11 +328347,45 @@
             }
           }
         },
-        "tests": [],
+        "tests": [
+          {
+            "subject": "CMSG_GUILD_ACCEPT",
+            "members": [],
+            "raw_bytes": [
+              0,
+              4,
+              132,
+              0,
+              0,
+              0
+            ],
+            "tags": {
+              "version": {
+                "version_type_tag": "world",
+                "version_type": {
+                  "world_version_tag": "specific",
+                  "versions": [
+                    {
+                      "major": 1,
+                      "minor": 12,
+                      "patch": null,
+                      "build": null
+                    }
+                  ]
+                }
+              }
+            },
+            "file_info": {
+              "file_name": "wow_message_parser/wowm/world/guild/cmsg_guild_accept.wowm",
+              "start_position": 5,
+              "end_position": 10
+            }
+          }
+        ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/guild/cmsg_guild_accept.wowm",
-          "start_position": 3,
-          "end_position": 4
+          "start_position": 1,
+          "end_position": 3
         },
         "only_has_io_error": true,
         "has_manual_size_field": false,
@@ -327947,11 +328897,45 @@
             }
           }
         },
-        "tests": [],
+        "tests": [
+          {
+            "subject": "CMSG_GUILD_ROSTER",
+            "members": [],
+            "raw_bytes": [
+              0,
+              4,
+              137,
+              0,
+              0,
+              0
+            ],
+            "tags": {
+              "version": {
+                "version_type_tag": "world",
+                "version_type": {
+                  "world_version_tag": "specific",
+                  "versions": [
+                    {
+                      "major": 1,
+                      "minor": 12,
+                      "patch": null,
+                      "build": null
+                    }
+                  ]
+                }
+              }
+            },
+            "file_info": {
+              "file_name": "wow_message_parser/wowm/world/guild/cmsg_guild_roster.wowm",
+              "start_position": 5,
+              "end_position": 10
+            }
+          }
+        ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/guild/cmsg_guild_roster.wowm",
-          "start_position": 3,
-          "end_position": 4
+          "start_position": 1,
+          "end_position": 3
         },
         "only_has_io_error": true,
         "has_manual_size_field": false,
@@ -328454,7 +329438,502 @@
             }
           }
         },
-        "tests": [],
+        "tests": [
+          {
+            "subject": "SMSG_GUILD_ROSTER",
+            "members": [
+              {
+                "variable_name": "amount_of_members",
+                "value": {
+                  "test_value_tag": "Integer",
+                  "content": {
+                    "value": "2",
+                    "original_string": "2"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "motd",
+                "value": {
+                  "test_value_tag": "String",
+                  "content": "No message set."
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "guild_info",
+                "value": {
+                  "test_value_tag": "String",
+                  "content": "This is the guild information.\n\nThis is a new line."
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "amount_of_rights",
+                "value": {
+                  "test_value_tag": "Integer",
+                  "content": {
+                    "value": "5",
+                    "original_string": "5"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "rights",
+                "value": {
+                  "test_value_tag": "Array",
+                  "content": {
+                    "values": [
+                      "1044991",
+                      "1044991",
+                      "67",
+                      "67",
+                      "67"
+                    ],
+                    "size": {
+                      "array_size_tag": "Variable",
+                      "size": "amount_of_rights"
+                    }
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "members",
+                "value": {
+                  "test_value_tag": "ArrayOfSubObject",
+                  "content": {
+                    "type_name": "GuildMember",
+                    "members": [
+                      [
+                        {
+                          "variable_name": "guid",
+                          "value": {
+                            "test_value_tag": "Guid",
+                            "content": {
+                              "value": "4",
+                              "original_string": "4"
+                            }
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "status",
+                          "value": {
+                            "test_value_tag": "Enum",
+                            "content": {
+                              "value": "1",
+                              "original_string": "ONLINE"
+                            }
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "name",
+                          "value": {
+                            "test_value_tag": "String",
+                            "content": "Nerogue"
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "rank",
+                          "value": {
+                            "test_value_tag": "Integer",
+                            "content": {
+                              "value": "1",
+                              "original_string": "1"
+                            }
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "level",
+                          "value": {
+                            "test_value_tag": "Level",
+                            "content": {
+                              "value": "60",
+                              "original_string": "60"
+                            }
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "class",
+                          "value": {
+                            "test_value_tag": "Enum",
+                            "content": {
+                              "value": "4",
+                              "original_string": "ROGUE"
+                            }
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "area",
+                          "value": {
+                            "test_value_tag": "Enum",
+                            "content": {
+                              "value": "1519",
+                              "original_string": "STORMWIND_CITY"
+                            }
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "public_note",
+                          "value": {
+                            "test_value_tag": "String",
+                            "content": "This is a public note."
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "officer_note",
+                          "value": {
+                            "test_value_tag": "String",
+                            "content": "This is an officers note."
+                          },
+                          "tags": {}
+                        }
+                      ],
+                      [
+                        {
+                          "variable_name": "guid",
+                          "value": {
+                            "test_value_tag": "Guid",
+                            "content": {
+                              "value": "3",
+                              "original_string": "3"
+                            }
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "status",
+                          "value": {
+                            "test_value_tag": "Enum",
+                            "content": {
+                              "value": "1",
+                              "original_string": "ONLINE"
+                            }
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "name",
+                          "value": {
+                            "test_value_tag": "String",
+                            "content": "Humwarlock"
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "rank",
+                          "value": {
+                            "test_value_tag": "Integer",
+                            "content": {
+                              "value": "0",
+                              "original_string": "0"
+                            }
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "level",
+                          "value": {
+                            "test_value_tag": "Level",
+                            "content": {
+                              "value": "60",
+                              "original_string": "60"
+                            }
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "class",
+                          "value": {
+                            "test_value_tag": "Enum",
+                            "content": {
+                              "value": "9",
+                              "original_string": "WARLOCK"
+                            }
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "area",
+                          "value": {
+                            "test_value_tag": "Enum",
+                            "content": {
+                              "value": "12",
+                              "original_string": "ELWYNN_FOREST"
+                            }
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "public_note",
+                          "value": {
+                            "test_value_tag": "String",
+                            "content": ""
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "officer_note",
+                          "value": {
+                            "test_value_tag": "String",
+                            "content": ""
+                          },
+                          "tags": {}
+                        }
+                      ]
+                    ],
+                    "size": {
+                      "array_size_tag": "Variable",
+                      "size": "amount_of_members"
+                    }
+                  }
+                },
+                "tags": {}
+              }
+            ],
+            "raw_bytes": [
+              0,
+              206,
+              138,
+              0,
+              2,
+              0,
+              0,
+              0,
+              78,
+              111,
+              32,
+              109,
+              101,
+              115,
+              115,
+              97,
+              103,
+              101,
+              32,
+              115,
+              101,
+              116,
+              46,
+              0,
+              84,
+              104,
+              105,
+              115,
+              32,
+              105,
+              115,
+              32,
+              116,
+              104,
+              101,
+              32,
+              103,
+              117,
+              105,
+              108,
+              100,
+              32,
+              105,
+              110,
+              102,
+              111,
+              114,
+              109,
+              97,
+              116,
+              105,
+              111,
+              110,
+              46,
+              10,
+              10,
+              84,
+              104,
+              105,
+              115,
+              32,
+              105,
+              115,
+              32,
+              97,
+              32,
+              110,
+              101,
+              119,
+              32,
+              108,
+              105,
+              110,
+              101,
+              46,
+              0,
+              5,
+              0,
+              0,
+              0,
+              255,
+              241,
+              15,
+              0,
+              255,
+              241,
+              15,
+              0,
+              67,
+              0,
+              0,
+              0,
+              67,
+              0,
+              0,
+              0,
+              67,
+              0,
+              0,
+              0,
+              4,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              78,
+              101,
+              114,
+              111,
+              103,
+              117,
+              101,
+              0,
+              1,
+              0,
+              0,
+              0,
+              60,
+              4,
+              239,
+              5,
+              0,
+              0,
+              84,
+              104,
+              105,
+              115,
+              32,
+              105,
+              115,
+              32,
+              97,
+              32,
+              112,
+              117,
+              98,
+              108,
+              105,
+              99,
+              32,
+              110,
+              111,
+              116,
+              101,
+              46,
+              0,
+              84,
+              104,
+              105,
+              115,
+              32,
+              105,
+              115,
+              32,
+              97,
+              110,
+              32,
+              111,
+              102,
+              102,
+              105,
+              99,
+              101,
+              114,
+              115,
+              32,
+              110,
+              111,
+              116,
+              101,
+              46,
+              0,
+              3,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              72,
+              117,
+              109,
+              119,
+              97,
+              114,
+              108,
+              111,
+              99,
+              107,
+              0,
+              0,
+              0,
+              0,
+              0,
+              60,
+              9,
+              12,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "tags": {
+              "version": {
+                "version_type_tag": "world",
+                "version_type": {
+                  "world_version_tag": "specific",
+                  "versions": [
+                    {
+                      "major": 1,
+                      "minor": 12,
+                      "patch": null,
+                      "build": null
+                    }
+                  ]
+                }
+              }
+            },
+            "file_info": {
+              "file_name": "wow_message_parser/wowm/world/guild/smsg_guild_roster.wowm",
+              "start_position": 95,
+              "end_position": 169
+            }
+          }
+        ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/guild/smsg_guild_roster.wowm",
           "start_position": 25,
@@ -330115,11 +331594,62 @@
             }
           }
         },
-        "tests": [],
+        "tests": [
+          {
+            "subject": "CMSG_GUILD_PROMOTE",
+            "members": [
+              {
+                "variable_name": "player_name",
+                "value": {
+                  "test_value_tag": "String",
+                  "content": "Nerogue"
+                },
+                "tags": {}
+              }
+            ],
+            "raw_bytes": [
+              0,
+              12,
+              139,
+              0,
+              0,
+              0,
+              78,
+              101,
+              114,
+              111,
+              103,
+              117,
+              101,
+              0
+            ],
+            "tags": {
+              "version": {
+                "version_type_tag": "world",
+                "version_type": {
+                  "world_version_tag": "specific",
+                  "versions": [
+                    {
+                      "major": 1,
+                      "minor": 12,
+                      "patch": null,
+                      "build": null
+                    }
+                  ]
+                }
+              }
+            },
+            "file_info": {
+              "file_name": "wow_message_parser/wowm/world/guild/cmsg_guild_promote.wowm",
+              "start_position": 7,
+              "end_position": 15
+            }
+          }
+        ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/guild/cmsg_guild_promote.wowm",
-          "start_position": 3,
-          "end_position": 6
+          "start_position": 1,
+          "end_position": 5
         },
         "only_has_io_error": false,
         "has_manual_size_field": false,
@@ -330188,11 +331718,62 @@
             }
           }
         },
-        "tests": [],
+        "tests": [
+          {
+            "subject": "CMSG_GUILD_DEMOTE",
+            "members": [
+              {
+                "variable_name": "player_name",
+                "value": {
+                  "test_value_tag": "String",
+                  "content": "Nerogue"
+                },
+                "tags": {}
+              }
+            ],
+            "raw_bytes": [
+              0,
+              12,
+              140,
+              0,
+              0,
+              0,
+              78,
+              101,
+              114,
+              111,
+              103,
+              117,
+              101,
+              0
+            ],
+            "tags": {
+              "version": {
+                "version_type_tag": "world",
+                "version_type": {
+                  "world_version_tag": "specific",
+                  "versions": [
+                    {
+                      "major": 1,
+                      "minor": 12,
+                      "patch": null,
+                      "build": null
+                    }
+                  ]
+                }
+              }
+            },
+            "file_info": {
+              "file_name": "wow_message_parser/wowm/world/guild/cmsg_guild_demote.wowm",
+              "start_position": 7,
+              "end_position": 15
+            }
+          }
+        ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/guild/cmsg_guild_demote.wowm",
-          "start_position": 3,
-          "end_position": 6
+          "start_position": 1,
+          "end_position": 5
         },
         "only_has_io_error": false,
         "has_manual_size_field": false,
@@ -330246,11 +331827,45 @@
             }
           }
         },
-        "tests": [],
+        "tests": [
+          {
+            "subject": "CMSG_GUILD_LEAVE",
+            "members": [],
+            "raw_bytes": [
+              0,
+              4,
+              141,
+              0,
+              0,
+              0
+            ],
+            "tags": {
+              "version": {
+                "version_type_tag": "world",
+                "version_type": {
+                  "world_version_tag": "specific",
+                  "versions": [
+                    {
+                      "major": 1,
+                      "minor": 12,
+                      "patch": null,
+                      "build": null
+                    }
+                  ]
+                }
+              }
+            },
+            "file_info": {
+              "file_name": "wow_message_parser/wowm/world/guild/cmsg_guild_leave.wowm",
+              "start_position": 5,
+              "end_position": 10
+            }
+          }
+        ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/guild/cmsg_guild_leave.wowm",
-          "start_position": 3,
-          "end_position": 4
+          "start_position": 1,
+          "end_position": 3
         },
         "only_has_io_error": true,
         "has_manual_size_field": false,
@@ -330313,11 +331928,62 @@
             }
           }
         },
-        "tests": [],
+        "tests": [
+          {
+            "subject": "CMSG_GUILD_REMOVE",
+            "members": [
+              {
+                "variable_name": "player_name",
+                "value": {
+                  "test_value_tag": "String",
+                  "content": "Nerogue"
+                },
+                "tags": {}
+              }
+            ],
+            "raw_bytes": [
+              0,
+              12,
+              142,
+              0,
+              0,
+              0,
+              78,
+              101,
+              114,
+              111,
+              103,
+              117,
+              101,
+              0
+            ],
+            "tags": {
+              "version": {
+                "version_type_tag": "world",
+                "version_type": {
+                  "world_version_tag": "specific",
+                  "versions": [
+                    {
+                      "major": 1,
+                      "minor": 12,
+                      "patch": null,
+                      "build": null
+                    }
+                  ]
+                }
+              }
+            },
+            "file_info": {
+              "file_name": "wow_message_parser/wowm/world/guild/cmsg_guild_remove.wowm",
+              "start_position": 7,
+              "end_position": 15
+            }
+          }
+        ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/guild/cmsg_guild_remove.wowm",
-          "start_position": 3,
-          "end_position": 6
+          "start_position": 1,
+          "end_position": 5
         },
         "only_has_io_error": false,
         "has_manual_size_field": false,
@@ -330511,11 +332177,71 @@
             }
           }
         },
-        "tests": [],
+        "tests": [
+          {
+            "subject": "CMSG_GUILD_MOTD",
+            "members": [
+              {
+                "variable_name": "message_of_the_day",
+                "value": {
+                  "test_value_tag": "String",
+                  "content": "This is the motd"
+                },
+                "tags": {}
+              }
+            ],
+            "raw_bytes": [
+              0,
+              21,
+              145,
+              0,
+              0,
+              0,
+              84,
+              104,
+              105,
+              115,
+              32,
+              105,
+              115,
+              32,
+              116,
+              104,
+              101,
+              32,
+              109,
+              111,
+              116,
+              100,
+              0
+            ],
+            "tags": {
+              "version": {
+                "version_type_tag": "world",
+                "version_type": {
+                  "world_version_tag": "specific",
+                  "versions": [
+                    {
+                      "major": 1,
+                      "minor": 12,
+                      "patch": null,
+                      "build": null
+                    }
+                  ]
+                }
+              }
+            },
+            "file_info": {
+              "file_name": "wow_message_parser/wowm/world/guild/cmsg_guild_motd.wowm",
+              "start_position": 7,
+              "end_position": 15
+            }
+          }
+        ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/guild/cmsg_guild_motd.wowm",
-          "start_position": 3,
-          "end_position": 6
+          "start_position": 1,
+          "end_position": 5
         },
         "only_has_io_error": false,
         "has_manual_size_field": false,
@@ -330628,7 +332354,107 @@
             }
           }
         },
-        "tests": [],
+        "tests": [
+          {
+            "subject": "SMSG_GUILD_EVENT",
+            "members": [
+              {
+                "variable_name": "event",
+                "value": {
+                  "test_value_tag": "Enum",
+                  "content": {
+                    "value": "3",
+                    "original_string": "JOINED"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "amount_of_events",
+                "value": {
+                  "test_value_tag": "Integer",
+                  "content": {
+                    "value": "1",
+                    "original_string": "1"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "event_descriptions",
+                "value": {
+                  "test_value_tag": "Array",
+                  "content": {
+                    "values": [
+                      "Nerogue"
+                    ],
+                    "size": {
+                      "array_size_tag": "Variable",
+                      "size": "amount_of_events"
+                    }
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "guid",
+                "value": {
+                  "test_value_tag": "Guid",
+                  "content": {
+                    "value": "4",
+                    "original_string": "4"
+                  }
+                },
+                "tags": {}
+              }
+            ],
+            "raw_bytes": [
+              0,
+              20,
+              146,
+              0,
+              3,
+              1,
+              78,
+              101,
+              114,
+              111,
+              103,
+              117,
+              101,
+              0,
+              4,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "tags": {
+              "version": {
+                "version_type_tag": "world",
+                "version_type": {
+                  "world_version_tag": "specific",
+                  "versions": [
+                    {
+                      "major": 1,
+                      "minor": 12,
+                      "patch": null,
+                      "build": null
+                    }
+                  ]
+                }
+              }
+            },
+            "file_info": {
+              "file_name": "wow_message_parser/wowm/world/guild/smsg_guild_event.wowm",
+              "start_position": 77,
+              "end_position": 95
+            }
+          }
+        ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/guild/smsg_guild_event.wowm",
           "start_position": 55,
@@ -330962,7 +332788,84 @@
             }
           }
         },
-        "tests": [],
+        "tests": [
+          {
+            "subject": "SMSG_GUILD_COMMAND_RESULT",
+            "members": [
+              {
+                "variable_name": "command",
+                "value": {
+                  "test_value_tag": "Enum",
+                  "content": {
+                    "value": "1",
+                    "original_string": "INVITE"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "string",
+                "value": {
+                  "test_value_tag": "String",
+                  "content": "Asdff"
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "result",
+                "value": {
+                  "test_value_tag": "Enum",
+                  "content": {
+                    "value": "5",
+                    "original_string": "ALREADY_INVITED_TO_GUILD_S"
+                  }
+                },
+                "tags": {}
+              }
+            ],
+            "raw_bytes": [
+              0,
+              16,
+              147,
+              0,
+              1,
+              0,
+              0,
+              0,
+              65,
+              115,
+              100,
+              102,
+              102,
+              0,
+              5,
+              0,
+              0,
+              0
+            ],
+            "tags": {
+              "version": {
+                "version_type_tag": "world",
+                "version_type": {
+                  "world_version_tag": "specific",
+                  "versions": [
+                    {
+                      "major": 1,
+                      "minor": 12,
+                      "patch": null,
+                      "build": null
+                    }
+                  ]
+                }
+              }
+            },
+            "file_info": {
+              "file_name": "wow_message_parser/wowm/world/guild/smsg_guild_command_result.wowm",
+              "start_position": 115,
+              "end_position": 127
+            }
+          }
+        ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/guild/smsg_guild_command_result.wowm",
           "start_position": 107,
@@ -596911,7 +598814,164 @@
             }
           }
         },
-        "tests": [],
+        "tests": [
+          {
+            "subject": "SMSG_PETITION_SHOWLIST",
+            "members": [
+              {
+                "variable_name": "npc",
+                "value": {
+                  "test_value_tag": "Guid",
+                  "content": {
+                    "value": "17379391045472696129",
+                    "original_string": "17379391045472696129"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "amount_of_petitions",
+                "value": {
+                  "test_value_tag": "Integer",
+                  "content": {
+                    "value": "1",
+                    "original_string": "1"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "petitions",
+                "value": {
+                  "test_value_tag": "ArrayOfSubObject",
+                  "content": {
+                    "type_name": "PetitionShowlist",
+                    "members": [
+                      [
+                        {
+                          "variable_name": "index",
+                          "value": {
+                            "test_value_tag": "Integer",
+                            "content": {
+                              "value": "1",
+                              "original_string": "1"
+                            }
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "charter_entry",
+                          "value": {
+                            "test_value_tag": "Integer",
+                            "content": {
+                              "value": "5863",
+                              "original_string": "5863"
+                            }
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "charter_display_id",
+                          "value": {
+                            "test_value_tag": "Integer",
+                            "content": {
+                              "value": "16161",
+                              "original_string": "16161"
+                            }
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "guild_charter_cost",
+                          "value": {
+                            "test_value_tag": "Integer",
+                            "content": {
+                              "value": "1000",
+                              "original_string": "1000"
+                            }
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "unknown1",
+                          "value": {
+                            "test_value_tag": "Integer",
+                            "content": {
+                              "value": "1",
+                              "original_string": "1"
+                            }
+                          },
+                          "tags": {}
+                        }
+                      ]
+                    ],
+                    "size": {
+                      "array_size_tag": "Variable",
+                      "size": "amount_of_petitions"
+                    }
+                  }
+                },
+                "tags": {}
+              }
+            ],
+            "raw_bytes": [
+              0,
+              31,
+              188,
+              1,
+              65,
+              55,
+              1,
+              110,
+              19,
+              0,
+              48,
+              241,
+              1,
+              1,
+              0,
+              0,
+              0,
+              231,
+              22,
+              0,
+              0,
+              33,
+              63,
+              0,
+              0,
+              232,
+              3,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0
+            ],
+            "tags": {
+              "version": {
+                "version_type_tag": "world",
+                "version_type": {
+                  "world_version_tag": "specific",
+                  "versions": [
+                    {
+                      "major": 1,
+                      "minor": 12,
+                      "patch": null,
+                      "build": null
+                    }
+                  ]
+                }
+              }
+            },
+            "file_info": {
+              "file_name": "wow_message_parser/wowm/world/guild/smsg_petition_showlist.wowm",
+              "start_position": 47,
+              "end_position": 75
+            }
+          }
+        ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/guild/smsg_petition_showlist.wowm",
           "start_position": 31,
@@ -597533,7 +599593,322 @@
             }
           }
         },
-        "tests": [],
+        "tests": [
+          {
+            "subject": "CMSG_PETITION_BUY",
+            "members": [
+              {
+                "variable_name": "npc",
+                "value": {
+                  "test_value_tag": "Guid",
+                  "content": {
+                    "value": "17379391045472696129",
+                    "original_string": "17379391045472696129"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "unknown1",
+                "value": {
+                  "test_value_tag": "Integer",
+                  "content": {
+                    "value": "0",
+                    "original_string": "0"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "unknown2",
+                "value": {
+                  "test_value_tag": "Guid",
+                  "content": {
+                    "value": "0",
+                    "original_string": "0"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "name",
+                "value": {
+                  "test_value_tag": "String",
+                  "content": "My Guild Name"
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "unknown3",
+                "value": {
+                  "test_value_tag": "Integer",
+                  "content": {
+                    "value": "0",
+                    "original_string": "0"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "unknown4",
+                "value": {
+                  "test_value_tag": "Integer",
+                  "content": {
+                    "value": "0",
+                    "original_string": "0"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "unknown5",
+                "value": {
+                  "test_value_tag": "Integer",
+                  "content": {
+                    "value": "0",
+                    "original_string": "0"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "unknown6",
+                "value": {
+                  "test_value_tag": "Integer",
+                  "content": {
+                    "value": "0",
+                    "original_string": "0"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "unknown7",
+                "value": {
+                  "test_value_tag": "Integer",
+                  "content": {
+                    "value": "0",
+                    "original_string": "0"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "unknown8",
+                "value": {
+                  "test_value_tag": "Integer",
+                  "content": {
+                    "value": "0",
+                    "original_string": "0"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "unknown9",
+                "value": {
+                  "test_value_tag": "Integer",
+                  "content": {
+                    "value": "0",
+                    "original_string": "0"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "unknown10",
+                "value": {
+                  "test_value_tag": "Integer",
+                  "content": {
+                    "value": "0",
+                    "original_string": "0"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "unknown11",
+                "value": {
+                  "test_value_tag": "Integer",
+                  "content": {
+                    "value": "0",
+                    "original_string": "0"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "unknown12",
+                "value": {
+                  "test_value_tag": "Integer",
+                  "content": {
+                    "value": "0",
+                    "original_string": "0"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "unknown13",
+                "value": {
+                  "test_value_tag": "Integer",
+                  "content": {
+                    "value": "0",
+                    "original_string": "0"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "unknown14",
+                "value": {
+                  "test_value_tag": "Integer",
+                  "content": {
+                    "value": "0",
+                    "original_string": "0"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "index",
+                "value": {
+                  "test_value_tag": "Integer",
+                  "content": {
+                    "value": "0",
+                    "original_string": "0"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "unknown15",
+                "value": {
+                  "test_value_tag": "Integer",
+                  "content": {
+                    "value": "1",
+                    "original_string": "1"
+                  }
+                },
+                "tags": {}
+              }
+            ],
+            "raw_bytes": [
+              0,
+              89,
+              189,
+              1,
+              0,
+              0,
+              65,
+              55,
+              1,
+              110,
+              19,
+              0,
+              48,
+              241,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              77,
+              121,
+              32,
+              71,
+              117,
+              105,
+              108,
+              100,
+              32,
+              78,
+              97,
+              109,
+              101,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0
+            ],
+            "tags": {
+              "version": {
+                "version_type_tag": "world",
+                "version_type": {
+                  "world_version_tag": "specific",
+                  "versions": [
+                    {
+                      "major": 1,
+                      "minor": 12,
+                      "patch": null,
+                      "build": null
+                    }
+                  ]
+                }
+              }
+            },
+            "file_info": {
+              "file_name": "wow_message_parser/wowm/world/guild/cmsg_petition_buy.wowm",
+              "start_position": 51,
+              "end_position": 93
+            }
+          }
+        ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/guild/cmsg_petition_buy.wowm",
           "start_position": 2,
@@ -598117,11 +600492,65 @@
             }
           }
         },
-        "tests": [],
+        "tests": [
+          {
+            "subject": "CMSG_PETITION_SHOW_SIGNATURES",
+            "members": [
+              {
+                "variable_name": "item",
+                "value": {
+                  "test_value_tag": "Guid",
+                  "content": {
+                    "value": "4611686018427387932",
+                    "original_string": "4611686018427387932"
+                  }
+                },
+                "tags": {}
+              }
+            ],
+            "raw_bytes": [
+              0,
+              12,
+              190,
+              1,
+              0,
+              0,
+              28,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              64
+            ],
+            "tags": {
+              "version": {
+                "version_type_tag": "world",
+                "version_type": {
+                  "world_version_tag": "specific",
+                  "versions": [
+                    {
+                      "major": 1,
+                      "minor": 12,
+                      "patch": null,
+                      "build": null
+                    }
+                  ]
+                }
+              }
+            },
+            "file_info": {
+              "file_name": "wow_message_parser/wowm/world/guild/cmsg_petition_show_signatures.wowm",
+              "start_position": 7,
+              "end_position": 15
+            }
+          }
+        ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/guild/cmsg_petition_show_signatures.wowm",
-          "start_position": 3,
-          "end_position": 6
+          "start_position": 1,
+          "end_position": 5
         },
         "only_has_io_error": true,
         "has_manual_size_field": false,
@@ -598285,8 +600714,8 @@
                     "tests": [],
                     "file_info": {
                       "file_name": "wow_message_parser/wowm/world/guild/smsg_petition_show_signatures.wowm",
-                      "start_position": 3,
-                      "end_position": 8
+                      "start_position": 1,
+                      "end_position": 6
                     },
                     "only_has_io_error": true,
                     "has_manual_size_field": false,
@@ -598348,11 +600777,123 @@
             }
           }
         },
-        "tests": [],
+        "tests": [
+          {
+            "subject": "SMSG_PETITION_SHOW_SIGNATURES",
+            "members": [
+              {
+                "variable_name": "item",
+                "value": {
+                  "test_value_tag": "Guid",
+                  "content": {
+                    "value": "4611686018427387932",
+                    "original_string": "4611686018427387932"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "owner",
+                "value": {
+                  "test_value_tag": "Guid",
+                  "content": {
+                    "value": "3",
+                    "original_string": "3"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "petition",
+                "value": {
+                  "test_value_tag": "Integer",
+                  "content": {
+                    "value": "1",
+                    "original_string": "1"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "amount_of_signatures",
+                "value": {
+                  "test_value_tag": "Integer",
+                  "content": {
+                    "value": "0",
+                    "original_string": "0"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "signatures",
+                "value": {
+                  "test_value_tag": "Array",
+                  "content": {
+                    "values": [],
+                    "size": {
+                      "array_size_tag": "Variable",
+                      "size": "amount_of_signatures"
+                    }
+                  }
+                },
+                "tags": {}
+              }
+            ],
+            "raw_bytes": [
+              0,
+              23,
+              191,
+              1,
+              28,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              64,
+              3,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "tags": {
+              "version": {
+                "version_type_tag": "world",
+                "version_type": {
+                  "world_version_tag": "specific",
+                  "versions": [
+                    {
+                      "major": 1,
+                      "minor": 12,
+                      "patch": null,
+                      "build": null
+                    }
+                  ]
+                }
+              }
+            },
+            "file_info": {
+              "file_name": "wow_message_parser/wowm/world/guild/smsg_petition_show_signatures.wowm",
+              "start_position": 18,
+              "end_position": 34
+            }
+          }
+        ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/guild/smsg_petition_show_signatures.wowm",
           "start_position": 8,
-          "end_position": 15
+          "end_position": 16
         },
         "only_has_io_error": true,
         "has_manual_size_field": false,
@@ -598456,11 +600997,77 @@
             }
           }
         },
-        "tests": [],
+        "tests": [
+          {
+            "subject": "CMSG_PETITION_SIGN",
+            "members": [
+              {
+                "variable_name": "petition",
+                "value": {
+                  "test_value_tag": "Guid",
+                  "content": {
+                    "value": "4611686018427387932",
+                    "original_string": "4611686018427387932"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "unknown1",
+                "value": {
+                  "test_value_tag": "Integer",
+                  "content": {
+                    "value": "1",
+                    "original_string": "1"
+                  }
+                },
+                "tags": {}
+              }
+            ],
+            "raw_bytes": [
+              0,
+              13,
+              192,
+              1,
+              0,
+              0,
+              28,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              64,
+              1
+            ],
+            "tags": {
+              "version": {
+                "version_type_tag": "world",
+                "version_type": {
+                  "world_version_tag": "specific",
+                  "versions": [
+                    {
+                      "major": 1,
+                      "minor": 12,
+                      "patch": null,
+                      "build": null
+                    }
+                  ]
+                }
+              }
+            },
+            "file_info": {
+              "file_name": "wow_message_parser/wowm/world/guild/cmsg_petition_sign.wowm",
+              "start_position": 8,
+              "end_position": 18
+            }
+          }
+        ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/guild/cmsg_petition_sign.wowm",
-          "start_position": 3,
-          "end_position": 7
+          "start_position": 1,
+          "end_position": 6
         },
         "only_has_io_error": true,
         "has_manual_size_field": false,
@@ -598569,7 +601176,93 @@
             }
           }
         },
-        "tests": [],
+        "tests": [
+          {
+            "subject": "SMSG_PETITION_SIGN_RESULTS",
+            "members": [
+              {
+                "variable_name": "petition",
+                "value": {
+                  "test_value_tag": "Guid",
+                  "content": {
+                    "value": "4611686018427387932",
+                    "original_string": "4611686018427387932"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "owner",
+                "value": {
+                  "test_value_tag": "Guid",
+                  "content": {
+                    "value": "4",
+                    "original_string": "4"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "result",
+                "value": {
+                  "test_value_tag": "Enum",
+                  "content": {
+                    "value": "0",
+                    "original_string": "OK"
+                  }
+                },
+                "tags": {}
+              }
+            ],
+            "raw_bytes": [
+              0,
+              22,
+              193,
+              1,
+              28,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              64,
+              4,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "tags": {
+              "version": {
+                "version_type_tag": "world",
+                "version_type": {
+                  "world_version_tag": "specific",
+                  "versions": [
+                    {
+                      "major": 1,
+                      "minor": 12,
+                      "patch": null,
+                      "build": null
+                    }
+                  ]
+                }
+              }
+            },
+            "file_info": {
+              "file_name": "wow_message_parser/wowm/world/guild/smsg_petition_sign_results.wowm",
+              "start_position": 38,
+              "end_position": 50
+            }
+          }
+        ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/guild/smsg_petition_sign_results.wowm",
           "start_position": 22,
@@ -598859,7 +601552,80 @@
             }
           }
         },
-        "tests": [],
+        "tests": [
+          {
+            "subject": "CMSG_OFFER_PETITION",
+            "members": [
+              {
+                "variable_name": "petition",
+                "value": {
+                  "test_value_tag": "Guid",
+                  "content": {
+                    "value": "4611686018427387932",
+                    "original_string": "4611686018427387932"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "target",
+                "value": {
+                  "test_value_tag": "Guid",
+                  "content": {
+                    "value": "4",
+                    "original_string": "4"
+                  }
+                },
+                "tags": {}
+              }
+            ],
+            "raw_bytes": [
+              0,
+              20,
+              195,
+              1,
+              0,
+              0,
+              28,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              64,
+              4,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "tags": {
+              "version": {
+                "version_type_tag": "world",
+                "version_type": {
+                  "world_version_tag": "specific",
+                  "versions": [
+                    {
+                      "major": 1,
+                      "minor": 12,
+                      "patch": null,
+                      "build": null
+                    }
+                  ]
+                }
+              }
+            },
+            "file_info": {
+              "file_name": "wow_message_parser/wowm/world/guild/cmsg_offer_petition.wowm",
+              "start_position": 16,
+              "end_position": 26
+            }
+          }
+        ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/guild/cmsg_offer_petition.wowm",
           "start_position": 1,
@@ -599043,11 +601809,65 @@
             }
           }
         },
-        "tests": [],
+        "tests": [
+          {
+            "subject": "CMSG_TURN_IN_PETITION",
+            "members": [
+              {
+                "variable_name": "petition",
+                "value": {
+                  "test_value_tag": "Guid",
+                  "content": {
+                    "value": "4611686018427387932",
+                    "original_string": "4611686018427387932"
+                  }
+                },
+                "tags": {}
+              }
+            ],
+            "raw_bytes": [
+              0,
+              12,
+              196,
+              1,
+              0,
+              0,
+              28,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              64
+            ],
+            "tags": {
+              "version": {
+                "version_type_tag": "world",
+                "version_type": {
+                  "world_version_tag": "specific",
+                  "versions": [
+                    {
+                      "major": 1,
+                      "minor": 12,
+                      "patch": null,
+                      "build": null
+                    }
+                  ]
+                }
+              }
+            },
+            "file_info": {
+              "file_name": "wow_message_parser/wowm/world/guild/cmsg_turn_in_petition.wowm",
+              "start_position": 7,
+              "end_position": 15
+            }
+          }
+        ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/guild/cmsg_turn_in_petition.wowm",
-          "start_position": 3,
-          "end_position": 6
+          "start_position": 1,
+          "end_position": 5
         },
         "only_has_io_error": true,
         "has_manual_size_field": false,
@@ -599123,7 +601943,55 @@
             }
           }
         },
-        "tests": [],
+        "tests": [
+          {
+            "subject": "SMSG_TURN_IN_PETITION_RESULTS",
+            "members": [
+              {
+                "variable_name": "result",
+                "value": {
+                  "test_value_tag": "Enum",
+                  "content": {
+                    "value": "4",
+                    "original_string": "NEED_MORE"
+                  }
+                },
+                "tags": {}
+              }
+            ],
+            "raw_bytes": [
+              0,
+              6,
+              197,
+              1,
+              4,
+              0,
+              0,
+              0
+            ],
+            "tags": {
+              "version": {
+                "version_type_tag": "world",
+                "version_type": {
+                  "world_version_tag": "specific",
+                  "versions": [
+                    {
+                      "major": 1,
+                      "minor": 12,
+                      "patch": null,
+                      "build": null
+                    }
+                  ]
+                }
+              }
+            },
+            "file_info": {
+              "file_name": "wow_message_parser/wowm/world/guild/smsg_turn_in_petition_results.wowm",
+              "start_position": 13,
+              "end_position": 21
+            }
+          }
+        ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/guild/smsg_turn_in_petition_results.wowm",
           "start_position": 1,
@@ -599305,11 +602173,80 @@
             }
           }
         },
-        "tests": [],
+        "tests": [
+          {
+            "subject": "CMSG_PETITION_QUERY",
+            "members": [
+              {
+                "variable_name": "guild_id",
+                "value": {
+                  "test_value_tag": "Integer",
+                  "content": {
+                    "value": "1",
+                    "original_string": "1"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "petition",
+                "value": {
+                  "test_value_tag": "Guid",
+                  "content": {
+                    "value": "4611686018427387932",
+                    "original_string": "4611686018427387932"
+                  }
+                },
+                "tags": {}
+              }
+            ],
+            "raw_bytes": [
+              0,
+              16,
+              198,
+              1,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              28,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              64
+            ],
+            "tags": {
+              "version": {
+                "version_type_tag": "world",
+                "version_type": {
+                  "world_version_tag": "specific",
+                  "versions": [
+                    {
+                      "major": 1,
+                      "minor": 12,
+                      "patch": null,
+                      "build": null
+                    }
+                  ]
+                }
+              }
+            },
+            "file_info": {
+              "file_name": "wow_message_parser/wowm/world/queries/cmsg_petition_query.wowm",
+              "start_position": 8,
+              "end_position": 18
+            }
+          }
+        ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/queries/cmsg_petition_query.wowm",
-          "start_position": 3,
-          "end_position": 7
+          "start_position": 1,
+          "end_position": 6
         },
         "only_has_io_error": true,
         "has_manual_size_field": false,
@@ -599677,7 +602614,296 @@
             }
           }
         },
-        "tests": [],
+        "tests": [
+          {
+            "subject": "SMSG_PETITION_QUERY_RESPONSE",
+            "members": [
+              {
+                "variable_name": "petition_id",
+                "value": {
+                  "test_value_tag": "Integer",
+                  "content": {
+                    "value": "1",
+                    "original_string": "1"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "charter_owner",
+                "value": {
+                  "test_value_tag": "Guid",
+                  "content": {
+                    "value": "3",
+                    "original_string": "3"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "guild_name",
+                "value": {
+                  "test_value_tag": "String",
+                  "content": "My Guild Name"
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "body_text",
+                "value": {
+                  "test_value_tag": "String",
+                  "content": ""
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "unknown_flags",
+                "value": {
+                  "test_value_tag": "Integer",
+                  "content": {
+                    "value": "1",
+                    "original_string": "1"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "minimum_signatures",
+                "value": {
+                  "test_value_tag": "Integer",
+                  "content": {
+                    "value": "9",
+                    "original_string": "9"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "maximum_signatures",
+                "value": {
+                  "test_value_tag": "Integer",
+                  "content": {
+                    "value": "9",
+                    "original_string": "9"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "deadline",
+                "value": {
+                  "test_value_tag": "Integer",
+                  "content": {
+                    "value": "0",
+                    "original_string": "0"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "issue_date",
+                "value": {
+                  "test_value_tag": "Integer",
+                  "content": {
+                    "value": "0",
+                    "original_string": "0"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "allowed_guild_id",
+                "value": {
+                  "test_value_tag": "Integer",
+                  "content": {
+                    "value": "0",
+                    "original_string": "0"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "allowed_class",
+                "value": {
+                  "test_value_tag": "Flag",
+                  "content": [
+                    "ALL"
+                  ]
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "allowed_race",
+                "value": {
+                  "test_value_tag": "Flag",
+                  "content": [
+                    "ALL"
+                  ]
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "allowed_genders",
+                "value": {
+                  "test_value_tag": "Integer",
+                  "content": {
+                    "value": "0",
+                    "original_string": "0"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "allowed_minimum_level",
+                "value": {
+                  "test_value_tag": "Level",
+                  "content": {
+                    "value": "0",
+                    "original_string": "0"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "allowed_maximum_level",
+                "value": {
+                  "test_value_tag": "Level",
+                  "content": {
+                    "value": "0",
+                    "original_string": "0"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "todo_amount_of_signers",
+                "value": {
+                  "test_value_tag": "Integer",
+                  "content": {
+                    "value": "0",
+                    "original_string": "0"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "number_of_choices",
+                "value": {
+                  "test_value_tag": "Integer",
+                  "content": {
+                    "value": "0",
+                    "original_string": "0"
+                  }
+                },
+                "tags": {}
+              }
+            ],
+            "raw_bytes": [
+              0,
+              79,
+              199,
+              1,
+              1,
+              0,
+              0,
+              0,
+              3,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              77,
+              121,
+              32,
+              71,
+              117,
+              105,
+              108,
+              100,
+              32,
+              78,
+              97,
+              109,
+              101,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              9,
+              0,
+              0,
+              0,
+              9,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "tags": {
+              "version": {
+                "version_type_tag": "world",
+                "version_type": {
+                  "world_version_tag": "specific",
+                  "versions": [
+                    {
+                      "major": 1,
+                      "minor": 12,
+                      "patch": null,
+                      "build": null
+                    }
+                  ]
+                }
+              }
+            },
+            "file_info": {
+              "file_name": "wow_message_parser/wowm/world/queries/smsg_petition_query_response.wowm",
+              "start_position": 99,
+              "end_position": 139
+            }
+          }
+        ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/queries/smsg_petition_query_response.wowm",
           "start_position": 1,
@@ -647856,7 +651082,95 @@
             }
           }
         },
-        "tests": [],
+        "tests": [
+          {
+            "subject": "CMSG_GUILD_RANK",
+            "members": [
+              {
+                "variable_name": "rank_id",
+                "value": {
+                  "test_value_tag": "Integer",
+                  "content": {
+                    "value": "5",
+                    "original_string": "5"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "rights",
+                "value": {
+                  "test_value_tag": "Integer",
+                  "content": {
+                    "value": "199",
+                    "original_string": "199"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "rank_name",
+                "value": {
+                  "test_value_tag": "String",
+                  "content": "New Guild Rank"
+                },
+                "tags": {}
+              }
+            ],
+            "raw_bytes": [
+              0,
+              27,
+              49,
+              2,
+              0,
+              0,
+              5,
+              0,
+              0,
+              0,
+              199,
+              0,
+              0,
+              0,
+              78,
+              101,
+              119,
+              32,
+              71,
+              117,
+              105,
+              108,
+              100,
+              32,
+              82,
+              97,
+              110,
+              107,
+              0
+            ],
+            "tags": {
+              "version": {
+                "version_type_tag": "world",
+                "version_type": {
+                  "world_version_tag": "specific",
+                  "versions": [
+                    {
+                      "major": 1,
+                      "minor": 12,
+                      "patch": null,
+                      "build": null
+                    }
+                  ]
+                }
+              }
+            },
+            "file_info": {
+              "file_name": "wow_message_parser/wowm/world/guild/cmsg_guild_rank.wowm",
+              "start_position": 26,
+              "end_position": 38
+            }
+          }
+        ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/guild/cmsg_guild_rank.wowm",
           "start_position": 1,
@@ -648179,11 +651493,69 @@
             }
           }
         },
-        "tests": [],
+        "tests": [
+          {
+            "subject": "CMSG_GUILD_ADD_RANK",
+            "members": [
+              {
+                "variable_name": "rank_name",
+                "value": {
+                  "test_value_tag": "String",
+                  "content": "New Guild Rank"
+                },
+                "tags": {}
+              }
+            ],
+            "raw_bytes": [
+              0,
+              19,
+              50,
+              2,
+              0,
+              0,
+              78,
+              101,
+              119,
+              32,
+              71,
+              117,
+              105,
+              108,
+              100,
+              32,
+              82,
+              97,
+              110,
+              107,
+              0
+            ],
+            "tags": {
+              "version": {
+                "version_type_tag": "world",
+                "version_type": {
+                  "world_version_tag": "specific",
+                  "versions": [
+                    {
+                      "major": 1,
+                      "minor": 12,
+                      "patch": null,
+                      "build": null
+                    }
+                  ]
+                }
+              }
+            },
+            "file_info": {
+              "file_name": "wow_message_parser/wowm/world/guild/cmsg_guild_add_rank.wowm",
+              "start_position": 7,
+              "end_position": 15
+            }
+          }
+        ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/guild/cmsg_guild_add_rank.wowm",
-          "start_position": 3,
-          "end_position": 6
+          "start_position": 1,
+          "end_position": 5
         },
         "only_has_io_error": false,
         "has_manual_size_field": false,
@@ -648237,11 +651609,45 @@
             }
           }
         },
-        "tests": [],
+        "tests": [
+          {
+            "subject": "CMSG_GUILD_DEL_RANK",
+            "members": [],
+            "raw_bytes": [
+              0,
+              4,
+              51,
+              2,
+              0,
+              0
+            ],
+            "tags": {
+              "version": {
+                "version_type_tag": "world",
+                "version_type": {
+                  "world_version_tag": "specific",
+                  "versions": [
+                    {
+                      "major": 1,
+                      "minor": 12,
+                      "patch": null,
+                      "build": null
+                    }
+                  ]
+                }
+              }
+            },
+            "file_info": {
+              "file_name": "wow_message_parser/wowm/world/guild/cmsg_guild_del_rank.wowm",
+              "start_position": 5,
+              "end_position": 10
+            }
+          }
+        ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/guild/cmsg_guild_del_rank.wowm",
-          "start_position": 3,
-          "end_position": 4
+          "start_position": 1,
+          "end_position": 3
         },
         "only_has_io_error": true,
         "has_manual_size_field": false,
@@ -648318,11 +651724,93 @@
             }
           }
         },
-        "tests": [],
+        "tests": [
+          {
+            "subject": "CMSG_GUILD_SET_PUBLIC_NOTE",
+            "members": [
+              {
+                "variable_name": "player_name",
+                "value": {
+                  "test_value_tag": "String",
+                  "content": "Nerogue"
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "note",
+                "value": {
+                  "test_value_tag": "String",
+                  "content": "This is a public note."
+                },
+                "tags": {}
+              }
+            ],
+            "raw_bytes": [
+              0,
+              35,
+              52,
+              2,
+              0,
+              0,
+              78,
+              101,
+              114,
+              111,
+              103,
+              117,
+              101,
+              0,
+              84,
+              104,
+              105,
+              115,
+              32,
+              105,
+              115,
+              32,
+              97,
+              32,
+              112,
+              117,
+              98,
+              108,
+              105,
+              99,
+              32,
+              110,
+              111,
+              116,
+              101,
+              46,
+              0
+            ],
+            "tags": {
+              "version": {
+                "version_type_tag": "world",
+                "version_type": {
+                  "world_version_tag": "specific",
+                  "versions": [
+                    {
+                      "major": 1,
+                      "minor": 12,
+                      "patch": null,
+                      "build": null
+                    }
+                  ]
+                }
+              }
+            },
+            "file_info": {
+              "file_name": "wow_message_parser/wowm/world/guild/cmsg_guild_set_public_note.wowm",
+              "start_position": 8,
+              "end_position": 18
+            }
+          }
+        ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/guild/cmsg_guild_set_public_note.wowm",
-          "start_position": 3,
-          "end_position": 7
+          "start_position": 1,
+          "end_position": 6
         },
         "only_has_io_error": false,
         "has_manual_size_field": false,
@@ -648412,11 +651900,96 @@
             }
           }
         },
-        "tests": [],
+        "tests": [
+          {
+            "subject": "CMSG_GUILD_SET_OFFICER_NOTE",
+            "members": [
+              {
+                "variable_name": "player_name",
+                "value": {
+                  "test_value_tag": "String",
+                  "content": "Nerogue"
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "note",
+                "value": {
+                  "test_value_tag": "String",
+                  "content": "This is an officers note."
+                },
+                "tags": {}
+              }
+            ],
+            "raw_bytes": [
+              0,
+              38,
+              53,
+              2,
+              0,
+              0,
+              78,
+              101,
+              114,
+              111,
+              103,
+              117,
+              101,
+              0,
+              84,
+              104,
+              105,
+              115,
+              32,
+              105,
+              115,
+              32,
+              97,
+              110,
+              32,
+              111,
+              102,
+              102,
+              105,
+              99,
+              101,
+              114,
+              115,
+              32,
+              110,
+              111,
+              116,
+              101,
+              46,
+              0
+            ],
+            "tags": {
+              "version": {
+                "version_type_tag": "world",
+                "version_type": {
+                  "world_version_tag": "specific",
+                  "versions": [
+                    {
+                      "major": 1,
+                      "minor": 12,
+                      "patch": null,
+                      "build": null
+                    }
+                  ]
+                }
+              }
+            },
+            "file_info": {
+              "file_name": "wow_message_parser/wowm/world/guild/cmsg_guild_set_officer_note.wowm",
+              "start_position": 9,
+              "end_position": 19
+            }
+          }
+        ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/guild/cmsg_guild_set_officer_note.wowm",
-          "start_position": 3,
-          "end_position": 8
+          "start_position": 1,
+          "end_position": 7
         },
         "only_has_io_error": false,
         "has_manual_size_field": false,
@@ -681771,11 +685344,77 @@
             }
           }
         },
-        "tests": [],
+        "tests": [
+          {
+            "subject": "CMSG_GROUP_CHANGE_SUB_GROUP",
+            "members": [
+              {
+                "variable_name": "name",
+                "value": {
+                  "test_value_tag": "String",
+                  "content": "Humwarlock"
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "group_number",
+                "value": {
+                  "test_value_tag": "Integer",
+                  "content": {
+                    "value": "1",
+                    "original_string": "1"
+                  }
+                },
+                "tags": {}
+              }
+            ],
+            "raw_bytes": [
+              0,
+              16,
+              126,
+              2,
+              0,
+              0,
+              72,
+              117,
+              109,
+              119,
+              97,
+              114,
+              108,
+              111,
+              99,
+              107,
+              0,
+              1
+            ],
+            "tags": {
+              "version": {
+                "version_type_tag": "world",
+                "version_type": {
+                  "world_version_tag": "specific",
+                  "versions": [
+                    {
+                      "major": 1,
+                      "minor": 12,
+                      "patch": null,
+                      "build": null
+                    }
+                  ]
+                }
+              }
+            },
+            "file_info": {
+              "file_name": "wow_message_parser/wowm/world/social/cmsg_group_change_sub_group.wowm",
+              "start_position": 8,
+              "end_position": 18
+            }
+          }
+        ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/social/cmsg_group_change_sub_group.wowm",
-          "start_position": 3,
-          "end_position": 7
+          "start_position": 1,
+          "end_position": 6
         },
         "only_has_io_error": false,
         "has_manual_size_field": false,
@@ -683272,11 +686911,45 @@
             }
           }
         },
-        "tests": [],
+        "tests": [
+          {
+            "subject": "CMSG_GROUP_RAID_CONVERT",
+            "members": [],
+            "raw_bytes": [
+              0,
+              4,
+              142,
+              2,
+              0,
+              0
+            ],
+            "tags": {
+              "version": {
+                "version_type_tag": "world",
+                "version_type": {
+                  "world_version_tag": "specific",
+                  "versions": [
+                    {
+                      "major": 1,
+                      "minor": 12,
+                      "patch": null,
+                      "build": null
+                    }
+                  ]
+                }
+              }
+            },
+            "file_info": {
+              "file_name": "wow_message_parser/wowm/world/social/cmsg_group_raid_convert.wowm",
+              "start_position": 5,
+              "end_position": 10
+            }
+          }
+        ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/social/cmsg_group_raid_convert.wowm",
-          "start_position": 3,
-          "end_position": 4
+          "start_position": 1,
+          "end_position": 3
         },
         "only_has_io_error": true,
         "has_manual_size_field": false,
@@ -757568,11 +761241,106 @@
             }
           }
         },
-        "tests": [],
+        "tests": [
+          {
+            "subject": "CMSG_GUILD_INFO_TEXT",
+            "members": [
+              {
+                "variable_name": "guild_info",
+                "value": {
+                  "test_value_tag": "String",
+                  "content": "This is the guild information.\n\nThis is a new line."
+                },
+                "tags": {}
+              }
+            ],
+            "raw_bytes": [
+              0,
+              56,
+              252,
+              2,
+              0,
+              0,
+              84,
+              104,
+              105,
+              115,
+              32,
+              105,
+              115,
+              32,
+              116,
+              104,
+              101,
+              32,
+              103,
+              117,
+              105,
+              108,
+              100,
+              32,
+              105,
+              110,
+              102,
+              111,
+              114,
+              109,
+              97,
+              116,
+              105,
+              111,
+              110,
+              46,
+              10,
+              10,
+              84,
+              104,
+              105,
+              115,
+              32,
+              105,
+              115,
+              32,
+              97,
+              32,
+              110,
+              101,
+              119,
+              32,
+              108,
+              105,
+              110,
+              101,
+              46,
+              0
+            ],
+            "tags": {
+              "version": {
+                "version_type_tag": "world",
+                "version_type": {
+                  "world_version_tag": "specific",
+                  "versions": [
+                    {
+                      "major": 1,
+                      "minor": 12,
+                      "patch": null,
+                      "build": null
+                    }
+                  ]
+                }
+              }
+            },
+            "file_info": {
+              "file_name": "wow_message_parser/wowm/world/guild/cmsg_guild_info_text.wowm",
+              "start_position": 7,
+              "end_position": 17
+            }
+          }
+        ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/guild/cmsg_guild_info_text.wowm",
-          "start_position": 3,
-          "end_position": 6
+          "start_position": 1,
+          "end_position": 5
         },
         "only_has_io_error": false,
         "has_manual_size_field": false,
@@ -762446,11 +766214,45 @@
             }
           }
         },
-        "tests": [],
+        "tests": [
+          {
+            "subject": "MSG_RAID_READY_CHECK_Client",
+            "members": [],
+            "raw_bytes": [
+              0,
+              4,
+              34,
+              3,
+              0,
+              0
+            ],
+            "tags": {
+              "version": {
+                "version_type_tag": "world",
+                "version_type": {
+                  "world_version_tag": "specific",
+                  "versions": [
+                    {
+                      "major": 1,
+                      "minor": 12,
+                      "patch": null,
+                      "build": null
+                    }
+                  ]
+                }
+              }
+            },
+            "file_info": {
+              "file_name": "wow_message_parser/wowm/world/raid/msg_raid_ready_check.wowm",
+              "start_position": 18,
+              "end_position": 23
+            }
+          }
+        ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/raid/msg_raid_ready_check.wowm",
-          "start_position": 3,
-          "end_position": 9
+          "start_position": 1,
+          "end_position": 7
         },
         "only_has_io_error": true,
         "has_manual_size_field": false,
@@ -762524,11 +766326,43 @@
             }
           }
         },
-        "tests": [],
+        "tests": [
+          {
+            "subject": "MSG_RAID_READY_CHECK_Server",
+            "members": [],
+            "raw_bytes": [
+              0,
+              2,
+              34,
+              3
+            ],
+            "tags": {
+              "version": {
+                "version_type_tag": "world",
+                "version_type": {
+                  "world_version_tag": "specific",
+                  "versions": [
+                    {
+                      "major": 1,
+                      "minor": 12,
+                      "patch": null,
+                      "build": null
+                    }
+                  ]
+                }
+              }
+            },
+            "file_info": {
+              "file_name": "wow_message_parser/wowm/world/raid/msg_raid_ready_check.wowm",
+              "start_position": 25,
+              "end_position": 30
+            }
+          }
+        ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/raid/msg_raid_ready_check.wowm",
           "start_position": 9,
-          "end_position": 15
+          "end_position": 16
         },
         "only_has_io_error": true,
         "has_manual_size_field": false,

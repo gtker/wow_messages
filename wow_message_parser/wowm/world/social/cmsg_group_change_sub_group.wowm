@@ -1,6 +1,18 @@
-#tag_all versions "1 2 3";
-
 cmsg CMSG_GROUP_CHANGE_SUB_GROUP = 0x027E {
     CString name;
     u8 group_number;
+} {
+    versions = "1 2 3";
+}
+
+test CMSG_GROUP_CHANGE_SUB_GROUP {
+    name = "Humwarlock";
+    group_number = 1;
+} [
+    0x00, 0x10, /* size */
+    0x7E, 0x02, 0x00, 0x00, /* opcode */
+    0x48, 0x75, 0x6D, 0x77, 0x61, 0x72, 0x6C, 0x6F, 0x63, 0x6B, 0x00, /* name */
+    0x01, /* group_number */
+] {
+    versions = "1.12";
 }

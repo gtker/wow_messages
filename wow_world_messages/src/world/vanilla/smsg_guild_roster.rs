@@ -1,10 +1,6 @@
 use std::io::{Read, Write};
 
-use crate::Guid;
-use crate::shared::level_vanilla_tbc_wrath::Level;
-use crate::vanilla::{
-    Area, Class, GuildMember, GuildMemberStatus,
-};
+use crate::vanilla::GuildMember;
 
 /// Auto generated from the original `wowm` in file [`wow_message_parser/wowm/world/guild/smsg_guild_roster.wowm:25`](https://github.com/gtker/wow_messages/tree/main/wow_message_parser/wowm/world/guild/smsg_guild_roster.wowm#L25):
 /// ```text
@@ -98,107 +94,6 @@ impl crate::Message for SMSG_GUILD_ROSTER {
         "SMSG_GUILD_ROSTER"
     }
 
-    #[cfg(feature = "print-testcase")]
-    fn to_test_case_string(&self) -> Option<String> {
-        use std::fmt::Write;
-        use crate::traits::Message;
-
-        let mut s = String::new();
-
-        writeln!(s, "test SMSG_GUILD_ROSTER {{").unwrap();
-        // Members
-        writeln!(s, "    amount_of_members = {};", self.members.len()).unwrap();
-        writeln!(s, "    motd = \"{}\";", self.motd).unwrap();
-        writeln!(s, "    guild_info = \"{}\";", self.guild_info).unwrap();
-        writeln!(s, "    amount_of_rights = {};", self.rights.len()).unwrap();
-        writeln!(s, "    rights = [").unwrap();
-        for v in self.rights.as_slice() {
-            write!(s, "{v:#04X}, ").unwrap();
-        }
-        writeln!(s, "    ];").unwrap();
-        writeln!(s, "    members = [").unwrap();
-        for v in self.members.as_slice() {
-            writeln!(s, "        {{").unwrap();
-            // Members
-            writeln!(s, "            guid = {};", v.guid.guid()).unwrap();
-            writeln!(s, "            status = {};", GuildMemberStatus::try_from(v.status.as_int()).unwrap().as_test_case_value()).unwrap();
-            writeln!(s, "            name = \"{}\";", v.name).unwrap();
-            writeln!(s, "            rank = {};", v.rank).unwrap();
-            writeln!(s, "            level = {};", v.level.as_int()).unwrap();
-            writeln!(s, "            class = {};", v.class.as_test_case_value()).unwrap();
-            writeln!(s, "            area = {};", v.area.as_test_case_value()).unwrap();
-            match &v.status {
-                crate::vanilla::GuildMember_GuildMemberStatus::Offline {
-                    time_offline,
-                } => {
-                    writeln!(s, "            time_offline = {};", if time_offline.to_string().contains('.') { time_offline.to_string() } else { format!("{}.0", time_offline) }).unwrap();
-                }
-                _ => {}
-            }
-
-            writeln!(s, "            public_note = \"{}\";", v.public_note).unwrap();
-            writeln!(s, "            officer_note = \"{}\";", v.officer_note).unwrap();
-
-            writeln!(s, "        }},").unwrap();
-        }
-        writeln!(s, "    ];").unwrap();
-
-        writeln!(s, "}} [").unwrap();
-
-        let [a, b] = (u16::try_from(self.size() + 2).unwrap()).to_be_bytes();
-        writeln!(s, "    {a:#04X}, {b:#04X}, /* size */").unwrap();
-        let [a, b] = 138_u16.to_le_bytes();
-        writeln!(s, "    {a:#04X}, {b:#04X}, /* opcode */").unwrap();
-        let mut bytes: Vec<u8> = Vec::new();
-        self.write_into_vec(&mut bytes).unwrap();
-        let mut bytes = bytes.into_iter();
-
-        crate::util::write_bytes(&mut s, &mut bytes, 4, "amount_of_members", "    ");
-        crate::util::write_bytes(&mut s, &mut bytes, self.motd.len() + 1, "motd", "    ");
-        crate::util::write_bytes(&mut s, &mut bytes, self.guild_info.len() + 1, "guild_info", "    ");
-        crate::util::write_bytes(&mut s, &mut bytes, 4, "amount_of_rights", "    ");
-        if !self.rights.is_empty() {
-            writeln!(s, "    /* rights: u32[amount_of_rights] start */").unwrap();
-            for (i, v) in self.rights.iter().enumerate() {
-                crate::util::write_bytes(&mut s, &mut bytes, 4, &format!("rights {i}"), "    ");
-            }
-            writeln!(s, "    /* rights: u32[amount_of_rights] end */").unwrap();
-        }
-        if !self.members.is_empty() {
-            writeln!(s, "    /* members: GuildMember[amount_of_members] start */").unwrap();
-            for (i, v) in self.members.iter().enumerate() {
-                writeln!(s, "    /* members: GuildMember[amount_of_members] {i} start */").unwrap();
-                crate::util::write_bytes(&mut s, &mut bytes, 8, "guid", "        ");
-                crate::util::write_bytes(&mut s, &mut bytes, 1, "status", "        ");
-                crate::util::write_bytes(&mut s, &mut bytes, v.name.len() + 1, "name", "        ");
-                crate::util::write_bytes(&mut s, &mut bytes, 4, "rank", "        ");
-                crate::util::write_bytes(&mut s, &mut bytes, 1, "level", "        ");
-                crate::util::write_bytes(&mut s, &mut bytes, 1, "class", "        ");
-                crate::util::write_bytes(&mut s, &mut bytes, 4, "area", "        ");
-                match &v.status {
-                    crate::vanilla::GuildMember_GuildMemberStatus::Offline {
-                        time_offline,
-                    } => {
-                        crate::util::write_bytes(&mut s, &mut bytes, 4, "time_offline", "        ");
-                    }
-                    _ => {}
-                }
-
-                crate::util::write_bytes(&mut s, &mut bytes, v.public_note.len() + 1, "public_note", "        ");
-                crate::util::write_bytes(&mut s, &mut bytes, v.officer_note.len() + 1, "officer_note", "        ");
-                writeln!(s, "    /* members: GuildMember[amount_of_members] {i} end */").unwrap();
-            }
-            writeln!(s, "    /* members: GuildMember[amount_of_members] end */").unwrap();
-        }
-
-
-        writeln!(s, "] {{").unwrap();
-        writeln!(s, "    versions = \"{}\";", std::env::var("WOWM_TEST_CASE_WORLD_VERSION").unwrap_or("1.12".to_string())).unwrap();
-        writeln!(s, "}}\n").unwrap();
-
-        Some(s)
-    }
-
     fn size_without_header(&self) -> u32 {
         self.size() as u32
     }
@@ -255,5 +150,131 @@ impl SMSG_GUILD_ROSTER {
         + self.rights.len() * core::mem::size_of::<u32>() // rights: u32[amount_of_rights]
         + self.members.iter().fold(0, |acc, x| acc + x.size()) // members: GuildMember[amount_of_members]
     }
+}
+
+#[cfg(test)]
+mod test {
+    #![allow(clippy::missing_const_for_fn)]
+    use super::*;
+    use super::super::*;
+    use crate::vanilla::opcodes::ServerOpcodeMessage;
+    use crate::Guid;
+    use crate::vanilla::*;
+
+    const HEADER_SIZE: usize = 2 + 2;
+    const RAW0: [u8; 208] = [ 0x00, 0xCE, 0x8A, 0x00, 0x02, 0x00, 0x00, 0x00, 0x4E,
+         0x6F, 0x20, 0x6D, 0x65, 0x73, 0x73, 0x61, 0x67, 0x65, 0x20, 0x73, 0x65,
+         0x74, 0x2E, 0x00, 0x54, 0x68, 0x69, 0x73, 0x20, 0x69, 0x73, 0x20, 0x74,
+         0x68, 0x65, 0x20, 0x67, 0x75, 0x69, 0x6C, 0x64, 0x20, 0x69, 0x6E, 0x66,
+         0x6F, 0x72, 0x6D, 0x61, 0x74, 0x69, 0x6F, 0x6E, 0x2E, 0x0A, 0x0A, 0x54,
+         0x68, 0x69, 0x73, 0x20, 0x69, 0x73, 0x20, 0x61, 0x20, 0x6E, 0x65, 0x77,
+         0x20, 0x6C, 0x69, 0x6E, 0x65, 0x2E, 0x00, 0x05, 0x00, 0x00, 0x00, 0xFF,
+         0xF1, 0x0F, 0x00, 0xFF, 0xF1, 0x0F, 0x00, 0x43, 0x00, 0x00, 0x00, 0x43,
+         0x00, 0x00, 0x00, 0x43, 0x00, 0x00, 0x00, 0x04, 0x00, 0x00, 0x00, 0x00,
+         0x00, 0x00, 0x00, 0x01, 0x4E, 0x65, 0x72, 0x6F, 0x67, 0x75, 0x65, 0x00,
+         0x01, 0x00, 0x00, 0x00, 0x3C, 0x04, 0xEF, 0x05, 0x00, 0x00, 0x54, 0x68,
+         0x69, 0x73, 0x20, 0x69, 0x73, 0x20, 0x61, 0x20, 0x70, 0x75, 0x62, 0x6C,
+         0x69, 0x63, 0x20, 0x6E, 0x6F, 0x74, 0x65, 0x2E, 0x00, 0x54, 0x68, 0x69,
+         0x73, 0x20, 0x69, 0x73, 0x20, 0x61, 0x6E, 0x20, 0x6F, 0x66, 0x66, 0x69,
+         0x63, 0x65, 0x72, 0x73, 0x20, 0x6E, 0x6F, 0x74, 0x65, 0x2E, 0x00, 0x03,
+         0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x01, 0x48, 0x75, 0x6D, 0x77,
+         0x61, 0x72, 0x6C, 0x6F, 0x63, 0x6B, 0x00, 0x00, 0x00, 0x00, 0x00, 0x3C,
+         0x09, 0x0C, 0x00, 0x00, 0x00, 0x00, 0x00, ];
+
+    pub(crate) fn expected0() -> SMSG_GUILD_ROSTER {
+        SMSG_GUILD_ROSTER {
+            motd: String::from("No message set."),
+            guild_info: String::from("This is the guild information.
+
+This is a new line."),
+            rights: vec![ 0xFF1FF, 0xFF1FF, 0x43, 0x43, 0x43, ],
+            members: vec![
+                GuildMember {
+                    guid: Guid::new(0x4),
+                    status: GuildMember_GuildMemberStatus::Online,
+                    name: String::from("Nerogue"),
+                    rank: 0x1,
+                    level: Level::try_from(0x3C).unwrap(),
+                    class: Class::Rogue,
+                    area: Area::StormwindCity,
+                    public_note: String::from("This is a public note."),
+                    officer_note: String::from("This is an officers note."),
+                },
+                GuildMember {
+                    guid: Guid::new(0x3),
+                    status: GuildMember_GuildMemberStatus::Online,
+                    name: String::from("Humwarlock"),
+                    rank: 0x0,
+                    level: Level::try_from(0x3C).unwrap(),
+                    class: Class::Warlock,
+                    area: Area::ElwynnForest,
+                    public_note: String::from(""),
+                    officer_note: String::from(""),
+                },
+            ],
+        }
+
+    }
+
+    // Generated from `wow_message_parser/wowm/world/guild/smsg_guild_roster.wowm` line 95.
+    #[cfg(feature = "sync")]
+    #[cfg_attr(feature = "sync", test)]
+    fn smsg_guild_roster0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::read_unencrypted(&mut std::io::Cursor::new(&RAW0)).unwrap();
+        let t = match t {
+            ServerOpcodeMessage::SMSG_GUILD_ROSTER(t) => t,
+            opcode => panic!("incorrect opcode. Expected SMSG_GUILD_ROSTER, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(t.size() + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.write_unencrypted_server(&mut std::io::Cursor::new(&mut dest)).unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+    // Generated from `wow_message_parser/wowm/world/guild/smsg_guild_roster.wowm` line 95.
+    #[cfg(feature = "tokio")]
+    #[cfg_attr(feature = "tokio", tokio::test)]
+    async fn tokio_smsg_guild_roster0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::tokio_read_unencrypted(&mut std::io::Cursor::new(&RAW0)).await.unwrap();
+        let t = match t {
+            ServerOpcodeMessage::SMSG_GUILD_ROSTER(t) => t,
+            opcode => panic!("incorrect opcode. Expected SMSG_GUILD_ROSTER, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(t.size() + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.tokio_write_unencrypted_server(&mut std::io::Cursor::new(&mut dest)).await.unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+    // Generated from `wow_message_parser/wowm/world/guild/smsg_guild_roster.wowm` line 95.
+    #[cfg(feature = "async-std")]
+    #[cfg_attr(feature = "async-std", async_std::test)]
+    async fn astd_smsg_guild_roster0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::astd_read_unencrypted(&mut async_std::io::Cursor::new(&RAW0)).await.unwrap();
+        let t = match t {
+            ServerOpcodeMessage::SMSG_GUILD_ROSTER(t) => t,
+            opcode => panic!("incorrect opcode. Expected SMSG_GUILD_ROSTER, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(t.size() + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.astd_write_unencrypted_server(&mut async_std::io::Cursor::new(&mut dest)).await.unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
 }
 

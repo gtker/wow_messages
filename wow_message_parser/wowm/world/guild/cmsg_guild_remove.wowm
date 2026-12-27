@@ -1,5 +1,15 @@
-#tag_all versions "1 2 3";
-
 cmsg CMSG_GUILD_REMOVE = 0x008E {
     CString player_name;
+} {
+    versions = "1 2 3";
+}
+
+test CMSG_GUILD_REMOVE {
+    player_name = "Nerogue";
+} [
+    0x00, 0x0C, /* size */
+    0x8E, 0x00, 0x00, 0x00, /* opcode */
+    0x4E, 0x65, 0x72, 0x6F, 0x67, 0x75, 0x65, 0x00, /* player_name */
+] {
+    versions = "1.12";
 }

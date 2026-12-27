@@ -35,3 +35,16 @@ SMSG have a header of 4 bytes.
 | - | 1 / - | u8 | amount_of_signatures |  |
 | - | ? / - | [PetitionSignature](petitionsignature.md)[amount_of_signatures] | signatures |  |
 
+### Examples
+
+#### Example 1
+
+```c
+0, 23, // size
+191, 1, // opcode (447)
+28, 0, 0, 0, 0, 0, 0, 64, // item: Guid
+3, 0, 0, 0, 0, 0, 0, 0, // owner: Guid
+1, 0, 0, 0, // petition: u32
+0, // amount_of_signatures: u8
+// signatures: PetitionSignature[amount_of_signatures]
+```
