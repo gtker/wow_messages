@@ -19,7 +19,7 @@ flag GroupUpdateFlags : u32 {
     ZONE = 0x00000080;
     POSITION = 0x00000100;
     AURAS = 0x00000200;
-    AURAS_2 = 0x00000400;
+    AURAS_NEGATIVE = 0x00000400;
     PET_GUID = 0x00000800;
     PET_NAME = 0x00001000;
     PET_MODEL_ID = 0x00002000;
@@ -29,8 +29,8 @@ flag GroupUpdateFlags : u32 {
     PET_CUR_POWER = 0x00020000;
     PET_MAX_POWER = 0x00040000;
     PET_AURAS = 0x00080000;
-    PET_AURAS_2 = 0x00100000;
-    MODE_OFFLINE = 0x10000000;
+    PET_AURAS_NEGATIVE = 0x00100000;
+    OFFLINE = 0x80000000;
 }
 ```
 ### Type
@@ -48,8 +48,8 @@ The basic type is `u32`, a 4 byte (32 bit) little endian integer.
 | `LEVEL` | 64 (0x40) | uint16 |
 | `ZONE` | 128 (0x80) | uint16 |
 | `POSITION` | 256 (0x100) | uint16, uint16 |
-| `AURAS` | 512 (0x200) | uint32 mask, for each bit set uint16 spellid |
-| `AURAS_2` | 1024 (0x400) | uint16 above mask continuation, giving max total of 48 auras possible |
+| `AURAS` | 512 (0x200) | uint32 mask, for each bit set uint16 spellid, positive aura slots 0 to 31 |
+| `AURAS_NEGATIVE` | 1024 (0x400) | uint16 mask, for each bit set uint16 spellid, negative aura slots 32 to 47 |
 | `PET_GUID` | 2048 (0x800) | uint64 pet guid |
 | `PET_NAME` | 4096 (0x1000) | pet name, NULL terminated string |
 | `PET_MODEL_ID` | 8192 (0x2000) | uint16, model id |
@@ -58,9 +58,9 @@ The basic type is `u32`, a 4 byte (32 bit) little endian integer.
 | `PET_POWER_TYPE` | 65536 (0x10000) | uint8 pet power type |
 | `PET_CUR_POWER` | 131072 (0x20000) | uint16 pet cur power |
 | `PET_MAX_POWER` | 262144 (0x40000) | uint16 pet max power |
-| `PET_AURAS` | 524288 (0x80000) | uint32 mask, for each bit set uint16 spellid, pet auras... |
-| `PET_AURAS_2` | 1048576 (0x100000) | uint16 above mask continuation, giving max total of 48 auras possible |
-| `MODE_OFFLINE` | 268435456 (0x10000000) |  |
+| `PET_AURAS` | 524288 (0x80000) | uint32 mask, for each bit set uint16 spellid, pet positive aura slots 0 to 31 |
+| `PET_AURAS_NEGATIVE` | 1048576 (0x100000) | uint16 mask, for each bit set uint16 spellid, pet negative aura slots 32 to 47 |
+| `OFFLINE` | 2147483648 (0x80000000) | No data. vmangos: the client sets `MEMBER_STATUS_OFFLINE` while it is set and clears it otherwise.<br/>Sent alone for players that do not exist or are not in the same raid. |
 
 Used in:
 * [SMSG_PARTY_MEMBER_STATS](smsg_party_member_stats.md)

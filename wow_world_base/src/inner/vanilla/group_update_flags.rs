@@ -12,7 +12,7 @@
 ///     ZONE = 0x00000080;
 ///     POSITION = 0x00000100;
 ///     AURAS = 0x00000200;
-///     AURAS_2 = 0x00000400;
+///     AURAS_NEGATIVE = 0x00000400;
 ///     PET_GUID = 0x00000800;
 ///     PET_NAME = 0x00001000;
 ///     PET_MODEL_ID = 0x00002000;
@@ -22,8 +22,8 @@
 ///     PET_CUR_POWER = 0x00020000;
 ///     PET_MAX_POWER = 0x00040000;
 ///     PET_AURAS = 0x00080000;
-///     PET_AURAS_2 = 0x00100000;
-///     MODE_OFFLINE = 0x10000000;
+///     PET_AURAS_NEGATIVE = 0x00100000;
+///     OFFLINE = 0x80000000;
 /// }
 /// ```
 #[derive(Debug, PartialEq, Eq, Hash, Ord, PartialOrd, Copy, Clone, Default)]
@@ -117,11 +117,11 @@ impl GroupUpdateFlags {
             write!(s, "AURAS").unwrap();
             first = false;
         }
-        if self.is_auras_2() {
+        if self.is_auras_negative() {
             if !first {
                 write!(s, " | ").unwrap();
             }
-            write!(s, "AURAS_2").unwrap();
+            write!(s, "AURAS_NEGATIVE").unwrap();
             first = false;
         }
         if self.is_pet_guid() {
@@ -187,18 +187,18 @@ impl GroupUpdateFlags {
             write!(s, "PET_AURAS").unwrap();
             first = false;
         }
-        if self.is_pet_auras_2() {
+        if self.is_pet_auras_negative() {
             if !first {
                 write!(s, " | ").unwrap();
             }
-            write!(s, "PET_AURAS_2").unwrap();
+            write!(s, "PET_AURAS_NEGATIVE").unwrap();
             first = false;
         }
-        if self.is_mode_offline() {
+        if self.is_offline() {
             if !first {
                 write!(s, " | ").unwrap();
             }
-            write!(s, "MODE_OFFLINE").unwrap();
+            write!(s, "OFFLINE").unwrap();
             first = false;
         }
         if first {
@@ -225,7 +225,7 @@ impl GroupUpdateFlags {
     pub const ZONE: u32 = 0x80;
     pub const POSITION: u32 = 0x100;
     pub const AURAS: u32 = 0x200;
-    pub const AURAS_2: u32 = 0x400;
+    pub const AURAS_NEGATIVE: u32 = 0x400;
     pub const PET_GUID: u32 = 0x800;
     pub const PET_NAME: u32 = 0x1000;
     pub const PET_MODEL_ID: u32 = 0x2000;
@@ -235,8 +235,8 @@ impl GroupUpdateFlags {
     pub const PET_CUR_POWER: u32 = 0x20000;
     pub const PET_MAX_POWER: u32 = 0x40000;
     pub const PET_AURAS: u32 = 0x80000;
-    pub const PET_AURAS_2: u32 = 0x100000;
-    pub const MODE_OFFLINE: u32 = 0x10000000;
+    pub const PET_AURAS_NEGATIVE: u32 = 0x100000;
+    pub const OFFLINE: u32 = 0x80000000;
 
     pub const fn empty() -> Self {
         Self { inner: 0 }
@@ -259,7 +259,7 @@ impl GroupUpdateFlags {
                 | Self::ZONE
                 | Self::POSITION
                 | Self::AURAS
-                | Self::AURAS_2
+                | Self::AURAS_NEGATIVE
                 | Self::PET_GUID
                 | Self::PET_NAME
                 | Self::PET_MODEL_ID
@@ -269,8 +269,8 @@ impl GroupUpdateFlags {
                 | Self::PET_CUR_POWER
                 | Self::PET_MAX_POWER
                 | Self::PET_AURAS
-                | Self::PET_AURAS_2
-                | Self::MODE_OFFLINE
+                | Self::PET_AURAS_NEGATIVE
+                | Self::OFFLINE
         }
     }
 
@@ -449,7 +449,7 @@ impl GroupUpdateFlags {
         (self.inner & Self::AURAS) != 0
     }
 
-    /// uint32 mask, for each bit set uint16 spellid
+    /// uint32 mask, for each bit set uint16 spellid, positive aura slots 0 to 31
     pub const fn new_auras() -> Self {
         Self { inner: Self::AURAS }
     }
@@ -464,22 +464,22 @@ impl GroupUpdateFlags {
         *self
     }
 
-    pub const fn is_auras_2(&self) -> bool {
-        (self.inner & Self::AURAS_2) != 0
+    pub const fn is_auras_negative(&self) -> bool {
+        (self.inner & Self::AURAS_NEGATIVE) != 0
     }
 
-    /// uint16 above mask continuation, giving max total of 48 auras possible
-    pub const fn new_auras_2() -> Self {
-        Self { inner: Self::AURAS_2 }
+    /// uint16 mask, for each bit set uint16 spellid, negative aura slots 32 to 47
+    pub const fn new_auras_negative() -> Self {
+        Self { inner: Self::AURAS_NEGATIVE }
     }
 
-    pub fn set_auras_2(&mut self) -> Self {
-        self.inner |= Self::AURAS_2;
+    pub fn set_auras_negative(&mut self) -> Self {
+        self.inner |= Self::AURAS_NEGATIVE;
         *self
     }
 
-    pub fn clear_auras_2(&mut self) -> Self {
-        self.inner &= Self::AURAS_2.reverse_bits();
+    pub fn clear_auras_negative(&mut self) -> Self {
+        self.inner &= Self::AURAS_NEGATIVE.reverse_bits();
         *self
     }
 
@@ -639,7 +639,7 @@ impl GroupUpdateFlags {
         (self.inner & Self::PET_AURAS) != 0
     }
 
-    /// uint32 mask, for each bit set uint16 spellid, pet auras...
+    /// uint32 mask, for each bit set uint16 spellid, pet positive aura slots 0 to 31
     pub const fn new_pet_auras() -> Self {
         Self { inner: Self::PET_AURAS }
     }
@@ -654,40 +654,42 @@ impl GroupUpdateFlags {
         *self
     }
 
-    pub const fn is_pet_auras_2(&self) -> bool {
-        (self.inner & Self::PET_AURAS_2) != 0
+    pub const fn is_pet_auras_negative(&self) -> bool {
+        (self.inner & Self::PET_AURAS_NEGATIVE) != 0
     }
 
-    /// uint16 above mask continuation, giving max total of 48 auras possible
-    pub const fn new_pet_auras_2() -> Self {
-        Self { inner: Self::PET_AURAS_2 }
+    /// uint16 mask, for each bit set uint16 spellid, pet negative aura slots 32 to 47
+    pub const fn new_pet_auras_negative() -> Self {
+        Self { inner: Self::PET_AURAS_NEGATIVE }
     }
 
-    pub fn set_pet_auras_2(&mut self) -> Self {
-        self.inner |= Self::PET_AURAS_2;
+    pub fn set_pet_auras_negative(&mut self) -> Self {
+        self.inner |= Self::PET_AURAS_NEGATIVE;
         *self
     }
 
-    pub fn clear_pet_auras_2(&mut self) -> Self {
-        self.inner &= Self::PET_AURAS_2.reverse_bits();
+    pub fn clear_pet_auras_negative(&mut self) -> Self {
+        self.inner &= Self::PET_AURAS_NEGATIVE.reverse_bits();
         *self
     }
 
-    pub const fn is_mode_offline(&self) -> bool {
-        (self.inner & Self::MODE_OFFLINE) != 0
+    pub const fn is_offline(&self) -> bool {
+        (self.inner & Self::OFFLINE) != 0
     }
 
-    pub const fn new_mode_offline() -> Self {
-        Self { inner: Self::MODE_OFFLINE }
+    /// No data. vmangos: the client sets `MEMBER_STATUS_OFFLINE` while it is set and clears it otherwise.
+    /// Sent alone for players that do not exist or are not in the same raid.
+    pub const fn new_offline() -> Self {
+        Self { inner: Self::OFFLINE }
     }
 
-    pub fn set_mode_offline(&mut self) -> Self {
-        self.inner |= Self::MODE_OFFLINE;
+    pub fn set_offline(&mut self) -> Self {
+        self.inner |= Self::OFFLINE;
         *self
     }
 
-    pub fn clear_mode_offline(&mut self) -> Self {
-        self.inner &= Self::MODE_OFFLINE.reverse_bits();
+    pub fn clear_offline(&mut self) -> Self {
+        self.inner &= Self::OFFLINE.reverse_bits();
         *self
     }
 

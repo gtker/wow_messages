@@ -41568,7 +41568,7 @@
               "original_string": "0x0020"
             },
             "tags": {
-              "comment": "used in calls from `Lua_GetPlayerMapPosition`/`Lua_GetBattlefieldFlagPosition`"
+              "comment": "used in calls from `Lua_GetPlayerMapPosition`/`Lua_GetBattlefieldFlagPosition`\nvmangos: `MEMBER_STATUS_OFFLINE`, while set the sent position is ignored"
             }
           },
           {
@@ -41633,8 +41633,8 @@
         ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/social/social_common.wowm",
-          "start_position": 431,
-          "end_position": 451
+          "start_position": 433,
+          "end_position": 454
         }
       },
       {
@@ -41830,17 +41830,17 @@
               "original_string": "0x00000200"
             },
             "tags": {
-              "comment": "uint32 mask, for each bit set uint16 spellid"
+              "comment": "uint32 mask, for each bit set uint16 spellid, positive aura slots 0 to 31"
             }
           },
           {
-            "name": "AURAS_2",
+            "name": "AURAS_NEGATIVE",
             "value": {
               "value": "1024",
               "original_string": "0x00000400"
             },
             "tags": {
-              "comment": "uint16 above mask continuation, giving max total of 48 auras possible"
+              "comment": "uint16 mask, for each bit set uint16 spellid, negative aura slots 32 to 47"
             }
           },
           {
@@ -41930,26 +41930,28 @@
               "original_string": "0x00080000"
             },
             "tags": {
-              "comment": "uint32 mask, for each bit set uint16 spellid, pet auras..."
+              "comment": "uint32 mask, for each bit set uint16 spellid, pet positive aura slots 0 to 31"
             }
           },
           {
-            "name": "PET_AURAS_2",
+            "name": "PET_AURAS_NEGATIVE",
             "value": {
               "value": "1048576",
               "original_string": "0x00100000"
             },
             "tags": {
-              "comment": "uint16 above mask continuation, giving max total of 48 auras possible"
+              "comment": "uint16 mask, for each bit set uint16 spellid, pet negative aura slots 32 to 47"
             }
           },
           {
-            "name": "MODE_OFFLINE",
+            "name": "OFFLINE",
             "value": {
-              "value": "268435456",
-              "original_string": "0x10000000"
+              "value": "2147483648",
+              "original_string": "0x80000000"
             },
-            "tags": {}
+            "tags": {
+              "comment": "No data. vmangos: the client sets `MEMBER_STATUS_OFFLINE` while it is set and clears it otherwise.\nSent alone for players that do not exist or are not in the same raid."
+            }
           }
         ],
         "integer_type": "U32",
@@ -41982,7 +41984,7 @@
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/social/social_common.wowm",
           "start_position": 381,
-          "end_position": 429
+          "end_position": 431
         }
       },
       {
@@ -202223,8 +202225,8 @@
         ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/social/social_common.wowm",
-          "start_position": 453,
-          "end_position": 468
+          "start_position": 456,
+          "end_position": 471
         }
       },
       {
@@ -321950,7 +321952,7 @@
             "struct_member_content": {
               "variable_name": "mask",
               "values": [
-                "AURAS_2"
+                "AURAS_NEGATIVE"
               ],
               "members": [
                 {
@@ -322527,7 +322529,7 @@
                   "enum_part_of_separate_statements": false
                 }
               ],
-              "AURAS_2": [
+              "AURAS_NEGATIVE": [
                 {
                   "name": "negative_auras",
                   "is_elseif_flag": false,

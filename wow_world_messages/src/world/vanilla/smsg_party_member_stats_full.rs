@@ -1260,9 +1260,9 @@ impl SMSG_PARTY_MEMBER_STATS_FULL_GroupUpdateFlags {
         self
     }
 
-    pub const fn new_auras_2() -> Self {
+    pub const fn new_auras_negative() -> Self {
         Self {
-            inner: GroupUpdateFlags::AURAS_2,
+            inner: GroupUpdateFlags::AURAS_NEGATIVE,
             status: None,
             cur_hp: None,
             max_hp: None,
@@ -1286,18 +1286,18 @@ impl SMSG_PARTY_MEMBER_STATS_FULL_GroupUpdateFlags {
     }
 
     #[allow(clippy::missing_const_for_fn)] // false positive
-    pub fn set_auras_2(mut self) -> Self {
-        self.inner |= GroupUpdateFlags::AURAS_2;
+    pub fn set_auras_negative(mut self) -> Self {
+        self.inner |= GroupUpdateFlags::AURAS_NEGATIVE;
         self
     }
 
-    pub const fn get_auras_2(&self) -> bool {
-        (self.inner & GroupUpdateFlags::AURAS_2) != 0
+    pub const fn get_auras_negative(&self) -> bool {
+        (self.inner & GroupUpdateFlags::AURAS_NEGATIVE) != 0
     }
 
     #[allow(clippy::missing_const_for_fn)] // false positive
-    pub fn clear_auras_2(mut self) -> Self {
-        self.inner &= GroupUpdateFlags::AURAS_2.reverse_bits();
+    pub fn clear_auras_negative(mut self) -> Self {
+        self.inner &= GroupUpdateFlags::AURAS_NEGATIVE.reverse_bits();
         self
     }
 
@@ -1688,9 +1688,9 @@ impl SMSG_PARTY_MEMBER_STATS_FULL_GroupUpdateFlags {
         self
     }
 
-    pub const fn new_pet_auras_2() -> Self {
+    pub const fn new_pet_auras_negative() -> Self {
         Self {
-            inner: GroupUpdateFlags::PET_AURAS_2,
+            inner: GroupUpdateFlags::PET_AURAS_NEGATIVE,
             status: None,
             cur_hp: None,
             max_hp: None,
@@ -1714,24 +1714,24 @@ impl SMSG_PARTY_MEMBER_STATS_FULL_GroupUpdateFlags {
     }
 
     #[allow(clippy::missing_const_for_fn)] // false positive
-    pub fn set_pet_auras_2(mut self) -> Self {
-        self.inner |= GroupUpdateFlags::PET_AURAS_2;
+    pub fn set_pet_auras_negative(mut self) -> Self {
+        self.inner |= GroupUpdateFlags::PET_AURAS_NEGATIVE;
         self
     }
 
-    pub const fn get_pet_auras_2(&self) -> bool {
-        (self.inner & GroupUpdateFlags::PET_AURAS_2) != 0
+    pub const fn get_pet_auras_negative(&self) -> bool {
+        (self.inner & GroupUpdateFlags::PET_AURAS_NEGATIVE) != 0
     }
 
     #[allow(clippy::missing_const_for_fn)] // false positive
-    pub fn clear_pet_auras_2(mut self) -> Self {
-        self.inner &= GroupUpdateFlags::PET_AURAS_2.reverse_bits();
+    pub fn clear_pet_auras_negative(mut self) -> Self {
+        self.inner &= GroupUpdateFlags::PET_AURAS_NEGATIVE.reverse_bits();
         self
     }
 
-    pub const fn new_mode_offline() -> Self {
+    pub const fn new_offline() -> Self {
         Self {
-            inner: GroupUpdateFlags::MODE_OFFLINE,
+            inner: GroupUpdateFlags::OFFLINE,
             status: None,
             cur_hp: None,
             max_hp: None,
@@ -1755,18 +1755,18 @@ impl SMSG_PARTY_MEMBER_STATS_FULL_GroupUpdateFlags {
     }
 
     #[allow(clippy::missing_const_for_fn)] // false positive
-    pub fn set_mode_offline(mut self) -> Self {
-        self.inner |= GroupUpdateFlags::MODE_OFFLINE;
+    pub fn set_offline(mut self) -> Self {
+        self.inner |= GroupUpdateFlags::OFFLINE;
         self
     }
 
-    pub const fn get_mode_offline(&self) -> bool {
-        (self.inner & GroupUpdateFlags::MODE_OFFLINE) != 0
+    pub const fn get_offline(&self) -> bool {
+        (self.inner & GroupUpdateFlags::OFFLINE) != 0
     }
 
     #[allow(clippy::missing_const_for_fn)] // false positive
-    pub fn clear_mode_offline(mut self) -> Self {
-        self.inner &= GroupUpdateFlags::MODE_OFFLINE.reverse_bits();
+    pub fn clear_offline(mut self) -> Self {
+        self.inner &= GroupUpdateFlags::OFFLINE.reverse_bits();
         self
     }
 

@@ -40,7 +40,7 @@ smsg SMSG_PARTY_MEMBER_STATS = 0x007E {
     if (mask & AURAS) {
         AuraMask auras;
     }
-    if (mask & AURAS_2) {
+    if (mask & AURAS_NEGATIVE) {
         AuraMask negative_auras;
     }
     if (mask & PET_GUID) {
@@ -151,7 +151,7 @@ If mask contains `AURAS`:
 | ------ | ----------------- | ---- | ---- | ------- |
 | - | - / - | [AuraMask](../types/aura-mask.md) | auras | cmangos: In all checked pre-2.x data of packets included only positive auras |
 
-If mask contains `AURAS_2`:
+If mask contains `AURAS_NEGATIVE`:
 
 | Offset | Size / Endianness | Type | Name | Comment |
 | ------ | ----------------- | ---- | ---- | ------- |

@@ -5737,7 +5737,7 @@
             if (mask & GROUP_UPDATE_FLAGS_AURAS) {
                 add_aura_mask(ptv);
             }
-            if (mask & GROUP_UPDATE_FLAGS_AURAS_2) {
+            if (mask & GROUP_UPDATE_FLAGS_AURAS_NEGATIVE) {
                 add_aura_mask(ptv);
             }
             if (mask & GROUP_UPDATE_FLAGS_PET_GUID) {

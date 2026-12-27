@@ -202,7 +202,7 @@
           "when": {
             "op": "has_flag",
             "field": "mask",
-            "value": "AURAS_2"
+            "value": "AURAS_NEGATIVE"
           },
           "fields": [
             {
