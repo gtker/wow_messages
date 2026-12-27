@@ -1,5 +1,15 @@
-#tag_all versions "1 2 3";
-
 smsg SMSG_CORPSE_RECLAIM_DELAY = 0x0269 {
     Seconds delay;
+} {
+    versions = "1 2 3";
+}
+
+test SMSG_CORPSE_RECLAIM_DELAY {
+    delay = 30000;
+} [
+    0x00, 0x06, /* size */
+    0x69, 0x02, /* opcode */
+    0x30, 0x75, 0x00, 0x00, /* delay */
+] {
+    versions = "1.12";
 }

@@ -1,5 +1,15 @@
-#tag_all versions "1 2 3";
-
 smsg SMSG_NOTIFICATION = 0x01CB {
     CString notification;
+} {
+    versions = "1 2 3";
+}
+
+test SMSG_NOTIFICATION {
+    notification = "GM mode is OFF";
+} [
+    0x00, 0x11, /* size */
+    0xCB, 0x01, /* opcode */
+    0x47, 0x4D, 0x20, 0x6D, 0x6F, 0x64, 0x65, 0x20, 0x69, 0x73, 0x20, 0x4F, 0x46, 0x46, 0x00, /* notification */
+] {
+    versions = "1.12";
 }

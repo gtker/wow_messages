@@ -22272,9 +22272,9 @@
       },
       "messages": 634,
       "implemented_messages": 634,
-      "messages_with_tests": 316,
+      "messages_with_tests": 330,
       "implemented_percentage": 100.0,
-      "tests_percentage": 49.84227
+      "tests_percentage": 52.050472
     },
     {
       "version": {
@@ -22285,9 +22285,9 @@
       },
       "messages": 746,
       "implemented_messages": 746,
-      "messages_with_tests": 176,
+      "messages_with_tests": 188,
       "implemented_percentage": 100.0,
-      "tests_percentage": 23.592493
+      "tests_percentage": 25.201073
     },
     {
       "version": {
@@ -22298,9 +22298,9 @@
       },
       "messages": 907,
       "implemented_messages": 907,
-      "messages_with_tests": 161,
+      "messages_with_tests": 173,
       "implemented_percentage": 100.0,
-      "tests_percentage": 17.750826
+      "tests_percentage": 19.07387
     }
   ],
   "integer_type_information": {
@@ -477735,11 +477735,72 @@
             }
           }
         },
-        "tests": [],
+        "tests": [
+          {
+            "subject": "SMSG_MOVE_WATER_WALK",
+            "members": [
+              {
+                "variable_name": "guid",
+                "value": {
+                  "test_value_tag": "Guid",
+                  "content": {
+                    "value": "8",
+                    "original_string": "8"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "counter",
+                "value": {
+                  "test_value_tag": "Integer",
+                  "content": {
+                    "value": "3",
+                    "original_string": "3"
+                  }
+                },
+                "tags": {}
+              }
+            ],
+            "raw_bytes": [
+              0,
+              8,
+              222,
+              0,
+              1,
+              8,
+              3,
+              0,
+              0,
+              0
+            ],
+            "tags": {
+              "version": {
+                "version_type_tag": "world",
+                "version_type": {
+                  "world_version_tag": "specific",
+                  "versions": [
+                    {
+                      "major": 1,
+                      "minor": 12,
+                      "patch": null,
+                      "build": null
+                    }
+                  ]
+                }
+              }
+            },
+            "file_info": {
+              "file_name": "wow_message_parser/wowm/world/movement/smsg/smsg_move_water_walk.wowm",
+              "start_position": 8,
+              "end_position": 18
+            }
+          }
+        ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/movement/smsg/smsg_move_water_walk.wowm",
-          "start_position": 3,
-          "end_position": 7
+          "start_position": 1,
+          "end_position": 6
         },
         "only_has_io_error": true,
         "has_manual_size_field": false,
@@ -477828,11 +477889,72 @@
             }
           }
         },
-        "tests": [],
+        "tests": [
+          {
+            "subject": "SMSG_MOVE_LAND_WALK",
+            "members": [
+              {
+                "variable_name": "guid",
+                "value": {
+                  "test_value_tag": "Guid",
+                  "content": {
+                    "value": "8",
+                    "original_string": "8"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "counter",
+                "value": {
+                  "test_value_tag": "Integer",
+                  "content": {
+                    "value": "8",
+                    "original_string": "8"
+                  }
+                },
+                "tags": {}
+              }
+            ],
+            "raw_bytes": [
+              0,
+              8,
+              223,
+              0,
+              1,
+              8,
+              8,
+              0,
+              0,
+              0
+            ],
+            "tags": {
+              "version": {
+                "version_type_tag": "world",
+                "version_type": {
+                  "world_version_tag": "specific",
+                  "versions": [
+                    {
+                      "major": 1,
+                      "minor": 12,
+                      "patch": null,
+                      "build": null
+                    }
+                  ]
+                }
+              }
+            },
+            "file_info": {
+              "file_name": "wow_message_parser/wowm/world/movement/smsg/smsg_move_land_walk.wowm",
+              "start_position": 8,
+              "end_position": 18
+            }
+          }
+        ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/movement/smsg/smsg_move_land_walk.wowm",
-          "start_position": 3,
-          "end_position": 7
+          "start_position": 1,
+          "end_position": 6
         },
         "only_has_io_error": true,
         "has_manual_size_field": false,
@@ -565518,11 +565640,45 @@
             }
           }
         },
-        "tests": [],
+        "tests": [
+          {
+            "subject": "CMSG_REPOP_REQUEST",
+            "members": [],
+            "raw_bytes": [
+              0,
+              4,
+              90,
+              1,
+              0,
+              0
+            ],
+            "tags": {
+              "version": {
+                "version_type_tag": "world",
+                "version_type": {
+                  "world_version_tag": "specific",
+                  "versions": [
+                    {
+                      "major": 1,
+                      "minor": 12,
+                      "patch": null,
+                      "build": null
+                    }
+                  ]
+                }
+              }
+            },
+            "file_info": {
+              "file_name": "wow_message_parser/wowm/world/client_set/cmsg_repop_request.wowm",
+              "start_position": 5,
+              "end_position": 10
+            }
+          }
+        ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/client_set/cmsg_repop_request.wowm",
-          "start_position": 3,
-          "end_position": 4
+          "start_position": 1,
+          "end_position": 3
         },
         "only_has_io_error": true,
         "has_manual_size_field": false,
@@ -565629,7 +565785,90 @@
             }
           }
         },
-        "tests": [],
+        "tests": [
+          {
+            "subject": "SMSG_RESURRECT_REQUEST",
+            "members": [
+              {
+                "variable_name": "guid",
+                "value": {
+                  "test_value_tag": "Guid",
+                  "content": {
+                    "value": "6",
+                    "original_string": "6"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "name",
+                "value": {
+                  "test_value_tag": "String",
+                  "content": ""
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "resurrection_sickness_will_be_applied",
+                "value": {
+                  "test_value_tag": "Bool",
+                  "content": false
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "ignore_corpse_reclaim_delay",
+                "value": {
+                  "test_value_tag": "Bool",
+                  "content": false
+                },
+                "tags": {}
+              }
+            ],
+            "raw_bytes": [
+              0,
+              17,
+              91,
+              1,
+              6,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "tags": {
+              "version": {
+                "version_type_tag": "world",
+                "version_type": {
+                  "world_version_tag": "specific",
+                  "versions": [
+                    {
+                      "major": 1,
+                      "minor": 12,
+                      "patch": null,
+                      "build": null
+                    }
+                  ]
+                }
+              }
+            },
+            "file_info": {
+              "file_name": "wow_message_parser/wowm/world/resurrect/smsg_resurrect_request.wowm",
+              "start_position": 10,
+              "end_position": 24
+            }
+          }
+        ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/resurrect/smsg_resurrect_request.wowm",
           "start_position": 1,
@@ -565732,11 +565971,77 @@
             }
           }
         },
-        "tests": [],
+        "tests": [
+          {
+            "subject": "CMSG_RESURRECT_RESPONSE",
+            "members": [
+              {
+                "variable_name": "guid",
+                "value": {
+                  "test_value_tag": "Guid",
+                  "content": {
+                    "value": "6",
+                    "original_string": "6"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "status",
+                "value": {
+                  "test_value_tag": "Integer",
+                  "content": {
+                    "value": "1",
+                    "original_string": "1"
+                  }
+                },
+                "tags": {}
+              }
+            ],
+            "raw_bytes": [
+              0,
+              13,
+              92,
+              1,
+              0,
+              0,
+              6,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            "tags": {
+              "version": {
+                "version_type_tag": "world",
+                "version_type": {
+                  "world_version_tag": "specific",
+                  "versions": [
+                    {
+                      "major": 1,
+                      "minor": 12,
+                      "patch": null,
+                      "build": null
+                    }
+                  ]
+                }
+              }
+            },
+            "file_info": {
+              "file_name": "wow_message_parser/wowm/world/resurrect/cmsg_resurrect_response.wowm",
+              "start_position": 8,
+              "end_position": 18
+            }
+          }
+        ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/resurrect/cmsg_resurrect_response.wowm",
-          "start_position": 3,
-          "end_position": 7
+          "start_position": 1,
+          "end_position": 6
         },
         "only_has_io_error": true,
         "has_manual_size_field": false,
@@ -604984,11 +605289,67 @@
             }
           }
         },
-        "tests": [],
+        "tests": [
+          {
+            "subject": "SMSG_NOTIFICATION",
+            "members": [
+              {
+                "variable_name": "notification",
+                "value": {
+                  "test_value_tag": "String",
+                  "content": "GM mode is OFF"
+                },
+                "tags": {}
+              }
+            ],
+            "raw_bytes": [
+              0,
+              17,
+              203,
+              1,
+              71,
+              77,
+              32,
+              109,
+              111,
+              100,
+              101,
+              32,
+              105,
+              115,
+              32,
+              79,
+              70,
+              70,
+              0
+            ],
+            "tags": {
+              "version": {
+                "version_type_tag": "world",
+                "version_type": {
+                  "world_version_tag": "specific",
+                  "versions": [
+                    {
+                      "major": 1,
+                      "minor": 12,
+                      "patch": null,
+                      "build": null
+                    }
+                  ]
+                }
+              }
+            },
+            "file_info": {
+              "file_name": "wow_message_parser/wowm/world/chat/smsg_notification.wowm",
+              "start_position": 7,
+              "end_position": 15
+            }
+          }
+        ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/chat/smsg_notification.wowm",
-          "start_position": 3,
-          "end_position": 6
+          "start_position": 1,
+          "end_position": 5
         },
         "only_has_io_error": false,
         "has_manual_size_field": false,
@@ -606343,11 +606704,65 @@
             }
           }
         },
-        "tests": [],
+        "tests": [
+          {
+            "subject": "CMSG_RECLAIM_CORPSE",
+            "members": [
+              {
+                "variable_name": "guid",
+                "value": {
+                  "test_value_tag": "Guid",
+                  "content": {
+                    "value": "17366161638117343234",
+                    "original_string": "17366161638117343234"
+                  }
+                },
+                "tags": {}
+              }
+            ],
+            "raw_bytes": [
+              0,
+              12,
+              210,
+              1,
+              0,
+              0,
+              2,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              241
+            ],
+            "tags": {
+              "version": {
+                "version_type_tag": "world",
+                "version_type": {
+                  "world_version_tag": "specific",
+                  "versions": [
+                    {
+                      "major": 1,
+                      "minor": 12,
+                      "patch": null,
+                      "build": null
+                    }
+                  ]
+                }
+              }
+            },
+            "file_info": {
+              "file_name": "wow_message_parser/wowm/world/resurrect/cmsg_reclaim_corpse.wowm",
+              "start_position": 7,
+              "end_position": 15
+            }
+          }
+        ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/resurrect/cmsg_reclaim_corpse.wowm",
-          "start_position": 3,
-          "end_position": 6
+          "start_position": 1,
+          "end_position": 5
         },
         "only_has_io_error": true,
         "has_manual_size_field": false,
@@ -649807,11 +650222,45 @@
             }
           }
         },
-        "tests": [],
+        "tests": [
+          {
+            "subject": "MSG_CORPSE_QUERY_Client",
+            "members": [],
+            "raw_bytes": [
+              0,
+              4,
+              22,
+              2,
+              0,
+              0
+            ],
+            "tags": {
+              "version": {
+                "version_type_tag": "world",
+                "version_type": {
+                  "world_version_tag": "specific",
+                  "versions": [
+                    {
+                      "major": 1,
+                      "minor": 12,
+                      "patch": null,
+                      "build": null
+                    }
+                  ]
+                }
+              }
+            },
+            "file_info": {
+              "file_name": "wow_message_parser/wowm/world/queries/msg_corpse_query_client.wowm",
+              "start_position": 5,
+              "end_position": 10
+            }
+          }
+        ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/queries/msg_corpse_query_client.wowm",
-          "start_position": 3,
-          "end_position": 4
+          "start_position": 1,
+          "end_position": 3
         },
         "only_has_io_error": true,
         "has_manual_size_field": false,
@@ -650114,7 +650563,139 @@
             }
           }
         },
-        "tests": [],
+        "tests": [
+          {
+            "subject": "MSG_CORPSE_QUERY_Server",
+            "members": [
+              {
+                "variable_name": "result",
+                "value": {
+                  "test_value_tag": "Enum",
+                  "content": {
+                    "value": "1",
+                    "original_string": "FOUND"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "map",
+                "value": {
+                  "test_value_tag": "Enum",
+                  "content": {
+                    "value": "1",
+                    "original_string": "KALIMDOR"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "position",
+                "value": {
+                  "test_value_tag": "SubObject",
+                  "content": {
+                    "type_name": "Vector3d",
+                    "members": [
+                      {
+                        "variable_name": "x",
+                        "value": {
+                          "test_value_tag": "FloatingPoint",
+                          "content": {
+                            "value": -680.96387,
+                            "original_string": "-680.96387"
+                          }
+                        },
+                        "tags": {}
+                      },
+                      {
+                        "variable_name": "y",
+                        "value": {
+                          "test_value_tag": "FloatingPoint",
+                          "content": {
+                            "value": -4344.002,
+                            "original_string": "-4344.002"
+                          }
+                        },
+                        "tags": {}
+                      },
+                      {
+                        "variable_name": "z",
+                        "value": {
+                          "test_value_tag": "FloatingPoint",
+                          "content": {
+                            "value": 44.50393,
+                            "original_string": "44.50393"
+                          }
+                        },
+                        "tags": {}
+                      }
+                    ]
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "corpse_map",
+                "value": {
+                  "test_value_tag": "Enum",
+                  "content": {
+                    "value": "1",
+                    "original_string": "KALIMDOR"
+                  }
+                },
+                "tags": {}
+              }
+            ],
+            "raw_bytes": [
+              0,
+              23,
+              22,
+              2,
+              1,
+              1,
+              0,
+              0,
+              0,
+              176,
+              61,
+              42,
+              196,
+              4,
+              192,
+              135,
+              197,
+              6,
+              4,
+              50,
+              66,
+              1,
+              0,
+              0,
+              0
+            ],
+            "tags": {
+              "version": {
+                "version_type_tag": "world",
+                "version_type": {
+                  "world_version_tag": "specific",
+                  "versions": [
+                    {
+                      "major": 1,
+                      "minor": 12,
+                      "patch": null,
+                      "build": null
+                    }
+                  ]
+                }
+              }
+            },
+            "file_info": {
+              "file_name": "wow_message_parser/wowm/world/queries/msg_corpse_query_server.wowm",
+              "start_position": 31,
+              "end_position": 53
+            }
+          }
+        ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/queries/msg_corpse_query_server.wowm",
           "start_position": 8,
@@ -651267,11 +651848,65 @@
             }
           }
         },
-        "tests": [],
+        "tests": [
+          {
+            "subject": "CMSG_SPIRIT_HEALER_ACTIVATE",
+            "members": [
+              {
+                "variable_name": "guid",
+                "value": {
+                  "test_value_tag": "Guid",
+                  "content": {
+                    "value": "17379391070923693692",
+                    "original_string": "17379391070923693692"
+                  }
+                },
+                "tags": {}
+              }
+            ],
+            "raw_bytes": [
+              0,
+              12,
+              28,
+              2,
+              0,
+              0,
+              124,
+              158,
+              0,
+              91,
+              25,
+              0,
+              48,
+              241
+            ],
+            "tags": {
+              "version": {
+                "version_type_tag": "world",
+                "version_type": {
+                  "world_version_tag": "specific",
+                  "versions": [
+                    {
+                      "major": 1,
+                      "minor": 12,
+                      "patch": null,
+                      "build": null
+                    }
+                  ]
+                }
+              }
+            },
+            "file_info": {
+              "file_name": "wow_message_parser/wowm/world/resurrect/cmsg_spirit_healer_activate.wowm",
+              "start_position": 7,
+              "end_position": 15
+            }
+          }
+        ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/resurrect/cmsg_spirit_healer_activate.wowm",
-          "start_position": 3,
-          "end_position": 6
+          "start_position": 1,
+          "end_position": 5
         },
         "only_has_io_error": true,
         "has_manual_size_field": false,
@@ -651520,11 +652155,63 @@
             }
           }
         },
-        "tests": [],
+        "tests": [
+          {
+            "subject": "SMSG_SPIRIT_HEALER_CONFIRM",
+            "members": [
+              {
+                "variable_name": "guid",
+                "value": {
+                  "test_value_tag": "Guid",
+                  "content": {
+                    "value": "17379391070923693692",
+                    "original_string": "17379391070923693692"
+                  }
+                },
+                "tags": {}
+              }
+            ],
+            "raw_bytes": [
+              0,
+              10,
+              34,
+              2,
+              124,
+              158,
+              0,
+              91,
+              25,
+              0,
+              48,
+              241
+            ],
+            "tags": {
+              "version": {
+                "version_type_tag": "world",
+                "version_type": {
+                  "world_version_tag": "specific",
+                  "versions": [
+                    {
+                      "major": 1,
+                      "minor": 12,
+                      "patch": null,
+                      "build": null
+                    }
+                  ]
+                }
+              }
+            },
+            "file_info": {
+              "file_name": "wow_message_parser/wowm/world/resurrect/smsg_spirit_healer_confirm.wowm",
+              "start_position": 7,
+              "end_position": 15
+            }
+          }
+        ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/resurrect/smsg_spirit_healer_confirm.wowm",
-          "start_position": 3,
-          "end_position": 6
+          "start_position": 1,
+          "end_position": 5
         },
         "only_has_io_error": true,
         "has_manual_size_field": false,
@@ -684145,11 +684832,59 @@
             }
           }
         },
-        "tests": [],
+        "tests": [
+          {
+            "subject": "SMSG_CORPSE_RECLAIM_DELAY",
+            "members": [
+              {
+                "variable_name": "delay",
+                "value": {
+                  "test_value_tag": "Seconds",
+                  "content": {
+                    "value": "30000",
+                    "original_string": "30000"
+                  }
+                },
+                "tags": {}
+              }
+            ],
+            "raw_bytes": [
+              0,
+              6,
+              105,
+              2,
+              48,
+              117,
+              0,
+              0
+            ],
+            "tags": {
+              "version": {
+                "version_type_tag": "world",
+                "version_type": {
+                  "world_version_tag": "specific",
+                  "versions": [
+                    {
+                      "major": 1,
+                      "minor": 12,
+                      "patch": null,
+                      "build": null
+                    }
+                  ]
+                }
+              }
+            },
+            "file_info": {
+              "file_name": "wow_message_parser/wowm/world/resurrect/smsg_corpse_reclaim_delay.wowm",
+              "start_position": 7,
+              "end_position": 15
+            }
+          }
+        ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/resurrect/smsg_corpse_reclaim_delay.wowm",
-          "start_position": 3,
-          "end_position": 6
+          "start_position": 1,
+          "end_position": 5
         },
         "only_has_io_error": true,
         "has_manual_size_field": false,
@@ -687826,11 +688561,93 @@
             }
           }
         },
-        "tests": [],
+        "tests": [
+          {
+            "subject": "SMSG_PVP_CREDIT",
+            "members": [
+              {
+                "variable_name": "honor_points",
+                "value": {
+                  "test_value_tag": "Integer",
+                  "content": {
+                    "value": "27",
+                    "original_string": "27"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "victim",
+                "value": {
+                  "test_value_tag": "Guid",
+                  "content": {
+                    "value": "2",
+                    "original_string": "2"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "rank",
+                "value": {
+                  "test_value_tag": "Enum",
+                  "content": {
+                    "value": "5",
+                    "original_string": "RANK1"
+                  }
+                },
+                "tags": {}
+              }
+            ],
+            "raw_bytes": [
+              0,
+              18,
+              140,
+              2,
+              27,
+              0,
+              0,
+              0,
+              2,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              5,
+              0,
+              0,
+              0
+            ],
+            "tags": {
+              "version": {
+                "version_type_tag": "world",
+                "version_type": {
+                  "world_version_tag": "specific",
+                  "versions": [
+                    {
+                      "major": 1,
+                      "minor": 12,
+                      "patch": null,
+                      "build": null
+                    }
+                  ]
+                }
+              }
+            },
+            "file_info": {
+              "file_name": "wow_message_parser/wowm/world/pvp/smsg_pvp_credit.wowm",
+              "start_position": 9,
+              "end_position": 21
+            }
+          }
+        ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/pvp/smsg_pvp_credit.wowm",
-          "start_position": 3,
-          "end_position": 8
+          "start_position": 1,
+          "end_position": 7
         },
         "only_has_io_error": false,
         "has_manual_size_field": false,
@@ -693211,11 +694028,56 @@
             }
           }
         },
-        "tests": [],
+        "tests": [
+          {
+            "subject": "SMSG_CHAT_PLAYER_NOT_FOUND",
+            "members": [
+              {
+                "variable_name": "name",
+                "value": {
+                  "test_value_tag": "String",
+                  "content": ".go"
+                },
+                "tags": {}
+              }
+            ],
+            "raw_bytes": [
+              0,
+              6,
+              169,
+              2,
+              46,
+              103,
+              111,
+              0
+            ],
+            "tags": {
+              "version": {
+                "version_type_tag": "world",
+                "version_type": {
+                  "world_version_tag": "specific",
+                  "versions": [
+                    {
+                      "major": 1,
+                      "minor": 12,
+                      "patch": null,
+                      "build": null
+                    }
+                  ]
+                }
+              }
+            },
+            "file_info": {
+              "file_name": "wow_message_parser/wowm/world/chat/smsg_chat_player_not_found.wowm",
+              "start_position": 7,
+              "end_position": 15
+            }
+          }
+        ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/chat/smsg_chat_player_not_found.wowm",
-          "start_position": 3,
-          "end_position": 6
+          "start_position": 1,
+          "end_position": 5
         },
         "only_has_io_error": false,
         "has_manual_size_field": false,
@@ -722722,11 +723584,224 @@
             }
           }
         },
-        "tests": [],
+        "tests": [
+          {
+            "subject": "CMSG_MOVE_WATER_WALK_ACK",
+            "members": [
+              {
+                "variable_name": "guid",
+                "value": {
+                  "test_value_tag": "Guid",
+                  "content": {
+                    "value": "8",
+                    "original_string": "8"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "movement_counter",
+                "value": {
+                  "test_value_tag": "Integer",
+                  "content": {
+                    "value": "3",
+                    "original_string": "3"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "info",
+                "value": {
+                  "test_value_tag": "SubObject",
+                  "content": {
+                    "type_name": "MovementInfo",
+                    "members": [
+                      {
+                        "variable_name": "flags",
+                        "value": {
+                          "test_value_tag": "Flag",
+                          "content": [
+                            "ROOT",
+                            "WATERWALKING"
+                          ]
+                        },
+                        "tags": {}
+                      },
+                      {
+                        "variable_name": "timestamp",
+                        "value": {
+                          "test_value_tag": "Integer",
+                          "content": {
+                            "value": "39015097",
+                            "original_string": "39015097"
+                          }
+                        },
+                        "tags": {}
+                      },
+                      {
+                        "variable_name": "position",
+                        "value": {
+                          "test_value_tag": "SubObject",
+                          "content": {
+                            "type_name": "Vector4d",
+                            "members": [
+                              {
+                                "variable_name": "x",
+                                "value": {
+                                  "test_value_tag": "FloatingPoint",
+                                  "content": {
+                                    "value": -680.96387,
+                                    "original_string": "-680.96387"
+                                  }
+                                },
+                                "tags": {}
+                              },
+                              {
+                                "variable_name": "y",
+                                "value": {
+                                  "test_value_tag": "FloatingPoint",
+                                  "content": {
+                                    "value": -4344.002,
+                                    "original_string": "-4344.002"
+                                  }
+                                },
+                                "tags": {}
+                              },
+                              {
+                                "variable_name": "z",
+                                "value": {
+                                  "test_value_tag": "FloatingPoint",
+                                  "content": {
+                                    "value": 44.50393,
+                                    "original_string": "44.50393"
+                                  }
+                                },
+                                "tags": {}
+                              },
+                              {
+                                "variable_name": "orientation",
+                                "value": {
+                                  "test_value_tag": "FloatingPoint",
+                                  "content": {
+                                    "value": 1.1742064,
+                                    "original_string": "1.1742064"
+                                  }
+                                },
+                                "tags": {}
+                              }
+                            ]
+                          }
+                        },
+                        "tags": {}
+                      },
+                      {
+                        "variable_name": "fall_time",
+                        "value": {
+                          "test_value_tag": "FloatingPoint",
+                          "content": {
+                            "value": 1.156e-42,
+                            "original_string": "0.000000000000000000000000000000000000000001156"
+                          }
+                        },
+                        "tags": {}
+                      }
+                    ]
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "apply",
+                "value": {
+                  "test_value_tag": "Integer",
+                  "content": {
+                    "value": "1065353216",
+                    "original_string": "1065353216"
+                  }
+                },
+                "tags": {}
+              }
+            ],
+            "raw_bytes": [
+              0,
+              48,
+              208,
+              2,
+              0,
+              0,
+              8,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              3,
+              0,
+              0,
+              0,
+              0,
+              16,
+              0,
+              16,
+              185,
+              82,
+              83,
+              2,
+              176,
+              61,
+              42,
+              196,
+              4,
+              192,
+              135,
+              197,
+              6,
+              4,
+              50,
+              66,
+              101,
+              76,
+              150,
+              63,
+              57,
+              3,
+              0,
+              0,
+              0,
+              0,
+              128,
+              63
+            ],
+            "tags": {
+              "version": {
+                "version_type_tag": "world",
+                "version_type": {
+                  "world_version_tag": "specific",
+                  "versions": [
+                    {
+                      "major": 1,
+                      "minor": 12,
+                      "patch": null,
+                      "build": null
+                    }
+                  ]
+                }
+              }
+            },
+            "file_info": {
+              "file_name": "wow_message_parser/wowm/world/movement/cmsg/cmsg_move_water_walk_ack.wowm",
+              "start_position": 10,
+              "end_position": 44
+            }
+          }
+        ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/movement/cmsg/cmsg_move_water_walk_ack.wowm",
           "start_position": 3,
-          "end_position": 9
+          "end_position": 10
         },
         "only_has_io_error": true,
         "has_manual_size_field": false,
@@ -723678,7 +724753,7 @@
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/movement/cmsg/cmsg_move_water_walk_ack.wowm",
           "start_position": 3,
-          "end_position": 9
+          "end_position": 10
         },
         "only_has_io_error": true,
         "has_manual_size_field": false,
@@ -724999,7 +726074,7 @@
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/movement/cmsg/cmsg_move_water_walk_ack.wowm",
           "start_position": 3,
-          "end_position": 9
+          "end_position": 10
         },
         "only_has_io_error": true,
         "has_manual_size_field": false,

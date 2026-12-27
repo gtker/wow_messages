@@ -27,3 +27,27 @@ smsg MSG_CORPSE_QUERY_Server = 0x0216 {
 } {
     versions = "3.3.5";
 }
+
+test MSG_CORPSE_QUERY_Server {
+    result = FOUND;
+    map = KALIMDOR;
+    position = {
+        x = -680.96387;
+        y = -4344.002;
+        z = 44.50393;
+    };
+    corpse_map = KALIMDOR;
+} [
+    0x00, 0x17, /* size */
+    0x16, 0x02, /* opcode */
+    0x01, /* result */
+    0x01, 0x00, 0x00, 0x00, /* map */
+    /* position: Vector3d start */
+    0xB0, 0x3D, 0x2A, 0xC4, /* x */
+    0x04, 0xC0, 0x87, 0xC5, /* y */
+    0x06, 0x04, 0x32, 0x42, /* z */
+    /* position: Vector3d end */
+    0x01, 0x00, 0x00, 0x00, /* corpse_map */
+] {
+    versions = "1.12";
+}

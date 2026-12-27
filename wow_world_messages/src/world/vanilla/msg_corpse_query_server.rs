@@ -68,74 +68,6 @@ impl crate::Message for MSG_CORPSE_QUERY_Server {
         "MSG_CORPSE_QUERY_Server"
     }
 
-    #[cfg(feature = "print-testcase")]
-    fn to_test_case_string(&self) -> Option<String> {
-        use std::fmt::Write;
-        use crate::traits::Message;
-
-        let mut s = String::new();
-
-        writeln!(s, "test MSG_CORPSE_QUERY_Server {{").unwrap();
-        // Members
-        writeln!(s, "    result = {};", CorpseQueryResult::try_from(self.as_int()).unwrap().as_test_case_value()).unwrap();
-        match &self {
-            crate::vanilla::MSG_CORPSE_QUERY_Server::Found {
-                corpse_map,
-                map,
-                position,
-            } => {
-                writeln!(s, "    map = {};", map.as_test_case_value()).unwrap();
-                // position: Vector3d
-                writeln!(s, "    position = {{").unwrap();
-                // Members
-                writeln!(s, "        x = {};", if position.x.to_string().contains('.') { position.x.to_string() } else { format!("{}.0", position.x) }).unwrap();
-                writeln!(s, "        y = {};", if position.y.to_string().contains('.') { position.y.to_string() } else { format!("{}.0", position.y) }).unwrap();
-                writeln!(s, "        z = {};", if position.z.to_string().contains('.') { position.z.to_string() } else { format!("{}.0", position.z) }).unwrap();
-
-                writeln!(s, "    }};").unwrap();
-                writeln!(s, "    corpse_map = {};", corpse_map.as_test_case_value()).unwrap();
-            }
-            _ => {}
-        }
-
-
-        writeln!(s, "}} [").unwrap();
-
-        let [a, b] = (u16::try_from(self.size() + 2).unwrap()).to_be_bytes();
-        writeln!(s, "    {a:#04X}, {b:#04X}, /* size */").unwrap();
-        let [a, b] = 534_u16.to_le_bytes();
-        writeln!(s, "    {a:#04X}, {b:#04X}, /* opcode */").unwrap();
-        let mut bytes: Vec<u8> = Vec::new();
-        self.write_into_vec(&mut bytes).unwrap();
-        let mut bytes = bytes.into_iter();
-
-        crate::util::write_bytes(&mut s, &mut bytes, 1, "result", "    ");
-        match &self {
-            crate::vanilla::MSG_CORPSE_QUERY_Server::Found {
-                corpse_map,
-                map,
-                position,
-            } => {
-                crate::util::write_bytes(&mut s, &mut bytes, 4, "map", "    ");
-                writeln!(s, "    /* position: Vector3d start */").unwrap();
-                crate::util::write_bytes(&mut s, &mut bytes, 4, "x", "        ");
-                crate::util::write_bytes(&mut s, &mut bytes, 4, "y", "        ");
-                crate::util::write_bytes(&mut s, &mut bytes, 4, "z", "        ");
-                writeln!(s, "    /* position: Vector3d end */").unwrap();
-                crate::util::write_bytes(&mut s, &mut bytes, 4, "corpse_map", "    ");
-            }
-            _ => {}
-        }
-
-
-
-        writeln!(s, "] {{").unwrap();
-        writeln!(s, "    versions = \"{}\";", std::env::var("WOWM_TEST_CASE_WORLD_VERSION").unwrap_or("1.12".to_string())).unwrap();
-        writeln!(s, "}}\n").unwrap();
-
-        Some(s)
-    }
-
     fn size_without_header(&self) -> u32 {
         self.size() as u32
     }
@@ -215,5 +147,92 @@ impl std::fmt::Display for MSG_CORPSE_QUERY_Server {
             Self::Found{ .. } => f.write_str("Found"),
         }
     }
+}
+
+#[cfg(test)]
+mod test {
+    #![allow(clippy::missing_const_for_fn)]
+    use super::*;
+    use super::super::*;
+    use crate::vanilla::opcodes::ServerOpcodeMessage;
+    use crate::vanilla::*;
+
+    const HEADER_SIZE: usize = 2 + 2;
+    const RAW0: [u8; 25] = [ 0x00, 0x17, 0x16, 0x02, 0x01, 0x01, 0x00, 0x00, 0x00,
+         0xB0, 0x3D, 0x2A, 0xC4, 0x04, 0xC0, 0x87, 0xC5, 0x06, 0x04, 0x32, 0x42,
+         0x01, 0x00, 0x00, 0x00, ];
+
+    pub(crate) fn expected0() -> MSG_CORPSE_QUERY_Server {
+        MSG_CORPSE_QUERY_Server::Found {
+            corpse_map: Map::Kalimdor,
+            map: Map::Kalimdor,
+            position: Vector3d {
+                x: -680.96387_f32,
+                y: -4344.002_f32,
+                z: 44.50393_f32,
+            },
+        }
+    }
+
+    // Generated from `wow_message_parser/wowm/world/queries/msg_corpse_query_server.wowm` line 31.
+    #[cfg(feature = "sync")]
+    #[cfg_attr(feature = "sync", test)]
+    fn msg_corpse_query_server0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::read_unencrypted(&mut std::io::Cursor::new(&RAW0)).unwrap();
+        let t = match t {
+            ServerOpcodeMessage::MSG_CORPSE_QUERY(t) => t,
+            opcode => panic!("incorrect opcode. Expected MSG_CORPSE_QUERY, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(t.size() + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.write_unencrypted_server(&mut std::io::Cursor::new(&mut dest)).unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+    // Generated from `wow_message_parser/wowm/world/queries/msg_corpse_query_server.wowm` line 31.
+    #[cfg(feature = "tokio")]
+    #[cfg_attr(feature = "tokio", tokio::test)]
+    async fn tokio_msg_corpse_query_server0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::tokio_read_unencrypted(&mut std::io::Cursor::new(&RAW0)).await.unwrap();
+        let t = match t {
+            ServerOpcodeMessage::MSG_CORPSE_QUERY(t) => t,
+            opcode => panic!("incorrect opcode. Expected MSG_CORPSE_QUERY, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(t.size() + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.tokio_write_unencrypted_server(&mut std::io::Cursor::new(&mut dest)).await.unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+    // Generated from `wow_message_parser/wowm/world/queries/msg_corpse_query_server.wowm` line 31.
+    #[cfg(feature = "async-std")]
+    #[cfg_attr(feature = "async-std", async_std::test)]
+    async fn astd_msg_corpse_query_server0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::astd_read_unencrypted(&mut async_std::io::Cursor::new(&RAW0)).await.unwrap();
+        let t = match t {
+            ServerOpcodeMessage::MSG_CORPSE_QUERY(t) => t,
+            opcode => panic!("incorrect opcode. Expected MSG_CORPSE_QUERY, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(t.size() + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.astd_write_unencrypted_server(&mut async_std::io::Cursor::new(&mut dest)).await.unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
 }
 

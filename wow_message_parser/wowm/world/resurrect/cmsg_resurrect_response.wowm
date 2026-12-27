@@ -1,6 +1,18 @@
-#tag_all versions "1 2 3";
-
 cmsg CMSG_RESURRECT_RESPONSE = 0x015C {
     Guid guid;
     u8 status;
+} {
+    versions = "1 2 3";
+}
+
+test CMSG_RESURRECT_RESPONSE {
+    guid = 6;
+    status = 1;
+} [
+    0x00, 0x0D, /* size */
+    0x5C, 0x01, 0x00, 0x00, /* opcode */
+    0x06, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, /* guid */
+    0x01, /* status */
+] {
+    versions = "1.12";
 }

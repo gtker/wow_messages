@@ -1,6 +1,18 @@
-#tag_all versions "1.12 2 3";
-
 smsg SMSG_MOVE_WATER_WALK = 0x00DE {
     PackedGuid guid;
     u32 counter;
+} {
+    versions = "1.12 2 3";
+}
+
+test SMSG_MOVE_WATER_WALK {
+    guid = 8;
+    counter = 3;
+} [
+    0x00, 0x08, /* size */
+    0xDE, 0x00, /* opcode */
+    0x01, 0x08, /* guid */
+    0x03, 0x00, 0x00, 0x00, /* counter */
+] {
+    versions = "1.12";
 }

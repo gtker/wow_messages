@@ -6,3 +6,39 @@ cmsg CMSG_MOVE_WATER_WALK_ACK = 0x02D0 {
     MovementInfo info;
     u32 apply;
 }
+
+test CMSG_MOVE_WATER_WALK_ACK {
+    guid = 8;
+    movement_counter = 3;
+    info = {
+        flags = ROOT | WATERWALKING;
+        timestamp = 39015097;
+        position = {
+            x = -680.96387;
+            y = -4344.002;
+            z = 44.50393;
+            orientation = 1.1742064;
+        };
+        fall_time = 0.000000000000000000000000000000000000000001156;
+    };
+    apply = 1065353216;
+} [
+    0x00, 0x30, /* size */
+    0xD0, 0x02, 0x00, 0x00, /* opcode */
+    0x08, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, /* guid */
+    0x03, 0x00, 0x00, 0x00, /* movement_counter */
+    /* info: MovementInfo start */
+    0x00, 0x10, 0x00, 0x10, /* flags */
+    0xB9, 0x52, 0x53, 0x02, /* timestamp */
+    /* position: Vector4d start */
+    0xB0, 0x3D, 0x2A, 0xC4, /* x */
+    0x04, 0xC0, 0x87, 0xC5, /* y */
+    0x06, 0x04, 0x32, 0x42, /* z */
+    0x65, 0x4C, 0x96, 0x3F, /* orientation */
+    /* position: Vector4d end */
+    0x39, 0x03, 0x00, 0x00, /* fall_time */
+    /* info: MovementInfo end */
+    0x00, 0x00, 0x80, 0x3F, /* apply */
+] {
+    versions = "1.12";
+}

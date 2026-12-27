@@ -1,3 +1,10 @@
-#tag_all versions "1 2 3";
+cmsg CMSG_REPOP_REQUEST = 0x015A {} {
+    versions = "1 2 3";
+}
 
-cmsg CMSG_REPOP_REQUEST = 0x015A {}
+test CMSG_REPOP_REQUEST {} [
+    0x00, 0x04, /* size */
+    0x5A, 0x01, 0x00, 0x00, /* opcode */
+] {
+    versions = "1.12";
+}

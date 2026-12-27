@@ -33,6 +33,24 @@ CMSG have a header of 6 bytes.
 | 0x12 | - / - | [MovementInfo](movementinfo.md) | info |  |
 | - | 4 / Little | u32 | apply |  |
 
+### Examples
+
+#### Example 1
+
+```c
+0, 48, // size
+208, 2, 0, 0, // opcode (720)
+8, 0, 0, 0, 0, 0, 0, 0, // guid: Guid
+3, 0, 0, 0, // movement_counter: u32
+0, 16, 0, 16, // MovementInfo.flags: MovementFlags  ROOT| WATERWALKING (268439552)
+185, 82, 83, 2, // MovementInfo.timestamp: u32
+176, 61, 42, 196, // Vector4d.x: f32
+4, 192, 135, 197, // Vector4d.y: f32
+6, 4, 50, 66, // Vector4d.z: f32
+101, 76, 150, 63, // Vector4d.orientation: f32
+57, 3, 0, 0, // MovementInfo.fall_time: f32
+0, 0, 128, 63, // apply: u32
+```
 ## Client Version 2.4.3
 
 ### Wowm Representation

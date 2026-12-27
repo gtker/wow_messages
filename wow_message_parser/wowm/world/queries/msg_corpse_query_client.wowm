@@ -1,3 +1,10 @@
-#tag_all versions "1 2 3";
+cmsg MSG_CORPSE_QUERY_Client = 0x0216 {} {
+    versions = "1 2 3";
+}
 
-cmsg MSG_CORPSE_QUERY_Client = 0x0216 {}
+test MSG_CORPSE_QUERY_Client {} [
+    0x00, 0x04, /* size */
+    0x16, 0x02, 0x00, 0x00, /* opcode */
+] {
+    versions = "1.12";
+}

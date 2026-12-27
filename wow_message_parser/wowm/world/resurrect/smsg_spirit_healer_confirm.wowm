@@ -1,5 +1,15 @@
-#tag_all versions "1 2 3";
-
 smsg SMSG_SPIRIT_HEALER_CONFIRM = 0x0222 {
     Guid guid;
+} {
+    versions = "1 2 3";
+}
+
+test SMSG_SPIRIT_HEALER_CONFIRM {
+    guid = 17379391070923693692;
+} [
+    0x00, 0x0A, /* size */
+    0x22, 0x02, /* opcode */
+    0x7C, 0x9E, 0x00, 0x5B, 0x19, 0x00, 0x30, 0xF1, /* guid */
+] {
+    versions = "1.12";
 }

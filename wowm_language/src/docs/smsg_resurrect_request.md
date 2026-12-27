@@ -33,3 +33,16 @@ SMSG have a header of 4 bytes.
 | - | 1 / - | Bool | resurrection_sickness_will_be_applied |  |
 | - | 1 / - | Bool | ignore_corpse_reclaim_delay |  |
 
+### Examples
+
+#### Example 1
+
+```c
+0, 17, // size
+91, 1, // opcode (347)
+6, 0, 0, 0, 0, 0, 0, 0, // guid: Guid
+1, 0, 0, 0,  // SizedCString.length
+0, // name: SizedCString
+0, // resurrection_sickness_will_be_applied: Bool
+0, // ignore_corpse_reclaim_delay: Bool
+```

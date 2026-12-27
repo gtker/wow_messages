@@ -1,5 +1,15 @@
-#tag_all versions "1 2 3";
-
 smsg SMSG_CHAT_PLAYER_NOT_FOUND = 0x02A9 {
     CString name;
+} {
+    versions = "1 2 3";
+}
+
+test SMSG_CHAT_PLAYER_NOT_FOUND {
+    name = ".go";
+} [
+    0x00, 0x06, /* size */
+    0xA9, 0x02, /* opcode */
+    0x2E, 0x67, 0x6F, 0x00, /* name */
+] {
+    versions = "1.12";
 }

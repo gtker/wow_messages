@@ -6,3 +6,19 @@ smsg SMSG_RESURRECT_REQUEST = 0x015B {
 } {
     versions = "1 2 3";
 }
+
+test SMSG_RESURRECT_REQUEST {
+    guid = 6;
+    name = "";
+    resurrection_sickness_will_be_applied = FALSE;
+    ignore_corpse_reclaim_delay = FALSE;
+} [
+    0x00, 0x11, /* size */
+    0x5B, 0x01, /* opcode */
+    0x06, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, /* guid */
+    0x01, 0x00, 0x00, 0x00, 0x00, /* name */
+    0x00, /* resurrection_sickness_will_be_applied */
+    0x00, /* ignore_corpse_reclaim_delay */
+] {
+    versions = "1.12";
+}

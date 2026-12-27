@@ -1,7 +1,21 @@
-#tag_all versions "1 2 3";
-
 smsg SMSG_PVP_CREDIT = 0x028C {
     u32 honor_points;
     Guid victim;
     (u32)PvpRank rank;
+} {
+    versions = "1 2 3";
+}
+
+test SMSG_PVP_CREDIT {
+    honor_points = 27;
+    victim = 2;
+    rank = RANK1;
+} [
+    0x00, 0x12, /* size */
+    0x8C, 0x02, /* opcode */
+    0x1B, 0x00, 0x00, 0x00, /* honor_points */
+    0x02, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, /* victim */
+    0x05, 0x00, 0x00, 0x00, /* rank */
+] {
+    versions = "1.12";
 }

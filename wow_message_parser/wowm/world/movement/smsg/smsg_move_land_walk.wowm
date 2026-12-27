@@ -1,6 +1,18 @@
-#tag_all versions "1.12 2 3";
-
 smsg SMSG_MOVE_LAND_WALK = 0x00DF {
     PackedGuid guid;
     u32 counter;
+} {
+    versions = "1.12 2 3";
+}
+
+test SMSG_MOVE_LAND_WALK {
+    guid = 8;
+    counter = 8;
+} [
+    0x00, 0x08, /* size */
+    0xDF, 0x00, /* opcode */
+    0x01, 0x08, /* guid */
+    0x08, 0x00, 0x00, 0x00, /* counter */
+] {
+    versions = "1.12";
 }

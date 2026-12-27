@@ -40,6 +40,20 @@ If result is equal to `FOUND`:
 | 0x09 | 12 / - | [Vector3d](vector3d.md) | position |  |
 | 0x15 | 4 / - | [Map](map.md) | corpse_map |  |
 
+### Examples
+
+#### Example 1
+
+```c
+0, 23, // size
+22, 2, // opcode (534)
+1, // result: CorpseQueryResult FOUND (1)
+1, 0, 0, 0, // map: Map KALIMDOR (1)
+176, 61, 42, 196, // Vector3d.x: f32
+4, 192, 135, 197, // Vector3d.y: f32
+6, 4, 50, 66, // Vector3d.z: f32
+1, 0, 0, 0, // corpse_map: Map KALIMDOR (1)
+```
 ## Client Version 2.4.3
 
 ### Wowm Representation
