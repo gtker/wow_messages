@@ -5,6 +5,7 @@ use crate::file_utils::{
 use crate::parser::types::array::{ArraySize, ArrayType};
 use crate::parser::types::compare_name_and_tags;
 use crate::parser::types::objects::Objects;
+use crate::parser::types::optional::OptionalStatement;
 use crate::parser::types::sizes::Sizes;
 use crate::parser::types::struct_member::{StructMember, StructMemberDefinition};
 use crate::parser::types::tags::ObjectTags;
@@ -55,6 +56,7 @@ pub(crate) struct Container {
     only_has_io_error: bool,
     rust_object_view: RustObject,
     objects_used_in: Option<BTreeSet<String>>,
+    optional: Option<OptionalStatement>,
 }
 
 impl PartialEq<Self> for Container {
@@ -92,6 +94,12 @@ impl Container {
         rust_object_view: RustObject,
         objects_used_in: Option<BTreeSet<String>>,
     ) -> Self {
+        let optional = members.iter().find_map(|a| match a {
+            StructMember::Definition(_) => None,
+            StructMember::IfStatement(_) => None,
+            StructMember::OptionalStatement(optional) => Some(optional.clone()),
+        });
+
         Self {
             name,
             object_type,
@@ -102,6 +110,7 @@ impl Container {
             only_has_io_error,
             rust_object_view,
             objects_used_in,
+            optional,
         }
     }
 
@@ -741,6 +750,10 @@ impl Container {
 
     pub(crate) fn members(&self) -> &[StructMember] {
         self.members.as_slice()
+    }
+
+    pub(crate) fn optional(&self) -> Option<&OptionalStatement> {
+        self.optional.as_ref()
     }
 
     pub(crate) fn create_update_mask_members(&self) -> Vec<Vec<UpdateMaskMember>> {

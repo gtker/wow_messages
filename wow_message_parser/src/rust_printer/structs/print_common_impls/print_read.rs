@@ -737,48 +737,7 @@ fn print_read_field(
                 print_read_if_statement_flag(s, e, o, statement, prefix, postfix);
             }
         },
-        StructMember::OptionalStatement(optional) => {
-            s.wln(format!("// optional {}", optional.name()));
-            s.body_closing_with_semicolon("let current_size =", |s| {
-                if e.rust_object().members().is_empty() {
-                    s.wln("0");
-                }
-
-                print_rust_members_sizes(s, e.rust_object().members(), None, "");
-            });
-
-            s.body_else_with_closing(
-                format!(
-                    "let {name} = if current_size < body_size as usize",
-                    name = optional.name()
-                ),
-                ";",
-                |s| {
-                    for field in optional.members() {
-                        print_read_field(s, e, o, field, prefix, postfix, assignment_prefix);
-                    }
-
-                    s.body_closing_with(
-                        format!(
-                            "Some({optional_ty_name}",
-                            optional_ty_name = get_optional_type_name(e.name(), optional.name()),
-                        ),
-                        |s| {
-                            let rust_optional = e.rust_object().optional().unwrap();
-                            for field in rust_optional.members_in_struct() {
-                                s.wln(format!("{name},", name = field.name()));
-                            }
-                        },
-                        ")",
-                    );
-                },
-                |s| {
-                    s.wln("None");
-                },
-            );
-
-            s.newline();
-        }
+        StructMember::OptionalStatement(_) => {}
     }
 }
 
@@ -906,6 +865,49 @@ pub(crate) fn print_read(
     let rust_definers = e.rust_object().rust_definers_in_global_scope();
     print_read_final_flag(s, &rust_definers);
     print_read_final_enums(s, &rust_definers);
+
+    if let Some(optional) = e.optional() {
+        s.wln(format!("// optional {}", optional.name()));
+        s.body_closing_with_semicolon("let current_size =", |s| {
+            if e.rust_object().members().is_empty() {
+                s.wln("0");
+            }
+
+            print_rust_members_sizes(s, e.rust_object().members(), None, "");
+        });
+
+        s.body_else_with_closing(
+            format!(
+                "let {name} = if current_size < body_size as usize",
+                name = optional.name()
+            ),
+            ";",
+            |s| {
+                for field in optional.members() {
+                    print_read_field(s, e, o, field, prefix, postfix, "let ");
+                }
+
+                s.body_closing_with(
+                    format!(
+                        "Some({optional_ty_name}",
+                        optional_ty_name = get_optional_type_name(e.name(), optional.name()),
+                    ),
+                    |s| {
+                        let rust_optional = e.rust_object().optional().unwrap();
+                        for field in rust_optional.members_in_struct() {
+                            s.wln(format!("{name},", name = field.name()));
+                        }
+                    },
+                    ")",
+                );
+            },
+            |s| {
+                s.wln("None");
+            },
+        );
+
+        s.newline();
+    }
 
     if let Some(rd) = e.single_rust_definer() {
         s.wln(format!("Ok({}_if)", rd.variable_name()));
