@@ -107,12 +107,27 @@ enum RaidDifficulty : u8 {
     versions = "3.3.5";
 }
 
+flag GroupType : u8 {
+    NORMAL         = 0x00;
+    BG             = 0x01;
+    RAID           = 0x02;
+    BG_RAID        = 0x03;
+    LFG_RESTRICTED = 0x04;
+    LFG            = 0x08;
+} {
+    versions = "3.3.5";
+}
+
 smsg SMSG_GROUP_LIST = 0x007D {
-    u8 group_type;
+    GroupType group_type;
     u8 group_id;
     /// mangoszero/cmangos/vmangos: own flags (groupid | (assistant?0x80:0))
     u8 flags;
     u8 roles;
+    if (group_type & LFG) {
+        u8 dungeon_save_status;
+        u32 dungeon_id;
+    }
     Guid group;
     /// azerothcore: 3.3, value increases every time this packet gets sent
     u32 counter;

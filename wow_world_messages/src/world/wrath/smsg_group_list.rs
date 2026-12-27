@@ -3,16 +3,20 @@ use std::io::{Read, Write};
 use crate::Guid;
 use crate::wrath::{
     DungeonDifficulty, GroupListMember, GroupListMemberStatus, GroupLootSetting, 
-    ItemQuality, RaidDifficulty,
+    GroupType, ItemQuality, RaidDifficulty,
 };
 
-/// Auto generated from the original `wowm` in file [`wow_message_parser/wowm/world/social/smsg_group_list.wowm:110`](https://github.com/gtker/wow_messages/tree/main/wow_message_parser/wowm/world/social/smsg_group_list.wowm#L110):
+/// Auto generated from the original `wowm` in file [`wow_message_parser/wowm/world/social/smsg_group_list.wowm:121`](https://github.com/gtker/wow_messages/tree/main/wow_message_parser/wowm/world/social/smsg_group_list.wowm#L121):
 /// ```text
 /// smsg SMSG_GROUP_LIST = 0x007D {
-///     u8 group_type;
+///     GroupType group_type;
 ///     u8 group_id;
 ///     u8 flags;
 ///     u8 roles;
+///     if (group_type & LFG) {
+///         u8 dungeon_save_status;
+///         u32 dungeon_id;
+///     }
 ///     Guid group;
 ///     u32 counter;
 ///     u32 amount_of_members;
@@ -30,7 +34,7 @@ use crate::wrath::{
 /// ```
 #[derive(Debug, Clone, PartialEq, Eq, Hash, PartialOrd, Ord, Default)]
 pub struct SMSG_GROUP_LIST {
-    pub group_type: u8,
+    pub group_type: SMSG_GROUP_LIST_GroupType,
     pub group_id: u8,
     /// mangoszero/cmangos/vmangos: own flags (groupid | (assistant?0x80:0))
     pub flags: u8,
@@ -50,8 +54,8 @@ impl SMSG_GROUP_LIST {
             return Err(crate::errors::ParseErrorKind::InvalidSize);
         }
 
-        // group_type: u8
-        let group_type = crate::util::read_u8_le(&mut r)?;
+        // group_type: GroupType
+        let group_type = GroupType::new(crate::util::read_u8_le(&mut r)?);
 
         // group_id: u8
         let group_id = crate::util::read_u8_le(&mut r)?;
@@ -61,6 +65,22 @@ impl SMSG_GROUP_LIST {
 
         // roles: u8
         let roles = crate::util::read_u8_le(&mut r)?;
+
+        let group_type_lfg = if group_type.is_lfg() {
+            // dungeon_save_status: u8
+            let dungeon_save_status = crate::util::read_u8_le(&mut r)?;
+
+            // dungeon_id: u32
+            let dungeon_id = crate::util::read_u32_le(&mut r)?;
+
+            Some(SMSG_GROUP_LIST_GroupType_Lfg {
+                dungeon_id,
+                dungeon_save_status,
+            })
+        }
+        else {
+            None
+        };
 
         // group: Guid
         let group = crate::util::read_guid(&mut r)?;
@@ -89,9 +109,14 @@ impl SMSG_GROUP_LIST {
         // leader: Guid
         let leader = crate::util::read_guid(&mut r)?;
 
+        let group_type = SMSG_GROUP_LIST_GroupType {
+            inner: group_type.as_int(),
+            lfg: group_type_lfg,
+        };
+
         // optional group_not_empty
         let current_size = {
-            1 // group_type: u8
+            group_type.size() // group_type: SMSG_GROUP_LIST_GroupType
             + 1 // group_id: u8
             + 1 // flags: u8
             + 1 // roles: u8
@@ -164,10 +189,15 @@ impl crate::Message for SMSG_GROUP_LIST {
 
         writeln!(s, "test SMSG_GROUP_LIST {{").unwrap();
         // Members
-        writeln!(s, "    group_type = {};", self.group_type).unwrap();
+        writeln!(s, "    group_type = {};", GroupType::new(self.group_type.as_int()).as_test_case_value()).unwrap();
         writeln!(s, "    group_id = {};", self.group_id).unwrap();
         writeln!(s, "    flags = {};", self.flags).unwrap();
         writeln!(s, "    roles = {};", self.roles).unwrap();
+        if let Some(if_statement) = &self.group_type.get_lfg() {
+            writeln!(s, "    dungeon_save_status = {};", if_statement.dungeon_save_status).unwrap();
+            writeln!(s, "    dungeon_id = {};", if_statement.dungeon_id).unwrap();
+        }
+
         writeln!(s, "    group = {};", self.group.guid()).unwrap();
         writeln!(s, "    counter = {};", self.counter).unwrap();
         writeln!(s, "    amount_of_members = {};", self.members.len()).unwrap();
@@ -209,6 +239,11 @@ impl crate::Message for SMSG_GROUP_LIST {
         crate::util::write_bytes(&mut s, &mut bytes, 1, "group_id", "    ");
         crate::util::write_bytes(&mut s, &mut bytes, 1, "flags", "    ");
         crate::util::write_bytes(&mut s, &mut bytes, 1, "roles", "    ");
+        if let Some(if_statement) = &self.group_type.get_lfg() {
+            crate::util::write_bytes(&mut s, &mut bytes, 1, "dungeon_save_status", "    ");
+            crate::util::write_bytes(&mut s, &mut bytes, 4, "dungeon_id", "    ");
+        }
+
         crate::util::write_bytes(&mut s, &mut bytes, 8, "group", "    ");
         crate::util::write_bytes(&mut s, &mut bytes, 4, "counter", "    ");
         crate::util::write_bytes(&mut s, &mut bytes, 4, "amount_of_members", "    ");
@@ -249,8 +284,8 @@ impl crate::Message for SMSG_GROUP_LIST {
     }
 
     fn write_into_vec(&self, mut w: impl Write) -> Result<(), std::io::Error> {
-        // group_type: u8
-        w.write_all(&self.group_type.to_le_bytes())?;
+        // group_type: GroupType
+        w.write_all(&(self.group_type.as_int().to_le_bytes()))?;
 
         // group_id: u8
         w.write_all(&self.group_id.to_le_bytes())?;
@@ -260,6 +295,15 @@ impl crate::Message for SMSG_GROUP_LIST {
 
         // roles: u8
         w.write_all(&self.roles.to_le_bytes())?;
+
+        if let Some(if_statement) = &self.group_type.lfg {
+            // dungeon_save_status: u8
+            w.write_all(&if_statement.dungeon_save_status.to_le_bytes())?;
+
+            // dungeon_id: u32
+            w.write_all(&if_statement.dungeon_id.to_le_bytes())?;
+
+        }
 
         // group: Guid
         w.write_all(&self.group.guid().to_le_bytes())?;
@@ -314,7 +358,7 @@ impl crate::wrath::ServerMessage for SMSG_GROUP_LIST {}
 
 impl SMSG_GROUP_LIST {
     pub(crate) fn size(&self) -> usize {
-        1 // group_type: u8
+        self.group_type.size() // group_type: SMSG_GROUP_LIST_GroupType
         + 1 // group_id: u8
         + 1 // flags: u8
         + 1 // roles: u8
@@ -334,6 +378,173 @@ impl SMSG_GROUP_LIST {
             0
         }
     }
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord, Default)]
+pub struct SMSG_GROUP_LIST_GroupType {
+    inner: u8,
+    lfg: Option<SMSG_GROUP_LIST_GroupType_Lfg>,
+}
+
+impl SMSG_GROUP_LIST_GroupType {
+    pub const fn new(inner: u8, lfg: Option<SMSG_GROUP_LIST_GroupType_Lfg>,) -> Self {
+        Self {
+            inner,
+            lfg, 
+        }
+    }
+
+    pub const fn empty() -> Self {
+        Self {
+            inner: 0,
+            lfg: None,
+        }
+    }
+
+    pub const fn is_empty(&self) -> bool {
+        self.inner == 0
+        && self.lfg.is_none()
+    }
+
+    pub const fn new_bg() -> Self {
+        Self {
+            inner: GroupType::BG,
+            lfg: None,
+        }
+    }
+
+    #[allow(clippy::missing_const_for_fn)] // false positive
+    pub fn set_bg(mut self) -> Self {
+        self.inner |= GroupType::BG;
+        self
+    }
+
+    pub const fn get_bg(&self) -> bool {
+        (self.inner & GroupType::BG) != 0
+    }
+
+    #[allow(clippy::missing_const_for_fn)] // false positive
+    pub fn clear_bg(mut self) -> Self {
+        self.inner &= GroupType::BG.reverse_bits();
+        self
+    }
+
+    pub const fn new_raid() -> Self {
+        Self {
+            inner: GroupType::RAID,
+            lfg: None,
+        }
+    }
+
+    #[allow(clippy::missing_const_for_fn)] // false positive
+    pub fn set_raid(mut self) -> Self {
+        self.inner |= GroupType::RAID;
+        self
+    }
+
+    pub const fn get_raid(&self) -> bool {
+        (self.inner & GroupType::RAID) != 0
+    }
+
+    #[allow(clippy::missing_const_for_fn)] // false positive
+    pub fn clear_raid(mut self) -> Self {
+        self.inner &= GroupType::RAID.reverse_bits();
+        self
+    }
+
+    pub const fn new_bg_raid() -> Self {
+        Self {
+            inner: GroupType::BG_RAID,
+            lfg: None,
+        }
+    }
+
+    #[allow(clippy::missing_const_for_fn)] // false positive
+    pub fn set_bg_raid(mut self) -> Self {
+        self.inner |= GroupType::BG_RAID;
+        self
+    }
+
+    pub const fn get_bg_raid(&self) -> bool {
+        (self.inner & GroupType::BG_RAID) != 0
+    }
+
+    #[allow(clippy::missing_const_for_fn)] // false positive
+    pub fn clear_bg_raid(mut self) -> Self {
+        self.inner &= GroupType::BG_RAID.reverse_bits();
+        self
+    }
+
+    pub const fn new_lfg_restricted() -> Self {
+        Self {
+            inner: GroupType::LFG_RESTRICTED,
+            lfg: None,
+        }
+    }
+
+    #[allow(clippy::missing_const_for_fn)] // false positive
+    pub fn set_lfg_restricted(mut self) -> Self {
+        self.inner |= GroupType::LFG_RESTRICTED;
+        self
+    }
+
+    pub const fn get_lfg_restricted(&self) -> bool {
+        (self.inner & GroupType::LFG_RESTRICTED) != 0
+    }
+
+    #[allow(clippy::missing_const_for_fn)] // false positive
+    pub fn clear_lfg_restricted(mut self) -> Self {
+        self.inner &= GroupType::LFG_RESTRICTED.reverse_bits();
+        self
+    }
+
+    pub const fn new_lfg(lfg: SMSG_GROUP_LIST_GroupType_Lfg) -> Self {
+        Self {
+            inner: GroupType::LFG,
+            lfg: Some(lfg),
+        }
+    }
+
+    #[allow(clippy::missing_const_for_fn)] // false positive
+    pub fn set_lfg(mut self, lfg: SMSG_GROUP_LIST_GroupType_Lfg) -> Self {
+        self.inner |= GroupType::LFG;
+        self.lfg = Some(lfg);
+        self
+    }
+
+    pub const fn get_lfg(&self) -> Option<&SMSG_GROUP_LIST_GroupType_Lfg> {
+        self.lfg.as_ref()
+    }
+
+    #[allow(clippy::missing_const_for_fn)] // false positive
+    pub fn clear_lfg(mut self) -> Self {
+        self.inner &= GroupType::LFG.reverse_bits();
+        self.lfg = None;
+        self
+    }
+
+    pub(crate) const fn as_int(&self) -> u8 {
+        self.inner
+    }
+
+}
+impl SMSG_GROUP_LIST_GroupType {
+    pub(crate) const fn size(&self) -> usize {
+        1 // inner
+        + {
+            if let Some(s) = &self.lfg {
+                5
+            } else {
+                0
+            }
+        }
+    }
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord, Default)]
+pub struct SMSG_GROUP_LIST_GroupType_Lfg {
+    pub dungeon_id: u32,
+    pub dungeon_save_status: u8,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord, Default)]
