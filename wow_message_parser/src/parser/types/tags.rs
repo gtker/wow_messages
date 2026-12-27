@@ -198,6 +198,27 @@ impl ObjectTags {
         self.logon_versions().map(Version::Login).chain(world)
     }
 
+    pub(crate) fn contains_vanilla(&self) -> bool {
+        self.main_versions().any(|a| match a {
+            Version::Login(_) => false,
+            Version::World(w) => w.vanilla(),
+        })
+    }
+
+    pub(crate) fn contains_tbc(&self) -> bool {
+        self.main_versions().any(|a| match a {
+            Version::Login(_) => false,
+            Version::World(w) => w.tbc(),
+        })
+    }
+
+    pub(crate) fn contains_tbc_or_wrath(&self) -> bool {
+        self.main_versions().any(|a| match a {
+            Version::Login(_) => false,
+            Version::World(w) => w.tbc_or_greater(),
+        })
+    }
+
     pub(crate) fn contains_wrath(&self) -> bool {
         self.main_versions().any(|a| match a {
             Version::Login(_) => false,

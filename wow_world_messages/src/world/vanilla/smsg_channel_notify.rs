@@ -89,7 +89,7 @@ impl SMSG_CHANNEL_NOTIFY {
             }
             ChatNotify::YouJoinedNotice => {
                 // channel_flags: ChannelFlags
-                let channel_flags = ChannelFlags::new(crate::util::read_u8_le(&mut r)?);
+                let channel_flags = ChannelFlags::new(crate::util::read_u32_le(&mut r)? as u8);
 
                 // channel_id: u32
                 let channel_id = crate::util::read_u32_le(&mut r)?;

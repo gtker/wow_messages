@@ -98,7 +98,7 @@ fn print_bytes_struct_member(
 ) {
     match m {
         StructMember::Definition(d) => {
-            print_bytes_definition(s, d, variable_prefix, prefix);
+            print_bytes_definition(s, d, variable_prefix, prefix, e);
         }
         StructMember::IfStatement(statement) => match statement.definer_type() {
             DefinerType::Enum => {
@@ -139,6 +139,7 @@ fn print_bytes_definition(
     d: &StructMemberDefinition,
     variable_prefix: &str,
     prefix: &str,
+    e: &Container,
 ) {
     let name = d.name();
     let var_name = format!("{variable_prefix}{name}");
@@ -307,9 +308,47 @@ fn print_bytes_definition(
             s.closing_curly(); // if !is empty
         }
 
+        Type::AuraMask => {
+            s.wln(format!(
+                "crate::util::write_bytes(&mut s, &mut bytes, {}, \"{name}_mask\", {prefix_text});",
+                if e.tags().contains_vanilla() {
+                    "4"
+                } else {
+                    "8"
+                }
+            ));
+
+            s.bodyn(format!("for aura in {var_name}.auras()"), |s| {
+                s.body(
+                    "if let Some(aura) = aura",
+                    |s| {
+                        if e.tags().contains_vanilla() {
+                            s.wln(format!(
+                                "crate::util::write_bytes(&mut s, &mut bytes, 2, \"{name}_aura\", {prefix_text});"
+                            ));
+                        } else if e.tags().contains_tbc() {
+                            s.wln(format!(
+                                "crate::util::write_bytes(&mut s, &mut bytes, 2, \"{name}_aura\", {prefix_text});"
+                            ));
+                            s.wln(format!(
+                                "crate::util::write_bytes(&mut s, &mut bytes, 1, \"{name}_unknown\", {prefix_text});"
+                            ));
+                        } else {
+                            s.wln(format!(
+                                "crate::util::write_bytes(&mut s, &mut bytes, 4, \"{name}_aura\", {prefix_text});"
+                            ));
+                            s.wln(format!(
+                                "crate::util::write_bytes(&mut s, &mut bytes, 1, \"{name}_unknown\", {prefix_text});"
+                            ));
+
+                        }
+                    },
+                );
+            });
+        }
+
         Type::CacheMask
         | Type::UpdateMask { .. }
-        | Type::AuraMask
         | Type::AchievementDoneArray
         | Type::AchievementInProgressArray
         | Type::EnchantMask

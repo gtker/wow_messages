@@ -370,9 +370,36 @@ fn print_member_definition(
             test_case_string::wln(s, format!("{prefix}];"));
         }
 
+        Type::AuraMask => {
+            test_case_string::wln(s, format!("{prefix}{name} = ["));
+            s.bodyn(format!("for aura in {var_name}.auras()"), |s| {
+                let prefix = format!("{prefix}    ");
+                s.body_else(
+                    "if let Some(aura) = aura",
+                    |s| {
+                        if e.tags().contains_tbc_or_wrath() {
+                            test_case_string::wln(s, format!("{prefix}{{{{"));
+                            {
+                                let prefix = format!("{prefix}    ");
+                                test_case_string::wlna(s, format!("{prefix}{{}},"), "aura.aura");
+                                test_case_string::wlna(s, format!("{prefix}{{}},"), "aura.unknown");
+                            }
+                            test_case_string::wln(s, format!("{prefix}}}}},"));
+                        } else {
+                            test_case_string::wlna(s, format!("{prefix}{{}},"), "aura");
+                        }
+                    },
+                    |s| {
+                        test_case_string::wln(s, format!("{prefix}_,"));
+                    },
+                );
+            });
+
+            test_case_string::wln(s, format!("{prefix}];"));
+        }
+
         Type::CacheMask
         | Type::UpdateMask { .. }
-        | Type::AuraMask
         | Type::AchievementDoneArray
         | Type::AchievementInProgressArray
         | Type::EnchantMask

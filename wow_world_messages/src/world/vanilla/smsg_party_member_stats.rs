@@ -429,11 +429,29 @@ impl crate::Message for SMSG_PARTY_MEMBER_STATS {
         }
 
         if let Some(if_statement) = &self.mask.get_auras() {
-            panic!("unsupported type for test case printing: 'AuraMask' for variable 'auras'");
+            writeln!(s, "    auras = [").unwrap();
+            for aura in if_statement.auras.auras() {
+                if let Some(aura) = aura {
+                    writeln!(s, "        {},", aura).unwrap();
+                } else {
+                    writeln!(s, "        _,").unwrap();
+                }
+            }
+
+            writeln!(s, "    ];").unwrap();
         }
 
         if let Some(if_statement) = &self.mask.get_auras_2() {
-            panic!("unsupported type for test case printing: 'AuraMask' for variable 'negative_auras'");
+            writeln!(s, "    negative_auras = [").unwrap();
+            for aura in if_statement.negative_auras.auras() {
+                if let Some(aura) = aura {
+                    writeln!(s, "        {},", aura).unwrap();
+                } else {
+                    writeln!(s, "        _,").unwrap();
+                }
+            }
+
+            writeln!(s, "    ];").unwrap();
         }
 
         if let Some(if_statement) = &self.mask.get_pet_guid() {
@@ -469,7 +487,16 @@ impl crate::Message for SMSG_PARTY_MEMBER_STATS {
         }
 
         if let Some(if_statement) = &self.mask.get_pet_auras() {
-            panic!("unsupported type for test case printing: 'AuraMask' for variable 'pet_auras'");
+            writeln!(s, "    pet_auras = [").unwrap();
+            for aura in if_statement.pet_auras.auras() {
+                if let Some(aura) = aura {
+                    writeln!(s, "        {},", aura).unwrap();
+                } else {
+                    writeln!(s, "        _,").unwrap();
+                }
+            }
+
+            writeln!(s, "    ];").unwrap();
         }
 
 
@@ -523,11 +550,23 @@ impl crate::Message for SMSG_PARTY_MEMBER_STATS {
         }
 
         if let Some(if_statement) = &self.mask.get_auras() {
-            panic!("unsupported type AuraMask for variable 'auras'");
+            crate::util::write_bytes(&mut s, &mut bytes, 4, "auras_mask", "    ");
+            for aura in if_statement.auras.auras() {
+                if let Some(aura) = aura {
+                    crate::util::write_bytes(&mut s, &mut bytes, 2, "auras_aura", "    ");
+                }
+            }
+
         }
 
         if let Some(if_statement) = &self.mask.get_auras_2() {
-            panic!("unsupported type AuraMask for variable 'negative_auras'");
+            crate::util::write_bytes(&mut s, &mut bytes, 4, "negative_auras_mask", "    ");
+            for aura in if_statement.negative_auras.auras() {
+                if let Some(aura) = aura {
+                    crate::util::write_bytes(&mut s, &mut bytes, 2, "negative_auras_aura", "    ");
+                }
+            }
+
         }
 
         if let Some(if_statement) = &self.mask.get_pet_guid() {
@@ -563,7 +602,13 @@ impl crate::Message for SMSG_PARTY_MEMBER_STATS {
         }
 
         if let Some(if_statement) = &self.mask.get_pet_auras() {
-            panic!("unsupported type AuraMask for variable 'pet_auras'");
+            crate::util::write_bytes(&mut s, &mut bytes, 4, "pet_auras_mask", "    ");
+            for aura in if_statement.pet_auras.auras() {
+                if let Some(aura) = aura {
+                    crate::util::write_bytes(&mut s, &mut bytes, 2, "pet_auras_aura", "    ");
+                }
+            }
+
         }
 
 

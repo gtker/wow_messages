@@ -429,7 +429,19 @@ impl crate::Message for SMSG_PARTY_MEMBER_STATS_FULL {
         }
 
         if let Some(if_statement) = &self.mask.get_auras() {
-            panic!("unsupported type for test case printing: 'AuraMask' for variable 'auras'");
+            writeln!(s, "    auras = [").unwrap();
+            for aura in if_statement.auras.auras() {
+                if let Some(aura) = aura {
+                    writeln!(s, "        {{").unwrap();
+                    writeln!(s, "            {},", aura.aura).unwrap();
+                    writeln!(s, "            {},", aura.unknown).unwrap();
+                    writeln!(s, "        }},").unwrap();
+                } else {
+                    writeln!(s, "        _,").unwrap();
+                }
+            }
+
+            writeln!(s, "    ];").unwrap();
         }
 
         if let Some(if_statement) = &self.mask.get_pet_guid() {
@@ -465,7 +477,19 @@ impl crate::Message for SMSG_PARTY_MEMBER_STATS_FULL {
         }
 
         if let Some(if_statement) = &self.mask.get_pet_auras() {
-            panic!("unsupported type for test case printing: 'AuraMask' for variable 'pet_auras'");
+            writeln!(s, "    pet_auras = [").unwrap();
+            for aura in if_statement.pet_auras.auras() {
+                if let Some(aura) = aura {
+                    writeln!(s, "        {{").unwrap();
+                    writeln!(s, "            {},", aura.aura).unwrap();
+                    writeln!(s, "            {},", aura.unknown).unwrap();
+                    writeln!(s, "        }},").unwrap();
+                } else {
+                    writeln!(s, "        _,").unwrap();
+                }
+            }
+
+            writeln!(s, "    ];").unwrap();
         }
 
         if let Some(if_statement) = &self.mask.get_vehicle_seat() {
@@ -523,7 +547,14 @@ impl crate::Message for SMSG_PARTY_MEMBER_STATS_FULL {
         }
 
         if let Some(if_statement) = &self.mask.get_auras() {
-            panic!("unsupported type AuraMask for variable 'auras'");
+            crate::util::write_bytes(&mut s, &mut bytes, 8, "auras_mask", "    ");
+            for aura in if_statement.auras.auras() {
+                if let Some(aura) = aura {
+                    crate::util::write_bytes(&mut s, &mut bytes, 4, "auras_aura", "    ");
+                    crate::util::write_bytes(&mut s, &mut bytes, 1, "auras_unknown", "    ");
+                }
+            }
+
         }
 
         if let Some(if_statement) = &self.mask.get_pet_guid() {
@@ -559,7 +590,14 @@ impl crate::Message for SMSG_PARTY_MEMBER_STATS_FULL {
         }
 
         if let Some(if_statement) = &self.mask.get_pet_auras() {
-            panic!("unsupported type AuraMask for variable 'pet_auras'");
+            crate::util::write_bytes(&mut s, &mut bytes, 8, "pet_auras_mask", "    ");
+            for aura in if_statement.pet_auras.auras() {
+                if let Some(aura) = aura {
+                    crate::util::write_bytes(&mut s, &mut bytes, 4, "pet_auras_aura", "    ");
+                    crate::util::write_bytes(&mut s, &mut bytes, 1, "pet_auras_unknown", "    ");
+                }
+            }
+
         }
 
         if let Some(if_statement) = &self.mask.get_vehicle_seat() {

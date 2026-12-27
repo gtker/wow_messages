@@ -343,6 +343,27 @@ impl MajorWorldVersion {
         }
     }
 
+    pub(crate) fn vanilla(&self) -> bool {
+        match self {
+            MajorWorldVersion::Vanilla => true,
+            MajorWorldVersion::BurningCrusade | MajorWorldVersion::Wrath => false,
+        }
+    }
+
+    pub(crate) fn tbc(&self) -> bool {
+        match self {
+            MajorWorldVersion::BurningCrusade => true,
+            MajorWorldVersion::Vanilla | MajorWorldVersion::Wrath => false,
+        }
+    }
+
+    pub(crate) fn tbc_or_greater(&self) -> bool {
+        match self {
+            MajorWorldVersion::Vanilla => false,
+            MajorWorldVersion::BurningCrusade | MajorWorldVersion::Wrath => true,
+        }
+    }
+
     pub(crate) fn wrath_or_greater(&self) -> bool {
         match self {
             MajorWorldVersion::Vanilla | MajorWorldVersion::BurningCrusade => false,

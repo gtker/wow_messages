@@ -405,8 +405,14 @@ fn print_read_definition(
                 "crate::util::{prefix}read_f32_le(&mut r){postfix}?.into();"
             ));
         }
-        Type::Flag { e, .. } => {
-            if matches!(e.ty(), &IntegerType::U48) {
+        Type::Flag { e, upcast } => {
+            if let Some(integer) = upcast {
+                s.wln_no_indent(format!(
+                    "{type_name}::new(crate::util::{prefix}read_{ty}_le(&mut r){postfix}? as {inner});",
+                    ty = integer.rust_str(),
+                    inner = e.ty().rust_str(),
+                ));
+            } else if matches!(e.ty(), &IntegerType::U48) {
                 s.body_no_indent_or_space_with_semicolon(|s| {
                     s.wln(format!(
                         "let a = crate::util::{prefix}read_u32_le(&mut r){postfix}?;"
