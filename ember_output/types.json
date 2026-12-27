@@ -6480,7 +6480,9 @@
       "underlying": "uint8",
       "values": {
         "INVITE": 0,
-        "LEAVE": 2
+        "LEAVE": 2,
+        "SWAP": 4,
+        "UNINVITE": 1
       }
     },
     "PartyResult": {

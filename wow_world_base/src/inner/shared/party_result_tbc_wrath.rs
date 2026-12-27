@@ -13,6 +13,22 @@
 ///     IGNORING_YOU = 9;
 ///     LFG_PENDING = 12;
 ///     INVITE_RESTRICTED = 13;
+///     UNKNOWN_REALM = 15;
+///     NO_PARTY_SERVER = 16;
+///     PARTY_BUSY = 17;
+///     TARGET_AMBIGUOUS = 18;
+///     LFG_INVITE_RAID_LOCKED = 19;
+///     LFG_BOOT_LIMIT = 20;
+///     LFG_BOOT_COOLDOWN_S = 21;
+///     LFG_BOOT_IN_PROGRESS = 22;
+///     LFG_BOOT_TOO_FEW_PLAYERS = 23;
+///     LFG_BOOT_NOT_ELIGIBLE_S = 24;
+///     DISALLOWED_BY_LEVEL = 25;
+///     LFG_BOOT_IN_COMBAT = 26;
+///     KICK_REASON_NEEDED = 27;
+///     LFG_BOOT_DUNGEON_COMPLETE = 28;
+///     LFG_BOOT_LOOT_ROLLS = 29;
+///     LFG_TELEPORT_IN_COMBAT = 30;
 /// }
 /// ```
 #[derive(Debug, Default, PartialEq, Eq, Hash, Ord, PartialOrd, Copy, Clone)]
@@ -31,6 +47,22 @@ pub enum PartyResult {
     IgnoringYou,
     LfgPending,
     InviteRestricted,
+    UnknownRealm,
+    NoPartyServer,
+    PartyBusy,
+    TargetAmbiguous,
+    LfgInviteRaidLocked,
+    LfgBootLimit,
+    LfgBootCooldownS,
+    LfgBootInProgress,
+    LfgBootTooFewPlayers,
+    LfgBootNotEligibleS,
+    DisallowedByLevel,
+    LfgBootInCombat,
+    KickReasonNeeded,
+    LfgBootDungeonComplete,
+    LfgBootLootRolls,
+    LfgTeleportInCombat,
 }
 
 impl PartyResult {
@@ -48,10 +80,26 @@ impl PartyResult {
             Self::IgnoringYou => 0x9,
             Self::LfgPending => 0xc,
             Self::InviteRestricted => 0xd,
+            Self::UnknownRealm => 0xf,
+            Self::NoPartyServer => 0x10,
+            Self::PartyBusy => 0x11,
+            Self::TargetAmbiguous => 0x12,
+            Self::LfgInviteRaidLocked => 0x13,
+            Self::LfgBootLimit => 0x14,
+            Self::LfgBootCooldownS => 0x15,
+            Self::LfgBootInProgress => 0x16,
+            Self::LfgBootTooFewPlayers => 0x17,
+            Self::LfgBootNotEligibleS => 0x18,
+            Self::DisallowedByLevel => 0x19,
+            Self::LfgBootInCombat => 0x1a,
+            Self::KickReasonNeeded => 0x1b,
+            Self::LfgBootDungeonComplete => 0x1c,
+            Self::LfgBootLootRolls => 0x1d,
+            Self::LfgTeleportInCombat => 0x1e,
         }
     }
 
-    pub const fn variants() -> [Self; 12] {
+    pub const fn variants() -> [Self; 28] {
         [
             Self::Success,
             Self::BadPlayerName,
@@ -65,6 +113,22 @@ impl PartyResult {
             Self::IgnoringYou,
             Self::LfgPending,
             Self::InviteRestricted,
+            Self::UnknownRealm,
+            Self::NoPartyServer,
+            Self::PartyBusy,
+            Self::TargetAmbiguous,
+            Self::LfgInviteRaidLocked,
+            Self::LfgBootLimit,
+            Self::LfgBootCooldownS,
+            Self::LfgBootInProgress,
+            Self::LfgBootTooFewPlayers,
+            Self::LfgBootNotEligibleS,
+            Self::DisallowedByLevel,
+            Self::LfgBootInCombat,
+            Self::KickReasonNeeded,
+            Self::LfgBootDungeonComplete,
+            Self::LfgBootLootRolls,
+            Self::LfgTeleportInCombat,
         ]
     }
 
@@ -82,6 +146,22 @@ impl PartyResult {
             9 => Ok(Self::IgnoringYou),
             12 => Ok(Self::LfgPending),
             13 => Ok(Self::InviteRestricted),
+            15 => Ok(Self::UnknownRealm),
+            16 => Ok(Self::NoPartyServer),
+            17 => Ok(Self::PartyBusy),
+            18 => Ok(Self::TargetAmbiguous),
+            19 => Ok(Self::LfgInviteRaidLocked),
+            20 => Ok(Self::LfgBootLimit),
+            21 => Ok(Self::LfgBootCooldownS),
+            22 => Ok(Self::LfgBootInProgress),
+            23 => Ok(Self::LfgBootTooFewPlayers),
+            24 => Ok(Self::LfgBootNotEligibleS),
+            25 => Ok(Self::DisallowedByLevel),
+            26 => Ok(Self::LfgBootInCombat),
+            27 => Ok(Self::KickReasonNeeded),
+            28 => Ok(Self::LfgBootDungeonComplete),
+            29 => Ok(Self::LfgBootLootRolls),
+            30 => Ok(Self::LfgTeleportInCombat),
             v => Err(crate::errors::EnumError::new(NAME, v as i128),)
         }
     }
@@ -103,6 +183,22 @@ impl PartyResult {
             Self::IgnoringYou => "IGNORING_YOU",
             Self::LfgPending => "LFG_PENDING",
             Self::InviteRestricted => "INVITE_RESTRICTED",
+            Self::UnknownRealm => "UNKNOWN_REALM",
+            Self::NoPartyServer => "NO_PARTY_SERVER",
+            Self::PartyBusy => "PARTY_BUSY",
+            Self::TargetAmbiguous => "TARGET_AMBIGUOUS",
+            Self::LfgInviteRaidLocked => "LFG_INVITE_RAID_LOCKED",
+            Self::LfgBootLimit => "LFG_BOOT_LIMIT",
+            Self::LfgBootCooldownS => "LFG_BOOT_COOLDOWN_S",
+            Self::LfgBootInProgress => "LFG_BOOT_IN_PROGRESS",
+            Self::LfgBootTooFewPlayers => "LFG_BOOT_TOO_FEW_PLAYERS",
+            Self::LfgBootNotEligibleS => "LFG_BOOT_NOT_ELIGIBLE_S",
+            Self::DisallowedByLevel => "DISALLOWED_BY_LEVEL",
+            Self::LfgBootInCombat => "LFG_BOOT_IN_COMBAT",
+            Self::KickReasonNeeded => "KICK_REASON_NEEDED",
+            Self::LfgBootDungeonComplete => "LFG_BOOT_DUNGEON_COMPLETE",
+            Self::LfgBootLootRolls => "LFG_BOOT_LOOT_ROLLS",
+            Self::LfgTeleportInCombat => "LFG_TELEPORT_IN_COMBAT",
         }
     }
 
@@ -125,6 +221,22 @@ impl std::fmt::Display for PartyResult {
             Self::IgnoringYou => "IgnoringYou",
             Self::LfgPending => "LfgPending",
             Self::InviteRestricted => "InviteRestricted",
+            Self::UnknownRealm => "UnknownRealm",
+            Self::NoPartyServer => "NoPartyServer",
+            Self::PartyBusy => "PartyBusy",
+            Self::TargetAmbiguous => "TargetAmbiguous",
+            Self::LfgInviteRaidLocked => "LfgInviteRaidLocked",
+            Self::LfgBootLimit => "LfgBootLimit",
+            Self::LfgBootCooldownS => "LfgBootCooldownS",
+            Self::LfgBootInProgress => "LfgBootInProgress",
+            Self::LfgBootTooFewPlayers => "LfgBootTooFewPlayers",
+            Self::LfgBootNotEligibleS => "LfgBootNotEligibleS",
+            Self::DisallowedByLevel => "DisallowedByLevel",
+            Self::LfgBootInCombat => "LfgBootInCombat",
+            Self::KickReasonNeeded => "KickReasonNeeded",
+            Self::LfgBootDungeonComplete => "LfgBootDungeonComplete",
+            Self::LfgBootLootRolls => "LfgBootLootRolls",
+            Self::LfgTeleportInCombat => "LfgTeleportInCombat",
         })
     }
 }

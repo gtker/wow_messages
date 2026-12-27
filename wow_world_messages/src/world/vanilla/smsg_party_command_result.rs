@@ -4,7 +4,7 @@ use crate::vanilla::{
     PartyOperation, PartyResult,
 };
 
-/// Auto generated from the original `wowm` in file [`wow_message_parser/wowm/world/social/smsg_party_command_result.wowm:39`](https://github.com/gtker/wow_messages/tree/main/wow_message_parser/wowm/world/social/smsg_party_command_result.wowm#L39):
+/// Auto generated from the original `wowm` in file [`wow_message_parser/wowm/world/social/smsg_party_command_result.wowm:57`](https://github.com/gtker/wow_messages/tree/main/wow_message_parser/wowm/world/social/smsg_party_command_result.wowm#L57):
 /// ```text
 /// smsg SMSG_PARTY_COMMAND_RESULT = 0x007F {
 ///     (u32)PartyOperation operation;
@@ -114,7 +114,7 @@ mod test {
 
     }
 
-    // Generated from `wow_message_parser/wowm/world/social/smsg_party_command_result.wowm` line 59.
+    // Generated from `wow_message_parser/wowm/world/social/smsg_party_command_result.wowm` line 67.
     #[cfg(feature = "sync")]
     #[cfg_attr(feature = "sync", test)]
     fn smsg_party_command_result0() {
@@ -134,7 +134,7 @@ mod test {
         assert_eq!(dest, RAW0);
     }
 
-    // Generated from `wow_message_parser/wowm/world/social/smsg_party_command_result.wowm` line 59.
+    // Generated from `wow_message_parser/wowm/world/social/smsg_party_command_result.wowm` line 67.
     #[cfg(feature = "tokio")]
     #[cfg_attr(feature = "tokio", tokio::test)]
     async fn tokio_smsg_party_command_result0() {
@@ -154,7 +154,7 @@ mod test {
         assert_eq!(dest, RAW0);
     }
 
-    // Generated from `wow_message_parser/wowm/world/social/smsg_party_command_result.wowm` line 59.
+    // Generated from `wow_message_parser/wowm/world/social/smsg_party_command_result.wowm` line 67.
     #[cfg(feature = "async-std")]
     #[cfg_attr(feature = "async-std", async_std::test)]
     async fn astd_smsg_party_command_result0() {

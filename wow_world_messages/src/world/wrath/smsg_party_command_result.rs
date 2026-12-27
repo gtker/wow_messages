@@ -4,12 +4,13 @@ use crate::wrath::{
     PartyOperation, PartyResult,
 };
 
-/// Auto generated from the original `wowm` in file [`wow_message_parser/wowm/world/social/smsg_party_command_result.wowm:49`](https://github.com/gtker/wow_messages/tree/main/wow_message_parser/wowm/world/social/smsg_party_command_result.wowm#L49):
+/// Auto generated from the original `wowm` in file [`wow_message_parser/wowm/world/social/smsg_party_command_result.wowm:91`](https://github.com/gtker/wow_messages/tree/main/wow_message_parser/wowm/world/social/smsg_party_command_result.wowm#L91):
 /// ```text
 /// smsg SMSG_PARTY_COMMAND_RESULT = 0x007F {
 ///     (u32)PartyOperation operation;
 ///     CString member;
 ///     (u32)PartyResult result;
+///     u32 lfd_cooldown;
 /// }
 /// ```
 #[derive(Debug, Clone, PartialEq, Eq, Hash, PartialOrd, Ord, Default)]
@@ -17,12 +18,13 @@ pub struct SMSG_PARTY_COMMAND_RESULT {
     pub operation: PartyOperation,
     pub member: String,
     pub result: PartyResult,
+    pub lfd_cooldown: u32,
 }
 
 impl crate::private::Sealed for SMSG_PARTY_COMMAND_RESULT {}
 impl SMSG_PARTY_COMMAND_RESULT {
     fn read_inner(mut r: &mut &[u8], body_size: u32) -> Result<Self, crate::errors::ParseErrorKind> {
-        if !(9..=4104).contains(&body_size) {
+        if !(13..=4108).contains(&body_size) {
             return Err(crate::errors::ParseErrorKind::InvalidSize);
         }
 
@@ -38,10 +40,14 @@ impl SMSG_PARTY_COMMAND_RESULT {
         // result: PartyResult
         let result = (crate::util::read_u32_le(&mut r)? as u8).try_into()?;
 
+        // lfd_cooldown: u32
+        let lfd_cooldown = crate::util::read_u32_le(&mut r)?;
+
         Ok(Self {
             operation,
             member,
             result,
+            lfd_cooldown,
         })
     }
 
@@ -67,6 +73,7 @@ impl crate::Message for SMSG_PARTY_COMMAND_RESULT {
         writeln!(s, "    operation = {};", self.operation.as_test_case_value()).unwrap();
         writeln!(s, "    member = \"{}\";", self.member).unwrap();
         writeln!(s, "    result = {};", self.result.as_test_case_value()).unwrap();
+        writeln!(s, "    lfd_cooldown = {};", self.lfd_cooldown).unwrap();
 
         writeln!(s, "}} [").unwrap();
 
@@ -81,10 +88,11 @@ impl crate::Message for SMSG_PARTY_COMMAND_RESULT {
         crate::util::write_bytes(&mut s, &mut bytes, 4, "operation", "    ");
         crate::util::write_bytes(&mut s, &mut bytes, self.member.len() + 1, "member", "    ");
         crate::util::write_bytes(&mut s, &mut bytes, 4, "result", "    ");
+        crate::util::write_bytes(&mut s, &mut bytes, 4, "lfd_cooldown", "    ");
 
 
         writeln!(s, "] {{").unwrap();
-        writeln!(s, "    versions = \"{}\";", std::env::var("WOWM_TEST_CASE_WORLD_VERSION").unwrap_or("3".to_string())).unwrap();
+        writeln!(s, "    versions = \"{}\";", std::env::var("WOWM_TEST_CASE_WORLD_VERSION").unwrap_or("3.3.5".to_string())).unwrap();
         writeln!(s, "}}\n").unwrap();
 
         Some(s)
@@ -108,6 +116,9 @@ impl crate::Message for SMSG_PARTY_COMMAND_RESULT {
         // result: PartyResult
         w.write_all(&u32::from(self.result.as_int()).to_le_bytes())?;
 
+        // lfd_cooldown: u32
+        w.write_all(&self.lfd_cooldown.to_le_bytes())?;
+
         Ok(())
     }
 
@@ -125,6 +136,7 @@ impl SMSG_PARTY_COMMAND_RESULT {
         4 // operation: PartyOperation
         + self.member.len() + 1 // member: CString
         + 4 // result: PartyResult
+        + 4 // lfd_cooldown: u32
     }
 }
 

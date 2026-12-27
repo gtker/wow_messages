@@ -8232,11 +8232,15 @@ static const value_string e_mount_result_strings[] =  {
 
 typedef enum {
     PARTY_OPERATION_INVITE = 0x0,
+    PARTY_OPERATION_UNINVITE = 0x1,
     PARTY_OPERATION_LEAVE = 0x2,
+    PARTY_OPERATION_SWAP = 0x4,
 } e_party_operation;
 static const value_string e_party_operation_strings[] =  {
     { PARTY_OPERATION_INVITE, "Invite" },
+    { PARTY_OPERATION_UNINVITE, "Uninvite" },
     { PARTY_OPERATION_LEAVE, "Leave" },
+    { PARTY_OPERATION_SWAP, "Swap" },
     { 0, NULL }
 };
 

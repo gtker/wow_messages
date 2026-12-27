@@ -57,6 +57,22 @@ enum PartyResult : u8 {
     IGNORING_YOU = 9;
     LFG_PENDING = 12;
     INVITE_RESTRICTED = 13;
+    UNKNOWN_REALM = 15;
+    NO_PARTY_SERVER = 16;
+    PARTY_BUSY = 17;
+    TARGET_AMBIGUOUS = 18;
+    LFG_INVITE_RAID_LOCKED = 19;
+    LFG_BOOT_LIMIT = 20;
+    LFG_BOOT_COOLDOWN_S = 21;
+    LFG_BOOT_IN_PROGRESS = 22;
+    LFG_BOOT_TOO_FEW_PLAYERS = 23;
+    LFG_BOOT_NOT_ELIGIBLE_S = 24;
+    DISALLOWED_BY_LEVEL = 25;
+    LFG_BOOT_IN_COMBAT = 26;
+    KICK_REASON_NEEDED = 27;
+    LFG_BOOT_DUNGEON_COMPLETE = 28;
+    LFG_BOOT_LOOT_ROLLS = 29;
+    LFG_TELEPORT_IN_COMBAT = 30;
 }
 ```
 ### Type
@@ -76,6 +92,22 @@ The basic type is `u8`, a 1 byte (8 bit) integer.
 | `IGNORING_YOU` | 9 (0x09) |  |
 | `LFG_PENDING` | 12 (0x0C) |  |
 | `INVITE_RESTRICTED` | 13 (0x0D) |  |
+| `UNKNOWN_REALM` | 15 (0x0F) |  |
+| `NO_PARTY_SERVER` | 16 (0x10) |  |
+| `PARTY_BUSY` | 17 (0x11) |  |
+| `TARGET_AMBIGUOUS` | 18 (0x12) |  |
+| `LFG_INVITE_RAID_LOCKED` | 19 (0x13) |  |
+| `LFG_BOOT_LIMIT` | 20 (0x14) |  |
+| `LFG_BOOT_COOLDOWN_S` | 21 (0x15) |  |
+| `LFG_BOOT_IN_PROGRESS` | 22 (0x16) |  |
+| `LFG_BOOT_TOO_FEW_PLAYERS` | 23 (0x17) |  |
+| `LFG_BOOT_NOT_ELIGIBLE_S` | 24 (0x18) |  |
+| `DISALLOWED_BY_LEVEL` | 25 (0x19) |  |
+| `LFG_BOOT_IN_COMBAT` | 26 (0x1A) |  |
+| `KICK_REASON_NEEDED` | 27 (0x1B) |  |
+| `LFG_BOOT_DUNGEON_COMPLETE` | 28 (0x1C) |  |
+| `LFG_BOOT_LOOT_ROLLS` | 29 (0x1D) |  |
+| `LFG_TELEPORT_IN_COMBAT` | 30 (0x1E) |  |
 
 Used in:
 * [SMSG_PARTY_COMMAND_RESULT](smsg_party_command_result.md)

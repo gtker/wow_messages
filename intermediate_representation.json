@@ -162240,10 +162240,26 @@
             "tags": {}
           },
           {
+            "name": "UNINVITE",
+            "value": {
+              "value": "1",
+              "original_string": "1"
+            },
+            "tags": {}
+          },
+          {
             "name": "LEAVE",
             "value": {
               "value": "2",
               "original_string": "2"
+            },
+            "tags": {}
+          },
+          {
+            "name": "SWAP",
+            "value": {
+              "value": "4",
+              "original_string": "4"
             },
             "tags": {}
           }
@@ -162285,8 +162301,8 @@
         ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/social/smsg_party_command_result.wowm",
-          "start_position": 32,
-          "end_position": 37
+          "start_position": 48,
+          "end_position": 55
         }
       },
       {
@@ -162494,6 +162510,134 @@
               "original_string": "13"
             },
             "tags": {}
+          },
+          {
+            "name": "UNKNOWN_REALM",
+            "value": {
+              "value": "15",
+              "original_string": "15"
+            },
+            "tags": {}
+          },
+          {
+            "name": "NO_PARTY_SERVER",
+            "value": {
+              "value": "16",
+              "original_string": "16"
+            },
+            "tags": {}
+          },
+          {
+            "name": "PARTY_BUSY",
+            "value": {
+              "value": "17",
+              "original_string": "17"
+            },
+            "tags": {}
+          },
+          {
+            "name": "TARGET_AMBIGUOUS",
+            "value": {
+              "value": "18",
+              "original_string": "18"
+            },
+            "tags": {}
+          },
+          {
+            "name": "LFG_INVITE_RAID_LOCKED",
+            "value": {
+              "value": "19",
+              "original_string": "19"
+            },
+            "tags": {}
+          },
+          {
+            "name": "LFG_BOOT_LIMIT",
+            "value": {
+              "value": "20",
+              "original_string": "20"
+            },
+            "tags": {}
+          },
+          {
+            "name": "LFG_BOOT_COOLDOWN_S",
+            "value": {
+              "value": "21",
+              "original_string": "21"
+            },
+            "tags": {}
+          },
+          {
+            "name": "LFG_BOOT_IN_PROGRESS",
+            "value": {
+              "value": "22",
+              "original_string": "22"
+            },
+            "tags": {}
+          },
+          {
+            "name": "LFG_BOOT_TOO_FEW_PLAYERS",
+            "value": {
+              "value": "23",
+              "original_string": "23"
+            },
+            "tags": {}
+          },
+          {
+            "name": "LFG_BOOT_NOT_ELIGIBLE_S",
+            "value": {
+              "value": "24",
+              "original_string": "24"
+            },
+            "tags": {}
+          },
+          {
+            "name": "DISALLOWED_BY_LEVEL",
+            "value": {
+              "value": "25",
+              "original_string": "25"
+            },
+            "tags": {}
+          },
+          {
+            "name": "LFG_BOOT_IN_COMBAT",
+            "value": {
+              "value": "26",
+              "original_string": "26"
+            },
+            "tags": {}
+          },
+          {
+            "name": "KICK_REASON_NEEDED",
+            "value": {
+              "value": "27",
+              "original_string": "27"
+            },
+            "tags": {}
+          },
+          {
+            "name": "LFG_BOOT_DUNGEON_COMPLETE",
+            "value": {
+              "value": "28",
+              "original_string": "28"
+            },
+            "tags": {}
+          },
+          {
+            "name": "LFG_BOOT_LOOT_ROLLS",
+            "value": {
+              "value": "29",
+              "original_string": "29"
+            },
+            "tags": {}
+          },
+          {
+            "name": "LFG_TELEPORT_IN_COMBAT",
+            "value": {
+              "value": "30",
+              "original_string": "30"
+            },
+            "tags": {}
           }
         ],
         "integer_type": "U8",
@@ -162528,7 +162672,7 @@
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/social/smsg_party_command_result.wowm",
           "start_position": 15,
-          "end_position": 30
+          "end_position": 46
         }
       },
       {
@@ -325284,15 +325428,15 @@
             },
             "file_info": {
               "file_name": "wow_message_parser/wowm/world/social/smsg_party_command_result.wowm",
-              "start_position": 59,
-              "end_position": 71
+              "start_position": 67,
+              "end_position": 79
             }
           }
         ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/social/smsg_party_command_result.wowm",
-          "start_position": 39,
-          "end_position": 47
+          "start_position": 57,
+          "end_position": 65
         },
         "only_has_io_error": false,
         "has_manual_size_field": false,
@@ -325450,8 +325594,8 @@
         "tests": [],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/social/smsg_party_command_result.wowm",
-          "start_position": 49,
-          "end_position": 57
+          "start_position": 81,
+          "end_position": 89
         },
         "only_has_io_error": false,
         "has_manual_size_field": false,
@@ -325485,8 +325629,8 @@
         },
         "sizes": {
           "constant_sized": false,
-          "minimum_size": 9,
-          "maximum_size": 4104
+          "minimum_size": 13,
+          "maximum_size": 4108
         },
         "members": [
           {
@@ -325588,6 +325732,21 @@
               "used_in_if": false,
               "tags": {}
             }
+          },
+          {
+            "struct_member_tag": "Definition",
+            "struct_member_content": {
+              "name": "lfd_cooldown",
+              "data_type": {
+                "data_type_tag": "Integer",
+                "integer_type": "U32"
+              },
+              "constant_value": null,
+              "used_as_size_in": null,
+              "size_of_fields_before_size": null,
+              "used_in_if": false,
+              "tags": {}
+            }
           }
         ],
         "tags": {
@@ -325598,8 +325757,8 @@
               "versions": [
                 {
                   "major": 3,
-                  "minor": null,
-                  "patch": null,
+                  "minor": 3,
+                  "patch": 5,
                   "build": null
                 }
               ]
@@ -325609,8 +325768,8 @@
         "tests": [],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/social/smsg_party_command_result.wowm",
-          "start_position": 49,
-          "end_position": 57
+          "start_position": 91,
+          "end_position": 100
         },
         "only_has_io_error": false,
         "has_manual_size_field": false,
@@ -325632,6 +325791,11 @@
             "is_elseif_flag": false,
             "enum_part_of_separate_statements": false,
             "definer_type": "Enum"
+          },
+          {
+            "name": "lfd_cooldown",
+            "is_elseif_flag": false,
+            "enum_part_of_separate_statements": false
           }
         ],
         "optional": null
