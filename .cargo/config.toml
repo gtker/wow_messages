@@ -1,5 +1,4 @@
 [alias]
-gen = "run --package wow_message_parser --release"
+gen = "run --package wow_message_parser"
 format-wowm = "gen -- --format"
 overwrite = "test -p wow_message_parser -F overwrite-tests"
-write-data = "run --package wow_data --release"
