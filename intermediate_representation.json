@@ -318255,11 +318255,60 @@
             }
           }
         },
-        "tests": [],
+        "tests": [
+          {
+            "subject": "SMSG_GROUP_SET_LEADER",
+            "members": [
+              {
+                "variable_name": "name",
+                "value": {
+                  "test_value_tag": "String",
+                  "content": "Nerogue"
+                },
+                "tags": {}
+              }
+            ],
+            "raw_bytes": [
+              0,
+              10,
+              121,
+              0,
+              78,
+              101,
+              114,
+              111,
+              103,
+              117,
+              101,
+              0
+            ],
+            "tags": {
+              "version": {
+                "version_type_tag": "world",
+                "version_type": {
+                  "world_version_tag": "specific",
+                  "versions": [
+                    {
+                      "major": 1,
+                      "minor": 12,
+                      "patch": null,
+                      "build": null
+                    }
+                  ]
+                }
+              }
+            },
+            "file_info": {
+              "file_name": "wow_message_parser/wowm/world/social/smsg_group_set_leader.wowm",
+              "start_position": 7,
+              "end_position": 15
+            }
+          }
+        ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/social/smsg_group_set_leader.wowm",
-          "start_position": 3,
-          "end_position": 6
+          "start_position": 1,
+          "end_position": 5
         },
         "only_has_io_error": false,
         "has_manual_size_field": false,

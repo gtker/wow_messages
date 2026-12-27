@@ -1,5 +1,15 @@
-#tag_all versions "1 2 3";
-
 smsg SMSG_GROUP_SET_LEADER = 0x0079 {
     CString name;
+} {
+    versions = "1 2 3";
+}
+
+test SMSG_GROUP_SET_LEADER {
+    name = "Nerogue";
+} [
+    0x00, 0x0A, /* size */
+    0x79, 0x00, /* opcode */
+    0x4E, 0x65, 0x72, 0x6F, 0x67, 0x75, 0x65, 0x00, /* name */
+] {
+    versions = "1.12";
 }
