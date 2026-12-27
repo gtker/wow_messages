@@ -70,7 +70,7 @@ smsg SMSG_PARTY_MEMBER_STATS_FULL = 0x02F2 {
     PackedGuid guid;
     GroupUpdateFlags mask;
     if (mask & STATUS) {
-        GroupMemberOnlineStatus status;
+        (u16)GroupMemberOnlineStatus status;
     }
     if (mask & CUR_HP) {
         u16 current_health;
@@ -91,7 +91,7 @@ smsg SMSG_PARTY_MEMBER_STATS_FULL = 0x02F2 {
         Level16 level;
     }
     if (mask & ZONE) {
-        (u32)Area area;
+        Area area;
     }
     if (mask & POSITION) {
         /// cmangos: float cast to u16
@@ -135,10 +135,11 @@ smsg SMSG_PARTY_MEMBER_STATS_FULL = 0x02F2 {
 }
 
 smsg SMSG_PARTY_MEMBER_STATS_FULL = 0x02F2 {
+    Bool add_arena_opponent;
     PackedGuid guid;
     GroupUpdateFlags mask;
     if (mask & STATUS) {
-        GroupMemberOnlineStatus status;
+        (u16)GroupMemberOnlineStatus status;
     }
     if (mask & CUR_HP) {
         u32 current_health;
@@ -159,7 +160,7 @@ smsg SMSG_PARTY_MEMBER_STATS_FULL = 0x02F2 {
         Level16 level;
     }
     if (mask & ZONE) {
-        (u32)Area area;
+        Area area;
     }
     if (mask & POSITION) {
         /// cmangos: float cast to u16

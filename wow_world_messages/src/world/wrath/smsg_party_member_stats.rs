@@ -12,7 +12,7 @@ use crate::wrath::{
 ///     PackedGuid guid;
 ///     GroupUpdateFlags mask;
 ///     if (mask & STATUS) {
-///         GroupMemberOnlineStatus status;
+///         (u16)GroupMemberOnlineStatus status;
 ///     }
 ///     if (mask & CUR_HP) {
 ///         u32 current_health;
@@ -33,7 +33,7 @@ use crate::wrath::{
 ///         Level16 level;
 ///     }
 ///     if (mask & ZONE) {
-///         (u32)Area area;
+///         Area area;
 ///     }
 ///     if (mask & POSITION) {
 ///         u16 position_x;
@@ -83,7 +83,7 @@ pub struct SMSG_PARTY_MEMBER_STATS {
 impl crate::private::Sealed for SMSG_PARTY_MEMBER_STATS {}
 impl SMSG_PARTY_MEMBER_STATS {
     fn read_inner(mut r: &mut &[u8], body_size: u32) -> Result<Self, crate::errors::ParseErrorKind> {
-        if !(5..=4424).contains(&body_size) {
+        if !(5..=4423).contains(&body_size) {
             return Err(crate::errors::ParseErrorKind::InvalidSize);
         }
 
@@ -95,7 +95,7 @@ impl SMSG_PARTY_MEMBER_STATS {
 
         let mask_status = if mask.is_status() {
             // status: GroupMemberOnlineStatus
-            let status = GroupMemberOnlineStatus::new(crate::util::read_u8_le(&mut r)?);
+            let status = GroupMemberOnlineStatus::new(crate::util::read_u16_le(&mut r)? as u8);
 
             Some(SMSG_PARTY_MEMBER_STATS_GroupUpdateFlags_Status {
                 status,
@@ -179,7 +179,7 @@ impl SMSG_PARTY_MEMBER_STATS {
 
         let mask_zone = if mask.is_zone() {
             // area: Area
-            let area = (crate::util::read_u32_le(&mut r)? as u16).try_into()?;
+            let area = crate::util::read_u16_le(&mut r)?.try_into()?;
 
             Some(SMSG_PARTY_MEMBER_STATS_GroupUpdateFlags_Zone {
                 area,
@@ -510,7 +510,7 @@ impl crate::Message for SMSG_PARTY_MEMBER_STATS {
         crate::util::write_bytes(&mut s, &mut bytes, crate::util::packed_guid_size(&self.guid), "guid", "    ");
         crate::util::write_bytes(&mut s, &mut bytes, 4, "mask", "    ");
         if let Some(if_statement) = &self.mask.get_status() {
-            crate::util::write_bytes(&mut s, &mut bytes, 1, "status", "    ");
+            crate::util::write_bytes(&mut s, &mut bytes, 2, "status", "    ");
         }
 
         if let Some(if_statement) = &self.mask.get_cur_hp() {
@@ -538,7 +538,7 @@ impl crate::Message for SMSG_PARTY_MEMBER_STATS {
         }
 
         if let Some(if_statement) = &self.mask.get_zone() {
-            crate::util::write_bytes(&mut s, &mut bytes, 4, "area", "    ");
+            crate::util::write_bytes(&mut s, &mut bytes, 2, "area", "    ");
         }
 
         if let Some(if_statement) = &self.mask.get_position() {
@@ -626,7 +626,7 @@ impl crate::Message for SMSG_PARTY_MEMBER_STATS {
 
         if let Some(if_statement) = &self.mask.status {
             // status: GroupMemberOnlineStatus
-            w.write_all(&(if_statement.status.as_int().to_le_bytes()))?;
+            w.write_all(&u16::from(if_statement.status.as_int()).to_le_bytes())?;
 
         }
 
@@ -668,7 +668,7 @@ impl crate::Message for SMSG_PARTY_MEMBER_STATS {
 
         if let Some(if_statement) = &self.mask.zone {
             // area: Area
-            w.write_all(&u32::from(if_statement.area.as_int()).to_le_bytes())?;
+            w.write_all(&(if_statement.area.as_int().to_le_bytes()))?;
 
         }
 
@@ -1762,7 +1762,7 @@ impl SMSG_PARTY_MEMBER_STATS_GroupUpdateFlags {
         4 // inner
         + {
             if let Some(s) = &self.status {
-                1
+                2
             } else {
                 0
             }
@@ -1811,7 +1811,7 @@ impl SMSG_PARTY_MEMBER_STATS_GroupUpdateFlags {
         }
         + {
             if let Some(s) = &self.zone {
-                4
+                2
             } else {
                 0
             }

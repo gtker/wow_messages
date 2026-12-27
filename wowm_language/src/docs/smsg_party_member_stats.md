@@ -221,7 +221,7 @@ smsg SMSG_PARTY_MEMBER_STATS = 0x007E {
     PackedGuid guid;
     GroupUpdateFlags mask;
     if (mask & STATUS) {
-        GroupMemberOnlineStatus status;
+        (u16)GroupMemberOnlineStatus status;
     }
     if (mask & CUR_HP) {
         u16 current_health;
@@ -242,7 +242,7 @@ smsg SMSG_PARTY_MEMBER_STATS = 0x007E {
         Level16 level;
     }
     if (mask & ZONE) {
-        (u32)Area area;
+        Area area;
     }
     if (mask & POSITION) {
         u16 position_x;
@@ -302,7 +302,7 @@ If mask contains `STATUS`:
 
 | Offset | Size / Endianness | Type | Name | Comment |
 | ------ | ----------------- | ---- | ---- | ------- |
-| - | 1 / - | [GroupMemberOnlineStatus](groupmemberonlinestatus.md) | status |  |
+| - | 2 / - | [GroupMemberOnlineStatus](groupmemberonlinestatus.md) | status |  |
 
 If mask contains `CUR_HP`:
 
@@ -344,7 +344,7 @@ If mask contains `ZONE`:
 
 | Offset | Size / Endianness | Type | Name | Comment |
 | ------ | ----------------- | ---- | ---- | ------- |
-| - | 4 / - | [Area](area.md) | area |  |
+| - | 2 / - | [Area](area.md) | area |  |
 
 If mask contains `POSITION`:
 
@@ -423,7 +423,7 @@ smsg SMSG_PARTY_MEMBER_STATS = 0x007E {
     PackedGuid guid;
     GroupUpdateFlags mask;
     if (mask & STATUS) {
-        GroupMemberOnlineStatus status;
+        (u16)GroupMemberOnlineStatus status;
     }
     if (mask & CUR_HP) {
         u32 current_health;
@@ -444,7 +444,7 @@ smsg SMSG_PARTY_MEMBER_STATS = 0x007E {
         Level16 level;
     }
     if (mask & ZONE) {
-        (u32)Area area;
+        Area area;
     }
     if (mask & POSITION) {
         u16 position_x;
@@ -507,7 +507,7 @@ If mask contains `STATUS`:
 
 | Offset | Size / Endianness | Type | Name | Comment |
 | ------ | ----------------- | ---- | ---- | ------- |
-| - | 1 / - | [GroupMemberOnlineStatus](groupmemberonlinestatus.md) | status |  |
+| - | 2 / - | [GroupMemberOnlineStatus](groupmemberonlinestatus.md) | status |  |
 
 If mask contains `CUR_HP`:
 
@@ -549,7 +549,7 @@ If mask contains `ZONE`:
 
 | Offset | Size / Endianness | Type | Name | Comment |
 | ------ | ----------------- | ---- | ---- | ------- |
-| - | 4 / - | [Area](area.md) | area |  |
+| - | 2 / - | [Area](area.md) | area |  |
 
 If mask contains `POSITION`:
 

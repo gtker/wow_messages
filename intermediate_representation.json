@@ -322360,7 +322360,7 @@
         "sizes": {
           "constant_sized": false,
           "minimum_size": 5,
-          "maximum_size": 4412
+          "maximum_size": 4411
         },
         "members": [
           {
@@ -322425,7 +322425,7 @@
                     "data_type": {
                       "data_type_tag": "Flag",
                       "type_name": "GroupMemberOnlineStatus",
-                      "integer_type": "U8",
+                      "integer_type": "U16",
                       "tags": {
                         "version": {
                           "version_type_tag": "world",
@@ -322454,7 +322454,7 @@
                           }
                         }
                       },
-                      "upcast": false
+                      "upcast": true
                     },
                     "constant_value": null,
                     "used_as_size_in": null,
@@ -322842,7 +322842,7 @@
                     "data_type": {
                       "data_type_tag": "Enum",
                       "type_name": "Area",
-                      "integer_type": "U32",
+                      "integer_type": "U16",
                       "tags": {
                         "version": {
                           "version_type_tag": "world",
@@ -322859,7 +322859,7 @@
                           }
                         }
                       },
-                      "upcast": true
+                      "upcast": false
                     },
                     "constant_value": null,
                     "used_as_size_in": null,
@@ -323704,7 +323704,7 @@
         "sizes": {
           "constant_sized": false,
           "minimum_size": 5,
-          "maximum_size": 4424
+          "maximum_size": 4423
         },
         "members": [
           {
@@ -323769,7 +323769,7 @@
                     "data_type": {
                       "data_type_tag": "Flag",
                       "type_name": "GroupMemberOnlineStatus",
-                      "integer_type": "U8",
+                      "integer_type": "U16",
                       "tags": {
                         "version": {
                           "version_type_tag": "world",
@@ -323798,7 +323798,7 @@
                           }
                         }
                       },
-                      "upcast": false
+                      "upcast": true
                     },
                     "constant_value": null,
                     "used_as_size_in": null,
@@ -324180,7 +324180,7 @@
                     "data_type": {
                       "data_type_tag": "Enum",
                       "type_name": "Area",
-                      "integer_type": "U32",
+                      "integer_type": "U16",
                       "tags": {
                         "version": {
                           "version_type_tag": "world",
@@ -324197,7 +324197,7 @@
                           }
                         }
                       },
-                      "upcast": true
+                      "upcast": false
                     },
                     "constant_value": null,
                     "used_as_size_in": null,
@@ -743014,7 +743014,7 @@
         "sizes": {
           "constant_sized": false,
           "minimum_size": 5,
-          "maximum_size": 4412
+          "maximum_size": 4411
         },
         "members": [
           {
@@ -743079,7 +743079,7 @@
                     "data_type": {
                       "data_type_tag": "Flag",
                       "type_name": "GroupMemberOnlineStatus",
-                      "integer_type": "U8",
+                      "integer_type": "U16",
                       "tags": {
                         "version": {
                           "version_type_tag": "world",
@@ -743108,7 +743108,7 @@
                           }
                         }
                       },
-                      "upcast": false
+                      "upcast": true
                     },
                     "constant_value": null,
                     "used_as_size_in": null,
@@ -743496,7 +743496,7 @@
                     "data_type": {
                       "data_type_tag": "Enum",
                       "type_name": "Area",
-                      "integer_type": "U32",
+                      "integer_type": "U16",
                       "tags": {
                         "version": {
                           "version_type_tag": "world",
@@ -743513,7 +743513,7 @@
                           }
                         }
                       },
-                      "upcast": true
+                      "upcast": false
                     },
                     "constant_value": null,
                     "used_as_size_in": null,
@@ -744357,10 +744357,25 @@
         },
         "sizes": {
           "constant_sized": false,
-          "minimum_size": 5,
+          "minimum_size": 6,
           "maximum_size": 4424
         },
         "members": [
+          {
+            "struct_member_tag": "Definition",
+            "struct_member_content": {
+              "name": "add_arena_opponent",
+              "data_type": {
+                "data_type_tag": "Bool",
+                "integer_type": "U8"
+              },
+              "constant_value": null,
+              "used_as_size_in": null,
+              "size_of_fields_before_size": null,
+              "used_in_if": false,
+              "tags": {}
+            }
+          },
           {
             "struct_member_tag": "Definition",
             "struct_member_content": {
@@ -744423,7 +744438,7 @@
                     "data_type": {
                       "data_type_tag": "Flag",
                       "type_name": "GroupMemberOnlineStatus",
-                      "integer_type": "U8",
+                      "integer_type": "U16",
                       "tags": {
                         "version": {
                           "version_type_tag": "world",
@@ -744452,7 +744467,7 @@
                           }
                         }
                       },
-                      "upcast": false
+                      "upcast": true
                     },
                     "constant_value": null,
                     "used_as_size_in": null,
@@ -744834,7 +744849,7 @@
                     "data_type": {
                       "data_type_tag": "Enum",
                       "type_name": "Area",
-                      "integer_type": "U32",
+                      "integer_type": "U16",
                       "tags": {
                         "version": {
                           "version_type_tag": "world",
@@ -744851,7 +744866,7 @@
                           }
                         }
                       },
-                      "upcast": true
+                      "upcast": false
                     },
                     "constant_value": null,
                     "used_as_size_in": null,
@@ -745569,12 +745584,17 @@
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/social/smsg_party_member_stats_full.wowm",
           "start_position": 137,
-          "end_position": 206
+          "end_position": 207
         },
         "only_has_io_error": false,
         "has_manual_size_field": false,
         "manual_size_subtraction": null,
         "prepared_objects": [
+          {
+            "name": "add_arena_opponent",
+            "is_elseif_flag": false,
+            "enum_part_of_separate_statements": false
+          },
           {
             "name": "guid",
             "is_elseif_flag": false,
