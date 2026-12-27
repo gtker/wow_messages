@@ -10,6 +10,7 @@ use std::collections::{BTreeMap, BTreeSet};
 
 use crate::ir_printer::definer::{definers_to_ir, IrDefiner};
 use crate::ir_printer::update_mask::IrUpdateMaskMember;
+use crate::parser::stats::world_message_stats;
 use crate::parser::types::array::ArrayType;
 use crate::parser::types::container::{Container, ContainerType};
 use crate::parser::types::if_statement::IfStatement;
@@ -457,11 +458,36 @@ struct IntegerTypeInformation {
 }
 
 #[derive(Debug, Serialize)]
+struct IrSupportedVersion {
+    version: IrWorldVersion,
+    messages: usize,
+    implemented_messages: usize,
+    messages_with_tests: usize,
+    implemented_percentage: f32,
+    tests_percentage: f32,
+}
+
+fn supported_versions_to_ir(o: &Objects) -> Vec<IrSupportedVersion> {
+    world_message_stats(o)
+        .into_iter()
+        .map(|(version, stats)| IrSupportedVersion {
+            version: IrWorldVersion::from_world_version(version.as_world()),
+            messages: stats.total,
+            implemented_messages: stats.implemented,
+            messages_with_tests: stats.with_tests,
+            implemented_percentage: stats.implemented_percentage(),
+            tests_percentage: stats.tests_percentage(),
+        })
+        .collect()
+}
+
+#[derive(Debug, Serialize)]
 struct IrObjects {
     version: IrVersion,
     login: TypeObjects,
     distinct_login_versions_other_than_all: BTreeSet<u8>,
     login_version_opcodes: BTreeMap<String, u8>,
+    supported_versions: Vec<IrSupportedVersion>,
     integer_type_information: BTreeMap<IrIntegerType, IntegerTypeInformation>,
     vanilla_update_mask: Vec<IrUpdateMaskMember>,
     tbc_update_mask: Vec<IrUpdateMaskMember>,
@@ -509,6 +535,7 @@ impl IrObjects {
             login,
             distinct_login_versions_other_than_all,
             login_version_opcodes,
+            supported_versions: supported_versions_to_ir(o),
             integer_type_information: create_integer_type_information(),
             vanilla_update_mask: IrUpdateMaskMember::new_array(
                 vanilla_fields::FIELDS,

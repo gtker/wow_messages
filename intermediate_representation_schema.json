@@ -43,6 +43,14 @@
         "type": "uint8"
       }
     },
+    "supported_versions": {
+      "metadata": {
+        "description": "World versions with enough coverage to be considered ready for actual use. Other versions may have some messages, but will not have the level of coverage as these versions do."
+      },
+      "elements": {
+        "ref": "supported_version"
+      }
+    },
     "login": {
       "metadata": {
         "description": "Objects used for login messages."
@@ -922,6 +930,43 @@
         "build": {
           "type": "uint16",
           "nullable": true
+        }
+      }
+    },
+    "supported_version": {
+      "properties": {
+        "version": {
+          "ref": "world_version"
+        },
+        "messages": {
+          "metadata": {
+            "description": "Amount of messages for this version."
+          },
+          "type": "uint32"
+        },
+        "implemented_messages": {
+          "metadata": {
+            "description": "Amount of messages with a definition."
+          },
+          "type": "uint32"
+        },
+        "messages_with_tests": {
+          "metadata": {
+            "description": "Amount of messages with at least one test."
+          },
+          "type": "uint32"
+        },
+        "implemented_percentage": {
+          "metadata": {
+            "description": "`implemented_messages` as a percentage (0 to 100) of `messages`."
+          },
+          "type": "float32"
+        },
+        "tests_percentage": {
+          "metadata": {
+            "description": "`messages_with_tests` as a percentage (0 to 100) of `messages`."
+          },
+          "type": "float32"
         }
       }
     },

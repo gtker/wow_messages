@@ -160,6 +160,46 @@ fn get_data_for(version: MajorWorldVersion, data: &[Data], o: &Objects) -> Vec<D
     data
 }
 
+#[derive(Debug, Clone, Copy)]
+pub(crate) struct MessageStats {
+    pub total: usize,
+    pub implemented: usize,
+    pub with_tests: usize,
+}
+
+impl MessageStats {
+    fn new(data: &[Data]) -> Self {
+        Self {
+            total: data.len(),
+            implemented: data.iter().filter(|a| a.definition).count(),
+            with_tests: data.iter().filter(|a| a.tests > 0).count(),
+        }
+    }
+
+    pub(crate) fn implemented_percentage(&self) -> f32 {
+        percentage(self.implemented, self.total)
+    }
+
+    pub(crate) fn tests_percentage(&self) -> f32 {
+        percentage(self.with_tests, self.total)
+    }
+}
+
+fn percentage(amount: usize, total: usize) -> f32 {
+    (amount as f32 / total as f32) * 100.0_f32
+}
+
+pub(crate) fn world_message_stats(o: &Objects) -> Vec<(MajorWorldVersion, MessageStats)> {
+    [
+        (MajorWorldVersion::Vanilla, vanilla_messages::DATA),
+        (MajorWorldVersion::BurningCrusade, tbc_messages::DATA),
+        (MajorWorldVersion::Wrath, wrath_messages::DATA),
+    ]
+    .into_iter()
+    .map(|(version, data)| (version, MessageStats::new(&get_data_for(version, data, o))))
+    .collect()
+}
+
 fn print_missing_definitions(data: &[Data], version: MajorWorldVersion) {
     if !data.iter().any(|a| a.needs_work()) {
         return;
@@ -180,19 +220,13 @@ fn print_missing_definitions(data: &[Data], version: MajorWorldVersion) {
 }
 
 fn stats_for(version: MajorWorldVersion, data: &[Data]) {
-    let mut definition_sum = 0;
-    let mut reason_sum = 0;
-    let mut test_sum = 0;
-    for d in data {
-        if d.definition {
-            definition_sum += 1;
-        } else if d.reason.is_some() {
-            reason_sum += 1;
-        }
-        if d.tests > 0 {
-            test_sum += 1;
-        }
-    }
+    let stats = MessageStats::new(data);
+    let definition_sum = stats.implemented;
+    let test_sum = stats.with_tests;
+    let reason_sum = data
+        .iter()
+        .filter(|d| !d.definition && d.reason.is_some())
+        .count();
 
     let version = version.as_version_string();
     if definition_sum == data.len() {
@@ -200,20 +234,20 @@ fn stats_for(version: MajorWorldVersion, data: &[Data]) {
             "{version} Messages with tests: {} / {} ({}%)",
             test_sum,
             data.len(),
-            (test_sum as f32 / data.len() as f32) * 100.0_f32
+            stats.tests_percentage()
         );
     } else {
         println!(
             "{version} Messages with definition: {definition_sum} / {} ({}%) ({} left, {reason_sum} without implementation excluded with reason)",
             data.len(),
-            (definition_sum as f32 / data.len() as f32) * 100.0_f32,
+            stats.implemented_percentage(),
             data.len() - (definition_sum + reason_sum),
         );
         println!(
             "    with tests: {} / {} ({}%)",
             test_sum,
             data.len(),
-            (test_sum as f32 / data.len() as f32) * 100.0_f32
+            stats.tests_percentage()
         );
     }
 }

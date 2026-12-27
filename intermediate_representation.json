@@ -22262,6 +22262,47 @@
     "CMD_XFER_INITIATE": 48,
     "CMD_XFER_RESUME": 51
   },
+  "supported_versions": [
+    {
+      "version": {
+        "major": 1,
+        "minor": 12,
+        "patch": null,
+        "build": null
+      },
+      "messages": 634,
+      "implemented_messages": 634,
+      "messages_with_tests": 261,
+      "implemented_percentage": 100.0,
+      "tests_percentage": 41.167194
+    },
+    {
+      "version": {
+        "major": 2,
+        "minor": 4,
+        "patch": 3,
+        "build": 8606
+      },
+      "messages": 746,
+      "implemented_messages": 746,
+      "messages_with_tests": 139,
+      "implemented_percentage": 100.0,
+      "tests_percentage": 18.632708
+    },
+    {
+      "version": {
+        "major": 3,
+        "minor": 3,
+        "patch": 5,
+        "build": 12340
+      },
+      "messages": 907,
+      "implemented_messages": 907,
+      "messages_with_tests": 126,
+      "implemented_percentage": 100.0,
+      "tests_percentage": 13.891952
+    }
+  ],
   "integer_type_information": {
     "U8": {
       "size": 1,

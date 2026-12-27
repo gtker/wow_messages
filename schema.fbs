@@ -479,6 +479,15 @@ table StructMember {
   kind:StructMemberKind;
 }
 
+table SupportedVersion {
+  version:WorldVersion;
+  messages:uint;
+  implemented_messages:uint;
+  messages_with_tests:uint;
+  implemented_percentage:float;
+  tests_percentage:float;
+}
+
 table TestCase {
   subject:string;
   members:[TestCaseMember];
@@ -517,6 +526,7 @@ union TestCaseValueKind {
   Gold:Value,
   Level:Value,
   MonsterMoveSpline:TestCaseValueMonsterMoveSpline,
+  Mask:TestCaseValueMask,
 }
 
 table TestCaseValue {
@@ -540,6 +550,17 @@ table TestCaseValueBool {
 
 table TestCaseValueFlag {
   content:[string];
+}
+
+/// One entry per bit in the mask.
+table TestCaseValueMask {
+  content:[TestCaseValueMaskEntry];
+}
+
+/// Unset bits have neither field set. Set bits have exactly one of `integer` or `sub_object`.
+table TestCaseValueMaskEntry {
+  integer:string;
+  sub_object:TestCaseMember;
 }
 
 table TestCaseValueMonsterMoveSpline {
@@ -708,6 +729,7 @@ table WowMessagesSchema {
   vanilla_update_mask:[UpdateMask];
   tbc_update_mask:[UpdateMask];
   wrath_update_mask:[UpdateMask];
+  supported_versions:[SupportedVersion];
 }
 
 root_type WowMessagesSchema;
