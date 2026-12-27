@@ -4,7 +4,7 @@ mod update_mask;
 
 use crate::file_info::FileInfo;
 use crate::file_utils::overwrite_if_not_same_contents;
-use crate::ir_printer::container::{containers_to_ir, IrContainer};
+use crate::ir_printer::container::{container_to_ir_no_tests, containers_to_ir, IrContainer};
 use serde::Serialize;
 use std::collections::{BTreeMap, BTreeSet};
 
@@ -21,6 +21,7 @@ use crate::parser::types::version::{AllVersions, LoginVersion, MajorWorldVersion
 use crate::parser::types::IntegerType;
 use crate::path_utils::intermediate_representation;
 use crate::rust_printer::{tbc_fields, vanilla_fields, wrath_fields};
+use crate::{custom_types, AuraMaskMember};
 
 #[derive(Serialize, Clone, Debug)]
 struct IrFileInfo {
@@ -236,6 +237,23 @@ impl IrTags {
         }
     }
 
+    fn from_world_version(v: WorldVersion) -> Self {
+        Self {
+            comment: None,
+            display: None,
+            version: Some(IrVersions::World(IrWorldVersionOuter::from_version(
+                &BTreeSet::from([v]),
+            ))),
+            compressed: None,
+            unimplemented: None,
+            non_network_type: None,
+            used_in_update_mask: None,
+            from_dbc_file: None,
+            maximum_length: None,
+            valid_range: None,
+        }
+    }
+
     fn from_member_tags(tags: &MemberTags) -> Self {
         let comment = tags.comment().map(|d| d.as_ir_string());
 
@@ -382,6 +400,57 @@ impl TypeObjects {
 }
 
 #[derive(Debug, Serialize)]
+#[serde(tag = "custom_type_member_tag")]
+enum IrCustomTypeMember {
+    Integer { integer_type: IrIntegerType },
+    Struct { struct_data: IrContainer },
+}
+
+/// Types consisting of an integer bit pattern followed by one `member` for every set bit.
+#[derive(Debug, Serialize)]
+struct IrCustomType {
+    name: String,
+    mask_type: IrIntegerType,
+    capacity: u32,
+    member: IrCustomTypeMember,
+    tags: IrTags,
+}
+
+fn custom_types_to_ir(o: &Objects) -> Vec<IrCustomType> {
+    let mut v = Vec::new();
+
+    for (types, version) in custom_types(o) {
+        for t in types {
+            let mask_type = match t.capacity {
+                16 => IrIntegerType::U16,
+                32 => IrIntegerType::U32,
+                64 => IrIntegerType::U64,
+                c => unreachable!("invalid custom type capacity {c}"),
+            };
+
+            let member = match &t.member {
+                AuraMaskMember::Integer(i) => IrCustomTypeMember::Integer {
+                    integer_type: IrIntegerType::from_integer_type(i),
+                },
+                AuraMaskMember::Struct(e) => IrCustomTypeMember::Struct {
+                    struct_data: container_to_ir_no_tests(e),
+                },
+            };
+
+            v.push(IrCustomType {
+                name: t.name,
+                mask_type,
+                capacity: t.capacity,
+                member,
+                tags: IrTags::from_world_version(version.as_world()),
+            });
+        }
+    }
+
+    v
+}
+
+#[derive(Debug, Serialize)]
 struct IntegerTypeInformation {
     size: u8,
     bits: u8,
@@ -397,6 +466,7 @@ struct IrObjects {
     vanilla_update_mask: Vec<IrUpdateMaskMember>,
     tbc_update_mask: Vec<IrUpdateMaskMember>,
     wrath_update_mask: Vec<IrUpdateMaskMember>,
+    custom_types: Vec<IrCustomType>,
     world: TypeObjects,
 }
 
@@ -455,6 +525,7 @@ impl IrObjects {
                 o,
                 MajorWorldVersion::Wrath,
             ),
+            custom_types: custom_types_to_ir(o),
             world,
         }
     }

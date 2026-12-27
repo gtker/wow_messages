@@ -154,22 +154,20 @@ fn load_and_print_wowm_files(format: bool) {
     print_message_stats(&o);
 }
 
-enum AuraMaskMember {
+pub(crate) enum AuraMaskMember {
     Integer(IntegerType),
     Struct(Container),
 }
 
-struct MaskType {
-    name: String,
-    capacity: u32,
-    member: AuraMaskMember,
-    access_function_name: String,
+pub(crate) struct MaskType {
+    pub(crate) name: String,
+    pub(crate) capacity: u32,
+    pub(crate) member: AuraMaskMember,
+    pub(crate) access_function_name: String,
 }
 
-fn print_custom_types(o: &Objects) -> ModFiles {
-    let mut n = ModFiles::new();
-
-    let vanilla_types = [
+pub(crate) fn custom_types(o: &Objects) -> Vec<(Vec<MaskType>, MajorWorldVersion)> {
+    let vanilla_types = vec![
         MaskType {
             name: "AuraMask".to_string(),
             capacity: 32,
@@ -183,7 +181,7 @@ fn print_custom_types(o: &Objects) -> ModFiles {
             access_function_name: "auras".to_string(),
         },
     ];
-    let tbc_types = [MaskType {
+    let tbc_types = vec![MaskType {
         name: "AuraMask".to_string(),
         capacity: 64,
         member: AuraMaskMember::Struct(
@@ -192,7 +190,7 @@ fn print_custom_types(o: &Objects) -> ModFiles {
         ),
         access_function_name: "auras".to_string(),
     }];
-    let wrath_types = [
+    let wrath_types = vec![
         MaskType {
             name: "AuraMask".to_string(),
             capacity: 64,
@@ -224,13 +222,17 @@ fn print_custom_types(o: &Objects) -> ModFiles {
         },
     ];
 
-    let all_types = [
-        (vanilla_types.as_ref(), MajorWorldVersion::Vanilla),
-        (tbc_types.as_ref(), MajorWorldVersion::BurningCrusade),
-        (wrath_types.as_ref(), MajorWorldVersion::Wrath),
-    ];
+    vec![
+        (vanilla_types, MajorWorldVersion::Vanilla),
+        (tbc_types, MajorWorldVersion::BurningCrusade),
+        (wrath_types, MajorWorldVersion::Wrath),
+    ]
+}
 
-    for (types, version) in all_types {
+fn print_custom_types(o: &Objects) -> ModFiles {
+    let mut n = ModFiles::new();
+
+    for (types, version) in custom_types(o) {
         for t in types {
             let mut s = Writer::new();
 

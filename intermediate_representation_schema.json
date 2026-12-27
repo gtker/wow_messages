@@ -72,9 +72,61 @@
       "elements": {
         "ref": "update_mask"
       }
+    },
+    "custom_types": {
+      "metadata": {
+        "description": "Built-in mask types. Each consists of an integer bit pattern followed by one member for every set bit."
+      },
+      "elements": {
+        "ref": "custom_type"
+      }
     }
   },
   "definitions": {
+    "custom_type": {
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "mask_type": {
+          "metadata": {
+            "description": "Integer type of the bit pattern."
+          },
+          "ref": "integer_type"
+        },
+        "capacity": {
+          "metadata": {
+            "description": "Amount of bits in the bit pattern, and therefore the maximum amount of members."
+          },
+          "type": "uint32"
+        },
+        "member": {
+          "ref": "custom_type_member"
+        },
+        "tags": {
+          "ref": "object_tags"
+        }
+      }
+    },
+    "custom_type_member": {
+      "discriminator": "custom_type_member_tag",
+      "mapping": {
+        "Integer": {
+          "properties": {
+            "integer_type": {
+              "ref": "integer_type"
+            }
+          }
+        },
+        "Struct": {
+          "properties": {
+            "struct_data": {
+              "ref": "container"
+            }
+          }
+        }
+      }
+    },
     "update_mask": {
       "properties": {
         "object_type": {

@@ -37363,6 +37363,480 @@
       }
     }
   ],
+  "custom_types": [
+    {
+      "name": "AuraMask",
+      "mask_type": "U32",
+      "capacity": 32,
+      "member": {
+        "custom_type_member_tag": "Integer",
+        "integer_type": "U16"
+      },
+      "tags": {
+        "version": {
+          "version_type_tag": "world",
+          "version_type": {
+            "world_version_tag": "specific",
+            "versions": [
+              {
+                "major": 1,
+                "minor": 12,
+                "patch": null,
+                "build": null
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "name": "NegativeAuraMask",
+      "mask_type": "U16",
+      "capacity": 16,
+      "member": {
+        "custom_type_member_tag": "Integer",
+        "integer_type": "U16"
+      },
+      "tags": {
+        "version": {
+          "version_type_tag": "world",
+          "version_type": {
+            "world_version_tag": "specific",
+            "versions": [
+              {
+                "major": 1,
+                "minor": 12,
+                "patch": null,
+                "build": null
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "name": "AuraMask",
+      "mask_type": "U64",
+      "capacity": 64,
+      "member": {
+        "custom_type_member_tag": "Struct",
+        "struct_data": {
+          "name": "Aura",
+          "object_type": {
+            "container_type_tag": "Struct"
+          },
+          "sizes": {
+            "constant_sized": true,
+            "minimum_size": 3,
+            "maximum_size": 3
+          },
+          "members": [
+            {
+              "struct_member_tag": "Definition",
+              "struct_member_content": {
+                "name": "aura",
+                "data_type": {
+                  "data_type_tag": "Integer",
+                  "integer_type": "U16"
+                },
+                "constant_value": null,
+                "used_as_size_in": null,
+                "size_of_fields_before_size": null,
+                "used_in_if": false,
+                "tags": {}
+              }
+            },
+            {
+              "struct_member_tag": "Definition",
+              "struct_member_content": {
+                "name": "unknown",
+                "data_type": {
+                  "data_type_tag": "Integer",
+                  "integer_type": "U8"
+                },
+                "constant_value": null,
+                "used_as_size_in": null,
+                "size_of_fields_before_size": null,
+                "used_in_if": false,
+                "tags": {}
+              }
+            }
+          ],
+          "tags": {
+            "version": {
+              "version_type_tag": "world",
+              "version_type": {
+                "world_version_tag": "specific",
+                "versions": [
+                  {
+                    "major": 2,
+                    "minor": 4,
+                    "patch": 3,
+                    "build": null
+                  }
+                ]
+              }
+            }
+          },
+          "tests": [],
+          "file_info": {
+            "file_name": "wow_message_parser/wowm/world/social/smsg_party_member_stats.wowm",
+            "start_position": 143,
+            "end_position": 149
+          },
+          "only_has_io_error": true,
+          "has_manual_size_field": false,
+          "manual_size_subtraction": null,
+          "prepared_objects": [
+            {
+              "name": "aura",
+              "is_elseif_flag": false,
+              "enum_part_of_separate_statements": false
+            },
+            {
+              "name": "unknown",
+              "is_elseif_flag": false,
+              "enum_part_of_separate_statements": false
+            }
+          ],
+          "optional": null
+        }
+      },
+      "tags": {
+        "version": {
+          "version_type_tag": "world",
+          "version_type": {
+            "world_version_tag": "specific",
+            "versions": [
+              {
+                "major": 2,
+                "minor": 4,
+                "patch": 3,
+                "build": 8606
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "name": "AuraMask",
+      "mask_type": "U64",
+      "capacity": 64,
+      "member": {
+        "custom_type_member_tag": "Struct",
+        "struct_data": {
+          "name": "Aura",
+          "object_type": {
+            "container_type_tag": "Struct"
+          },
+          "sizes": {
+            "constant_sized": true,
+            "minimum_size": 5,
+            "maximum_size": 5
+          },
+          "members": [
+            {
+              "struct_member_tag": "Definition",
+              "struct_member_content": {
+                "name": "aura",
+                "data_type": {
+                  "data_type_tag": "Integer",
+                  "integer_type": "U32"
+                },
+                "constant_value": null,
+                "used_as_size_in": null,
+                "size_of_fields_before_size": null,
+                "used_in_if": false,
+                "tags": {}
+              }
+            },
+            {
+              "struct_member_tag": "Definition",
+              "struct_member_content": {
+                "name": "unknown",
+                "data_type": {
+                  "data_type_tag": "Integer",
+                  "integer_type": "U8"
+                },
+                "constant_value": null,
+                "used_as_size_in": null,
+                "size_of_fields_before_size": null,
+                "used_in_if": false,
+                "tags": {}
+              }
+            }
+          ],
+          "tags": {
+            "version": {
+              "version_type_tag": "world",
+              "version_type": {
+                "world_version_tag": "specific",
+                "versions": [
+                  {
+                    "major": 3,
+                    "minor": 3,
+                    "patch": 5,
+                    "build": null
+                  }
+                ]
+              }
+            }
+          },
+          "tests": [],
+          "file_info": {
+            "file_name": "wow_message_parser/wowm/world/social/smsg_party_member_stats.wowm",
+            "start_position": 222,
+            "end_position": 228
+          },
+          "only_has_io_error": true,
+          "has_manual_size_field": false,
+          "manual_size_subtraction": null,
+          "prepared_objects": [
+            {
+              "name": "aura",
+              "is_elseif_flag": false,
+              "enum_part_of_separate_statements": false
+            },
+            {
+              "name": "unknown",
+              "is_elseif_flag": false,
+              "enum_part_of_separate_statements": false
+            }
+          ],
+          "optional": null
+        }
+      },
+      "tags": {
+        "version": {
+          "version_type_tag": "world",
+          "version_type": {
+            "world_version_tag": "specific",
+            "versions": [
+              {
+                "major": 3,
+                "minor": 3,
+                "patch": 5,
+                "build": 12340
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "name": "CacheMask",
+      "mask_type": "U32",
+      "capacity": 32,
+      "member": {
+        "custom_type_member_tag": "Integer",
+        "integer_type": "U32"
+      },
+      "tags": {
+        "version": {
+          "version_type_tag": "world",
+          "version_type": {
+            "world_version_tag": "specific",
+            "versions": [
+              {
+                "major": 3,
+                "minor": 3,
+                "patch": 5,
+                "build": 12340
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "name": "EnchantMask",
+      "mask_type": "U16",
+      "capacity": 16,
+      "member": {
+        "custom_type_member_tag": "Integer",
+        "integer_type": "U16"
+      },
+      "tags": {
+        "version": {
+          "version_type_tag": "world",
+          "version_type": {
+            "world_version_tag": "specific",
+            "versions": [
+              {
+                "major": 3,
+                "minor": 3,
+                "patch": 5,
+                "build": 12340
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "name": "InspectTalentGearMask",
+      "mask_type": "U32",
+      "capacity": 32,
+      "member": {
+        "custom_type_member_tag": "Struct",
+        "struct_data": {
+          "name": "InspectTalentGear",
+          "object_type": {
+            "container_type_tag": "Struct"
+          },
+          "sizes": {
+            "constant_sized": false,
+            "minimum_size": 13,
+            "maximum_size": 53
+          },
+          "members": [
+            {
+              "struct_member_tag": "Definition",
+              "struct_member_content": {
+                "name": "item",
+                "data_type": {
+                  "data_type_tag": "Item"
+                },
+                "constant_value": null,
+                "used_as_size_in": null,
+                "size_of_fields_before_size": null,
+                "used_in_if": false,
+                "tags": {}
+              }
+            },
+            {
+              "struct_member_tag": "Definition",
+              "struct_member_content": {
+                "name": "enchant_mask",
+                "data_type": {
+                  "data_type_tag": "EnchantMask"
+                },
+                "constant_value": null,
+                "used_as_size_in": null,
+                "size_of_fields_before_size": null,
+                "used_in_if": false,
+                "tags": {}
+              }
+            },
+            {
+              "struct_member_tag": "Definition",
+              "struct_member_content": {
+                "name": "unknown1",
+                "data_type": {
+                  "data_type_tag": "Integer",
+                  "integer_type": "U16"
+                },
+                "constant_value": null,
+                "used_as_size_in": null,
+                "size_of_fields_before_size": null,
+                "used_in_if": false,
+                "tags": {}
+              }
+            },
+            {
+              "struct_member_tag": "Definition",
+              "struct_member_content": {
+                "name": "creator",
+                "data_type": {
+                  "data_type_tag": "PackedGuid"
+                },
+                "constant_value": null,
+                "used_as_size_in": null,
+                "size_of_fields_before_size": null,
+                "used_in_if": false,
+                "tags": {}
+              }
+            },
+            {
+              "struct_member_tag": "Definition",
+              "struct_member_content": {
+                "name": "unknown2",
+                "data_type": {
+                  "data_type_tag": "Integer",
+                  "integer_type": "U32"
+                },
+                "constant_value": null,
+                "used_as_size_in": null,
+                "size_of_fields_before_size": null,
+                "used_in_if": false,
+                "tags": {}
+              }
+            }
+          ],
+          "tags": {
+            "version": {
+              "version_type_tag": "world",
+              "version_type": {
+                "world_version_tag": "specific",
+                "versions": [
+                  {
+                    "major": 3,
+                    "minor": 3,
+                    "patch": 5,
+                    "build": null
+                  }
+                ]
+              }
+            }
+          },
+          "tests": [],
+          "file_info": {
+            "file_name": "wow_message_parser/wowm/world/spell/smsg_inspect_talent.wowm",
+            "start_position": 23,
+            "end_position": 31
+          },
+          "only_has_io_error": true,
+          "has_manual_size_field": false,
+          "manual_size_subtraction": null,
+          "prepared_objects": [
+            {
+              "name": "item",
+              "is_elseif_flag": false,
+              "enum_part_of_separate_statements": false
+            },
+            {
+              "name": "enchant_mask",
+              "is_elseif_flag": false,
+              "enum_part_of_separate_statements": false
+            },
+            {
+              "name": "unknown1",
+              "is_elseif_flag": false,
+              "enum_part_of_separate_statements": false
+            },
+            {
+              "name": "creator",
+              "is_elseif_flag": false,
+              "enum_part_of_separate_statements": false
+            },
+            {
+              "name": "unknown2",
+              "is_elseif_flag": false,
+              "enum_part_of_separate_statements": false
+            }
+          ],
+          "optional": null
+        }
+      },
+      "tags": {
+        "version": {
+          "version_type_tag": "world",
+          "version_type": {
+            "world_version_tag": "specific",
+            "versions": [
+              {
+                "major": 3,
+                "minor": 3,
+                "patch": 5,
+                "build": 12340
+              }
+            ]
+          }
+        }
+      }
+    }
+  ],
   "world": {
     "flags": [
       {

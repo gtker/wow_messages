@@ -24,7 +24,7 @@ pub(crate) fn containers_to_ir(containers: &[Container], o: &Objects) -> Vec<IrC
     containers.iter().map(|a| container_to_ir(a, o)).collect()
 }
 
-fn container_to_ir_no_tests(e: &Container) -> IrContainer {
+pub(crate) fn container_to_ir_no_tests(e: &Container) -> IrContainer {
     let members = e
         .members()
         .iter()
