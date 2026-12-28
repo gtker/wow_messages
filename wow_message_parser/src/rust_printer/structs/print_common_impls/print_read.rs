@@ -133,7 +133,8 @@ fn print_read_array(
                         "let _{name}_zlib_header = crate::util::read_u16_le(&mut r)?;"
                     ));
                     s.wln("let mut decoder = &mut flate2::read::DeflateDecoder::new(r);");
-                    s.wln("decoder.read_to_end(&mut buf).map_err(crate::errors::ParseErrorKind::ZlibDecompression)?;");
+                    s.wln("// Clients will sometimes just not send the full data, so don't treat errors as errors.");
+                    s.wln("let _ = decoder.read_to_end(&mut buf);");
                 });
                 s.wln("let mut r = &buf[..];");
                 s.newline();

@@ -418,9 +418,8 @@ fn print_container_example_member(
                     bytes.next().unwrap(); // Skip header byte 1
                     bytes.next().unwrap(); // Skip header byte 2
                     let mut decoder = flate2::read::DeflateDecoder::new(bytes.as_slice());
-                    decoder
-                        .read_to_end(&mut decoded_bytes)
-                        .expect("Failed to decode ZLib compressed field.");
+                    // Clients will sometimes just not send the full data, so don't treat errors as errors.
+                    let _ = decoder.read_to_end(&mut decoded_bytes);
                 }
 
                 print_container_example_definition(

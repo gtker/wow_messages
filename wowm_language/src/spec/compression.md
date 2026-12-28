@@ -80,9 +80,32 @@ Should decompress to the following bytes:
 0, 0, 0, 0, // [11].AddonInfo.addon_extra_crc: u32
 ```
 
-But the following bytes (missing the last part of the Adler32 CRC check 0xA3):
+## Truncated data from the client
 
-```
+The client never sends more compressed bytes than the size of the decompressed data.
+If the compressed data is larger than the decompressed data, which happens for small or incompressible data, the client
+cuts the compressed data off at the decompressed size.
+This is likely because the client compresses into a buffer the size of the decompressed data and sends the full buffer
+even when compression fails because the buffer is too small.
+
+Depending on how much is missing, this has different consequences:
+
+* If only (part of) the 4 byte Adler32 checksum is missing, all data can be decompressed, but the checksum cannot be
+  verified.
+* If part of the deflate stream is also missing, the end of the data is lost and only a prefix of the data can be
+  decompressed.
+
+The decompressed size field still contains the full size of the original data, so it can not be used to verify the
+decompressed data.
+
+Decompressors must therefore ignore a missing checksum and treat an unexpected end of the compressed data as the end of
+the data, instead of failing.
+
+### Missing checksum
+
+The following bytes (decompressed size of 60 (`0x3C`), missing the last byte of the Adler32 checksum, `0xA3`):
+
+```text
 0x78, 0x01, 0x73, 0x2B, 0x4A, 0xCC, 0x4D, 0xB5,
 0x52, 0x70, 0xCE, 0x48, 0x2C, 0x71, 0x03, 0x31, 0x8D, 0xB8, 0xC0, 0x94, 0x4F, 0x6A, 0x59, 0x6A,
 0x8E, 0x95, 0x82, 0x09, 0x57, 0x84, 0x95, 0x82, 0xB1, 0x11, 0x57, 0xA4, 0x95, 0x82, 0xAE, 0xA9,
@@ -90,11 +113,32 @@ But the following bytes (missing the last part of the Adler32 CRC check 0xA3):
 0x00, 0x27, 0x5A, 0x0F,
 ```
 
-should parse into the following because of an error in the client where the CRC checks can be excluded:
+should decompress into the full 60 bytes:
 
-```
+```text
 70, 114, 97, 109, 101, 58, 32, 67, 104, 97, 116, 70, 114, 97, 109, 101, 50, 10, 70, 114, 97, 109, 101, 76, 101, 118, 101, 108, 58, 32, 52, 10, 88, 58, 32, 51, 50, 10, 89, 58, 32, 45, 53, 52, 54, 10, 87, 58, 32, 52, 51, 48, 10, 72, 58, 32, 49, 50, 48, 10
 ```
+
+### Missing end of the data
+
+The following bytes (decompressed size of 52 (`0x34`), missing the last 8 bytes of the compressed data,
+`0xE1, 0xE5, 0x02, 0x00, 0xA6, 0xC4, 0x0F, 0x46`):
+
+```text
+0x78, 0x01, 0xF3, 0x75, 0x74, 0x0E, 0xF2, 0x57,
+0x30, 0x54, 0x50, 0xF2, 0xCE, 0xCC, 0xC9, 0x51, 0x28, 0x49, 0x2C, 0x4A, 0x4F, 0x2D, 0x51, 0x52,
+0x70, 0x4C, 0xCA, 0xCC, 0xC9, 0x2C, 0xA9, 0x8C, 0x77, 0xCC, 0x4D, 0x2A, 0x2D, 0xCE, 0xE0, 0xE5,
+0xD2, 0x2F, 0x56, 0xD0, 0x4B, 0xC9, 0x4C, 0xE5, 0xE5, 0x72, 0xF5, 0x73,
+```
+
+should decompress into only the first 49 bytes (`MACRO 1 "Kill target" Ability_Ambush\r\n/s .die\r\nEN`).
+The final 3 bytes (`D\r\n`) are not present in the message and can not be recovered:
+
+```text
+77, 65, 67, 82, 79, 32, 49, 32, 34, 75, 105, 108, 108, 32, 116, 97, 114, 103, 101, 116, 34, 32, 65, 98, 105, 108, 105, 116, 121, 95, 65, 109, 98, 117, 115, 104, 13, 10, 47, 115, 32, 46, 100, 105, 101, 13, 10, 69, 78
+```
+
+## Decompressing in Python
 
 The Python standard library has a `zlib` module which can be used for this:
 
@@ -114,6 +158,16 @@ decompressed_data = zlib.decompress(data)
 
 compressed_data = zlib.compress(decompressed_data)
 ```
+
+`zlib.decompress` raises an error for truncated data from the client.
+`zlib.decompressobj` returns everything that could be decompressed instead:
+
+```python
+def decompress_truncated(data: bytes) -> bytes:
+    return zlib.decompressobj().decompress(data)
+```
+
+## Creating uncompressed zlib streams
 
 In order to create an uncompressed zlib stream, the following python code can be used:
 

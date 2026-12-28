@@ -88,7 +88,8 @@ impl CMSG_GMTICKET_CREATE {
                     if compressed_chat_data_decompressed_size != 0 {
                         let _compressed_chat_data_zlib_header = crate::util::read_u16_le(&mut r)?;
                         let mut decoder = &mut flate2::read::DeflateDecoder::new(r);
-                        decoder.read_to_end(&mut buf).map_err(crate::errors::ParseErrorKind::ZlibDecompression)?;
+                        // Clients will sometimes just not send the full data, so don't treat errors as errors.
+                        let _ = decoder.read_to_end(&mut buf);
                     }
                     let mut r = &buf[..];
 

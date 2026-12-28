@@ -333,6 +333,17 @@ Actual message sent by client where the last 0xA3 byte of the Adler32 checksum o
 68, 10, 10, 90, 79, 78, 69, 67, 72, 65, 78, 78, 69, 76, 83, 32, 48, 10, 10, 69, 
 78, 68, 10, 10, // compressed_data: u8[-]
 ```
+#### Example 5
+
+```c
+0, 64, // size
+11, 2, 0, 0, // opcode (523)
+4, 0, 0, 0, // data_type: AccountDataType GLOBAL_MACROS_CACHE (4)
+52, 0, 0, 0, // compressed_data_decompressed_size: u32
+77, 65, 67, 82, 79, 32, 49, 32, 34, 75, 105, 108, 108, 32, 116, 97, 114, 103, 101, 
+116, 34, 32, 65, 98, 105, 108, 105, 116, 121, 95, 65, 109, 98, 117, 115, 104, 13, 
+10, 47, 115, 32, 46, 100, 105, 101, 13, 10, 69, 78, // compressed_data: u8[-]
+```
 ## Client Version 3.3.5
 
 Respond with [SMSG_UPDATE_ACCOUNT_DATA_COMPLETE](./smsg_update_account_data_complete.md)

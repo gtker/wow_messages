@@ -57,7 +57,6 @@ impl Error for ParseError {
             ParseErrorKind::DateTime(e) => Some(e),
             ParseErrorKind::InvalidSize { .. } => None,
             ParseErrorKind::AllocationTooLargeError(_) => None,
-            ParseErrorKind::ZlibDecompression(e) => Some(e),
             ParseErrorKind::ReadImplementationCanNotBeImplemented => None,
         }
     }
@@ -120,7 +119,6 @@ pub enum ParseErrorKind {
     InvalidSize,
     BufferSizeTooSmall(std::io::Error),
     AllocationTooLargeError(u64),
-    ZlibDecompression(std::io::Error),
     ReadImplementationCanNotBeImplemented,
 }
 
@@ -138,7 +136,6 @@ impl Display for ParseErrorKind {
             ParseErrorKind::AllocationTooLargeError(i) => {
                 write!(f, "message attempts to allocate buffer of size {i}")
             }
-            ParseErrorKind::ZlibDecompression(i) => write!(f, "zlib decompression error: '{i}'"),
             ParseErrorKind::ReadImplementationCanNotBeImplemented => {
                 f.write_str("Message contains AddonArray which can not be parsed without external knowledge. See https://github.com/gtker/wow_messages/issues/32.")
             }
