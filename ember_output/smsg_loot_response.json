@@ -27,22 +27,24 @@
             }
           ]
         }
+      ],
+      "else": [
+        {
+          "name": "gold",
+          "type": "Gold"
+        },
+        {
+          "name": "amount_of_items",
+          "type": "uint8"
+        },
+        {
+          "name": "items",
+          "type": "LootItem",
+          "array": {
+            "count_field": "amount_of_items"
+          }
+        }
       ]
-    },
-    {
-      "name": "gold",
-      "type": "Gold"
-    },
-    {
-      "name": "amount_of_items",
-      "type": "uint8"
-    },
-    {
-      "name": "items",
-      "type": "LootItem",
-      "array": {
-        "count_field": "amount_of_items"
-      }
     }
   ]
 }

@@ -125,10 +125,11 @@ smsg SMSG_LOOT_RESPONSE = 0x0160 {
     LootMethod loot_method;
     if (loot_method == ERROR) {
         LootMethodError loot_error;
+    } else {
+        Gold gold;
+        u8 amount_of_items;
+        LootItem[amount_of_items] items;
     }
-    Gold gold;
-    u8 amount_of_items;
-    LootItem[amount_of_items] items;
 } {
     versions = "1 2";
 }
@@ -138,10 +139,25 @@ smsg SMSG_LOOT_RESPONSE = 0x0160 {
     LootMethod loot_method;
     if (loot_method == ERROR) {
         LootMethodError loot_error;
+    } else {
+        Gold gold;
+        u8 amount_of_items;
+        LootItem[amount_of_items] items;
     }
-    Gold gold;
-    u8 amount_of_items;
-    LootItem[amount_of_items] items;
 } {
     versions = "3.3.5";
+}
+
+test SMSG_LOOT_RESPONSE {
+    guid = 0xF130002D8A00DD8D;
+    loot_method = ERROR;
+    loot_error = TOO_FAR;
+} [
+    0x00, 0x0C, /* size */
+    0x60, 0x01, /* opcode */
+    0x8D, 0xDD, 0x00, 0x8A, 0x2D, 0x00, 0x30, 0xF1, /* guid */
+    0x00, /* loot_method */
+    0x04, /* loot_error */
+] {
+    versions = "1.12";
 }

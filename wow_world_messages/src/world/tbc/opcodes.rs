@@ -10059,7 +10059,6 @@ impl ServerOpcodeMessage {
             Self::SMSG_SPELLHEALLOG(c) => crate::Message::to_test_case_string(c.as_ref()),
             Self::SMSG_BINDPOINTUPDATE(c) => crate::Message::to_test_case_string(c.as_ref()),
             Self::SMSG_PLAYERBOUND(c) => crate::Message::to_test_case_string(c.as_ref()),
-            Self::SMSG_LOOT_RESPONSE(c) => crate::Message::to_test_case_string(c.as_ref()),
             Self::SMSG_ITEM_PUSH_RESULT(c) => crate::Message::to_test_case_string(c.as_ref()),
             Self::SMSG_DUEL_OUTOFBOUNDS => crate::Message::to_test_case_string(&SMSG_DUEL_OUTOFBOUNDS{}),
             Self::SMSG_DUEL_INBOUNDS => crate::Message::to_test_case_string(&SMSG_DUEL_INBOUNDS{}),

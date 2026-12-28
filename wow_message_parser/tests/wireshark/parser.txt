@@ -5437,18 +5437,20 @@
             if (loot_method == LOOT_METHOD_ERROR) {
                 ptvcursor_add(ptv, hf_woww_loot_method_error, 1, ENC_LITTLE_ENDIAN);
             }
-            ptvcursor_add(ptv, hf_woww_gold, 4, ENC_LITTLE_ENDIAN);
-            ptvcursor_add_ret_uint(ptv, hf_woww_amount_of_items, 1, ENC_LITTLE_ENDIAN, &amount_of_items);
-            for (uint32_t i1 = 0; i1 < amount_of_items; ++i1) {
-                ptvcursor_add_text_with_subtree(ptv, SUBTREE_UNDEFINED_LENGTH, ett_message, "LootItem %i", i1);
-                ptvcursor_add(ptv, hf_woww_index, 1, ENC_LITTLE_ENDIAN);
-                ptvcursor_add(ptv, hf_woww_item, 4, ENC_LITTLE_ENDIAN);
-                ptvcursor_add(ptv, hf_woww_count, 4, ENC_LITTLE_ENDIAN);
-                ptvcursor_add(ptv, hf_woww_display_id, 4, ENC_LITTLE_ENDIAN);
-                ptvcursor_add(ptv, hf_woww_unknown_int, 4, ENC_LITTLE_ENDIAN);
-                ptvcursor_add(ptv, hf_woww_random_property_id, 4, ENC_LITTLE_ENDIAN);
-                ptvcursor_add(ptv, hf_woww_loot_slot_type, 1, ENC_LITTLE_ENDIAN);
-                ptvcursor_pop_subtree(ptv);
+            else {
+                ptvcursor_add(ptv, hf_woww_gold, 4, ENC_LITTLE_ENDIAN);
+                ptvcursor_add_ret_uint(ptv, hf_woww_amount_of_items, 1, ENC_LITTLE_ENDIAN, &amount_of_items);
+                for (uint32_t i1 = 0; i1 < amount_of_items; ++i1) {
+                    ptvcursor_add_text_with_subtree(ptv, SUBTREE_UNDEFINED_LENGTH, ett_message, "LootItem %i", i1);
+                    ptvcursor_add(ptv, hf_woww_index, 1, ENC_LITTLE_ENDIAN);
+                    ptvcursor_add(ptv, hf_woww_item, 4, ENC_LITTLE_ENDIAN);
+                    ptvcursor_add(ptv, hf_woww_count, 4, ENC_LITTLE_ENDIAN);
+                    ptvcursor_add(ptv, hf_woww_display_id, 4, ENC_LITTLE_ENDIAN);
+                    ptvcursor_add(ptv, hf_woww_unknown_int, 4, ENC_LITTLE_ENDIAN);
+                    ptvcursor_add(ptv, hf_woww_random_property_id, 4, ENC_LITTLE_ENDIAN);
+                    ptvcursor_add(ptv, hf_woww_loot_slot_type, 1, ENC_LITTLE_ENDIAN);
+                    ptvcursor_pop_subtree(ptv);
+                }
             }
             break;
         case SMSG_LOOT_ROLL:

@@ -6,7 +6,7 @@ use crate::wrath::{
     LootItem, LootMethod, LootMethodError,
 };
 
-/// Auto generated from the original `wowm` in file [`wow_message_parser/wowm/world/loot/smsg_loot_response.wowm:136`](https://github.com/gtker/wow_messages/tree/main/wow_message_parser/wowm/world/loot/smsg_loot_response.wowm#L136):
+/// Auto generated from the original `wowm` in file [`wow_message_parser/wowm/world/loot/smsg_loot_response.wowm:137`](https://github.com/gtker/wow_messages/tree/main/wow_message_parser/wowm/world/loot/smsg_loot_response.wowm#L137):
 /// ```text
 /// smsg SMSG_LOOT_RESPONSE = 0x0160 {
 ///     Guid guid;
@@ -14,23 +14,23 @@ use crate::wrath::{
 ///     if (loot_method == ERROR) {
 ///         LootMethodError loot_error;
 ///     }
-///     Gold gold;
-///     u8 amount_of_items;
-///     LootItem[amount_of_items] items;
+///     else {
+///         Gold gold;
+///         u8 amount_of_items;
+///         LootItem[amount_of_items] items;
+///     }
 /// }
 /// ```
 #[derive(Debug, Clone, PartialEq, Eq, Hash, PartialOrd, Ord, Default)]
 pub struct SMSG_LOOT_RESPONSE {
     pub guid: Guid,
     pub loot_method: SMSG_LOOT_RESPONSE_LootMethod,
-    pub gold: Gold,
-    pub items: Vec<LootItem>,
 }
 
 impl crate::private::Sealed for SMSG_LOOT_RESPONSE {}
 impl SMSG_LOOT_RESPONSE {
     fn read_inner(mut r: &mut &[u8], body_size: u32) -> Result<Self, crate::errors::ParseErrorKind> {
-        if !(14..=5647).contains(&body_size) {
+        if !(10..=5646).contains(&body_size) {
             return Err(crate::errors::ParseErrorKind::InvalidSize);
         }
 
@@ -49,36 +49,179 @@ impl SMSG_LOOT_RESPONSE {
                     loot_error,
                 }
             }
-            LootMethod::Corpse => SMSG_LOOT_RESPONSE_LootMethod::Corpse,
-            LootMethod::Pickpocketing => SMSG_LOOT_RESPONSE_LootMethod::Pickpocketing,
-            LootMethod::Fishing => SMSG_LOOT_RESPONSE_LootMethod::Fishing,
-            LootMethod::Disenchanting => SMSG_LOOT_RESPONSE_LootMethod::Disenchanting,
-            LootMethod::Skinning => SMSG_LOOT_RESPONSE_LootMethod::Skinning,
-            LootMethod::Fishinghole => SMSG_LOOT_RESPONSE_LootMethod::Fishinghole,
-            LootMethod::FishingFail => SMSG_LOOT_RESPONSE_LootMethod::FishingFail,
-            LootMethod::Insignia => SMSG_LOOT_RESPONSE_LootMethod::Insignia,
-        };
+            LootMethod::Corpse => {
+                // gold: Gold
+                let gold = Gold::new(crate::util::read_u32_le(&mut r)?);
 
-        // gold: Gold
-        let gold = Gold::new(crate::util::read_u32_le(&mut r)?);
+                // amount_of_items: u8
+                let amount_of_items = crate::util::read_u8_le(&mut r)?;
 
-        // amount_of_items: u8
-        let amount_of_items = crate::util::read_u8_le(&mut r)?;
+                // items: LootItem[amount_of_items]
+                let items = {
+                    let mut items = Vec::with_capacity(amount_of_items as usize);
+                    for _ in 0..amount_of_items {
+                        items.push(LootItem::read(&mut r)?);
+                    }
+                    items
+                };
 
-        // items: LootItem[amount_of_items]
-        let items = {
-            let mut items = Vec::with_capacity(amount_of_items as usize);
-            for _ in 0..amount_of_items {
-                items.push(LootItem::read(&mut r)?);
+                SMSG_LOOT_RESPONSE_LootMethod::Corpse {
+                    gold,
+                    items,
+                }
             }
-            items
+            LootMethod::Pickpocketing => {
+                // gold: Gold
+                let gold = Gold::new(crate::util::read_u32_le(&mut r)?);
+
+                // amount_of_items: u8
+                let amount_of_items = crate::util::read_u8_le(&mut r)?;
+
+                // items: LootItem[amount_of_items]
+                let items = {
+                    let mut items = Vec::with_capacity(amount_of_items as usize);
+                    for _ in 0..amount_of_items {
+                        items.push(LootItem::read(&mut r)?);
+                    }
+                    items
+                };
+
+                SMSG_LOOT_RESPONSE_LootMethod::Pickpocketing {
+                    gold,
+                    items,
+                }
+            }
+            LootMethod::Fishing => {
+                // gold: Gold
+                let gold = Gold::new(crate::util::read_u32_le(&mut r)?);
+
+                // amount_of_items: u8
+                let amount_of_items = crate::util::read_u8_le(&mut r)?;
+
+                // items: LootItem[amount_of_items]
+                let items = {
+                    let mut items = Vec::with_capacity(amount_of_items as usize);
+                    for _ in 0..amount_of_items {
+                        items.push(LootItem::read(&mut r)?);
+                    }
+                    items
+                };
+
+                SMSG_LOOT_RESPONSE_LootMethod::Fishing {
+                    gold,
+                    items,
+                }
+            }
+            LootMethod::Disenchanting => {
+                // gold: Gold
+                let gold = Gold::new(crate::util::read_u32_le(&mut r)?);
+
+                // amount_of_items: u8
+                let amount_of_items = crate::util::read_u8_le(&mut r)?;
+
+                // items: LootItem[amount_of_items]
+                let items = {
+                    let mut items = Vec::with_capacity(amount_of_items as usize);
+                    for _ in 0..amount_of_items {
+                        items.push(LootItem::read(&mut r)?);
+                    }
+                    items
+                };
+
+                SMSG_LOOT_RESPONSE_LootMethod::Disenchanting {
+                    gold,
+                    items,
+                }
+            }
+            LootMethod::Skinning => {
+                // gold: Gold
+                let gold = Gold::new(crate::util::read_u32_le(&mut r)?);
+
+                // amount_of_items: u8
+                let amount_of_items = crate::util::read_u8_le(&mut r)?;
+
+                // items: LootItem[amount_of_items]
+                let items = {
+                    let mut items = Vec::with_capacity(amount_of_items as usize);
+                    for _ in 0..amount_of_items {
+                        items.push(LootItem::read(&mut r)?);
+                    }
+                    items
+                };
+
+                SMSG_LOOT_RESPONSE_LootMethod::Skinning {
+                    gold,
+                    items,
+                }
+            }
+            LootMethod::Fishinghole => {
+                // gold: Gold
+                let gold = Gold::new(crate::util::read_u32_le(&mut r)?);
+
+                // amount_of_items: u8
+                let amount_of_items = crate::util::read_u8_le(&mut r)?;
+
+                // items: LootItem[amount_of_items]
+                let items = {
+                    let mut items = Vec::with_capacity(amount_of_items as usize);
+                    for _ in 0..amount_of_items {
+                        items.push(LootItem::read(&mut r)?);
+                    }
+                    items
+                };
+
+                SMSG_LOOT_RESPONSE_LootMethod::Fishinghole {
+                    gold,
+                    items,
+                }
+            }
+            LootMethod::FishingFail => {
+                // gold: Gold
+                let gold = Gold::new(crate::util::read_u32_le(&mut r)?);
+
+                // amount_of_items: u8
+                let amount_of_items = crate::util::read_u8_le(&mut r)?;
+
+                // items: LootItem[amount_of_items]
+                let items = {
+                    let mut items = Vec::with_capacity(amount_of_items as usize);
+                    for _ in 0..amount_of_items {
+                        items.push(LootItem::read(&mut r)?);
+                    }
+                    items
+                };
+
+                SMSG_LOOT_RESPONSE_LootMethod::FishingFail {
+                    gold,
+                    items,
+                }
+            }
+            LootMethod::Insignia => {
+                // gold: Gold
+                let gold = Gold::new(crate::util::read_u32_le(&mut r)?);
+
+                // amount_of_items: u8
+                let amount_of_items = crate::util::read_u8_le(&mut r)?;
+
+                // items: LootItem[amount_of_items]
+                let items = {
+                    let mut items = Vec::with_capacity(amount_of_items as usize);
+                    for _ in 0..amount_of_items {
+                        items.push(LootItem::read(&mut r)?);
+                    }
+                    items
+                };
+
+                SMSG_LOOT_RESPONSE_LootMethod::Insignia {
+                    gold,
+                    items,
+                }
+            }
         };
 
         Ok(Self {
             guid,
             loot_method: loot_method_if,
-            gold,
-            items,
         })
     }
 
@@ -111,18 +254,134 @@ impl crate::Message for SMSG_LOOT_RESPONSE {
                 w.write_all(&(loot_error.as_int().to_le_bytes()))?;
 
             }
-            _ => {}
-        }
+            SMSG_LOOT_RESPONSE_LootMethod::Corpse {
+                gold,
+                items,
+            } => {
+                // gold: Gold
+                w.write_all((gold.as_int()).to_le_bytes().as_slice())?;
 
-        // gold: Gold
-        w.write_all((self.gold.as_int()).to_le_bytes().as_slice())?;
+                // amount_of_items: u8
+                w.write_all(&(items.len() as u8).to_le_bytes())?;
 
-        // amount_of_items: u8
-        w.write_all(&(self.items.len() as u8).to_le_bytes())?;
+                // items: LootItem[amount_of_items]
+                for i in items.iter() {
+                    i.write_into_vec(&mut w)?;
+                }
 
-        // items: LootItem[amount_of_items]
-        for i in self.items.iter() {
-            i.write_into_vec(&mut w)?;
+            }
+            SMSG_LOOT_RESPONSE_LootMethod::Pickpocketing {
+                gold,
+                items,
+            } => {
+                // gold: Gold
+                w.write_all((gold.as_int()).to_le_bytes().as_slice())?;
+
+                // amount_of_items: u8
+                w.write_all(&(items.len() as u8).to_le_bytes())?;
+
+                // items: LootItem[amount_of_items]
+                for i in items.iter() {
+                    i.write_into_vec(&mut w)?;
+                }
+
+            }
+            SMSG_LOOT_RESPONSE_LootMethod::Fishing {
+                gold,
+                items,
+            } => {
+                // gold: Gold
+                w.write_all((gold.as_int()).to_le_bytes().as_slice())?;
+
+                // amount_of_items: u8
+                w.write_all(&(items.len() as u8).to_le_bytes())?;
+
+                // items: LootItem[amount_of_items]
+                for i in items.iter() {
+                    i.write_into_vec(&mut w)?;
+                }
+
+            }
+            SMSG_LOOT_RESPONSE_LootMethod::Disenchanting {
+                gold,
+                items,
+            } => {
+                // gold: Gold
+                w.write_all((gold.as_int()).to_le_bytes().as_slice())?;
+
+                // amount_of_items: u8
+                w.write_all(&(items.len() as u8).to_le_bytes())?;
+
+                // items: LootItem[amount_of_items]
+                for i in items.iter() {
+                    i.write_into_vec(&mut w)?;
+                }
+
+            }
+            SMSG_LOOT_RESPONSE_LootMethod::Skinning {
+                gold,
+                items,
+            } => {
+                // gold: Gold
+                w.write_all((gold.as_int()).to_le_bytes().as_slice())?;
+
+                // amount_of_items: u8
+                w.write_all(&(items.len() as u8).to_le_bytes())?;
+
+                // items: LootItem[amount_of_items]
+                for i in items.iter() {
+                    i.write_into_vec(&mut w)?;
+                }
+
+            }
+            SMSG_LOOT_RESPONSE_LootMethod::Fishinghole {
+                gold,
+                items,
+            } => {
+                // gold: Gold
+                w.write_all((gold.as_int()).to_le_bytes().as_slice())?;
+
+                // amount_of_items: u8
+                w.write_all(&(items.len() as u8).to_le_bytes())?;
+
+                // items: LootItem[amount_of_items]
+                for i in items.iter() {
+                    i.write_into_vec(&mut w)?;
+                }
+
+            }
+            SMSG_LOOT_RESPONSE_LootMethod::FishingFail {
+                gold,
+                items,
+            } => {
+                // gold: Gold
+                w.write_all((gold.as_int()).to_le_bytes().as_slice())?;
+
+                // amount_of_items: u8
+                w.write_all(&(items.len() as u8).to_le_bytes())?;
+
+                // items: LootItem[amount_of_items]
+                for i in items.iter() {
+                    i.write_into_vec(&mut w)?;
+                }
+
+            }
+            SMSG_LOOT_RESPONSE_LootMethod::Insignia {
+                gold,
+                items,
+            } => {
+                // gold: Gold
+                w.write_all((gold.as_int()).to_le_bytes().as_slice())?;
+
+                // amount_of_items: u8
+                w.write_all(&(items.len() as u8).to_le_bytes())?;
+
+                // items: LootItem[amount_of_items]
+                for i in items.iter() {
+                    i.write_into_vec(&mut w)?;
+                }
+
+            }
         }
 
         Ok(())
@@ -141,31 +400,54 @@ impl SMSG_LOOT_RESPONSE {
     pub(crate) fn size(&self) -> usize {
         8 // guid: Guid
         + self.loot_method.size() // loot_method: SMSG_LOOT_RESPONSE_LootMethod
-        + 4 // gold: Gold
-        + 1 // amount_of_items: u8
-        + self.items.len() * 22 // items: LootItem[amount_of_items]
     }
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord)]
+#[derive(Debug, Clone, PartialEq, Eq, Hash, PartialOrd, Ord)]
 pub enum SMSG_LOOT_RESPONSE_LootMethod {
     ErrorX {
         loot_error: LootMethodError,
     },
-    Corpse,
-    Pickpocketing,
-    Fishing,
-    Disenchanting,
-    Skinning,
-    Fishinghole,
-    FishingFail,
-    Insignia,
+    Corpse {
+        gold: Gold,
+        items: Vec<LootItem>,
+    },
+    Pickpocketing {
+        gold: Gold,
+        items: Vec<LootItem>,
+    },
+    Fishing {
+        gold: Gold,
+        items: Vec<LootItem>,
+    },
+    Disenchanting {
+        gold: Gold,
+        items: Vec<LootItem>,
+    },
+    Skinning {
+        gold: Gold,
+        items: Vec<LootItem>,
+    },
+    Fishinghole {
+        gold: Gold,
+        items: Vec<LootItem>,
+    },
+    FishingFail {
+        gold: Gold,
+        items: Vec<LootItem>,
+    },
+    Insignia {
+        gold: Gold,
+        items: Vec<LootItem>,
+    },
 }
 
 impl Default for SMSG_LOOT_RESPONSE_LootMethod {
     fn default() -> Self {
         // First enumerator without any fields
-        Self::Corpse
+        Self::ErrorX {
+            loot_error: Default::default(),
+        }
     }
 }
 
@@ -173,14 +455,14 @@ impl SMSG_LOOT_RESPONSE_LootMethod {
     pub(crate) const fn as_int(&self) -> u8 {
         match self {
             Self::ErrorX { .. } => 0,
-            Self::Corpse => 1,
-            Self::Pickpocketing => 2,
-            Self::Fishing => 3,
-            Self::Disenchanting => 4,
-            Self::Skinning => 6,
-            Self::Fishinghole => 20,
-            Self::FishingFail => 21,
-            Self::Insignia => 22,
+            Self::Corpse { .. } => 1,
+            Self::Pickpocketing { .. } => 2,
+            Self::Fishing { .. } => 3,
+            Self::Disenchanting { .. } => 4,
+            Self::Skinning { .. } => 6,
+            Self::Fishinghole { .. } => 20,
+            Self::FishingFail { .. } => 21,
+            Self::Insignia { .. } => 22,
         }
     }
 
@@ -190,20 +472,20 @@ impl std::fmt::Display for SMSG_LOOT_RESPONSE_LootMethod {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         match self {
             Self::ErrorX{ .. } => f.write_str("ErrorX"),
-            Self::Corpse => f.write_str("Corpse"),
-            Self::Pickpocketing => f.write_str("Pickpocketing"),
-            Self::Fishing => f.write_str("Fishing"),
-            Self::Disenchanting => f.write_str("Disenchanting"),
-            Self::Skinning => f.write_str("Skinning"),
-            Self::Fishinghole => f.write_str("Fishinghole"),
-            Self::FishingFail => f.write_str("FishingFail"),
-            Self::Insignia => f.write_str("Insignia"),
+            Self::Corpse{ .. } => f.write_str("Corpse"),
+            Self::Pickpocketing{ .. } => f.write_str("Pickpocketing"),
+            Self::Fishing{ .. } => f.write_str("Fishing"),
+            Self::Disenchanting{ .. } => f.write_str("Disenchanting"),
+            Self::Skinning{ .. } => f.write_str("Skinning"),
+            Self::Fishinghole{ .. } => f.write_str("Fishinghole"),
+            Self::FishingFail{ .. } => f.write_str("FishingFail"),
+            Self::Insignia{ .. } => f.write_str("Insignia"),
         }
     }
 }
 
 impl SMSG_LOOT_RESPONSE_LootMethod {
-    pub(crate) const fn size(&self) -> usize {
+    pub(crate) fn size(&self) -> usize {
         match self {
             Self::ErrorX {
                 ..
@@ -211,7 +493,78 @@ impl SMSG_LOOT_RESPONSE_LootMethod {
                 1
                 + 1 // loot_error: LootMethodError
             }
-            _ => 1,
+            Self::Corpse {
+                items,
+                ..
+            } => {
+                1
+                + 1 // amount_of_items: u8
+                + 4 // gold: Gold
+                + items.len() * 22 // items: LootItem[amount_of_items]
+            }
+            Self::Pickpocketing {
+                items,
+                ..
+            } => {
+                1
+                + 1 // amount_of_items: u8
+                + 4 // gold: Gold
+                + items.len() * 22 // items: LootItem[amount_of_items]
+            }
+            Self::Fishing {
+                items,
+                ..
+            } => {
+                1
+                + 1 // amount_of_items: u8
+                + 4 // gold: Gold
+                + items.len() * 22 // items: LootItem[amount_of_items]
+            }
+            Self::Disenchanting {
+                items,
+                ..
+            } => {
+                1
+                + 1 // amount_of_items: u8
+                + 4 // gold: Gold
+                + items.len() * 22 // items: LootItem[amount_of_items]
+            }
+            Self::Skinning {
+                items,
+                ..
+            } => {
+                1
+                + 1 // amount_of_items: u8
+                + 4 // gold: Gold
+                + items.len() * 22 // items: LootItem[amount_of_items]
+            }
+            Self::Fishinghole {
+                items,
+                ..
+            } => {
+                1
+                + 1 // amount_of_items: u8
+                + 4 // gold: Gold
+                + items.len() * 22 // items: LootItem[amount_of_items]
+            }
+            Self::FishingFail {
+                items,
+                ..
+            } => {
+                1
+                + 1 // amount_of_items: u8
+                + 4 // gold: Gold
+                + items.len() * 22 // items: LootItem[amount_of_items]
+            }
+            Self::Insignia {
+                items,
+                ..
+            } => {
+                1
+                + 1 // amount_of_items: u8
+                + 4 // gold: Gold
+                + items.len() * 22 // items: LootItem[amount_of_items]
+            }
         }
     }
 }
@@ -234,19 +587,20 @@ mod test {
     pub(crate) fn expected0() -> SMSG_LOOT_RESPONSE {
         SMSG_LOOT_RESPONSE {
             guid: Guid::new(0x1),
-            loot_method: SMSG_LOOT_RESPONSE_LootMethod::Corpse,
-            gold: Gold::try_from(0x0).unwrap(),
-            items: vec![
-                LootItem {
-                    index: 0x0,
-                    item: 0x75,
-                    count: 0x1,
-                    display_id: 0x0,
-                    random_suffix: 0x0,
-                    random_property: 0x0,
-                    ty: LootSlotType::TypeAllowLoot,
-                },
-            ],
+            loot_method: SMSG_LOOT_RESPONSE_LootMethod::Corpse {
+                gold: Gold::try_from(0x0).unwrap(),
+                items: vec![
+                    LootItem {
+                        index: 0x0,
+                        item: 0x75,
+                        count: 0x1,
+                        display_id: 0x0,
+                        random_suffix: 0x0,
+                        random_property: 0x0,
+                        ty: LootSlotType::TypeAllowLoot,
+                    },
+                ],
+            },
         }
 
     }

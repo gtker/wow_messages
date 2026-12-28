@@ -8317,7 +8317,6 @@ impl ServerOpcodeMessage {
             Self::SMSG_ATTACKSWING_DEADTARGET => crate::Message::to_test_case_string(&SMSG_ATTACKSWING_DEADTARGET{}),
             Self::SMSG_ATTACKSWING_CANT_ATTACK => crate::Message::to_test_case_string(&SMSG_ATTACKSWING_CANT_ATTACK{}),
             Self::SMSG_PLAYERBOUND(c) => crate::Message::to_test_case_string(c.as_ref()),
-            Self::SMSG_LOOT_RESPONSE(c) => crate::Message::to_test_case_string(c.as_ref()),
             Self::SMSG_DUEL_OUTOFBOUNDS => crate::Message::to_test_case_string(&SMSG_DUEL_OUTOFBOUNDS{}),
             Self::SMSG_DUEL_INBOUNDS => crate::Message::to_test_case_string(&SMSG_DUEL_INBOUNDS{}),
             Self::SMSG_MOUNTSPECIAL_ANIM(c) => crate::Message::to_test_case_string(c),

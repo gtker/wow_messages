@@ -22272,9 +22272,9 @@
       },
       "messages": 634,
       "implemented_messages": 634,
-      "messages_with_tests": 377,
+      "messages_with_tests": 378,
       "implemented_percentage": 100.0,
-      "tests_percentage": 59.463722
+      "tests_percentage": 59.621452
     },
     {
       "version": {
@@ -22285,9 +22285,9 @@
       },
       "messages": 746,
       "implemented_messages": 746,
-      "messages_with_tests": 222,
+      "messages_with_tests": 223,
       "implemented_percentage": 100.0,
-      "tests_percentage": 29.758713
+      "tests_percentage": 29.892761
     },
     {
       "version": {
@@ -569946,8 +569946,8 @@
         },
         "sizes": {
           "constant_sized": false,
-          "minimum_size": 14,
-          "maximum_size": 5647
+          "minimum_size": 10,
+          "maximum_size": 5646
         },
         "members": [
           {
@@ -570063,7 +570063,331 @@
                   }
                 }
               ],
-              "else_if_statements": [],
+              "else_if_statements": [
+                {
+                  "variable_name": "loot_method",
+                  "values": [
+                    "CORPSE",
+                    "PICKPOCKETING",
+                    "FISHING",
+                    "DISENCHANTING",
+                    "SKINNING",
+                    "FISHINGHOLE",
+                    "FISHING_FAIL",
+                    "INSIGNIA"
+                  ],
+                  "members": [
+                    {
+                      "struct_member_tag": "Definition",
+                      "struct_member_content": {
+                        "name": "gold",
+                        "data_type": {
+                          "data_type_tag": "Gold"
+                        },
+                        "constant_value": null,
+                        "used_as_size_in": null,
+                        "size_of_fields_before_size": null,
+                        "used_in_if": false,
+                        "tags": {}
+                      }
+                    },
+                    {
+                      "struct_member_tag": "Definition",
+                      "struct_member_content": {
+                        "name": "amount_of_items",
+                        "data_type": {
+                          "data_type_tag": "Integer",
+                          "integer_type": "U8"
+                        },
+                        "constant_value": null,
+                        "used_as_size_in": "items",
+                        "size_of_fields_before_size": null,
+                        "used_in_if": false,
+                        "tags": {}
+                      }
+                    },
+                    {
+                      "struct_member_tag": "Definition",
+                      "struct_member_content": {
+                        "name": "items",
+                        "data_type": {
+                          "data_type_tag": "Array",
+                          "inner_type": {
+                            "array_type_tag": "Struct",
+                            "struct_data": {
+                              "name": "LootItem",
+                              "object_type": {
+                                "container_type_tag": "Struct"
+                              },
+                              "sizes": {
+                                "constant_sized": true,
+                                "minimum_size": 22,
+                                "maximum_size": 22
+                              },
+                              "members": [
+                                {
+                                  "struct_member_tag": "Definition",
+                                  "struct_member_content": {
+                                    "name": "index",
+                                    "data_type": {
+                                      "data_type_tag": "Integer",
+                                      "integer_type": "U8"
+                                    },
+                                    "constant_value": null,
+                                    "used_as_size_in": null,
+                                    "size_of_fields_before_size": null,
+                                    "used_in_if": false,
+                                    "tags": {}
+                                  }
+                                },
+                                {
+                                  "struct_member_tag": "Definition",
+                                  "struct_member_content": {
+                                    "name": "item",
+                                    "data_type": {
+                                      "data_type_tag": "Item"
+                                    },
+                                    "constant_value": null,
+                                    "used_as_size_in": null,
+                                    "size_of_fields_before_size": null,
+                                    "used_in_if": false,
+                                    "tags": {}
+                                  }
+                                },
+                                {
+                                  "struct_member_tag": "Definition",
+                                  "struct_member_content": {
+                                    "name": "count",
+                                    "data_type": {
+                                      "data_type_tag": "Integer",
+                                      "integer_type": "U32"
+                                    },
+                                    "constant_value": null,
+                                    "used_as_size_in": null,
+                                    "size_of_fields_before_size": null,
+                                    "used_in_if": false,
+                                    "tags": {}
+                                  }
+                                },
+                                {
+                                  "struct_member_tag": "Definition",
+                                  "struct_member_content": {
+                                    "name": "display_id",
+                                    "data_type": {
+                                      "data_type_tag": "Integer",
+                                      "integer_type": "U32"
+                                    },
+                                    "constant_value": null,
+                                    "used_as_size_in": null,
+                                    "size_of_fields_before_size": null,
+                                    "used_in_if": false,
+                                    "tags": {}
+                                  }
+                                },
+                                {
+                                  "struct_member_tag": "Definition",
+                                  "struct_member_content": {
+                                    "name": "unknown",
+                                    "data_type": {
+                                      "data_type_tag": "Integer",
+                                      "integer_type": "U32"
+                                    },
+                                    "constant_value": null,
+                                    "used_as_size_in": null,
+                                    "size_of_fields_before_size": null,
+                                    "used_in_if": false,
+                                    "tags": {
+                                      "comment": "vmangos: client only uses it as the 4th number of the GetLootSlotLink item link"
+                                    }
+                                  }
+                                },
+                                {
+                                  "struct_member_tag": "Definition",
+                                  "struct_member_content": {
+                                    "name": "random_property_id",
+                                    "data_type": {
+                                      "data_type_tag": "Integer",
+                                      "integer_type": "U32"
+                                    },
+                                    "constant_value": null,
+                                    "used_as_size_in": null,
+                                    "size_of_fields_before_size": null,
+                                    "used_in_if": false,
+                                    "tags": {}
+                                  }
+                                },
+                                {
+                                  "struct_member_tag": "Definition",
+                                  "struct_member_content": {
+                                    "name": "ty",
+                                    "data_type": {
+                                      "data_type_tag": "Enum",
+                                      "type_name": "LootSlotType",
+                                      "integer_type": "U8",
+                                      "tags": {
+                                        "version": {
+                                          "version_type_tag": "world",
+                                          "version_type": {
+                                            "world_version_tag": "specific",
+                                            "versions": [
+                                              {
+                                                "major": 1,
+                                                "minor": null,
+                                                "patch": null,
+                                                "build": null
+                                              },
+                                              {
+                                                "major": 2,
+                                                "minor": null,
+                                                "patch": null,
+                                                "build": null
+                                              },
+                                              {
+                                                "major": 3,
+                                                "minor": null,
+                                                "patch": null,
+                                                "build": null
+                                              }
+                                            ]
+                                          }
+                                        }
+                                      },
+                                      "upcast": false
+                                    },
+                                    "constant_value": null,
+                                    "used_as_size_in": null,
+                                    "size_of_fields_before_size": null,
+                                    "used_in_if": false,
+                                    "tags": {}
+                                  }
+                                }
+                              ],
+                              "tags": {
+                                "version": {
+                                  "version_type_tag": "world",
+                                  "version_type": {
+                                    "world_version_tag": "specific",
+                                    "versions": [
+                                      {
+                                        "major": 1,
+                                        "minor": null,
+                                        "patch": null,
+                                        "build": null
+                                      },
+                                      {
+                                        "major": 2,
+                                        "minor": null,
+                                        "patch": null,
+                                        "build": null
+                                      }
+                                    ]
+                                  }
+                                }
+                              },
+                              "tests": [],
+                              "file_info": {
+                                "file_name": "wow_message_parser/wowm/world/loot/smsg_loot_response.wowm",
+                                "start_position": 65,
+                                "end_position": 76
+                              },
+                              "only_has_io_error": false,
+                              "has_manual_size_field": false,
+                              "manual_size_subtraction": null,
+                              "prepared_objects": [
+                                {
+                                  "name": "index",
+                                  "is_elseif_flag": false,
+                                  "enum_part_of_separate_statements": false
+                                },
+                                {
+                                  "name": "item",
+                                  "is_elseif_flag": false,
+                                  "enum_part_of_separate_statements": false
+                                },
+                                {
+                                  "name": "count",
+                                  "is_elseif_flag": false,
+                                  "enum_part_of_separate_statements": false
+                                },
+                                {
+                                  "name": "display_id",
+                                  "is_elseif_flag": false,
+                                  "enum_part_of_separate_statements": false
+                                },
+                                {
+                                  "name": "unknown",
+                                  "is_elseif_flag": false,
+                                  "enum_part_of_separate_statements": false
+                                },
+                                {
+                                  "name": "random_property_id",
+                                  "is_elseif_flag": false,
+                                  "enum_part_of_separate_statements": false
+                                },
+                                {
+                                  "name": "ty",
+                                  "is_elseif_flag": false,
+                                  "enum_part_of_separate_statements": false,
+                                  "definer_type": "Enum"
+                                }
+                              ],
+                              "optional": null
+                            }
+                          },
+                          "size": {
+                            "array_size_tag": "Variable",
+                            "size": "amount_of_items"
+                          },
+                          "compressed": false
+                        },
+                        "constant_value": null,
+                        "used_as_size_in": null,
+                        "size_of_fields_before_size": null,
+                        "used_in_if": false,
+                        "tags": {}
+                      }
+                    }
+                  ],
+                  "else_if_statements": [],
+                  "original_type": {
+                    "data_type_tag": "Enum",
+                    "type_name": "LootMethod",
+                    "integer_type": "U8",
+                    "tags": {
+                      "version": {
+                        "version_type_tag": "world",
+                        "version_type": {
+                          "world_version_tag": "specific",
+                          "versions": [
+                            {
+                              "major": 1,
+                              "minor": null,
+                              "patch": null,
+                              "build": null
+                            },
+                            {
+                              "major": 2,
+                              "minor": null,
+                              "patch": null,
+                              "build": null
+                            },
+                            {
+                              "major": 3,
+                              "minor": null,
+                              "patch": null,
+                              "build": null
+                            }
+                          ]
+                        }
+                      }
+                    },
+                    "upcast": false
+                  },
+                  "definer_type": "Enum",
+                  "part_of_separate_if_statement": false,
+                  "is_else_if_flag": false
+                }
+              ],
               "original_type": {
                 "data_type_tag": "Enum",
                 "type_name": "LootMethod",
@@ -570101,276 +570425,6 @@
               "definer_type": "Enum",
               "part_of_separate_if_statement": false,
               "is_else_if_flag": false
-            }
-          },
-          {
-            "struct_member_tag": "Definition",
-            "struct_member_content": {
-              "name": "gold",
-              "data_type": {
-                "data_type_tag": "Gold"
-              },
-              "constant_value": null,
-              "used_as_size_in": null,
-              "size_of_fields_before_size": null,
-              "used_in_if": false,
-              "tags": {}
-            }
-          },
-          {
-            "struct_member_tag": "Definition",
-            "struct_member_content": {
-              "name": "amount_of_items",
-              "data_type": {
-                "data_type_tag": "Integer",
-                "integer_type": "U8"
-              },
-              "constant_value": null,
-              "used_as_size_in": "items",
-              "size_of_fields_before_size": null,
-              "used_in_if": false,
-              "tags": {}
-            }
-          },
-          {
-            "struct_member_tag": "Definition",
-            "struct_member_content": {
-              "name": "items",
-              "data_type": {
-                "data_type_tag": "Array",
-                "inner_type": {
-                  "array_type_tag": "Struct",
-                  "struct_data": {
-                    "name": "LootItem",
-                    "object_type": {
-                      "container_type_tag": "Struct"
-                    },
-                    "sizes": {
-                      "constant_sized": true,
-                      "minimum_size": 22,
-                      "maximum_size": 22
-                    },
-                    "members": [
-                      {
-                        "struct_member_tag": "Definition",
-                        "struct_member_content": {
-                          "name": "index",
-                          "data_type": {
-                            "data_type_tag": "Integer",
-                            "integer_type": "U8"
-                          },
-                          "constant_value": null,
-                          "used_as_size_in": null,
-                          "size_of_fields_before_size": null,
-                          "used_in_if": false,
-                          "tags": {}
-                        }
-                      },
-                      {
-                        "struct_member_tag": "Definition",
-                        "struct_member_content": {
-                          "name": "item",
-                          "data_type": {
-                            "data_type_tag": "Item"
-                          },
-                          "constant_value": null,
-                          "used_as_size_in": null,
-                          "size_of_fields_before_size": null,
-                          "used_in_if": false,
-                          "tags": {}
-                        }
-                      },
-                      {
-                        "struct_member_tag": "Definition",
-                        "struct_member_content": {
-                          "name": "count",
-                          "data_type": {
-                            "data_type_tag": "Integer",
-                            "integer_type": "U32"
-                          },
-                          "constant_value": null,
-                          "used_as_size_in": null,
-                          "size_of_fields_before_size": null,
-                          "used_in_if": false,
-                          "tags": {}
-                        }
-                      },
-                      {
-                        "struct_member_tag": "Definition",
-                        "struct_member_content": {
-                          "name": "display_id",
-                          "data_type": {
-                            "data_type_tag": "Integer",
-                            "integer_type": "U32"
-                          },
-                          "constant_value": null,
-                          "used_as_size_in": null,
-                          "size_of_fields_before_size": null,
-                          "used_in_if": false,
-                          "tags": {}
-                        }
-                      },
-                      {
-                        "struct_member_tag": "Definition",
-                        "struct_member_content": {
-                          "name": "unknown",
-                          "data_type": {
-                            "data_type_tag": "Integer",
-                            "integer_type": "U32"
-                          },
-                          "constant_value": null,
-                          "used_as_size_in": null,
-                          "size_of_fields_before_size": null,
-                          "used_in_if": false,
-                          "tags": {
-                            "comment": "vmangos: client only uses it as the 4th number of the GetLootSlotLink item link"
-                          }
-                        }
-                      },
-                      {
-                        "struct_member_tag": "Definition",
-                        "struct_member_content": {
-                          "name": "random_property_id",
-                          "data_type": {
-                            "data_type_tag": "Integer",
-                            "integer_type": "U32"
-                          },
-                          "constant_value": null,
-                          "used_as_size_in": null,
-                          "size_of_fields_before_size": null,
-                          "used_in_if": false,
-                          "tags": {}
-                        }
-                      },
-                      {
-                        "struct_member_tag": "Definition",
-                        "struct_member_content": {
-                          "name": "ty",
-                          "data_type": {
-                            "data_type_tag": "Enum",
-                            "type_name": "LootSlotType",
-                            "integer_type": "U8",
-                            "tags": {
-                              "version": {
-                                "version_type_tag": "world",
-                                "version_type": {
-                                  "world_version_tag": "specific",
-                                  "versions": [
-                                    {
-                                      "major": 1,
-                                      "minor": null,
-                                      "patch": null,
-                                      "build": null
-                                    },
-                                    {
-                                      "major": 2,
-                                      "minor": null,
-                                      "patch": null,
-                                      "build": null
-                                    },
-                                    {
-                                      "major": 3,
-                                      "minor": null,
-                                      "patch": null,
-                                      "build": null
-                                    }
-                                  ]
-                                }
-                              }
-                            },
-                            "upcast": false
-                          },
-                          "constant_value": null,
-                          "used_as_size_in": null,
-                          "size_of_fields_before_size": null,
-                          "used_in_if": false,
-                          "tags": {}
-                        }
-                      }
-                    ],
-                    "tags": {
-                      "version": {
-                        "version_type_tag": "world",
-                        "version_type": {
-                          "world_version_tag": "specific",
-                          "versions": [
-                            {
-                              "major": 1,
-                              "minor": null,
-                              "patch": null,
-                              "build": null
-                            },
-                            {
-                              "major": 2,
-                              "minor": null,
-                              "patch": null,
-                              "build": null
-                            }
-                          ]
-                        }
-                      }
-                    },
-                    "tests": [],
-                    "file_info": {
-                      "file_name": "wow_message_parser/wowm/world/loot/smsg_loot_response.wowm",
-                      "start_position": 65,
-                      "end_position": 76
-                    },
-                    "only_has_io_error": false,
-                    "has_manual_size_field": false,
-                    "manual_size_subtraction": null,
-                    "prepared_objects": [
-                      {
-                        "name": "index",
-                        "is_elseif_flag": false,
-                        "enum_part_of_separate_statements": false
-                      },
-                      {
-                        "name": "item",
-                        "is_elseif_flag": false,
-                        "enum_part_of_separate_statements": false
-                      },
-                      {
-                        "name": "count",
-                        "is_elseif_flag": false,
-                        "enum_part_of_separate_statements": false
-                      },
-                      {
-                        "name": "display_id",
-                        "is_elseif_flag": false,
-                        "enum_part_of_separate_statements": false
-                      },
-                      {
-                        "name": "unknown",
-                        "is_elseif_flag": false,
-                        "enum_part_of_separate_statements": false
-                      },
-                      {
-                        "name": "random_property_id",
-                        "is_elseif_flag": false,
-                        "enum_part_of_separate_statements": false
-                      },
-                      {
-                        "name": "ty",
-                        "is_elseif_flag": false,
-                        "enum_part_of_separate_statements": false,
-                        "definer_type": "Enum"
-                      }
-                    ],
-                    "optional": null
-                  }
-                },
-                "size": {
-                  "array_size_tag": "Variable",
-                  "size": "amount_of_items"
-                },
-                "compressed": false
-              },
-              "constant_value": null,
-              "used_as_size_in": null,
-              "size_of_fields_before_size": null,
-              "used_in_if": false,
-              "tags": {}
             }
           }
         ],
@@ -570396,11 +570450,87 @@
             }
           }
         },
-        "tests": [],
+        "tests": [
+          {
+            "subject": "SMSG_LOOT_RESPONSE",
+            "members": [
+              {
+                "variable_name": "guid",
+                "value": {
+                  "test_value_tag": "Guid",
+                  "content": {
+                    "value": "17379391157611584909",
+                    "original_string": "0xF130002D8A00DD8D"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "loot_method",
+                "value": {
+                  "test_value_tag": "Enum",
+                  "content": {
+                    "value": "0",
+                    "original_string": "ERROR"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "loot_error",
+                "value": {
+                  "test_value_tag": "Enum",
+                  "content": {
+                    "value": "4",
+                    "original_string": "TOO_FAR"
+                  }
+                },
+                "tags": {}
+              }
+            ],
+            "raw_bytes": [
+              0,
+              12,
+              96,
+              1,
+              141,
+              221,
+              0,
+              138,
+              45,
+              0,
+              48,
+              241,
+              0,
+              4
+            ],
+            "tags": {
+              "version": {
+                "version_type_tag": "world",
+                "version_type": {
+                  "world_version_tag": "specific",
+                  "versions": [
+                    {
+                      "major": 1,
+                      "minor": 12,
+                      "patch": null,
+                      "build": null
+                    }
+                  ]
+                }
+              }
+            },
+            "file_info": {
+              "file_name": "wow_message_parser/wowm/world/loot/smsg_loot_response.wowm",
+              "start_position": 151,
+              "end_position": 163
+            }
+          }
+        ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/loot/smsg_loot_response.wowm",
           "start_position": 123,
-          "end_position": 134
+          "end_position": 135
         },
         "only_has_io_error": false,
         "has_manual_size_field": false,
@@ -570414,6 +570544,40 @@
           {
             "name": "loot_method",
             "enumerators": {
+              "CORPSE": [
+                {
+                  "name": "amount_of_items",
+                  "is_elseif_flag": false,
+                  "enum_part_of_separate_statements": false
+                },
+                {
+                  "name": "gold",
+                  "is_elseif_flag": false,
+                  "enum_part_of_separate_statements": false
+                },
+                {
+                  "name": "items",
+                  "is_elseif_flag": false,
+                  "enum_part_of_separate_statements": false
+                }
+              ],
+              "DISENCHANTING": [
+                {
+                  "name": "amount_of_items",
+                  "is_elseif_flag": false,
+                  "enum_part_of_separate_statements": false
+                },
+                {
+                  "name": "gold",
+                  "is_elseif_flag": false,
+                  "enum_part_of_separate_statements": false
+                },
+                {
+                  "name": "items",
+                  "is_elseif_flag": false,
+                  "enum_part_of_separate_statements": false
+                }
+              ],
               "ERROR": [
                 {
                   "name": "loot_error",
@@ -570421,26 +570585,113 @@
                   "enum_part_of_separate_statements": false,
                   "definer_type": "Enum"
                 }
+              ],
+              "FISHING": [
+                {
+                  "name": "amount_of_items",
+                  "is_elseif_flag": false,
+                  "enum_part_of_separate_statements": false
+                },
+                {
+                  "name": "gold",
+                  "is_elseif_flag": false,
+                  "enum_part_of_separate_statements": false
+                },
+                {
+                  "name": "items",
+                  "is_elseif_flag": false,
+                  "enum_part_of_separate_statements": false
+                }
+              ],
+              "FISHINGHOLE": [
+                {
+                  "name": "amount_of_items",
+                  "is_elseif_flag": false,
+                  "enum_part_of_separate_statements": false
+                },
+                {
+                  "name": "gold",
+                  "is_elseif_flag": false,
+                  "enum_part_of_separate_statements": false
+                },
+                {
+                  "name": "items",
+                  "is_elseif_flag": false,
+                  "enum_part_of_separate_statements": false
+                }
+              ],
+              "FISHING_FAIL": [
+                {
+                  "name": "amount_of_items",
+                  "is_elseif_flag": false,
+                  "enum_part_of_separate_statements": false
+                },
+                {
+                  "name": "gold",
+                  "is_elseif_flag": false,
+                  "enum_part_of_separate_statements": false
+                },
+                {
+                  "name": "items",
+                  "is_elseif_flag": false,
+                  "enum_part_of_separate_statements": false
+                }
+              ],
+              "INSIGNIA": [
+                {
+                  "name": "amount_of_items",
+                  "is_elseif_flag": false,
+                  "enum_part_of_separate_statements": false
+                },
+                {
+                  "name": "gold",
+                  "is_elseif_flag": false,
+                  "enum_part_of_separate_statements": false
+                },
+                {
+                  "name": "items",
+                  "is_elseif_flag": false,
+                  "enum_part_of_separate_statements": false
+                }
+              ],
+              "PICKPOCKETING": [
+                {
+                  "name": "amount_of_items",
+                  "is_elseif_flag": false,
+                  "enum_part_of_separate_statements": false
+                },
+                {
+                  "name": "gold",
+                  "is_elseif_flag": false,
+                  "enum_part_of_separate_statements": false
+                },
+                {
+                  "name": "items",
+                  "is_elseif_flag": false,
+                  "enum_part_of_separate_statements": false
+                }
+              ],
+              "SKINNING": [
+                {
+                  "name": "amount_of_items",
+                  "is_elseif_flag": false,
+                  "enum_part_of_separate_statements": false
+                },
+                {
+                  "name": "gold",
+                  "is_elseif_flag": false,
+                  "enum_part_of_separate_statements": false
+                },
+                {
+                  "name": "items",
+                  "is_elseif_flag": false,
+                  "enum_part_of_separate_statements": false
+                }
               ]
             },
             "is_elseif_flag": false,
             "enum_part_of_separate_statements": false,
             "definer_type": "Enum"
-          },
-          {
-            "name": "gold",
-            "is_elseif_flag": false,
-            "enum_part_of_separate_statements": false
-          },
-          {
-            "name": "amount_of_items",
-            "is_elseif_flag": false,
-            "enum_part_of_separate_statements": false
-          },
-          {
-            "name": "items",
-            "is_elseif_flag": false,
-            "enum_part_of_separate_statements": false
           }
         ],
         "optional": null
@@ -570453,8 +570704,8 @@
         },
         "sizes": {
           "constant_sized": false,
-          "minimum_size": 14,
-          "maximum_size": 5647
+          "minimum_size": 10,
+          "maximum_size": 5646
         },
         "members": [
           {
@@ -570570,7 +570821,323 @@
                   }
                 }
               ],
-              "else_if_statements": [],
+              "else_if_statements": [
+                {
+                  "variable_name": "loot_method",
+                  "values": [
+                    "CORPSE",
+                    "PICKPOCKETING",
+                    "FISHING",
+                    "DISENCHANTING",
+                    "SKINNING",
+                    "FISHINGHOLE",
+                    "FISHING_FAIL",
+                    "INSIGNIA"
+                  ],
+                  "members": [
+                    {
+                      "struct_member_tag": "Definition",
+                      "struct_member_content": {
+                        "name": "gold",
+                        "data_type": {
+                          "data_type_tag": "Gold"
+                        },
+                        "constant_value": null,
+                        "used_as_size_in": null,
+                        "size_of_fields_before_size": null,
+                        "used_in_if": false,
+                        "tags": {}
+                      }
+                    },
+                    {
+                      "struct_member_tag": "Definition",
+                      "struct_member_content": {
+                        "name": "amount_of_items",
+                        "data_type": {
+                          "data_type_tag": "Integer",
+                          "integer_type": "U8"
+                        },
+                        "constant_value": null,
+                        "used_as_size_in": "items",
+                        "size_of_fields_before_size": null,
+                        "used_in_if": false,
+                        "tags": {}
+                      }
+                    },
+                    {
+                      "struct_member_tag": "Definition",
+                      "struct_member_content": {
+                        "name": "items",
+                        "data_type": {
+                          "data_type_tag": "Array",
+                          "inner_type": {
+                            "array_type_tag": "Struct",
+                            "struct_data": {
+                              "name": "LootItem",
+                              "object_type": {
+                                "container_type_tag": "Struct"
+                              },
+                              "sizes": {
+                                "constant_sized": true,
+                                "minimum_size": 22,
+                                "maximum_size": 22
+                              },
+                              "members": [
+                                {
+                                  "struct_member_tag": "Definition",
+                                  "struct_member_content": {
+                                    "name": "index",
+                                    "data_type": {
+                                      "data_type_tag": "Integer",
+                                      "integer_type": "U8"
+                                    },
+                                    "constant_value": null,
+                                    "used_as_size_in": null,
+                                    "size_of_fields_before_size": null,
+                                    "used_in_if": false,
+                                    "tags": {}
+                                  }
+                                },
+                                {
+                                  "struct_member_tag": "Definition",
+                                  "struct_member_content": {
+                                    "name": "item",
+                                    "data_type": {
+                                      "data_type_tag": "Item"
+                                    },
+                                    "constant_value": null,
+                                    "used_as_size_in": null,
+                                    "size_of_fields_before_size": null,
+                                    "used_in_if": false,
+                                    "tags": {}
+                                  }
+                                },
+                                {
+                                  "struct_member_tag": "Definition",
+                                  "struct_member_content": {
+                                    "name": "count",
+                                    "data_type": {
+                                      "data_type_tag": "Integer",
+                                      "integer_type": "U32"
+                                    },
+                                    "constant_value": null,
+                                    "used_as_size_in": null,
+                                    "size_of_fields_before_size": null,
+                                    "used_in_if": false,
+                                    "tags": {}
+                                  }
+                                },
+                                {
+                                  "struct_member_tag": "Definition",
+                                  "struct_member_content": {
+                                    "name": "display_id",
+                                    "data_type": {
+                                      "data_type_tag": "Integer",
+                                      "integer_type": "U32"
+                                    },
+                                    "constant_value": null,
+                                    "used_as_size_in": null,
+                                    "size_of_fields_before_size": null,
+                                    "used_in_if": false,
+                                    "tags": {}
+                                  }
+                                },
+                                {
+                                  "struct_member_tag": "Definition",
+                                  "struct_member_content": {
+                                    "name": "random_suffix",
+                                    "data_type": {
+                                      "data_type_tag": "Integer",
+                                      "integer_type": "U32"
+                                    },
+                                    "constant_value": null,
+                                    "used_as_size_in": null,
+                                    "size_of_fields_before_size": null,
+                                    "used_in_if": false,
+                                    "tags": {}
+                                  }
+                                },
+                                {
+                                  "struct_member_tag": "Definition",
+                                  "struct_member_content": {
+                                    "name": "random_property",
+                                    "data_type": {
+                                      "data_type_tag": "Integer",
+                                      "integer_type": "I32"
+                                    },
+                                    "constant_value": null,
+                                    "used_as_size_in": null,
+                                    "size_of_fields_before_size": null,
+                                    "used_in_if": false,
+                                    "tags": {}
+                                  }
+                                },
+                                {
+                                  "struct_member_tag": "Definition",
+                                  "struct_member_content": {
+                                    "name": "ty",
+                                    "data_type": {
+                                      "data_type_tag": "Enum",
+                                      "type_name": "LootSlotType",
+                                      "integer_type": "U8",
+                                      "tags": {
+                                        "version": {
+                                          "version_type_tag": "world",
+                                          "version_type": {
+                                            "world_version_tag": "specific",
+                                            "versions": [
+                                              {
+                                                "major": 1,
+                                                "minor": null,
+                                                "patch": null,
+                                                "build": null
+                                              },
+                                              {
+                                                "major": 2,
+                                                "minor": null,
+                                                "patch": null,
+                                                "build": null
+                                              },
+                                              {
+                                                "major": 3,
+                                                "minor": null,
+                                                "patch": null,
+                                                "build": null
+                                              }
+                                            ]
+                                          }
+                                        }
+                                      },
+                                      "upcast": false
+                                    },
+                                    "constant_value": null,
+                                    "used_as_size_in": null,
+                                    "size_of_fields_before_size": null,
+                                    "used_in_if": false,
+                                    "tags": {}
+                                  }
+                                }
+                              ],
+                              "tags": {
+                                "version": {
+                                  "version_type_tag": "world",
+                                  "version_type": {
+                                    "world_version_tag": "specific",
+                                    "versions": [
+                                      {
+                                        "major": 3,
+                                        "minor": 3,
+                                        "patch": 5,
+                                        "build": null
+                                      }
+                                    ]
+                                  }
+                                }
+                              },
+                              "tests": [],
+                              "file_info": {
+                                "file_name": "wow_message_parser/wowm/world/loot/smsg_loot_response.wowm",
+                                "start_position": 78,
+                                "end_position": 88
+                              },
+                              "only_has_io_error": false,
+                              "has_manual_size_field": false,
+                              "manual_size_subtraction": null,
+                              "prepared_objects": [
+                                {
+                                  "name": "index",
+                                  "is_elseif_flag": false,
+                                  "enum_part_of_separate_statements": false
+                                },
+                                {
+                                  "name": "item",
+                                  "is_elseif_flag": false,
+                                  "enum_part_of_separate_statements": false
+                                },
+                                {
+                                  "name": "count",
+                                  "is_elseif_flag": false,
+                                  "enum_part_of_separate_statements": false
+                                },
+                                {
+                                  "name": "display_id",
+                                  "is_elseif_flag": false,
+                                  "enum_part_of_separate_statements": false
+                                },
+                                {
+                                  "name": "random_suffix",
+                                  "is_elseif_flag": false,
+                                  "enum_part_of_separate_statements": false
+                                },
+                                {
+                                  "name": "random_property",
+                                  "is_elseif_flag": false,
+                                  "enum_part_of_separate_statements": false
+                                },
+                                {
+                                  "name": "ty",
+                                  "is_elseif_flag": false,
+                                  "enum_part_of_separate_statements": false,
+                                  "definer_type": "Enum"
+                                }
+                              ],
+                              "optional": null
+                            }
+                          },
+                          "size": {
+                            "array_size_tag": "Variable",
+                            "size": "amount_of_items"
+                          },
+                          "compressed": false
+                        },
+                        "constant_value": null,
+                        "used_as_size_in": null,
+                        "size_of_fields_before_size": null,
+                        "used_in_if": false,
+                        "tags": {}
+                      }
+                    }
+                  ],
+                  "else_if_statements": [],
+                  "original_type": {
+                    "data_type_tag": "Enum",
+                    "type_name": "LootMethod",
+                    "integer_type": "U8",
+                    "tags": {
+                      "version": {
+                        "version_type_tag": "world",
+                        "version_type": {
+                          "world_version_tag": "specific",
+                          "versions": [
+                            {
+                              "major": 1,
+                              "minor": null,
+                              "patch": null,
+                              "build": null
+                            },
+                            {
+                              "major": 2,
+                              "minor": null,
+                              "patch": null,
+                              "build": null
+                            },
+                            {
+                              "major": 3,
+                              "minor": null,
+                              "patch": null,
+                              "build": null
+                            }
+                          ]
+                        }
+                      }
+                    },
+                    "upcast": false
+                  },
+                  "definer_type": "Enum",
+                  "part_of_separate_if_statement": false,
+                  "is_else_if_flag": false
+                }
+              ],
               "original_type": {
                 "data_type_tag": "Enum",
                 "type_name": "LootMethod",
@@ -570608,268 +571175,6 @@
               "definer_type": "Enum",
               "part_of_separate_if_statement": false,
               "is_else_if_flag": false
-            }
-          },
-          {
-            "struct_member_tag": "Definition",
-            "struct_member_content": {
-              "name": "gold",
-              "data_type": {
-                "data_type_tag": "Gold"
-              },
-              "constant_value": null,
-              "used_as_size_in": null,
-              "size_of_fields_before_size": null,
-              "used_in_if": false,
-              "tags": {}
-            }
-          },
-          {
-            "struct_member_tag": "Definition",
-            "struct_member_content": {
-              "name": "amount_of_items",
-              "data_type": {
-                "data_type_tag": "Integer",
-                "integer_type": "U8"
-              },
-              "constant_value": null,
-              "used_as_size_in": "items",
-              "size_of_fields_before_size": null,
-              "used_in_if": false,
-              "tags": {}
-            }
-          },
-          {
-            "struct_member_tag": "Definition",
-            "struct_member_content": {
-              "name": "items",
-              "data_type": {
-                "data_type_tag": "Array",
-                "inner_type": {
-                  "array_type_tag": "Struct",
-                  "struct_data": {
-                    "name": "LootItem",
-                    "object_type": {
-                      "container_type_tag": "Struct"
-                    },
-                    "sizes": {
-                      "constant_sized": true,
-                      "minimum_size": 22,
-                      "maximum_size": 22
-                    },
-                    "members": [
-                      {
-                        "struct_member_tag": "Definition",
-                        "struct_member_content": {
-                          "name": "index",
-                          "data_type": {
-                            "data_type_tag": "Integer",
-                            "integer_type": "U8"
-                          },
-                          "constant_value": null,
-                          "used_as_size_in": null,
-                          "size_of_fields_before_size": null,
-                          "used_in_if": false,
-                          "tags": {}
-                        }
-                      },
-                      {
-                        "struct_member_tag": "Definition",
-                        "struct_member_content": {
-                          "name": "item",
-                          "data_type": {
-                            "data_type_tag": "Item"
-                          },
-                          "constant_value": null,
-                          "used_as_size_in": null,
-                          "size_of_fields_before_size": null,
-                          "used_in_if": false,
-                          "tags": {}
-                        }
-                      },
-                      {
-                        "struct_member_tag": "Definition",
-                        "struct_member_content": {
-                          "name": "count",
-                          "data_type": {
-                            "data_type_tag": "Integer",
-                            "integer_type": "U32"
-                          },
-                          "constant_value": null,
-                          "used_as_size_in": null,
-                          "size_of_fields_before_size": null,
-                          "used_in_if": false,
-                          "tags": {}
-                        }
-                      },
-                      {
-                        "struct_member_tag": "Definition",
-                        "struct_member_content": {
-                          "name": "display_id",
-                          "data_type": {
-                            "data_type_tag": "Integer",
-                            "integer_type": "U32"
-                          },
-                          "constant_value": null,
-                          "used_as_size_in": null,
-                          "size_of_fields_before_size": null,
-                          "used_in_if": false,
-                          "tags": {}
-                        }
-                      },
-                      {
-                        "struct_member_tag": "Definition",
-                        "struct_member_content": {
-                          "name": "random_suffix",
-                          "data_type": {
-                            "data_type_tag": "Integer",
-                            "integer_type": "U32"
-                          },
-                          "constant_value": null,
-                          "used_as_size_in": null,
-                          "size_of_fields_before_size": null,
-                          "used_in_if": false,
-                          "tags": {}
-                        }
-                      },
-                      {
-                        "struct_member_tag": "Definition",
-                        "struct_member_content": {
-                          "name": "random_property",
-                          "data_type": {
-                            "data_type_tag": "Integer",
-                            "integer_type": "I32"
-                          },
-                          "constant_value": null,
-                          "used_as_size_in": null,
-                          "size_of_fields_before_size": null,
-                          "used_in_if": false,
-                          "tags": {}
-                        }
-                      },
-                      {
-                        "struct_member_tag": "Definition",
-                        "struct_member_content": {
-                          "name": "ty",
-                          "data_type": {
-                            "data_type_tag": "Enum",
-                            "type_name": "LootSlotType",
-                            "integer_type": "U8",
-                            "tags": {
-                              "version": {
-                                "version_type_tag": "world",
-                                "version_type": {
-                                  "world_version_tag": "specific",
-                                  "versions": [
-                                    {
-                                      "major": 1,
-                                      "minor": null,
-                                      "patch": null,
-                                      "build": null
-                                    },
-                                    {
-                                      "major": 2,
-                                      "minor": null,
-                                      "patch": null,
-                                      "build": null
-                                    },
-                                    {
-                                      "major": 3,
-                                      "minor": null,
-                                      "patch": null,
-                                      "build": null
-                                    }
-                                  ]
-                                }
-                              }
-                            },
-                            "upcast": false
-                          },
-                          "constant_value": null,
-                          "used_as_size_in": null,
-                          "size_of_fields_before_size": null,
-                          "used_in_if": false,
-                          "tags": {}
-                        }
-                      }
-                    ],
-                    "tags": {
-                      "version": {
-                        "version_type_tag": "world",
-                        "version_type": {
-                          "world_version_tag": "specific",
-                          "versions": [
-                            {
-                              "major": 3,
-                              "minor": 3,
-                              "patch": 5,
-                              "build": null
-                            }
-                          ]
-                        }
-                      }
-                    },
-                    "tests": [],
-                    "file_info": {
-                      "file_name": "wow_message_parser/wowm/world/loot/smsg_loot_response.wowm",
-                      "start_position": 78,
-                      "end_position": 88
-                    },
-                    "only_has_io_error": false,
-                    "has_manual_size_field": false,
-                    "manual_size_subtraction": null,
-                    "prepared_objects": [
-                      {
-                        "name": "index",
-                        "is_elseif_flag": false,
-                        "enum_part_of_separate_statements": false
-                      },
-                      {
-                        "name": "item",
-                        "is_elseif_flag": false,
-                        "enum_part_of_separate_statements": false
-                      },
-                      {
-                        "name": "count",
-                        "is_elseif_flag": false,
-                        "enum_part_of_separate_statements": false
-                      },
-                      {
-                        "name": "display_id",
-                        "is_elseif_flag": false,
-                        "enum_part_of_separate_statements": false
-                      },
-                      {
-                        "name": "random_suffix",
-                        "is_elseif_flag": false,
-                        "enum_part_of_separate_statements": false
-                      },
-                      {
-                        "name": "random_property",
-                        "is_elseif_flag": false,
-                        "enum_part_of_separate_statements": false
-                      },
-                      {
-                        "name": "ty",
-                        "is_elseif_flag": false,
-                        "enum_part_of_separate_statements": false,
-                        "definer_type": "Enum"
-                      }
-                    ],
-                    "optional": null
-                  }
-                },
-                "size": {
-                  "array_size_tag": "Variable",
-                  "size": "amount_of_items"
-                },
-                "compressed": false
-              },
-              "constant_value": null,
-              "used_as_size_in": null,
-              "size_of_fields_before_size": null,
-              "used_in_if": false,
-              "tags": {}
             }
           }
         ],
@@ -571089,8 +571394,8 @@
         ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/loot/smsg_loot_response.wowm",
-          "start_position": 136,
-          "end_position": 147
+          "start_position": 137,
+          "end_position": 149
         },
         "only_has_io_error": false,
         "has_manual_size_field": false,
@@ -571104,6 +571409,40 @@
           {
             "name": "loot_method",
             "enumerators": {
+              "CORPSE": [
+                {
+                  "name": "amount_of_items",
+                  "is_elseif_flag": false,
+                  "enum_part_of_separate_statements": false
+                },
+                {
+                  "name": "gold",
+                  "is_elseif_flag": false,
+                  "enum_part_of_separate_statements": false
+                },
+                {
+                  "name": "items",
+                  "is_elseif_flag": false,
+                  "enum_part_of_separate_statements": false
+                }
+              ],
+              "DISENCHANTING": [
+                {
+                  "name": "amount_of_items",
+                  "is_elseif_flag": false,
+                  "enum_part_of_separate_statements": false
+                },
+                {
+                  "name": "gold",
+                  "is_elseif_flag": false,
+                  "enum_part_of_separate_statements": false
+                },
+                {
+                  "name": "items",
+                  "is_elseif_flag": false,
+                  "enum_part_of_separate_statements": false
+                }
+              ],
               "ERROR": [
                 {
                   "name": "loot_error",
@@ -571111,26 +571450,113 @@
                   "enum_part_of_separate_statements": false,
                   "definer_type": "Enum"
                 }
+              ],
+              "FISHING": [
+                {
+                  "name": "amount_of_items",
+                  "is_elseif_flag": false,
+                  "enum_part_of_separate_statements": false
+                },
+                {
+                  "name": "gold",
+                  "is_elseif_flag": false,
+                  "enum_part_of_separate_statements": false
+                },
+                {
+                  "name": "items",
+                  "is_elseif_flag": false,
+                  "enum_part_of_separate_statements": false
+                }
+              ],
+              "FISHINGHOLE": [
+                {
+                  "name": "amount_of_items",
+                  "is_elseif_flag": false,
+                  "enum_part_of_separate_statements": false
+                },
+                {
+                  "name": "gold",
+                  "is_elseif_flag": false,
+                  "enum_part_of_separate_statements": false
+                },
+                {
+                  "name": "items",
+                  "is_elseif_flag": false,
+                  "enum_part_of_separate_statements": false
+                }
+              ],
+              "FISHING_FAIL": [
+                {
+                  "name": "amount_of_items",
+                  "is_elseif_flag": false,
+                  "enum_part_of_separate_statements": false
+                },
+                {
+                  "name": "gold",
+                  "is_elseif_flag": false,
+                  "enum_part_of_separate_statements": false
+                },
+                {
+                  "name": "items",
+                  "is_elseif_flag": false,
+                  "enum_part_of_separate_statements": false
+                }
+              ],
+              "INSIGNIA": [
+                {
+                  "name": "amount_of_items",
+                  "is_elseif_flag": false,
+                  "enum_part_of_separate_statements": false
+                },
+                {
+                  "name": "gold",
+                  "is_elseif_flag": false,
+                  "enum_part_of_separate_statements": false
+                },
+                {
+                  "name": "items",
+                  "is_elseif_flag": false,
+                  "enum_part_of_separate_statements": false
+                }
+              ],
+              "PICKPOCKETING": [
+                {
+                  "name": "amount_of_items",
+                  "is_elseif_flag": false,
+                  "enum_part_of_separate_statements": false
+                },
+                {
+                  "name": "gold",
+                  "is_elseif_flag": false,
+                  "enum_part_of_separate_statements": false
+                },
+                {
+                  "name": "items",
+                  "is_elseif_flag": false,
+                  "enum_part_of_separate_statements": false
+                }
+              ],
+              "SKINNING": [
+                {
+                  "name": "amount_of_items",
+                  "is_elseif_flag": false,
+                  "enum_part_of_separate_statements": false
+                },
+                {
+                  "name": "gold",
+                  "is_elseif_flag": false,
+                  "enum_part_of_separate_statements": false
+                },
+                {
+                  "name": "items",
+                  "is_elseif_flag": false,
+                  "enum_part_of_separate_statements": false
+                }
               ]
             },
             "is_elseif_flag": false,
             "enum_part_of_separate_statements": false,
             "definer_type": "Enum"
-          },
-          {
-            "name": "gold",
-            "is_elseif_flag": false,
-            "enum_part_of_separate_statements": false
-          },
-          {
-            "name": "amount_of_items",
-            "is_elseif_flag": false,
-            "enum_part_of_separate_statements": false
-          },
-          {
-            "name": "items",
-            "is_elseif_flag": false,
-            "enum_part_of_separate_statements": false
           }
         ],
         "optional": null
