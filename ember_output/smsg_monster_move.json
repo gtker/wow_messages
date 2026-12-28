@@ -82,8 +82,35 @@
               "type": "uint32"
             },
             {
-              "name": "splines",
-              "type": "MonsterMoveSplines"
+              "type": "if_chain",
+              "branches": [
+                {
+                  "when": {
+                    "op": "has_flag",
+                    "field": "spline_flags",
+                    "value": "FLYING"
+                  },
+                  "fields": [
+                    {
+                      "name": "amount_of_points",
+                      "type": "uint32"
+                    },
+                    {
+                      "name": "points",
+                      "type": "Vector3d",
+                      "array": {
+                        "count_field": "amount_of_points"
+                      }
+                    }
+                  ]
+                }
+              ],
+              "else": [
+                {
+                  "name": "splines",
+                  "type": "MonsterMoveSplines"
+                }
+              ]
             }
           ]
         }

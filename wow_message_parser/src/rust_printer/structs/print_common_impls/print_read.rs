@@ -9,6 +9,7 @@ use crate::parser::types::IntegerType;
 use crate::rust_printer::base_structs::base_struct_read_name;
 use crate::rust_printer::get_optional_type_name;
 use crate::rust_printer::rust_view::rust_definer::RustDefiner;
+use crate::rust_printer::rust_view::FLAG_ELSE_ENUMERATOR_NAME;
 use crate::rust_printer::rust_view::rust_type::RustType;
 use crate::rust_printer::structs::print_common_impls::print_size::{
     print_rust_members_sizes, print_size_of_ty_rust_view,
@@ -643,12 +644,18 @@ fn print_read_if_statement_flag(
         .enumerators()
         .iter()
         .filter(|a| is_elseif_chain && a.name() != main_enumerator);
+    let mut has_final_else = false;
     for enumerator in elseif_enumerators {
-        s.open_curly(format!(
-            "else if {var_name}.is_{enumerator_name}()",
-            var_name = statement.variable_name(),
-            enumerator_name = enumerator.name().to_lowercase(),
-        ));
+        if enumerator.name() == FLAG_ELSE_ENUMERATOR_NAME {
+            has_final_else = true;
+            s.open_curly("else");
+        } else {
+            s.open_curly(format!(
+                "else if {var_name}.is_{enumerator_name}()",
+                var_name = statement.variable_name(),
+                enumerator_name = enumerator.name().to_lowercase(),
+            ));
+        }
 
         for m in enumerator.original_fields() {
             print_read_field(s, e, o, m, prefix, postfix, "let ");
@@ -671,12 +678,18 @@ fn print_read_if_statement_flag(
 
         s.closing_curly_with(")"); // Some(
 
-        s.closing_curly(); // elseif
+        if has_final_else {
+            s.closing_curly_with(";"); // else
+        } else {
+            s.closing_curly(); // elseif
+        }
     }
 
-    s.open_curly("else");
-    s.wln("None");
-    s.closing_curly_with(";"); // else
+    if !has_final_else {
+        s.open_curly("else");
+        s.wln("None");
+        s.closing_curly_with(";"); // else
+    }
     s.newline();
 }
 
@@ -741,13 +754,48 @@ fn print_read_if_statement_enum(
         } else {
             format!("{if_statement_variable_name}_")
         };
-        for m in enumerator.original_fields() {
-            if statement.contains(m) {
-                print_read_field(s, e, o, m, prefix, postfix, &assignment_prefix);
+        let fields = enumerator
+            .original_fields()
+            .iter()
+            .filter(|m| statement.contains(m))
+            .collect::<Vec<_>>();
+
+        // Flags used in nested if statements are read into local variables
+        // since they are reconstructed after the nested if statements.
+        let is_nested_if_variable = |d: &StructMemberDefinition| {
+            fields.iter().any(|m| match m {
+                StructMember::IfStatement(nested) => nested.variable_name() == d.name(),
+                _ => false,
+            })
+        };
+
+        let mut defined_variables = Vec::new();
+        for m in &fields {
+            match m {
+                StructMember::Definition(d) if is_nested_if_variable(d) => {
+                    print_read_field(s, e, o, m, prefix, postfix, "let ");
+                }
+                _ => print_read_field(s, e, o, m, prefix, postfix, &assignment_prefix),
+            }
+
+            if let StructMember::Definition(d) = m {
+                defined_variables.push(d);
             }
         }
 
-        print_read_final_flag(s, &e.rust_object().rust_definers_in_namespace(rd.ty_name()));
+        let mut rds = e.rust_object().rust_definers_in_namespace(rd.ty_name());
+        rds.retain(|rd| defined_variables.iter().any(|d| d.name() == rd.variable_name()));
+        rds.dedup_by(|a, b| a.variable_name() == b.variable_name());
+        print_read_final_flag(s, &rds);
+
+        if statement.part_of_separate_if_statement() {
+            for d in defined_variables.iter().filter(|d| is_nested_if_variable(d)) {
+                s.wln(format!(
+                    "{if_statement_variable_name}_{name} = {name};",
+                    name = d.name()
+                ));
+            }
+        }
 
         if !statement.part_of_separate_if_statement() {
             s.open_curly(format!(

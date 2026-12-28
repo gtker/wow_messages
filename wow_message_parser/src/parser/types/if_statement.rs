@@ -1,7 +1,7 @@
 use crate::error_printer::non_matching_if_statement_variables;
 use crate::file_info::FileInfo;
 use crate::parser::types::parsed::parsed_if_statement::Condition;
-use crate::parser::types::struct_member::{StructMember, StructMemberDefinition};
+use crate::parser::types::struct_member::StructMember;
 use crate::parser::types::ty::Type;
 use crate::rust_printer::field_name_to_rust_name;
 use crate::DefinerType;
@@ -99,30 +99,6 @@ impl IfStatement {
             .iter()
             .chain(else_ifs)
             .chain(&self.else_statement_members)
-    }
-
-    pub(crate) fn all_definitions(&self) -> Vec<&StructMemberDefinition> {
-        let mut v = Vec::new();
-
-        fn inner<'a>(m: &'a StructMember, v: &mut Vec<&'a StructMemberDefinition>) {
-            match m {
-                StructMember::Definition(d) => v.push(d),
-                StructMember::IfStatement(statement) => {
-                    v.append(&mut statement.all_definitions());
-                }
-                StructMember::OptionalStatement(optional) => {
-                    for m in optional.members() {
-                        inner(m, v);
-                    }
-                }
-            }
-        }
-
-        for m in self.all_members() {
-            inner(m, &mut v);
-        }
-
-        v
     }
 
     pub(crate) fn variable_name(&self) -> &str {

@@ -46,14 +46,7 @@ impl FlagElseIfElse {
                     w.write_all(&b.to_le_bytes())?;
 
                 }
-                FlagElseIfElse_FlagElseIfElseFlags_A::C {
-                    rest,
-                } => {
-                    // rest: u32
-                    w.write_all(&rest.to_le_bytes())?;
-
-                }
-                FlagElseIfElse_FlagElseIfElseFlags_A::D {
+                FlagElseIfElse_FlagElseIfElseFlags_A::Else {
                     rest,
                 } => {
                     // rest: u32
@@ -94,24 +87,13 @@ impl FlagElseIfElse {
                 b,
             })
         }
-        else if flags.is_c() {
-            // rest: u32
-            let rest = crate::util::read_u32_le(&mut r)?;
-
-            Some(FlagElseIfElse_FlagElseIfElseFlags_A::C {
-                rest,
-            })
-        }
-        else if flags.is_d() {
-            // rest: u32
-            let rest = crate::util::read_u32_le(&mut r)?;
-
-            Some(FlagElseIfElse_FlagElseIfElseFlags_A::D {
-                rest,
-            })
-        }
         else {
-            None
+            // rest: u32
+            let rest = crate::util::read_u32_le(&mut r)?;
+
+            Some(FlagElseIfElse_FlagElseIfElseFlags_A::Else {
+                rest,
+            })
         };
 
         let flags_e = if flags.is_e() {
@@ -153,10 +135,7 @@ pub enum FlagElseIfElse_FlagElseIfElseFlags_A {
     B {
         b: u16,
     },
-    C {
-        rest: u32,
-    },
-    D {
+    Else {
         rest: u32,
     },
 }
@@ -166,8 +145,7 @@ impl FlagElseIfElse_FlagElseIfElseFlags_A {
         match self {
             Self::A { .. } => 1,
             Self::B { .. } => 2,
-            Self::C { .. } => 4,
-            Self::D { .. } => 8,
+            Self::Else { .. } => 0,
         }
     }
 
@@ -178,8 +156,7 @@ impl std::fmt::Display for FlagElseIfElse_FlagElseIfElseFlags_A {
         match self {
             Self::A{ .. } => f.write_str("A"),
             Self::B{ .. } => f.write_str("B"),
-            Self::C{ .. } => f.write_str("C"),
-            Self::D{ .. } => f.write_str("D"),
+            Self::Else{ .. } => f.write_str("Else"),
         }
     }
 }
@@ -199,13 +176,7 @@ impl FlagElseIfElse_FlagElseIfElseFlags_A {
                 // Not an actual enum sent over the wire
                 2 // b: u16
             }
-            Self::C {
-                ..
-            } => {
-                // Not an actual enum sent over the wire
-                4 // rest: u32
-            }
-            Self::D {
+            Self::Else {
                 ..
             } => {
                 // Not an actual enum sent over the wire
@@ -268,6 +239,54 @@ impl FlagElseIfElse_FlagElseIfElseFlags {
     pub fn clear_a(mut self) -> Self {
         self.inner &= FlagElseIfElseFlags::A.reverse_bits();
         self.a = None;
+        self
+    }
+
+    pub const fn new_c() -> Self {
+        Self {
+            inner: FlagElseIfElseFlags::C,
+            a: None,
+            e: None,
+        }
+    }
+
+    #[allow(clippy::missing_const_for_fn)] // false positive
+    pub fn set_c(mut self) -> Self {
+        self.inner |= FlagElseIfElseFlags::C;
+        self
+    }
+
+    pub const fn get_c(&self) -> bool {
+        (self.inner & FlagElseIfElseFlags::C) != 0
+    }
+
+    #[allow(clippy::missing_const_for_fn)] // false positive
+    pub fn clear_c(mut self) -> Self {
+        self.inner &= FlagElseIfElseFlags::C.reverse_bits();
+        self
+    }
+
+    pub const fn new_d() -> Self {
+        Self {
+            inner: FlagElseIfElseFlags::D,
+            a: None,
+            e: None,
+        }
+    }
+
+    #[allow(clippy::missing_const_for_fn)] // false positive
+    pub fn set_d(mut self) -> Self {
+        self.inner |= FlagElseIfElseFlags::D;
+        self
+    }
+
+    pub const fn get_d(&self) -> bool {
+        (self.inner & FlagElseIfElseFlags::D) != 0
+    }
+
+    #[allow(clippy::missing_const_for_fn)] // false positive
+    pub fn clear_d(mut self) -> Self {
+        self.inner &= FlagElseIfElseFlags::D.reverse_bits();
         self
     }
 

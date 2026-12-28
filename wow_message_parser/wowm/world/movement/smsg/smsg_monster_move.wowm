@@ -23,7 +23,12 @@ smsg SMSG_MONSTER_MOVE = 0x00DD {
     if (move_type != STOP) {
         SplineFlag spline_flags;
         u32 duration;
-        MonsterMoveSplines splines;
+        if (spline_flags & FLYING) {
+            u32 amount_of_points;
+            Vector3d[amount_of_points] points;
+        } else {
+            MonsterMoveSplines splines;
+        }
     }
 } {
     versions = "1.12 2";
@@ -120,6 +125,359 @@ test SMSG_MONSTER_MOVE {
     0x0E, 0xB8, 0x7F, 0x00, /* splines_packed */
     0x07, 0xD8, 0x3F, 0x00, /* splines_packed */
     /* splines: MonsterMoveSplines end */
+] {
+    versions = "1.12";
+}
+
+test SMSG_MONSTER_MOVE {
+    guid = 0x2;
+    spline_point = {
+        x = -8837.916;
+        y = 491.42242;
+        z = 109.61232;
+    };
+    spline_id = 7689172;
+    move_type = NORMAL;
+    spline_flags = RUN_MODE | FLYING;
+    duration = 232902;
+    points = [
+        {
+            x = -8852.541;
+            y = 496.50992;
+            z = 112.4861;
+        },
+        {
+            x = -8949.815;
+            y = 452.50748;
+            z = 130.90482;
+        },
+        {
+            x = -9033.051;
+            y = 490.92465;
+            z = 141.12714;
+        },
+        {
+            x = -9110.965;
+            y = 472.273;
+            z = 145.46059;
+        },
+        {
+            x = -9200.654;
+            y = 401.13248;
+            z = 165.34966;
+        },
+        {
+            x = -9104.75;
+            y = 133.38075;
+            z = 185.12682;
+        },
+        {
+            x = -8985.664;
+            y = -34.49251;
+            z = 199.51549;
+        },
+        {
+            x = -8865.187;
+            y = -127.72342;
+            z = 182.45998;
+        },
+        {
+            x = -8767.731;
+            y = -354.39432;
+            z = 177.95976;
+        },
+        {
+            x = -8722.501;
+            y = -431.3927;
+            z = 180.51973;
+        },
+        {
+            x = -8598.939;
+            y = -528.5798;
+            z = 152.58594;
+        },
+        {
+            x = -8475.639;
+            y = -428.40897;
+            z = 171.66911;
+        },
+        {
+            x = -8352.185;
+            y = -378.4871;
+            z = 155.75246;
+        },
+        {
+            x = -8263.671;
+            y = -413.51498;
+            z = 203.22414;
+        },
+        {
+            x = -8231.339;
+            y = -492.5537;
+            z = 226.39058;
+        },
+        {
+            x = -8155.961;
+            y = -642.0319;
+            z = 210.2795;
+        },
+        {
+            x = -8048.0713;
+            y = -868.34094;
+            z = 202.08513;
+        },
+        {
+            x = -8054.9116;
+            y = -1240.5315;
+            z = 166.0065;
+        },
+        {
+            x = -8204.945;
+            y = -1536.339;
+            z = 207.4182;
+        },
+        {
+            x = -8212.532;
+            y = -1835.4149;
+            z = 207.4182;
+        },
+        {
+            x = -8136.3975;
+            y = -2064.7935;
+            z = 166.3071;
+        },
+        {
+            x = -8249.083;
+            y = -2476.4263;
+            z = 203.50154;
+        },
+        {
+            x = -8130.6294;
+            y = -2609.5396;
+            z = 195.70058;
+        },
+        {
+            x = -8099.999;
+            y = -2860.2234;
+            z = 218.00168;
+        },
+        {
+            x = -7852.606;
+            y = -2863.9155;
+            z = 218.00168;
+        },
+        {
+            x = -7721.678;
+            y = -2535.1028;
+            z = 198.39879;
+        },
+        {
+            x = -7780.366;
+            y = -1868.8761;
+            z = 214.61285;
+        },
+        {
+            x = -7377.855;
+            y = -1618.5281;
+            z = 339.51593;
+        },
+        {
+            x = -7020.538;
+            y = -1368.5358;
+            z = 279.28763;
+        },
+        {
+            x = -6817.273;
+            y = -1123.3597;
+            z = 273.83762;
+        },
+        {
+            x = -6611.851;
+            y = -1167.5331;
+            z = 315.10022;
+        },
+        {
+            x = -6552.9443;
+            y = -1169.5573;
+            z = 312.23822;
+        },
+    ];
+} [
+    0x01, 0xA1, /* size */
+    0xDD, 0x00, /* opcode */
+    0x01, 0x02, /* guid */
+    /* spline_point: Vector3d start */
+    0xAA, 0x17, 0x0A, 0xC6, /* x */
+    0x12, 0xB6, 0xF5, 0x43, /* y */
+    0x82, 0x39, 0xDB, 0x42, /* z */
+    /* spline_point: Vector3d end */
+    0xD4, 0x53, 0x75, 0x00, /* spline_id */
+    0x00, /* move_type */
+    0x00, 0x03, 0x00, 0x00, /* spline_flags */
+    0xC6, 0x8D, 0x03, 0x00, /* duration */
+    0x20, 0x00, 0x00, 0x00, /* amount_of_points */
+    /* points: Vector3d[amount_of_points] start */
+    /* points 0: Vector3d start */
+    0x2A, 0x52, 0x0A, 0xC6, /* x */
+    0x45, 0x41, 0xF8, 0x43, /* y */
+    0xE2, 0xF8, 0xE0, 0x42, /* z */
+    /* points 0: Vector3d end */
+    /* points 1: Vector3d start */
+    0x43, 0xD7, 0x0B, 0xC6, /* x */
+    0xF5, 0x40, 0xE2, 0x43, /* y */
+    0xA2, 0xE7, 0x02, 0x43, /* z */
+    /* points 1: Vector3d end */
+    /* points 2: Vector3d start */
+    0x34, 0x24, 0x0D, 0xC6, /* x */
+    0x5B, 0x76, 0xF5, 0x43, /* y */
+    0x8C, 0x20, 0x0D, 0x43, /* z */
+    /* points 2: Vector3d end */
+    /* points 3: Vector3d start */
+    0xDC, 0x5B, 0x0E, 0xC6, /* x */
+    0xF2, 0x22, 0xEC, 0x43, /* y */
+    0xE9, 0x75, 0x11, 0x43, /* z */
+    /* points 3: Vector3d end */
+    /* points 4: Vector3d start */
+    0x9E, 0xC2, 0x0F, 0xC6, /* x */
+    0xF5, 0x90, 0xC8, 0x43, /* y */
+    0x83, 0x59, 0x25, 0x43, /* z */
+    /* points 4: Vector3d end */
+    /* points 5: Vector3d start */
+    0x00, 0x43, 0x0E, 0xC6, /* x */
+    0x79, 0x61, 0x05, 0x43, /* y */
+    0x77, 0x20, 0x39, 0x43, /* z */
+    /* points 5: Vector3d end */
+    /* points 6: Vector3d start */
+    0xA8, 0x66, 0x0C, 0xC6, /* x */
+    0x55, 0xF8, 0x09, 0xC2, /* y */
+    0xF7, 0x83, 0x47, 0x43, /* z */
+    /* points 6: Vector3d end */
+    /* points 7: Vector3d start */
+    0xBF, 0x84, 0x0A, 0xC6, /* x */
+    0x64, 0x72, 0xFF, 0xC2, /* y */
+    0xC1, 0x75, 0x36, 0x43, /* z */
+    /* points 7: Vector3d end */
+    /* points 8: Vector3d start */
+    0xED, 0xFE, 0x08, 0xC6, /* x */
+    0x79, 0x32, 0xB1, 0xC3, /* y */
+    0xB3, 0xF5, 0x31, 0x43, /* z */
+    /* points 8: Vector3d end */
+    /* points 9: Vector3d start */
+    0x01, 0x4A, 0x08, 0xC6, /* x */
+    0x44, 0xB2, 0xD7, 0xC3, /* y */
+    0x0D, 0x85, 0x34, 0x43, /* z */
+    /* points 9: Vector3d end */
+    /* points 10: Vector3d start */
+    0xC2, 0x5B, 0x06, 0xC6, /* x */
+    0x1B, 0x25, 0x04, 0xC4, /* y */
+    0x00, 0x96, 0x18, 0x43, /* z */
+    /* points 10: Vector3d end */
+    /* points 11: Vector3d start */
+    0x8E, 0x6E, 0x04, 0xC6, /* x */
+    0x59, 0x34, 0xD6, 0xC3, /* y */
+    0x4B, 0xAB, 0x2B, 0x43, /* z */
+    /* points 11: Vector3d end */
+    /* points 12: Vector3d start */
+    0xBD, 0x80, 0x02, 0xC6, /* x */
+    0x59, 0x3E, 0xBD, 0xC3, /* y */
+    0xA1, 0xC0, 0x1B, 0x43, /* z */
+    /* points 12: Vector3d end */
+    /* points 13: Vector3d start */
+    0xAF, 0x1E, 0x01, 0xC6, /* x */
+    0xEB, 0xC1, 0xCE, 0xC3, /* y */
+    0x61, 0x39, 0x4B, 0x43, /* z */
+    /* points 13: Vector3d end */
+    /* points 14: Vector3d start */
+    0x5B, 0x9D, 0x00, 0xC6, /* x */
+    0xE0, 0x46, 0xF6, 0xC3, /* y */
+    0xFD, 0x63, 0x62, 0x43, /* z */
+    /* points 14: Vector3d end */
+    /* points 15: Vector3d start */
+    0xB0, 0xDF, 0xFE, 0xC5, /* x */
+    0x0B, 0x82, 0x20, 0xC4, /* y */
+    0x8D, 0x47, 0x52, 0x43, /* z */
+    /* points 15: Vector3d end */
+    /* points 16: Vector3d start */
+    0x92, 0x80, 0xFB, 0xC5, /* x */
+    0xD2, 0x15, 0x59, 0xC4, /* y */
+    0xCB, 0x15, 0x4A, 0x43, /* z */
+    /* points 16: Vector3d end */
+    /* points 17: Vector3d start */
+    0x4B, 0xB7, 0xFB, 0xC5, /* x */
+    0x02, 0x11, 0x9B, 0xC4, /* y */
+    0xAA, 0x01, 0x26, 0x43, /* z */
+    /* points 17: Vector3d end */
+    /* points 18: Vector3d start */
+    0xC8, 0x33, 0x00, 0xC6, /* x */
+    0xD9, 0x0A, 0xC0, 0xC4, /* y */
+    0x0F, 0x6B, 0x4F, 0x43, /* z */
+    /* points 18: Vector3d end */
+    /* points 19: Vector3d start */
+    0x21, 0x52, 0x00, 0xC6, /* x */
+    0x47, 0x6D, 0xE5, 0xC4, /* y */
+    0x0F, 0x6B, 0x4F, 0x43, /* z */
+    /* points 19: Vector3d end */
+    /* points 20: Vector3d start */
+    0x2E, 0x43, 0xFE, 0xC5, /* x */
+    0xB2, 0x0C, 0x01, 0xC5, /* y */
+    0x9E, 0x4E, 0x26, 0x43, /* z */
+    /* points 20: Vector3d end */
+    /* points 21: Vector3d start */
+    0x55, 0xE4, 0x00, 0xC6, /* x */
+    0xD2, 0xC6, 0x1A, 0xC5, /* y */
+    0x65, 0x80, 0x4B, 0x43, /* z */
+    /* points 21: Vector3d end */
+    /* points 22: Vector3d start */
+    0x09, 0x15, 0xFE, 0xC5, /* x */
+    0xA2, 0x18, 0x23, 0xC5, /* y */
+    0x59, 0xB3, 0x43, 0x43, /* z */
+    /* points 22: Vector3d end */
+    /* points 23: Vector3d start */
+    0xFE, 0x1F, 0xFD, 0xC5, /* x */
+    0x93, 0xC3, 0x32, 0xC5, /* y */
+    0x6E, 0x00, 0x5A, 0x43, /* z */
+    /* points 23: Vector3d end */
+    /* points 24: Vector3d start */
+    0xD9, 0x64, 0xF5, 0xC5, /* x */
+    0xA6, 0xFE, 0x32, 0xC5, /* y */
+    0x6E, 0x00, 0x5A, 0x43, /* z */
+    /* points 24: Vector3d end */
+    /* points 25: Vector3d start */
+    0x6D, 0x4D, 0xF1, 0xC5, /* x */
+    0xA5, 0x71, 0x1E, 0xC5, /* y */
+    0x17, 0x66, 0x46, 0x43, /* z */
+    /* points 25: Vector3d end */
+    /* points 26: Vector3d start */
+    0xEE, 0x22, 0xF3, 0xC5, /* x */
+    0x09, 0x9C, 0xE9, 0xC4, /* y */
+    0xE4, 0x9C, 0x56, 0x43, /* z */
+    /* points 26: Vector3d end */
+    /* points 27: Vector3d start */
+    0xD7, 0x8E, 0xE6, 0xC5, /* x */
+    0xE6, 0x50, 0xCA, 0xC4, /* y */
+    0x0A, 0xC2, 0xA9, 0x43, /* z */
+    /* points 27: Vector3d end */
+    /* points 28: Vector3d start */
+    0x4E, 0x64, 0xDB, 0xC5, /* x */
+    0x25, 0x11, 0xAB, 0xC4, /* y */
+    0xD1, 0xA4, 0x8B, 0x43, /* z */
+    /* points 28: Vector3d end */
+    /* points 29: Vector3d start */
+    0x2F, 0x0A, 0xD5, 0xC5, /* x */
+    0x83, 0x6B, 0x8C, 0xC4, /* y */
+    0x37, 0xEB, 0x88, 0x43, /* z */
+    /* points 29: Vector3d end */
+    /* points 30: Vector3d start */
+    0xCF, 0x9E, 0xCE, 0xC5, /* x */
+    0x0F, 0xF1, 0x91, 0xC4, /* y */
+    0xD4, 0x8C, 0x9D, 0x43, /* z */
+    /* points 30: Vector3d end */
+    /* points 31: Vector3d start */
+    0x8E, 0xC7, 0xCC, 0xC5, /* x */
+    0xD5, 0x31, 0x92, 0xC4, /* y */
+    0x7E, 0x1E, 0x9C, 0x43, /* z */
+    /* points 31: Vector3d end */
+    /* points: Vector3d[amount_of_points] end */
 ] {
     versions = "1.12";
 }

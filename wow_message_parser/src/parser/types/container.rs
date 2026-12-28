@@ -318,7 +318,12 @@ impl Container {
                     if statement.part_of_separate_if_statement()
                         && statement.definer_type() == DefinerType::Enum
                     {
-                        for d in statement.all_definitions() {
+                        // Nested if statements are read into local variables
+                        let definitions = statement.all_members().filter_map(|m| match m {
+                            StructMember::Definition(d) => Some(d),
+                            _ => None,
+                        });
+                        for d in definitions {
                             let variable_name = statement.variable_name();
                             let definition_name = d.name();
                             v.push(format!("{variable_name}_if_{definition_name}"));

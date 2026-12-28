@@ -1,4 +1,4 @@
-use crate::parser::types::definer::Definer;
+use crate::parser::types::definer::{Definer, DefinerValue};
 use crate::parser::types::if_statement::{Equation, IfStatement};
 use crate::parser::types::parsed::parsed_container::ParsedContainer;
 use crate::parser::types::parsed::parsed_struct_member::ParsedStructMember;
@@ -22,9 +22,12 @@ pub(crate) mod rust_object;
 pub(crate) mod rust_optional;
 pub(crate) mod rust_type;
 
+/// Name of the enumerator used for the `else` of a flag if statement.
+pub(crate) const FLAG_ELSE_ENUMERATOR_NAME: &str = "ELSE";
+
 fn create_else_if_flag(
     statement: &IfStatement,
-    flag_else_enumerators: &[String],
+    flag_else: Option<(Vec<RustMember>, Vec<StructMember>)>,
     struct_ty_name: &str,
     current_scope: &mut [RustMember],
 ) {
@@ -79,10 +82,17 @@ fn create_else_if_flag(
         enumerators.push(enumerator);
     }
 
-    // Append else, which has already been applied to the remaining enumerators
-    for name in flag_else_enumerators {
-        let enumerator = subject.pop_flag_enumerator(name);
-        enumerators.push(enumerator);
+    // Append else, which applies when none of the enumerators in the chain are set
+    if let Some((members, original_fields)) = flag_else {
+        enumerators.push(RustEnumerator::new(
+            FLAG_ELSE_ENUMERATOR_NAME.to_string(),
+            "Else".to_string(),
+            DefinerValue::new(0, "0".to_string()),
+            members,
+            false,
+            original_fields,
+            false,
+        ));
     }
 
     let flag_int_ty = match subject.ty() {
@@ -115,74 +125,6 @@ fn create_else_if_flag(
         &[rm],
         &[StructMember::IfStatement(statement.clone())],
     );
-}
-
-/// All flag enumerators used in if statements for `variable_name` anywhere in the container.
-fn flag_enumerators_used_in_if_statements<'a>(
-    e: &'a ParsedContainer,
-    variable_name: &str,
-) -> Vec<&'a str> {
-    fn inner<'a>(m: &'a ParsedStructMember, variable_name: &str, v: &mut Vec<&'a str>) {
-        match m {
-            ParsedStructMember::Definition(_) => {}
-            ParsedStructMember::IfStatement(statement) => {
-                for s in std::iter::once(statement).chain(statement.else_ifs()) {
-                    if s.variable_name() == variable_name {
-                        if let Equation::BitwiseAnd { values } = s.equation() {
-                            v.extend(values.iter().map(|a| a.as_str()));
-                        }
-                    }
-                }
-
-                for m in statement.all_members() {
-                    inner(m, variable_name, v);
-                }
-            }
-            ParsedStructMember::OptionalStatement(optional) => {
-                for m in optional.members() {
-                    inner(m, variable_name, v);
-                }
-            }
-        }
-    }
-
-    let mut v = Vec::new();
-    for m in &e.members {
-        inner(m, variable_name, &mut v);
-    }
-    v
-}
-
-/// A flag `else` applies to every non-zero enumerator that is not used in an if statement for the variable.
-fn flag_else_enumerators(
-    statement: &IfStatement,
-    e: &ParsedContainer,
-    subject: &RustMember,
-) -> Vec<String> {
-    if statement.definer_type() != DefinerType::Flag || statement.else_members().is_empty() {
-        return vec![];
-    }
-
-    let used = flag_enumerators_used_in_if_statements(e, statement.variable_name());
-    let enumerators = match subject.ty() {
-        RustType::Flag { enumerators, .. } => enumerators,
-        _ => unreachable!(),
-    };
-
-    let remaining = enumerators
-        .iter()
-        .filter(|a| a.value().int() != 0 && !used.contains(&a.name()))
-        .map(|a| a.name().to_string())
-        .collect::<Vec<_>>();
-
-    assert!(
-        !remaining.is_empty(),
-        "flag else for '{}' in '{}' has no remaining enumerators",
-        statement.variable_name(),
-        e.name()
-    );
-
-    remaining
 }
 
 fn find_subject<'a>(
@@ -254,8 +196,10 @@ pub(crate) fn create_if_statement(
         else_enumerator_originals.push(m.clone());
     }
 
+    let is_flag_else =
+        statement.definer_type() == DefinerType::Flag && !statement.else_members().is_empty();
+
     let subject = find_subject(current_scope, statement);
-    let flag_else_enumerators = flag_else_enumerators(statement, e, subject);
     subject.set_main_enumerators(&main_enumerators);
     if reversed {
         // Apply main to all except main_enumerators
@@ -323,29 +267,22 @@ pub(crate) fn create_if_statement(
             }
         }
 
-        if flag_else_enumerators.is_empty() {
+        // A flag else is a separate enumerator in the else if chain
+        if !is_flag_else {
             // Apply other to other_enumerators
             subject.append_members_to_enumerator_not_equal_range(
                 &main_enumerators,
                 &else_enumerator_members,
                 &else_enumerator_originals,
             );
-        } else {
-            // Apply flag else to the remaining enumerators as if they were else ifs
-            for i in &flag_else_enumerators {
-                subject.append_members_to_enumerator_equal(
-                    i,
-                    &else_enumerator_members,
-                    &else_enumerator_originals,
-                );
-            }
         }
     }
 
-    if statement.is_elseif_flag() || !flag_else_enumerators.is_empty() {
+    if statement.is_elseif_flag() || is_flag_else {
+        let flag_else = is_flag_else.then_some((else_enumerator_members, else_enumerator_originals));
         create_else_if_flag(
             statement,
-            &flag_else_enumerators,
+            flag_else,
             struct_ty_name,
             current_scope,
         );

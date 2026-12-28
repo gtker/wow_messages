@@ -22,7 +22,7 @@ pub struct FlagElseBaseProbe {
 impl crate::private::Sealed for FlagElseBaseProbe {}
 impl FlagElseBaseProbe {
     fn read_inner(mut r: &mut &[u8], body_size: u32) -> Result<Self, crate::errors::ParseErrorKind> {
-        if !(1..=5).contains(&body_size) {
+        if !(3..=5).contains(&body_size) {
             return Err(crate::errors::ParseErrorKind::InvalidSize);
         }
 
@@ -37,16 +37,13 @@ impl FlagElseBaseProbe {
                 selected,
             })
         }
-        else if flags.is_other() {
+        else {
             // fallback: u16
             let fallback = crate::util::read_u16_le(&mut r)?;
 
-            Some(FlagElseBaseProbe_FlagElseBaseProbeFlags_Selected::Other {
+            Some(FlagElseBaseProbe_FlagElseBaseProbeFlags_Selected::Else {
                 fallback,
             })
-        }
-        else {
-            None
         };
 
         let flags = FlagElseBaseProbe_FlagElseBaseProbeFlags {
@@ -86,7 +83,7 @@ impl crate::Message for FlagElseBaseProbe {
                 } => {
                     writeln!(s, "    selected = {};", selected).unwrap();
                 }
-                crate::vanilla::FlagElseBaseProbe_FlagElseBaseProbeFlags_Selected::Other {
+                crate::vanilla::FlagElseBaseProbe_FlagElseBaseProbeFlags_Selected::Else {
                     fallback,
                 } => {
                     writeln!(s, "    fallback = {};", fallback).unwrap();
@@ -113,7 +110,7 @@ impl crate::Message for FlagElseBaseProbe {
                 } => {
                     crate::util::write_bytes(&mut s, &mut bytes, 4, "selected", "    ");
                 }
-                crate::vanilla::FlagElseBaseProbe_FlagElseBaseProbeFlags_Selected::Other {
+                crate::vanilla::FlagElseBaseProbe_FlagElseBaseProbeFlags_Selected::Else {
                     fallback,
                 } => {
                     crate::util::write_bytes(&mut s, &mut bytes, 2, "fallback", "    ");
@@ -147,7 +144,7 @@ impl crate::Message for FlagElseBaseProbe {
                     w.write_all(&selected.to_le_bytes())?;
 
                 }
-                FlagElseBaseProbe_FlagElseBaseProbeFlags_Selected::Other {
+                FlagElseBaseProbe_FlagElseBaseProbeFlags_Selected::Else {
                     fallback,
                 } => {
                     // fallback: u16
@@ -180,7 +177,7 @@ pub enum FlagElseBaseProbe_FlagElseBaseProbeFlags_Selected {
     Selected {
         selected: u32,
     },
-    Other {
+    Else {
         fallback: u16,
     },
 }
@@ -189,7 +186,7 @@ impl FlagElseBaseProbe_FlagElseBaseProbeFlags_Selected {
     pub(crate) const fn as_int(&self) -> u8 {
         match self {
             Self::Selected { .. } => 1,
-            Self::Other { .. } => 2,
+            Self::Else { .. } => 0,
         }
     }
 
@@ -199,7 +196,7 @@ impl std::fmt::Display for FlagElseBaseProbe_FlagElseBaseProbeFlags_Selected {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         match self {
             Self::Selected{ .. } => f.write_str("Selected"),
-            Self::Other{ .. } => f.write_str("Other"),
+            Self::Else{ .. } => f.write_str("Else"),
         }
     }
 }
@@ -213,7 +210,7 @@ impl FlagElseBaseProbe_FlagElseBaseProbeFlags_Selected {
                 // Not an actual enum sent over the wire
                 4 // selected: u32
             }
-            Self::Other {
+            Self::Else {
                 ..
             } => {
                 // Not an actual enum sent over the wire
@@ -271,6 +268,29 @@ impl FlagElseBaseProbe_FlagElseBaseProbeFlags {
     pub fn clear_selected(mut self) -> Self {
         self.inner &= FlagElseBaseProbeFlags::SELECTED.reverse_bits();
         self.selected = None;
+        self
+    }
+
+    pub const fn new_other() -> Self {
+        Self {
+            inner: FlagElseBaseProbeFlags::OTHER,
+            selected: None,
+        }
+    }
+
+    #[allow(clippy::missing_const_for_fn)] // false positive
+    pub fn set_other(mut self) -> Self {
+        self.inner |= FlagElseBaseProbeFlags::OTHER;
+        self
+    }
+
+    pub const fn get_other(&self) -> bool {
+        (self.inner & FlagElseBaseProbeFlags::OTHER) != 0
+    }
+
+    #[allow(clippy::missing_const_for_fn)] // false positive
+    pub fn clear_other(mut self) -> Self {
+        self.inner &= FlagElseBaseProbeFlags::OTHER.reverse_bits();
         self
     }
 

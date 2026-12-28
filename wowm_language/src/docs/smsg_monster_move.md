@@ -23,7 +23,13 @@ smsg SMSG_MONSTER_MOVE = 0x00DD {
     if (move_type != STOP) {
         SplineFlag spline_flags;
         u32 duration;
-        MonsterMoveSplines splines;
+        if (spline_flags & FLYING) {
+            u32 amount_of_points;
+            Vector3d[amount_of_points] points;
+        }
+        else {
+            MonsterMoveSplines splines;
+        }
     }
 }
 ```
@@ -37,41 +43,6 @@ SMSG have a header of 4 bytes.
 | ------ | ----------------- | ------ | ------ | ----------- |
 | 0x00   | 2 / Big           | uint16 | size   | Size of the rest of the message including the opcode field but not including the size field.|
 | 0x02   | 2 / Little        | uint16 | opcode | Opcode that determines which fields the message contains.|
-
-### Body
-
-| Offset | Size / Endianness | Type | Name | Comment |
-| ------ | ----------------- | ---- | ---- | ------- |
-| 0x04 | - / - | [PackedGuid](../types/packed-guid.md) | guid |  |
-| - | 12 / - | [Vector3d](vector3d.md) | spline_point |  |
-| - | 4 / Little | u32 | spline_id |  |
-| - | 1 / - | [MonsterMoveType](monstermovetype.md) | move_type |  |
-
-If move_type is equal to `FACING_TARGET`:
-
-| Offset | Size / Endianness | Type | Name | Comment |
-| ------ | ----------------- | ---- | ---- | ------- |
-| - | 8 / Little | [Guid](../types/packed-guid.md) | target |  |
-
-Else If move_type is equal to `FACING_ANGLE`:
-
-| Offset | Size / Endianness | Type | Name | Comment |
-| ------ | ----------------- | ---- | ---- | ------- |
-| - | 4 / Little | f32 | angle |  |
-
-Else If move_type is equal to `FACING_SPOT`:
-
-| Offset | Size / Endianness | Type | Name | Comment |
-| ------ | ----------------- | ---- | ---- | ------- |
-| - | 12 / - | [Vector3d](vector3d.md) | position |  |
-
-If move_type is not equal to `STOP`:
-
-| Offset | Size / Endianness | Type | Name | Comment |
-| ------ | ----------------- | ---- | ---- | ------- |
-| - | 4 / - | [SplineFlag](splineflag.md) | spline_flags |  |
-| - | 4 / Little | u32 | duration |  |
-| - | - / - | [MonsterMoveSpline](../types/monster-move-spline.md) | splines |  |
 
 ### Examples
 
@@ -98,11 +69,123 @@ If move_type is not equal to `STOP`:
 7, 216, 63, 0,  // Packed offset
 // splines: MonsterMoveSplines
 ```
+#### Example 2
+
+```c
+1, 161, // size
+221, 0, // opcode (221)
+1, 2, // guid: PackedGuid
+170, 23, 10, 198, // Vector3d.x: f32
+18, 182, 245, 67, // Vector3d.y: f32
+130, 57, 219, 66, // Vector3d.z: f32
+212, 83, 117, 0, // spline_id: u32
+0, // move_type: MonsterMoveType NORMAL (0)
+0, 3, 0, 0, // spline_flags: SplineFlag  RUN_MODE| FLYING (768)
+198, 141, 3, 0, // duration: u32
+32, 0, 0, 0, // amount_of_points: u32
+42, 82, 10, 198, // [0].Vector3d.x: f32
+69, 65, 248, 67, // [0].Vector3d.y: f32
+226, 248, 224, 66, // [0].Vector3d.z: f32
+67, 215, 11, 198, // [1].Vector3d.x: f32
+245, 64, 226, 67, // [1].Vector3d.y: f32
+162, 231, 2, 67, // [1].Vector3d.z: f32
+52, 36, 13, 198, // [2].Vector3d.x: f32
+91, 118, 245, 67, // [2].Vector3d.y: f32
+140, 32, 13, 67, // [2].Vector3d.z: f32
+220, 91, 14, 198, // [3].Vector3d.x: f32
+242, 34, 236, 67, // [3].Vector3d.y: f32
+233, 117, 17, 67, // [3].Vector3d.z: f32
+158, 194, 15, 198, // [4].Vector3d.x: f32
+245, 144, 200, 67, // [4].Vector3d.y: f32
+131, 89, 37, 67, // [4].Vector3d.z: f32
+0, 67, 14, 198, // [5].Vector3d.x: f32
+121, 97, 5, 67, // [5].Vector3d.y: f32
+119, 32, 57, 67, // [5].Vector3d.z: f32
+168, 102, 12, 198, // [6].Vector3d.x: f32
+85, 248, 9, 194, // [6].Vector3d.y: f32
+247, 131, 71, 67, // [6].Vector3d.z: f32
+191, 132, 10, 198, // [7].Vector3d.x: f32
+100, 114, 255, 194, // [7].Vector3d.y: f32
+193, 117, 54, 67, // [7].Vector3d.z: f32
+237, 254, 8, 198, // [8].Vector3d.x: f32
+121, 50, 177, 195, // [8].Vector3d.y: f32
+179, 245, 49, 67, // [8].Vector3d.z: f32
+1, 74, 8, 198, // [9].Vector3d.x: f32
+68, 178, 215, 195, // [9].Vector3d.y: f32
+13, 133, 52, 67, // [9].Vector3d.z: f32
+194, 91, 6, 198, // [10].Vector3d.x: f32
+27, 37, 4, 196, // [10].Vector3d.y: f32
+0, 150, 24, 67, // [10].Vector3d.z: f32
+142, 110, 4, 198, // [11].Vector3d.x: f32
+89, 52, 214, 195, // [11].Vector3d.y: f32
+75, 171, 43, 67, // [11].Vector3d.z: f32
+189, 128, 2, 198, // [12].Vector3d.x: f32
+89, 62, 189, 195, // [12].Vector3d.y: f32
+161, 192, 27, 67, // [12].Vector3d.z: f32
+175, 30, 1, 198, // [13].Vector3d.x: f32
+235, 193, 206, 195, // [13].Vector3d.y: f32
+97, 57, 75, 67, // [13].Vector3d.z: f32
+91, 157, 0, 198, // [14].Vector3d.x: f32
+224, 70, 246, 195, // [14].Vector3d.y: f32
+253, 99, 98, 67, // [14].Vector3d.z: f32
+176, 223, 254, 197, // [15].Vector3d.x: f32
+11, 130, 32, 196, // [15].Vector3d.y: f32
+141, 71, 82, 67, // [15].Vector3d.z: f32
+146, 128, 251, 197, // [16].Vector3d.x: f32
+210, 21, 89, 196, // [16].Vector3d.y: f32
+203, 21, 74, 67, // [16].Vector3d.z: f32
+75, 183, 251, 197, // [17].Vector3d.x: f32
+2, 17, 155, 196, // [17].Vector3d.y: f32
+170, 1, 38, 67, // [17].Vector3d.z: f32
+200, 51, 0, 198, // [18].Vector3d.x: f32
+217, 10, 192, 196, // [18].Vector3d.y: f32
+15, 107, 79, 67, // [18].Vector3d.z: f32
+33, 82, 0, 198, // [19].Vector3d.x: f32
+71, 109, 229, 196, // [19].Vector3d.y: f32
+15, 107, 79, 67, // [19].Vector3d.z: f32
+46, 67, 254, 197, // [20].Vector3d.x: f32
+178, 12, 1, 197, // [20].Vector3d.y: f32
+158, 78, 38, 67, // [20].Vector3d.z: f32
+85, 228, 0, 198, // [21].Vector3d.x: f32
+210, 198, 26, 197, // [21].Vector3d.y: f32
+101, 128, 75, 67, // [21].Vector3d.z: f32
+9, 21, 254, 197, // [22].Vector3d.x: f32
+162, 24, 35, 197, // [22].Vector3d.y: f32
+89, 179, 67, 67, // [22].Vector3d.z: f32
+254, 31, 253, 197, // [23].Vector3d.x: f32
+147, 195, 50, 197, // [23].Vector3d.y: f32
+110, 0, 90, 67, // [23].Vector3d.z: f32
+217, 100, 245, 197, // [24].Vector3d.x: f32
+166, 254, 50, 197, // [24].Vector3d.y: f32
+110, 0, 90, 67, // [24].Vector3d.z: f32
+109, 77, 241, 197, // [25].Vector3d.x: f32
+165, 113, 30, 197, // [25].Vector3d.y: f32
+23, 102, 70, 67, // [25].Vector3d.z: f32
+238, 34, 243, 197, // [26].Vector3d.x: f32
+9, 156, 233, 196, // [26].Vector3d.y: f32
+228, 156, 86, 67, // [26].Vector3d.z: f32
+215, 142, 230, 197, // [27].Vector3d.x: f32
+230, 80, 202, 196, // [27].Vector3d.y: f32
+10, 194, 169, 67, // [27].Vector3d.z: f32
+78, 100, 219, 197, // [28].Vector3d.x: f32
+37, 17, 171, 196, // [28].Vector3d.y: f32
+209, 164, 139, 67, // [28].Vector3d.z: f32
+47, 10, 213, 197, // [29].Vector3d.x: f32
+131, 107, 140, 196, // [29].Vector3d.y: f32
+55, 235, 136, 67, // [29].Vector3d.z: f32
+207, 158, 206, 197, // [30].Vector3d.x: f32
+15, 241, 145, 196, // [30].Vector3d.y: f32
+212, 140, 157, 67, // [30].Vector3d.z: f32
+142, 199, 204, 197, // [31].Vector3d.x: f32
+213, 49, 146, 196, // [31].Vector3d.y: f32
+126, 30, 156, 67, // [31].Vector3d.z: f32
+// points: Vector3d[amount_of_points]
+```
 ## Client Version 3.3.5
 
 ### Wowm Representation
 
-Autogenerated from `wowm` file at [`wow_message_parser/wowm/world/movement/smsg/smsg_monster_move.wowm:32`](https://github.com/gtker/wow_messages/tree/main/wow_message_parser/wowm/world/movement/smsg/smsg_monster_move.wowm#L32).
+Autogenerated from `wowm` file at [`wow_message_parser/wowm/world/movement/smsg/smsg_monster_move.wowm:37`](https://github.com/gtker/wow_messages/tree/main/wow_message_parser/wowm/world/movement/smsg/smsg_monster_move.wowm#L37).
 ```rust,ignore
 smsg SMSG_MONSTER_MOVE = 0x00DD {
     PackedGuid guid;

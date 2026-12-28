@@ -8,7 +8,7 @@ use crate::tbc::{
 
 /// Each move is the body of a normal server message with the given opcode.
 /// No 2.4.3 emulator sends [`SMSG_COMPRESSED_MOVES`](crate::tbc::SMSG_COMPRESSED_MOVES), the layout is based on 1.12 and WowPacketParser `HandleCompressedMoves`.
-/// Auto generated from the original `wowm` in file [`wow_message_parser/wowm/world/movement/smsg/smsg_compressed_moves_2_4_3.wowm:89`](https://github.com/gtker/wow_messages/tree/main/wow_message_parser/wowm/world/movement/smsg/smsg_compressed_moves_2_4_3.wowm#L89):
+/// Auto generated from the original `wowm` in file [`wow_message_parser/wowm/world/movement/smsg/smsg_compressed_moves_2_4_3.wowm:94`](https://github.com/gtker/wow_messages/tree/main/wow_message_parser/wowm/world/movement/smsg/smsg_compressed_moves_2_4_3.wowm#L94):
 /// ```text
 /// struct CompressedMove {
 ///     u8 size = self.size;

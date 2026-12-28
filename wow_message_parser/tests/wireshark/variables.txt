@@ -27,6 +27,7 @@
     uint32_t amount_of_petitions = 0;
     uint32_t amount_of_pets = 0;
     uint32_t amount_of_players = 0;
+    uint32_t amount_of_points = 0;
     uint32_t amount_of_quests = 0;
     uint32_t amount_of_raid_infos = 0;
     uint32_t amount_of_reactions = 0;

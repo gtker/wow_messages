@@ -59,6 +59,7 @@ static int hf_woww_amount_of_outbid_items;
 static int hf_woww_amount_of_petitions;
 static int hf_woww_amount_of_pets;
 static int hf_woww_amount_of_players;
+static int hf_woww_amount_of_points;
 static int hf_woww_amount_of_quests;
 static int hf_woww_amount_of_raid_infos;
 static int hf_woww_amount_of_reactions;

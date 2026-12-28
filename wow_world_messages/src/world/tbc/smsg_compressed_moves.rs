@@ -7,7 +7,7 @@ use crate::tbc::{
     MovementInfo, SplineFlag, TransportInfo, Vector3d, Vector4d,
 };
 
-/// Auto generated from the original `wowm` in file [`wow_message_parser/wowm/world/movement/smsg/smsg_compressed_moves_2_4_3.wowm:168`](https://github.com/gtker/wow_messages/tree/main/wow_message_parser/wowm/world/movement/smsg/smsg_compressed_moves_2_4_3.wowm#L168):
+/// Auto generated from the original `wowm` in file [`wow_message_parser/wowm/world/movement/smsg/smsg_compressed_moves_2_4_3.wowm:173`](https://github.com/gtker/wow_messages/tree/main/wow_message_parser/wowm/world/movement/smsg/smsg_compressed_moves_2_4_3.wowm#L173):
 /// ```text
 /// smsg SMSG_COMPRESSED_MOVES = 0x02FB {
 ///     CompressedMove[-] moves;
@@ -2820,14 +2820,12 @@ impl crate::Message for SMSG_COMPRESSED_MOVES {
                         crate::tbc::MonsterMove_MonsterMoveType::Normal {
                             duration,
                             spline_flags,
-                            splines,
                         } => {
                         }
                         crate::tbc::MonsterMove_MonsterMoveType::FacingSpot {
                             duration,
                             position,
                             spline_flags,
-                            splines,
                         } => {
                             // position: Vector3d
                             writeln!(s, "                position = {{").unwrap();
@@ -2841,7 +2839,6 @@ impl crate::Message for SMSG_COMPRESSED_MOVES {
                         crate::tbc::MonsterMove_MonsterMoveType::FacingTarget {
                             duration,
                             spline_flags,
-                            splines,
                             target,
                         } => {
                             writeln!(s, "                target = {};", target.guid()).unwrap();
@@ -2850,7 +2847,6 @@ impl crate::Message for SMSG_COMPRESSED_MOVES {
                             angle,
                             duration,
                             spline_flags,
-                            splines,
                         } => {
                             writeln!(s, "                angle = {};", if angle.to_string().contains('.') { angle.to_string() } else { format!("{}.0", angle) }).unwrap();
                         }
@@ -2861,77 +2857,173 @@ impl crate::Message for SMSG_COMPRESSED_MOVES {
                         crate::tbc::MonsterMove_MonsterMoveType::Normal {
                             duration,
                             spline_flags,
-                            splines,
                         } => {
-                            writeln!(s, "                spline_flags = {};", spline_flags.as_test_case_value()).unwrap();
+                            writeln!(s, "                spline_flags = {};", SplineFlag::new(spline_flags.as_int()).as_test_case_value()).unwrap();
                             writeln!(s, "                duration = {};", duration).unwrap();
-                            writeln!(s, "                splines = [").unwrap();
-                            for v in splines.as_slice() {
-                                writeln!(s, "                    {{").unwrap();
-                                writeln!(s, "                        x = {};", if v.x.to_string().contains('.') { v.x.to_string() } else { format!("{}.0", v.x) }).unwrap();
-                                writeln!(s, "                        y = {};", if v.y.to_string().contains('.') { v.y.to_string() } else { format!("{}.0", v.y) }).unwrap();
-                                writeln!(s, "                        z = {};", if v.z.to_string().contains('.') { v.z.to_string() } else { format!("{}.0", v.z) }).unwrap();
-                                writeln!(s, "                    }},").unwrap();
+                            if let Some(if_statement) = &spline_flags.get_flying() {
+                                match if_statement {
+                                    crate::tbc::MonsterMove_SplineFlag_Flying::Flying {
+                                        points,
+                                    } => {
+                                        writeln!(s, "                amount_of_points = {};", points.len()).unwrap();
+                                        writeln!(s, "                points = [").unwrap();
+                                        for v in points.as_slice() {
+                                            writeln!(s, "                    {{").unwrap();
+                                            // Members
+                                            writeln!(s, "                        x = {};", if v.x.to_string().contains('.') { v.x.to_string() } else { format!("{}.0", v.x) }).unwrap();
+                                            writeln!(s, "                        y = {};", if v.y.to_string().contains('.') { v.y.to_string() } else { format!("{}.0", v.y) }).unwrap();
+                                            writeln!(s, "                        z = {};", if v.z.to_string().contains('.') { v.z.to_string() } else { format!("{}.0", v.z) }).unwrap();
+
+                                            writeln!(s, "                    }},").unwrap();
+                                        }
+                                        writeln!(s, "                ];").unwrap();
+                                    }
+                                    crate::tbc::MonsterMove_SplineFlag_Flying::Else {
+                                        splines,
+                                    } => {
+                                        writeln!(s, "                splines = [").unwrap();
+                                        for v in splines.as_slice() {
+                                            writeln!(s, "                    {{").unwrap();
+                                            writeln!(s, "                        x = {};", if v.x.to_string().contains('.') { v.x.to_string() } else { format!("{}.0", v.x) }).unwrap();
+                                            writeln!(s, "                        y = {};", if v.y.to_string().contains('.') { v.y.to_string() } else { format!("{}.0", v.y) }).unwrap();
+                                            writeln!(s, "                        z = {};", if v.z.to_string().contains('.') { v.z.to_string() } else { format!("{}.0", v.z) }).unwrap();
+                                            writeln!(s, "                    }},").unwrap();
+                                        }
+
+                                        writeln!(s, "                ];").unwrap();
+                                    }
+                                }
                             }
 
-                            writeln!(s, "                ];").unwrap();
                         }
                         crate::tbc::MonsterMove_MonsterMoveType::FacingSpot {
                             duration,
                             position,
                             spline_flags,
-                            splines,
                         } => {
-                            writeln!(s, "                spline_flags = {};", spline_flags.as_test_case_value()).unwrap();
+                            writeln!(s, "                spline_flags = {};", SplineFlag::new(spline_flags.as_int()).as_test_case_value()).unwrap();
                             writeln!(s, "                duration = {};", duration).unwrap();
-                            writeln!(s, "                splines = [").unwrap();
-                            for v in splines.as_slice() {
-                                writeln!(s, "                    {{").unwrap();
-                                writeln!(s, "                        x = {};", if v.x.to_string().contains('.') { v.x.to_string() } else { format!("{}.0", v.x) }).unwrap();
-                                writeln!(s, "                        y = {};", if v.y.to_string().contains('.') { v.y.to_string() } else { format!("{}.0", v.y) }).unwrap();
-                                writeln!(s, "                        z = {};", if v.z.to_string().contains('.') { v.z.to_string() } else { format!("{}.0", v.z) }).unwrap();
-                                writeln!(s, "                    }},").unwrap();
+                            if let Some(if_statement) = &spline_flags.get_flying() {
+                                match if_statement {
+                                    crate::tbc::MonsterMove_SplineFlag_Flying::Flying {
+                                        points,
+                                    } => {
+                                        writeln!(s, "                amount_of_points = {};", points.len()).unwrap();
+                                        writeln!(s, "                points = [").unwrap();
+                                        for v in points.as_slice() {
+                                            writeln!(s, "                    {{").unwrap();
+                                            // Members
+                                            writeln!(s, "                        x = {};", if v.x.to_string().contains('.') { v.x.to_string() } else { format!("{}.0", v.x) }).unwrap();
+                                            writeln!(s, "                        y = {};", if v.y.to_string().contains('.') { v.y.to_string() } else { format!("{}.0", v.y) }).unwrap();
+                                            writeln!(s, "                        z = {};", if v.z.to_string().contains('.') { v.z.to_string() } else { format!("{}.0", v.z) }).unwrap();
+
+                                            writeln!(s, "                    }},").unwrap();
+                                        }
+                                        writeln!(s, "                ];").unwrap();
+                                    }
+                                    crate::tbc::MonsterMove_SplineFlag_Flying::Else {
+                                        splines,
+                                    } => {
+                                        writeln!(s, "                splines = [").unwrap();
+                                        for v in splines.as_slice() {
+                                            writeln!(s, "                    {{").unwrap();
+                                            writeln!(s, "                        x = {};", if v.x.to_string().contains('.') { v.x.to_string() } else { format!("{}.0", v.x) }).unwrap();
+                                            writeln!(s, "                        y = {};", if v.y.to_string().contains('.') { v.y.to_string() } else { format!("{}.0", v.y) }).unwrap();
+                                            writeln!(s, "                        z = {};", if v.z.to_string().contains('.') { v.z.to_string() } else { format!("{}.0", v.z) }).unwrap();
+                                            writeln!(s, "                    }},").unwrap();
+                                        }
+
+                                        writeln!(s, "                ];").unwrap();
+                                    }
+                                }
                             }
 
-                            writeln!(s, "                ];").unwrap();
                         }
                         crate::tbc::MonsterMove_MonsterMoveType::FacingTarget {
                             duration,
                             spline_flags,
-                            splines,
                             target,
                         } => {
-                            writeln!(s, "                spline_flags = {};", spline_flags.as_test_case_value()).unwrap();
+                            writeln!(s, "                spline_flags = {};", SplineFlag::new(spline_flags.as_int()).as_test_case_value()).unwrap();
                             writeln!(s, "                duration = {};", duration).unwrap();
-                            writeln!(s, "                splines = [").unwrap();
-                            for v in splines.as_slice() {
-                                writeln!(s, "                    {{").unwrap();
-                                writeln!(s, "                        x = {};", if v.x.to_string().contains('.') { v.x.to_string() } else { format!("{}.0", v.x) }).unwrap();
-                                writeln!(s, "                        y = {};", if v.y.to_string().contains('.') { v.y.to_string() } else { format!("{}.0", v.y) }).unwrap();
-                                writeln!(s, "                        z = {};", if v.z.to_string().contains('.') { v.z.to_string() } else { format!("{}.0", v.z) }).unwrap();
-                                writeln!(s, "                    }},").unwrap();
+                            if let Some(if_statement) = &spline_flags.get_flying() {
+                                match if_statement {
+                                    crate::tbc::MonsterMove_SplineFlag_Flying::Flying {
+                                        points,
+                                    } => {
+                                        writeln!(s, "                amount_of_points = {};", points.len()).unwrap();
+                                        writeln!(s, "                points = [").unwrap();
+                                        for v in points.as_slice() {
+                                            writeln!(s, "                    {{").unwrap();
+                                            // Members
+                                            writeln!(s, "                        x = {};", if v.x.to_string().contains('.') { v.x.to_string() } else { format!("{}.0", v.x) }).unwrap();
+                                            writeln!(s, "                        y = {};", if v.y.to_string().contains('.') { v.y.to_string() } else { format!("{}.0", v.y) }).unwrap();
+                                            writeln!(s, "                        z = {};", if v.z.to_string().contains('.') { v.z.to_string() } else { format!("{}.0", v.z) }).unwrap();
+
+                                            writeln!(s, "                    }},").unwrap();
+                                        }
+                                        writeln!(s, "                ];").unwrap();
+                                    }
+                                    crate::tbc::MonsterMove_SplineFlag_Flying::Else {
+                                        splines,
+                                    } => {
+                                        writeln!(s, "                splines = [").unwrap();
+                                        for v in splines.as_slice() {
+                                            writeln!(s, "                    {{").unwrap();
+                                            writeln!(s, "                        x = {};", if v.x.to_string().contains('.') { v.x.to_string() } else { format!("{}.0", v.x) }).unwrap();
+                                            writeln!(s, "                        y = {};", if v.y.to_string().contains('.') { v.y.to_string() } else { format!("{}.0", v.y) }).unwrap();
+                                            writeln!(s, "                        z = {};", if v.z.to_string().contains('.') { v.z.to_string() } else { format!("{}.0", v.z) }).unwrap();
+                                            writeln!(s, "                    }},").unwrap();
+                                        }
+
+                                        writeln!(s, "                ];").unwrap();
+                                    }
+                                }
                             }
 
-                            writeln!(s, "                ];").unwrap();
                         }
                         crate::tbc::MonsterMove_MonsterMoveType::FacingAngle {
                             angle,
                             duration,
                             spline_flags,
-                            splines,
                         } => {
-                            writeln!(s, "                spline_flags = {};", spline_flags.as_test_case_value()).unwrap();
+                            writeln!(s, "                spline_flags = {};", SplineFlag::new(spline_flags.as_int()).as_test_case_value()).unwrap();
                             writeln!(s, "                duration = {};", duration).unwrap();
-                            writeln!(s, "                splines = [").unwrap();
-                            for v in splines.as_slice() {
-                                writeln!(s, "                    {{").unwrap();
-                                writeln!(s, "                        x = {};", if v.x.to_string().contains('.') { v.x.to_string() } else { format!("{}.0", v.x) }).unwrap();
-                                writeln!(s, "                        y = {};", if v.y.to_string().contains('.') { v.y.to_string() } else { format!("{}.0", v.y) }).unwrap();
-                                writeln!(s, "                        z = {};", if v.z.to_string().contains('.') { v.z.to_string() } else { format!("{}.0", v.z) }).unwrap();
-                                writeln!(s, "                    }},").unwrap();
+                            if let Some(if_statement) = &spline_flags.get_flying() {
+                                match if_statement {
+                                    crate::tbc::MonsterMove_SplineFlag_Flying::Flying {
+                                        points,
+                                    } => {
+                                        writeln!(s, "                amount_of_points = {};", points.len()).unwrap();
+                                        writeln!(s, "                points = [").unwrap();
+                                        for v in points.as_slice() {
+                                            writeln!(s, "                    {{").unwrap();
+                                            // Members
+                                            writeln!(s, "                        x = {};", if v.x.to_string().contains('.') { v.x.to_string() } else { format!("{}.0", v.x) }).unwrap();
+                                            writeln!(s, "                        y = {};", if v.y.to_string().contains('.') { v.y.to_string() } else { format!("{}.0", v.y) }).unwrap();
+                                            writeln!(s, "                        z = {};", if v.z.to_string().contains('.') { v.z.to_string() } else { format!("{}.0", v.z) }).unwrap();
+
+                                            writeln!(s, "                    }},").unwrap();
+                                        }
+                                        writeln!(s, "                ];").unwrap();
+                                    }
+                                    crate::tbc::MonsterMove_SplineFlag_Flying::Else {
+                                        splines,
+                                    } => {
+                                        writeln!(s, "                splines = [").unwrap();
+                                        for v in splines.as_slice() {
+                                            writeln!(s, "                    {{").unwrap();
+                                            writeln!(s, "                        x = {};", if v.x.to_string().contains('.') { v.x.to_string() } else { format!("{}.0", v.x) }).unwrap();
+                                            writeln!(s, "                        y = {};", if v.y.to_string().contains('.') { v.y.to_string() } else { format!("{}.0", v.y) }).unwrap();
+                                            writeln!(s, "                        z = {};", if v.z.to_string().contains('.') { v.z.to_string() } else { format!("{}.0", v.z) }).unwrap();
+                                            writeln!(s, "                    }},").unwrap();
+                                        }
+
+                                        writeln!(s, "                ];").unwrap();
+                                    }
+                                }
                             }
 
-                            writeln!(s, "                ];").unwrap();
                         }
                         _ => {}
                     }
@@ -2989,14 +3081,12 @@ impl crate::Message for SMSG_COMPRESSED_MOVES {
                         crate::tbc::MonsterMove_MonsterMoveType::Normal {
                             duration,
                             spline_flags,
-                            splines,
                         } => {
                         }
                         crate::tbc::MonsterMove_MonsterMoveType::FacingSpot {
                             duration,
                             position,
                             spline_flags,
-                            splines,
                         } => {
                             // position: Vector3d
                             writeln!(s, "                position = {{").unwrap();
@@ -3010,7 +3100,6 @@ impl crate::Message for SMSG_COMPRESSED_MOVES {
                         crate::tbc::MonsterMove_MonsterMoveType::FacingTarget {
                             duration,
                             spline_flags,
-                            splines,
                             target,
                         } => {
                             writeln!(s, "                target = {};", target.guid()).unwrap();
@@ -3019,7 +3108,6 @@ impl crate::Message for SMSG_COMPRESSED_MOVES {
                             angle,
                             duration,
                             spline_flags,
-                            splines,
                         } => {
                             writeln!(s, "                angle = {};", if angle.to_string().contains('.') { angle.to_string() } else { format!("{}.0", angle) }).unwrap();
                         }
@@ -3030,77 +3118,173 @@ impl crate::Message for SMSG_COMPRESSED_MOVES {
                         crate::tbc::MonsterMove_MonsterMoveType::Normal {
                             duration,
                             spline_flags,
-                            splines,
                         } => {
-                            writeln!(s, "                spline_flags = {};", spline_flags.as_test_case_value()).unwrap();
+                            writeln!(s, "                spline_flags = {};", SplineFlag::new(spline_flags.as_int()).as_test_case_value()).unwrap();
                             writeln!(s, "                duration = {};", duration).unwrap();
-                            writeln!(s, "                splines = [").unwrap();
-                            for v in splines.as_slice() {
-                                writeln!(s, "                    {{").unwrap();
-                                writeln!(s, "                        x = {};", if v.x.to_string().contains('.') { v.x.to_string() } else { format!("{}.0", v.x) }).unwrap();
-                                writeln!(s, "                        y = {};", if v.y.to_string().contains('.') { v.y.to_string() } else { format!("{}.0", v.y) }).unwrap();
-                                writeln!(s, "                        z = {};", if v.z.to_string().contains('.') { v.z.to_string() } else { format!("{}.0", v.z) }).unwrap();
-                                writeln!(s, "                    }},").unwrap();
+                            if let Some(if_statement) = &spline_flags.get_flying() {
+                                match if_statement {
+                                    crate::tbc::MonsterMove_SplineFlag_Flying::Flying {
+                                        points,
+                                    } => {
+                                        writeln!(s, "                amount_of_points = {};", points.len()).unwrap();
+                                        writeln!(s, "                points = [").unwrap();
+                                        for v in points.as_slice() {
+                                            writeln!(s, "                    {{").unwrap();
+                                            // Members
+                                            writeln!(s, "                        x = {};", if v.x.to_string().contains('.') { v.x.to_string() } else { format!("{}.0", v.x) }).unwrap();
+                                            writeln!(s, "                        y = {};", if v.y.to_string().contains('.') { v.y.to_string() } else { format!("{}.0", v.y) }).unwrap();
+                                            writeln!(s, "                        z = {};", if v.z.to_string().contains('.') { v.z.to_string() } else { format!("{}.0", v.z) }).unwrap();
+
+                                            writeln!(s, "                    }},").unwrap();
+                                        }
+                                        writeln!(s, "                ];").unwrap();
+                                    }
+                                    crate::tbc::MonsterMove_SplineFlag_Flying::Else {
+                                        splines,
+                                    } => {
+                                        writeln!(s, "                splines = [").unwrap();
+                                        for v in splines.as_slice() {
+                                            writeln!(s, "                    {{").unwrap();
+                                            writeln!(s, "                        x = {};", if v.x.to_string().contains('.') { v.x.to_string() } else { format!("{}.0", v.x) }).unwrap();
+                                            writeln!(s, "                        y = {};", if v.y.to_string().contains('.') { v.y.to_string() } else { format!("{}.0", v.y) }).unwrap();
+                                            writeln!(s, "                        z = {};", if v.z.to_string().contains('.') { v.z.to_string() } else { format!("{}.0", v.z) }).unwrap();
+                                            writeln!(s, "                    }},").unwrap();
+                                        }
+
+                                        writeln!(s, "                ];").unwrap();
+                                    }
+                                }
                             }
 
-                            writeln!(s, "                ];").unwrap();
                         }
                         crate::tbc::MonsterMove_MonsterMoveType::FacingSpot {
                             duration,
                             position,
                             spline_flags,
-                            splines,
                         } => {
-                            writeln!(s, "                spline_flags = {};", spline_flags.as_test_case_value()).unwrap();
+                            writeln!(s, "                spline_flags = {};", SplineFlag::new(spline_flags.as_int()).as_test_case_value()).unwrap();
                             writeln!(s, "                duration = {};", duration).unwrap();
-                            writeln!(s, "                splines = [").unwrap();
-                            for v in splines.as_slice() {
-                                writeln!(s, "                    {{").unwrap();
-                                writeln!(s, "                        x = {};", if v.x.to_string().contains('.') { v.x.to_string() } else { format!("{}.0", v.x) }).unwrap();
-                                writeln!(s, "                        y = {};", if v.y.to_string().contains('.') { v.y.to_string() } else { format!("{}.0", v.y) }).unwrap();
-                                writeln!(s, "                        z = {};", if v.z.to_string().contains('.') { v.z.to_string() } else { format!("{}.0", v.z) }).unwrap();
-                                writeln!(s, "                    }},").unwrap();
+                            if let Some(if_statement) = &spline_flags.get_flying() {
+                                match if_statement {
+                                    crate::tbc::MonsterMove_SplineFlag_Flying::Flying {
+                                        points,
+                                    } => {
+                                        writeln!(s, "                amount_of_points = {};", points.len()).unwrap();
+                                        writeln!(s, "                points = [").unwrap();
+                                        for v in points.as_slice() {
+                                            writeln!(s, "                    {{").unwrap();
+                                            // Members
+                                            writeln!(s, "                        x = {};", if v.x.to_string().contains('.') { v.x.to_string() } else { format!("{}.0", v.x) }).unwrap();
+                                            writeln!(s, "                        y = {};", if v.y.to_string().contains('.') { v.y.to_string() } else { format!("{}.0", v.y) }).unwrap();
+                                            writeln!(s, "                        z = {};", if v.z.to_string().contains('.') { v.z.to_string() } else { format!("{}.0", v.z) }).unwrap();
+
+                                            writeln!(s, "                    }},").unwrap();
+                                        }
+                                        writeln!(s, "                ];").unwrap();
+                                    }
+                                    crate::tbc::MonsterMove_SplineFlag_Flying::Else {
+                                        splines,
+                                    } => {
+                                        writeln!(s, "                splines = [").unwrap();
+                                        for v in splines.as_slice() {
+                                            writeln!(s, "                    {{").unwrap();
+                                            writeln!(s, "                        x = {};", if v.x.to_string().contains('.') { v.x.to_string() } else { format!("{}.0", v.x) }).unwrap();
+                                            writeln!(s, "                        y = {};", if v.y.to_string().contains('.') { v.y.to_string() } else { format!("{}.0", v.y) }).unwrap();
+                                            writeln!(s, "                        z = {};", if v.z.to_string().contains('.') { v.z.to_string() } else { format!("{}.0", v.z) }).unwrap();
+                                            writeln!(s, "                    }},").unwrap();
+                                        }
+
+                                        writeln!(s, "                ];").unwrap();
+                                    }
+                                }
                             }
 
-                            writeln!(s, "                ];").unwrap();
                         }
                         crate::tbc::MonsterMove_MonsterMoveType::FacingTarget {
                             duration,
                             spline_flags,
-                            splines,
                             target,
                         } => {
-                            writeln!(s, "                spline_flags = {};", spline_flags.as_test_case_value()).unwrap();
+                            writeln!(s, "                spline_flags = {};", SplineFlag::new(spline_flags.as_int()).as_test_case_value()).unwrap();
                             writeln!(s, "                duration = {};", duration).unwrap();
-                            writeln!(s, "                splines = [").unwrap();
-                            for v in splines.as_slice() {
-                                writeln!(s, "                    {{").unwrap();
-                                writeln!(s, "                        x = {};", if v.x.to_string().contains('.') { v.x.to_string() } else { format!("{}.0", v.x) }).unwrap();
-                                writeln!(s, "                        y = {};", if v.y.to_string().contains('.') { v.y.to_string() } else { format!("{}.0", v.y) }).unwrap();
-                                writeln!(s, "                        z = {};", if v.z.to_string().contains('.') { v.z.to_string() } else { format!("{}.0", v.z) }).unwrap();
-                                writeln!(s, "                    }},").unwrap();
+                            if let Some(if_statement) = &spline_flags.get_flying() {
+                                match if_statement {
+                                    crate::tbc::MonsterMove_SplineFlag_Flying::Flying {
+                                        points,
+                                    } => {
+                                        writeln!(s, "                amount_of_points = {};", points.len()).unwrap();
+                                        writeln!(s, "                points = [").unwrap();
+                                        for v in points.as_slice() {
+                                            writeln!(s, "                    {{").unwrap();
+                                            // Members
+                                            writeln!(s, "                        x = {};", if v.x.to_string().contains('.') { v.x.to_string() } else { format!("{}.0", v.x) }).unwrap();
+                                            writeln!(s, "                        y = {};", if v.y.to_string().contains('.') { v.y.to_string() } else { format!("{}.0", v.y) }).unwrap();
+                                            writeln!(s, "                        z = {};", if v.z.to_string().contains('.') { v.z.to_string() } else { format!("{}.0", v.z) }).unwrap();
+
+                                            writeln!(s, "                    }},").unwrap();
+                                        }
+                                        writeln!(s, "                ];").unwrap();
+                                    }
+                                    crate::tbc::MonsterMove_SplineFlag_Flying::Else {
+                                        splines,
+                                    } => {
+                                        writeln!(s, "                splines = [").unwrap();
+                                        for v in splines.as_slice() {
+                                            writeln!(s, "                    {{").unwrap();
+                                            writeln!(s, "                        x = {};", if v.x.to_string().contains('.') { v.x.to_string() } else { format!("{}.0", v.x) }).unwrap();
+                                            writeln!(s, "                        y = {};", if v.y.to_string().contains('.') { v.y.to_string() } else { format!("{}.0", v.y) }).unwrap();
+                                            writeln!(s, "                        z = {};", if v.z.to_string().contains('.') { v.z.to_string() } else { format!("{}.0", v.z) }).unwrap();
+                                            writeln!(s, "                    }},").unwrap();
+                                        }
+
+                                        writeln!(s, "                ];").unwrap();
+                                    }
+                                }
                             }
 
-                            writeln!(s, "                ];").unwrap();
                         }
                         crate::tbc::MonsterMove_MonsterMoveType::FacingAngle {
                             angle,
                             duration,
                             spline_flags,
-                            splines,
                         } => {
-                            writeln!(s, "                spline_flags = {};", spline_flags.as_test_case_value()).unwrap();
+                            writeln!(s, "                spline_flags = {};", SplineFlag::new(spline_flags.as_int()).as_test_case_value()).unwrap();
                             writeln!(s, "                duration = {};", duration).unwrap();
-                            writeln!(s, "                splines = [").unwrap();
-                            for v in splines.as_slice() {
-                                writeln!(s, "                    {{").unwrap();
-                                writeln!(s, "                        x = {};", if v.x.to_string().contains('.') { v.x.to_string() } else { format!("{}.0", v.x) }).unwrap();
-                                writeln!(s, "                        y = {};", if v.y.to_string().contains('.') { v.y.to_string() } else { format!("{}.0", v.y) }).unwrap();
-                                writeln!(s, "                        z = {};", if v.z.to_string().contains('.') { v.z.to_string() } else { format!("{}.0", v.z) }).unwrap();
-                                writeln!(s, "                    }},").unwrap();
+                            if let Some(if_statement) = &spline_flags.get_flying() {
+                                match if_statement {
+                                    crate::tbc::MonsterMove_SplineFlag_Flying::Flying {
+                                        points,
+                                    } => {
+                                        writeln!(s, "                amount_of_points = {};", points.len()).unwrap();
+                                        writeln!(s, "                points = [").unwrap();
+                                        for v in points.as_slice() {
+                                            writeln!(s, "                    {{").unwrap();
+                                            // Members
+                                            writeln!(s, "                        x = {};", if v.x.to_string().contains('.') { v.x.to_string() } else { format!("{}.0", v.x) }).unwrap();
+                                            writeln!(s, "                        y = {};", if v.y.to_string().contains('.') { v.y.to_string() } else { format!("{}.0", v.y) }).unwrap();
+                                            writeln!(s, "                        z = {};", if v.z.to_string().contains('.') { v.z.to_string() } else { format!("{}.0", v.z) }).unwrap();
+
+                                            writeln!(s, "                    }},").unwrap();
+                                        }
+                                        writeln!(s, "                ];").unwrap();
+                                    }
+                                    crate::tbc::MonsterMove_SplineFlag_Flying::Else {
+                                        splines,
+                                    } => {
+                                        writeln!(s, "                splines = [").unwrap();
+                                        for v in splines.as_slice() {
+                                            writeln!(s, "                    {{").unwrap();
+                                            writeln!(s, "                        x = {};", if v.x.to_string().contains('.') { v.x.to_string() } else { format!("{}.0", v.x) }).unwrap();
+                                            writeln!(s, "                        y = {};", if v.y.to_string().contains('.') { v.y.to_string() } else { format!("{}.0", v.y) }).unwrap();
+                                            writeln!(s, "                        z = {};", if v.z.to_string().contains('.') { v.z.to_string() } else { format!("{}.0", v.z) }).unwrap();
+                                            writeln!(s, "                    }},").unwrap();
+                                        }
+
+                                        writeln!(s, "                ];").unwrap();
+                                    }
+                                }
                             }
 
-                            writeln!(s, "                ];").unwrap();
                         }
                         _ => {}
                     }

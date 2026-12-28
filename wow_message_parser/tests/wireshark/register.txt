@@ -364,6 +364,12 @@
                 NULL, HFILL
             }
         },
+        { &hf_woww_amount_of_points,
+            { "Amount Of Points", "woww.amount.of.points",
+                FT_UINT32, BASE_HEX_DEC, NULL, 0,
+                NULL, HFILL
+            }
+        },
         { &hf_woww_amount_of_quests,
             { "Amount Of Quests", "woww.amount.of.quests",
                 FT_UINT32, BASE_HEX_DEC, NULL, 0,

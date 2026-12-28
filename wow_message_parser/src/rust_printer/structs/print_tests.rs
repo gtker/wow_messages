@@ -10,6 +10,7 @@ use crate::rust_printer::opcodes::get_enumerator_name;
 use crate::rust_printer::rust_view::rust_enumerator::RustEnumerator;
 use crate::rust_printer::rust_view::rust_member::RustMember;
 use crate::rust_printer::rust_view::rust_type::RustType;
+use crate::rust_printer::rust_view::FLAG_ELSE_ENUMERATOR_NAME;
 use crate::rust_printer::writer::Writer;
 use crate::rust_printer::{
     get_new_flag_type_name, ByteInnerTy, ByteType, ImplType, UpdateMaskDataType,
@@ -560,6 +561,37 @@ fn print_value(
                         }
                     }
                 }
+            }
+
+            // Flag else applies when none of the enumerators in the else if chain are set
+            for parent in rd.enumerators().iter().filter(|a| a.contains_elseif()) {
+                let member = &parent.members()[0];
+                let chain = match member.ty() {
+                    RustType::Enum { enumerators, .. } => enumerators,
+                    _ => unreachable!(),
+                };
+                let Some(else_enumerator) = chain
+                    .iter()
+                    .find(|a| a.name() == FLAG_ELSE_ENUMERATOR_NAME)
+                else {
+                    continue;
+                };
+                if chain.iter().any(|a| flags.iter().any(|f| f == a.name())) {
+                    continue;
+                }
+
+                s.open_curly(format!(
+                    ".set_{}({}::{}",
+                    parent.name().to_lowercase(),
+                    member.ty().rust_str(),
+                    else_enumerator.rust_name()
+                ));
+
+                for m in else_enumerator.members_in_struct() {
+                    print_value(s, m, t, e, version);
+                }
+
+                s.closing_curly_with(")");
             }
 
             s.wln(",");

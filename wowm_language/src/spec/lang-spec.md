@@ -232,6 +232,8 @@ Where:
 
 If statements that use `!=` can not have any `else if` or `||` options, but they can have the `else` option.
 
+For flags, the `else` option applies when none of the enumerators in the `if` and `else if` statements are set.
+
 #### Optional Statement
 
 `<optional_statement>` is of the form

@@ -4547,9 +4547,21 @@
                             ptvcursor_pop_subtree(ptv);
                         }
                         if (move_type != MONSTER_MOVE_TYPE_STOP) {
-                            ptvcursor_add(ptv, hf_woww_spline_flag, 4, ENC_LITTLE_ENDIAN);
+                            ptvcursor_add_ret_uint(ptv, hf_woww_spline_flag, 4, ENC_LITTLE_ENDIAN, &spline_flags);
                             ptvcursor_add(ptv, hf_woww_duration, 4, ENC_LITTLE_ENDIAN);
-                            add_monster_move_spline(ptv);
+                            if (spline_flags & SPLINE_FLAG_FLYING) {
+                                ptvcursor_add_ret_uint(ptv, hf_woww_amount_of_points, 4, ENC_LITTLE_ENDIAN, &amount_of_points);
+                                for (uint32_t i2 = 0; i2 < amount_of_points; ++i2) {
+                                    ptvcursor_add_text_with_subtree(ptv, SUBTREE_UNDEFINED_LENGTH, ett_message, "Vector3d %i", i2);
+                                    ptvcursor_add(ptv, hf_woww_x, 4, ENC_LITTLE_ENDIAN);
+                                    ptvcursor_add(ptv, hf_woww_y, 4, ENC_LITTLE_ENDIAN);
+                                    ptvcursor_add(ptv, hf_woww_z, 4, ENC_LITTLE_ENDIAN);
+                                    ptvcursor_pop_subtree(ptv);
+                                }
+                            }
+                            else {
+                                add_monster_move_spline(ptv);
+                            }
                         }
                         ptvcursor_pop_subtree(ptv);
                     }
@@ -4577,9 +4589,21 @@
                             ptvcursor_pop_subtree(ptv);
                         }
                         if (move_type != MONSTER_MOVE_TYPE_STOP) {
-                            ptvcursor_add(ptv, hf_woww_spline_flag, 4, ENC_LITTLE_ENDIAN);
+                            ptvcursor_add_ret_uint(ptv, hf_woww_spline_flag, 4, ENC_LITTLE_ENDIAN, &spline_flags);
                             ptvcursor_add(ptv, hf_woww_duration, 4, ENC_LITTLE_ENDIAN);
-                            add_monster_move_spline(ptv);
+                            if (spline_flags & SPLINE_FLAG_FLYING) {
+                                ptvcursor_add_ret_uint(ptv, hf_woww_amount_of_points, 4, ENC_LITTLE_ENDIAN, &amount_of_points);
+                                for (uint32_t i2 = 0; i2 < amount_of_points; ++i2) {
+                                    ptvcursor_add_text_with_subtree(ptv, SUBTREE_UNDEFINED_LENGTH, ett_message, "Vector3d %i", i2);
+                                    ptvcursor_add(ptv, hf_woww_x, 4, ENC_LITTLE_ENDIAN);
+                                    ptvcursor_add(ptv, hf_woww_y, 4, ENC_LITTLE_ENDIAN);
+                                    ptvcursor_add(ptv, hf_woww_z, 4, ENC_LITTLE_ENDIAN);
+                                    ptvcursor_pop_subtree(ptv);
+                                }
+                            }
+                            else {
+                                add_monster_move_spline(ptv);
+                            }
                         }
                         ptvcursor_pop_subtree(ptv);
                     }
@@ -5583,9 +5607,21 @@
                 ptvcursor_pop_subtree(ptv);
             }
             if (move_type != MONSTER_MOVE_TYPE_STOP) {
-                ptvcursor_add(ptv, hf_woww_spline_flag, 4, ENC_LITTLE_ENDIAN);
+                ptvcursor_add_ret_uint(ptv, hf_woww_spline_flag, 4, ENC_LITTLE_ENDIAN, &spline_flags);
                 ptvcursor_add(ptv, hf_woww_duration, 4, ENC_LITTLE_ENDIAN);
-                add_monster_move_spline(ptv);
+                if (spline_flags & SPLINE_FLAG_FLYING) {
+                    ptvcursor_add_ret_uint(ptv, hf_woww_amount_of_points, 4, ENC_LITTLE_ENDIAN, &amount_of_points);
+                    for (uint32_t i1 = 0; i1 < amount_of_points; ++i1) {
+                        ptvcursor_add_text_with_subtree(ptv, SUBTREE_UNDEFINED_LENGTH, ett_message, "Vector3d %i", i1);
+                        ptvcursor_add(ptv, hf_woww_x, 4, ENC_LITTLE_ENDIAN);
+                        ptvcursor_add(ptv, hf_woww_y, 4, ENC_LITTLE_ENDIAN);
+                        ptvcursor_add(ptv, hf_woww_z, 4, ENC_LITTLE_ENDIAN);
+                        ptvcursor_pop_subtree(ptv);
+                    }
+                }
+                else {
+                    add_monster_move_spline(ptv);
+                }
             }
             break;
         case SMSG_MONSTER_MOVE_TRANSPORT:
@@ -5612,9 +5648,21 @@
                 ptvcursor_pop_subtree(ptv);
             }
             if (move_type != MONSTER_MOVE_TYPE_STOP) {
-                ptvcursor_add(ptv, hf_woww_spline_flag, 4, ENC_LITTLE_ENDIAN);
+                ptvcursor_add_ret_uint(ptv, hf_woww_spline_flag, 4, ENC_LITTLE_ENDIAN, &spline_flags);
                 ptvcursor_add(ptv, hf_woww_duration, 4, ENC_LITTLE_ENDIAN);
-                add_monster_move_spline(ptv);
+                if (spline_flags & SPLINE_FLAG_FLYING) {
+                    ptvcursor_add_ret_uint(ptv, hf_woww_amount_of_points, 4, ENC_LITTLE_ENDIAN, &amount_of_points);
+                    for (uint32_t i1 = 0; i1 < amount_of_points; ++i1) {
+                        ptvcursor_add_text_with_subtree(ptv, SUBTREE_UNDEFINED_LENGTH, ett_message, "Vector3d %i", i1);
+                        ptvcursor_add(ptv, hf_woww_x, 4, ENC_LITTLE_ENDIAN);
+                        ptvcursor_add(ptv, hf_woww_y, 4, ENC_LITTLE_ENDIAN);
+                        ptvcursor_add(ptv, hf_woww_z, 4, ENC_LITTLE_ENDIAN);
+                        ptvcursor_pop_subtree(ptv);
+                    }
+                }
+                else {
+                    add_monster_move_spline(ptv);
+                }
             }
             break;
         case SMSG_MOUNTRESULT:

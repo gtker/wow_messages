@@ -56,6 +56,10 @@ pub(crate) struct DefinerValue {
 }
 
 impl DefinerValue {
+    pub(crate) fn new(int: i128, original: String) -> Self {
+        Self { int, original }
+    }
+
     pub(crate) fn int(&self) -> i128 {
         self.int
     }

@@ -3,7 +3,7 @@ use std::io::{Read, Write};
 
 use crate::vanilla::CompressedMove;
 
-/// Auto generated from the original `wowm` in file [`wow_message_parser/wowm/world/movement/smsg/smsg_compressed_moves.wowm:148`](https://github.com/gtker/wow_messages/tree/main/wow_message_parser/wowm/world/movement/smsg/smsg_compressed_moves.wowm#L148):
+/// Auto generated from the original `wowm` in file [`wow_message_parser/wowm/world/movement/smsg/smsg_compressed_moves.wowm:153`](https://github.com/gtker/wow_messages/tree/main/wow_message_parser/wowm/world/movement/smsg/smsg_compressed_moves.wowm#L153):
 /// ```text
 /// smsg SMSG_COMPRESSED_MOVES = 0x02FB {
 ///     CompressedMove[-] moves;
@@ -265,15 +265,17 @@ mod test {
                             spline_id: 0x0,
                             move_type: MonsterMove_MonsterMoveType::Normal {
                                 duration: 0x0,
-                                spline_flags: SplineFlag::empty()
+                                spline_flags: MonsterMove_SplineFlag::empty()
+                                    .set_flying(MonsterMove_SplineFlag_Flying::Else {
+                                        splines: vec![
+                                            Vector3d {
+                                                x: -8937.863,
+                                                y: -117.46813,
+                                                z: 82.39997,
+                                            },
+                                        ],
+                                    })
                                     ,
-                                splines: vec![
-                                    Vector3d {
-                                        x: -8937.863,
-                                        y: -117.46813,
-                                        z: 82.39997,
-                                    },
-                                ],
                             },
                         },
                     },
@@ -378,26 +380,28 @@ mod test {
                             spline_id: 0x212F,
                             move_type: MonsterMove_MonsterMoveType::Normal {
                                 duration: 0x8C6,
-                                spline_flags: SplineFlag::empty()
+                                spline_flags: MonsterMove_SplineFlag::empty()
                                     .set_run_mode()
+                                    .set_flying(MonsterMove_SplineFlag_Flying::Else {
+                                        splines: vec![
+                                            Vector3d {
+                                                x: -603.68,
+                                                y: -4206.88,
+                                                z: 39.428837,
+                                            },
+                                            Vector3d {
+                                                x: 0.0,
+                                                y: 3.5,
+                                                z: 0.0,
+                                            },
+                                            Vector3d {
+                                                x: 0.0,
+                                                y: 1.5,
+                                                z: 0.0,
+                                            },
+                                        ],
+                                    })
                                     ,
-                                splines: vec![
-                                    Vector3d {
-                                        x: -603.68,
-                                        y: -4206.88,
-                                        z: 39.428837,
-                                    },
-                                    Vector3d {
-                                        x: 0.0,
-                                        y: 3.5,
-                                        z: 0.0,
-                                    },
-                                    Vector3d {
-                                        x: 0.0,
-                                        y: 1.5,
-                                        z: 0.0,
-                                    },
-                                ],
                             },
                         },
                     },
