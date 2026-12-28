@@ -10,6 +10,9 @@ pub const TEST_CASE_VERSION: &str = "1.12";
 /// Version components of the client, used to check whether a version tag applies to it.
 const CLIENT_VERSION: [u16; 4] = [1, 12, 1, 5875];
 
+/// Messages that get a new test written every time they are seen, even if tests already exist.
+const ALWAYS_WRITE: &[&str] = &["MSG_LIST_STABLED_PETS_Server"];
+
 const DEFINITION_KEYWORDS: [&str; 3] = ["smsg", "cmsg", "msg"];
 const TOP_LEVEL_KEYWORDS: [&str; 7] = ["smsg", "cmsg", "msg", "test", "struct", "enum", "flag"];
 
@@ -31,10 +34,13 @@ impl Tests {
         Arc::new(Mutex::new(Self { dir }))
     }
 
-    /// Writes a test to the file defining `name` if no `wowm` file contains `test name`.
+    /// Writes a test to the file defining `name` if no `wowm` file contains `test name`,
+    /// or if `name` is in [`ALWAYS_WRITE`].
     ///
     /// The files are re-read for every message, so tests added while running are picked up.
     pub fn add_if_missing(&mut self, name: &str, test_case: impl FnOnce() -> Option<String>) {
+        let always_write = ALWAYS_WRITE.contains(&name);
+
         let mut paths = Vec::new();
         find_wowm_files(&self.dir, &mut paths);
         let files: Vec<(PathBuf, String)> = paths
@@ -48,9 +54,10 @@ impl Tests {
             })
             .collect();
 
-        if files
-            .iter()
-            .any(|(_, contents)| contains_test(contents, name))
+        if !always_write
+            && files
+                .iter()
+                .any(|(_, contents)| contains_test(contents, name))
         {
             return;
         }
