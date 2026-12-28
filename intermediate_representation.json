@@ -305039,6 +305039,12 @@
               "world_version_tag": "specific",
               "versions": [
                 {
+                  "major": 0,
+                  "minor": null,
+                  "patch": null,
+                  "build": null
+                },
+                {
                   "major": 1,
                   "minor": null,
                   "patch": null,
@@ -365249,6 +365255,12 @@
             "version_type": {
               "world_version_tag": "specific",
               "versions": [
+                {
+                  "major": 0,
+                  "minor": null,
+                  "patch": null,
+                  "build": null
+                },
                 {
                   "major": 1,
                   "minor": null,

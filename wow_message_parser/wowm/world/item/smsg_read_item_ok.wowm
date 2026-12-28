@@ -1,7 +1,7 @@
 smsg SMSG_READ_ITEM_OK = 0x00AE {
     Guid guid;
 } {
-    versions = "1 2 3";
+    versions = "0 1 2 3";
 }
 
 test SMSG_READ_ITEM_OK {

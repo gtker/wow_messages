@@ -2,7 +2,7 @@ cmsg CMSG_PAGE_TEXT_QUERY = 0x5A {
     u32 page_id;
     Guid guid;
 } {
-    versions = "1 2 3";
+    versions = "0 1 2 3";
 }
 
 test CMSG_PAGE_TEXT_QUERY {
