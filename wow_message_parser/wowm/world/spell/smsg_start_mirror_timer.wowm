@@ -1,5 +1,3 @@
-#tag_all versions "1 2 3";
-
 smsg SMSG_START_MIRROR_TIMER = 0x01D9 {
     TimerType timer;
     u32 time_remaining;
@@ -7,4 +5,26 @@ smsg SMSG_START_MIRROR_TIMER = 0x01D9 {
     u32 scale;
     Bool is_frozen;
     Spell id;
+} {
+    versions = "1 2 3";
+}
+
+test SMSG_START_MIRROR_TIMER {
+    timer = BREATH;
+    time_remaining = 60000;
+    duration = 60000;
+    scale = 4294967295;
+    is_frozen = FALSE;
+    id = 0;
+} [
+    0x00, 0x17, /* size */
+    0xD9, 0x01, /* opcode */
+    0x01, 0x00, 0x00, 0x00, /* timer */
+    0x60, 0xEA, 0x00, 0x00, /* time_remaining */
+    0x60, 0xEA, 0x00, 0x00, /* duration */
+    0xFF, 0xFF, 0xFF, 0xFF, /* scale */
+    0x00, /* is_frozen */
+    0x00, 0x00, 0x00, 0x00, /* id */
+] {
+    versions = "1.12";
 }

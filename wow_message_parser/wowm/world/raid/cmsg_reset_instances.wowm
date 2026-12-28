@@ -1,3 +1,10 @@
-#tag_all versions "1 2 3";
+cmsg CMSG_RESET_INSTANCES = 0x031D {} {
+    versions = "1 2 3";
+}
 
-cmsg CMSG_RESET_INSTANCES = 0x031D {}
+test CMSG_RESET_INSTANCES {} [
+    0x00, 0x04, /* size */
+    0x1D, 0x03, 0x00, 0x00, /* opcode */
+] {
+    versions = "1.12";
+}

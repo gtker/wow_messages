@@ -30,3 +30,69 @@ smsg MSG_MOVE_START_SWIM_Server = 0x00CA {
 } {
     versions = "2.4.3";
 }
+
+test MSG_MOVE_START_SWIM_Client {
+    info = {
+        flags = FORWARD | SWIMMING;
+        timestamp = 16350369;
+        position = {
+            x = -8728.063;
+            y = 565.1091;
+            z = 94.03531;
+            orientation = 5.4949813;
+        };
+        pitch = -0.65150785;
+        fall_time = 0.000000000000000000000000000000000000000000803;
+    };
+} [
+    0x00, 0x24, /* size */
+    0xCA, 0x00, 0x00, 0x00, /* opcode */
+    /* info: MovementInfo start */
+    0x01, 0x00, 0x20, 0x00, /* flags */
+    0xA1, 0x7C, 0xF9, 0x00, /* timestamp */
+    /* position: Vector4d start */
+    0x41, 0x60, 0x08, 0xC6, /* x */
+    0xFB, 0x46, 0x0D, 0x44, /* y */
+    0x14, 0x12, 0xBC, 0x42, /* z */
+    0xE3, 0xD6, 0xAF, 0x40, /* orientation */
+    /* position: Vector4d end */
+    0x38, 0xC9, 0x26, 0xBF, /* pitch */
+    0x3D, 0x02, 0x00, 0x00, /* fall_time */
+    /* info: MovementInfo end */
+] {
+    versions = "1.12";
+}
+
+test MSG_MOVE_START_SWIM_Server {
+    guid = 3;
+    info = {
+        flags = FORWARD | SWIMMING;
+        timestamp = 7525148;
+        position = {
+            x = -8728.063;
+            y = 565.1091;
+            z = 94.03531;
+            orientation = 5.4949813;
+        };
+        pitch = -0.65150785;
+        fall_time = 0.000000000000000000000000000000000000000000803;
+    };
+} [
+    0x00, 0x24, /* size */
+    0xCA, 0x00, /* opcode */
+    0x01, 0x03, /* guid */
+    /* info: MovementInfo start */
+    0x01, 0x00, 0x20, 0x00, /* flags */
+    0x1C, 0xD3, 0x72, 0x00, /* timestamp */
+    /* position: Vector4d start */
+    0x41, 0x60, 0x08, 0xC6, /* x */
+    0xFB, 0x46, 0x0D, 0x44, /* y */
+    0x14, 0x12, 0xBC, 0x42, /* z */
+    0xE3, 0xD6, 0xAF, 0x40, /* orientation */
+    /* position: Vector4d end */
+    0x38, 0xC9, 0x26, 0xBF, /* pitch */
+    0x3D, 0x02, 0x00, 0x00, /* fall_time */
+    /* info: MovementInfo end */
+] {
+    versions = "1.12";
+}

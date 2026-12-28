@@ -22272,9 +22272,9 @@
       },
       "messages": 634,
       "implemented_messages": 634,
-      "messages_with_tests": 384,
+      "messages_with_tests": 392,
       "implemented_percentage": 100.0,
-      "tests_percentage": 60.567825
+      "tests_percentage": 61.82965
     },
     {
       "version": {
@@ -22285,9 +22285,9 @@
       },
       "messages": 746,
       "implemented_messages": 746,
-      "messages_with_tests": 227,
+      "messages_with_tests": 231,
       "implemented_percentage": 100.0,
-      "tests_percentage": 30.428955
+      "tests_percentage": 30.965147
     },
     {
       "version": {
@@ -22298,9 +22298,9 @@
       },
       "messages": 907,
       "implemented_messages": 907,
-      "messages_with_tests": 205,
+      "messages_with_tests": 209,
       "implemented_percentage": 100.0,
-      "tests_percentage": 22.601984
+      "tests_percentage": 23.043
     }
   ],
   "integer_type_information": {
@@ -453124,7 +453124,186 @@
             }
           }
         },
-        "tests": [],
+        "tests": [
+          {
+            "subject": "MSG_MOVE_START_SWIM_Client",
+            "members": [
+              {
+                "variable_name": "info",
+                "value": {
+                  "test_value_tag": "SubObject",
+                  "content": {
+                    "type_name": "MovementInfo",
+                    "members": [
+                      {
+                        "variable_name": "flags",
+                        "value": {
+                          "test_value_tag": "Flag",
+                          "content": [
+                            "FORWARD",
+                            "SWIMMING"
+                          ]
+                        },
+                        "tags": {}
+                      },
+                      {
+                        "variable_name": "timestamp",
+                        "value": {
+                          "test_value_tag": "Integer",
+                          "content": {
+                            "value": "16350369",
+                            "original_string": "16350369"
+                          }
+                        },
+                        "tags": {}
+                      },
+                      {
+                        "variable_name": "position",
+                        "value": {
+                          "test_value_tag": "SubObject",
+                          "content": {
+                            "type_name": "Vector4d",
+                            "members": [
+                              {
+                                "variable_name": "x",
+                                "value": {
+                                  "test_value_tag": "FloatingPoint",
+                                  "content": {
+                                    "value": -8728.063,
+                                    "original_string": "-8728.063"
+                                  }
+                                },
+                                "tags": {}
+                              },
+                              {
+                                "variable_name": "y",
+                                "value": {
+                                  "test_value_tag": "FloatingPoint",
+                                  "content": {
+                                    "value": 565.1091,
+                                    "original_string": "565.1091"
+                                  }
+                                },
+                                "tags": {}
+                              },
+                              {
+                                "variable_name": "z",
+                                "value": {
+                                  "test_value_tag": "FloatingPoint",
+                                  "content": {
+                                    "value": 94.03531,
+                                    "original_string": "94.03531"
+                                  }
+                                },
+                                "tags": {}
+                              },
+                              {
+                                "variable_name": "orientation",
+                                "value": {
+                                  "test_value_tag": "FloatingPoint",
+                                  "content": {
+                                    "value": 5.4949813,
+                                    "original_string": "5.4949813"
+                                  }
+                                },
+                                "tags": {}
+                              }
+                            ]
+                          }
+                        },
+                        "tags": {}
+                      },
+                      {
+                        "variable_name": "pitch",
+                        "value": {
+                          "test_value_tag": "FloatingPoint",
+                          "content": {
+                            "value": -0.65150785,
+                            "original_string": "-0.65150785"
+                          }
+                        },
+                        "tags": {}
+                      },
+                      {
+                        "variable_name": "fall_time",
+                        "value": {
+                          "test_value_tag": "FloatingPoint",
+                          "content": {
+                            "value": 8.03e-43,
+                            "original_string": "0.000000000000000000000000000000000000000000803"
+                          }
+                        },
+                        "tags": {}
+                      }
+                    ]
+                  }
+                },
+                "tags": {}
+              }
+            ],
+            "raw_bytes": [
+              0,
+              36,
+              202,
+              0,
+              0,
+              0,
+              1,
+              0,
+              32,
+              0,
+              161,
+              124,
+              249,
+              0,
+              65,
+              96,
+              8,
+              198,
+              251,
+              70,
+              13,
+              68,
+              20,
+              18,
+              188,
+              66,
+              227,
+              214,
+              175,
+              64,
+              56,
+              201,
+              38,
+              191,
+              61,
+              2,
+              0,
+              0
+            ],
+            "tags": {
+              "version": {
+                "version_type_tag": "world",
+                "version_type": {
+                  "world_version_tag": "specific",
+                  "versions": [
+                    {
+                      "major": 1,
+                      "minor": 12,
+                      "patch": null,
+                      "build": null
+                    }
+                  ]
+                }
+              }
+            },
+            "file_info": {
+              "file_name": "wow_message_parser/wowm/world/movement/msg/msg_move_start_swim.wowm",
+              "start_position": 34,
+              "end_position": 64
+            }
+          }
+        ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/movement/msg/msg_move_start_swim.wowm",
           "start_position": 1,
@@ -453925,7 +454104,197 @@
             }
           }
         },
-        "tests": [],
+        "tests": [
+          {
+            "subject": "MSG_MOVE_START_SWIM_Server",
+            "members": [
+              {
+                "variable_name": "guid",
+                "value": {
+                  "test_value_tag": "Guid",
+                  "content": {
+                    "value": "3",
+                    "original_string": "3"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "info",
+                "value": {
+                  "test_value_tag": "SubObject",
+                  "content": {
+                    "type_name": "MovementInfo",
+                    "members": [
+                      {
+                        "variable_name": "flags",
+                        "value": {
+                          "test_value_tag": "Flag",
+                          "content": [
+                            "FORWARD",
+                            "SWIMMING"
+                          ]
+                        },
+                        "tags": {}
+                      },
+                      {
+                        "variable_name": "timestamp",
+                        "value": {
+                          "test_value_tag": "Integer",
+                          "content": {
+                            "value": "7525148",
+                            "original_string": "7525148"
+                          }
+                        },
+                        "tags": {}
+                      },
+                      {
+                        "variable_name": "position",
+                        "value": {
+                          "test_value_tag": "SubObject",
+                          "content": {
+                            "type_name": "Vector4d",
+                            "members": [
+                              {
+                                "variable_name": "x",
+                                "value": {
+                                  "test_value_tag": "FloatingPoint",
+                                  "content": {
+                                    "value": -8728.063,
+                                    "original_string": "-8728.063"
+                                  }
+                                },
+                                "tags": {}
+                              },
+                              {
+                                "variable_name": "y",
+                                "value": {
+                                  "test_value_tag": "FloatingPoint",
+                                  "content": {
+                                    "value": 565.1091,
+                                    "original_string": "565.1091"
+                                  }
+                                },
+                                "tags": {}
+                              },
+                              {
+                                "variable_name": "z",
+                                "value": {
+                                  "test_value_tag": "FloatingPoint",
+                                  "content": {
+                                    "value": 94.03531,
+                                    "original_string": "94.03531"
+                                  }
+                                },
+                                "tags": {}
+                              },
+                              {
+                                "variable_name": "orientation",
+                                "value": {
+                                  "test_value_tag": "FloatingPoint",
+                                  "content": {
+                                    "value": 5.4949813,
+                                    "original_string": "5.4949813"
+                                  }
+                                },
+                                "tags": {}
+                              }
+                            ]
+                          }
+                        },
+                        "tags": {}
+                      },
+                      {
+                        "variable_name": "pitch",
+                        "value": {
+                          "test_value_tag": "FloatingPoint",
+                          "content": {
+                            "value": -0.65150785,
+                            "original_string": "-0.65150785"
+                          }
+                        },
+                        "tags": {}
+                      },
+                      {
+                        "variable_name": "fall_time",
+                        "value": {
+                          "test_value_tag": "FloatingPoint",
+                          "content": {
+                            "value": 8.03e-43,
+                            "original_string": "0.000000000000000000000000000000000000000000803"
+                          }
+                        },
+                        "tags": {}
+                      }
+                    ]
+                  }
+                },
+                "tags": {}
+              }
+            ],
+            "raw_bytes": [
+              0,
+              36,
+              202,
+              0,
+              1,
+              3,
+              1,
+              0,
+              32,
+              0,
+              28,
+              211,
+              114,
+              0,
+              65,
+              96,
+              8,
+              198,
+              251,
+              70,
+              13,
+              68,
+              20,
+              18,
+              188,
+              66,
+              227,
+              214,
+              175,
+              64,
+              56,
+              201,
+              38,
+              191,
+              61,
+              2,
+              0,
+              0
+            ],
+            "tags": {
+              "version": {
+                "version_type_tag": "world",
+                "version_type": {
+                  "world_version_tag": "specific",
+                  "versions": [
+                    {
+                      "major": 1,
+                      "minor": 12,
+                      "patch": null,
+                      "build": null
+                    }
+                  ]
+                }
+              }
+            },
+            "file_info": {
+              "file_name": "wow_message_parser/wowm/world/movement/msg/msg_move_start_swim.wowm",
+              "start_position": 66,
+              "end_position": 98
+            }
+          }
+        ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/movement/msg/msg_move_start_swim.wowm",
           "start_position": 20,
@@ -473033,7 +473402,186 @@
             }
           }
         },
-        "tests": [],
+        "tests": [
+          {
+            "subject": "MSG_MOVE_SET_PITCH_Client",
+            "members": [
+              {
+                "variable_name": "info",
+                "value": {
+                  "test_value_tag": "SubObject",
+                  "content": {
+                    "type_name": "MovementInfo",
+                    "members": [
+                      {
+                        "variable_name": "flags",
+                        "value": {
+                          "test_value_tag": "Flag",
+                          "content": [
+                            "FORWARD",
+                            "SWIMMING"
+                          ]
+                        },
+                        "tags": {}
+                      },
+                      {
+                        "variable_name": "timestamp",
+                        "value": {
+                          "test_value_tag": "Integer",
+                          "content": {
+                            "value": "16350371",
+                            "original_string": "16350371"
+                          }
+                        },
+                        "tags": {}
+                      },
+                      {
+                        "variable_name": "position",
+                        "value": {
+                          "test_value_tag": "SubObject",
+                          "content": {
+                            "type_name": "Vector4d",
+                            "members": [
+                              {
+                                "variable_name": "x",
+                                "value": {
+                                  "test_value_tag": "FloatingPoint",
+                                  "content": {
+                                    "value": -8728.059,
+                                    "original_string": "-8728.059"
+                                  }
+                                },
+                                "tags": {}
+                              },
+                              {
+                                "variable_name": "y",
+                                "value": {
+                                  "test_value_tag": "FloatingPoint",
+                                  "content": {
+                                    "value": 565.10376,
+                                    "original_string": "565.10376"
+                                  }
+                                },
+                                "tags": {}
+                              },
+                              {
+                                "variable_name": "z",
+                                "value": {
+                                  "test_value_tag": "FloatingPoint",
+                                  "content": {
+                                    "value": 94.02958,
+                                    "original_string": "94.02958"
+                                  }
+                                },
+                                "tags": {}
+                              },
+                              {
+                                "variable_name": "orientation",
+                                "value": {
+                                  "test_value_tag": "FloatingPoint",
+                                  "content": {
+                                    "value": 5.4949813,
+                                    "original_string": "5.4949813"
+                                  }
+                                },
+                                "tags": {}
+                              }
+                            ]
+                          }
+                        },
+                        "tags": {}
+                      },
+                      {
+                        "variable_name": "pitch",
+                        "value": {
+                          "test_value_tag": "FloatingPoint",
+                          "content": {
+                            "value": -0.0,
+                            "original_string": "-0.0"
+                          }
+                        },
+                        "tags": {}
+                      },
+                      {
+                        "variable_name": "fall_time",
+                        "value": {
+                          "test_value_tag": "FloatingPoint",
+                          "content": {
+                            "value": 8.03e-43,
+                            "original_string": "0.000000000000000000000000000000000000000000803"
+                          }
+                        },
+                        "tags": {}
+                      }
+                    ]
+                  }
+                },
+                "tags": {}
+              }
+            ],
+            "raw_bytes": [
+              0,
+              36,
+              219,
+              0,
+              0,
+              0,
+              1,
+              0,
+              32,
+              0,
+              163,
+              124,
+              249,
+              0,
+              60,
+              96,
+              8,
+              198,
+              164,
+              70,
+              13,
+              68,
+              37,
+              15,
+              188,
+              66,
+              227,
+              214,
+              175,
+              64,
+              0,
+              0,
+              0,
+              128,
+              61,
+              2,
+              0,
+              0
+            ],
+            "tags": {
+              "version": {
+                "version_type_tag": "world",
+                "version_type": {
+                  "world_version_tag": "specific",
+                  "versions": [
+                    {
+                      "major": 1,
+                      "minor": 12,
+                      "patch": null,
+                      "build": null
+                    }
+                  ]
+                }
+              }
+            },
+            "file_info": {
+              "file_name": "wow_message_parser/wowm/world/movement/msg/msg_move_set_pitch.wowm",
+              "start_position": 34,
+              "end_position": 64
+            }
+          }
+        ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/movement/msg/msg_move_set_pitch.wowm",
           "start_position": 1,
@@ -473834,7 +474382,197 @@
             }
           }
         },
-        "tests": [],
+        "tests": [
+          {
+            "subject": "MSG_MOVE_SET_PITCH_Server",
+            "members": [
+              {
+                "variable_name": "guid",
+                "value": {
+                  "test_value_tag": "Guid",
+                  "content": {
+                    "value": "3",
+                    "original_string": "3"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "info",
+                "value": {
+                  "test_value_tag": "SubObject",
+                  "content": {
+                    "type_name": "MovementInfo",
+                    "members": [
+                      {
+                        "variable_name": "flags",
+                        "value": {
+                          "test_value_tag": "Flag",
+                          "content": [
+                            "FORWARD",
+                            "SWIMMING"
+                          ]
+                        },
+                        "tags": {}
+                      },
+                      {
+                        "variable_name": "timestamp",
+                        "value": {
+                          "test_value_tag": "Integer",
+                          "content": {
+                            "value": "7525235",
+                            "original_string": "7525235"
+                          }
+                        },
+                        "tags": {}
+                      },
+                      {
+                        "variable_name": "position",
+                        "value": {
+                          "test_value_tag": "SubObject",
+                          "content": {
+                            "type_name": "Vector4d",
+                            "members": [
+                              {
+                                "variable_name": "x",
+                                "value": {
+                                  "test_value_tag": "FloatingPoint",
+                                  "content": {
+                                    "value": -8728.059,
+                                    "original_string": "-8728.059"
+                                  }
+                                },
+                                "tags": {}
+                              },
+                              {
+                                "variable_name": "y",
+                                "value": {
+                                  "test_value_tag": "FloatingPoint",
+                                  "content": {
+                                    "value": 565.10376,
+                                    "original_string": "565.10376"
+                                  }
+                                },
+                                "tags": {}
+                              },
+                              {
+                                "variable_name": "z",
+                                "value": {
+                                  "test_value_tag": "FloatingPoint",
+                                  "content": {
+                                    "value": 94.02958,
+                                    "original_string": "94.02958"
+                                  }
+                                },
+                                "tags": {}
+                              },
+                              {
+                                "variable_name": "orientation",
+                                "value": {
+                                  "test_value_tag": "FloatingPoint",
+                                  "content": {
+                                    "value": 5.4949813,
+                                    "original_string": "5.4949813"
+                                  }
+                                },
+                                "tags": {}
+                              }
+                            ]
+                          }
+                        },
+                        "tags": {}
+                      },
+                      {
+                        "variable_name": "pitch",
+                        "value": {
+                          "test_value_tag": "FloatingPoint",
+                          "content": {
+                            "value": -0.0,
+                            "original_string": "-0.0"
+                          }
+                        },
+                        "tags": {}
+                      },
+                      {
+                        "variable_name": "fall_time",
+                        "value": {
+                          "test_value_tag": "FloatingPoint",
+                          "content": {
+                            "value": 8.03e-43,
+                            "original_string": "0.000000000000000000000000000000000000000000803"
+                          }
+                        },
+                        "tags": {}
+                      }
+                    ]
+                  }
+                },
+                "tags": {}
+              }
+            ],
+            "raw_bytes": [
+              0,
+              36,
+              219,
+              0,
+              1,
+              3,
+              1,
+              0,
+              32,
+              0,
+              115,
+              211,
+              114,
+              0,
+              60,
+              96,
+              8,
+              198,
+              164,
+              70,
+              13,
+              68,
+              37,
+              15,
+              188,
+              66,
+              227,
+              214,
+              175,
+              64,
+              0,
+              0,
+              0,
+              128,
+              61,
+              2,
+              0,
+              0
+            ],
+            "tags": {
+              "version": {
+                "version_type_tag": "world",
+                "version_type": {
+                  "world_version_tag": "specific",
+                  "versions": [
+                    {
+                      "major": 1,
+                      "minor": 12,
+                      "patch": null,
+                      "build": null
+                    }
+                  ]
+                }
+              }
+            },
+            "file_info": {
+              "file_name": "wow_message_parser/wowm/world/movement/msg/msg_move_set_pitch.wowm",
+              "start_position": 66,
+              "end_position": 98
+            }
+          }
+        ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/movement/msg/msg_move_set_pitch.wowm",
           "start_position": 20,
@@ -613156,11 +613894,128 @@
             }
           }
         },
-        "tests": [],
+        "tests": [
+          {
+            "subject": "SMSG_START_MIRROR_TIMER",
+            "members": [
+              {
+                "variable_name": "timer",
+                "value": {
+                  "test_value_tag": "Enum",
+                  "content": {
+                    "value": "1",
+                    "original_string": "BREATH"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "time_remaining",
+                "value": {
+                  "test_value_tag": "Integer",
+                  "content": {
+                    "value": "60000",
+                    "original_string": "60000"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "duration",
+                "value": {
+                  "test_value_tag": "Integer",
+                  "content": {
+                    "value": "60000",
+                    "original_string": "60000"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "scale",
+                "value": {
+                  "test_value_tag": "Integer",
+                  "content": {
+                    "value": "4294967295",
+                    "original_string": "4294967295"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "is_frozen",
+                "value": {
+                  "test_value_tag": "Bool",
+                  "content": false
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "id",
+                "value": {
+                  "test_value_tag": "Integer",
+                  "content": {
+                    "value": "0",
+                    "original_string": "0"
+                  }
+                },
+                "tags": {}
+              }
+            ],
+            "raw_bytes": [
+              0,
+              23,
+              217,
+              1,
+              1,
+              0,
+              0,
+              0,
+              96,
+              234,
+              0,
+              0,
+              96,
+              234,
+              0,
+              0,
+              255,
+              255,
+              255,
+              255,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "tags": {
+              "version": {
+                "version_type_tag": "world",
+                "version_type": {
+                  "world_version_tag": "specific",
+                  "versions": [
+                    {
+                      "major": 1,
+                      "minor": 12,
+                      "patch": null,
+                      "build": null
+                    }
+                  ]
+                }
+              }
+            },
+            "file_info": {
+              "file_name": "wow_message_parser/wowm/world/spell/smsg_start_mirror_timer.wowm",
+              "start_position": 12,
+              "end_position": 30
+            }
+          }
+        ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/spell/smsg_start_mirror_timer.wowm",
-          "start_position": 3,
-          "end_position": 11
+          "start_position": 1,
+          "end_position": 10
         },
         "only_has_io_error": false,
         "has_manual_size_field": false,
@@ -613412,11 +614267,59 @@
             }
           }
         },
-        "tests": [],
+        "tests": [
+          {
+            "subject": "SMSG_STOP_MIRROR_TIMER",
+            "members": [
+              {
+                "variable_name": "timer",
+                "value": {
+                  "test_value_tag": "Enum",
+                  "content": {
+                    "value": "1",
+                    "original_string": "BREATH"
+                  }
+                },
+                "tags": {}
+              }
+            ],
+            "raw_bytes": [
+              0,
+              6,
+              219,
+              1,
+              1,
+              0,
+              0,
+              0
+            ],
+            "tags": {
+              "version": {
+                "version_type_tag": "world",
+                "version_type": {
+                  "world_version_tag": "specific",
+                  "versions": [
+                    {
+                      "major": 1,
+                      "minor": 12,
+                      "patch": null,
+                      "build": null
+                    }
+                  ]
+                }
+              }
+            },
+            "file_info": {
+              "file_name": "wow_message_parser/wowm/world/spell/smsg_stop_mirror_timer.wowm",
+              "start_position": 7,
+              "end_position": 15
+            }
+          }
+        ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/spell/smsg_stop_mirror_timer.wowm",
-          "start_position": 3,
-          "end_position": 6
+          "start_position": 1,
+          "end_position": 5
         },
         "only_has_io_error": false,
         "has_manual_size_field": false,
@@ -681049,11 +681952,45 @@
             }
           }
         },
-        "tests": [],
+        "tests": [
+          {
+            "subject": "CMSG_TOGGLE_PVP",
+            "members": [],
+            "raw_bytes": [
+              0,
+              4,
+              83,
+              2,
+              0,
+              0
+            ],
+            "tags": {
+              "version": {
+                "version_type_tag": "world",
+                "version_type": {
+                  "world_version_tag": "specific",
+                  "versions": [
+                    {
+                      "major": 1,
+                      "minor": 12,
+                      "patch": null,
+                      "build": null
+                    }
+                  ]
+                }
+              }
+            },
+            "file_info": {
+              "file_name": "wow_message_parser/wowm/world/pvp/cmsg_toggle_pvp.wowm",
+              "start_position": 10,
+              "end_position": 15
+            }
+          }
+        ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/pvp/cmsg_toggle_pvp.wowm",
-          "start_position": 4,
-          "end_position": 9
+          "start_position": 2,
+          "end_position": 8
         },
         "only_has_io_error": true,
         "has_manual_size_field": false,
@@ -777372,11 +778309,45 @@
             }
           }
         },
-        "tests": [],
+        "tests": [
+          {
+            "subject": "CMSG_RESET_INSTANCES",
+            "members": [],
+            "raw_bytes": [
+              0,
+              4,
+              29,
+              3,
+              0,
+              0
+            ],
+            "tags": {
+              "version": {
+                "version_type_tag": "world",
+                "version_type": {
+                  "world_version_tag": "specific",
+                  "versions": [
+                    {
+                      "major": 1,
+                      "minor": 12,
+                      "patch": null,
+                      "build": null
+                    }
+                  ]
+                }
+              }
+            },
+            "file_info": {
+              "file_name": "wow_message_parser/wowm/world/raid/cmsg_reset_instances.wowm",
+              "start_position": 5,
+              "end_position": 10
+            }
+          }
+        ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/raid/cmsg_reset_instances.wowm",
-          "start_position": 3,
-          "end_position": 4
+          "start_position": 1,
+          "end_position": 3
         },
         "only_has_io_error": true,
         "has_manual_size_field": false,
@@ -777447,7 +778418,55 @@
             }
           }
         },
-        "tests": [],
+        "tests": [
+          {
+            "subject": "SMSG_INSTANCE_RESET",
+            "members": [
+              {
+                "variable_name": "map",
+                "value": {
+                  "test_value_tag": "Enum",
+                  "content": {
+                    "value": "230",
+                    "original_string": "BLACKROCK_DEPTHS"
+                  }
+                },
+                "tags": {}
+              }
+            ],
+            "raw_bytes": [
+              0,
+              6,
+              30,
+              3,
+              230,
+              0,
+              0,
+              0
+            ],
+            "tags": {
+              "version": {
+                "version_type_tag": "world",
+                "version_type": {
+                  "world_version_tag": "specific",
+                  "versions": [
+                    {
+                      "major": 1,
+                      "minor": 12,
+                      "patch": null,
+                      "build": null
+                    }
+                  ]
+                }
+              }
+            },
+            "file_info": {
+              "file_name": "wow_message_parser/wowm/world/raid/smsg_instance_reset.wowm",
+              "start_position": 7,
+              "end_position": 15
+            }
+          }
+        ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/raid/smsg_instance_reset.wowm",
           "start_position": 1,
@@ -778092,11 +779111,59 @@
             }
           }
         },
-        "tests": [],
+        "tests": [
+          {
+            "subject": "SMSG_UPDATE_LAST_INSTANCE",
+            "members": [
+              {
+                "variable_name": "map",
+                "value": {
+                  "test_value_tag": "Enum",
+                  "content": {
+                    "value": "409",
+                    "original_string": "MOLTEN_CORE"
+                  }
+                },
+                "tags": {}
+              }
+            ],
+            "raw_bytes": [
+              0,
+              6,
+              32,
+              3,
+              153,
+              1,
+              0,
+              0
+            ],
+            "tags": {
+              "version": {
+                "version_type_tag": "world",
+                "version_type": {
+                  "world_version_tag": "specific",
+                  "versions": [
+                    {
+                      "major": 1,
+                      "minor": 12,
+                      "patch": null,
+                      "build": null
+                    }
+                  ]
+                }
+              }
+            },
+            "file_info": {
+              "file_name": "wow_message_parser/wowm/world/raid/smsg_update_last_instance.wowm",
+              "start_position": 7,
+              "end_position": 15
+            }
+          }
+        ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/raid/smsg_update_last_instance.wowm",
           "start_position": 3,
-          "end_position": 6
+          "end_position": 7
         },
         "only_has_io_error": false,
         "has_manual_size_field": false,
@@ -778178,7 +779245,7 @@
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/raid/smsg_update_last_instance.wowm",
           "start_position": 3,
-          "end_position": 6
+          "end_position": 7
         },
         "only_has_io_error": false,
         "has_manual_size_field": false,
@@ -778260,7 +779327,7 @@
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/raid/smsg_update_last_instance.wowm",
           "start_position": 3,
-          "end_position": 6
+          "end_position": 7
         },
         "only_has_io_error": false,
         "has_manual_size_field": false,

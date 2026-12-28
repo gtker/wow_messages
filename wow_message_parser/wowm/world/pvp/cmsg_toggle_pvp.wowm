@@ -1,8 +1,15 @@
-#tag_all versions "1 2 3";
-
 /// vmangos: this opcode can be used in two ways: Either set explicit new status or toggle old status
 cmsg CMSG_TOGGLE_PVP = 0x0253 {
     optional set {
         Bool enable_pvp;
     }
+} {
+    versions = "1 2 3";
+}
+
+test CMSG_TOGGLE_PVP {} [
+    0x00, 0x04, /* size */
+    0x53, 0x02, 0x00, 0x00, /* opcode */
+] {
+    versions = "1.12";
 }

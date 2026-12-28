@@ -1,5 +1,15 @@
-#tag_all versions "1 2 3";
-
 smsg SMSG_STOP_MIRROR_TIMER = 0x01DB {
     TimerType timer;
+} {
+    versions = "1 2 3";
+}
+
+test SMSG_STOP_MIRROR_TIMER {
+    timer = BREATH;
+} [
+    0x00, 0x06, /* size */
+    0xDB, 0x01, /* opcode */
+    0x01, 0x00, 0x00, 0x00, /* timer */
+] {
+    versions = "1.12";
 }

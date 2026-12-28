@@ -3,3 +3,13 @@ smsg SMSG_INSTANCE_RESET = 0x031E {
 } {
     paste_versions = "1.12 2.4.3 3.3.5";
 }
+
+test SMSG_INSTANCE_RESET {
+    map = BLACKROCK_DEPTHS;
+} [
+    0x00, 0x06, /* size */
+    0x1E, 0x03, /* opcode */
+    0xE6, 0x00, 0x00, 0x00, /* map */
+] {
+    versions = "1.12";
+}

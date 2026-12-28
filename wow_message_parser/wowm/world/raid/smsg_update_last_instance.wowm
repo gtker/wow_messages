@@ -3,3 +3,13 @@
 smsg SMSG_UPDATE_LAST_INSTANCE = 0x0320 {
     Map map;
 }
+
+test SMSG_UPDATE_LAST_INSTANCE {
+    map = MOLTEN_CORE;
+} [
+    0x00, 0x06, /* size */
+    0x20, 0x03, /* opcode */
+    0x99, 0x01, 0x00, 0x00, /* map */
+] {
+    versions = "1.12";
+}
