@@ -1,6 +1,18 @@
-#tag_all versions "1 2 3";
-
 cmsg MSG_MINIMAP_PING_Client = 0x01D5 {
     f32 position_x;
     f32 position_y;
+} {
+    versions = "1 2 3";
+}
+
+test MSG_MINIMAP_PING_Client {
+    position_x = -6263.5586;
+    position_y = 260.27722;
+} [
+    0x00, 0x0C, /* size */
+    0xD5, 0x01, 0x00, 0x00, /* opcode */
+    0x78, 0xBC, 0xC3, 0xC5, /* position_x */
+    0x7C, 0x23, 0x82, 0x43, /* position_y */
+] {
+    versions = "1.12";
 }

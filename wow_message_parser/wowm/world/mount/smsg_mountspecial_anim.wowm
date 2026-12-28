@@ -1,5 +1,15 @@
-#tag_all versions "1 2 3";
-
 smsg SMSG_MOUNTSPECIAL_ANIM = 0x0172 {
     Guid guid;
+} {
+    versions = "1 2 3";
+}
+
+test SMSG_MOUNTSPECIAL_ANIM {
+    guid = 3;
+} [
+    0x00, 0x0A, /* size */
+    0x72, 0x01, /* opcode */
+    0x03, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, /* guid */
+] {
+    versions = "1.12";
 }

@@ -1,3 +1,10 @@
-#tag_all versions "1 2 3";
+smsg SMSG_DUEL_OUTOFBOUNDS = 0x0168 {} {
+    versions = "1 2 3";
+}
 
-smsg SMSG_DUEL_OUTOFBOUNDS = 0x0168 {}
+test SMSG_DUEL_OUTOFBOUNDS {} [
+    0x00, 0x02, /* size */
+    0x68, 0x01, /* opcode */
+] {
+    versions = "1.12";
+}

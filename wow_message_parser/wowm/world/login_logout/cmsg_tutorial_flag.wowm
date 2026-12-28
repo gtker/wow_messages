@@ -1,6 +1,16 @@
-#tag_all versions "1 2 3";
-
 cmsg CMSG_TUTORIAL_FLAG = 0x00FE {
     /// arcemu indexes into the tutorials by dividing by 32 and modulo 32.
     u32 tutorial_flag;
+} {
+    versions = "1 2 3";
+}
+
+test CMSG_TUTORIAL_FLAG {
+    tutorial_flag = 41;
+} [
+    0x00, 0x08, /* size */
+    0xFE, 0x00, 0x00, 0x00, /* opcode */
+    0x29, 0x00, 0x00, 0x00, /* tutorial_flag */
+] {
+    versions = "1.12";
 }

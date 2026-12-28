@@ -1,5 +1,15 @@
-#tag_all versions "1 2 3";
-
 cmsg CMSG_PUSHQUESTTOPARTY = 0x019D {
     u32 quest_id;
+} {
+    versions = "1 2 3";
+}
+
+test CMSG_PUSHQUESTTOPARTY {
+    quest_id = 179;
+} [
+    0x00, 0x08, /* size */
+    0x9D, 0x01, 0x00, 0x00, /* opcode */
+    0xB3, 0x00, 0x00, 0x00, /* quest_id */
+] {
+    versions = "1.12";
 }

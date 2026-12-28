@@ -2,7 +2,7 @@ use std::io::{Read, Write};
 
 use crate::Guid;
 
-/// Auto generated from the original `wowm` in file [`wow_message_parser/wowm/world/pet/cmsg_pet_abandon.wowm:3`](https://github.com/gtker/wow_messages/tree/main/wow_message_parser/wowm/world/pet/cmsg_pet_abandon.wowm#L3):
+/// Auto generated from the original `wowm` in file [`wow_message_parser/wowm/world/pet/cmsg_pet_abandon.wowm:1`](https://github.com/gtker/wow_messages/tree/main/wow_message_parser/wowm/world/pet/cmsg_pet_abandon.wowm#L1):
 /// ```text
 /// cmsg CMSG_PET_ABANDON = 0x0176 {
 ///     Guid pet;
@@ -38,37 +38,6 @@ impl crate::Message for CMSG_PET_ABANDON {
         "CMSG_PET_ABANDON"
     }
 
-    #[cfg(feature = "print-testcase")]
-    fn to_test_case_string(&self) -> Option<String> {
-        use std::fmt::Write;
-        use crate::traits::Message;
-
-        let mut s = String::new();
-
-        writeln!(s, "test CMSG_PET_ABANDON {{").unwrap();
-        // Members
-        writeln!(s, "    pet = {};", self.pet.guid()).unwrap();
-
-        writeln!(s, "}} [").unwrap();
-
-        let [a, b] = 12_u16.to_be_bytes();
-        writeln!(s, "    {a:#04X}, {b:#04X}, /* size */").unwrap();
-        let [a, b, c, d] = 374_u32.to_le_bytes();
-        writeln!(s, "    {a:#04X}, {b:#04X}, {c:#04X}, {d:#04X}, /* opcode */").unwrap();
-        let mut bytes: Vec<u8> = Vec::new();
-        self.write_into_vec(&mut bytes).unwrap();
-        let mut bytes = bytes.into_iter();
-
-        crate::util::write_bytes(&mut s, &mut bytes, 8, "pet", "    ");
-
-
-        writeln!(s, "] {{").unwrap();
-        writeln!(s, "    versions = \"{}\";", std::env::var("WOWM_TEST_CASE_WORLD_VERSION").unwrap_or("1 2 3".to_string())).unwrap();
-        writeln!(s, "}}\n").unwrap();
-
-        Some(s)
-    }
-
     fn size_without_header(&self) -> u32 {
         8
     }
@@ -94,4 +63,250 @@ impl crate::tbc::ClientMessage for CMSG_PET_ABANDON {}
 
 #[cfg(feature = "wrath")]
 impl crate::wrath::ClientMessage for CMSG_PET_ABANDON {}
+
+#[cfg(all(feature = "vanilla", test))]
+mod test_vanilla {
+    #![allow(clippy::missing_const_for_fn)]
+    use super::*;
+    use super::super::*;
+    use crate::vanilla::opcodes::ClientOpcodeMessage;
+    use crate::Guid;
+    use crate::vanilla::*;
+
+    const HEADER_SIZE: usize = 2 + 4;
+    const RAW0: [u8; 14] = [ 0x00, 0x0C, 0x76, 0x01, 0x00, 0x00, 0x25, 0x00, 0x00,
+         0x4C, 0x00, 0x00, 0x40, 0xF1, ];
+
+    pub(crate) fn expected0() -> CMSG_PET_ABANDON {
+        CMSG_PET_ABANDON {
+            pet: Guid::new(0xF14000004C000025),
+        }
+
+    }
+
+    // Generated from `wow_message_parser/wowm/world/pet/cmsg_pet_abandon.wowm` line 7.
+    #[cfg(feature = "sync")]
+    #[cfg_attr(feature = "sync", test)]
+    fn cmsg_pet_abandon0() {
+        let expected = expected0();
+        let t = ClientOpcodeMessage::read_unencrypted(&mut std::io::Cursor::new(&RAW0)).unwrap();
+        let t = match t {
+            ClientOpcodeMessage::CMSG_PET_ABANDON(t) => t,
+            opcode => panic!("incorrect opcode. Expected CMSG_PET_ABANDON, got {opcode:#?}"),
+        };
+
+        assert_eq!(&t, &expected);
+        assert_eq!(8 + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.write_unencrypted_client(&mut std::io::Cursor::new(&mut dest)).unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+    // Generated from `wow_message_parser/wowm/world/pet/cmsg_pet_abandon.wowm` line 7.
+    #[cfg(feature = "tokio")]
+    #[cfg_attr(feature = "tokio", tokio::test)]
+    async fn tokio_cmsg_pet_abandon0() {
+        let expected = expected0();
+        let t = ClientOpcodeMessage::tokio_read_unencrypted(&mut std::io::Cursor::new(&RAW0)).await.unwrap();
+        let t = match t {
+            ClientOpcodeMessage::CMSG_PET_ABANDON(t) => t,
+            opcode => panic!("incorrect opcode. Expected CMSG_PET_ABANDON, got {opcode:#?}"),
+        };
+
+        assert_eq!(&t, &expected);
+        assert_eq!(8 + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.tokio_write_unencrypted_client(&mut std::io::Cursor::new(&mut dest)).await.unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+    // Generated from `wow_message_parser/wowm/world/pet/cmsg_pet_abandon.wowm` line 7.
+    #[cfg(feature = "async-std")]
+    #[cfg_attr(feature = "async-std", async_std::test)]
+    async fn astd_cmsg_pet_abandon0() {
+        let expected = expected0();
+        let t = ClientOpcodeMessage::astd_read_unencrypted(&mut async_std::io::Cursor::new(&RAW0)).await.unwrap();
+        let t = match t {
+            ClientOpcodeMessage::CMSG_PET_ABANDON(t) => t,
+            opcode => panic!("incorrect opcode. Expected CMSG_PET_ABANDON, got {opcode:#?}"),
+        };
+
+        assert_eq!(&t, &expected);
+        assert_eq!(8 + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.astd_write_unencrypted_client(&mut async_std::io::Cursor::new(&mut dest)).await.unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+}
+
+#[cfg(all(feature = "tbc", test))]
+mod test_tbc {
+    #![allow(clippy::missing_const_for_fn)]
+    use super::*;
+    use super::super::*;
+    use crate::tbc::opcodes::ClientOpcodeMessage;
+    use crate::Guid;
+    use crate::tbc::*;
+
+    const HEADER_SIZE: usize = 2 + 4;
+    const RAW0: [u8; 14] = [ 0x00, 0x0C, 0x76, 0x01, 0x00, 0x00, 0x25, 0x00, 0x00,
+         0x4C, 0x00, 0x00, 0x40, 0xF1, ];
+
+    pub(crate) fn expected0() -> CMSG_PET_ABANDON {
+        CMSG_PET_ABANDON {
+            pet: Guid::new(0xF14000004C000025),
+        }
+
+    }
+
+    // Generated from `wow_message_parser/wowm/world/pet/cmsg_pet_abandon.wowm` line 7.
+    #[cfg(feature = "sync")]
+    #[cfg_attr(feature = "sync", test)]
+    fn cmsg_pet_abandon0() {
+        let expected = expected0();
+        let t = ClientOpcodeMessage::read_unencrypted(&mut std::io::Cursor::new(&RAW0)).unwrap();
+        let t = match t {
+            ClientOpcodeMessage::CMSG_PET_ABANDON(t) => t,
+            opcode => panic!("incorrect opcode. Expected CMSG_PET_ABANDON, got {opcode:#?}"),
+        };
+
+        assert_eq!(&t, &expected);
+        assert_eq!(8 + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.write_unencrypted_client(&mut std::io::Cursor::new(&mut dest)).unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+    // Generated from `wow_message_parser/wowm/world/pet/cmsg_pet_abandon.wowm` line 7.
+    #[cfg(feature = "tokio")]
+    #[cfg_attr(feature = "tokio", tokio::test)]
+    async fn tokio_cmsg_pet_abandon0() {
+        let expected = expected0();
+        let t = ClientOpcodeMessage::tokio_read_unencrypted(&mut std::io::Cursor::new(&RAW0)).await.unwrap();
+        let t = match t {
+            ClientOpcodeMessage::CMSG_PET_ABANDON(t) => t,
+            opcode => panic!("incorrect opcode. Expected CMSG_PET_ABANDON, got {opcode:#?}"),
+        };
+
+        assert_eq!(&t, &expected);
+        assert_eq!(8 + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.tokio_write_unencrypted_client(&mut std::io::Cursor::new(&mut dest)).await.unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+    // Generated from `wow_message_parser/wowm/world/pet/cmsg_pet_abandon.wowm` line 7.
+    #[cfg(feature = "async-std")]
+    #[cfg_attr(feature = "async-std", async_std::test)]
+    async fn astd_cmsg_pet_abandon0() {
+        let expected = expected0();
+        let t = ClientOpcodeMessage::astd_read_unencrypted(&mut async_std::io::Cursor::new(&RAW0)).await.unwrap();
+        let t = match t {
+            ClientOpcodeMessage::CMSG_PET_ABANDON(t) => t,
+            opcode => panic!("incorrect opcode. Expected CMSG_PET_ABANDON, got {opcode:#?}"),
+        };
+
+        assert_eq!(&t, &expected);
+        assert_eq!(8 + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.astd_write_unencrypted_client(&mut async_std::io::Cursor::new(&mut dest)).await.unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+}
+
+#[cfg(all(feature = "wrath", test))]
+mod test_wrath {
+    #![allow(clippy::missing_const_for_fn)]
+    use super::*;
+    use super::super::*;
+    use crate::wrath::opcodes::ClientOpcodeMessage;
+    use crate::Guid;
+    use crate::wrath::*;
+
+    const HEADER_SIZE: usize = 2 + 4;
+    const RAW0: [u8; 14] = [ 0x00, 0x0C, 0x76, 0x01, 0x00, 0x00, 0x25, 0x00, 0x00,
+         0x4C, 0x00, 0x00, 0x40, 0xF1, ];
+
+    pub(crate) fn expected0() -> CMSG_PET_ABANDON {
+        CMSG_PET_ABANDON {
+            pet: Guid::new(0xF14000004C000025),
+        }
+
+    }
+
+    // Generated from `wow_message_parser/wowm/world/pet/cmsg_pet_abandon.wowm` line 7.
+    #[cfg(feature = "sync")]
+    #[cfg_attr(feature = "sync", test)]
+    fn cmsg_pet_abandon0() {
+        let expected = expected0();
+        let t = ClientOpcodeMessage::read_unencrypted(&mut std::io::Cursor::new(&RAW0)).unwrap();
+        let t = match t {
+            ClientOpcodeMessage::CMSG_PET_ABANDON(t) => t,
+            opcode => panic!("incorrect opcode. Expected CMSG_PET_ABANDON, got {opcode:#?}"),
+        };
+
+        assert_eq!(&t, &expected);
+        assert_eq!(8 + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.write_unencrypted_client(&mut std::io::Cursor::new(&mut dest)).unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+    // Generated from `wow_message_parser/wowm/world/pet/cmsg_pet_abandon.wowm` line 7.
+    #[cfg(feature = "tokio")]
+    #[cfg_attr(feature = "tokio", tokio::test)]
+    async fn tokio_cmsg_pet_abandon0() {
+        let expected = expected0();
+        let t = ClientOpcodeMessage::tokio_read_unencrypted(&mut std::io::Cursor::new(&RAW0)).await.unwrap();
+        let t = match t {
+            ClientOpcodeMessage::CMSG_PET_ABANDON(t) => t,
+            opcode => panic!("incorrect opcode. Expected CMSG_PET_ABANDON, got {opcode:#?}"),
+        };
+
+        assert_eq!(&t, &expected);
+        assert_eq!(8 + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.tokio_write_unencrypted_client(&mut std::io::Cursor::new(&mut dest)).await.unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+    // Generated from `wow_message_parser/wowm/world/pet/cmsg_pet_abandon.wowm` line 7.
+    #[cfg(feature = "async-std")]
+    #[cfg_attr(feature = "async-std", async_std::test)]
+    async fn astd_cmsg_pet_abandon0() {
+        let expected = expected0();
+        let t = ClientOpcodeMessage::astd_read_unencrypted(&mut async_std::io::Cursor::new(&RAW0)).await.unwrap();
+        let t = match t {
+            ClientOpcodeMessage::CMSG_PET_ABANDON(t) => t,
+            opcode => panic!("incorrect opcode. Expected CMSG_PET_ABANDON, got {opcode:#?}"),
+        };
+
+        assert_eq!(&t, &expected);
+        assert_eq!(8 + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.astd_write_unencrypted_client(&mut async_std::io::Cursor::new(&mut dest)).await.unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+}
 

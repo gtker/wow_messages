@@ -1,5 +1,15 @@
-#tag_all versions "1 2 3";
-
 cmsg CMSG_DUEL_CANCELLED = 0x016D {
     Guid guid;
+} {
+    versions = "1 2 3";
+}
+
+test CMSG_DUEL_CANCELLED {
+    guid = 17370384126502045856;
+} [
+    0x00, 0x0C, /* size */
+    0x6D, 0x01, 0x00, 0x00, /* opcode */
+    0xA0, 0x08, 0x3D, 0xB0, 0x54, 0x00, 0x10, 0xF1, /* guid */
+] {
+    versions = "1.12";
 }

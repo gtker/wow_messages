@@ -1,3 +1,10 @@
-#tag_all versions "1 2 3";
+cmsg CMSG_UNACCEPT_TRADE = 0x011B {} {
+    versions = "1 2 3";
+}
 
-cmsg CMSG_UNACCEPT_TRADE = 0x011B {}
+test CMSG_UNACCEPT_TRADE {} [
+    0x00, 0x04, /* size */
+    0x1B, 0x01, 0x00, 0x00, /* opcode */
+] {
+    versions = "1.12";
+}

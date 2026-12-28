@@ -39,3 +39,10 @@ smsg SMSG_PET_NAME_INVALID = 0x0178 {
 } {
     versions = "2.4.3 3";
 }
+
+test SMSG_PET_NAME_INVALID {} [
+    0x00, 0x02, /* size */
+    0x78, 0x01, /* opcode */
+] {
+    versions = "1.12";
+}

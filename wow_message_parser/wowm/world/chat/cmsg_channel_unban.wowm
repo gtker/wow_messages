@@ -1,6 +1,18 @@
-#tag_all versions "1 2 3";
-
 cmsg CMSG_CHANNEL_UNBAN = 0x00A6 {
     CString channel_name;
     CString player_name;
+} {
+    versions = "1 2 3";
+}
+
+test CMSG_CHANNEL_UNBAN {
+    channel_name = "MyChannel";
+    player_name = "hummage";
+} [
+    0x00, 0x16, /* size */
+    0xA6, 0x00, 0x00, 0x00, /* opcode */
+    0x4D, 0x79, 0x43, 0x68, 0x61, 0x6E, 0x6E, 0x65, 0x6C, 0x00, /* channel_name */
+    0x68, 0x75, 0x6D, 0x6D, 0x61, 0x67, 0x65, 0x00, /* player_name */
+] {
+    versions = "1.12";
 }

@@ -27,3 +27,12 @@ SMSG have a header of 4 bytes.
 | ------ | ----------------- | ---- | ---- | ------- |
 | - | - / - | CString | player_name |  |
 
+### Examples
+
+#### Example 1
+
+```c
+0, 10, // size
+134, 0, // opcode (134)
+71, 110, 111, 109, 97, 103, 101, 0, // player_name: CString
+```

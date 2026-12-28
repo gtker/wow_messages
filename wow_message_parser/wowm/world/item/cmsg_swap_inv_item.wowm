@@ -444,3 +444,15 @@ test CMSG_SWAP_INV_ITEM {
 ] {
     versions = "3.3.5";
 }
+
+test CMSG_SWAP_INV_ITEM {
+    source_slot = INVENTORY_0;
+    destination_slot = INVENTORY_1;
+} [
+    0x00, 0x06, /* size */
+    0x0D, 0x01, 0x00, 0x00, /* opcode */
+    0x17, /* source_slot */
+    0x18, /* destination_slot */
+] {
+    versions = "1.12";
+}

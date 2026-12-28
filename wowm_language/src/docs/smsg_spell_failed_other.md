@@ -29,6 +29,16 @@ SMSG have a header of 4 bytes.
 | 0x04 | 8 / Little | [Guid](../types/packed-guid.md) | caster |  |
 | 0x0C | 4 / Little | Spell | id |  |
 
+### Examples
+
+#### Example 1
+
+```c
+0, 14, // size
+166, 2, // opcode (678)
+6, 0, 0, 0, 0, 0, 0, 0, // caster: Guid
+56, 20, 0, 0, // id: Spell
+```
 ## Client Version 3.3.5
 
 ### Wowm Representation

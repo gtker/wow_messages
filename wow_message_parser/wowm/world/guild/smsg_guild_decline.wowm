@@ -3,3 +3,13 @@ smsg SMSG_GUILD_DECLINE = 0x0086 {
 } {
     versions = "1 2 3";
 }
+
+test SMSG_GUILD_DECLINE {
+    player_name = "Gnomage";
+} [
+    0x00, 0x0A, /* size */
+    0x86, 0x00, /* opcode */
+    0x47, 0x6E, 0x6F, 0x6D, 0x61, 0x67, 0x65, 0x00, /* player_name */
+] {
+    versions = "1.12";
+}

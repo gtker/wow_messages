@@ -1,3 +1,10 @@
-#tag_all versions "1.12 2 3";
+smsg SMSG_LOGOUT_CANCEL_ACK = 0x4F {} {
+    versions = "1.12 2 3";
+}
 
-smsg SMSG_LOGOUT_CANCEL_ACK = 0x4F {}
+test SMSG_LOGOUT_CANCEL_ACK {} [
+    0x00, 0x02, /* size */
+    0x4F, 0x00, /* opcode */
+] {
+    versions = "1.12";
+}

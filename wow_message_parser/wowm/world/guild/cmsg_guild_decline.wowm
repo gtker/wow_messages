@@ -1,3 +1,10 @@
-#tag_all versions "1 2 3";
+cmsg CMSG_GUILD_DECLINE = 0x0085 {} {
+    versions = "1 2 3";
+}
 
-cmsg CMSG_GUILD_DECLINE = 0x0085 {}
+test CMSG_GUILD_DECLINE {} [
+    0x00, 0x04, /* size */
+    0x85, 0x00, 0x00, 0x00, /* opcode */
+] {
+    versions = "1.12";
+}

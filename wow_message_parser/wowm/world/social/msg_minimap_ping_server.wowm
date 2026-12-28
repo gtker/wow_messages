@@ -1,7 +1,21 @@
-#tag_all versions "1 2 3";
-
 smsg MSG_MINIMAP_PING_Server = 0x01D5 {
     Guid guid;
     f32 position_x;
     f32 position_y;
+} {
+    versions = "1 2 3";
+}
+
+test MSG_MINIMAP_PING_Server {
+    guid = 2;
+    position_x = -6263.5586;
+    position_y = 260.27722;
+} [
+    0x00, 0x12, /* size */
+    0xD5, 0x01, /* opcode */
+    0x02, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, /* guid */
+    0x78, 0xBC, 0xC3, 0xC5, /* position_x */
+    0x7C, 0x23, 0x82, 0x43, /* position_y */
+] {
+    versions = "1.12";
 }

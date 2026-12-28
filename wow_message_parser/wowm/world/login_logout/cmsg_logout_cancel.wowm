@@ -1,3 +1,10 @@
-#tag_all versions "1 2 3";
+cmsg CMSG_LOGOUT_CANCEL = 0x4E {} {
+    versions = "1 2 3";
+}
 
-cmsg CMSG_LOGOUT_CANCEL = 0x4E {}
+test CMSG_LOGOUT_CANCEL {} [
+    0x00, 0x04, /* size */
+    0x4E, 0x00, 0x00, 0x00, /* opcode */
+] {
+    versions = "1.12";
+}

@@ -35,6 +35,19 @@ CMSG have a header of 6 bytes.
 | 0x09 | 1 / - | u8 | destination_slot |  |
 | 0x0A | 1 / - | u8 | amount |  |
 
+### Examples
+
+#### Example 1
+
+```c
+0, 9, // size
+14, 1, 0, 0, // opcode (270)
+255, // source_bag: u8
+29, // source_slot: u8
+19, // destination_bag: u8
+13, // destination_slot: u8
+10, // amount: u8
+```
 ## Client Version 3.3.5
 
 ### Wowm Representation

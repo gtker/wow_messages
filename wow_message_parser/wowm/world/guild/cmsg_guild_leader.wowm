@@ -1,5 +1,15 @@
-#tag_all versions "1 2 3";
-
 cmsg CMSG_GUILD_LEADER = 0x0090 {
     CString new_guild_leader_name;
+} {
+    versions = "1 2 3";
+}
+
+test CMSG_GUILD_LEADER {
+    new_guild_leader_name = "Nedruid";
+} [
+    0x00, 0x0C, /* size */
+    0x90, 0x00, 0x00, 0x00, /* opcode */
+    0x4E, 0x65, 0x64, 0x72, 0x75, 0x69, 0x64, 0x00, /* new_guild_leader_name */
+] {
+    versions = "1.12";
 }

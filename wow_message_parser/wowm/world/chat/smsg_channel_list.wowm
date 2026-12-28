@@ -1,5 +1,3 @@
-#tag_all versions "1 2 3";
-
 flag ChannelFlags : u8 {
     NONE    = 0x00;
     CUSTOM  = 0x01;
@@ -9,6 +7,8 @@ flag ChannelFlags : u8 {
     CITY    = 0x20;
     LFG     = 0x40;
     VOICE   = 0x80;
+} {
+    versions = "1 2 3";
 }
 
 flag ChannelMemberFlags : u8 {
@@ -19,11 +19,15 @@ flag ChannelMemberFlags : u8 {
     MUTED           = 0x08;
     CUSTOM          = 0x10;
     MICROPHONE_MUTE = 0x20;
+} {
+    versions = "1 2 3";
 }
 
 struct ChannelMember {
     Guid guid;
     ChannelMemberFlags member_flags;
+} {
+    versions = "1 2 3";
 }
 
 smsg SMSG_CHANNEL_LIST = 0x009B {
@@ -31,4 +35,32 @@ smsg SMSG_CHANNEL_LIST = 0x009B {
     ChannelFlags channel_flags;
     u32 amount_of_members;
     ChannelMember[amount_of_members] members;
+} {
+    versions = "1 2 3";
+}
+
+test SMSG_CHANNEL_LIST {
+    channel_name = "General - Durotar";
+    channel_flags = NOT_LFG | GENERAL;
+    amount_of_members = 1;
+    members = [
+        {
+            guid = 6;
+            member_flags = NONE;
+        },
+    ];
+} [
+    0x00, 0x22, /* size */
+    0x9B, 0x00, /* opcode */
+    0x47, 0x65, 0x6E, 0x65, 0x72, 0x61, 0x6C, 0x20, 0x2D, 0x20, 0x44, 0x75, 0x72, 0x6F, 0x74, 0x61, 0x72, 0x00, /* channel_name */
+    0x18, /* channel_flags */
+    0x01, 0x00, 0x00, 0x00, /* amount_of_members */
+    /* members: ChannelMember[amount_of_members] start */
+    /* members: ChannelMember[amount_of_members] 0 start */
+    0x06, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, /* guid */
+    0x00, /* member_flags */
+    /* members: ChannelMember[amount_of_members] 0 end */
+    /* members: ChannelMember[amount_of_members] end */
+] {
+    versions = "1.12";
 }

@@ -29,6 +29,16 @@ CMSG have a header of 6 bytes.
 | 0x06 | 8 / Little | [Guid](../types/packed-guid.md) | pet |  |
 | 0x0E | - / - | CString | name |  |
 
+### Examples
+
+#### Example 1
+
+```c
+0, 14, // size
+119, 1, 0, 0, // opcode (375)
+37, 0, 0, 76, 0, 0, 64, 241, // pet: Guid
+49, 0, // name: CString
+```
 ## Client Version 2, Client Version 3
 
 ### Wowm Representation

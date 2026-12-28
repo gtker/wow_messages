@@ -21,3 +21,21 @@ cmsg CMSG_SPLIT_ITEM = 0x010E {
 } {
     versions = "3.3.5";
 }
+
+test CMSG_SPLIT_ITEM {
+    source_bag = 255;
+    source_slot = 29;
+    destination_bag = 19;
+    destination_slot = 13;
+    amount = 10;
+} [
+    0x00, 0x09, /* size */
+    0x0E, 0x01, 0x00, 0x00, /* opcode */
+    0xFF, /* source_bag */
+    0x1D, /* source_slot */
+    0x13, /* destination_bag */
+    0x0D, /* destination_slot */
+    0x0A, /* amount */
+] {
+    versions = "1.12";
+}

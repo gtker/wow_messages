@@ -1,11 +1,9 @@
 use std::io::{Read, Write};
 
-use crate::Guid;
 use crate::shared::channel_member_vanilla_tbc_wrath::ChannelMember;
 use wow_world_base::shared::channel_flags_vanilla_tbc_wrath::ChannelFlags;
-use wow_world_base::shared::channel_member_flags_vanilla_tbc_wrath::ChannelMemberFlags;
 
-/// Auto generated from the original `wowm` in file [`wow_message_parser/wowm/world/chat/smsg_channel_list.wowm:29`](https://github.com/gtker/wow_messages/tree/main/wow_message_parser/wowm/world/chat/smsg_channel_list.wowm#L29):
+/// Auto generated from the original `wowm` in file [`wow_message_parser/wowm/world/chat/smsg_channel_list.wowm:33`](https://github.com/gtker/wow_messages/tree/main/wow_message_parser/wowm/world/chat/smsg_channel_list.wowm#L33):
 /// ```text
 /// smsg SMSG_CHANNEL_LIST = 0x009B {
 ///     CString channel_name;
@@ -72,61 +70,6 @@ impl crate::Message for SMSG_CHANNEL_LIST {
         "SMSG_CHANNEL_LIST"
     }
 
-    #[cfg(feature = "print-testcase")]
-    fn to_test_case_string(&self) -> Option<String> {
-        use std::fmt::Write;
-        use crate::traits::Message;
-
-        let mut s = String::new();
-
-        writeln!(s, "test SMSG_CHANNEL_LIST {{").unwrap();
-        // Members
-        writeln!(s, "    channel_name = \"{}\";", self.channel_name).unwrap();
-        writeln!(s, "    channel_flags = {};", self.channel_flags.as_test_case_value()).unwrap();
-        writeln!(s, "    amount_of_members = {};", self.members.len()).unwrap();
-        writeln!(s, "    members = [").unwrap();
-        for v in self.members.as_slice() {
-            writeln!(s, "        {{").unwrap();
-            // Members
-            writeln!(s, "            guid = {};", v.guid.guid()).unwrap();
-            writeln!(s, "            member_flags = {};", v.member_flags.as_test_case_value()).unwrap();
-
-            writeln!(s, "        }},").unwrap();
-        }
-        writeln!(s, "    ];").unwrap();
-
-        writeln!(s, "}} [").unwrap();
-
-        let [a, b] = (u16::try_from(self.size() + 2).unwrap()).to_be_bytes();
-        writeln!(s, "    {a:#04X}, {b:#04X}, /* size */").unwrap();
-        let [a, b] = 155_u16.to_le_bytes();
-        writeln!(s, "    {a:#04X}, {b:#04X}, /* opcode */").unwrap();
-        let mut bytes: Vec<u8> = Vec::new();
-        self.write_into_vec(&mut bytes).unwrap();
-        let mut bytes = bytes.into_iter();
-
-        crate::util::write_bytes(&mut s, &mut bytes, self.channel_name.len() + 1, "channel_name", "    ");
-        crate::util::write_bytes(&mut s, &mut bytes, 1, "channel_flags", "    ");
-        crate::util::write_bytes(&mut s, &mut bytes, 4, "amount_of_members", "    ");
-        if !self.members.is_empty() {
-            writeln!(s, "    /* members: ChannelMember[amount_of_members] start */").unwrap();
-            for (i, v) in self.members.iter().enumerate() {
-                writeln!(s, "    /* members: ChannelMember[amount_of_members] {i} start */").unwrap();
-                crate::util::write_bytes(&mut s, &mut bytes, 8, "guid", "        ");
-                crate::util::write_bytes(&mut s, &mut bytes, 1, "member_flags", "        ");
-                writeln!(s, "    /* members: ChannelMember[amount_of_members] {i} end */").unwrap();
-            }
-            writeln!(s, "    /* members: ChannelMember[amount_of_members] end */").unwrap();
-        }
-
-
-        writeln!(s, "] {{").unwrap();
-        writeln!(s, "    versions = \"{}\";", std::env::var("WOWM_TEST_CASE_WORLD_VERSION").unwrap_or("1 2 3".to_string())).unwrap();
-        writeln!(s, "}}\n").unwrap();
-
-        Some(s)
-    }
-
     fn size_without_header(&self) -> u32 {
         self.size() as u32
     }
@@ -175,5 +118,290 @@ impl SMSG_CHANNEL_LIST {
         + 4 // amount_of_members: u32
         + self.members.len() * 9 // members: ChannelMember[amount_of_members]
     }
+}
+
+#[cfg(all(feature = "vanilla", test))]
+mod test_vanilla {
+    #![allow(clippy::missing_const_for_fn)]
+    use super::*;
+    use super::super::*;
+    use crate::vanilla::opcodes::ServerOpcodeMessage;
+    use crate::Guid;
+    use crate::vanilla::*;
+
+    const HEADER_SIZE: usize = 2 + 2;
+    const RAW0: [u8; 36] = [ 0x00, 0x22, 0x9B, 0x00, 0x47, 0x65, 0x6E, 0x65, 0x72,
+         0x61, 0x6C, 0x20, 0x2D, 0x20, 0x44, 0x75, 0x72, 0x6F, 0x74, 0x61, 0x72,
+         0x00, 0x18, 0x01, 0x00, 0x00, 0x00, 0x06, 0x00, 0x00, 0x00, 0x00, 0x00,
+         0x00, 0x00, 0x00, ];
+
+    pub(crate) fn expected0() -> SMSG_CHANNEL_LIST {
+        SMSG_CHANNEL_LIST {
+            channel_name: String::from("General - Durotar"),
+            channel_flags: ChannelFlags::empty()
+                .set_not_lfg()
+                .set_general()
+                ,
+            members: vec![
+                ChannelMember {
+                    guid: Guid::new(0x6),
+                    member_flags: ChannelMemberFlags::empty()
+                        ,
+                },
+            ],
+        }
+
+    }
+
+    // Generated from `wow_message_parser/wowm/world/chat/smsg_channel_list.wowm` line 42.
+    #[cfg(feature = "sync")]
+    #[cfg_attr(feature = "sync", test)]
+    fn smsg_channel_list0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::read_unencrypted(&mut std::io::Cursor::new(&RAW0)).unwrap();
+        let t = match t {
+            ServerOpcodeMessage::SMSG_CHANNEL_LIST(t) => t,
+            opcode => panic!("incorrect opcode. Expected SMSG_CHANNEL_LIST, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(t.size() + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.write_unencrypted_server(&mut std::io::Cursor::new(&mut dest)).unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+    // Generated from `wow_message_parser/wowm/world/chat/smsg_channel_list.wowm` line 42.
+    #[cfg(feature = "tokio")]
+    #[cfg_attr(feature = "tokio", tokio::test)]
+    async fn tokio_smsg_channel_list0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::tokio_read_unencrypted(&mut std::io::Cursor::new(&RAW0)).await.unwrap();
+        let t = match t {
+            ServerOpcodeMessage::SMSG_CHANNEL_LIST(t) => t,
+            opcode => panic!("incorrect opcode. Expected SMSG_CHANNEL_LIST, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(t.size() + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.tokio_write_unencrypted_server(&mut std::io::Cursor::new(&mut dest)).await.unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+    // Generated from `wow_message_parser/wowm/world/chat/smsg_channel_list.wowm` line 42.
+    #[cfg(feature = "async-std")]
+    #[cfg_attr(feature = "async-std", async_std::test)]
+    async fn astd_smsg_channel_list0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::astd_read_unencrypted(&mut async_std::io::Cursor::new(&RAW0)).await.unwrap();
+        let t = match t {
+            ServerOpcodeMessage::SMSG_CHANNEL_LIST(t) => t,
+            opcode => panic!("incorrect opcode. Expected SMSG_CHANNEL_LIST, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(t.size() + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.astd_write_unencrypted_server(&mut async_std::io::Cursor::new(&mut dest)).await.unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+}
+
+#[cfg(all(feature = "tbc", test))]
+mod test_tbc {
+    #![allow(clippy::missing_const_for_fn)]
+    use super::*;
+    use super::super::*;
+    use crate::tbc::opcodes::ServerOpcodeMessage;
+    use crate::Guid;
+    use crate::tbc::*;
+
+    const HEADER_SIZE: usize = 2 + 2;
+    const RAW0: [u8; 36] = [ 0x00, 0x22, 0x9B, 0x00, 0x47, 0x65, 0x6E, 0x65, 0x72,
+         0x61, 0x6C, 0x20, 0x2D, 0x20, 0x44, 0x75, 0x72, 0x6F, 0x74, 0x61, 0x72,
+         0x00, 0x18, 0x01, 0x00, 0x00, 0x00, 0x06, 0x00, 0x00, 0x00, 0x00, 0x00,
+         0x00, 0x00, 0x00, ];
+
+    pub(crate) fn expected0() -> SMSG_CHANNEL_LIST {
+        SMSG_CHANNEL_LIST {
+            channel_name: String::from("General - Durotar"),
+            channel_flags: ChannelFlags::empty()
+                .set_not_lfg()
+                .set_general()
+                ,
+            members: vec![
+                ChannelMember {
+                    guid: Guid::new(0x6),
+                    member_flags: ChannelMemberFlags::empty()
+                        ,
+                },
+            ],
+        }
+
+    }
+
+    // Generated from `wow_message_parser/wowm/world/chat/smsg_channel_list.wowm` line 42.
+    #[cfg(feature = "sync")]
+    #[cfg_attr(feature = "sync", test)]
+    fn smsg_channel_list0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::read_unencrypted(&mut std::io::Cursor::new(&RAW0)).unwrap();
+        let t = match t {
+            ServerOpcodeMessage::SMSG_CHANNEL_LIST(t) => t,
+            opcode => panic!("incorrect opcode. Expected SMSG_CHANNEL_LIST, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(t.size() + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.write_unencrypted_server(&mut std::io::Cursor::new(&mut dest)).unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+    // Generated from `wow_message_parser/wowm/world/chat/smsg_channel_list.wowm` line 42.
+    #[cfg(feature = "tokio")]
+    #[cfg_attr(feature = "tokio", tokio::test)]
+    async fn tokio_smsg_channel_list0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::tokio_read_unencrypted(&mut std::io::Cursor::new(&RAW0)).await.unwrap();
+        let t = match t {
+            ServerOpcodeMessage::SMSG_CHANNEL_LIST(t) => t,
+            opcode => panic!("incorrect opcode. Expected SMSG_CHANNEL_LIST, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(t.size() + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.tokio_write_unencrypted_server(&mut std::io::Cursor::new(&mut dest)).await.unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+    // Generated from `wow_message_parser/wowm/world/chat/smsg_channel_list.wowm` line 42.
+    #[cfg(feature = "async-std")]
+    #[cfg_attr(feature = "async-std", async_std::test)]
+    async fn astd_smsg_channel_list0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::astd_read_unencrypted(&mut async_std::io::Cursor::new(&RAW0)).await.unwrap();
+        let t = match t {
+            ServerOpcodeMessage::SMSG_CHANNEL_LIST(t) => t,
+            opcode => panic!("incorrect opcode. Expected SMSG_CHANNEL_LIST, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(t.size() + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.astd_write_unencrypted_server(&mut async_std::io::Cursor::new(&mut dest)).await.unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+}
+
+#[cfg(all(feature = "wrath", test))]
+mod test_wrath {
+    #![allow(clippy::missing_const_for_fn)]
+    use super::*;
+    use super::super::*;
+    use crate::wrath::opcodes::ServerOpcodeMessage;
+    use crate::Guid;
+    use crate::wrath::*;
+
+    const HEADER_SIZE: usize = 2 + 2;
+    const RAW0: [u8; 36] = [ 0x00, 0x22, 0x9B, 0x00, 0x47, 0x65, 0x6E, 0x65, 0x72,
+         0x61, 0x6C, 0x20, 0x2D, 0x20, 0x44, 0x75, 0x72, 0x6F, 0x74, 0x61, 0x72,
+         0x00, 0x18, 0x01, 0x00, 0x00, 0x00, 0x06, 0x00, 0x00, 0x00, 0x00, 0x00,
+         0x00, 0x00, 0x00, ];
+
+    pub(crate) fn expected0() -> SMSG_CHANNEL_LIST {
+        SMSG_CHANNEL_LIST {
+            channel_name: String::from("General - Durotar"),
+            channel_flags: ChannelFlags::empty()
+                .set_not_lfg()
+                .set_general()
+                ,
+            members: vec![
+                ChannelMember {
+                    guid: Guid::new(0x6),
+                    member_flags: ChannelMemberFlags::empty()
+                        ,
+                },
+            ],
+        }
+
+    }
+
+    // Generated from `wow_message_parser/wowm/world/chat/smsg_channel_list.wowm` line 42.
+    #[cfg(feature = "sync")]
+    #[cfg_attr(feature = "sync", test)]
+    fn smsg_channel_list0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::read_unencrypted(&mut std::io::Cursor::new(&RAW0)).unwrap();
+        let t = match t {
+            ServerOpcodeMessage::SMSG_CHANNEL_LIST(t) => t,
+            opcode => panic!("incorrect opcode. Expected SMSG_CHANNEL_LIST, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(t.size() + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.write_unencrypted_server(&mut std::io::Cursor::new(&mut dest)).unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+    // Generated from `wow_message_parser/wowm/world/chat/smsg_channel_list.wowm` line 42.
+    #[cfg(feature = "tokio")]
+    #[cfg_attr(feature = "tokio", tokio::test)]
+    async fn tokio_smsg_channel_list0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::tokio_read_unencrypted(&mut std::io::Cursor::new(&RAW0)).await.unwrap();
+        let t = match t {
+            ServerOpcodeMessage::SMSG_CHANNEL_LIST(t) => t,
+            opcode => panic!("incorrect opcode. Expected SMSG_CHANNEL_LIST, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(t.size() + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.tokio_write_unencrypted_server(&mut std::io::Cursor::new(&mut dest)).await.unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+    // Generated from `wow_message_parser/wowm/world/chat/smsg_channel_list.wowm` line 42.
+    #[cfg(feature = "async-std")]
+    #[cfg_attr(feature = "async-std", async_std::test)]
+    async fn astd_smsg_channel_list0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::astd_read_unencrypted(&mut async_std::io::Cursor::new(&RAW0)).await.unwrap();
+        let t = match t {
+            ServerOpcodeMessage::SMSG_CHANNEL_LIST(t) => t,
+            opcode => panic!("incorrect opcode. Expected SMSG_CHANNEL_LIST, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(t.size() + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.astd_write_unencrypted_server(&mut async_std::io::Cursor::new(&mut dest)).await.unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
 }
 

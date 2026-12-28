@@ -1,6 +1,18 @@
-#tag_all versions "1 2 3";
-
 cmsg CMSG_CHANNEL_SET_OWNER = 0x009D {
     CString channel_name;
     CString new_owner;
+} {
+    versions = "1 2 3";
+}
+
+test CMSG_CHANNEL_SET_OWNER {
+    channel_name = "MyChannel";
+    new_owner = "hummage";
+} [
+    0x00, 0x16, /* size */
+    0x9D, 0x00, 0x00, 0x00, /* opcode */
+    0x4D, 0x79, 0x43, 0x68, 0x61, 0x6E, 0x6E, 0x65, 0x6C, 0x00, /* channel_name */
+    0x68, 0x75, 0x6D, 0x6D, 0x61, 0x67, 0x65, 0x00, /* new_owner */
+] {
+    versions = "1.12";
 }

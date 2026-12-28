@@ -29,3 +29,15 @@ test SMSG_SPELL_FAILED_OTHER {
 ] {
     versions = "3.3.5";
 }
+
+test SMSG_SPELL_FAILED_OTHER {
+    caster = 6;
+    id = 5176;
+} [
+    0x00, 0x0E, /* size */
+    0xA6, 0x02, /* opcode */
+    0x06, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, /* caster */
+    0x38, 0x14, 0x00, 0x00, /* id */
+] {
+    versions = "1.12";
+}
