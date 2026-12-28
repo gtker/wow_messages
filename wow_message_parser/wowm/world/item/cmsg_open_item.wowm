@@ -1,6 +1,18 @@
-#tag_all versions "1 2 3";
-
 cmsg CMSG_OPEN_ITEM = 0x00AC {
     u8 bag_index;
     u8 slot;
+} {
+    versions = "1 2 3";
+}
+
+test CMSG_OPEN_ITEM {
+    bag_index = 255;
+    slot = 37;
+} [
+    0x00, 0x06, /* size */
+    0xAC, 0x00, 0x00, 0x00, /* opcode */
+    0xFF, /* bag_index */
+    0x25, /* slot */
+] {
+    versions = "1.12";
 }

@@ -1,6 +1,18 @@
-#tag_all versions "1 2 3";
-
 smsg SMSG_SPELL_DELAYED = 0x01E2 {
     Guid guid;
     u32 delay_time;
+} {
+    versions = "1 2 3";
+}
+
+test SMSG_SPELL_DELAYED {
+    guid = 2;
+    delay_time = 1000;
+} [
+    0x00, 0x0E, /* size */
+    0xE2, 0x01, /* opcode */
+    0x02, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, /* guid */
+    0xE8, 0x03, 0x00, 0x00, /* delay_time */
+] {
+    versions = "1.12";
 }

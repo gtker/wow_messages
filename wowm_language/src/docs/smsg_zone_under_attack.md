@@ -27,6 +27,15 @@ SMSG have a header of 4 bytes.
 | ------ | ----------------- | ---- | ---- | ------- |
 | 0x04 | 4 / - | [Area](area.md) | zone_id |  |
 
+### Examples
+
+#### Example 1
+
+```c
+0, 6, // size
+84, 2, // opcode (596)
+107, 1, 0, 0, // zone_id: Area VALLEY_OF_TRIALS (363)
+```
 ## Client Version 2.4.3
 
 ### Wowm Representation

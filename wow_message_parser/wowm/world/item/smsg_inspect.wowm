@@ -1,5 +1,15 @@
-#tag_all versions "1";
-
 smsg SMSG_INSPECT = 0x0115 {
     Guid guid;
+} {
+    versions = "1";
+}
+
+test SMSG_INSPECT {
+    guid = 3;
+} [
+    0x00, 0x0A, /* size */
+    0x15, 0x01, /* opcode */
+    0x03, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, /* guid */
+] {
+    versions = "1.12";
 }

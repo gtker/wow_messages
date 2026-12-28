@@ -1,5 +1,15 @@
-#tag_all versions "1.12"; /* Not implemented for TBC/Wrath */
-
 smsg SMSG_OPEN_CONTAINER = 0x0113 {
     Guid guid;
+} {
+    versions = "1.12"; /* Not implemented for TBC/Wrath */
+}
+
+test SMSG_OPEN_CONTAINER {
+    guid = 4611686018427387938;
+} [
+    0x00, 0x0A, /* size */
+    0x13, 0x01, /* opcode */
+    0x22, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x40, /* guid */
+] {
+    versions = "1.12";
 }
