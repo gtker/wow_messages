@@ -368,8 +368,8 @@ pub mod cmsg_loot_master_give_vanilla_tbc_wrath;
 pub mod cmsg_loot_money_vanilla_tbc_wrath;
 #[cfg(any(feature = "vanilla", feature = "tbc", feature = "wrath"))]
 pub mod cmsg_loot_release_vanilla_tbc_wrath;
-#[cfg(any(feature = "tbc", feature = "wrath"))]
-pub mod cmsg_loot_roll_tbc_wrath;
+#[cfg(any(feature = "vanilla", feature = "tbc"))]
+pub mod cmsg_loot_roll_vanilla_tbc;
 #[cfg(any(feature = "vanilla", feature = "tbc"))]
 pub mod cmsg_mail_create_text_item_vanilla_tbc;
 #[cfg(any(feature = "tbc", feature = "wrath"))]
@@ -890,10 +890,10 @@ pub mod smsg_loot_release_response_vanilla_tbc_wrath;
 pub mod smsg_loot_removed_vanilla_tbc_wrath;
 #[cfg(any(feature = "vanilla", feature = "tbc"))]
 pub mod smsg_loot_response_vanilla_tbc;
-#[cfg(any(feature = "tbc", feature = "wrath"))]
-pub mod smsg_loot_roll_tbc_wrath;
-#[cfg(any(feature = "tbc", feature = "wrath"))]
-pub mod smsg_loot_roll_won_tbc_wrath;
+#[cfg(any(feature = "vanilla", feature = "tbc"))]
+pub mod smsg_loot_roll_vanilla_tbc;
+#[cfg(any(feature = "vanilla", feature = "tbc"))]
+pub mod smsg_loot_roll_won_vanilla_tbc;
 #[cfg(any(feature = "vanilla", feature = "tbc"))]
 pub mod smsg_loot_start_roll_vanilla_tbc;
 #[cfg(any(feature = "vanilla", feature = "tbc"))]

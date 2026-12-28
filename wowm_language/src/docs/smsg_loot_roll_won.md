@@ -1,6 +1,6 @@
 # SMSG_LOOT_ROLL_WON
 
-## Client Version 1
+## Client Version 1, Client Version 2, Client Version 3.0, Client Version 3.1, Client Version 3.2
 
 ### Wowm Representation
 
@@ -57,7 +57,7 @@ SMSG have a header of 4 bytes.
 35, // winning_roll: u8
 1, // vote: RollVote NEED (1)
 ```
-## Client Version 2, Client Version 3
+## Client Version 3.3
 
 ### Wowm Representation
 

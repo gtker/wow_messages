@@ -6972,7 +6972,8 @@
       "values": {
         "GREED": 2,
         "NEED": 1,
-        "PASS": 0
+        "PASS": 0,
+        "PASS2": 128
       }
     },
     "Scalp": {

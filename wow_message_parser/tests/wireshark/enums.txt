@@ -5459,14 +5459,16 @@ static const value_string e_item_quality_strings[] =  {
 };
 
 typedef enum {
-    ROLL_VOTE_PASS = 0x0,
-    ROLL_VOTE_NEED = 0x1,
-    ROLL_VOTE_GREED = 0x2,
+    ROLL_VOTE_PASS = 0x00,
+    ROLL_VOTE_NEED = 0x01,
+    ROLL_VOTE_GREED = 0x02,
+    ROLL_VOTE_PASS2 = 0x80,
 } e_roll_vote;
 static const value_string e_roll_vote_strings[] =  {
     { ROLL_VOTE_PASS, "Pass" },
     { ROLL_VOTE_NEED, "Need" },
     { ROLL_VOTE_GREED, "Greed" },
+    { ROLL_VOTE_PASS2, "Pass2" },
     { 0, NULL }
 };
 

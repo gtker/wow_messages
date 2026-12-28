@@ -1,10 +1,10 @@
-/// Auto generated from the original `wowm` in file [`wow_message_parser/wowm/world/loot/loot_common.wowm:9`](https://github.com/gtker/wow_messages/tree/main/wow_message_parser/wowm/world/loot/loot_common.wowm#L9):
+/// Auto generated from the original `wowm` in file [`wow_message_parser/wowm/world/loot/loot_common.wowm:1`](https://github.com/gtker/wow_messages/tree/main/wow_message_parser/wowm/world/loot/loot_common.wowm#L1):
 /// ```text
 /// enum RollVote : u8 {
 ///     PASS = 0;
 ///     NEED = 1;
 ///     GREED = 2;
-///     DISENCHANT = 3;
+///     PASS2 = 128;
 /// }
 /// ```
 #[derive(Debug, Default, PartialEq, Eq, Hash, Ord, PartialOrd, Copy, Clone)]
@@ -14,7 +14,8 @@ pub enum RollVote {
     Pass,
     Need,
     Greed,
-    Disenchant,
+    /// Some emulators send 128 for a pass even though there is already an enumerator for it.
+    Pass2,
 }
 
 impl RollVote {
@@ -23,7 +24,7 @@ impl RollVote {
             Self::Pass => 0x0,
             Self::Need => 0x1,
             Self::Greed => 0x2,
-            Self::Disenchant => 0x3,
+            Self::Pass2 => 0x80,
         }
     }
 
@@ -32,7 +33,7 @@ impl RollVote {
             Self::Pass,
             Self::Need,
             Self::Greed,
-            Self::Disenchant,
+            Self::Pass2,
         ]
     }
 
@@ -41,7 +42,7 @@ impl RollVote {
             0 => Ok(Self::Pass),
             1 => Ok(Self::Need),
             2 => Ok(Self::Greed),
-            3 => Ok(Self::Disenchant),
+            128 => Ok(Self::Pass2),
             v => Err(crate::errors::EnumError::new(NAME, v as i128),)
         }
     }
@@ -54,7 +55,7 @@ impl RollVote {
             Self::Pass => "PASS",
             Self::Need => "NEED",
             Self::Greed => "GREED",
-            Self::Disenchant => "DISENCHANT",
+            Self::Pass2 => "PASS2",
         }
     }
 
@@ -68,7 +69,7 @@ impl std::fmt::Display for RollVote {
             Self::Pass => "Pass",
             Self::Need => "Need",
             Self::Greed => "Greed",
-            Self::Disenchant => "Disenchant",
+            Self::Pass2 => "Pass2",
         })
     }
 }

@@ -2,8 +2,10 @@ enum RollVote : u8 {
     PASS  = 0;
     NEED  = 1;
     GREED = 2;
+    /// Some emulators send 128 for a pass even though there is already an enumerator for it.
+    PASS2 = 128;
 } {
-    versions = "1";
+    versions = "1 2 3.0 3.1 3.2";
 }
 
 enum RollVote : u8 {
@@ -11,6 +13,8 @@ enum RollVote : u8 {
     NEED       = 1;
     GREED      = 2;
     DISENCHANT = 3;
+    /// Some emulators send 128 for a pass even though there is already an enumerator for it.
+    PASS2      = 128;
 } {
-    versions = "2 3";
+    versions = "3.3";
 }

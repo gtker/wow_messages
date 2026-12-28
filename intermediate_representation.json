@@ -22285,9 +22285,9 @@
       },
       "messages": 746,
       "implemented_messages": 746,
-      "messages_with_tests": 219,
+      "messages_with_tests": 222,
       "implemented_percentage": 100.0,
-      "tests_percentage": 29.35657
+      "tests_percentage": 29.758713
     },
     {
       "version": {
@@ -167748,6 +167748,16 @@
               "original_string": "2"
             },
             "tags": {}
+          },
+          {
+            "name": "PASS2",
+            "value": {
+              "value": "128",
+              "original_string": "128"
+            },
+            "tags": {
+              "comment": "Some emulators send 128 for a pass even though there is already an enumerator for it."
+            }
           }
         ],
         "integer_type": "U8",
@@ -167760,6 +167770,30 @@
                 {
                   "major": 1,
                   "minor": null,
+                  "patch": null,
+                  "build": null
+                },
+                {
+                  "major": 2,
+                  "minor": null,
+                  "patch": null,
+                  "build": null
+                },
+                {
+                  "major": 3,
+                  "minor": 0,
+                  "patch": null,
+                  "build": null
+                },
+                {
+                  "major": 3,
+                  "minor": 1,
+                  "patch": null,
+                  "build": null
+                },
+                {
+                  "major": 3,
+                  "minor": 2,
                   "patch": null,
                   "build": null
                 }
@@ -167784,7 +167818,7 @@
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/loot/loot_common.wowm",
           "start_position": 1,
-          "end_position": 7
+          "end_position": 9
         }
       },
       {
@@ -167822,6 +167856,16 @@
               "original_string": "3"
             },
             "tags": {}
+          },
+          {
+            "name": "PASS2",
+            "value": {
+              "value": "128",
+              "original_string": "128"
+            },
+            "tags": {
+              "comment": "Some emulators send 128 for a pass even though there is already an enumerator for it."
+            }
           }
         ],
         "integer_type": "U8",
@@ -167832,14 +167876,8 @@
               "world_version_tag": "specific",
               "versions": [
                 {
-                  "major": 2,
-                  "minor": null,
-                  "patch": null,
-                  "build": null
-                },
-                {
                   "major": 3,
-                  "minor": null,
+                  "minor": 3,
                   "patch": null,
                   "build": null
                 }
@@ -167863,8 +167901,8 @@
         ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/loot/loot_common.wowm",
-          "start_position": 9,
-          "end_position": 16
+          "start_position": 11,
+          "end_position": 20
         }
       },
       {
@@ -699228,6 +699266,30 @@
                           "minor": null,
                           "patch": null,
                           "build": null
+                        },
+                        {
+                          "major": 2,
+                          "minor": null,
+                          "patch": null,
+                          "build": null
+                        },
+                        {
+                          "major": 3,
+                          "minor": 0,
+                          "patch": null,
+                          "build": null
+                        },
+                        {
+                          "major": 3,
+                          "minor": 1,
+                          "patch": null,
+                          "build": null
+                        },
+                        {
+                          "major": 3,
+                          "minor": 2,
+                          "patch": null,
+                          "build": null
                         }
                       ]
                     }
@@ -699254,6 +699316,30 @@
                 {
                   "major": 1,
                   "minor": null,
+                  "patch": null,
+                  "build": null
+                },
+                {
+                  "major": 2,
+                  "minor": null,
+                  "patch": null,
+                  "build": null
+                },
+                {
+                  "major": 3,
+                  "minor": 0,
+                  "patch": null,
+                  "build": null
+                },
+                {
+                  "major": 3,
+                  "minor": 1,
+                  "patch": null,
+                  "build": null
+                },
+                {
+                  "major": 3,
+                  "minor": 2,
                   "patch": null,
                   "build": null
                 }
@@ -699603,14 +699689,8 @@
                       "world_version_tag": "specific",
                       "versions": [
                         {
-                          "major": 2,
-                          "minor": null,
-                          "patch": null,
-                          "build": null
-                        },
-                        {
                           "major": 3,
-                          "minor": null,
+                          "minor": 3,
                           "patch": null,
                           "build": null
                         }
@@ -699637,14 +699717,8 @@
               "world_version_tag": "specific",
               "versions": [
                 {
-                  "major": 2,
-                  "minor": null,
-                  "patch": null,
-                  "build": null
-                },
-                {
                   "major": 3,
-                  "minor": null,
+                  "minor": 3,
                   "patch": null,
                   "build": null
                 }
@@ -699766,6 +699840,30 @@
                           "minor": null,
                           "patch": null,
                           "build": null
+                        },
+                        {
+                          "major": 2,
+                          "minor": null,
+                          "patch": null,
+                          "build": null
+                        },
+                        {
+                          "major": 3,
+                          "minor": 0,
+                          "patch": null,
+                          "build": null
+                        },
+                        {
+                          "major": 3,
+                          "minor": 1,
+                          "patch": null,
+                          "build": null
+                        },
+                        {
+                          "major": 3,
+                          "minor": 2,
+                          "patch": null,
+                          "build": null
                         }
                       ]
                     }
@@ -699790,6 +699888,30 @@
                 {
                   "major": 1,
                   "minor": null,
+                  "patch": null,
+                  "build": null
+                },
+                {
+                  "major": 2,
+                  "minor": null,
+                  "patch": null,
+                  "build": null
+                },
+                {
+                  "major": 3,
+                  "minor": 0,
+                  "patch": null,
+                  "build": null
+                },
+                {
+                  "major": 3,
+                  "minor": 1,
+                  "patch": null,
+                  "build": null
+                },
+                {
+                  "major": 3,
+                  "minor": 2,
                   "patch": null,
                   "build": null
                 }
@@ -699963,14 +700085,8 @@
                       "world_version_tag": "specific",
                       "versions": [
                         {
-                          "major": 2,
-                          "minor": null,
-                          "patch": null,
-                          "build": null
-                        },
-                        {
                           "major": 3,
-                          "minor": null,
+                          "minor": 3,
                           "patch": null,
                           "build": null
                         }
@@ -699995,14 +700111,8 @@
               "world_version_tag": "specific",
               "versions": [
                 {
-                  "major": 2,
-                  "minor": null,
-                  "patch": null,
-                  "build": null
-                },
-                {
                   "major": 3,
-                  "minor": null,
+                  "minor": 3,
                   "patch": null,
                   "build": null
                 }
@@ -700710,6 +700820,30 @@
                           "minor": null,
                           "patch": null,
                           "build": null
+                        },
+                        {
+                          "major": 2,
+                          "minor": null,
+                          "patch": null,
+                          "build": null
+                        },
+                        {
+                          "major": 3,
+                          "minor": 0,
+                          "patch": null,
+                          "build": null
+                        },
+                        {
+                          "major": 3,
+                          "minor": 1,
+                          "patch": null,
+                          "build": null
+                        },
+                        {
+                          "major": 3,
+                          "minor": 2,
+                          "patch": null,
+                          "build": null
                         }
                       ]
                     }
@@ -700733,7 +700867,31 @@
               "versions": [
                 {
                   "major": 1,
-                  "minor": 12,
+                  "minor": null,
+                  "patch": null,
+                  "build": null
+                },
+                {
+                  "major": 2,
+                  "minor": null,
+                  "patch": null,
+                  "build": null
+                },
+                {
+                  "major": 3,
+                  "minor": 0,
+                  "patch": null,
+                  "build": null
+                },
+                {
+                  "major": 3,
+                  "minor": 1,
+                  "patch": null,
+                  "build": null
+                },
+                {
+                  "major": 3,
+                  "minor": 2,
                   "patch": null,
                   "build": null
                 }
@@ -701083,14 +701241,8 @@
                       "world_version_tag": "specific",
                       "versions": [
                         {
-                          "major": 2,
-                          "minor": null,
-                          "patch": null,
-                          "build": null
-                        },
-                        {
                           "major": 3,
-                          "minor": null,
+                          "minor": 3,
                           "patch": null,
                           "build": null
                         }
@@ -701132,14 +701284,8 @@
               "world_version_tag": "specific",
               "versions": [
                 {
-                  "major": 2,
-                  "minor": 4,
-                  "patch": 3,
-                  "build": null
-                },
-                {
                   "major": 3,
-                  "minor": null,
+                  "minor": 3,
                   "patch": null,
                   "build": null
                 }

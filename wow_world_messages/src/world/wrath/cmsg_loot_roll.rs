@@ -1,7 +1,7 @@
 use std::io::{Read, Write};
 
 use crate::Guid;
-use wow_world_base::shared::roll_vote_tbc_wrath::RollVote;
+use crate::wrath::RollVote;
 
 /// Auto generated from the original `wowm` in file [`wow_message_parser/wowm/world/loot/cmsg_loot_roll.wowm:9`](https://github.com/gtker/wow_messages/tree/main/wow_message_parser/wowm/world/loot/cmsg_loot_roll.wowm#L9):
 /// ```text
@@ -80,7 +80,7 @@ impl crate::Message for CMSG_LOOT_ROLL {
 
 
         writeln!(s, "] {{").unwrap();
-        writeln!(s, "    versions = \"{}\";", std::env::var("WOWM_TEST_CASE_WORLD_VERSION").unwrap_or("2 3".to_string())).unwrap();
+        writeln!(s, "    versions = \"{}\";", std::env::var("WOWM_TEST_CASE_WORLD_VERSION").unwrap_or("3.3".to_string())).unwrap();
         writeln!(s, "}}\n").unwrap();
 
         Some(s)
@@ -108,9 +108,6 @@ impl crate::Message for CMSG_LOOT_ROLL {
     }
 
 }
-
-#[cfg(feature = "tbc")]
-impl crate::tbc::ClientMessage for CMSG_LOOT_ROLL {}
 
 #[cfg(feature = "wrath")]
 impl crate::wrath::ClientMessage for CMSG_LOOT_ROLL {}

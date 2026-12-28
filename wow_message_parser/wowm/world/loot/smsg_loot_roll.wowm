@@ -11,7 +11,7 @@ smsg SMSG_LOOT_ROLL = 0x02A2 {
     u8 roll_number;
     RollVote vote;
 } {
-    versions = "1.12";
+    versions = "1 2 3.0 3.1 3.2";
 }
 
 smsg SMSG_LOOT_ROLL = 0x02A2 {
@@ -32,7 +32,7 @@ smsg SMSG_LOOT_ROLL = 0x02A2 {
     /// azerothcore: 1: 'You automatically passed on: %s because you cannot loot that item.' - Possibly used in need before greed
     u8 auto_pass;
 } {
-    versions = "2.4.3 3";
+    versions = "3.3";
 }
 
 test SMSG_LOOT_ROLL {

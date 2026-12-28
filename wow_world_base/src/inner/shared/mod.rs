@@ -207,8 +207,8 @@ pub mod read_item_failed_reason_vanilla_tbc_wrath;
 pub mod realm_split_state_tbc_wrath;
 #[cfg(any(feature = "shared", feature = "tbc", feature = "wrath"))]
 pub mod refer_a_friend_error_tbc_wrath;
-#[cfg(any(feature = "shared", feature = "tbc", feature = "wrath"))]
-pub mod roll_vote_tbc_wrath;
+#[cfg(any(feature = "shared", feature = "vanilla", feature = "tbc"))]
+pub mod roll_vote_vanilla_tbc;
 #[cfg(any(feature = "shared", feature = "vanilla", feature = "tbc"))]
 pub mod sell_item_result_vanilla_tbc;
 #[cfg(any(feature = "shared", feature = "vanilla", feature = "tbc"))]

@@ -160,7 +160,7 @@ pub use crate::shared::raid_target_update_type_vanilla_tbc_wrath::*;
 pub use crate::shared::read_item_failed_reason_vanilla_tbc_wrath::*;
 pub use crate::shared::realm_split_state_tbc_wrath::*;
 pub use crate::shared::refer_a_friend_error_tbc_wrath::*;
-pub use crate::shared::roll_vote_tbc_wrath::*;
+pub use crate::shared::roll_vote_vanilla_tbc::*;
 pub use crate::shared::sell_item_result_vanilla_tbc::*;
 pub use crate::shared::server_message_type_vanilla_tbc::*;
 pub use crate::shared::sheath_state_vanilla_tbc_wrath::*;
