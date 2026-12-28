@@ -78,3 +78,15 @@ smsg SMSG_FRIEND_STATUS = 0x68 {
 } {
     versions = "3.3.5";
 }
+
+test SMSG_FRIEND_STATUS {
+    result = IGNORE_ADDED;
+    guid = 3;
+} [
+    0x00, 0x0B, /* size */
+    0x68, 0x00, /* opcode */
+    0x0F, /* result */
+    0x03, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, /* guid */
+] {
+    versions = "1.12";
+}

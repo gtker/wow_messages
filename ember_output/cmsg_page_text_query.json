@@ -6,6 +6,10 @@
     {
       "name": "page_id",
       "type": "uint32"
+    },
+    {
+      "name": "guid",
+      "type": "uint64"
     }
   ]
 }

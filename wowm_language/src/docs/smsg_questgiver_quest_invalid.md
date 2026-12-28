@@ -27,6 +27,15 @@ SMSG have a header of 4 bytes.
 | ------ | ----------------- | ---- | ---- | ------- |
 | 0x04 | 4 / - | [QuestFailedReason](questfailedreason.md) | msg |  |
 
+### Examples
+
+#### Example 1
+
+```c
+0, 6, // size
+143, 1, // opcode (399)
+13, 0, 0, 0, // msg: QuestFailedReason QUEST_ALREADY_ON (13)
+```
 ## Client Version 2.4.3
 
 ### Wowm Representation

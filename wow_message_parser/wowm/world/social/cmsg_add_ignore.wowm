@@ -1,5 +1,15 @@
-#tag_all versions "1 2 3";
-
 cmsg CMSG_ADD_IGNORE = 0x6C {
     CString name;
+} {
+    versions = "1 2 3";
+}
+
+test CMSG_ADD_IGNORE {
+    name = "humwarlock";
+} [
+    0x00, 0x0F, /* size */
+    0x6C, 0x00, 0x00, 0x00, /* opcode */
+    0x68, 0x75, 0x6D, 0x77, 0x61, 0x72, 0x6C, 0x6F, 0x63, 0x6B, 0x00, /* name */
+] {
+    versions = "1.12";
 }

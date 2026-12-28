@@ -1,6 +1,6 @@
 use std::io::{Read, Write};
 
-/// Auto generated from the original `wowm` in file [`wow_message_parser/wowm/world/item/cmsg_swap_item.wowm:3`](https://github.com/gtker/wow_messages/tree/main/wow_message_parser/wowm/world/item/cmsg_swap_item.wowm#L3):
+/// Auto generated from the original `wowm` in file [`wow_message_parser/wowm/world/item/cmsg_swap_item.wowm:1`](https://github.com/gtker/wow_messages/tree/main/wow_message_parser/wowm/world/item/cmsg_swap_item.wowm#L1):
 /// ```text
 /// cmsg CMSG_SWAP_ITEM = 0x010C {
 ///     u8 destination_bag;
@@ -54,43 +54,6 @@ impl crate::Message for CMSG_SWAP_ITEM {
         "CMSG_SWAP_ITEM"
     }
 
-    #[cfg(feature = "print-testcase")]
-    fn to_test_case_string(&self) -> Option<String> {
-        use std::fmt::Write;
-        use crate::traits::Message;
-
-        let mut s = String::new();
-
-        writeln!(s, "test CMSG_SWAP_ITEM {{").unwrap();
-        // Members
-        writeln!(s, "    destination_bag = {};", self.destination_bag).unwrap();
-        writeln!(s, "    destionation_slot = {};", self.destionation_slot).unwrap();
-        writeln!(s, "    source_bag = {};", self.source_bag).unwrap();
-        writeln!(s, "    source_slot = {};", self.source_slot).unwrap();
-
-        writeln!(s, "}} [").unwrap();
-
-        let [a, b] = 8_u16.to_be_bytes();
-        writeln!(s, "    {a:#04X}, {b:#04X}, /* size */").unwrap();
-        let [a, b, c, d] = 268_u32.to_le_bytes();
-        writeln!(s, "    {a:#04X}, {b:#04X}, {c:#04X}, {d:#04X}, /* opcode */").unwrap();
-        let mut bytes: Vec<u8> = Vec::new();
-        self.write_into_vec(&mut bytes).unwrap();
-        let mut bytes = bytes.into_iter();
-
-        crate::util::write_bytes(&mut s, &mut bytes, 1, "destination_bag", "    ");
-        crate::util::write_bytes(&mut s, &mut bytes, 1, "destionation_slot", "    ");
-        crate::util::write_bytes(&mut s, &mut bytes, 1, "source_bag", "    ");
-        crate::util::write_bytes(&mut s, &mut bytes, 1, "source_slot", "    ");
-
-
-        writeln!(s, "] {{").unwrap();
-        writeln!(s, "    versions = \"{}\";", std::env::var("WOWM_TEST_CASE_WORLD_VERSION").unwrap_or("1 2 3".to_string())).unwrap();
-        writeln!(s, "}}\n").unwrap();
-
-        Some(s)
-    }
-
     fn size_without_header(&self) -> u32 {
         4
     }
@@ -125,4 +88,256 @@ impl crate::tbc::ClientMessage for CMSG_SWAP_ITEM {}
 
 #[cfg(feature = "wrath")]
 impl crate::wrath::ClientMessage for CMSG_SWAP_ITEM {}
+
+#[cfg(all(feature = "vanilla", test))]
+mod test_vanilla {
+    #![allow(clippy::missing_const_for_fn)]
+    use super::*;
+    use super::super::*;
+    use crate::vanilla::opcodes::ClientOpcodeMessage;
+    use crate::vanilla::*;
+
+    const HEADER_SIZE: usize = 2 + 4;
+    const RAW0: [u8; 10] = [ 0x00, 0x08, 0x0C, 0x01, 0x00, 0x00, 0x13, 0x0C, 0xFF,
+         0x18, ];
+
+    pub(crate) fn expected0() -> CMSG_SWAP_ITEM {
+        CMSG_SWAP_ITEM {
+            destination_bag: 0x13,
+            destionation_slot: 0xC,
+            source_bag: 0xFF,
+            source_slot: 0x18,
+        }
+
+    }
+
+    // Generated from `wow_message_parser/wowm/world/item/cmsg_swap_item.wowm` line 10.
+    #[cfg(feature = "sync")]
+    #[cfg_attr(feature = "sync", test)]
+    fn cmsg_swap_item0() {
+        let expected = expected0();
+        let t = ClientOpcodeMessage::read_unencrypted(&mut std::io::Cursor::new(&RAW0)).unwrap();
+        let t = match t {
+            ClientOpcodeMessage::CMSG_SWAP_ITEM(t) => t,
+            opcode => panic!("incorrect opcode. Expected CMSG_SWAP_ITEM, got {opcode:#?}"),
+        };
+
+        assert_eq!(&t, &expected);
+        assert_eq!(4 + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.write_unencrypted_client(&mut std::io::Cursor::new(&mut dest)).unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+    // Generated from `wow_message_parser/wowm/world/item/cmsg_swap_item.wowm` line 10.
+    #[cfg(feature = "tokio")]
+    #[cfg_attr(feature = "tokio", tokio::test)]
+    async fn tokio_cmsg_swap_item0() {
+        let expected = expected0();
+        let t = ClientOpcodeMessage::tokio_read_unencrypted(&mut std::io::Cursor::new(&RAW0)).await.unwrap();
+        let t = match t {
+            ClientOpcodeMessage::CMSG_SWAP_ITEM(t) => t,
+            opcode => panic!("incorrect opcode. Expected CMSG_SWAP_ITEM, got {opcode:#?}"),
+        };
+
+        assert_eq!(&t, &expected);
+        assert_eq!(4 + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.tokio_write_unencrypted_client(&mut std::io::Cursor::new(&mut dest)).await.unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+    // Generated from `wow_message_parser/wowm/world/item/cmsg_swap_item.wowm` line 10.
+    #[cfg(feature = "async-std")]
+    #[cfg_attr(feature = "async-std", async_std::test)]
+    async fn astd_cmsg_swap_item0() {
+        let expected = expected0();
+        let t = ClientOpcodeMessage::astd_read_unencrypted(&mut async_std::io::Cursor::new(&RAW0)).await.unwrap();
+        let t = match t {
+            ClientOpcodeMessage::CMSG_SWAP_ITEM(t) => t,
+            opcode => panic!("incorrect opcode. Expected CMSG_SWAP_ITEM, got {opcode:#?}"),
+        };
+
+        assert_eq!(&t, &expected);
+        assert_eq!(4 + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.astd_write_unencrypted_client(&mut async_std::io::Cursor::new(&mut dest)).await.unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+}
+
+#[cfg(all(feature = "tbc", test))]
+mod test_tbc {
+    #![allow(clippy::missing_const_for_fn)]
+    use super::*;
+    use super::super::*;
+    use crate::tbc::opcodes::ClientOpcodeMessage;
+    use crate::tbc::*;
+
+    const HEADER_SIZE: usize = 2 + 4;
+    const RAW0: [u8; 10] = [ 0x00, 0x08, 0x0C, 0x01, 0x00, 0x00, 0x13, 0x0C, 0xFF,
+         0x18, ];
+
+    pub(crate) fn expected0() -> CMSG_SWAP_ITEM {
+        CMSG_SWAP_ITEM {
+            destination_bag: 0x13,
+            destionation_slot: 0xC,
+            source_bag: 0xFF,
+            source_slot: 0x18,
+        }
+
+    }
+
+    // Generated from `wow_message_parser/wowm/world/item/cmsg_swap_item.wowm` line 10.
+    #[cfg(feature = "sync")]
+    #[cfg_attr(feature = "sync", test)]
+    fn cmsg_swap_item0() {
+        let expected = expected0();
+        let t = ClientOpcodeMessage::read_unencrypted(&mut std::io::Cursor::new(&RAW0)).unwrap();
+        let t = match t {
+            ClientOpcodeMessage::CMSG_SWAP_ITEM(t) => t,
+            opcode => panic!("incorrect opcode. Expected CMSG_SWAP_ITEM, got {opcode:#?}"),
+        };
+
+        assert_eq!(&t, &expected);
+        assert_eq!(4 + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.write_unencrypted_client(&mut std::io::Cursor::new(&mut dest)).unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+    // Generated from `wow_message_parser/wowm/world/item/cmsg_swap_item.wowm` line 10.
+    #[cfg(feature = "tokio")]
+    #[cfg_attr(feature = "tokio", tokio::test)]
+    async fn tokio_cmsg_swap_item0() {
+        let expected = expected0();
+        let t = ClientOpcodeMessage::tokio_read_unencrypted(&mut std::io::Cursor::new(&RAW0)).await.unwrap();
+        let t = match t {
+            ClientOpcodeMessage::CMSG_SWAP_ITEM(t) => t,
+            opcode => panic!("incorrect opcode. Expected CMSG_SWAP_ITEM, got {opcode:#?}"),
+        };
+
+        assert_eq!(&t, &expected);
+        assert_eq!(4 + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.tokio_write_unencrypted_client(&mut std::io::Cursor::new(&mut dest)).await.unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+    // Generated from `wow_message_parser/wowm/world/item/cmsg_swap_item.wowm` line 10.
+    #[cfg(feature = "async-std")]
+    #[cfg_attr(feature = "async-std", async_std::test)]
+    async fn astd_cmsg_swap_item0() {
+        let expected = expected0();
+        let t = ClientOpcodeMessage::astd_read_unencrypted(&mut async_std::io::Cursor::new(&RAW0)).await.unwrap();
+        let t = match t {
+            ClientOpcodeMessage::CMSG_SWAP_ITEM(t) => t,
+            opcode => panic!("incorrect opcode. Expected CMSG_SWAP_ITEM, got {opcode:#?}"),
+        };
+
+        assert_eq!(&t, &expected);
+        assert_eq!(4 + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.astd_write_unencrypted_client(&mut async_std::io::Cursor::new(&mut dest)).await.unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+}
+
+#[cfg(all(feature = "wrath", test))]
+mod test_wrath {
+    #![allow(clippy::missing_const_for_fn)]
+    use super::*;
+    use super::super::*;
+    use crate::wrath::opcodes::ClientOpcodeMessage;
+    use crate::wrath::*;
+
+    const HEADER_SIZE: usize = 2 + 4;
+    const RAW0: [u8; 10] = [ 0x00, 0x08, 0x0C, 0x01, 0x00, 0x00, 0x13, 0x0C, 0xFF,
+         0x18, ];
+
+    pub(crate) fn expected0() -> CMSG_SWAP_ITEM {
+        CMSG_SWAP_ITEM {
+            destination_bag: 0x13,
+            destionation_slot: 0xC,
+            source_bag: 0xFF,
+            source_slot: 0x18,
+        }
+
+    }
+
+    // Generated from `wow_message_parser/wowm/world/item/cmsg_swap_item.wowm` line 10.
+    #[cfg(feature = "sync")]
+    #[cfg_attr(feature = "sync", test)]
+    fn cmsg_swap_item0() {
+        let expected = expected0();
+        let t = ClientOpcodeMessage::read_unencrypted(&mut std::io::Cursor::new(&RAW0)).unwrap();
+        let t = match t {
+            ClientOpcodeMessage::CMSG_SWAP_ITEM(t) => t,
+            opcode => panic!("incorrect opcode. Expected CMSG_SWAP_ITEM, got {opcode:#?}"),
+        };
+
+        assert_eq!(&t, &expected);
+        assert_eq!(4 + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.write_unencrypted_client(&mut std::io::Cursor::new(&mut dest)).unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+    // Generated from `wow_message_parser/wowm/world/item/cmsg_swap_item.wowm` line 10.
+    #[cfg(feature = "tokio")]
+    #[cfg_attr(feature = "tokio", tokio::test)]
+    async fn tokio_cmsg_swap_item0() {
+        let expected = expected0();
+        let t = ClientOpcodeMessage::tokio_read_unencrypted(&mut std::io::Cursor::new(&RAW0)).await.unwrap();
+        let t = match t {
+            ClientOpcodeMessage::CMSG_SWAP_ITEM(t) => t,
+            opcode => panic!("incorrect opcode. Expected CMSG_SWAP_ITEM, got {opcode:#?}"),
+        };
+
+        assert_eq!(&t, &expected);
+        assert_eq!(4 + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.tokio_write_unencrypted_client(&mut std::io::Cursor::new(&mut dest)).await.unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+    // Generated from `wow_message_parser/wowm/world/item/cmsg_swap_item.wowm` line 10.
+    #[cfg(feature = "async-std")]
+    #[cfg_attr(feature = "async-std", async_std::test)]
+    async fn astd_cmsg_swap_item0() {
+        let expected = expected0();
+        let t = ClientOpcodeMessage::astd_read_unencrypted(&mut async_std::io::Cursor::new(&RAW0)).await.unwrap();
+        let t = match t {
+            ClientOpcodeMessage::CMSG_SWAP_ITEM(t) => t,
+            opcode => panic!("incorrect opcode. Expected CMSG_SWAP_ITEM, got {opcode:#?}"),
+        };
+
+        assert_eq!(&t, &expected);
+        assert_eq!(4 + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.astd_write_unencrypted_client(&mut async_std::io::Cursor::new(&mut dest)).await.unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+}
 

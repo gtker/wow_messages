@@ -22272,9 +22272,9 @@
       },
       "messages": 634,
       "implemented_messages": 634,
-      "messages_with_tests": 352,
+      "messages_with_tests": 363,
       "implemented_percentage": 100.0,
-      "tests_percentage": 55.520504
+      "tests_percentage": 57.25552
     },
     {
       "version": {
@@ -22285,9 +22285,9 @@
       },
       "messages": 746,
       "implemented_messages": 746,
-      "messages_with_tests": 202,
+      "messages_with_tests": 210,
       "implemented_percentage": 100.0,
-      "tests_percentage": 27.07775
+      "tests_percentage": 28.150135
     },
     {
       "version": {
@@ -22298,9 +22298,9 @@
       },
       "messages": 907,
       "implemented_messages": 907,
-      "messages_with_tests": 186,
+      "messages_with_tests": 194,
       "implemented_percentage": 100.0,
-      "tests_percentage": 20.507166
+      "tests_percentage": 21.389194
     }
   ],
   "integer_type_information": {
@@ -304885,68 +304885,6 @@
         },
         "sizes": {
           "constant_sized": true,
-          "minimum_size": 4,
-          "maximum_size": 4
-        },
-        "members": [
-          {
-            "struct_member_tag": "Definition",
-            "struct_member_content": {
-              "name": "page_id",
-              "data_type": {
-                "data_type_tag": "Integer",
-                "integer_type": "U32"
-              },
-              "constant_value": null,
-              "used_as_size_in": null,
-              "size_of_fields_before_size": null,
-              "used_in_if": false,
-              "tags": {}
-            }
-          }
-        ],
-        "tags": {
-          "version": {
-            "version_type_tag": "world",
-            "version_type": {
-              "world_version_tag": "specific",
-              "versions": [
-                {
-                  "major": 1,
-                  "minor": 12,
-                  "patch": null,
-                  "build": null
-                }
-              ]
-            }
-          }
-        },
-        "tests": [],
-        "file_info": {
-          "file_name": "wow_message_parser/wowm/world/queries/cmsg_page_text_query.wowm",
-          "start_position": 1,
-          "end_position": 5
-        },
-        "only_has_io_error": true,
-        "has_manual_size_field": false,
-        "manual_size_subtraction": null,
-        "prepared_objects": [
-          {
-            "name": "page_id",
-            "is_elseif_flag": false,
-            "enum_part_of_separate_statements": false
-          }
-        ],
-        "optional": null
-      },
-      {
-        "name": "CMSG_PAGE_TEXT_QUERY",
-        "object_type": {
-          "container_type_tag": "CMsg",
-          "opcode": 90
-        },
-        "sizes": {
-          "constant_sized": true,
           "minimum_size": 12,
           "maximum_size": 12
         },
@@ -304988,9 +304926,15 @@
               "world_version_tag": "specific",
               "versions": [
                 {
+                  "major": 1,
+                  "minor": null,
+                  "patch": null,
+                  "build": null
+                },
+                {
                   "major": 2,
-                  "minor": 4,
-                  "patch": 3,
+                  "minor": null,
+                  "patch": null,
                   "build": null
                 },
                 {
@@ -305003,11 +304947,80 @@
             }
           }
         },
-        "tests": [],
+        "tests": [
+          {
+            "subject": "CMSG_PAGE_TEXT_QUERY",
+            "members": [
+              {
+                "variable_name": "page_id",
+                "value": {
+                  "test_value_tag": "Integer",
+                  "content": {
+                    "value": "54",
+                    "original_string": "54"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "guid",
+                "value": {
+                  "test_value_tag": "Guid",
+                  "content": {
+                    "value": "4611686018427387988",
+                    "original_string": "4611686018427387988"
+                  }
+                },
+                "tags": {}
+              }
+            ],
+            "raw_bytes": [
+              0,
+              16,
+              90,
+              0,
+              0,
+              0,
+              54,
+              0,
+              0,
+              0,
+              84,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              64
+            ],
+            "tags": {
+              "version": {
+                "version_type_tag": "world",
+                "version_type": {
+                  "world_version_tag": "specific",
+                  "versions": [
+                    {
+                      "major": 1,
+                      "minor": 12,
+                      "patch": null,
+                      "build": null
+                    }
+                  ]
+                }
+              }
+            },
+            "file_info": {
+              "file_name": "wow_message_parser/wowm/world/queries/cmsg_page_text_query.wowm",
+              "start_position": 8,
+              "end_position": 18
+            }
+          }
+        ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/queries/cmsg_page_text_query.wowm",
-          "start_position": 7,
-          "end_position": 12
+          "start_position": 1,
+          "end_position": 6
         },
         "only_has_io_error": true,
         "has_manual_size_field": false,
@@ -305111,11 +305124,509 @@
             }
           }
         },
-        "tests": [],
+        "tests": [
+          {
+            "subject": "SMSG_PAGE_TEXT_QUERY_RESPONSE",
+            "members": [
+              {
+                "variable_name": "page_id",
+                "value": {
+                  "test_value_tag": "Integer",
+                  "content": {
+                    "value": "54",
+                    "original_string": "54"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "text",
+                "value": {
+                  "test_value_tag": "String",
+                  "content": "Greetings Ello Ebonlocke, Mayor of Darkshire.  I'm afraid I have news for your town.  Grave news.\n\nYou see, I am a creator.  I fooled the bearer of this note into aiding me in my latest, most dire creation - a fiend of flesh and bone and twisted metal!  As you read this, it's likely outside my humble dwelling, gnashing its teeth and waiting for my word to go forth and slaughter.\n\nBut you'll know soon enough.\n\n-The Embalmer"
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "next_page_id",
+                "value": {
+                  "test_value_tag": "Integer",
+                  "content": {
+                    "value": "0",
+                    "original_string": "0"
+                  }
+                },
+                "tags": {}
+              }
+            ],
+            "raw_bytes": [
+              1,
+              181,
+              91,
+              0,
+              54,
+              0,
+              0,
+              0,
+              71,
+              114,
+              101,
+              101,
+              116,
+              105,
+              110,
+              103,
+              115,
+              32,
+              69,
+              108,
+              108,
+              111,
+              32,
+              69,
+              98,
+              111,
+              110,
+              108,
+              111,
+              99,
+              107,
+              101,
+              44,
+              32,
+              77,
+              97,
+              121,
+              111,
+              114,
+              32,
+              111,
+              102,
+              32,
+              68,
+              97,
+              114,
+              107,
+              115,
+              104,
+              105,
+              114,
+              101,
+              46,
+              32,
+              32,
+              73,
+              39,
+              109,
+              32,
+              97,
+              102,
+              114,
+              97,
+              105,
+              100,
+              32,
+              73,
+              32,
+              104,
+              97,
+              118,
+              101,
+              32,
+              110,
+              101,
+              119,
+              115,
+              32,
+              102,
+              111,
+              114,
+              32,
+              121,
+              111,
+              117,
+              114,
+              32,
+              116,
+              111,
+              119,
+              110,
+              46,
+              32,
+              32,
+              71,
+              114,
+              97,
+              118,
+              101,
+              32,
+              110,
+              101,
+              119,
+              115,
+              46,
+              10,
+              10,
+              89,
+              111,
+              117,
+              32,
+              115,
+              101,
+              101,
+              44,
+              32,
+              73,
+              32,
+              97,
+              109,
+              32,
+              97,
+              32,
+              99,
+              114,
+              101,
+              97,
+              116,
+              111,
+              114,
+              46,
+              32,
+              32,
+              73,
+              32,
+              102,
+              111,
+              111,
+              108,
+              101,
+              100,
+              32,
+              116,
+              104,
+              101,
+              32,
+              98,
+              101,
+              97,
+              114,
+              101,
+              114,
+              32,
+              111,
+              102,
+              32,
+              116,
+              104,
+              105,
+              115,
+              32,
+              110,
+              111,
+              116,
+              101,
+              32,
+              105,
+              110,
+              116,
+              111,
+              32,
+              97,
+              105,
+              100,
+              105,
+              110,
+              103,
+              32,
+              109,
+              101,
+              32,
+              105,
+              110,
+              32,
+              109,
+              121,
+              32,
+              108,
+              97,
+              116,
+              101,
+              115,
+              116,
+              44,
+              32,
+              109,
+              111,
+              115,
+              116,
+              32,
+              100,
+              105,
+              114,
+              101,
+              32,
+              99,
+              114,
+              101,
+              97,
+              116,
+              105,
+              111,
+              110,
+              32,
+              45,
+              32,
+              97,
+              32,
+              102,
+              105,
+              101,
+              110,
+              100,
+              32,
+              111,
+              102,
+              32,
+              102,
+              108,
+              101,
+              115,
+              104,
+              32,
+              97,
+              110,
+              100,
+              32,
+              98,
+              111,
+              110,
+              101,
+              32,
+              97,
+              110,
+              100,
+              32,
+              116,
+              119,
+              105,
+              115,
+              116,
+              101,
+              100,
+              32,
+              109,
+              101,
+              116,
+              97,
+              108,
+              33,
+              32,
+              32,
+              65,
+              115,
+              32,
+              121,
+              111,
+              117,
+              32,
+              114,
+              101,
+              97,
+              100,
+              32,
+              116,
+              104,
+              105,
+              115,
+              44,
+              32,
+              105,
+              116,
+              39,
+              115,
+              32,
+              108,
+              105,
+              107,
+              101,
+              108,
+              121,
+              32,
+              111,
+              117,
+              116,
+              115,
+              105,
+              100,
+              101,
+              32,
+              109,
+              121,
+              32,
+              104,
+              117,
+              109,
+              98,
+              108,
+              101,
+              32,
+              100,
+              119,
+              101,
+              108,
+              108,
+              105,
+              110,
+              103,
+              44,
+              32,
+              103,
+              110,
+              97,
+              115,
+              104,
+              105,
+              110,
+              103,
+              32,
+              105,
+              116,
+              115,
+              32,
+              116,
+              101,
+              101,
+              116,
+              104,
+              32,
+              97,
+              110,
+              100,
+              32,
+              119,
+              97,
+              105,
+              116,
+              105,
+              110,
+              103,
+              32,
+              102,
+              111,
+              114,
+              32,
+              109,
+              121,
+              32,
+              119,
+              111,
+              114,
+              100,
+              32,
+              116,
+              111,
+              32,
+              103,
+              111,
+              32,
+              102,
+              111,
+              114,
+              116,
+              104,
+              32,
+              97,
+              110,
+              100,
+              32,
+              115,
+              108,
+              97,
+              117,
+              103,
+              104,
+              116,
+              101,
+              114,
+              46,
+              10,
+              10,
+              66,
+              117,
+              116,
+              32,
+              121,
+              111,
+              117,
+              39,
+              108,
+              108,
+              32,
+              107,
+              110,
+              111,
+              119,
+              32,
+              115,
+              111,
+              111,
+              110,
+              32,
+              101,
+              110,
+              111,
+              117,
+              103,
+              104,
+              46,
+              10,
+              10,
+              45,
+              84,
+              104,
+              101,
+              32,
+              69,
+              109,
+              98,
+              97,
+              108,
+              109,
+              101,
+              114,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "tags": {
+              "version": {
+                "version_type_tag": "world",
+                "version_type": {
+                  "world_version_tag": "specific",
+                  "versions": [
+                    {
+                      "major": 1,
+                      "minor": 12,
+                      "patch": null,
+                      "build": null
+                    }
+                  ]
+                }
+              }
+            },
+            "file_info": {
+              "file_name": "wow_message_parser/wowm/world/queries/smsg_page_text_query_response.wowm",
+              "start_position": 9,
+              "end_position": 27
+            }
+          }
+        ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/queries/smsg_page_text_query_response.wowm",
-          "start_position": 3,
-          "end_position": 8
+          "start_position": 1,
+          "end_position": 7
         },
         "only_has_io_error": false,
         "has_manual_size_field": false,
@@ -317192,7 +317703,71 @@
             }
           }
         },
-        "tests": [],
+        "tests": [
+          {
+            "subject": "SMSG_FRIEND_STATUS",
+            "members": [
+              {
+                "variable_name": "result",
+                "value": {
+                  "test_value_tag": "Enum",
+                  "content": {
+                    "value": "15",
+                    "original_string": "IGNORE_ADDED"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "guid",
+                "value": {
+                  "test_value_tag": "Guid",
+                  "content": {
+                    "value": "3",
+                    "original_string": "3"
+                  }
+                },
+                "tags": {}
+              }
+            ],
+            "raw_bytes": [
+              0,
+              11,
+              104,
+              0,
+              15,
+              3,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "tags": {
+              "version": {
+                "version_type_tag": "world",
+                "version_type": {
+                  "world_version_tag": "specific",
+                  "versions": [
+                    {
+                      "major": 1,
+                      "minor": 12,
+                      "patch": null,
+                      "build": null
+                    }
+                  ]
+                }
+              }
+            },
+            "file_info": {
+              "file_name": "wow_message_parser/wowm/world/social/smsg_friend_status.wowm",
+              "start_position": 82,
+              "end_position": 92
+            }
+          }
+        ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/social/smsg_friend_status.wowm",
           "start_position": 33,
@@ -318471,11 +319046,65 @@
             }
           }
         },
-        "tests": [],
+        "tests": [
+          {
+            "subject": "CMSG_ADD_IGNORE",
+            "members": [
+              {
+                "variable_name": "name",
+                "value": {
+                  "test_value_tag": "String",
+                  "content": "humwarlock"
+                },
+                "tags": {}
+              }
+            ],
+            "raw_bytes": [
+              0,
+              15,
+              108,
+              0,
+              0,
+              0,
+              104,
+              117,
+              109,
+              119,
+              97,
+              114,
+              108,
+              111,
+              99,
+              107,
+              0
+            ],
+            "tags": {
+              "version": {
+                "version_type_tag": "world",
+                "version_type": {
+                  "world_version_tag": "specific",
+                  "versions": [
+                    {
+                      "major": 1,
+                      "minor": 12,
+                      "patch": null,
+                      "build": null
+                    }
+                  ]
+                }
+              }
+            },
+            "file_info": {
+              "file_name": "wow_message_parser/wowm/world/social/cmsg_add_ignore.wowm",
+              "start_position": 7,
+              "end_position": 15
+            }
+          }
+        ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/social/cmsg_add_ignore.wowm",
-          "start_position": 3,
-          "end_position": 6
+          "start_position": 1,
+          "end_position": 5
         },
         "only_has_io_error": false,
         "has_manual_size_field": false,
@@ -318544,11 +319173,65 @@
             }
           }
         },
-        "tests": [],
+        "tests": [
+          {
+            "subject": "CMSG_DEL_IGNORE",
+            "members": [
+              {
+                "variable_name": "guid",
+                "value": {
+                  "test_value_tag": "Guid",
+                  "content": {
+                    "value": "3",
+                    "original_string": "3"
+                  }
+                },
+                "tags": {}
+              }
+            ],
+            "raw_bytes": [
+              0,
+              12,
+              109,
+              0,
+              0,
+              0,
+              3,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "tags": {
+              "version": {
+                "version_type_tag": "world",
+                "version_type": {
+                  "world_version_tag": "specific",
+                  "versions": [
+                    {
+                      "major": 1,
+                      "minor": 12,
+                      "patch": null,
+                      "build": null
+                    }
+                  ]
+                }
+              }
+            },
+            "file_info": {
+              "file_name": "wow_message_parser/wowm/world/social/cmsg_del_ignore.wowm",
+              "start_position": 7,
+              "end_position": 15
+            }
+          }
+        ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/social/cmsg_del_ignore.wowm",
-          "start_position": 3,
-          "end_position": 6
+          "start_position": 1,
+          "end_position": 5
         },
         "only_has_io_error": true,
         "has_manual_size_field": false,
@@ -364284,11 +364967,70 @@
             }
           }
         },
-        "tests": [],
+        "tests": [
+          {
+            "subject": "CMSG_READ_ITEM",
+            "members": [
+              {
+                "variable_name": "bag_index",
+                "value": {
+                  "test_value_tag": "Integer",
+                  "content": {
+                    "value": "255",
+                    "original_string": "255"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "slot",
+                "value": {
+                  "test_value_tag": "Integer",
+                  "content": {
+                    "value": "26",
+                    "original_string": "26"
+                  }
+                },
+                "tags": {}
+              }
+            ],
+            "raw_bytes": [
+              0,
+              6,
+              173,
+              0,
+              0,
+              0,
+              255,
+              26
+            ],
+            "tags": {
+              "version": {
+                "version_type_tag": "world",
+                "version_type": {
+                  "world_version_tag": "specific",
+                  "versions": [
+                    {
+                      "major": 1,
+                      "minor": 12,
+                      "patch": null,
+                      "build": null
+                    }
+                  ]
+                }
+              }
+            },
+            "file_info": {
+              "file_name": "wow_message_parser/wowm/world/item/cmsg_read_item.wowm",
+              "start_position": 8,
+              "end_position": 18
+            }
+          }
+        ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/item/cmsg_read_item.wowm",
-          "start_position": 3,
-          "end_position": 7
+          "start_position": 1,
+          "end_position": 6
         },
         "only_has_io_error": true,
         "has_manual_size_field": false,
@@ -364362,11 +365104,63 @@
             }
           }
         },
-        "tests": [],
+        "tests": [
+          {
+            "subject": "SMSG_READ_ITEM_OK",
+            "members": [
+              {
+                "variable_name": "guid",
+                "value": {
+                  "test_value_tag": "Guid",
+                  "content": {
+                    "value": "4611686018427387988",
+                    "original_string": "0x4000000000000054"
+                  }
+                },
+                "tags": {}
+              }
+            ],
+            "raw_bytes": [
+              0,
+              10,
+              174,
+              0,
+              84,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              64
+            ],
+            "tags": {
+              "version": {
+                "version_type_tag": "world",
+                "version_type": {
+                  "world_version_tag": "specific",
+                  "versions": [
+                    {
+                      "major": 1,
+                      "minor": 12,
+                      "patch": null,
+                      "build": null
+                    }
+                  ]
+                }
+              }
+            },
+            "file_info": {
+              "file_name": "wow_message_parser/wowm/world/item/smsg_read_item_ok.wowm",
+              "start_position": 7,
+              "end_position": 15
+            }
+          }
+        ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/item/smsg_read_item_ok.wowm",
-          "start_position": 3,
-          "end_position": 6
+          "start_position": 1,
+          "end_position": 5
         },
         "only_has_io_error": true,
         "has_manual_size_field": false,
@@ -523035,7 +523829,102 @@
             }
           }
         },
-        "tests": [],
+        "tests": [
+          {
+            "subject": "SMSG_TEXT_EMOTE",
+            "members": [
+              {
+                "variable_name": "guid",
+                "value": {
+                  "test_value_tag": "Guid",
+                  "content": {
+                    "value": "3",
+                    "original_string": "3"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "text_emote",
+                "value": {
+                  "test_value_tag": "Enum",
+                  "content": {
+                    "value": "60",
+                    "original_string": "LAUGH"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "emote",
+                "value": {
+                  "test_value_tag": "Integer",
+                  "content": {
+                    "value": "4294967295",
+                    "original_string": "4294967295"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "name",
+                "value": {
+                  "test_value_tag": "String",
+                  "content": ""
+                },
+                "tags": {}
+              }
+            ],
+            "raw_bytes": [
+              0,
+              23,
+              5,
+              1,
+              3,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              60,
+              0,
+              0,
+              0,
+              255,
+              255,
+              255,
+              255,
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "tags": {
+              "version": {
+                "version_type_tag": "world",
+                "version_type": {
+                  "world_version_tag": "specific",
+                  "versions": [
+                    {
+                      "major": 1,
+                      "minor": 12,
+                      "patch": null,
+                      "build": null
+                    }
+                  ]
+                }
+              }
+            },
+            "file_info": {
+              "file_name": "wow_message_parser/wowm/world/chat/smsg_text_emote.wowm",
+              "start_position": 10,
+              "end_position": 24
+            }
+          }
+        ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/chat/smsg_text_emote.wowm",
           "start_position": 1,
@@ -523836,11 +524725,94 @@
             }
           }
         },
-        "tests": [],
+        "tests": [
+          {
+            "subject": "CMSG_SWAP_ITEM",
+            "members": [
+              {
+                "variable_name": "destination_bag",
+                "value": {
+                  "test_value_tag": "Integer",
+                  "content": {
+                    "value": "19",
+                    "original_string": "19"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "destionation_slot",
+                "value": {
+                  "test_value_tag": "Integer",
+                  "content": {
+                    "value": "12",
+                    "original_string": "12"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "source_bag",
+                "value": {
+                  "test_value_tag": "Integer",
+                  "content": {
+                    "value": "255",
+                    "original_string": "255"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "source_slot",
+                "value": {
+                  "test_value_tag": "Integer",
+                  "content": {
+                    "value": "24",
+                    "original_string": "24"
+                  }
+                },
+                "tags": {}
+              }
+            ],
+            "raw_bytes": [
+              0,
+              8,
+              12,
+              1,
+              0,
+              0,
+              19,
+              12,
+              255,
+              24
+            ],
+            "tags": {
+              "version": {
+                "version_type_tag": "world",
+                "version_type": {
+                  "world_version_tag": "specific",
+                  "versions": [
+                    {
+                      "major": 1,
+                      "minor": 12,
+                      "patch": null,
+                      "build": null
+                    }
+                  ]
+                }
+              }
+            },
+            "file_info": {
+              "file_name": "wow_message_parser/wowm/world/item/cmsg_swap_item.wowm",
+              "start_position": 10,
+              "end_position": 24
+            }
+          }
+        ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/item/cmsg_swap_item.wowm",
-          "start_position": 3,
-          "end_position": 9
+          "start_position": 1,
+          "end_position": 8
         },
         "only_has_io_error": true,
         "has_manual_size_field": false,
@@ -530575,11 +531547,45 @@
             }
           }
         },
-        "tests": [],
+        "tests": [
+          {
+            "subject": "CMSG_IGNORE_TRADE",
+            "members": [],
+            "raw_bytes": [
+              0,
+              4,
+              25,
+              1,
+              0,
+              0
+            ],
+            "tags": {
+              "version": {
+                "version_type_tag": "world",
+                "version_type": {
+                  "world_version_tag": "specific",
+                  "versions": [
+                    {
+                      "major": 1,
+                      "minor": 12,
+                      "patch": null,
+                      "build": null
+                    }
+                  ]
+                }
+              }
+            },
+            "file_info": {
+              "file_name": "wow_message_parser/wowm/world/trade/cmsg_ignore_trade.wowm",
+              "start_position": 5,
+              "end_position": 10
+            }
+          }
+        ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/trade/cmsg_ignore_trade.wowm",
-          "start_position": 3,
-          "end_position": 4
+          "start_position": 1,
+          "end_position": 3
         },
         "only_has_io_error": true,
         "has_manual_size_field": false,
@@ -591998,11 +593004,59 @@
             }
           }
         },
-        "tests": [],
+        "tests": [
+          {
+            "subject": "SMSG_QUESTGIVER_QUEST_INVALID",
+            "members": [
+              {
+                "variable_name": "msg",
+                "value": {
+                  "test_value_tag": "Enum",
+                  "content": {
+                    "value": "13",
+                    "original_string": "QUEST_ALREADY_ON"
+                  }
+                },
+                "tags": {}
+              }
+            ],
+            "raw_bytes": [
+              0,
+              6,
+              143,
+              1,
+              13,
+              0,
+              0,
+              0
+            ],
+            "tags": {
+              "version": {
+                "version_type_tag": "world",
+                "version_type": {
+                  "world_version_tag": "specific",
+                  "versions": [
+                    {
+                      "major": 1,
+                      "minor": 12,
+                      "patch": null,
+                      "build": null
+                    }
+                  ]
+                }
+              }
+            },
+            "file_info": {
+              "file_name": "wow_message_parser/wowm/world/quest/smsg_questgiver_quest_invalid.wowm",
+              "start_position": 7,
+              "end_position": 15
+            }
+          }
+        ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/quest/smsg_questgiver_quest_invalid.wowm",
           "start_position": 3,
-          "end_position": 6
+          "end_position": 7
         },
         "only_has_io_error": false,
         "has_manual_size_field": false,
@@ -592083,7 +593137,7 @@
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/quest/smsg_questgiver_quest_invalid.wowm",
           "start_position": 3,
-          "end_position": 6
+          "end_position": 7
         },
         "only_has_io_error": false,
         "has_manual_size_field": false,
@@ -592164,7 +593218,7 @@
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/quest/smsg_questgiver_quest_invalid.wowm",
           "start_position": 3,
-          "end_position": 6
+          "end_position": 7
         },
         "only_has_io_error": false,
         "has_manual_size_field": false,

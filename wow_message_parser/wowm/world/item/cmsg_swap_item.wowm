@@ -1,8 +1,24 @@
-#tag_all versions "1 2 3";
-
 cmsg CMSG_SWAP_ITEM = 0x010C {
     u8 destination_bag;
     u8 destionation_slot;
     u8 source_bag;
     u8 source_slot;
+} {
+    versions = "1 2 3";
+}
+
+test CMSG_SWAP_ITEM {
+    destination_bag = 19;
+    destionation_slot = 12;
+    source_bag = 255;
+    source_slot = 24;
+} [
+    0x00, 0x08, /* size */
+    0x0C, 0x01, 0x00, 0x00, /* opcode */
+    0x13, /* destination_bag */
+    0x0C, /* destionation_slot */
+    0xFF, /* source_bag */
+    0x18, /* source_slot */
+] {
+    versions = "1.12";
 }

@@ -1,5 +1,15 @@
-#tag_all versions "1 2 3";
-
 smsg SMSG_READ_ITEM_OK = 0x00AE {
     Guid guid;
+} {
+    versions = "1 2 3";
+}
+
+test SMSG_READ_ITEM_OK {
+    guid = 0x4000000000000054;
+} [
+    0x00, 0x0a, /* size */
+    0xAE, 0x00, /* opcode */
+    0x54, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x40, /* guid */
+] {
+    versions = "1.12";
 }

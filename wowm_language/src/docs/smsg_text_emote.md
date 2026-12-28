@@ -33,6 +33,19 @@ SMSG have a header of 4 bytes.
 | 0x10 | 4 / Little | u32 | emote |  |
 | 0x14 | - / - | SizedCString | name |  |
 
+### Examples
+
+#### Example 1
+
+```c
+0, 23, // size
+5, 1, // opcode (261)
+3, 0, 0, 0, 0, 0, 0, 0, // guid: Guid
+60, 0, 0, 0, // text_emote: TextEmote LAUGH (60)
+255, 255, 255, 255, // emote: u32
+1, 0, 0, 0,  // SizedCString.length
+0, // name: SizedCString
+```
 ## Client Version 2.4.3
 
 ### Wowm Representation

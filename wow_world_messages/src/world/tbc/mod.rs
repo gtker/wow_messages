@@ -515,7 +515,7 @@ pub use crate::shared::cmsg_offer_petition_tbc_wrath::*;
 pub use crate::shared::cmsg_open_item_vanilla_tbc_wrath::*;
 pub(crate) mod cmsg_opt_out_of_loot;
 pub use cmsg_opt_out_of_loot::*;
-pub use crate::shared::cmsg_page_text_query_tbc_wrath::*;
+pub use crate::shared::cmsg_page_text_query_vanilla_tbc_wrath::*;
 pub use crate::shared::cmsg_petition_buy_vanilla_tbc::*;
 pub use crate::shared::cmsg_petition_query_vanilla_tbc_wrath::*;
 pub use crate::shared::cmsg_petition_showlist_vanilla_tbc_wrath::*;

@@ -1,12 +1,18 @@
 cmsg CMSG_PAGE_TEXT_QUERY = 0x5A {
     u32 page_id;
-} {
-    versions = "1.12";
-}
-
-cmsg CMSG_PAGE_TEXT_QUERY = 0x5A {
-    u32 page_id;
     Guid guid;
 } {
-    versions = "2.4.3 3";
+    versions = "1 2 3";
+}
+
+test CMSG_PAGE_TEXT_QUERY {
+    page_id = 54;
+    guid = 4611686018427387988;
+} [
+    0x00, 0x10, /* size */
+    0x5A, 0x00, 0x00, 0x00, /* opcode */
+    0x36, 0x00, 0x00, 0x00, /* page_id */
+    0x54, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x40, /* guid */
+] {
+    versions = "1.12";
 }

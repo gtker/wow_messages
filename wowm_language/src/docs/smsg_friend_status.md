@@ -46,6 +46,16 @@ is equal to `ADDED_OFFLINE`:
 | 0x12 | 4 / Little | Level32 | level |  |
 | 0x16 | 4 / - | [Class](class.md) | class |  |
 
+### Examples
+
+#### Example 1
+
+```c
+0, 11, // size
+104, 0, // opcode (104)
+15, // result: FriendResult IGNORE_ADDED (0x0F)
+3, 0, 0, 0, 0, 0, 0, 0, // guid: Guid
+```
 ## Client Version 2.4.3
 
 ### Wowm Representation

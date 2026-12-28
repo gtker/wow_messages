@@ -1170,6 +1170,7 @@
             break;
         case CMSG_PAGE_TEXT_QUERY:
             ptvcursor_add(ptv, hf_woww_page_id, 4, ENC_LITTLE_ENDIAN);
+            ptvcursor_add(ptv, hf_woww_guid, 8, ENC_LITTLE_ENDIAN);
             break;
         case CMSG_PETITION_BUY:
             ptvcursor_add(ptv, hf_woww_npc, 8, ENC_LITTLE_ENDIAN);

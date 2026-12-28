@@ -3,3 +3,13 @@
 smsg SMSG_QUESTGIVER_QUEST_INVALID = 0x018F {
     QuestFailedReason msg;
 }
+
+test SMSG_QUESTGIVER_QUEST_INVALID {
+    msg = QUEST_ALREADY_ON;
+} [
+    0x00, 0x06, /* size */
+    0x8F, 0x01, /* opcode */
+    0x0D, 0x00, 0x00, 0x00, /* msg */
+] {
+    versions = "1.12";
+}
