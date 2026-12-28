@@ -90,7 +90,6 @@ smsg SMSG_CAST_FAILED = 0x0130 {
     u8 cast_count;
     Spell id;
     SpellCastResult result;
-    Bool multiple_casts;
     if (result == REQUIRES_SPELL_FOCUS) {
         u32 spell_focus;
     }
@@ -155,7 +154,6 @@ SMSG have a header of 4 bytes.
 | - | 1 / - | u8 | cast_count |  |
 | - | 4 / Little | Spell | id |  |
 | - | 1 / - | [SpellCastResult](spellcastresult.md) | result |  |
-| - | 1 / - | Bool | multiple_casts |  |
 
 If result is equal to `REQUIRES_SPELL_FOCUS`:
 

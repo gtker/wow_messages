@@ -70,9 +70,6 @@ impl crate::vanilla::ServerMessage for SMSG_SPELL_DELAYED {}
 #[cfg(feature = "tbc")]
 impl crate::tbc::ServerMessage for SMSG_SPELL_DELAYED {}
 
-#[cfg(feature = "wrath")]
-impl crate::wrath::ServerMessage for SMSG_SPELL_DELAYED {}
-
 #[cfg(all(feature = "vanilla", test))]
 mod test_vanilla {
     #![allow(clippy::missing_const_for_fn)]
@@ -94,7 +91,7 @@ mod test_vanilla {
 
     }
 
-    // Generated from `wow_message_parser/wowm/world/spell/smsg_spell_delayed.wowm` line 8.
+    // Generated from `wow_message_parser/wowm/world/spell/smsg_spell_delayed.wowm` line 15.
     #[cfg(feature = "sync")]
     #[cfg_attr(feature = "sync", test)]
     fn smsg_spell_delayed0() {
@@ -114,7 +111,7 @@ mod test_vanilla {
         assert_eq!(dest, RAW0);
     }
 
-    // Generated from `wow_message_parser/wowm/world/spell/smsg_spell_delayed.wowm` line 8.
+    // Generated from `wow_message_parser/wowm/world/spell/smsg_spell_delayed.wowm` line 15.
     #[cfg(feature = "tokio")]
     #[cfg_attr(feature = "tokio", tokio::test)]
     async fn tokio_smsg_spell_delayed0() {
@@ -134,7 +131,7 @@ mod test_vanilla {
         assert_eq!(dest, RAW0);
     }
 
-    // Generated from `wow_message_parser/wowm/world/spell/smsg_spell_delayed.wowm` line 8.
+    // Generated from `wow_message_parser/wowm/world/spell/smsg_spell_delayed.wowm` line 15.
     #[cfg(feature = "async-std")]
     #[cfg_attr(feature = "async-std", async_std::test)]
     async fn astd_smsg_spell_delayed0() {
@@ -177,7 +174,7 @@ mod test_tbc {
 
     }
 
-    // Generated from `wow_message_parser/wowm/world/spell/smsg_spell_delayed.wowm` line 8.
+    // Generated from `wow_message_parser/wowm/world/spell/smsg_spell_delayed.wowm` line 15.
     #[cfg(feature = "sync")]
     #[cfg_attr(feature = "sync", test)]
     fn smsg_spell_delayed0() {
@@ -197,7 +194,7 @@ mod test_tbc {
         assert_eq!(dest, RAW0);
     }
 
-    // Generated from `wow_message_parser/wowm/world/spell/smsg_spell_delayed.wowm` line 8.
+    // Generated from `wow_message_parser/wowm/world/spell/smsg_spell_delayed.wowm` line 15.
     #[cfg(feature = "tokio")]
     #[cfg_attr(feature = "tokio", tokio::test)]
     async fn tokio_smsg_spell_delayed0() {
@@ -217,90 +214,7 @@ mod test_tbc {
         assert_eq!(dest, RAW0);
     }
 
-    // Generated from `wow_message_parser/wowm/world/spell/smsg_spell_delayed.wowm` line 8.
-    #[cfg(feature = "async-std")]
-    #[cfg_attr(feature = "async-std", async_std::test)]
-    async fn astd_smsg_spell_delayed0() {
-        let expected = expected0();
-        let t = ServerOpcodeMessage::astd_read_unencrypted(&mut async_std::io::Cursor::new(&RAW0)).await.unwrap();
-        let t = match t {
-            ServerOpcodeMessage::SMSG_SPELL_DELAYED(t) => t,
-            opcode => panic!("incorrect opcode. Expected SMSG_SPELL_DELAYED, got {opcode:#?}"),
-        };
-
-        assert_eq!(t.as_ref(), &expected);
-        assert_eq!(12 + HEADER_SIZE, RAW0.len());
-
-        let mut dest = Vec::with_capacity(RAW0.len());
-        expected.astd_write_unencrypted_server(&mut async_std::io::Cursor::new(&mut dest)).await.unwrap();
-
-        assert_eq!(dest, RAW0);
-    }
-
-}
-
-#[cfg(all(feature = "wrath", test))]
-mod test_wrath {
-    #![allow(clippy::missing_const_for_fn)]
-    use super::*;
-    use super::super::*;
-    use crate::wrath::opcodes::ServerOpcodeMessage;
-    use crate::Guid;
-    use crate::wrath::*;
-
-    const HEADER_SIZE: usize = 2 + 2;
-    const RAW0: [u8; 16] = [ 0x00, 0x0E, 0xE2, 0x01, 0x02, 0x00, 0x00, 0x00, 0x00,
-         0x00, 0x00, 0x00, 0xE8, 0x03, 0x00, 0x00, ];
-
-    pub(crate) fn expected0() -> SMSG_SPELL_DELAYED {
-        SMSG_SPELL_DELAYED {
-            guid: Guid::new(0x2),
-            delay_time: 0x3E8,
-        }
-
-    }
-
-    // Generated from `wow_message_parser/wowm/world/spell/smsg_spell_delayed.wowm` line 8.
-    #[cfg(feature = "sync")]
-    #[cfg_attr(feature = "sync", test)]
-    fn smsg_spell_delayed0() {
-        let expected = expected0();
-        let t = ServerOpcodeMessage::read_unencrypted(&mut std::io::Cursor::new(&RAW0)).unwrap();
-        let t = match t {
-            ServerOpcodeMessage::SMSG_SPELL_DELAYED(t) => t,
-            opcode => panic!("incorrect opcode. Expected SMSG_SPELL_DELAYED, got {opcode:#?}"),
-        };
-
-        assert_eq!(t.as_ref(), &expected);
-        assert_eq!(12 + HEADER_SIZE, RAW0.len());
-
-        let mut dest = Vec::with_capacity(RAW0.len());
-        expected.write_unencrypted_server(&mut std::io::Cursor::new(&mut dest)).unwrap();
-
-        assert_eq!(dest, RAW0);
-    }
-
-    // Generated from `wow_message_parser/wowm/world/spell/smsg_spell_delayed.wowm` line 8.
-    #[cfg(feature = "tokio")]
-    #[cfg_attr(feature = "tokio", tokio::test)]
-    async fn tokio_smsg_spell_delayed0() {
-        let expected = expected0();
-        let t = ServerOpcodeMessage::tokio_read_unencrypted(&mut std::io::Cursor::new(&RAW0)).await.unwrap();
-        let t = match t {
-            ServerOpcodeMessage::SMSG_SPELL_DELAYED(t) => t,
-            opcode => panic!("incorrect opcode. Expected SMSG_SPELL_DELAYED, got {opcode:#?}"),
-        };
-
-        assert_eq!(t.as_ref(), &expected);
-        assert_eq!(12 + HEADER_SIZE, RAW0.len());
-
-        let mut dest = Vec::with_capacity(RAW0.len());
-        expected.tokio_write_unencrypted_server(&mut std::io::Cursor::new(&mut dest)).await.unwrap();
-
-        assert_eq!(dest, RAW0);
-    }
-
-    // Generated from `wow_message_parser/wowm/world/spell/smsg_spell_delayed.wowm` line 8.
+    // Generated from `wow_message_parser/wowm/world/spell/smsg_spell_delayed.wowm` line 15.
     #[cfg(feature = "async-std")]
     #[cfg_attr(feature = "async-std", async_std::test)]
     async fn astd_smsg_spell_delayed0() {

@@ -2,7 +2,14 @@ smsg SMSG_SPELL_DELAYED = 0x01E2 {
     Guid guid;
     u32 delay_time;
 } {
-    versions = "1 2 3";
+    versions = "1 2";
+}
+
+smsg SMSG_SPELL_DELAYED = 0x01E2 {
+    PackedGuid guid;
+    u32 delay_time;
+} {
+    versions = "3.3.5";
 }
 
 test SMSG_SPELL_DELAYED {

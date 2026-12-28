@@ -12045,6 +12045,7 @@ impl ServerOpcodeMessage {
             Self::SMSG_ENCHANTMENTLOG(c) => crate::Message::to_test_case_string(c.as_ref()),
             Self::SMSG_PAUSE_MIRROR_TIMER(c) => crate::Message::to_test_case_string(c),
             Self::SMSG_GAMEOBJECT_PAGETEXT(c) => crate::Message::to_test_case_string(c),
+            Self::SMSG_SPELL_DELAYED(c) => crate::Message::to_test_case_string(c.as_ref()),
             Self::SMSG_QUEST_POI_QUERY_RESPONSE(c) => crate::Message::to_test_case_string(c.as_ref()),
             Self::SMSG_ITEM_TIME_UPDATE(c) => crate::Message::to_test_case_string(c.as_ref()),
             Self::SMSG_ITEM_ENCHANT_TIME_UPDATE(c) => crate::Message::to_test_case_string(c.as_ref()),

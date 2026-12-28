@@ -22298,9 +22298,9 @@
       },
       "messages": 907,
       "implemented_messages": 907,
-      "messages_with_tests": 209,
+      "messages_with_tests": 208,
       "implemented_percentage": 100.0,
-      "tests_percentage": 23.043
+      "tests_percentage": 22.932745
     }
   ],
   "integer_type_information": {
@@ -551091,8 +551091,8 @@
         },
         "sizes": {
           "constant_sized": false,
-          "minimum_size": 7,
-          "maximum_size": 15
+          "minimum_size": 6,
+          "maximum_size": 14
         },
         "members": [
           {
@@ -551154,21 +551154,6 @@
               "used_as_size_in": null,
               "size_of_fields_before_size": null,
               "used_in_if": true,
-              "tags": {}
-            }
-          },
-          {
-            "struct_member_tag": "Definition",
-            "struct_member_content": {
-              "name": "multiple_casts",
-              "data_type": {
-                "data_type_tag": "Bool",
-                "integer_type": "U8"
-              },
-              "constant_value": null,
-              "used_as_size_in": null,
-              "size_of_fields_before_size": null,
-              "used_in_if": false,
               "tags": {}
             }
           },
@@ -551932,7 +551917,7 @@
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/spell/smsg_cast_failed.wowm",
           "start_position": 22,
-          "end_position": 61
+          "end_position": 60
         },
         "only_has_io_error": false,
         "has_manual_size_field": false,
@@ -552087,11 +552072,6 @@
             "is_elseif_flag": false,
             "enum_part_of_separate_statements": false,
             "definer_type": "Enum"
-          },
-          {
-            "name": "multiple_casts",
-            "is_elseif_flag": false,
-            "enum_part_of_separate_statements": false
           }
         ],
         "optional": null
@@ -615254,12 +615234,6 @@
                   "minor": null,
                   "patch": null,
                   "build": null
-                },
-                {
-                  "major": 3,
-                  "minor": null,
-                  "patch": null,
-                  "build": null
                 }
               ]
             }
@@ -615328,8 +615302,8 @@
             },
             "file_info": {
               "file_name": "wow_message_parser/wowm/world/spell/smsg_spell_delayed.wowm",
-              "start_position": 8,
-              "end_position": 18
+              "start_position": 15,
+              "end_position": 25
             }
           }
         ],
@@ -615337,6 +615311,87 @@
           "file_name": "wow_message_parser/wowm/world/spell/smsg_spell_delayed.wowm",
           "start_position": 1,
           "end_position": 6
+        },
+        "only_has_io_error": true,
+        "has_manual_size_field": false,
+        "manual_size_subtraction": null,
+        "prepared_objects": [
+          {
+            "name": "guid",
+            "is_elseif_flag": false,
+            "enum_part_of_separate_statements": false
+          },
+          {
+            "name": "delay_time",
+            "is_elseif_flag": false,
+            "enum_part_of_separate_statements": false
+          }
+        ],
+        "optional": null
+      },
+      {
+        "name": "SMSG_SPELL_DELAYED",
+        "object_type": {
+          "container_type_tag": "SMsg",
+          "opcode": 482
+        },
+        "sizes": {
+          "constant_sized": false,
+          "minimum_size": 5,
+          "maximum_size": 13
+        },
+        "members": [
+          {
+            "struct_member_tag": "Definition",
+            "struct_member_content": {
+              "name": "guid",
+              "data_type": {
+                "data_type_tag": "PackedGuid"
+              },
+              "constant_value": null,
+              "used_as_size_in": null,
+              "size_of_fields_before_size": null,
+              "used_in_if": false,
+              "tags": {}
+            }
+          },
+          {
+            "struct_member_tag": "Definition",
+            "struct_member_content": {
+              "name": "delay_time",
+              "data_type": {
+                "data_type_tag": "Integer",
+                "integer_type": "U32"
+              },
+              "constant_value": null,
+              "used_as_size_in": null,
+              "size_of_fields_before_size": null,
+              "used_in_if": false,
+              "tags": {}
+            }
+          }
+        ],
+        "tags": {
+          "version": {
+            "version_type_tag": "world",
+            "version_type": {
+              "world_version_tag": "specific",
+              "versions": [
+                {
+                  "major": 3,
+                  "minor": 3,
+                  "patch": 5,
+                  "build": null
+                }
+              ]
+            }
+          }
+        },
+        "tests": [],
+        "file_info": {
+          "file_name": "wow_message_parser/wowm/world/spell/smsg_spell_delayed.wowm",
+          "start_position": 8,
+          "end_position": 13
         },
         "only_has_io_error": true,
         "has_manual_size_field": false,

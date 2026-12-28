@@ -23,7 +23,6 @@ smsg SMSG_CAST_FAILED = 0x0130 {
     u8 cast_count;
     Spell id;
     SpellCastResult result;
-    Bool multiple_casts;
     if (result == REQUIRES_SPELL_FOCUS) {
         u32 spell_focus;
     } else if (result == REQUIRES_AREA) {

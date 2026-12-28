@@ -10,7 +10,6 @@ use crate::wrath::{
 ///     u8 cast_count;
 ///     Spell id;
 ///     SpellCastResult result;
-///     Bool multiple_casts;
 ///     if (result == REQUIRES_SPELL_FOCUS) {
 ///         u32 spell_focus;
 ///     }
@@ -62,13 +61,12 @@ pub struct SMSG_CAST_FAILED {
     pub cast_count: u8,
     pub id: u32,
     pub result: SMSG_CAST_FAILED_SpellCastResult,
-    pub multiple_casts: bool,
 }
 
 impl crate::private::Sealed for SMSG_CAST_FAILED {}
 impl SMSG_CAST_FAILED {
     fn read_inner(mut r: &mut &[u8], body_size: u32) -> Result<Self, crate::errors::ParseErrorKind> {
-        if !(7..=15).contains(&body_size) {
+        if !(6..=14).contains(&body_size) {
             return Err(crate::errors::ParseErrorKind::InvalidSize);
         }
 
@@ -80,9 +78,6 @@ impl SMSG_CAST_FAILED {
 
         // result: SpellCastResult
         let result = crate::util::read_u8_le(&mut r)?.try_into()?;
-
-        // multiple_casts: Bool
-        let multiple_casts = crate::util::read_bool_u8(&mut r)?;
 
         let result_if = match result {
             SpellCastResult::Success => SMSG_CAST_FAILED_SpellCastResult::Success,
@@ -416,7 +411,6 @@ impl SMSG_CAST_FAILED {
             cast_count,
             id,
             result: result_if,
-            multiple_casts,
         })
     }
 
@@ -442,7 +436,6 @@ impl crate::Message for SMSG_CAST_FAILED {
         writeln!(s, "    cast_count = {};", self.cast_count).unwrap();
         writeln!(s, "    id = {};", self.id).unwrap();
         writeln!(s, "    result = {};", SpellCastResult::try_from(self.result.as_int()).unwrap().as_test_case_value()).unwrap();
-        writeln!(s, "    multiple_casts = {};", if self.multiple_casts { "TRUE" } else { "FALSE" }).unwrap();
         match &self.result {
             crate::wrath::SMSG_CAST_FAILED_SpellCastResult::EquippedItemClass {
                 item_class,
@@ -554,7 +547,6 @@ impl crate::Message for SMSG_CAST_FAILED {
         crate::util::write_bytes(&mut s, &mut bytes, 1, "cast_count", "    ");
         crate::util::write_bytes(&mut s, &mut bytes, 4, "id", "    ");
         crate::util::write_bytes(&mut s, &mut bytes, 1, "result", "    ");
-        crate::util::write_bytes(&mut s, &mut bytes, 1, "multiple_casts", "    ");
         match &self.result {
             crate::wrath::SMSG_CAST_FAILED_SpellCastResult::EquippedItemClass {
                 item_class,
@@ -674,9 +666,6 @@ impl crate::Message for SMSG_CAST_FAILED {
 
         // result: SpellCastResult
         w.write_all(&(self.result.as_int().to_le_bytes()))?;
-
-        // multiple_casts: Bool
-        w.write_all(u8::from(self.multiple_casts).to_le_bytes().as_slice())?;
 
         match &self.result {
             SMSG_CAST_FAILED_SpellCastResult::EquippedItemClass {
@@ -828,7 +817,6 @@ impl SMSG_CAST_FAILED {
         1 // cast_count: u8
         + 4 // id: Spell
         + self.result.size() // result: SMSG_CAST_FAILED_SpellCastResult
-        + 1 // multiple_casts: Bool
     }
 }
 
