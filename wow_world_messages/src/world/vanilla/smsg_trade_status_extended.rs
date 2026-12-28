@@ -1,6 +1,5 @@
 use std::io::{Read, Write};
 
-use crate::Guid;
 use crate::shared::gold_vanilla_tbc_wrath::Gold;
 use crate::vanilla::TradeSlot;
 
@@ -82,87 +81,6 @@ impl crate::Message for SMSG_TRADE_STATUS_EXTENDED {
         "SMSG_TRADE_STATUS_EXTENDED"
     }
 
-    #[cfg(feature = "print-testcase")]
-    fn to_test_case_string(&self) -> Option<String> {
-        use std::fmt::Write;
-        use crate::traits::Message;
-
-        let mut s = String::new();
-
-        writeln!(s, "test SMSG_TRADE_STATUS_EXTENDED {{").unwrap();
-        // Members
-        writeln!(s, "    self_player = {};", if self.self_player { "TRUE" } else { "FALSE" }).unwrap();
-        writeln!(s, "    trade_slot_count1 = {};", self.trade_slot_count1).unwrap();
-        writeln!(s, "    trade_slot_count2 = {};", self.trade_slot_count2).unwrap();
-        writeln!(s, "    money_in_trade = {};", self.money_in_trade.as_int()).unwrap();
-        writeln!(s, "    spell_on_lowest_slot = {};", self.spell_on_lowest_slot).unwrap();
-        writeln!(s, "    trade_slots = [").unwrap();
-        for v in self.trade_slots.as_slice() {
-            writeln!(s, "        {{").unwrap();
-            // Members
-            writeln!(s, "            trade_slot_number = {};", v.trade_slot_number).unwrap();
-            writeln!(s, "            item = {};", v.item).unwrap();
-            writeln!(s, "            display_id = {};", v.display_id).unwrap();
-            writeln!(s, "            stack_count = {};", v.stack_count).unwrap();
-            writeln!(s, "            wrapped = {};", if v.wrapped { "TRUE" } else { "FALSE" }).unwrap();
-            writeln!(s, "            gift_wrapper = {};", v.gift_wrapper.guid()).unwrap();
-            writeln!(s, "            enchantment = {};", v.enchantment).unwrap();
-            writeln!(s, "            item_creator = {};", v.item_creator.guid()).unwrap();
-            writeln!(s, "            spell_charges = {};", v.spell_charges).unwrap();
-            writeln!(s, "            item_suffix_factor = {};", v.item_suffix_factor).unwrap();
-            writeln!(s, "            item_random_properties_id = {};", v.item_random_properties_id).unwrap();
-            writeln!(s, "            lock_id = {};", v.lock_id).unwrap();
-            writeln!(s, "            max_durability = {};", v.max_durability).unwrap();
-            writeln!(s, "            durability = {};", v.durability).unwrap();
-
-            writeln!(s, "        }},").unwrap();
-        }
-        writeln!(s, "    ];").unwrap();
-
-        writeln!(s, "}} [").unwrap();
-
-        let [a, b] = 446_u16.to_be_bytes();
-        writeln!(s, "    {a:#04X}, {b:#04X}, /* size */").unwrap();
-        let [a, b] = 289_u16.to_le_bytes();
-        writeln!(s, "    {a:#04X}, {b:#04X}, /* opcode */").unwrap();
-        let mut bytes: Vec<u8> = Vec::new();
-        self.write_into_vec(&mut bytes).unwrap();
-        let mut bytes = bytes.into_iter();
-
-        crate::util::write_bytes(&mut s, &mut bytes, 1, "self_player", "    ");
-        crate::util::write_bytes(&mut s, &mut bytes, 4, "trade_slot_count1", "    ");
-        crate::util::write_bytes(&mut s, &mut bytes, 4, "trade_slot_count2", "    ");
-        crate::util::write_bytes(&mut s, &mut bytes, 4, "money_in_trade", "    ");
-        crate::util::write_bytes(&mut s, &mut bytes, 4, "spell_on_lowest_slot", "    ");
-        writeln!(s, "    /* trade_slots: TradeSlot[7] start */").unwrap();
-        for (i, v) in self.trade_slots.iter().enumerate() {
-            writeln!(s, "    /* trade_slots: TradeSlot[7] {i} start */").unwrap();
-            crate::util::write_bytes(&mut s, &mut bytes, 1, "trade_slot_number", "        ");
-            crate::util::write_bytes(&mut s, &mut bytes, 4, "item", "        ");
-            crate::util::write_bytes(&mut s, &mut bytes, 4, "display_id", "        ");
-            crate::util::write_bytes(&mut s, &mut bytes, 4, "stack_count", "        ");
-            crate::util::write_bytes(&mut s, &mut bytes, 4, "wrapped", "        ");
-            crate::util::write_bytes(&mut s, &mut bytes, 8, "gift_wrapper", "        ");
-            crate::util::write_bytes(&mut s, &mut bytes, 4, "enchantment", "        ");
-            crate::util::write_bytes(&mut s, &mut bytes, 8, "item_creator", "        ");
-            crate::util::write_bytes(&mut s, &mut bytes, 4, "spell_charges", "        ");
-            crate::util::write_bytes(&mut s, &mut bytes, 4, "item_suffix_factor", "        ");
-            crate::util::write_bytes(&mut s, &mut bytes, 4, "item_random_properties_id", "        ");
-            crate::util::write_bytes(&mut s, &mut bytes, 4, "lock_id", "        ");
-            crate::util::write_bytes(&mut s, &mut bytes, 4, "max_durability", "        ");
-            crate::util::write_bytes(&mut s, &mut bytes, 4, "durability", "        ");
-            writeln!(s, "    /* trade_slots: TradeSlot[7] {i} end */").unwrap();
-        }
-        writeln!(s, "    /* trade_slots: TradeSlot[7] end */").unwrap();
-
-
-        writeln!(s, "] {{").unwrap();
-        writeln!(s, "    versions = \"{}\";", std::env::var("WOWM_TEST_CASE_WORLD_VERSION").unwrap_or("1.12".to_string())).unwrap();
-        writeln!(s, "}}\n").unwrap();
-
-        Some(s)
-    }
-
     fn size_without_header(&self) -> u32 {
         444
     }
@@ -199,4 +117,240 @@ impl crate::Message for SMSG_TRADE_STATUS_EXTENDED {
 
 #[cfg(feature = "vanilla")]
 impl crate::vanilla::ServerMessage for SMSG_TRADE_STATUS_EXTENDED {}
+
+#[cfg(test)]
+mod test {
+    #![allow(clippy::missing_const_for_fn)]
+    use super::*;
+    use super::super::*;
+    use crate::vanilla::opcodes::ServerOpcodeMessage;
+    use crate::Guid;
+    use crate::vanilla::*;
+
+    const HEADER_SIZE: usize = 2 + 2;
+    const RAW0: [u8; 448] = [ 0x01, 0xBE, 0x21, 0x01, 0x01, 0x07, 0x00, 0x00, 0x00,
+         0x07, 0x00, 0x00, 0x00, 0x10, 0x27, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+         0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+         0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+         0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+         0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+         0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+         0x00, 0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+         0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+         0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+         0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+         0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+         0x00, 0x00, 0x02, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+         0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+         0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+         0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+         0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+         0x00, 0x00, 0x00, 0x03, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+         0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+         0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+         0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+         0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+         0x00, 0x00, 0x00, 0x00, 0x04, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+         0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+         0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+         0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+         0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+         0x00, 0x00, 0x00, 0x00, 0x00, 0x05, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+         0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+         0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+         0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+         0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+         0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x06, 0x00, 0x00, 0x00, 0x00, 0x00,
+         0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+         0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+         0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+         0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+         0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, ];
+
+    pub(crate) fn expected0() -> SMSG_TRADE_STATUS_EXTENDED {
+        SMSG_TRADE_STATUS_EXTENDED {
+            self_player: true, 
+            trade_slot_count1: 0x7,
+            trade_slot_count2: 0x7,
+            money_in_trade: Gold::try_from(0x2710).unwrap(),
+            spell_on_lowest_slot: 0x0,
+            trade_slots: [
+                TradeSlot {
+                    trade_slot_number: 0x0,
+                    item: 0x0,
+                    display_id: 0x0,
+                    stack_count: 0x0,
+                    wrapped: false, 
+                    gift_wrapper: Guid::new(0x0),
+                    enchantment: 0x0,
+                    item_creator: Guid::new(0x0),
+                    spell_charges: 0x0,
+                    item_suffix_factor: 0x0,
+                    item_random_properties_id: 0x0,
+                    lock_id: 0x0,
+                    max_durability: 0x0,
+                    durability: 0x0,
+                },
+                TradeSlot {
+                    trade_slot_number: 0x1,
+                    item: 0x0,
+                    display_id: 0x0,
+                    stack_count: 0x0,
+                    wrapped: false, 
+                    gift_wrapper: Guid::new(0x0),
+                    enchantment: 0x0,
+                    item_creator: Guid::new(0x0),
+                    spell_charges: 0x0,
+                    item_suffix_factor: 0x0,
+                    item_random_properties_id: 0x0,
+                    lock_id: 0x0,
+                    max_durability: 0x0,
+                    durability: 0x0,
+                },
+                TradeSlot {
+                    trade_slot_number: 0x2,
+                    item: 0x0,
+                    display_id: 0x0,
+                    stack_count: 0x0,
+                    wrapped: false, 
+                    gift_wrapper: Guid::new(0x0),
+                    enchantment: 0x0,
+                    item_creator: Guid::new(0x0),
+                    spell_charges: 0x0,
+                    item_suffix_factor: 0x0,
+                    item_random_properties_id: 0x0,
+                    lock_id: 0x0,
+                    max_durability: 0x0,
+                    durability: 0x0,
+                },
+                TradeSlot {
+                    trade_slot_number: 0x3,
+                    item: 0x0,
+                    display_id: 0x0,
+                    stack_count: 0x0,
+                    wrapped: false, 
+                    gift_wrapper: Guid::new(0x0),
+                    enchantment: 0x0,
+                    item_creator: Guid::new(0x0),
+                    spell_charges: 0x0,
+                    item_suffix_factor: 0x0,
+                    item_random_properties_id: 0x0,
+                    lock_id: 0x0,
+                    max_durability: 0x0,
+                    durability: 0x0,
+                },
+                TradeSlot {
+                    trade_slot_number: 0x4,
+                    item: 0x0,
+                    display_id: 0x0,
+                    stack_count: 0x0,
+                    wrapped: false, 
+                    gift_wrapper: Guid::new(0x0),
+                    enchantment: 0x0,
+                    item_creator: Guid::new(0x0),
+                    spell_charges: 0x0,
+                    item_suffix_factor: 0x0,
+                    item_random_properties_id: 0x0,
+                    lock_id: 0x0,
+                    max_durability: 0x0,
+                    durability: 0x0,
+                },
+                TradeSlot {
+                    trade_slot_number: 0x5,
+                    item: 0x0,
+                    display_id: 0x0,
+                    stack_count: 0x0,
+                    wrapped: false, 
+                    gift_wrapper: Guid::new(0x0),
+                    enchantment: 0x0,
+                    item_creator: Guid::new(0x0),
+                    spell_charges: 0x0,
+                    item_suffix_factor: 0x0,
+                    item_random_properties_id: 0x0,
+                    lock_id: 0x0,
+                    max_durability: 0x0,
+                    durability: 0x0,
+                },
+                TradeSlot {
+                    trade_slot_number: 0x6,
+                    item: 0x0,
+                    display_id: 0x0,
+                    stack_count: 0x0,
+                    wrapped: false, 
+                    gift_wrapper: Guid::new(0x0),
+                    enchantment: 0x0,
+                    item_creator: Guid::new(0x0),
+                    spell_charges: 0x0,
+                    item_suffix_factor: 0x0,
+                    item_random_properties_id: 0x0,
+                    lock_id: 0x0,
+                    max_durability: 0x0,
+                    durability: 0x0,
+                },
+            ],
+        }
+
+    }
+
+    // Generated from `wow_message_parser/wowm/world/trade/smsg_trade_status_extended.wowm` line 82.
+    #[cfg(feature = "sync")]
+    #[cfg_attr(feature = "sync", test)]
+    fn smsg_trade_status_extended0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::read_unencrypted(&mut std::io::Cursor::new(&RAW0)).unwrap();
+        let t = match t {
+            ServerOpcodeMessage::SMSG_TRADE_STATUS_EXTENDED(t) => t,
+            opcode => panic!("incorrect opcode. Expected SMSG_TRADE_STATUS_EXTENDED, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(444 + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.write_unencrypted_server(&mut std::io::Cursor::new(&mut dest)).unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+    // Generated from `wow_message_parser/wowm/world/trade/smsg_trade_status_extended.wowm` line 82.
+    #[cfg(feature = "tokio")]
+    #[cfg_attr(feature = "tokio", tokio::test)]
+    async fn tokio_smsg_trade_status_extended0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::tokio_read_unencrypted(&mut std::io::Cursor::new(&RAW0)).await.unwrap();
+        let t = match t {
+            ServerOpcodeMessage::SMSG_TRADE_STATUS_EXTENDED(t) => t,
+            opcode => panic!("incorrect opcode. Expected SMSG_TRADE_STATUS_EXTENDED, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(444 + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.tokio_write_unencrypted_server(&mut std::io::Cursor::new(&mut dest)).await.unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+    // Generated from `wow_message_parser/wowm/world/trade/smsg_trade_status_extended.wowm` line 82.
+    #[cfg(feature = "async-std")]
+    #[cfg_attr(feature = "async-std", async_std::test)]
+    async fn astd_smsg_trade_status_extended0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::astd_read_unencrypted(&mut async_std::io::Cursor::new(&RAW0)).await.unwrap();
+        let t = match t {
+            ServerOpcodeMessage::SMSG_TRADE_STATUS_EXTENDED(t) => t,
+            opcode => panic!("incorrect opcode. Expected SMSG_TRADE_STATUS_EXTENDED, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(444 + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.astd_write_unencrypted_server(&mut async_std::io::Cursor::new(&mut dest)).await.unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+}
 

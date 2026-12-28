@@ -60,6 +60,16 @@ is equal to `NOT_ON_TAPLIST`:
 | ------ | ----------------- | ---- | ---- | ------- |
 | 0x19 | 1 / - | u8 | slot | Trade slot -1 here clears CGTradeInfo::m_tradeMoney |
 
+### Examples
+
+#### Example 1
+
+```c
+0, 14, // size
+32, 1, // opcode (288)
+1, 0, 0, 0, // status: TradeStatus BEGIN_TRADE (1)
+2, 0, 0, 0, 0, 0, 0, 0, // unknown1: Guid
+```
 ## Client Version 2.4.3
 
 ### Wowm Representation

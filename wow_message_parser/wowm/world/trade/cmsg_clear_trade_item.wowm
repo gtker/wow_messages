@@ -1,5 +1,15 @@
-#tag_all versions "1 2 3";
-
 cmsg CMSG_CLEAR_TRADE_ITEM = 0x011E {
     u8 trade_slot;
+} {
+    versions = "1 2 3";
+}
+
+test CMSG_CLEAR_TRADE_ITEM {
+    trade_slot = 0;
+} [
+    0x00, 0x05, /* size */
+    0x1E, 0x01, 0x00, 0x00, /* opcode */
+    0x00, /* trade_slot */
+] {
+    versions = "1.12";
 }

@@ -1,7 +1,21 @@
-#tag_all versions "1 2 3";
-
 cmsg CMSG_SET_TRADE_ITEM = 0x011D {
     u8 trade_slot;
     u8 bag;
     u8 slot;
+} {
+    versions = "1 2 3";
+}
+
+test CMSG_SET_TRADE_ITEM {
+    trade_slot = 0;
+    bag = 255;
+    slot = 28;
+} [
+    0x00, 0x07, /* size */
+    0x1D, 0x01, 0x00, 0x00, /* opcode */
+    0x00, /* trade_slot */
+    0xFF, /* bag */
+    0x1C, /* slot */
+] {
+    versions = "1.12";
 }

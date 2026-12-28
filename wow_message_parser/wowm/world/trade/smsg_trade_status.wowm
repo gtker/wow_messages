@@ -298,3 +298,15 @@ smsg SMSG_TRADE_STATUS = 0x0120 {
 } {
     paste_versions = "1.12 2.4.3 3.3.5";
 }
+
+test SMSG_TRADE_STATUS {
+    status = BEGIN_TRADE;
+    unknown1 = 2;
+} [
+    0x00, 0x0E, /* size */
+    0x20, 0x01, /* opcode */
+    0x01, 0x00, 0x00, 0x00, /* status */
+    0x02, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, /* unknown1 */
+] {
+    versions = "1.12";
+}

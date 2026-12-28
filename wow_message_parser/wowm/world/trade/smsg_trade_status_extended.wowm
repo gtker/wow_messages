@@ -78,3 +78,249 @@ smsg SMSG_TRADE_STATUS_EXTENDED = 0x0121 {
 } {
     versions = "2.4.3 3";
 }
+
+test SMSG_TRADE_STATUS_EXTENDED {
+    self_player = TRUE;
+    trade_slot_count1 = 7;
+    trade_slot_count2 = 7;
+    money_in_trade = 10000;
+    spell_on_lowest_slot = 0;
+    trade_slots = [
+        {
+            trade_slot_number = 0;
+            item = 0;
+            display_id = 0;
+            stack_count = 0;
+            wrapped = FALSE;
+            gift_wrapper = 0;
+            enchantment = 0;
+            item_creator = 0;
+            spell_charges = 0;
+            item_suffix_factor = 0;
+            item_random_properties_id = 0;
+            lock_id = 0;
+            max_durability = 0;
+            durability = 0;
+        },
+        {
+            trade_slot_number = 1;
+            item = 0;
+            display_id = 0;
+            stack_count = 0;
+            wrapped = FALSE;
+            gift_wrapper = 0;
+            enchantment = 0;
+            item_creator = 0;
+            spell_charges = 0;
+            item_suffix_factor = 0;
+            item_random_properties_id = 0;
+            lock_id = 0;
+            max_durability = 0;
+            durability = 0;
+        },
+        {
+            trade_slot_number = 2;
+            item = 0;
+            display_id = 0;
+            stack_count = 0;
+            wrapped = FALSE;
+            gift_wrapper = 0;
+            enchantment = 0;
+            item_creator = 0;
+            spell_charges = 0;
+            item_suffix_factor = 0;
+            item_random_properties_id = 0;
+            lock_id = 0;
+            max_durability = 0;
+            durability = 0;
+        },
+        {
+            trade_slot_number = 3;
+            item = 0;
+            display_id = 0;
+            stack_count = 0;
+            wrapped = FALSE;
+            gift_wrapper = 0;
+            enchantment = 0;
+            item_creator = 0;
+            spell_charges = 0;
+            item_suffix_factor = 0;
+            item_random_properties_id = 0;
+            lock_id = 0;
+            max_durability = 0;
+            durability = 0;
+        },
+        {
+            trade_slot_number = 4;
+            item = 0;
+            display_id = 0;
+            stack_count = 0;
+            wrapped = FALSE;
+            gift_wrapper = 0;
+            enchantment = 0;
+            item_creator = 0;
+            spell_charges = 0;
+            item_suffix_factor = 0;
+            item_random_properties_id = 0;
+            lock_id = 0;
+            max_durability = 0;
+            durability = 0;
+        },
+        {
+            trade_slot_number = 5;
+            item = 0;
+            display_id = 0;
+            stack_count = 0;
+            wrapped = FALSE;
+            gift_wrapper = 0;
+            enchantment = 0;
+            item_creator = 0;
+            spell_charges = 0;
+            item_suffix_factor = 0;
+            item_random_properties_id = 0;
+            lock_id = 0;
+            max_durability = 0;
+            durability = 0;
+        },
+        {
+            trade_slot_number = 6;
+            item = 0;
+            display_id = 0;
+            stack_count = 0;
+            wrapped = FALSE;
+            gift_wrapper = 0;
+            enchantment = 0;
+            item_creator = 0;
+            spell_charges = 0;
+            item_suffix_factor = 0;
+            item_random_properties_id = 0;
+            lock_id = 0;
+            max_durability = 0;
+            durability = 0;
+        },
+    ];
+} [
+    0x01, 0xBE, /* size */
+    0x21, 0x01, /* opcode */
+    0x01, /* self_player */
+    0x07, 0x00, 0x00, 0x00, /* trade_slot_count1 */
+    0x07, 0x00, 0x00, 0x00, /* trade_slot_count2 */
+    0x10, 0x27, 0x00, 0x00, /* money_in_trade */
+    0x00, 0x00, 0x00, 0x00, /* spell_on_lowest_slot */
+    /* trade_slots: TradeSlot[7] start */
+    /* trade_slots: TradeSlot[7] 0 start */
+    0x00, /* trade_slot_number */
+    0x00, 0x00, 0x00, 0x00, /* item */
+    0x00, 0x00, 0x00, 0x00, /* display_id */
+    0x00, 0x00, 0x00, 0x00, /* stack_count */
+    0x00, 0x00, 0x00, 0x00, /* wrapped */
+    0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, /* gift_wrapper */
+    0x00, 0x00, 0x00, 0x00, /* enchantment */
+    0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, /* item_creator */
+    0x00, 0x00, 0x00, 0x00, /* spell_charges */
+    0x00, 0x00, 0x00, 0x00, /* item_suffix_factor */
+    0x00, 0x00, 0x00, 0x00, /* item_random_properties_id */
+    0x00, 0x00, 0x00, 0x00, /* lock_id */
+    0x00, 0x00, 0x00, 0x00, /* max_durability */
+    0x00, 0x00, 0x00, 0x00, /* durability */
+    /* trade_slots: TradeSlot[7] 0 end */
+    /* trade_slots: TradeSlot[7] 1 start */
+    0x01, /* trade_slot_number */
+    0x00, 0x00, 0x00, 0x00, /* item */
+    0x00, 0x00, 0x00, 0x00, /* display_id */
+    0x00, 0x00, 0x00, 0x00, /* stack_count */
+    0x00, 0x00, 0x00, 0x00, /* wrapped */
+    0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, /* gift_wrapper */
+    0x00, 0x00, 0x00, 0x00, /* enchantment */
+    0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, /* item_creator */
+    0x00, 0x00, 0x00, 0x00, /* spell_charges */
+    0x00, 0x00, 0x00, 0x00, /* item_suffix_factor */
+    0x00, 0x00, 0x00, 0x00, /* item_random_properties_id */
+    0x00, 0x00, 0x00, 0x00, /* lock_id */
+    0x00, 0x00, 0x00, 0x00, /* max_durability */
+    0x00, 0x00, 0x00, 0x00, /* durability */
+    /* trade_slots: TradeSlot[7] 1 end */
+    /* trade_slots: TradeSlot[7] 2 start */
+    0x02, /* trade_slot_number */
+    0x00, 0x00, 0x00, 0x00, /* item */
+    0x00, 0x00, 0x00, 0x00, /* display_id */
+    0x00, 0x00, 0x00, 0x00, /* stack_count */
+    0x00, 0x00, 0x00, 0x00, /* wrapped */
+    0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, /* gift_wrapper */
+    0x00, 0x00, 0x00, 0x00, /* enchantment */
+    0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, /* item_creator */
+    0x00, 0x00, 0x00, 0x00, /* spell_charges */
+    0x00, 0x00, 0x00, 0x00, /* item_suffix_factor */
+    0x00, 0x00, 0x00, 0x00, /* item_random_properties_id */
+    0x00, 0x00, 0x00, 0x00, /* lock_id */
+    0x00, 0x00, 0x00, 0x00, /* max_durability */
+    0x00, 0x00, 0x00, 0x00, /* durability */
+    /* trade_slots: TradeSlot[7] 2 end */
+    /* trade_slots: TradeSlot[7] 3 start */
+    0x03, /* trade_slot_number */
+    0x00, 0x00, 0x00, 0x00, /* item */
+    0x00, 0x00, 0x00, 0x00, /* display_id */
+    0x00, 0x00, 0x00, 0x00, /* stack_count */
+    0x00, 0x00, 0x00, 0x00, /* wrapped */
+    0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, /* gift_wrapper */
+    0x00, 0x00, 0x00, 0x00, /* enchantment */
+    0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, /* item_creator */
+    0x00, 0x00, 0x00, 0x00, /* spell_charges */
+    0x00, 0x00, 0x00, 0x00, /* item_suffix_factor */
+    0x00, 0x00, 0x00, 0x00, /* item_random_properties_id */
+    0x00, 0x00, 0x00, 0x00, /* lock_id */
+    0x00, 0x00, 0x00, 0x00, /* max_durability */
+    0x00, 0x00, 0x00, 0x00, /* durability */
+    /* trade_slots: TradeSlot[7] 3 end */
+    /* trade_slots: TradeSlot[7] 4 start */
+    0x04, /* trade_slot_number */
+    0x00, 0x00, 0x00, 0x00, /* item */
+    0x00, 0x00, 0x00, 0x00, /* display_id */
+    0x00, 0x00, 0x00, 0x00, /* stack_count */
+    0x00, 0x00, 0x00, 0x00, /* wrapped */
+    0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, /* gift_wrapper */
+    0x00, 0x00, 0x00, 0x00, /* enchantment */
+    0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, /* item_creator */
+    0x00, 0x00, 0x00, 0x00, /* spell_charges */
+    0x00, 0x00, 0x00, 0x00, /* item_suffix_factor */
+    0x00, 0x00, 0x00, 0x00, /* item_random_properties_id */
+    0x00, 0x00, 0x00, 0x00, /* lock_id */
+    0x00, 0x00, 0x00, 0x00, /* max_durability */
+    0x00, 0x00, 0x00, 0x00, /* durability */
+    /* trade_slots: TradeSlot[7] 4 end */
+    /* trade_slots: TradeSlot[7] 5 start */
+    0x05, /* trade_slot_number */
+    0x00, 0x00, 0x00, 0x00, /* item */
+    0x00, 0x00, 0x00, 0x00, /* display_id */
+    0x00, 0x00, 0x00, 0x00, /* stack_count */
+    0x00, 0x00, 0x00, 0x00, /* wrapped */
+    0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, /* gift_wrapper */
+    0x00, 0x00, 0x00, 0x00, /* enchantment */
+    0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, /* item_creator */
+    0x00, 0x00, 0x00, 0x00, /* spell_charges */
+    0x00, 0x00, 0x00, 0x00, /* item_suffix_factor */
+    0x00, 0x00, 0x00, 0x00, /* item_random_properties_id */
+    0x00, 0x00, 0x00, 0x00, /* lock_id */
+    0x00, 0x00, 0x00, 0x00, /* max_durability */
+    0x00, 0x00, 0x00, 0x00, /* durability */
+    /* trade_slots: TradeSlot[7] 5 end */
+    /* trade_slots: TradeSlot[7] 6 start */
+    0x06, /* trade_slot_number */
+    0x00, 0x00, 0x00, 0x00, /* item */
+    0x00, 0x00, 0x00, 0x00, /* display_id */
+    0x00, 0x00, 0x00, 0x00, /* stack_count */
+    0x00, 0x00, 0x00, 0x00, /* wrapped */
+    0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, /* gift_wrapper */
+    0x00, 0x00, 0x00, 0x00, /* enchantment */
+    0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, /* item_creator */
+    0x00, 0x00, 0x00, 0x00, /* spell_charges */
+    0x00, 0x00, 0x00, 0x00, /* item_suffix_factor */
+    0x00, 0x00, 0x00, 0x00, /* item_random_properties_id */
+    0x00, 0x00, 0x00, 0x00, /* lock_id */
+    0x00, 0x00, 0x00, 0x00, /* max_durability */
+    0x00, 0x00, 0x00, 0x00, /* durability */
+    /* trade_slots: TradeSlot[7] 6 end */
+    /* trade_slots: TradeSlot[7] end */
+] {
+    versions = "1.12";
+}

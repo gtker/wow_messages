@@ -1,6 +1,16 @@
-#tag_all versions "1 2 3";
-
 cmsg CMSG_ACCEPT_TRADE = 0x011A {
     /// Skipped in vmangos and set to 1 for bots
     u32 unknown1;
+} {
+    versions = "1 2 3";
+}
+
+test CMSG_ACCEPT_TRADE {
+    unknown1 = 1;
+} [
+    0x00, 0x08, /* size */
+    0x1A, 0x01, 0x00, 0x00, /* opcode */
+    0x01, 0x00, 0x00, 0x00, /* unknown1 */
+] {
+    versions = "1.12";
 }

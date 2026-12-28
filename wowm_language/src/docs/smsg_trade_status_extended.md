@@ -37,6 +37,118 @@ SMSG have a header of 4 bytes.
 | 0x11 | 4 / Little | Spell | spell_on_lowest_slot |  |
 | 0x15 | 427 / - | [TradeSlot](tradeslot.md)[7] | trade_slots | vmangos/cmangos/mangoszero: All set to same as trade_slot_count* (7), unsure which determines how big this is. Unused slots are 0. |
 
+### Examples
+
+#### Example 1
+
+```c
+1, 190, // size
+33, 1, // opcode (289)
+1, // self_player: Bool
+7, 0, 0, 0, // trade_slot_count1: u32
+7, 0, 0, 0, // trade_slot_count2: u32
+16, 39, 0, 0, // money_in_trade: Gold
+0, 0, 0, 0, // spell_on_lowest_slot: Spell
+0, // [0].TradeSlot.trade_slot_number: u8
+0, 0, 0, 0, // [0].TradeSlot.item: Item
+0, 0, 0, 0, // [0].TradeSlot.display_id: u32
+0, 0, 0, 0, // [0].TradeSlot.stack_count: u32
+0, 0, 0, 0, // [0].TradeSlot.wrapped: Bool32
+0, 0, 0, 0, 0, 0, 0, 0, // [0].TradeSlot.gift_wrapper: Guid
+0, 0, 0, 0, // [0].TradeSlot.enchantment: u32
+0, 0, 0, 0, 0, 0, 0, 0, // [0].TradeSlot.item_creator: Guid
+0, 0, 0, 0, // [0].TradeSlot.spell_charges: u32
+0, 0, 0, 0, // [0].TradeSlot.item_suffix_factor: u32
+0, 0, 0, 0, // [0].TradeSlot.item_random_properties_id: u32
+0, 0, 0, 0, // [0].TradeSlot.lock_id: u32
+0, 0, 0, 0, // [0].TradeSlot.max_durability: u32
+0, 0, 0, 0, // [0].TradeSlot.durability: u32
+1, // [1].TradeSlot.trade_slot_number: u8
+0, 0, 0, 0, // [1].TradeSlot.item: Item
+0, 0, 0, 0, // [1].TradeSlot.display_id: u32
+0, 0, 0, 0, // [1].TradeSlot.stack_count: u32
+0, 0, 0, 0, // [1].TradeSlot.wrapped: Bool32
+0, 0, 0, 0, 0, 0, 0, 0, // [1].TradeSlot.gift_wrapper: Guid
+0, 0, 0, 0, // [1].TradeSlot.enchantment: u32
+0, 0, 0, 0, 0, 0, 0, 0, // [1].TradeSlot.item_creator: Guid
+0, 0, 0, 0, // [1].TradeSlot.spell_charges: u32
+0, 0, 0, 0, // [1].TradeSlot.item_suffix_factor: u32
+0, 0, 0, 0, // [1].TradeSlot.item_random_properties_id: u32
+0, 0, 0, 0, // [1].TradeSlot.lock_id: u32
+0, 0, 0, 0, // [1].TradeSlot.max_durability: u32
+0, 0, 0, 0, // [1].TradeSlot.durability: u32
+2, // [2].TradeSlot.trade_slot_number: u8
+0, 0, 0, 0, // [2].TradeSlot.item: Item
+0, 0, 0, 0, // [2].TradeSlot.display_id: u32
+0, 0, 0, 0, // [2].TradeSlot.stack_count: u32
+0, 0, 0, 0, // [2].TradeSlot.wrapped: Bool32
+0, 0, 0, 0, 0, 0, 0, 0, // [2].TradeSlot.gift_wrapper: Guid
+0, 0, 0, 0, // [2].TradeSlot.enchantment: u32
+0, 0, 0, 0, 0, 0, 0, 0, // [2].TradeSlot.item_creator: Guid
+0, 0, 0, 0, // [2].TradeSlot.spell_charges: u32
+0, 0, 0, 0, // [2].TradeSlot.item_suffix_factor: u32
+0, 0, 0, 0, // [2].TradeSlot.item_random_properties_id: u32
+0, 0, 0, 0, // [2].TradeSlot.lock_id: u32
+0, 0, 0, 0, // [2].TradeSlot.max_durability: u32
+0, 0, 0, 0, // [2].TradeSlot.durability: u32
+3, // [3].TradeSlot.trade_slot_number: u8
+0, 0, 0, 0, // [3].TradeSlot.item: Item
+0, 0, 0, 0, // [3].TradeSlot.display_id: u32
+0, 0, 0, 0, // [3].TradeSlot.stack_count: u32
+0, 0, 0, 0, // [3].TradeSlot.wrapped: Bool32
+0, 0, 0, 0, 0, 0, 0, 0, // [3].TradeSlot.gift_wrapper: Guid
+0, 0, 0, 0, // [3].TradeSlot.enchantment: u32
+0, 0, 0, 0, 0, 0, 0, 0, // [3].TradeSlot.item_creator: Guid
+0, 0, 0, 0, // [3].TradeSlot.spell_charges: u32
+0, 0, 0, 0, // [3].TradeSlot.item_suffix_factor: u32
+0, 0, 0, 0, // [3].TradeSlot.item_random_properties_id: u32
+0, 0, 0, 0, // [3].TradeSlot.lock_id: u32
+0, 0, 0, 0, // [3].TradeSlot.max_durability: u32
+0, 0, 0, 0, // [3].TradeSlot.durability: u32
+4, // [4].TradeSlot.trade_slot_number: u8
+0, 0, 0, 0, // [4].TradeSlot.item: Item
+0, 0, 0, 0, // [4].TradeSlot.display_id: u32
+0, 0, 0, 0, // [4].TradeSlot.stack_count: u32
+0, 0, 0, 0, // [4].TradeSlot.wrapped: Bool32
+0, 0, 0, 0, 0, 0, 0, 0, // [4].TradeSlot.gift_wrapper: Guid
+0, 0, 0, 0, // [4].TradeSlot.enchantment: u32
+0, 0, 0, 0, 0, 0, 0, 0, // [4].TradeSlot.item_creator: Guid
+0, 0, 0, 0, // [4].TradeSlot.spell_charges: u32
+0, 0, 0, 0, // [4].TradeSlot.item_suffix_factor: u32
+0, 0, 0, 0, // [4].TradeSlot.item_random_properties_id: u32
+0, 0, 0, 0, // [4].TradeSlot.lock_id: u32
+0, 0, 0, 0, // [4].TradeSlot.max_durability: u32
+0, 0, 0, 0, // [4].TradeSlot.durability: u32
+5, // [5].TradeSlot.trade_slot_number: u8
+0, 0, 0, 0, // [5].TradeSlot.item: Item
+0, 0, 0, 0, // [5].TradeSlot.display_id: u32
+0, 0, 0, 0, // [5].TradeSlot.stack_count: u32
+0, 0, 0, 0, // [5].TradeSlot.wrapped: Bool32
+0, 0, 0, 0, 0, 0, 0, 0, // [5].TradeSlot.gift_wrapper: Guid
+0, 0, 0, 0, // [5].TradeSlot.enchantment: u32
+0, 0, 0, 0, 0, 0, 0, 0, // [5].TradeSlot.item_creator: Guid
+0, 0, 0, 0, // [5].TradeSlot.spell_charges: u32
+0, 0, 0, 0, // [5].TradeSlot.item_suffix_factor: u32
+0, 0, 0, 0, // [5].TradeSlot.item_random_properties_id: u32
+0, 0, 0, 0, // [5].TradeSlot.lock_id: u32
+0, 0, 0, 0, // [5].TradeSlot.max_durability: u32
+0, 0, 0, 0, // [5].TradeSlot.durability: u32
+6, // [6].TradeSlot.trade_slot_number: u8
+0, 0, 0, 0, // [6].TradeSlot.item: Item
+0, 0, 0, 0, // [6].TradeSlot.display_id: u32
+0, 0, 0, 0, // [6].TradeSlot.stack_count: u32
+0, 0, 0, 0, // [6].TradeSlot.wrapped: Bool32
+0, 0, 0, 0, 0, 0, 0, 0, // [6].TradeSlot.gift_wrapper: Guid
+0, 0, 0, 0, // [6].TradeSlot.enchantment: u32
+0, 0, 0, 0, 0, 0, 0, 0, // [6].TradeSlot.item_creator: Guid
+0, 0, 0, 0, // [6].TradeSlot.spell_charges: u32
+0, 0, 0, 0, // [6].TradeSlot.item_suffix_factor: u32
+0, 0, 0, 0, // [6].TradeSlot.item_random_properties_id: u32
+0, 0, 0, 0, // [6].TradeSlot.lock_id: u32
+0, 0, 0, 0, // [6].TradeSlot.max_durability: u32
+0, 0, 0, 0, // [6].TradeSlot.durability: u32
+// trade_slots: TradeSlot[7]
+```
 ## Client Version 2.4.3, Client Version 3
 
 ### Wowm Representation

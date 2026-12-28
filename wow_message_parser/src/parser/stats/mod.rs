@@ -228,10 +228,7 @@ fn print_missing_tests(data: &[Data], version: MajorWorldVersion) {
         return;
     }
 
-    println!(
-        "{} Messages without definition:",
-        version.as_version_string(),
-    );
+    println!("{} Messages without tests:", version.as_version_string());
 
     for d in data {
         if d.tests == 0 {
