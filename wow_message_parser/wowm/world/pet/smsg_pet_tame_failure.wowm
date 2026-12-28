@@ -50,3 +50,13 @@ smsg SMSG_PET_TAME_FAILURE = 0x0173 {
 } {
     versions = "3.3.5";
 }
+
+test SMSG_PET_TAME_FAILURE {
+    reason = NO_PET_AVAILABLE;
+} [
+    0x00, 0x03, /* size */
+    0x73, 0x01, /* opcode */
+    0x07, /* reason */
+] {
+    versions = "1.12";
+}

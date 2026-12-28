@@ -24,6 +24,14 @@ SMSG have a header of 4 bytes.
 
 This message has no fields in the body.
 
+### Examples
+
+#### Example 1
+
+```c
+0, 2, // size
+156, 2, // opcode (668)
+```
 ## Client Version 3.3.5
 
 ### Wowm Representation

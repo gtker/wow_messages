@@ -30,3 +30,41 @@ smsg MSG_MOVE_STOP_SWIM_Server = 0x00CB {
 } {
     versions = "2.4.3";
 }
+
+test MSG_MOVE_STOP_SWIM_Client {
+    info = {
+        flags = FORWARD | JUMPING;
+        timestamp = 33934594;
+        position = {
+            x = 10026.643;
+            y = 2449.741;
+            z = 1312.0057;
+            orientation = 5.0287247;
+        };
+        fall_time = 0.0;
+        z_speed = 0.0;
+        cos_angle = 0.31108618;
+        sin_angle = -0.9503817;
+        xy_speed = 4.722222;
+    };
+} [
+    0x00, 0x30, /* size */
+    0xCB, 0x00, 0x00, 0x00, /* opcode */
+    /* info: MovementInfo start */
+    0x01, 0x20, 0x00, 0x00, /* flags */
+    0x02, 0xCD, 0x05, 0x02, /* timestamp */
+    /* position: Vector4d start */
+    0x92, 0xAA, 0x1C, 0x46, /* x */
+    0xDB, 0x1B, 0x19, 0x45, /* y */
+    0x2F, 0x00, 0xA4, 0x44, /* z */
+    0x50, 0xEB, 0xA0, 0x40, /* orientation */
+    /* position: Vector4d end */
+    0x00, 0x00, 0x00, 0x00, /* fall_time */
+    0x00, 0x00, 0x00, 0x00, /* z_speed */
+    0xB0, 0x46, 0x9F, 0x3E, /* cos_angle */
+    0x37, 0x4C, 0x73, 0xBF, /* sin_angle */
+    0x71, 0x1C, 0x97, 0x40, /* xy_speed */
+    /* info: MovementInfo end */
+] {
+    versions = "1.12";
+}

@@ -1,5 +1,15 @@
-#tag_all versions "1 2 3";
-
 cmsg MSG_LIST_STABLED_PETS_Client = 0x026F {
     Guid npc;
+} {
+    versions = "1 2 3";
+}
+
+test MSG_LIST_STABLED_PETS_Client {
+    npc = 17379391130650588393;
+} [
+    0x00, 0x0C, /* size */
+    0x6F, 0x02, 0x00, 0x00, /* opcode */
+    0xE9, 0xB4, 0x00, 0x43, 0x27, 0x00, 0x30, 0xF1, /* npc */
+] {
+    versions = "1.12";
 }

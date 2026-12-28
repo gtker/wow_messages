@@ -1,5 +1,15 @@
-#tag_all versions "1 2 3";
-
 cmsg CMSG_BUY_STABLE_SLOT = 0x0272 {
     Guid npc;
+} {
+    versions = "1 2 3";
+}
+
+test CMSG_BUY_STABLE_SLOT {
+    npc = 17379391130734474491;
+} [
+    0x00, 0x0C, /* size */
+    0x72, 0x02, 0x00, 0x00, /* opcode */
+    0xFB, 0xB4, 0x00, 0x48, 0x27, 0x00, 0x30, 0xF1, /* npc */
+] {
+    versions = "1.12";
 }

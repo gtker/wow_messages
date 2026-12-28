@@ -1,3 +1,10 @@
-#tag_all versions "1 2 3";
+cmsg CMSG_CANCEL_AUTO_REPEAT_SPELL = 0x026D {} {
+    versions = "1 2 3";
+}
 
-cmsg CMSG_CANCEL_AUTO_REPEAT_SPELL = 0x026D {}
+test CMSG_CANCEL_AUTO_REPEAT_SPELL {} [
+    0x00, 0x04, /* size */
+    0x6D, 0x02, 0x00, 0x00, /* opcode */
+] {
+    versions = "1.12";
+}

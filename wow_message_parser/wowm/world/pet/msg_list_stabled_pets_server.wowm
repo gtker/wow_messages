@@ -1,5 +1,3 @@
-#tag_all versions "1 2 3";
-
 struct StabledPet {
     u32 pet_number;
     u32 entry;
@@ -8,6 +6,8 @@ struct StabledPet {
     u32 loyalty;
     /// vmangos/mangoszero/cmangos: client slot 1 == current pet (0)
     u8 slot;
+} {
+    versions = "1 2 3";
 }
 
 smsg MSG_LIST_STABLED_PETS_Server = 0x026F {
@@ -15,4 +15,72 @@ smsg MSG_LIST_STABLED_PETS_Server = 0x026F {
     u8 amount_of_pets;
     u8 stable_slots;
     StabledPet[amount_of_pets] pets;
+} {
+    versions = "1 2 3";
+}
+
+test MSG_LIST_STABLED_PETS_Server {
+    npc = 17379391130734474491;
+    amount_of_pets = 3;
+    stable_slots = 2;
+    pets = [
+        {
+            pet_number = 77;
+            entry = 1996;
+            level = 8;
+            name = "Owl";
+            loyalty = 1;
+            slot = 1;
+        },
+        {
+            pet_number = 75;
+            entry = 2043;
+            level = 8;
+            name = "Cat";
+            loyalty = 1;
+            slot = 2;
+        },
+        {
+            pet_number = 76;
+            entry = 1999;
+            level = 8;
+            name = "Spider";
+            loyalty = 1;
+            slot = 3;
+        },
+    ];
+} [
+    0x00, 0x4E, /* size */
+    0x6F, 0x02, /* opcode */
+    0xFB, 0xB4, 0x00, 0x48, 0x27, 0x00, 0x30, 0xF1, /* npc */
+    0x03, /* amount_of_pets */
+    0x02, /* stable_slots */
+    /* pets: StabledPet[amount_of_pets] start */
+    /* pets: StabledPet[amount_of_pets] 0 start */
+    0x4D, 0x00, 0x00, 0x00, /* pet_number */
+    0xCC, 0x07, 0x00, 0x00, /* entry */
+    0x08, 0x00, 0x00, 0x00, /* level */
+    0x4F, 0x77, 0x6C, 0x00, /* name */
+    0x01, 0x00, 0x00, 0x00, /* loyalty */
+    0x01, /* slot */
+    /* pets: StabledPet[amount_of_pets] 0 end */
+    /* pets: StabledPet[amount_of_pets] 1 start */
+    0x4B, 0x00, 0x00, 0x00, /* pet_number */
+    0xFB, 0x07, 0x00, 0x00, /* entry */
+    0x08, 0x00, 0x00, 0x00, /* level */
+    0x43, 0x61, 0x74, 0x00, /* name */
+    0x01, 0x00, 0x00, 0x00, /* loyalty */
+    0x02, /* slot */
+    /* pets: StabledPet[amount_of_pets] 1 end */
+    /* pets: StabledPet[amount_of_pets] 2 start */
+    0x4C, 0x00, 0x00, 0x00, /* pet_number */
+    0xCF, 0x07, 0x00, 0x00, /* entry */
+    0x08, 0x00, 0x00, 0x00, /* level */
+    0x53, 0x70, 0x69, 0x64, 0x65, 0x72, 0x00, /* name */
+    0x01, 0x00, 0x00, 0x00, /* loyalty */
+    0x03, /* slot */
+    /* pets: StabledPet[amount_of_pets] 2 end */
+    /* pets: StabledPet[amount_of_pets] end */
+] {
+    versions = "1.12";
 }

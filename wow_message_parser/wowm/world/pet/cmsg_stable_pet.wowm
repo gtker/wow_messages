@@ -1,5 +1,15 @@
-#tag_all versions "1 2 3";
-
 cmsg CMSG_STABLE_PET = 0x0270 {
     Guid stable_master;
+} {
+    versions = "1 2 3";
+}
+
+test CMSG_STABLE_PET {
+    stable_master = 17379391130734474491;
+} [
+    0x00, 0x0C, /* size */
+    0x70, 0x02, 0x00, 0x00, /* opcode */
+    0xFB, 0xB4, 0x00, 0x48, 0x27, 0x00, 0x30, 0xF1, /* stable_master */
+] {
+    versions = "1.12";
 }

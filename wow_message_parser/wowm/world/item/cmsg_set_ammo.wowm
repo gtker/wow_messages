@@ -1,5 +1,15 @@
-#tag_all versions "1 2 3";
-
 cmsg CMSG_SET_AMMO = 0x0268 {
     Item item;
+} {
+    versions = "1 2 3";
+}
+
+test CMSG_SET_AMMO {
+    item = 2512;
+} [
+    0x00, 0x08, /* size */
+    0x68, 0x02, 0x00, 0x00, /* opcode */
+    0xD0, 0x09, 0x00, 0x00, /* item */
+] {
+    versions = "1.12";
 }

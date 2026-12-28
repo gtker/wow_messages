@@ -41,3 +41,13 @@ smsg SMSG_STABLE_RESULT = 0x0273 {
 } {
     versions = "3.3.5";
 }
+
+test SMSG_STABLE_RESULT {
+    result = SUCCESS_BUY_SLOT;
+} [
+    0x00, 0x03, /* size */
+    0x73, 0x02, /* opcode */
+    0x0A, /* result */
+] {
+    versions = "1.12";
+}

@@ -1,5 +1,15 @@
-#tag_all versions "1 2"; /* different message for Wrath */
-
 smsg SMSG_GAMEOBJECT_SPAWN_ANIM = 0x0214 {
     Guid guid;
+} {
+    versions = "1 2";
+}
+
+test SMSG_GAMEOBJECT_SPAWN_ANIM {
+    guid = 17370386528898713499;
+} [
+    0x00, 0x0A, /* size */
+    0x14, 0x02, /* opcode */
+    0x9B, 0x07, 0x3D, 0x0A, 0x84, 0x02, 0x10, 0xF1, /* guid */
+] {
+    versions = "1.12";
 }

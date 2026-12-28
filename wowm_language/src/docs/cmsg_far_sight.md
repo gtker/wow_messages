@@ -27,3 +27,12 @@ CMSG have a header of 6 bytes.
 | ------ | ----------------- | ---- | ---- | ------- |
 | 0x06 | 1 / - | [FarSightOperation](farsightoperation.md) | operation |  |
 
+### Examples
+
+#### Example 1
+
+```c
+0, 5, // size
+122, 2, 0, 0, // opcode (634)
+1, // operation: FarSightOperation ADD (1)
+```

@@ -1,10 +1,22 @@
-#tag_all versions "1 2 3";
-
 enum FarSightOperation : u8 {
     REMOVE = 0;
     ADD    = 1;
+} {
+    versions = "1 2 3";
 }
 
 cmsg CMSG_FAR_SIGHT = 0x027A {
     FarSightOperation operation;
+} {
+    versions = "1 2 3";
+}
+
+test CMSG_FAR_SIGHT {
+    operation = ADD;
+} [
+    0x00, 0x05, /* size */
+    0x7A, 0x02, 0x00, 0x00, /* opcode */
+    0x01, /* operation */
+] {
+    versions = "1.12";
 }

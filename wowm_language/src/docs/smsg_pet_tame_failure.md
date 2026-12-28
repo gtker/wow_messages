@@ -27,6 +27,15 @@ SMSG have a header of 4 bytes.
 | ------ | ----------------- | ---- | ---- | ------- |
 | 0x04 | 1 / - | [PetTameFailureReason](pettamefailurereason.md) | reason |  |
 
+### Examples
+
+#### Example 1
+
+```c
+0, 3, // size
+115, 1, // opcode (371)
+7, // reason: PetTameFailureReason NO_PET_AVAILABLE (7)
+```
 ## Client Version 3.3.5
 
 ### Wowm Representation

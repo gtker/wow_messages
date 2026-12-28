@@ -22272,9 +22272,9 @@
       },
       "messages": 634,
       "implemented_messages": 634,
-      "messages_with_tests": 417,
+      "messages_with_tests": 430,
       "implemented_percentage": 100.0,
-      "tests_percentage": 65.77287
+      "tests_percentage": 67.82334
     },
     {
       "version": {
@@ -22285,9 +22285,9 @@
       },
       "messages": 746,
       "implemented_messages": 746,
-      "messages_with_tests": 250,
+      "messages_with_tests": 262,
       "implemented_percentage": 100.0,
-      "tests_percentage": 33.512066
+      "tests_percentage": 35.120644
     },
     {
       "version": {
@@ -22298,9 +22298,9 @@
       },
       "messages": 907,
       "implemented_messages": 907,
-      "messages_with_tests": 226,
+      "messages_with_tests": 234,
       "implemented_percentage": 100.0,
-      "tests_percentage": 24.91731
+      "tests_percentage": 25.799337
     }
   ],
   "integer_type_information": {
@@ -133892,8 +133892,8 @@
         ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/spell/cmsg_far_sight.wowm",
-          "start_position": 3,
-          "end_position": 8
+          "start_position": 1,
+          "end_position": 6
         }
       },
       {
@@ -276528,8 +276528,8 @@
         "tests": [],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/pet/msg_list_stabled_pets_server.wowm",
-          "start_position": 3,
-          "end_position": 13
+          "start_position": 1,
+          "end_position": 11
         },
         "only_has_io_error": false,
         "has_manual_size_field": false,
@@ -458172,7 +458172,231 @@
             }
           }
         },
-        "tests": [],
+        "tests": [
+          {
+            "subject": "MSG_MOVE_STOP_SWIM_Client",
+            "members": [
+              {
+                "variable_name": "info",
+                "value": {
+                  "test_value_tag": "SubObject",
+                  "content": {
+                    "type_name": "MovementInfo",
+                    "members": [
+                      {
+                        "variable_name": "flags",
+                        "value": {
+                          "test_value_tag": "Flag",
+                          "content": [
+                            "FORWARD",
+                            "JUMPING"
+                          ]
+                        },
+                        "tags": {}
+                      },
+                      {
+                        "variable_name": "timestamp",
+                        "value": {
+                          "test_value_tag": "Integer",
+                          "content": {
+                            "value": "33934594",
+                            "original_string": "33934594"
+                          }
+                        },
+                        "tags": {}
+                      },
+                      {
+                        "variable_name": "position",
+                        "value": {
+                          "test_value_tag": "SubObject",
+                          "content": {
+                            "type_name": "Vector4d",
+                            "members": [
+                              {
+                                "variable_name": "x",
+                                "value": {
+                                  "test_value_tag": "FloatingPoint",
+                                  "content": {
+                                    "value": 10026.643,
+                                    "original_string": "10026.643"
+                                  }
+                                },
+                                "tags": {}
+                              },
+                              {
+                                "variable_name": "y",
+                                "value": {
+                                  "test_value_tag": "FloatingPoint",
+                                  "content": {
+                                    "value": 2449.741,
+                                    "original_string": "2449.741"
+                                  }
+                                },
+                                "tags": {}
+                              },
+                              {
+                                "variable_name": "z",
+                                "value": {
+                                  "test_value_tag": "FloatingPoint",
+                                  "content": {
+                                    "value": 1312.0057,
+                                    "original_string": "1312.0057"
+                                  }
+                                },
+                                "tags": {}
+                              },
+                              {
+                                "variable_name": "orientation",
+                                "value": {
+                                  "test_value_tag": "FloatingPoint",
+                                  "content": {
+                                    "value": 5.0287247,
+                                    "original_string": "5.0287247"
+                                  }
+                                },
+                                "tags": {}
+                              }
+                            ]
+                          }
+                        },
+                        "tags": {}
+                      },
+                      {
+                        "variable_name": "fall_time",
+                        "value": {
+                          "test_value_tag": "FloatingPoint",
+                          "content": {
+                            "value": 0.0,
+                            "original_string": "0.0"
+                          }
+                        },
+                        "tags": {}
+                      },
+                      {
+                        "variable_name": "z_speed",
+                        "value": {
+                          "test_value_tag": "FloatingPoint",
+                          "content": {
+                            "value": 0.0,
+                            "original_string": "0.0"
+                          }
+                        },
+                        "tags": {}
+                      },
+                      {
+                        "variable_name": "cos_angle",
+                        "value": {
+                          "test_value_tag": "FloatingPoint",
+                          "content": {
+                            "value": 0.31108618,
+                            "original_string": "0.31108618"
+                          }
+                        },
+                        "tags": {}
+                      },
+                      {
+                        "variable_name": "sin_angle",
+                        "value": {
+                          "test_value_tag": "FloatingPoint",
+                          "content": {
+                            "value": -0.9503817,
+                            "original_string": "-0.9503817"
+                          }
+                        },
+                        "tags": {}
+                      },
+                      {
+                        "variable_name": "xy_speed",
+                        "value": {
+                          "test_value_tag": "FloatingPoint",
+                          "content": {
+                            "value": 4.722222,
+                            "original_string": "4.722222"
+                          }
+                        },
+                        "tags": {}
+                      }
+                    ]
+                  }
+                },
+                "tags": {}
+              }
+            ],
+            "raw_bytes": [
+              0,
+              48,
+              203,
+              0,
+              0,
+              0,
+              1,
+              32,
+              0,
+              0,
+              2,
+              205,
+              5,
+              2,
+              146,
+              170,
+              28,
+              70,
+              219,
+              27,
+              25,
+              69,
+              47,
+              0,
+              164,
+              68,
+              80,
+              235,
+              160,
+              64,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              176,
+              70,
+              159,
+              62,
+              55,
+              76,
+              115,
+              191,
+              113,
+              28,
+              151,
+              64
+            ],
+            "tags": {
+              "version": {
+                "version_type_tag": "world",
+                "version_type": {
+                  "world_version_tag": "specific",
+                  "versions": [
+                    {
+                      "major": 1,
+                      "minor": 12,
+                      "patch": null,
+                      "build": null
+                    }
+                  ]
+                }
+              }
+            },
+            "file_info": {
+              "file_name": "wow_message_parser/wowm/world/movement/msg/msg_move_stop_swim.wowm",
+              "start_position": 34,
+              "end_position": 70
+            }
+          }
+        ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/movement/msg/msg_move_stop_swim.wowm",
           "start_position": 1,
@@ -575550,7 +575774,52 @@
             }
           }
         },
-        "tests": [],
+        "tests": [
+          {
+            "subject": "SMSG_PET_TAME_FAILURE",
+            "members": [
+              {
+                "variable_name": "reason",
+                "value": {
+                  "test_value_tag": "Enum",
+                  "content": {
+                    "value": "7",
+                    "original_string": "NO_PET_AVAILABLE"
+                  }
+                },
+                "tags": {}
+              }
+            ],
+            "raw_bytes": [
+              0,
+              3,
+              115,
+              1,
+              7
+            ],
+            "tags": {
+              "version": {
+                "version_type_tag": "world",
+                "version_type": {
+                  "world_version_tag": "specific",
+                  "versions": [
+                    {
+                      "major": 1,
+                      "minor": 12,
+                      "patch": null,
+                      "build": null
+                    }
+                  ]
+                }
+              }
+            },
+            "file_info": {
+              "file_name": "wow_message_parser/wowm/world/pet/smsg_pet_tame_failure.wowm",
+              "start_position": 54,
+              "end_position": 62
+            }
+          }
+        ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/pet/smsg_pet_tame_failure.wowm",
           "start_position": 21,
@@ -660271,11 +660540,63 @@
             }
           }
         },
-        "tests": [],
+        "tests": [
+          {
+            "subject": "SMSG_GAMEOBJECT_SPAWN_ANIM",
+            "members": [
+              {
+                "variable_name": "guid",
+                "value": {
+                  "test_value_tag": "Guid",
+                  "content": {
+                    "value": "17370386528898713499",
+                    "original_string": "17370386528898713499"
+                  }
+                },
+                "tags": {}
+              }
+            ],
+            "raw_bytes": [
+              0,
+              10,
+              20,
+              2,
+              155,
+              7,
+              61,
+              10,
+              132,
+              2,
+              16,
+              241
+            ],
+            "tags": {
+              "version": {
+                "version_type_tag": "world",
+                "version_type": {
+                  "world_version_tag": "specific",
+                  "versions": [
+                    {
+                      "major": 1,
+                      "minor": 12,
+                      "patch": null,
+                      "build": null
+                    }
+                  ]
+                }
+              }
+            },
+            "file_info": {
+              "file_name": "wow_message_parser/wowm/world/gameobject/smsg_gameobject_spawn_anim.wowm",
+              "start_position": 7,
+              "end_position": 15
+            }
+          }
+        ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/gameobject/smsg_gameobject_spawn_anim.wowm",
-          "start_position": 3,
-          "end_position": 6
+          "start_position": 1,
+          "end_position": 5
         },
         "only_has_io_error": true,
         "has_manual_size_field": false,
@@ -695473,11 +695794,61 @@
             }
           }
         },
-        "tests": [],
+        "tests": [
+          {
+            "subject": "CMSG_SET_AMMO",
+            "members": [
+              {
+                "variable_name": "item",
+                "value": {
+                  "test_value_tag": "Integer",
+                  "content": {
+                    "value": "2512",
+                    "original_string": "2512"
+                  }
+                },
+                "tags": {}
+              }
+            ],
+            "raw_bytes": [
+              0,
+              8,
+              104,
+              2,
+              0,
+              0,
+              208,
+              9,
+              0,
+              0
+            ],
+            "tags": {
+              "version": {
+                "version_type_tag": "world",
+                "version_type": {
+                  "world_version_tag": "specific",
+                  "versions": [
+                    {
+                      "major": 1,
+                      "minor": 12,
+                      "patch": null,
+                      "build": null
+                    }
+                  ]
+                }
+              }
+            },
+            "file_info": {
+              "file_name": "wow_message_parser/wowm/world/item/cmsg_set_ammo.wowm",
+              "start_position": 7,
+              "end_position": 15
+            }
+          }
+        ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/item/cmsg_set_ammo.wowm",
-          "start_position": 3,
-          "end_position": 6
+          "start_position": 1,
+          "end_position": 5
         },
         "only_has_io_error": true,
         "has_manual_size_field": false,
@@ -695872,11 +696243,45 @@
             }
           }
         },
-        "tests": [],
+        "tests": [
+          {
+            "subject": "CMSG_CANCEL_AUTO_REPEAT_SPELL",
+            "members": [],
+            "raw_bytes": [
+              0,
+              4,
+              109,
+              2,
+              0,
+              0
+            ],
+            "tags": {
+              "version": {
+                "version_type_tag": "world",
+                "version_type": {
+                  "world_version_tag": "specific",
+                  "versions": [
+                    {
+                      "major": 1,
+                      "minor": 12,
+                      "patch": null,
+                      "build": null
+                    }
+                  ]
+                }
+              }
+            },
+            "file_info": {
+              "file_name": "wow_message_parser/wowm/world/spell/cmsg_cancel_auto_repeat_spell.wowm",
+              "start_position": 5,
+              "end_position": 10
+            }
+          }
+        ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/spell/cmsg_cancel_auto_repeat_spell.wowm",
-          "start_position": 3,
-          "end_position": 4
+          "start_position": 1,
+          "end_position": 3
         },
         "only_has_io_error": true,
         "has_manual_size_field": false,
@@ -695939,11 +696344,65 @@
             }
           }
         },
-        "tests": [],
+        "tests": [
+          {
+            "subject": "MSG_LIST_STABLED_PETS_Client",
+            "members": [
+              {
+                "variable_name": "npc",
+                "value": {
+                  "test_value_tag": "Guid",
+                  "content": {
+                    "value": "17379391130650588393",
+                    "original_string": "17379391130650588393"
+                  }
+                },
+                "tags": {}
+              }
+            ],
+            "raw_bytes": [
+              0,
+              12,
+              111,
+              2,
+              0,
+              0,
+              233,
+              180,
+              0,
+              67,
+              39,
+              0,
+              48,
+              241
+            ],
+            "tags": {
+              "version": {
+                "version_type_tag": "world",
+                "version_type": {
+                  "world_version_tag": "specific",
+                  "versions": [
+                    {
+                      "major": 1,
+                      "minor": 12,
+                      "patch": null,
+                      "build": null
+                    }
+                  ]
+                }
+              }
+            },
+            "file_info": {
+              "file_name": "wow_message_parser/wowm/world/pet/msg_list_stabled_pets_client.wowm",
+              "start_position": 7,
+              "end_position": 15
+            }
+          }
+        ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/pet/msg_list_stabled_pets_client.wowm",
-          "start_position": 3,
-          "end_position": 6
+          "start_position": 1,
+          "end_position": 5
         },
         "only_has_io_error": true,
         "has_manual_size_field": false,
@@ -696154,8 +696613,8 @@
                     "tests": [],
                     "file_info": {
                       "file_name": "wow_message_parser/wowm/world/pet/msg_list_stabled_pets_server.wowm",
-                      "start_position": 3,
-                      "end_position": 13
+                      "start_position": 1,
+                      "end_position": 11
                     },
                     "only_has_io_error": false,
                     "has_manual_size_field": false,
@@ -696237,11 +696696,364 @@
             }
           }
         },
-        "tests": [],
+        "tests": [
+          {
+            "subject": "MSG_LIST_STABLED_PETS_Server",
+            "members": [
+              {
+                "variable_name": "npc",
+                "value": {
+                  "test_value_tag": "Guid",
+                  "content": {
+                    "value": "17379391130734474491",
+                    "original_string": "17379391130734474491"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "amount_of_pets",
+                "value": {
+                  "test_value_tag": "Integer",
+                  "content": {
+                    "value": "3",
+                    "original_string": "3"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "stable_slots",
+                "value": {
+                  "test_value_tag": "Integer",
+                  "content": {
+                    "value": "2",
+                    "original_string": "2"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "pets",
+                "value": {
+                  "test_value_tag": "ArrayOfSubObject",
+                  "content": {
+                    "type_name": "StabledPet",
+                    "members": [
+                      [
+                        {
+                          "variable_name": "pet_number",
+                          "value": {
+                            "test_value_tag": "Integer",
+                            "content": {
+                              "value": "77",
+                              "original_string": "77"
+                            }
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "entry",
+                          "value": {
+                            "test_value_tag": "Integer",
+                            "content": {
+                              "value": "1996",
+                              "original_string": "1996"
+                            }
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "level",
+                          "value": {
+                            "test_value_tag": "Level",
+                            "content": {
+                              "value": "8",
+                              "original_string": "8"
+                            }
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "name",
+                          "value": {
+                            "test_value_tag": "String",
+                            "content": "Owl"
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "loyalty",
+                          "value": {
+                            "test_value_tag": "Integer",
+                            "content": {
+                              "value": "1",
+                              "original_string": "1"
+                            }
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "slot",
+                          "value": {
+                            "test_value_tag": "Integer",
+                            "content": {
+                              "value": "1",
+                              "original_string": "1"
+                            }
+                          },
+                          "tags": {}
+                        }
+                      ],
+                      [
+                        {
+                          "variable_name": "pet_number",
+                          "value": {
+                            "test_value_tag": "Integer",
+                            "content": {
+                              "value": "75",
+                              "original_string": "75"
+                            }
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "entry",
+                          "value": {
+                            "test_value_tag": "Integer",
+                            "content": {
+                              "value": "2043",
+                              "original_string": "2043"
+                            }
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "level",
+                          "value": {
+                            "test_value_tag": "Level",
+                            "content": {
+                              "value": "8",
+                              "original_string": "8"
+                            }
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "name",
+                          "value": {
+                            "test_value_tag": "String",
+                            "content": "Cat"
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "loyalty",
+                          "value": {
+                            "test_value_tag": "Integer",
+                            "content": {
+                              "value": "1",
+                              "original_string": "1"
+                            }
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "slot",
+                          "value": {
+                            "test_value_tag": "Integer",
+                            "content": {
+                              "value": "2",
+                              "original_string": "2"
+                            }
+                          },
+                          "tags": {}
+                        }
+                      ],
+                      [
+                        {
+                          "variable_name": "pet_number",
+                          "value": {
+                            "test_value_tag": "Integer",
+                            "content": {
+                              "value": "76",
+                              "original_string": "76"
+                            }
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "entry",
+                          "value": {
+                            "test_value_tag": "Integer",
+                            "content": {
+                              "value": "1999",
+                              "original_string": "1999"
+                            }
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "level",
+                          "value": {
+                            "test_value_tag": "Level",
+                            "content": {
+                              "value": "8",
+                              "original_string": "8"
+                            }
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "name",
+                          "value": {
+                            "test_value_tag": "String",
+                            "content": "Spider"
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "loyalty",
+                          "value": {
+                            "test_value_tag": "Integer",
+                            "content": {
+                              "value": "1",
+                              "original_string": "1"
+                            }
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "slot",
+                          "value": {
+                            "test_value_tag": "Integer",
+                            "content": {
+                              "value": "3",
+                              "original_string": "3"
+                            }
+                          },
+                          "tags": {}
+                        }
+                      ]
+                    ],
+                    "size": {
+                      "array_size_tag": "Variable",
+                      "size": "amount_of_pets"
+                    }
+                  }
+                },
+                "tags": {}
+              }
+            ],
+            "raw_bytes": [
+              0,
+              78,
+              111,
+              2,
+              251,
+              180,
+              0,
+              72,
+              39,
+              0,
+              48,
+              241,
+              3,
+              2,
+              77,
+              0,
+              0,
+              0,
+              204,
+              7,
+              0,
+              0,
+              8,
+              0,
+              0,
+              0,
+              79,
+              119,
+              108,
+              0,
+              1,
+              0,
+              0,
+              0,
+              1,
+              75,
+              0,
+              0,
+              0,
+              251,
+              7,
+              0,
+              0,
+              8,
+              0,
+              0,
+              0,
+              67,
+              97,
+              116,
+              0,
+              1,
+              0,
+              0,
+              0,
+              2,
+              76,
+              0,
+              0,
+              0,
+              207,
+              7,
+              0,
+              0,
+              8,
+              0,
+              0,
+              0,
+              83,
+              112,
+              105,
+              100,
+              101,
+              114,
+              0,
+              1,
+              0,
+              0,
+              0,
+              3
+            ],
+            "tags": {
+              "version": {
+                "version_type_tag": "world",
+                "version_type": {
+                  "world_version_tag": "specific",
+                  "versions": [
+                    {
+                      "major": 1,
+                      "minor": 12,
+                      "patch": null,
+                      "build": null
+                    }
+                  ]
+                }
+              }
+            },
+            "file_info": {
+              "file_name": "wow_message_parser/wowm/world/pet/msg_list_stabled_pets_server.wowm",
+              "start_position": 22,
+              "end_position": 86
+            }
+          }
+        ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/pet/msg_list_stabled_pets_server.wowm",
           "start_position": 13,
-          "end_position": 19
+          "end_position": 20
         },
         "only_has_io_error": false,
         "has_manual_size_field": false,
@@ -696325,11 +697137,65 @@
             }
           }
         },
-        "tests": [],
+        "tests": [
+          {
+            "subject": "CMSG_STABLE_PET",
+            "members": [
+              {
+                "variable_name": "stable_master",
+                "value": {
+                  "test_value_tag": "Guid",
+                  "content": {
+                    "value": "17379391130734474491",
+                    "original_string": "17379391130734474491"
+                  }
+                },
+                "tags": {}
+              }
+            ],
+            "raw_bytes": [
+              0,
+              12,
+              112,
+              2,
+              0,
+              0,
+              251,
+              180,
+              0,
+              72,
+              39,
+              0,
+              48,
+              241
+            ],
+            "tags": {
+              "version": {
+                "version_type_tag": "world",
+                "version_type": {
+                  "world_version_tag": "specific",
+                  "versions": [
+                    {
+                      "major": 1,
+                      "minor": 12,
+                      "patch": null,
+                      "build": null
+                    }
+                  ]
+                }
+              }
+            },
+            "file_info": {
+              "file_name": "wow_message_parser/wowm/world/pet/cmsg_stable_pet.wowm",
+              "start_position": 7,
+              "end_position": 15
+            }
+          }
+        ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/pet/cmsg_stable_pet.wowm",
-          "start_position": 3,
-          "end_position": 6
+          "start_position": 1,
+          "end_position": 5
         },
         "only_has_io_error": true,
         "has_manual_size_field": false,
@@ -696491,11 +697357,65 @@
             }
           }
         },
-        "tests": [],
+        "tests": [
+          {
+            "subject": "CMSG_BUY_STABLE_SLOT",
+            "members": [
+              {
+                "variable_name": "npc",
+                "value": {
+                  "test_value_tag": "Guid",
+                  "content": {
+                    "value": "17379391130734474491",
+                    "original_string": "17379391130734474491"
+                  }
+                },
+                "tags": {}
+              }
+            ],
+            "raw_bytes": [
+              0,
+              12,
+              114,
+              2,
+              0,
+              0,
+              251,
+              180,
+              0,
+              72,
+              39,
+              0,
+              48,
+              241
+            ],
+            "tags": {
+              "version": {
+                "version_type_tag": "world",
+                "version_type": {
+                  "world_version_tag": "specific",
+                  "versions": [
+                    {
+                      "major": 1,
+                      "minor": 12,
+                      "patch": null,
+                      "build": null
+                    }
+                  ]
+                }
+              }
+            },
+            "file_info": {
+              "file_name": "wow_message_parser/wowm/world/pet/cmsg_buy_stable_slot.wowm",
+              "start_position": 7,
+              "end_position": 15
+            }
+          }
+        ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/pet/cmsg_buy_stable_slot.wowm",
-          "start_position": 3,
-          "end_position": 6
+          "start_position": 1,
+          "end_position": 5
         },
         "only_has_io_error": true,
         "has_manual_size_field": false,
@@ -696583,7 +697503,52 @@
             }
           }
         },
-        "tests": [],
+        "tests": [
+          {
+            "subject": "SMSG_STABLE_RESULT",
+            "members": [
+              {
+                "variable_name": "result",
+                "value": {
+                  "test_value_tag": "Enum",
+                  "content": {
+                    "value": "10",
+                    "original_string": "SUCCESS_BUY_SLOT"
+                  }
+                },
+                "tags": {}
+              }
+            ],
+            "raw_bytes": [
+              0,
+              3,
+              115,
+              2,
+              10
+            ],
+            "tags": {
+              "version": {
+                "version_type_tag": "world",
+                "version_type": {
+                  "world_version_tag": "specific",
+                  "versions": [
+                    {
+                      "major": 1,
+                      "minor": 12,
+                      "patch": null,
+                      "build": null
+                    }
+                  ]
+                }
+              }
+            },
+            "file_info": {
+              "file_name": "wow_message_parser/wowm/world/pet/smsg_stable_result.wowm",
+              "start_position": 45,
+              "end_position": 53
+            }
+          }
+        ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/pet/smsg_stable_result.wowm",
           "start_position": 16,
@@ -696753,11 +697718,80 @@
             }
           }
         },
-        "tests": [],
+        "tests": [
+          {
+            "subject": "CMSG_STABLE_SWAP_PET",
+            "members": [
+              {
+                "variable_name": "npc",
+                "value": {
+                  "test_value_tag": "Guid",
+                  "content": {
+                    "value": "17379391130734474491",
+                    "original_string": "17379391130734474491"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "pet_slot",
+                "value": {
+                  "test_value_tag": "Integer",
+                  "content": {
+                    "value": "75",
+                    "original_string": "75"
+                  }
+                },
+                "tags": {}
+              }
+            ],
+            "raw_bytes": [
+              0,
+              16,
+              117,
+              2,
+              0,
+              0,
+              251,
+              180,
+              0,
+              72,
+              39,
+              0,
+              48,
+              241,
+              75,
+              0,
+              0,
+              0
+            ],
+            "tags": {
+              "version": {
+                "version_type_tag": "world",
+                "version_type": {
+                  "world_version_tag": "specific",
+                  "versions": [
+                    {
+                      "major": 1,
+                      "minor": 12,
+                      "patch": null,
+                      "build": null
+                    }
+                  ]
+                }
+              }
+            },
+            "file_info": {
+              "file_name": "wow_message_parser/wowm/world/pet/cmsg_stable_swap_pet.wowm",
+              "start_position": 8,
+              "end_position": 18
+            }
+          }
+        ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/pet/cmsg_stable_swap_pet.wowm",
-          "start_position": 3,
-          "end_position": 7
+          "start_position": 1,
+          "end_position": 6
         },
         "only_has_io_error": true,
         "has_manual_size_field": false,
@@ -697295,11 +698329,58 @@
             }
           }
         },
-        "tests": [],
+        "tests": [
+          {
+            "subject": "CMSG_FAR_SIGHT",
+            "members": [
+              {
+                "variable_name": "operation",
+                "value": {
+                  "test_value_tag": "Enum",
+                  "content": {
+                    "value": "1",
+                    "original_string": "ADD"
+                  }
+                },
+                "tags": {}
+              }
+            ],
+            "raw_bytes": [
+              0,
+              5,
+              122,
+              2,
+              0,
+              0,
+              1
+            ],
+            "tags": {
+              "version": {
+                "version_type_tag": "world",
+                "version_type": {
+                  "world_version_tag": "specific",
+                  "versions": [
+                    {
+                      "major": 1,
+                      "minor": 12,
+                      "patch": null,
+                      "build": null
+                    }
+                  ]
+                }
+              }
+            },
+            "file_info": {
+              "file_name": "wow_message_parser/wowm/world/spell/cmsg_far_sight.wowm",
+              "start_position": 14,
+              "end_position": 22
+            }
+          }
+        ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/spell/cmsg_far_sight.wowm",
           "start_position": 8,
-          "end_position": 11
+          "end_position": 12
         },
         "only_has_io_error": false,
         "has_manual_size_field": false,
@@ -701602,7 +702683,39 @@
             }
           }
         },
-        "tests": [],
+        "tests": [
+          {
+            "subject": "SMSG_CANCEL_AUTO_REPEAT",
+            "members": [],
+            "raw_bytes": [
+              0,
+              2,
+              156,
+              2
+            ],
+            "tags": {
+              "version": {
+                "version_type_tag": "world",
+                "version_type": {
+                  "world_version_tag": "specific",
+                  "versions": [
+                    {
+                      "major": 1,
+                      "minor": 12,
+                      "patch": null,
+                      "build": null
+                    }
+                  ]
+                }
+              }
+            },
+            "file_info": {
+              "file_name": "wow_message_parser/wowm/world/spell/smsg_cancel_auto_repeat.wowm",
+              "start_position": 11,
+              "end_position": 16
+            }
+          }
+        ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/spell/smsg_cancel_auto_repeat.wowm",
           "start_position": 1,
@@ -749558,11 +750671,90 @@
             }
           }
         },
-        "tests": [],
+        "tests": [
+          {
+            "subject": "SMSG_FORCE_WALK_SPEED_CHANGE",
+            "members": [
+              {
+                "variable_name": "guid",
+                "value": {
+                  "test_value_tag": "Guid",
+                  "content": {
+                    "value": "17383894562925183012",
+                    "original_string": "17383894562925183012"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "move_event",
+                "value": {
+                  "test_value_tag": "Integer",
+                  "content": {
+                    "value": "1",
+                    "original_string": "1"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "speed",
+                "value": {
+                  "test_value_tag": "FloatingPoint",
+                  "content": {
+                    "value": 2.85715,
+                    "original_string": "2.85715"
+                  }
+                },
+                "tags": {}
+              }
+            ],
+            "raw_bytes": [
+              0,
+              15,
+              218,
+              2,
+              201,
+              36,
+              76,
+              64,
+              241,
+              1,
+              0,
+              0,
+              0,
+              140,
+              219,
+              54,
+              64
+            ],
+            "tags": {
+              "version": {
+                "version_type_tag": "world",
+                "version_type": {
+                  "world_version_tag": "specific",
+                  "versions": [
+                    {
+                      "major": 1,
+                      "minor": 12,
+                      "patch": null,
+                      "build": null
+                    }
+                  ]
+                }
+              }
+            },
+            "file_info": {
+              "file_name": "wow_message_parser/wowm/world/movement/smsg/smsg_force_walk_speed_change.wowm",
+              "start_position": 11,
+              "end_position": 23
+            }
+          }
+        ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/movement/smsg/smsg_force_walk_speed_change.wowm",
-          "start_position": 3,
-          "end_position": 10
+          "start_position": 1,
+          "end_position": 9
         },
         "only_has_io_error": true,
         "has_manual_size_field": false,
@@ -750398,7 +751590,219 @@
             }
           }
         },
-        "tests": [],
+        "tests": [
+          {
+            "subject": "CMSG_FORCE_WALK_SPEED_CHANGE_ACK",
+            "members": [
+              {
+                "variable_name": "guid",
+                "value": {
+                  "test_value_tag": "Guid",
+                  "content": {
+                    "value": "17383894562925183012",
+                    "original_string": "17383894562925183012"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "counter",
+                "value": {
+                  "test_value_tag": "Integer",
+                  "content": {
+                    "value": "1",
+                    "original_string": "1"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "info",
+                "value": {
+                  "test_value_tag": "SubObject",
+                  "content": {
+                    "type_name": "MovementInfo",
+                    "members": [
+                      {
+                        "variable_name": "flags",
+                        "value": {
+                          "test_value_tag": "Flag",
+                          "content": [
+                            "NONE"
+                          ]
+                        },
+                        "tags": {}
+                      },
+                      {
+                        "variable_name": "timestamp",
+                        "value": {
+                          "test_value_tag": "Integer",
+                          "content": {
+                            "value": "34437311",
+                            "original_string": "34437311"
+                          }
+                        },
+                        "tags": {}
+                      },
+                      {
+                        "variable_name": "position",
+                        "value": {
+                          "test_value_tag": "SubObject",
+                          "content": {
+                            "type_name": "Vector4d",
+                            "members": [
+                              {
+                                "variable_name": "x",
+                                "value": {
+                                  "test_value_tag": "FloatingPoint",
+                                  "content": {
+                                    "value": 10163.44,
+                                    "original_string": "10163.44"
+                                  }
+                                },
+                                "tags": {}
+                              },
+                              {
+                                "variable_name": "y",
+                                "value": {
+                                  "test_value_tag": "FloatingPoint",
+                                  "content": {
+                                    "value": 2519.7566,
+                                    "original_string": "2519.7566"
+                                  }
+                                },
+                                "tags": {}
+                              },
+                              {
+                                "variable_name": "z",
+                                "value": {
+                                  "test_value_tag": "FloatingPoint",
+                                  "content": {
+                                    "value": 1342.3357,
+                                    "original_string": "1342.3357"
+                                  }
+                                },
+                                "tags": {}
+                              },
+                              {
+                                "variable_name": "orientation",
+                                "value": {
+                                  "test_value_tag": "FloatingPoint",
+                                  "content": {
+                                    "value": 0.99907804,
+                                    "original_string": "0.99907804"
+                                  }
+                                },
+                                "tags": {}
+                              }
+                            ]
+                          }
+                        },
+                        "tags": {}
+                      },
+                      {
+                        "variable_name": "fall_time",
+                        "value": {
+                          "test_value_tag": "FloatingPoint",
+                          "content": {
+                            "value": 1e-43,
+                            "original_string": "0.0000000000000000000000000000000000000000001"
+                          }
+                        },
+                        "tags": {}
+                      }
+                    ]
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "new_speed",
+                "value": {
+                  "test_value_tag": "FloatingPoint",
+                  "content": {
+                    "value": 2.85715,
+                    "original_string": "2.85715"
+                  }
+                },
+                "tags": {}
+              }
+            ],
+            "raw_bytes": [
+              0,
+              48,
+              219,
+              2,
+              0,
+              0,
+              36,
+              0,
+              0,
+              76,
+              0,
+              0,
+              64,
+              241,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              191,
+              120,
+              13,
+              2,
+              195,
+              205,
+              30,
+              70,
+              27,
+              124,
+              29,
+              69,
+              190,
+              202,
+              167,
+              68,
+              148,
+              195,
+              127,
+              63,
+              71,
+              0,
+              0,
+              0,
+              140,
+              219,
+              54,
+              64
+            ],
+            "tags": {
+              "version": {
+                "version_type_tag": "world",
+                "version_type": {
+                  "world_version_tag": "specific",
+                  "versions": [
+                    {
+                      "major": 1,
+                      "minor": 12,
+                      "patch": null,
+                      "build": null
+                    }
+                  ]
+                }
+              }
+            },
+            "file_info": {
+              "file_name": "wow_message_parser/wowm/world/movement/cmsg/cmsg_force_walk_speed_change_ack.wowm",
+              "start_position": 28,
+              "end_position": 62
+            }
+          }
+        ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/movement/cmsg/cmsg_force_walk_speed_change_ack.wowm",
           "start_position": 1,

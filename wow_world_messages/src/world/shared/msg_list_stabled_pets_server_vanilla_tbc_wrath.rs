@@ -1,7 +1,6 @@
 use std::io::{Read, Write};
 
 use crate::Guid;
-use crate::shared::level_vanilla_tbc_wrath::Level;
 use crate::shared::stabled_pet_vanilla_tbc_wrath::StabledPet;
 
 /// Auto generated from the original `wowm` in file [`wow_message_parser/wowm/world/pet/msg_list_stabled_pets_server.wowm:13`](https://github.com/gtker/wow_messages/tree/main/wow_message_parser/wowm/world/pet/msg_list_stabled_pets_server.wowm#L13):
@@ -62,69 +61,6 @@ impl crate::Message for MSG_LIST_STABLED_PETS_Server {
         "MSG_LIST_STABLED_PETS_Server"
     }
 
-    #[cfg(feature = "print-testcase")]
-    fn to_test_case_string(&self) -> Option<String> {
-        use std::fmt::Write;
-        use crate::traits::Message;
-
-        let mut s = String::new();
-
-        writeln!(s, "test MSG_LIST_STABLED_PETS_Server {{").unwrap();
-        // Members
-        writeln!(s, "    npc = {};", self.npc.guid()).unwrap();
-        writeln!(s, "    amount_of_pets = {};", self.pets.len()).unwrap();
-        writeln!(s, "    stable_slots = {};", self.stable_slots).unwrap();
-        writeln!(s, "    pets = [").unwrap();
-        for v in self.pets.as_slice() {
-            writeln!(s, "        {{").unwrap();
-            // Members
-            writeln!(s, "            pet_number = {};", v.pet_number).unwrap();
-            writeln!(s, "            entry = {};", v.entry).unwrap();
-            writeln!(s, "            level = {};", v.level.as_int()).unwrap();
-            writeln!(s, "            name = \"{}\";", v.name).unwrap();
-            writeln!(s, "            loyalty = {};", v.loyalty).unwrap();
-            writeln!(s, "            slot = {};", v.slot).unwrap();
-
-            writeln!(s, "        }},").unwrap();
-        }
-        writeln!(s, "    ];").unwrap();
-
-        writeln!(s, "}} [").unwrap();
-
-        let [a, b] = (u16::try_from(self.size() + 2).unwrap()).to_be_bytes();
-        writeln!(s, "    {a:#04X}, {b:#04X}, /* size */").unwrap();
-        let [a, b] = 623_u16.to_le_bytes();
-        writeln!(s, "    {a:#04X}, {b:#04X}, /* opcode */").unwrap();
-        let mut bytes: Vec<u8> = Vec::new();
-        self.write_into_vec(&mut bytes).unwrap();
-        let mut bytes = bytes.into_iter();
-
-        crate::util::write_bytes(&mut s, &mut bytes, 8, "npc", "    ");
-        crate::util::write_bytes(&mut s, &mut bytes, 1, "amount_of_pets", "    ");
-        crate::util::write_bytes(&mut s, &mut bytes, 1, "stable_slots", "    ");
-        if !self.pets.is_empty() {
-            writeln!(s, "    /* pets: StabledPet[amount_of_pets] start */").unwrap();
-            for (i, v) in self.pets.iter().enumerate() {
-                writeln!(s, "    /* pets: StabledPet[amount_of_pets] {i} start */").unwrap();
-                crate::util::write_bytes(&mut s, &mut bytes, 4, "pet_number", "        ");
-                crate::util::write_bytes(&mut s, &mut bytes, 4, "entry", "        ");
-                crate::util::write_bytes(&mut s, &mut bytes, 4, "level", "        ");
-                crate::util::write_bytes(&mut s, &mut bytes, v.name.len() + 1, "name", "        ");
-                crate::util::write_bytes(&mut s, &mut bytes, 4, "loyalty", "        ");
-                crate::util::write_bytes(&mut s, &mut bytes, 1, "slot", "        ");
-                writeln!(s, "    /* pets: StabledPet[amount_of_pets] {i} end */").unwrap();
-            }
-            writeln!(s, "    /* pets: StabledPet[amount_of_pets] end */").unwrap();
-        }
-
-
-        writeln!(s, "] {{").unwrap();
-        writeln!(s, "    versions = \"{}\";", std::env::var("WOWM_TEST_CASE_WORLD_VERSION").unwrap_or("1 2 3".to_string())).unwrap();
-        writeln!(s, "}}\n").unwrap();
-
-        Some(s)
-    }
-
     fn size_without_header(&self) -> u32 {
         self.size() as u32
     }
@@ -169,5 +105,347 @@ impl MSG_LIST_STABLED_PETS_Server {
         + 1 // stable_slots: u8
         + self.pets.iter().fold(0, |acc, x| acc + x.size()) // pets: StabledPet[amount_of_pets]
     }
+}
+
+#[cfg(all(feature = "vanilla", test))]
+mod test_vanilla {
+    #![allow(clippy::missing_const_for_fn)]
+    use super::*;
+    use super::super::*;
+    use crate::vanilla::opcodes::ServerOpcodeMessage;
+    use crate::Guid;
+    use crate::vanilla::*;
+
+    const HEADER_SIZE: usize = 2 + 2;
+    const RAW0: [u8; 80] = [ 0x00, 0x4E, 0x6F, 0x02, 0xFB, 0xB4, 0x00, 0x48, 0x27,
+         0x00, 0x30, 0xF1, 0x03, 0x02, 0x4D, 0x00, 0x00, 0x00, 0xCC, 0x07, 0x00,
+         0x00, 0x08, 0x00, 0x00, 0x00, 0x4F, 0x77, 0x6C, 0x00, 0x01, 0x00, 0x00,
+         0x00, 0x01, 0x4B, 0x00, 0x00, 0x00, 0xFB, 0x07, 0x00, 0x00, 0x08, 0x00,
+         0x00, 0x00, 0x43, 0x61, 0x74, 0x00, 0x01, 0x00, 0x00, 0x00, 0x02, 0x4C,
+         0x00, 0x00, 0x00, 0xCF, 0x07, 0x00, 0x00, 0x08, 0x00, 0x00, 0x00, 0x53,
+         0x70, 0x69, 0x64, 0x65, 0x72, 0x00, 0x01, 0x00, 0x00, 0x00, 0x03, ];
+
+    pub(crate) fn expected0() -> MSG_LIST_STABLED_PETS_Server {
+        MSG_LIST_STABLED_PETS_Server {
+            npc: Guid::new(0xF13000274800B4FB),
+            stable_slots: 0x2,
+            pets: vec![
+                StabledPet {
+                    pet_number: 0x4D,
+                    entry: 0x7CC,
+                    level: Level::try_from(0x8).unwrap(),
+                    name: String::from("Owl"),
+                    loyalty: 0x1,
+                    slot: 0x1,
+                },
+                StabledPet {
+                    pet_number: 0x4B,
+                    entry: 0x7FB,
+                    level: Level::try_from(0x8).unwrap(),
+                    name: String::from("Cat"),
+                    loyalty: 0x1,
+                    slot: 0x2,
+                },
+                StabledPet {
+                    pet_number: 0x4C,
+                    entry: 0x7CF,
+                    level: Level::try_from(0x8).unwrap(),
+                    name: String::from("Spider"),
+                    loyalty: 0x1,
+                    slot: 0x3,
+                },
+            ],
+        }
+
+    }
+
+    // Generated from `wow_message_parser/wowm/world/pet/msg_list_stabled_pets_server.wowm` line 22.
+    #[cfg(feature = "sync")]
+    #[cfg_attr(feature = "sync", test)]
+    fn msg_list_stabled_pets_server0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::read_unencrypted(&mut std::io::Cursor::new(&RAW0)).unwrap();
+        let t = match t {
+            ServerOpcodeMessage::MSG_LIST_STABLED_PETS(t) => t,
+            opcode => panic!("incorrect opcode. Expected MSG_LIST_STABLED_PETS, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(t.size() + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.write_unencrypted_server(&mut std::io::Cursor::new(&mut dest)).unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+    // Generated from `wow_message_parser/wowm/world/pet/msg_list_stabled_pets_server.wowm` line 22.
+    #[cfg(feature = "tokio")]
+    #[cfg_attr(feature = "tokio", tokio::test)]
+    async fn tokio_msg_list_stabled_pets_server0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::tokio_read_unencrypted(&mut std::io::Cursor::new(&RAW0)).await.unwrap();
+        let t = match t {
+            ServerOpcodeMessage::MSG_LIST_STABLED_PETS(t) => t,
+            opcode => panic!("incorrect opcode. Expected MSG_LIST_STABLED_PETS, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(t.size() + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.tokio_write_unencrypted_server(&mut std::io::Cursor::new(&mut dest)).await.unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+    // Generated from `wow_message_parser/wowm/world/pet/msg_list_stabled_pets_server.wowm` line 22.
+    #[cfg(feature = "async-std")]
+    #[cfg_attr(feature = "async-std", async_std::test)]
+    async fn astd_msg_list_stabled_pets_server0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::astd_read_unencrypted(&mut async_std::io::Cursor::new(&RAW0)).await.unwrap();
+        let t = match t {
+            ServerOpcodeMessage::MSG_LIST_STABLED_PETS(t) => t,
+            opcode => panic!("incorrect opcode. Expected MSG_LIST_STABLED_PETS, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(t.size() + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.astd_write_unencrypted_server(&mut async_std::io::Cursor::new(&mut dest)).await.unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+}
+
+#[cfg(all(feature = "tbc", test))]
+mod test_tbc {
+    #![allow(clippy::missing_const_for_fn)]
+    use super::*;
+    use super::super::*;
+    use crate::tbc::opcodes::ServerOpcodeMessage;
+    use crate::Guid;
+    use crate::tbc::*;
+
+    const HEADER_SIZE: usize = 2 + 2;
+    const RAW0: [u8; 80] = [ 0x00, 0x4E, 0x6F, 0x02, 0xFB, 0xB4, 0x00, 0x48, 0x27,
+         0x00, 0x30, 0xF1, 0x03, 0x02, 0x4D, 0x00, 0x00, 0x00, 0xCC, 0x07, 0x00,
+         0x00, 0x08, 0x00, 0x00, 0x00, 0x4F, 0x77, 0x6C, 0x00, 0x01, 0x00, 0x00,
+         0x00, 0x01, 0x4B, 0x00, 0x00, 0x00, 0xFB, 0x07, 0x00, 0x00, 0x08, 0x00,
+         0x00, 0x00, 0x43, 0x61, 0x74, 0x00, 0x01, 0x00, 0x00, 0x00, 0x02, 0x4C,
+         0x00, 0x00, 0x00, 0xCF, 0x07, 0x00, 0x00, 0x08, 0x00, 0x00, 0x00, 0x53,
+         0x70, 0x69, 0x64, 0x65, 0x72, 0x00, 0x01, 0x00, 0x00, 0x00, 0x03, ];
+
+    pub(crate) fn expected0() -> MSG_LIST_STABLED_PETS_Server {
+        MSG_LIST_STABLED_PETS_Server {
+            npc: Guid::new(0xF13000274800B4FB),
+            stable_slots: 0x2,
+            pets: vec![
+                StabledPet {
+                    pet_number: 0x4D,
+                    entry: 0x7CC,
+                    level: Level::try_from(0x8).unwrap(),
+                    name: String::from("Owl"),
+                    loyalty: 0x1,
+                    slot: 0x1,
+                },
+                StabledPet {
+                    pet_number: 0x4B,
+                    entry: 0x7FB,
+                    level: Level::try_from(0x8).unwrap(),
+                    name: String::from("Cat"),
+                    loyalty: 0x1,
+                    slot: 0x2,
+                },
+                StabledPet {
+                    pet_number: 0x4C,
+                    entry: 0x7CF,
+                    level: Level::try_from(0x8).unwrap(),
+                    name: String::from("Spider"),
+                    loyalty: 0x1,
+                    slot: 0x3,
+                },
+            ],
+        }
+
+    }
+
+    // Generated from `wow_message_parser/wowm/world/pet/msg_list_stabled_pets_server.wowm` line 22.
+    #[cfg(feature = "sync")]
+    #[cfg_attr(feature = "sync", test)]
+    fn msg_list_stabled_pets_server0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::read_unencrypted(&mut std::io::Cursor::new(&RAW0)).unwrap();
+        let t = match t {
+            ServerOpcodeMessage::MSG_LIST_STABLED_PETS(t) => t,
+            opcode => panic!("incorrect opcode. Expected MSG_LIST_STABLED_PETS, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(t.size() + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.write_unencrypted_server(&mut std::io::Cursor::new(&mut dest)).unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+    // Generated from `wow_message_parser/wowm/world/pet/msg_list_stabled_pets_server.wowm` line 22.
+    #[cfg(feature = "tokio")]
+    #[cfg_attr(feature = "tokio", tokio::test)]
+    async fn tokio_msg_list_stabled_pets_server0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::tokio_read_unencrypted(&mut std::io::Cursor::new(&RAW0)).await.unwrap();
+        let t = match t {
+            ServerOpcodeMessage::MSG_LIST_STABLED_PETS(t) => t,
+            opcode => panic!("incorrect opcode. Expected MSG_LIST_STABLED_PETS, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(t.size() + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.tokio_write_unencrypted_server(&mut std::io::Cursor::new(&mut dest)).await.unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+    // Generated from `wow_message_parser/wowm/world/pet/msg_list_stabled_pets_server.wowm` line 22.
+    #[cfg(feature = "async-std")]
+    #[cfg_attr(feature = "async-std", async_std::test)]
+    async fn astd_msg_list_stabled_pets_server0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::astd_read_unencrypted(&mut async_std::io::Cursor::new(&RAW0)).await.unwrap();
+        let t = match t {
+            ServerOpcodeMessage::MSG_LIST_STABLED_PETS(t) => t,
+            opcode => panic!("incorrect opcode. Expected MSG_LIST_STABLED_PETS, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(t.size() + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.astd_write_unencrypted_server(&mut async_std::io::Cursor::new(&mut dest)).await.unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+}
+
+#[cfg(all(feature = "wrath", test))]
+mod test_wrath {
+    #![allow(clippy::missing_const_for_fn)]
+    use super::*;
+    use super::super::*;
+    use crate::wrath::opcodes::ServerOpcodeMessage;
+    use crate::Guid;
+    use crate::wrath::*;
+
+    const HEADER_SIZE: usize = 2 + 2;
+    const RAW0: [u8; 80] = [ 0x00, 0x4E, 0x6F, 0x02, 0xFB, 0xB4, 0x00, 0x48, 0x27,
+         0x00, 0x30, 0xF1, 0x03, 0x02, 0x4D, 0x00, 0x00, 0x00, 0xCC, 0x07, 0x00,
+         0x00, 0x08, 0x00, 0x00, 0x00, 0x4F, 0x77, 0x6C, 0x00, 0x01, 0x00, 0x00,
+         0x00, 0x01, 0x4B, 0x00, 0x00, 0x00, 0xFB, 0x07, 0x00, 0x00, 0x08, 0x00,
+         0x00, 0x00, 0x43, 0x61, 0x74, 0x00, 0x01, 0x00, 0x00, 0x00, 0x02, 0x4C,
+         0x00, 0x00, 0x00, 0xCF, 0x07, 0x00, 0x00, 0x08, 0x00, 0x00, 0x00, 0x53,
+         0x70, 0x69, 0x64, 0x65, 0x72, 0x00, 0x01, 0x00, 0x00, 0x00, 0x03, ];
+
+    pub(crate) fn expected0() -> MSG_LIST_STABLED_PETS_Server {
+        MSG_LIST_STABLED_PETS_Server {
+            npc: Guid::new(0xF13000274800B4FB),
+            stable_slots: 0x2,
+            pets: vec![
+                StabledPet {
+                    pet_number: 0x4D,
+                    entry: 0x7CC,
+                    level: Level::try_from(0x8).unwrap(),
+                    name: String::from("Owl"),
+                    loyalty: 0x1,
+                    slot: 0x1,
+                },
+                StabledPet {
+                    pet_number: 0x4B,
+                    entry: 0x7FB,
+                    level: Level::try_from(0x8).unwrap(),
+                    name: String::from("Cat"),
+                    loyalty: 0x1,
+                    slot: 0x2,
+                },
+                StabledPet {
+                    pet_number: 0x4C,
+                    entry: 0x7CF,
+                    level: Level::try_from(0x8).unwrap(),
+                    name: String::from("Spider"),
+                    loyalty: 0x1,
+                    slot: 0x3,
+                },
+            ],
+        }
+
+    }
+
+    // Generated from `wow_message_parser/wowm/world/pet/msg_list_stabled_pets_server.wowm` line 22.
+    #[cfg(feature = "sync")]
+    #[cfg_attr(feature = "sync", test)]
+    fn msg_list_stabled_pets_server0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::read_unencrypted(&mut std::io::Cursor::new(&RAW0)).unwrap();
+        let t = match t {
+            ServerOpcodeMessage::MSG_LIST_STABLED_PETS(t) => t,
+            opcode => panic!("incorrect opcode. Expected MSG_LIST_STABLED_PETS, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(t.size() + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.write_unencrypted_server(&mut std::io::Cursor::new(&mut dest)).unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+    // Generated from `wow_message_parser/wowm/world/pet/msg_list_stabled_pets_server.wowm` line 22.
+    #[cfg(feature = "tokio")]
+    #[cfg_attr(feature = "tokio", tokio::test)]
+    async fn tokio_msg_list_stabled_pets_server0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::tokio_read_unencrypted(&mut std::io::Cursor::new(&RAW0)).await.unwrap();
+        let t = match t {
+            ServerOpcodeMessage::MSG_LIST_STABLED_PETS(t) => t,
+            opcode => panic!("incorrect opcode. Expected MSG_LIST_STABLED_PETS, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(t.size() + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.tokio_write_unencrypted_server(&mut std::io::Cursor::new(&mut dest)).await.unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+    // Generated from `wow_message_parser/wowm/world/pet/msg_list_stabled_pets_server.wowm` line 22.
+    #[cfg(feature = "async-std")]
+    #[cfg_attr(feature = "async-std", async_std::test)]
+    async fn astd_msg_list_stabled_pets_server0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::astd_read_unencrypted(&mut async_std::io::Cursor::new(&RAW0)).await.unwrap();
+        let t = match t {
+            ServerOpcodeMessage::MSG_LIST_STABLED_PETS(t) => t,
+            opcode => panic!("incorrect opcode. Expected MSG_LIST_STABLED_PETS, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(t.size() + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.astd_write_unencrypted_server(&mut async_std::io::Cursor::new(&mut dest)).await.unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
 }
 

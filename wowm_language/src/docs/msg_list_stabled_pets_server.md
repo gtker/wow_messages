@@ -33,3 +33,33 @@ SMSG have a header of 4 bytes.
 | - | 1 / - | u8 | stable_slots |  |
 | - | ? / - | [StabledPet](stabledpet.md)[amount_of_pets] | pets |  |
 
+### Examples
+
+#### Example 1
+
+```c
+0, 78, // size
+111, 2, // opcode (623)
+251, 180, 0, 72, 39, 0, 48, 241, // npc: Guid
+3, // amount_of_pets: u8
+2, // stable_slots: u8
+77, 0, 0, 0, // [0].StabledPet.pet_number: u32
+204, 7, 0, 0, // [0].StabledPet.entry: u32
+8, 0, 0, 0, // [0].StabledPet.level: Level32
+79, 119, 108, 0, // [0].StabledPet.name: CString
+1, 0, 0, 0, // [0].StabledPet.loyalty: u32
+1, // [0].StabledPet.slot: u8
+75, 0, 0, 0, // [1].StabledPet.pet_number: u32
+251, 7, 0, 0, // [1].StabledPet.entry: u32
+8, 0, 0, 0, // [1].StabledPet.level: Level32
+67, 97, 116, 0, // [1].StabledPet.name: CString
+1, 0, 0, 0, // [1].StabledPet.loyalty: u32
+2, // [1].StabledPet.slot: u8
+76, 0, 0, 0, // [2].StabledPet.pet_number: u32
+207, 7, 0, 0, // [2].StabledPet.entry: u32
+8, 0, 0, 0, // [2].StabledPet.level: Level32
+83, 112, 105, 100, 101, 114, 0, // [2].StabledPet.name: CString
+1, 0, 0, 0, // [2].StabledPet.loyalty: u32
+3, // [2].StabledPet.slot: u8
+// pets: StabledPet[amount_of_pets]
+```

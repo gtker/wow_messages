@@ -7,3 +7,10 @@ smsg SMSG_CANCEL_AUTO_REPEAT = 0x029C {
 } {
     versions = "3.3.5";
 }
+
+test SMSG_CANCEL_AUTO_REPEAT {} [
+    0x00, 0x02, /* size */
+    0x9C, 0x02, /* opcode */
+] {
+    versions = "1.12";
+}

@@ -27,6 +27,15 @@ SMSG have a header of 4 bytes.
 | ------ | ----------------- | ---- | ---- | ------- |
 | 0x04 | 1 / - | [StableResult](stableresult.md) | result |  |
 
+### Examples
+
+#### Example 1
+
+```c
+0, 3, // size
+115, 2, // opcode (627)
+10, // result: StableResult SUCCESS_BUY_SLOT (0x0A)
+```
 ## Client Version 3.3.5
 
 ### Wowm Representation

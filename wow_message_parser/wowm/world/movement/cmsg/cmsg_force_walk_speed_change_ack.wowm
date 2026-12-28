@@ -24,3 +24,39 @@ cmsg CMSG_FORCE_WALK_SPEED_CHANGE_ACK = 0x02DB {
 } {
     versions = "3.3.5";
 }
+
+test CMSG_FORCE_WALK_SPEED_CHANGE_ACK {
+    guid = 17383894562925183012;
+    counter = 1;
+    info = {
+        flags = NONE;
+        timestamp = 34437311;
+        position = {
+            x = 10163.44;
+            y = 2519.7566;
+            z = 1342.3357;
+            orientation = 0.99907804;
+        };
+        fall_time = 0.0000000000000000000000000000000000000000001;
+    };
+    new_speed = 2.85715;
+} [
+    0x00, 0x30, /* size */
+    0xDB, 0x02, 0x00, 0x00, /* opcode */
+    0x24, 0x00, 0x00, 0x4C, 0x00, 0x00, 0x40, 0xF1, /* guid */
+    0x01, 0x00, 0x00, 0x00, /* counter */
+    /* info: MovementInfo start */
+    0x00, 0x00, 0x00, 0x00, /* flags */
+    0xBF, 0x78, 0x0D, 0x02, /* timestamp */
+    /* position: Vector4d start */
+    0xC3, 0xCD, 0x1E, 0x46, /* x */
+    0x1B, 0x7C, 0x1D, 0x45, /* y */
+    0xBE, 0xCA, 0xA7, 0x44, /* z */
+    0x94, 0xC3, 0x7F, 0x3F, /* orientation */
+    /* position: Vector4d end */
+    0x47, 0x00, 0x00, 0x00, /* fall_time */
+    /* info: MovementInfo end */
+    0x8C, 0xDB, 0x36, 0x40, /* new_speed */
+] {
+    versions = "1.12";
+}
