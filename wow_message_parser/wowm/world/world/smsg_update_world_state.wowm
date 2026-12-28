@@ -1,5 +1,21 @@
-#tag_all versions "1.12 2 3.3.5";
-
 smsg SMSG_UPDATE_WORLD_STATE = 0x02C3 {
     WorldState state;
+} {
+    versions = "1.12 2 3.3.5";
+}
+
+test SMSG_UPDATE_WORLD_STATE {
+    state = {
+        state = 2339;
+        value = 2;
+    };
+} [
+    0x00, 0x0A, /* size */
+    0xC3, 0x02, /* opcode */
+    /* state: WorldState start */
+    0x23, 0x09, 0x00, 0x00, /* state */
+    0x02, 0x00, 0x00, 0x00, /* value */
+    /* state: WorldState end */
+] {
+    versions = "1.12";
 }

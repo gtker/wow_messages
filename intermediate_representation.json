@@ -22272,9 +22272,9 @@
       },
       "messages": 634,
       "implemented_messages": 634,
-      "messages_with_tests": 392,
+      "messages_with_tests": 404,
       "implemented_percentage": 100.0,
-      "tests_percentage": 61.82965
+      "tests_percentage": 63.722397
     },
     {
       "version": {
@@ -22285,9 +22285,9 @@
       },
       "messages": 746,
       "implemented_messages": 746,
-      "messages_with_tests": 231,
+      "messages_with_tests": 239,
       "implemented_percentage": 100.0,
-      "tests_percentage": 30.965147
+      "tests_percentage": 32.037533
     },
     {
       "version": {
@@ -22298,9 +22298,9 @@
       },
       "messages": 907,
       "implemented_messages": 907,
-      "messages_with_tests": 208,
+      "messages_with_tests": 216,
       "implemented_percentage": 100.0,
-      "tests_percentage": 22.932745
+      "tests_percentage": 23.814774
     }
   ],
   "integer_type_information": {
@@ -113033,8 +113033,8 @@
         ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/pvp/msg_pvp_log_data_server.wowm",
-          "start_position": 3,
-          "end_position": 8
+          "start_position": 1,
+          "end_position": 6
         }
       },
       {
@@ -211375,8 +211375,8 @@
         "tests": [],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/pvp/msg_pvp_log_data_server.wowm",
-          "start_position": 14,
-          "end_position": 28
+          "start_position": 16,
+          "end_position": 30
         },
         "only_has_io_error": false,
         "has_manual_size_field": false,
@@ -590654,7 +590654,356 @@
             }
           }
         },
-        "tests": [],
+        "tests": [
+          {
+            "subject": "SMSG_QUESTGIVER_REQUEST_ITEMS",
+            "members": [
+              {
+                "variable_name": "npc",
+                "value": {
+                  "test_value_tag": "Guid",
+                  "content": {
+                    "value": "17379391219569801620",
+                    "original_string": "17379391219569801620"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "quest_id",
+                "value": {
+                  "test_value_tag": "Integer",
+                  "content": {
+                    "value": "8372",
+                    "original_string": "8372"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "title",
+                "value": {
+                  "test_value_tag": "String",
+                  "content": "Fight for Warsong Gulch"
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "request_items_text",
+                "value": {
+                  "test_value_tag": "String",
+                  "content": "You've come back with news from the front, $N?"
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "emote_delay",
+                "value": {
+                  "test_value_tag": "Integer",
+                  "content": {
+                    "value": "0",
+                    "original_string": "0"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "emote",
+                "value": {
+                  "test_value_tag": "Integer",
+                  "content": {
+                    "value": "1",
+                    "original_string": "1"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "auto_finish",
+                "value": {
+                  "test_value_tag": "Bool",
+                  "content": false
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "required_money",
+                "value": {
+                  "test_value_tag": "Gold",
+                  "content": {
+                    "value": "0",
+                    "original_string": "0"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "amount_of_required_items",
+                "value": {
+                  "test_value_tag": "Integer",
+                  "content": {
+                    "value": "1",
+                    "original_string": "1"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "required_items",
+                "value": {
+                  "test_value_tag": "ArrayOfSubObject",
+                  "content": {
+                    "type_name": "QuestItemRequirement",
+                    "members": [
+                      [
+                        {
+                          "variable_name": "item",
+                          "value": {
+                            "test_value_tag": "Integer",
+                            "content": {
+                              "value": "20558",
+                              "original_string": "20558"
+                            }
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "item_count",
+                          "value": {
+                            "test_value_tag": "Integer",
+                            "content": {
+                              "value": "3",
+                              "original_string": "3"
+                            }
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "item_display_id",
+                          "value": {
+                            "test_value_tag": "Integer",
+                            "content": {
+                              "value": "20219",
+                              "original_string": "20219"
+                            }
+                          },
+                          "tags": {}
+                        }
+                      ]
+                    ],
+                    "size": {
+                      "array_size_tag": "Variable",
+                      "size": "amount_of_required_items"
+                    }
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "unknown1",
+                "value": {
+                  "test_value_tag": "Integer",
+                  "content": {
+                    "value": "2",
+                    "original_string": "2"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "completable",
+                "value": {
+                  "test_value_tag": "Enum",
+                  "content": {
+                    "value": "3",
+                    "original_string": "COMPLETEABLE"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "flags2",
+                "value": {
+                  "test_value_tag": "Integer",
+                  "content": {
+                    "value": "4",
+                    "original_string": "4"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "flags3",
+                "value": {
+                  "test_value_tag": "Integer",
+                  "content": {
+                    "value": "8",
+                    "original_string": "8"
+                  }
+                },
+                "tags": {}
+              }
+            ],
+            "raw_bytes": [
+              0,
+              133,
+              139,
+              1,
+              148,
+              57,
+              0,
+              247,
+              59,
+              0,
+              48,
+              241,
+              180,
+              32,
+              0,
+              0,
+              70,
+              105,
+              103,
+              104,
+              116,
+              32,
+              102,
+              111,
+              114,
+              32,
+              87,
+              97,
+              114,
+              115,
+              111,
+              110,
+              103,
+              32,
+              71,
+              117,
+              108,
+              99,
+              104,
+              0,
+              89,
+              111,
+              117,
+              39,
+              118,
+              101,
+              32,
+              99,
+              111,
+              109,
+              101,
+              32,
+              98,
+              97,
+              99,
+              107,
+              32,
+              119,
+              105,
+              116,
+              104,
+              32,
+              110,
+              101,
+              119,
+              115,
+              32,
+              102,
+              114,
+              111,
+              109,
+              32,
+              116,
+              104,
+              101,
+              32,
+              102,
+              114,
+              111,
+              110,
+              116,
+              44,
+              32,
+              36,
+              78,
+              63,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              78,
+              80,
+              0,
+              0,
+              3,
+              0,
+              0,
+              0,
+              251,
+              78,
+              0,
+              0,
+              2,
+              0,
+              0,
+              0,
+              3,
+              0,
+              0,
+              0,
+              4,
+              0,
+              0,
+              0,
+              8,
+              0,
+              0,
+              0
+            ],
+            "tags": {
+              "version": {
+                "version_type_tag": "world",
+                "version_type": {
+                  "world_version_tag": "specific",
+                  "versions": [
+                    {
+                      "major": 1,
+                      "minor": 12,
+                      "patch": null,
+                      "build": null
+                    }
+                  ]
+                }
+              }
+            },
+            "file_info": {
+              "file_name": "wow_message_parser/wowm/world/quest/smsg_questgiver_request_item.wowm",
+              "start_position": 89,
+              "end_position": 135
+            }
+          }
+        ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/quest/smsg_questgiver_request_item.wowm",
           "start_position": 17,
@@ -591820,11 +592169,80 @@
             }
           }
         },
-        "tests": [],
+        "tests": [
+          {
+            "subject": "CMSG_QUESTGIVER_REQUEST_REWARD",
+            "members": [
+              {
+                "variable_name": "guid",
+                "value": {
+                  "test_value_tag": "Guid",
+                  "content": {
+                    "value": "17379391219569801620",
+                    "original_string": "17379391219569801620"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "quest_id",
+                "value": {
+                  "test_value_tag": "Integer",
+                  "content": {
+                    "value": "8372",
+                    "original_string": "8372"
+                  }
+                },
+                "tags": {}
+              }
+            ],
+            "raw_bytes": [
+              0,
+              16,
+              140,
+              1,
+              0,
+              0,
+              148,
+              57,
+              0,
+              247,
+              59,
+              0,
+              48,
+              241,
+              180,
+              32,
+              0,
+              0
+            ],
+            "tags": {
+              "version": {
+                "version_type_tag": "world",
+                "version_type": {
+                  "world_version_tag": "specific",
+                  "versions": [
+                    {
+                      "major": 1,
+                      "minor": 12,
+                      "patch": null,
+                      "build": null
+                    }
+                  ]
+                }
+              }
+            },
+            "file_info": {
+              "file_name": "wow_message_parser/wowm/world/quest/cmsg_questgiver_request_reward.wowm",
+              "start_position": 8,
+              "end_position": 18
+            }
+          }
+        ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/quest/cmsg_questgiver_request_reward.wowm",
-          "start_position": 3,
-          "end_position": 7
+          "start_position": 1,
+          "end_position": 6
         },
         "only_has_io_error": true,
         "has_manual_size_field": false,
@@ -672443,7 +672861,39 @@
             }
           }
         },
-        "tests": [],
+        "tests": [
+          {
+            "subject": "SMSG_BATTLEFIELD_WIN",
+            "members": [],
+            "raw_bytes": [
+              0,
+              2,
+              63,
+              2
+            ],
+            "tags": {
+              "version": {
+                "version_type_tag": "world",
+                "version_type": {
+                  "world_version_tag": "specific",
+                  "versions": [
+                    {
+                      "major": 1,
+                      "minor": 12,
+                      "patch": null,
+                      "build": null
+                    }
+                  ]
+                }
+              }
+            },
+            "file_info": {
+              "file_name": "wow_message_parser/wowm/world/battleground/smsg_battlefield_win.wowm",
+              "start_position": 5,
+              "end_position": 10
+            }
+          }
+        ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/battleground/smsg_battlefield_win.wowm",
           "start_position": 1,
@@ -672483,7 +672933,39 @@
             }
           }
         },
-        "tests": [],
+        "tests": [
+          {
+            "subject": "SMSG_BATTLEFIELD_LOSE",
+            "members": [],
+            "raw_bytes": [
+              0,
+              2,
+              64,
+              2
+            ],
+            "tags": {
+              "version": {
+                "version_type_tag": "world",
+                "version_type": {
+                  "world_version_tag": "specific",
+                  "versions": [
+                    {
+                      "major": 1,
+                      "minor": 12,
+                      "patch": null,
+                      "build": null
+                    }
+                  ]
+                }
+              }
+            },
+            "file_info": {
+              "file_name": "wow_message_parser/wowm/world/battleground/smsg_battlefield_lose.wowm",
+              "start_position": 5,
+              "end_position": 10
+            }
+          }
+        ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/battleground/smsg_battlefield_lose.wowm",
           "start_position": 1,
@@ -714930,11 +715412,53 @@
             }
           }
         },
-        "tests": [],
+        "tests": [
+          {
+            "subject": "SMSG_PLAYER_SKINNED",
+            "members": [
+              {
+                "variable_name": "spirit_released",
+                "value": {
+                  "test_value_tag": "Bool",
+                  "content": false
+                },
+                "tags": {}
+              }
+            ],
+            "raw_bytes": [
+              0,
+              3,
+              188,
+              2,
+              0
+            ],
+            "tags": {
+              "version": {
+                "version_type_tag": "world",
+                "version_type": {
+                  "world_version_tag": "specific",
+                  "versions": [
+                    {
+                      "major": 1,
+                      "minor": 12,
+                      "patch": null,
+                      "build": null
+                    }
+                  ]
+                }
+              }
+            },
+            "file_info": {
+              "file_name": "wow_message_parser/wowm/world/spell/smsg_player_skinned.wowm",
+              "start_position": 7,
+              "end_position": 15
+            }
+          }
+        ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/spell/smsg_player_skinned.wowm",
-          "start_position": 3,
-          "end_position": 6
+          "start_position": 1,
+          "end_position": 5
         },
         "only_has_io_error": true,
         "has_manual_size_field": false,
@@ -721526,11 +722050,86 @@
             }
           }
         },
-        "tests": [],
+        "tests": [
+          {
+            "subject": "SMSG_UPDATE_WORLD_STATE",
+            "members": [
+              {
+                "variable_name": "state",
+                "value": {
+                  "test_value_tag": "SubObject",
+                  "content": {
+                    "type_name": "WorldState",
+                    "members": [
+                      {
+                        "variable_name": "state",
+                        "value": {
+                          "test_value_tag": "Integer",
+                          "content": {
+                            "value": "2339",
+                            "original_string": "2339"
+                          }
+                        },
+                        "tags": {}
+                      },
+                      {
+                        "variable_name": "value",
+                        "value": {
+                          "test_value_tag": "Integer",
+                          "content": {
+                            "value": "2",
+                            "original_string": "2"
+                          }
+                        },
+                        "tags": {}
+                      }
+                    ]
+                  }
+                },
+                "tags": {}
+              }
+            ],
+            "raw_bytes": [
+              0,
+              10,
+              195,
+              2,
+              35,
+              9,
+              0,
+              0,
+              2,
+              0,
+              0,
+              0
+            ],
+            "tags": {
+              "version": {
+                "version_type_tag": "world",
+                "version_type": {
+                  "world_version_tag": "specific",
+                  "versions": [
+                    {
+                      "major": 1,
+                      "minor": 12,
+                      "patch": null,
+                      "build": null
+                    }
+                  ]
+                }
+              }
+            },
+            "file_info": {
+              "file_name": "wow_message_parser/wowm/world/world/smsg_update_world_state.wowm",
+              "start_position": 7,
+              "end_position": 21
+            }
+          }
+        ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/world/smsg_update_world_state.wowm",
-          "start_position": 3,
-          "end_position": 6
+          "start_position": 1,
+          "end_position": 5
         },
         "only_has_io_error": true,
         "has_manual_size_field": false,
@@ -757526,11 +758125,45 @@
             }
           }
         },
-        "tests": [],
+        "tests": [
+          {
+            "subject": "MSG_PVP_LOG_DATA_Client",
+            "members": [],
+            "raw_bytes": [
+              0,
+              4,
+              224,
+              2,
+              0,
+              0
+            ],
+            "tags": {
+              "version": {
+                "version_type_tag": "world",
+                "version_type": {
+                  "world_version_tag": "specific",
+                  "versions": [
+                    {
+                      "major": 1,
+                      "minor": 12,
+                      "patch": null,
+                      "build": null
+                    }
+                  ]
+                }
+              }
+            },
+            "file_info": {
+              "file_name": "wow_message_parser/wowm/world/pvp/msg_pvp_log_data_client.wowm",
+              "start_position": 5,
+              "end_position": 10
+            }
+          }
+        ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/pvp/msg_pvp_log_data_client.wowm",
-          "start_position": 3,
-          "end_position": 4
+          "start_position": 1,
+          "end_position": 3
         },
         "only_has_io_error": true,
         "has_manual_size_field": false,
@@ -757872,8 +758505,8 @@
                     "tests": [],
                     "file_info": {
                       "file_name": "wow_message_parser/wowm/world/pvp/msg_pvp_log_data_server.wowm",
-                      "start_position": 14,
-                      "end_position": 28
+                      "start_position": 16,
+                      "end_position": 30
                     },
                     "only_has_io_error": false,
                     "has_manual_size_field": false,
@@ -757954,11 +758587,359 @@
             }
           }
         },
-        "tests": [],
+        "tests": [
+          {
+            "subject": "MSG_PVP_LOG_DATA_Server",
+            "members": [
+              {
+                "variable_name": "status",
+                "value": {
+                  "test_value_tag": "Enum",
+                  "content": {
+                    "value": "0",
+                    "original_string": "NOT_ENDED"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "amount_of_players",
+                "value": {
+                  "test_value_tag": "Integer",
+                  "content": {
+                    "value": "2",
+                    "original_string": "2"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "players",
+                "value": {
+                  "test_value_tag": "ArrayOfSubObject",
+                  "content": {
+                    "type_name": "BattlegroundPlayer",
+                    "members": [
+                      [
+                        {
+                          "variable_name": "player",
+                          "value": {
+                            "test_value_tag": "Guid",
+                            "content": {
+                              "value": "5",
+                              "original_string": "5"
+                            }
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "rank",
+                          "value": {
+                            "test_value_tag": "Enum",
+                            "content": {
+                              "value": "0",
+                              "original_string": "NO_RANK"
+                            }
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "killing_blows",
+                          "value": {
+                            "test_value_tag": "Integer",
+                            "content": {
+                              "value": "0",
+                              "original_string": "0"
+                            }
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "honorable_kills",
+                          "value": {
+                            "test_value_tag": "Integer",
+                            "content": {
+                              "value": "0",
+                              "original_string": "0"
+                            }
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "deaths",
+                          "value": {
+                            "test_value_tag": "Integer",
+                            "content": {
+                              "value": "0",
+                              "original_string": "0"
+                            }
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "bonus_honor",
+                          "value": {
+                            "test_value_tag": "Integer",
+                            "content": {
+                              "value": "48",
+                              "original_string": "48"
+                            }
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "amount_of_extra_fields",
+                          "value": {
+                            "test_value_tag": "Integer",
+                            "content": {
+                              "value": "2",
+                              "original_string": "2"
+                            }
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "fields",
+                          "value": {
+                            "test_value_tag": "Array",
+                            "content": {
+                              "values": [
+                                "1",
+                                "0"
+                              ],
+                              "size": {
+                                "array_size_tag": "Variable",
+                                "size": "amount_of_extra_fields"
+                              }
+                            }
+                          },
+                          "tags": {}
+                        }
+                      ],
+                      [
+                        {
+                          "variable_name": "player",
+                          "value": {
+                            "test_value_tag": "Guid",
+                            "content": {
+                              "value": "9",
+                              "original_string": "9"
+                            }
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "rank",
+                          "value": {
+                            "test_value_tag": "Enum",
+                            "content": {
+                              "value": "0",
+                              "original_string": "NO_RANK"
+                            }
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "killing_blows",
+                          "value": {
+                            "test_value_tag": "Integer",
+                            "content": {
+                              "value": "0",
+                              "original_string": "0"
+                            }
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "honorable_kills",
+                          "value": {
+                            "test_value_tag": "Integer",
+                            "content": {
+                              "value": "0",
+                              "original_string": "0"
+                            }
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "deaths",
+                          "value": {
+                            "test_value_tag": "Integer",
+                            "content": {
+                              "value": "0",
+                              "original_string": "0"
+                            }
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "bonus_honor",
+                          "value": {
+                            "test_value_tag": "Integer",
+                            "content": {
+                              "value": "0",
+                              "original_string": "0"
+                            }
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "amount_of_extra_fields",
+                          "value": {
+                            "test_value_tag": "Integer",
+                            "content": {
+                              "value": "2",
+                              "original_string": "2"
+                            }
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "fields",
+                          "value": {
+                            "test_value_tag": "Array",
+                            "content": {
+                              "values": [
+                                "0",
+                                "0"
+                              ],
+                              "size": {
+                                "array_size_tag": "Variable",
+                                "size": "amount_of_extra_fields"
+                              }
+                            }
+                          },
+                          "tags": {}
+                        }
+                      ]
+                    ],
+                    "size": {
+                      "array_size_tag": "Variable",
+                      "size": "amount_of_players"
+                    }
+                  }
+                },
+                "tags": {}
+              }
+            ],
+            "raw_bytes": [
+              0,
+              87,
+              224,
+              2,
+              0,
+              2,
+              0,
+              0,
+              0,
+              5,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              48,
+              0,
+              0,
+              0,
+              2,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              9,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              2,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "tags": {
+              "version": {
+                "version_type_tag": "world",
+                "version_type": {
+                  "world_version_tag": "specific",
+                  "versions": [
+                    {
+                      "major": 1,
+                      "minor": 12,
+                      "patch": null,
+                      "build": null
+                    }
+                  ]
+                }
+              }
+            },
+            "file_info": {
+              "file_name": "wow_message_parser/wowm/world/pvp/msg_pvp_log_data_server.wowm",
+              "start_position": 46,
+              "end_position": 110
+            }
+          }
+        ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/pvp/msg_pvp_log_data_server.wowm",
-          "start_position": 28,
-          "end_position": 39
+          "start_position": 32,
+          "end_position": 44
         },
         "only_has_io_error": false,
         "has_manual_size_field": false,
@@ -758056,7 +759037,57 @@
             }
           }
         },
-        "tests": [],
+        "tests": [
+          {
+            "subject": "CMSG_LEAVE_BATTLEFIELD",
+            "members": [
+              {
+                "variable_name": "map",
+                "value": {
+                  "test_value_tag": "Enum",
+                  "content": {
+                    "value": "489",
+                    "original_string": "WARSONG_GULCH"
+                  }
+                },
+                "tags": {}
+              }
+            ],
+            "raw_bytes": [
+              0,
+              8,
+              225,
+              2,
+              0,
+              0,
+              233,
+              1,
+              0,
+              0
+            ],
+            "tags": {
+              "version": {
+                "version_type_tag": "world",
+                "version_type": {
+                  "world_version_tag": "specific",
+                  "versions": [
+                    {
+                      "major": 1,
+                      "minor": 12,
+                      "patch": null,
+                      "build": null
+                    }
+                  ]
+                }
+              }
+            },
+            "file_info": {
+              "file_name": "wow_message_parser/wowm/world/battleground/cmsg_leave_battlefield.wowm",
+              "start_position": 16,
+              "end_position": 24
+            }
+          }
+        ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/battleground/cmsg_leave_battlefield.wowm",
           "start_position": 1,
@@ -758414,11 +759445,65 @@
             }
           }
         },
-        "tests": [],
+        "tests": [
+          {
+            "subject": "CMSG_AREA_SPIRIT_HEALER_QUERY",
+            "members": [
+              {
+                "variable_name": "guid",
+                "value": {
+                  "test_value_tag": "Guid",
+                  "content": {
+                    "value": "17379391182089636337",
+                    "original_string": "17379391182089636337"
+                  }
+                },
+                "tags": {}
+              }
+            ],
+            "raw_bytes": [
+              0,
+              12,
+              226,
+              2,
+              0,
+              0,
+              241,
+              73,
+              2,
+              61,
+              51,
+              0,
+              48,
+              241
+            ],
+            "tags": {
+              "version": {
+                "version_type_tag": "world",
+                "version_type": {
+                  "world_version_tag": "specific",
+                  "versions": [
+                    {
+                      "major": 1,
+                      "minor": 12,
+                      "patch": null,
+                      "build": null
+                    }
+                  ]
+                }
+              }
+            },
+            "file_info": {
+              "file_name": "wow_message_parser/wowm/world/queries/cmsg_area_spirit_healer_query.wowm",
+              "start_position": 7,
+              "end_position": 15
+            }
+          }
+        ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/queries/cmsg_area_spirit_healer_query.wowm",
-          "start_position": 3,
-          "end_position": 6
+          "start_position": 1,
+          "end_position": 5
         },
         "only_has_io_error": true,
         "has_manual_size_field": false,
@@ -758487,11 +759572,65 @@
             }
           }
         },
-        "tests": [],
+        "tests": [
+          {
+            "subject": "CMSG_AREA_SPIRIT_HEALER_QUEUE",
+            "members": [
+              {
+                "variable_name": "guid",
+                "value": {
+                  "test_value_tag": "Guid",
+                  "content": {
+                    "value": "17379391182089636337",
+                    "original_string": "17379391182089636337"
+                  }
+                },
+                "tags": {}
+              }
+            ],
+            "raw_bytes": [
+              0,
+              12,
+              227,
+              2,
+              0,
+              0,
+              241,
+              73,
+              2,
+              61,
+              51,
+              0,
+              48,
+              241
+            ],
+            "tags": {
+              "version": {
+                "version_type_tag": "world",
+                "version_type": {
+                  "world_version_tag": "specific",
+                  "versions": [
+                    {
+                      "major": 1,
+                      "minor": 12,
+                      "patch": null,
+                      "build": null
+                    }
+                  ]
+                }
+              }
+            },
+            "file_info": {
+              "file_name": "wow_message_parser/wowm/world/resurrect/cmsg_area_spirit_healer_queue.wowm",
+              "start_position": 7,
+              "end_position": 15
+            }
+          }
+        ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/resurrect/cmsg_area_spirit_healer_queue.wowm",
-          "start_position": 3,
-          "end_position": 6
+          "start_position": 1,
+          "end_position": 5
         },
         "only_has_io_error": true,
         "has_manual_size_field": false,
@@ -758575,11 +759714,78 @@
             }
           }
         },
-        "tests": [],
+        "tests": [
+          {
+            "subject": "SMSG_AREA_SPIRIT_HEALER_TIME",
+            "members": [
+              {
+                "variable_name": "guid",
+                "value": {
+                  "test_value_tag": "Guid",
+                  "content": {
+                    "value": "17379391182089636337",
+                    "original_string": "17379391182089636337"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "next_resurrect_time",
+                "value": {
+                  "test_value_tag": "Integer",
+                  "content": {
+                    "value": "14081",
+                    "original_string": "14081"
+                  }
+                },
+                "tags": {}
+              }
+            ],
+            "raw_bytes": [
+              0,
+              14,
+              228,
+              2,
+              241,
+              73,
+              2,
+              61,
+              51,
+              0,
+              48,
+              241,
+              1,
+              55,
+              0,
+              0
+            ],
+            "tags": {
+              "version": {
+                "version_type_tag": "world",
+                "version_type": {
+                  "world_version_tag": "specific",
+                  "versions": [
+                    {
+                      "major": 1,
+                      "minor": 12,
+                      "patch": null,
+                      "build": null
+                    }
+                  ]
+                }
+              }
+            },
+            "file_info": {
+              "file_name": "wow_message_parser/wowm/world/resurrect/smsg_area_spirit_healer_time.wowm",
+              "start_position": 8,
+              "end_position": 18
+            }
+          }
+        ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/resurrect/smsg_area_spirit_healer_time.wowm",
-          "start_position": 3,
-          "end_position": 7
+          "start_position": 1,
+          "end_position": 6
         },
         "only_has_io_error": true,
         "has_manual_size_field": false,
@@ -759043,7 +760249,41 @@
             }
           }
         },
-        "tests": [],
+        "tests": [
+          {
+            "subject": "MSG_BATTLEGROUND_PLAYER_POSITIONS_Client",
+            "members": [],
+            "raw_bytes": [
+              0,
+              4,
+              233,
+              2,
+              0,
+              0
+            ],
+            "tags": {
+              "version": {
+                "version_type_tag": "world",
+                "version_type": {
+                  "world_version_tag": "specific",
+                  "versions": [
+                    {
+                      "major": 1,
+                      "minor": 12,
+                      "patch": null,
+                      "build": null
+                    }
+                  ]
+                }
+              }
+            },
+            "file_info": {
+              "file_name": "wow_message_parser/wowm/world/battleground/msg_battleground_player_positions.wowm",
+              "start_position": 23,
+              "end_position": 28
+            }
+          }
+        ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/battleground/msg_battleground_player_positions.wowm",
           "start_position": 1,
@@ -759392,7 +760632,95 @@
             }
           }
         },
-        "tests": [],
+        "tests": [
+          {
+            "subject": "MSG_BATTLEGROUND_PLAYER_POSITIONS_Server",
+            "members": [
+              {
+                "variable_name": "amount_of_teammates",
+                "value": {
+                  "test_value_tag": "Integer",
+                  "content": {
+                    "value": "0",
+                    "original_string": "0"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "teammates",
+                "value": {
+                  "test_value_tag": "Array",
+                  "content": {
+                    "values": [],
+                    "size": {
+                      "array_size_tag": "Variable",
+                      "size": "amount_of_teammates"
+                    }
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "amount_of_carriers",
+                "value": {
+                  "test_value_tag": "Integer",
+                  "content": {
+                    "value": "0",
+                    "original_string": "0"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "carriers",
+                "value": {
+                  "test_value_tag": "Array",
+                  "content": {
+                    "values": [],
+                    "size": {
+                      "array_size_tag": "Variable",
+                      "size": "amount_of_carriers"
+                    }
+                  }
+                },
+                "tags": {}
+              }
+            ],
+            "raw_bytes": [
+              0,
+              7,
+              233,
+              2,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "tags": {
+              "version": {
+                "version_type_tag": "world",
+                "version_type": {
+                  "world_version_tag": "specific",
+                  "versions": [
+                    {
+                      "major": 1,
+                      "minor": 12,
+                      "patch": null,
+                      "build": null
+                    }
+                  ]
+                }
+              }
+            },
+            "file_info": {
+              "file_name": "wow_message_parser/wowm/world/battleground/msg_battleground_player_positions.wowm",
+              "start_position": 30,
+              "end_position": 44
+            }
+          }
+        ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/battleground/msg_battleground_player_positions.wowm",
           "start_position": 13,

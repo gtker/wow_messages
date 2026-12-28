@@ -1,5 +1,15 @@
-#tag_all versions "1 2 3";
-
 smsg SMSG_PLAYER_SKINNED = 0x02BC {
     Bool spirit_released;
+} {
+    versions = "1 2 3";
+}
+
+test SMSG_PLAYER_SKINNED {
+    spirit_released = FALSE;
+} [
+    0x00, 0x03, /* size */
+    0xBC, 0x02, /* opcode */
+    0x00, /* spirit_released */
+] {
+    versions = "1.12";
 }

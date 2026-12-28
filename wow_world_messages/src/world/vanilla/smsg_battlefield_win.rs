@@ -30,35 +30,6 @@ impl crate::Message for SMSG_BATTLEFIELD_WIN {
         "SMSG_BATTLEFIELD_WIN"
     }
 
-    #[cfg(feature = "print-testcase")]
-    fn to_test_case_string(&self) -> Option<String> {
-        use std::fmt::Write;
-        use crate::traits::Message;
-
-        let mut s = String::new();
-
-        writeln!(s, "test SMSG_BATTLEFIELD_WIN {{").unwrap();
-        // Members
-
-        writeln!(s, "}} [").unwrap();
-
-        let [a, b] = 2_u16.to_be_bytes();
-        writeln!(s, "    {a:#04X}, {b:#04X}, /* size */").unwrap();
-        let [a, b] = 575_u16.to_le_bytes();
-        writeln!(s, "    {a:#04X}, {b:#04X}, /* opcode */").unwrap();
-        let mut bytes: Vec<u8> = Vec::new();
-        self.write_into_vec(&mut bytes).unwrap();
-        let mut bytes = bytes.into_iter();
-
-
-
-        writeln!(s, "] {{").unwrap();
-        writeln!(s, "    versions = \"{}\";", std::env::var("WOWM_TEST_CASE_WORLD_VERSION").unwrap_or("1.12".to_string())).unwrap();
-        writeln!(s, "}}\n").unwrap();
-
-        Some(s)
-    }
-
     fn size_without_header(&self) -> u32 {
         0
     }
@@ -75,4 +46,80 @@ impl crate::Message for SMSG_BATTLEFIELD_WIN {
 
 #[cfg(feature = "vanilla")]
 impl crate::vanilla::ServerMessage for SMSG_BATTLEFIELD_WIN {}
+
+#[cfg(test)]
+mod test {
+    #![allow(clippy::missing_const_for_fn)]
+    use super::*;
+    use super::super::*;
+    use crate::vanilla::opcodes::ServerOpcodeMessage;
+    use crate::vanilla::*;
+
+    const HEADER_SIZE: usize = 2 + 2;
+    const RAW0: [u8; 4] = [ 0x00, 0x02, 0x3F, 0x02, ];
+
+    pub(crate) fn expected0() -> SMSG_BATTLEFIELD_WIN {
+        SMSG_BATTLEFIELD_WIN {
+        }
+
+    }
+
+    // Generated from `wow_message_parser/wowm/world/battleground/smsg_battlefield_win.wowm` line 5.
+    #[cfg(feature = "sync")]
+    #[cfg_attr(feature = "sync", test)]
+    fn smsg_battlefield_win0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::read_unencrypted(&mut std::io::Cursor::new(&RAW0)).unwrap();
+        match t {
+            ServerOpcodeMessage::SMSG_BATTLEFIELD_WIN => {}
+            opcode => panic!("incorrect opcode. Expected SMSG_BATTLEFIELD_WIN, got {opcode:#?}"),
+        };
+
+        assert_eq!(HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.write_unencrypted_server(&mut std::io::Cursor::new(&mut dest)).unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+    // Generated from `wow_message_parser/wowm/world/battleground/smsg_battlefield_win.wowm` line 5.
+    #[cfg(feature = "tokio")]
+    #[cfg_attr(feature = "tokio", tokio::test)]
+    async fn tokio_smsg_battlefield_win0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::tokio_read_unencrypted(&mut std::io::Cursor::new(&RAW0)).await.unwrap();
+        match t {
+            ServerOpcodeMessage::SMSG_BATTLEFIELD_WIN => {}
+            opcode => panic!("incorrect opcode. Expected SMSG_BATTLEFIELD_WIN, got {opcode:#?}"),
+        };
+
+        assert_eq!(HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.tokio_write_unencrypted_server(&mut std::io::Cursor::new(&mut dest)).await.unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+    // Generated from `wow_message_parser/wowm/world/battleground/smsg_battlefield_win.wowm` line 5.
+    #[cfg(feature = "async-std")]
+    #[cfg_attr(feature = "async-std", async_std::test)]
+    async fn astd_smsg_battlefield_win0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::astd_read_unencrypted(&mut async_std::io::Cursor::new(&RAW0)).await.unwrap();
+        match t {
+            ServerOpcodeMessage::SMSG_BATTLEFIELD_WIN => {}
+            opcode => panic!("incorrect opcode. Expected SMSG_BATTLEFIELD_WIN, got {opcode:#?}"),
+        };
+
+        assert_eq!(HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.astd_write_unencrypted_server(&mut async_std::io::Cursor::new(&mut dest)).await.unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+}
 

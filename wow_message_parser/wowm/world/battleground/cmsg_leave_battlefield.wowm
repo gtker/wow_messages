@@ -12,3 +12,13 @@ cmsg CMSG_LEAVE_BATTLEFIELD = 0x02E1 {
 } {
     paste_versions = "2.4.3 3.3.5";
 }
+
+test CMSG_LEAVE_BATTLEFIELD {
+    map = WARSONG_GULCH;
+} [
+    0x00, 0x08, /* size */
+    0xE1, 0x02, 0x00, 0x00, /* opcode */
+    0xE9, 0x01, 0x00, 0x00, /* map */
+] {
+    versions = "1.12";
+}

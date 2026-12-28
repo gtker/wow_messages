@@ -27,6 +27,15 @@ CMSG have a header of 6 bytes.
 | ------ | ----------------- | ---- | ---- | ------- |
 | 0x06 | 4 / - | [Map](map.md) | map |  |
 
+### Examples
+
+#### Example 1
+
+```c
+0, 8, // size
+225, 2, 0, 0, // opcode (737)
+233, 1, 0, 0, // map: Map WARSONG_GULCH (489)
+```
 ## Client Version 2.4.3
 
 ### Wowm Representation

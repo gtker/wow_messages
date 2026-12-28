@@ -2,7 +2,7 @@ use std::io::{Read, Write};
 
 use crate::shared::world_state_vanilla_tbc_wrath::WorldState;
 
-/// Auto generated from the original `wowm` in file [`wow_message_parser/wowm/world/world/smsg_update_world_state.wowm:3`](https://github.com/gtker/wow_messages/tree/main/wow_message_parser/wowm/world/world/smsg_update_world_state.wowm#L3):
+/// Auto generated from the original `wowm` in file [`wow_message_parser/wowm/world/world/smsg_update_world_state.wowm:1`](https://github.com/gtker/wow_messages/tree/main/wow_message_parser/wowm/world/world/smsg_update_world_state.wowm#L1):
 /// ```text
 /// smsg SMSG_UPDATE_WORLD_STATE = 0x02C3 {
 ///     WorldState state;
@@ -38,46 +38,6 @@ impl crate::Message for SMSG_UPDATE_WORLD_STATE {
         "SMSG_UPDATE_WORLD_STATE"
     }
 
-    #[cfg(feature = "print-testcase")]
-    fn to_test_case_string(&self) -> Option<String> {
-        use std::fmt::Write;
-        use crate::traits::Message;
-
-        let mut s = String::new();
-
-        writeln!(s, "test SMSG_UPDATE_WORLD_STATE {{").unwrap();
-        // Members
-        // state: WorldState
-        writeln!(s, "    state = {{").unwrap();
-        // Members
-        writeln!(s, "        state = {};", self.state.state).unwrap();
-        writeln!(s, "        value = {};", self.state.value).unwrap();
-
-        writeln!(s, "    }};").unwrap();
-
-        writeln!(s, "}} [").unwrap();
-
-        let [a, b] = 10_u16.to_be_bytes();
-        writeln!(s, "    {a:#04X}, {b:#04X}, /* size */").unwrap();
-        let [a, b] = 707_u16.to_le_bytes();
-        writeln!(s, "    {a:#04X}, {b:#04X}, /* opcode */").unwrap();
-        let mut bytes: Vec<u8> = Vec::new();
-        self.write_into_vec(&mut bytes).unwrap();
-        let mut bytes = bytes.into_iter();
-
-        writeln!(s, "    /* state: WorldState start */").unwrap();
-        crate::util::write_bytes(&mut s, &mut bytes, 4, "state", "        ");
-        crate::util::write_bytes(&mut s, &mut bytes, 4, "value", "        ");
-        writeln!(s, "    /* state: WorldState end */").unwrap();
-
-
-        writeln!(s, "] {{").unwrap();
-        writeln!(s, "    versions = \"{}\";", std::env::var("WOWM_TEST_CASE_WORLD_VERSION").unwrap_or("1.12 2 3.3.5".to_string())).unwrap();
-        writeln!(s, "}}\n").unwrap();
-
-        Some(s)
-    }
-
     fn size_without_header(&self) -> u32 {
         8
     }
@@ -103,4 +63,256 @@ impl crate::tbc::ServerMessage for SMSG_UPDATE_WORLD_STATE {}
 
 #[cfg(feature = "wrath")]
 impl crate::wrath::ServerMessage for SMSG_UPDATE_WORLD_STATE {}
+
+#[cfg(all(feature = "vanilla", test))]
+mod test_vanilla {
+    #![allow(clippy::missing_const_for_fn)]
+    use super::*;
+    use super::super::*;
+    use crate::vanilla::opcodes::ServerOpcodeMessage;
+    use crate::vanilla::*;
+
+    const HEADER_SIZE: usize = 2 + 2;
+    const RAW0: [u8; 12] = [ 0x00, 0x0A, 0xC3, 0x02, 0x23, 0x09, 0x00, 0x00, 0x02,
+         0x00, 0x00, 0x00, ];
+
+    pub(crate) fn expected0() -> SMSG_UPDATE_WORLD_STATE {
+        SMSG_UPDATE_WORLD_STATE {
+            state: WorldState {
+                state: 0x923,
+                value: 0x2,
+            },
+        }
+
+    }
+
+    // Generated from `wow_message_parser/wowm/world/world/smsg_update_world_state.wowm` line 7.
+    #[cfg(feature = "sync")]
+    #[cfg_attr(feature = "sync", test)]
+    fn smsg_update_world_state0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::read_unencrypted(&mut std::io::Cursor::new(&RAW0)).unwrap();
+        let t = match t {
+            ServerOpcodeMessage::SMSG_UPDATE_WORLD_STATE(t) => t,
+            opcode => panic!("incorrect opcode. Expected SMSG_UPDATE_WORLD_STATE, got {opcode:#?}"),
+        };
+
+        assert_eq!(&t, &expected);
+        assert_eq!(8 + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.write_unencrypted_server(&mut std::io::Cursor::new(&mut dest)).unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+    // Generated from `wow_message_parser/wowm/world/world/smsg_update_world_state.wowm` line 7.
+    #[cfg(feature = "tokio")]
+    #[cfg_attr(feature = "tokio", tokio::test)]
+    async fn tokio_smsg_update_world_state0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::tokio_read_unencrypted(&mut std::io::Cursor::new(&RAW0)).await.unwrap();
+        let t = match t {
+            ServerOpcodeMessage::SMSG_UPDATE_WORLD_STATE(t) => t,
+            opcode => panic!("incorrect opcode. Expected SMSG_UPDATE_WORLD_STATE, got {opcode:#?}"),
+        };
+
+        assert_eq!(&t, &expected);
+        assert_eq!(8 + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.tokio_write_unencrypted_server(&mut std::io::Cursor::new(&mut dest)).await.unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+    // Generated from `wow_message_parser/wowm/world/world/smsg_update_world_state.wowm` line 7.
+    #[cfg(feature = "async-std")]
+    #[cfg_attr(feature = "async-std", async_std::test)]
+    async fn astd_smsg_update_world_state0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::astd_read_unencrypted(&mut async_std::io::Cursor::new(&RAW0)).await.unwrap();
+        let t = match t {
+            ServerOpcodeMessage::SMSG_UPDATE_WORLD_STATE(t) => t,
+            opcode => panic!("incorrect opcode. Expected SMSG_UPDATE_WORLD_STATE, got {opcode:#?}"),
+        };
+
+        assert_eq!(&t, &expected);
+        assert_eq!(8 + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.astd_write_unencrypted_server(&mut async_std::io::Cursor::new(&mut dest)).await.unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+}
+
+#[cfg(all(feature = "tbc", test))]
+mod test_tbc {
+    #![allow(clippy::missing_const_for_fn)]
+    use super::*;
+    use super::super::*;
+    use crate::tbc::opcodes::ServerOpcodeMessage;
+    use crate::tbc::*;
+
+    const HEADER_SIZE: usize = 2 + 2;
+    const RAW0: [u8; 12] = [ 0x00, 0x0A, 0xC3, 0x02, 0x23, 0x09, 0x00, 0x00, 0x02,
+         0x00, 0x00, 0x00, ];
+
+    pub(crate) fn expected0() -> SMSG_UPDATE_WORLD_STATE {
+        SMSG_UPDATE_WORLD_STATE {
+            state: WorldState {
+                state: 0x923,
+                value: 0x2,
+            },
+        }
+
+    }
+
+    // Generated from `wow_message_parser/wowm/world/world/smsg_update_world_state.wowm` line 7.
+    #[cfg(feature = "sync")]
+    #[cfg_attr(feature = "sync", test)]
+    fn smsg_update_world_state0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::read_unencrypted(&mut std::io::Cursor::new(&RAW0)).unwrap();
+        let t = match t {
+            ServerOpcodeMessage::SMSG_UPDATE_WORLD_STATE(t) => t,
+            opcode => panic!("incorrect opcode. Expected SMSG_UPDATE_WORLD_STATE, got {opcode:#?}"),
+        };
+
+        assert_eq!(&t, &expected);
+        assert_eq!(8 + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.write_unencrypted_server(&mut std::io::Cursor::new(&mut dest)).unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+    // Generated from `wow_message_parser/wowm/world/world/smsg_update_world_state.wowm` line 7.
+    #[cfg(feature = "tokio")]
+    #[cfg_attr(feature = "tokio", tokio::test)]
+    async fn tokio_smsg_update_world_state0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::tokio_read_unencrypted(&mut std::io::Cursor::new(&RAW0)).await.unwrap();
+        let t = match t {
+            ServerOpcodeMessage::SMSG_UPDATE_WORLD_STATE(t) => t,
+            opcode => panic!("incorrect opcode. Expected SMSG_UPDATE_WORLD_STATE, got {opcode:#?}"),
+        };
+
+        assert_eq!(&t, &expected);
+        assert_eq!(8 + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.tokio_write_unencrypted_server(&mut std::io::Cursor::new(&mut dest)).await.unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+    // Generated from `wow_message_parser/wowm/world/world/smsg_update_world_state.wowm` line 7.
+    #[cfg(feature = "async-std")]
+    #[cfg_attr(feature = "async-std", async_std::test)]
+    async fn astd_smsg_update_world_state0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::astd_read_unencrypted(&mut async_std::io::Cursor::new(&RAW0)).await.unwrap();
+        let t = match t {
+            ServerOpcodeMessage::SMSG_UPDATE_WORLD_STATE(t) => t,
+            opcode => panic!("incorrect opcode. Expected SMSG_UPDATE_WORLD_STATE, got {opcode:#?}"),
+        };
+
+        assert_eq!(&t, &expected);
+        assert_eq!(8 + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.astd_write_unencrypted_server(&mut async_std::io::Cursor::new(&mut dest)).await.unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+}
+
+#[cfg(all(feature = "wrath", test))]
+mod test_wrath {
+    #![allow(clippy::missing_const_for_fn)]
+    use super::*;
+    use super::super::*;
+    use crate::wrath::opcodes::ServerOpcodeMessage;
+    use crate::wrath::*;
+
+    const HEADER_SIZE: usize = 2 + 2;
+    const RAW0: [u8; 12] = [ 0x00, 0x0A, 0xC3, 0x02, 0x23, 0x09, 0x00, 0x00, 0x02,
+         0x00, 0x00, 0x00, ];
+
+    pub(crate) fn expected0() -> SMSG_UPDATE_WORLD_STATE {
+        SMSG_UPDATE_WORLD_STATE {
+            state: WorldState {
+                state: 0x923,
+                value: 0x2,
+            },
+        }
+
+    }
+
+    // Generated from `wow_message_parser/wowm/world/world/smsg_update_world_state.wowm` line 7.
+    #[cfg(feature = "sync")]
+    #[cfg_attr(feature = "sync", test)]
+    fn smsg_update_world_state0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::read_unencrypted(&mut std::io::Cursor::new(&RAW0)).unwrap();
+        let t = match t {
+            ServerOpcodeMessage::SMSG_UPDATE_WORLD_STATE(t) => t,
+            opcode => panic!("incorrect opcode. Expected SMSG_UPDATE_WORLD_STATE, got {opcode:#?}"),
+        };
+
+        assert_eq!(&t, &expected);
+        assert_eq!(8 + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.write_unencrypted_server(&mut std::io::Cursor::new(&mut dest)).unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+    // Generated from `wow_message_parser/wowm/world/world/smsg_update_world_state.wowm` line 7.
+    #[cfg(feature = "tokio")]
+    #[cfg_attr(feature = "tokio", tokio::test)]
+    async fn tokio_smsg_update_world_state0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::tokio_read_unencrypted(&mut std::io::Cursor::new(&RAW0)).await.unwrap();
+        let t = match t {
+            ServerOpcodeMessage::SMSG_UPDATE_WORLD_STATE(t) => t,
+            opcode => panic!("incorrect opcode. Expected SMSG_UPDATE_WORLD_STATE, got {opcode:#?}"),
+        };
+
+        assert_eq!(&t, &expected);
+        assert_eq!(8 + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.tokio_write_unencrypted_server(&mut std::io::Cursor::new(&mut dest)).await.unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+    // Generated from `wow_message_parser/wowm/world/world/smsg_update_world_state.wowm` line 7.
+    #[cfg(feature = "async-std")]
+    #[cfg_attr(feature = "async-std", async_std::test)]
+    async fn astd_smsg_update_world_state0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::astd_read_unencrypted(&mut async_std::io::Cursor::new(&RAW0)).await.unwrap();
+        let t = match t {
+            ServerOpcodeMessage::SMSG_UPDATE_WORLD_STATE(t) => t,
+            opcode => panic!("incorrect opcode. Expected SMSG_UPDATE_WORLD_STATE, got {opcode:#?}"),
+        };
+
+        assert_eq!(&t, &expected);
+        assert_eq!(8 + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.astd_write_unencrypted_server(&mut async_std::io::Cursor::new(&mut dest)).await.unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+}
 

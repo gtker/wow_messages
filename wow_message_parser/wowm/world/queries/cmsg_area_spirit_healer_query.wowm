@@ -1,5 +1,15 @@
-#tag_all versions "1 2 3";
-
 cmsg CMSG_AREA_SPIRIT_HEALER_QUERY = 0x02E2 {
     Guid guid;
+} {
+    versions = "1 2 3";
+}
+
+test CMSG_AREA_SPIRIT_HEALER_QUERY {
+    guid = 17379391182089636337;
+} [
+    0x00, 0x0C, /* size */
+    0xE2, 0x02, 0x00, 0x00, /* opcode */
+    0xF1, 0x49, 0x02, 0x3D, 0x33, 0x00, 0x30, 0xF1, /* guid */
+] {
+    versions = "1.12";
 }

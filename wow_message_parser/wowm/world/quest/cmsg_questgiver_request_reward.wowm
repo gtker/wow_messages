@@ -1,6 +1,18 @@
-#tag_all versions "1 2 3";
-
 cmsg CMSG_QUESTGIVER_REQUEST_REWARD = 0x018C {
     Guid guid;
     u32 quest_id;
+} {
+    versions = "1 2 3";
+}
+
+test CMSG_QUESTGIVER_REQUEST_REWARD {
+    guid = 17379391219569801620;
+    quest_id = 8372;
+} [
+    0x00, 0x10, /* size */
+    0x8C, 0x01, 0x00, 0x00, /* opcode */
+    0x94, 0x39, 0x00, 0xF7, 0x3B, 0x00, 0x30, 0xF1, /* guid */
+    0xB4, 0x20, 0x00, 0x00, /* quest_id */
+] {
+    versions = "1.12";
 }

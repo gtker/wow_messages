@@ -140,83 +140,6 @@ impl crate::Message for SMSG_QUESTGIVER_REQUEST_ITEMS {
         "SMSG_QUESTGIVER_REQUEST_ITEMS"
     }
 
-    #[cfg(feature = "print-testcase")]
-    fn to_test_case_string(&self) -> Option<String> {
-        use std::fmt::Write;
-        use crate::traits::Message;
-
-        let mut s = String::new();
-
-        writeln!(s, "test SMSG_QUESTGIVER_REQUEST_ITEMS {{").unwrap();
-        // Members
-        writeln!(s, "    npc = {};", self.npc.guid()).unwrap();
-        writeln!(s, "    quest_id = {};", self.quest_id).unwrap();
-        writeln!(s, "    title = \"{}\";", self.title).unwrap();
-        writeln!(s, "    request_items_text = \"{}\";", self.request_items_text).unwrap();
-        writeln!(s, "    emote_delay = {};", self.emote_delay).unwrap();
-        writeln!(s, "    emote = {};", self.emote).unwrap();
-        writeln!(s, "    auto_finish = {};", if self.auto_finish { "TRUE" } else { "FALSE" }).unwrap();
-        writeln!(s, "    required_money = {};", self.required_money.as_int()).unwrap();
-        writeln!(s, "    amount_of_required_items = {};", self.required_items.len()).unwrap();
-        writeln!(s, "    required_items = [").unwrap();
-        for v in self.required_items.as_slice() {
-            writeln!(s, "        {{").unwrap();
-            // Members
-            writeln!(s, "            item = {};", v.item).unwrap();
-            writeln!(s, "            item_count = {};", v.item_count).unwrap();
-            writeln!(s, "            item_display_id = {};", v.item_display_id).unwrap();
-
-            writeln!(s, "        }},").unwrap();
-        }
-        writeln!(s, "    ];").unwrap();
-        writeln!(s, "    unknown1 = {};", self.unknown1).unwrap();
-        writeln!(s, "    completable = {};", self.completable.as_test_case_value()).unwrap();
-        writeln!(s, "    flags2 = {};", self.flags2).unwrap();
-        writeln!(s, "    flags3 = {};", self.flags3).unwrap();
-
-        writeln!(s, "}} [").unwrap();
-
-        let [a, b] = (u16::try_from(self.size() + 2).unwrap()).to_be_bytes();
-        writeln!(s, "    {a:#04X}, {b:#04X}, /* size */").unwrap();
-        let [a, b] = 395_u16.to_le_bytes();
-        writeln!(s, "    {a:#04X}, {b:#04X}, /* opcode */").unwrap();
-        let mut bytes: Vec<u8> = Vec::new();
-        self.write_into_vec(&mut bytes).unwrap();
-        let mut bytes = bytes.into_iter();
-
-        crate::util::write_bytes(&mut s, &mut bytes, 8, "npc", "    ");
-        crate::util::write_bytes(&mut s, &mut bytes, 4, "quest_id", "    ");
-        crate::util::write_bytes(&mut s, &mut bytes, self.title.len() + 1, "title", "    ");
-        crate::util::write_bytes(&mut s, &mut bytes, self.request_items_text.len() + 1, "request_items_text", "    ");
-        crate::util::write_bytes(&mut s, &mut bytes, 4, "emote_delay", "    ");
-        crate::util::write_bytes(&mut s, &mut bytes, 4, "emote", "    ");
-        crate::util::write_bytes(&mut s, &mut bytes, 4, "auto_finish", "    ");
-        crate::util::write_bytes(&mut s, &mut bytes, 4, "required_money", "    ");
-        crate::util::write_bytes(&mut s, &mut bytes, 4, "amount_of_required_items", "    ");
-        if !self.required_items.is_empty() {
-            writeln!(s, "    /* required_items: QuestItemRequirement[amount_of_required_items] start */").unwrap();
-            for (i, v) in self.required_items.iter().enumerate() {
-                writeln!(s, "    /* required_items: QuestItemRequirement[amount_of_required_items] {i} start */").unwrap();
-                crate::util::write_bytes(&mut s, &mut bytes, 4, "item", "        ");
-                crate::util::write_bytes(&mut s, &mut bytes, 4, "item_count", "        ");
-                crate::util::write_bytes(&mut s, &mut bytes, 4, "item_display_id", "        ");
-                writeln!(s, "    /* required_items: QuestItemRequirement[amount_of_required_items] {i} end */").unwrap();
-            }
-            writeln!(s, "    /* required_items: QuestItemRequirement[amount_of_required_items] end */").unwrap();
-        }
-        crate::util::write_bytes(&mut s, &mut bytes, 4, "unknown1", "    ");
-        crate::util::write_bytes(&mut s, &mut bytes, 4, "completable", "    ");
-        crate::util::write_bytes(&mut s, &mut bytes, 4, "flags2", "    ");
-        crate::util::write_bytes(&mut s, &mut bytes, 4, "flags3", "    ");
-
-
-        writeln!(s, "] {{").unwrap();
-        writeln!(s, "    versions = \"{}\";", std::env::var("WOWM_TEST_CASE_WORLD_VERSION").unwrap_or("1".to_string())).unwrap();
-        writeln!(s, "}}\n").unwrap();
-
-        Some(s)
-    }
-
     fn size_without_header(&self) -> u32 {
         self.size() as u32
     }
@@ -303,5 +226,115 @@ impl SMSG_QUESTGIVER_REQUEST_ITEMS {
         + 4 // flags2: u32
         + 4 // flags3: u32
     }
+}
+
+#[cfg(test)]
+mod test {
+    #![allow(clippy::missing_const_for_fn)]
+    use super::*;
+    use super::super::*;
+    use crate::vanilla::opcodes::ServerOpcodeMessage;
+    use crate::Guid;
+    use crate::vanilla::*;
+
+    const HEADER_SIZE: usize = 2 + 2;
+    const RAW0: [u8; 135] = [ 0x00, 0x85, 0x8B, 0x01, 0x94, 0x39, 0x00, 0xF7, 0x3B,
+         0x00, 0x30, 0xF1, 0xB4, 0x20, 0x00, 0x00, 0x46, 0x69, 0x67, 0x68, 0x74,
+         0x20, 0x66, 0x6F, 0x72, 0x20, 0x57, 0x61, 0x72, 0x73, 0x6F, 0x6E, 0x67,
+         0x20, 0x47, 0x75, 0x6C, 0x63, 0x68, 0x00, 0x59, 0x6F, 0x75, 0x27, 0x76,
+         0x65, 0x20, 0x63, 0x6F, 0x6D, 0x65, 0x20, 0x62, 0x61, 0x63, 0x6B, 0x20,
+         0x77, 0x69, 0x74, 0x68, 0x20, 0x6E, 0x65, 0x77, 0x73, 0x20, 0x66, 0x72,
+         0x6F, 0x6D, 0x20, 0x74, 0x68, 0x65, 0x20, 0x66, 0x72, 0x6F, 0x6E, 0x74,
+         0x2C, 0x20, 0x24, 0x4E, 0x3F, 0x00, 0x00, 0x00, 0x00, 0x00, 0x01, 0x00,
+         0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x01, 0x00,
+         0x00, 0x00, 0x4E, 0x50, 0x00, 0x00, 0x03, 0x00, 0x00, 0x00, 0xFB, 0x4E,
+         0x00, 0x00, 0x02, 0x00, 0x00, 0x00, 0x03, 0x00, 0x00, 0x00, 0x04, 0x00,
+         0x00, 0x00, 0x08, 0x00, 0x00, 0x00, ];
+
+    pub(crate) fn expected0() -> SMSG_QUESTGIVER_REQUEST_ITEMS {
+        SMSG_QUESTGIVER_REQUEST_ITEMS {
+            npc: Guid::new(0xF130003BF7003994),
+            quest_id: 0x20B4,
+            title: String::from("Fight for Warsong Gulch"),
+            request_items_text: String::from("You've come back with news from the front, $N?"),
+            emote_delay: 0x0,
+            emote: 0x1,
+            auto_finish: false, 
+            required_money: Gold::try_from(0x0).unwrap(),
+            required_items: vec![
+                QuestItemRequirement {
+                    item: 0x504E,
+                    item_count: 0x3,
+                    item_display_id: 0x4EFB,
+                },
+            ],
+            unknown1: 0x2,
+            completable: QuestCompletable::Completeable,
+            flags2: 0x4,
+            flags3: 0x8,
+        }
+
+    }
+
+    // Generated from `wow_message_parser/wowm/world/quest/smsg_questgiver_request_item.wowm` line 89.
+    #[cfg(feature = "sync")]
+    #[cfg_attr(feature = "sync", test)]
+    fn smsg_questgiver_request_items0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::read_unencrypted(&mut std::io::Cursor::new(&RAW0)).unwrap();
+        let t = match t {
+            ServerOpcodeMessage::SMSG_QUESTGIVER_REQUEST_ITEMS(t) => t,
+            opcode => panic!("incorrect opcode. Expected SMSG_QUESTGIVER_REQUEST_ITEMS, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(t.size() + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.write_unencrypted_server(&mut std::io::Cursor::new(&mut dest)).unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+    // Generated from `wow_message_parser/wowm/world/quest/smsg_questgiver_request_item.wowm` line 89.
+    #[cfg(feature = "tokio")]
+    #[cfg_attr(feature = "tokio", tokio::test)]
+    async fn tokio_smsg_questgiver_request_items0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::tokio_read_unencrypted(&mut std::io::Cursor::new(&RAW0)).await.unwrap();
+        let t = match t {
+            ServerOpcodeMessage::SMSG_QUESTGIVER_REQUEST_ITEMS(t) => t,
+            opcode => panic!("incorrect opcode. Expected SMSG_QUESTGIVER_REQUEST_ITEMS, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(t.size() + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.tokio_write_unencrypted_server(&mut std::io::Cursor::new(&mut dest)).await.unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+    // Generated from `wow_message_parser/wowm/world/quest/smsg_questgiver_request_item.wowm` line 89.
+    #[cfg(feature = "async-std")]
+    #[cfg_attr(feature = "async-std", async_std::test)]
+    async fn astd_smsg_questgiver_request_items0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::astd_read_unencrypted(&mut async_std::io::Cursor::new(&RAW0)).await.unwrap();
+        let t = match t {
+            ServerOpcodeMessage::SMSG_QUESTGIVER_REQUEST_ITEMS(t) => t,
+            opcode => panic!("incorrect opcode. Expected SMSG_QUESTGIVER_REQUEST_ITEMS, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(t.size() + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.astd_write_unencrypted_server(&mut async_std::io::Cursor::new(&mut dest)).await.unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
 }
 

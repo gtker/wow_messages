@@ -33,3 +33,15 @@ SMSG have a header of 4 bytes.
 | - | 1 / - | u8 | amount_of_carriers | vmangos only sends the carrier of the player team. No emu ever sends more than 2. |
 | - | ? / - | [BattlegroundPlayerPosition](battlegroundplayerposition.md)[amount_of_carriers] | carriers |  |
 
+### Examples
+
+#### Example 1
+
+```c
+0, 7, // size
+233, 2, // opcode (745)
+0, 0, 0, 0, // amount_of_teammates: u32
+// teammates: BattlegroundPlayerPosition[amount_of_teammates]
+0, // amount_of_carriers: u8
+// carriers: BattlegroundPlayerPosition[amount_of_carriers]
+```

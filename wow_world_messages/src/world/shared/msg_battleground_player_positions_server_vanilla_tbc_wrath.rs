@@ -1,6 +1,5 @@
 use std::io::{Read, Write};
 
-use crate::Guid;
 use crate::shared::battleground_player_position_vanilla_tbc_wrath::BattlegroundPlayerPosition;
 
 /// Auto generated from the original `wowm` in file [`wow_message_parser/wowm/world/battleground/msg_battleground_player_positions.wowm:13`](https://github.com/gtker/wow_messages/tree/main/wow_message_parser/wowm/world/battleground/msg_battleground_player_positions.wowm#L13):
@@ -71,83 +70,6 @@ impl crate::Message for MSG_BATTLEGROUND_PLAYER_POSITIONS_Server {
         "MSG_BATTLEGROUND_PLAYER_POSITIONS_Server"
     }
 
-    #[cfg(feature = "print-testcase")]
-    fn to_test_case_string(&self) -> Option<String> {
-        use std::fmt::Write;
-        use crate::traits::Message;
-
-        let mut s = String::new();
-
-        writeln!(s, "test MSG_BATTLEGROUND_PLAYER_POSITIONS_Server {{").unwrap();
-        // Members
-        writeln!(s, "    amount_of_teammates = {};", self.teammates.len()).unwrap();
-        writeln!(s, "    teammates = [").unwrap();
-        for v in self.teammates.as_slice() {
-            writeln!(s, "        {{").unwrap();
-            // Members
-            writeln!(s, "            player = {};", v.player.guid()).unwrap();
-            writeln!(s, "            position_x = {};", if v.position_x.to_string().contains('.') { v.position_x.to_string() } else { format!("{}.0", v.position_x) }).unwrap();
-            writeln!(s, "            position_y = {};", if v.position_y.to_string().contains('.') { v.position_y.to_string() } else { format!("{}.0", v.position_y) }).unwrap();
-
-            writeln!(s, "        }},").unwrap();
-        }
-        writeln!(s, "    ];").unwrap();
-        writeln!(s, "    amount_of_carriers = {};", self.carriers.len()).unwrap();
-        writeln!(s, "    carriers = [").unwrap();
-        for v in self.carriers.as_slice() {
-            writeln!(s, "        {{").unwrap();
-            // Members
-            writeln!(s, "            player = {};", v.player.guid()).unwrap();
-            writeln!(s, "            position_x = {};", if v.position_x.to_string().contains('.') { v.position_x.to_string() } else { format!("{}.0", v.position_x) }).unwrap();
-            writeln!(s, "            position_y = {};", if v.position_y.to_string().contains('.') { v.position_y.to_string() } else { format!("{}.0", v.position_y) }).unwrap();
-
-            writeln!(s, "        }},").unwrap();
-        }
-        writeln!(s, "    ];").unwrap();
-
-        writeln!(s, "}} [").unwrap();
-
-        let [a, b] = (u16::try_from(self.size() + 2).unwrap()).to_be_bytes();
-        writeln!(s, "    {a:#04X}, {b:#04X}, /* size */").unwrap();
-        let [a, b] = 745_u16.to_le_bytes();
-        writeln!(s, "    {a:#04X}, {b:#04X}, /* opcode */").unwrap();
-        let mut bytes: Vec<u8> = Vec::new();
-        self.write_into_vec(&mut bytes).unwrap();
-        let mut bytes = bytes.into_iter();
-
-        crate::util::write_bytes(&mut s, &mut bytes, 4, "amount_of_teammates", "    ");
-        if !self.teammates.is_empty() {
-            writeln!(s, "    /* teammates: BattlegroundPlayerPosition[amount_of_teammates] start */").unwrap();
-            for (i, v) in self.teammates.iter().enumerate() {
-                writeln!(s, "    /* teammates: BattlegroundPlayerPosition[amount_of_teammates] {i} start */").unwrap();
-                crate::util::write_bytes(&mut s, &mut bytes, 8, "player", "        ");
-                crate::util::write_bytes(&mut s, &mut bytes, 4, "position_x", "        ");
-                crate::util::write_bytes(&mut s, &mut bytes, 4, "position_y", "        ");
-                writeln!(s, "    /* teammates: BattlegroundPlayerPosition[amount_of_teammates] {i} end */").unwrap();
-            }
-            writeln!(s, "    /* teammates: BattlegroundPlayerPosition[amount_of_teammates] end */").unwrap();
-        }
-        crate::util::write_bytes(&mut s, &mut bytes, 1, "amount_of_carriers", "    ");
-        if !self.carriers.is_empty() {
-            writeln!(s, "    /* carriers: BattlegroundPlayerPosition[amount_of_carriers] start */").unwrap();
-            for (i, v) in self.carriers.iter().enumerate() {
-                writeln!(s, "    /* carriers: BattlegroundPlayerPosition[amount_of_carriers] {i} start */").unwrap();
-                crate::util::write_bytes(&mut s, &mut bytes, 8, "player", "        ");
-                crate::util::write_bytes(&mut s, &mut bytes, 4, "position_x", "        ");
-                crate::util::write_bytes(&mut s, &mut bytes, 4, "position_y", "        ");
-                writeln!(s, "    /* carriers: BattlegroundPlayerPosition[amount_of_carriers] {i} end */").unwrap();
-            }
-            writeln!(s, "    /* carriers: BattlegroundPlayerPosition[amount_of_carriers] end */").unwrap();
-        }
-
-
-        writeln!(s, "] {{").unwrap();
-        writeln!(s, "    versions = \"{}\";", std::env::var("WOWM_TEST_CASE_WORLD_VERSION").unwrap_or("1 2 3".to_string())).unwrap();
-        writeln!(s, "}}\n").unwrap();
-
-        Some(s)
-    }
-
     fn size_without_header(&self) -> u32 {
         self.size() as u32
     }
@@ -194,5 +116,251 @@ impl MSG_BATTLEGROUND_PLAYER_POSITIONS_Server {
         + 1 // amount_of_carriers: u8
         + self.carriers.len() * 16 // carriers: BattlegroundPlayerPosition[amount_of_carriers]
     }
+}
+
+#[cfg(all(feature = "vanilla", test))]
+mod test_vanilla {
+    #![allow(clippy::missing_const_for_fn)]
+    use super::*;
+    use super::super::*;
+    use crate::vanilla::opcodes::ServerOpcodeMessage;
+    use crate::Guid;
+    use crate::vanilla::*;
+
+    const HEADER_SIZE: usize = 2 + 2;
+    const RAW0: [u8; 9] = [ 0x00, 0x07, 0xE9, 0x02, 0x00, 0x00, 0x00, 0x00, 0x00, ];
+
+    pub(crate) fn expected0() -> MSG_BATTLEGROUND_PLAYER_POSITIONS_Server {
+        MSG_BATTLEGROUND_PLAYER_POSITIONS_Server {
+            teammates: vec![ ],
+            carriers: vec![ ],
+        }
+
+    }
+
+    // Generated from `wow_message_parser/wowm/world/battleground/msg_battleground_player_positions.wowm` line 30.
+    #[cfg(feature = "sync")]
+    #[cfg_attr(feature = "sync", test)]
+    fn msg_battleground_player_positions_server0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::read_unencrypted(&mut std::io::Cursor::new(&RAW0)).unwrap();
+        let t = match t {
+            ServerOpcodeMessage::MSG_BATTLEGROUND_PLAYER_POSITIONS(t) => t,
+            opcode => panic!("incorrect opcode. Expected MSG_BATTLEGROUND_PLAYER_POSITIONS, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(t.size() + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.write_unencrypted_server(&mut std::io::Cursor::new(&mut dest)).unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+    // Generated from `wow_message_parser/wowm/world/battleground/msg_battleground_player_positions.wowm` line 30.
+    #[cfg(feature = "tokio")]
+    #[cfg_attr(feature = "tokio", tokio::test)]
+    async fn tokio_msg_battleground_player_positions_server0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::tokio_read_unencrypted(&mut std::io::Cursor::new(&RAW0)).await.unwrap();
+        let t = match t {
+            ServerOpcodeMessage::MSG_BATTLEGROUND_PLAYER_POSITIONS(t) => t,
+            opcode => panic!("incorrect opcode. Expected MSG_BATTLEGROUND_PLAYER_POSITIONS, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(t.size() + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.tokio_write_unencrypted_server(&mut std::io::Cursor::new(&mut dest)).await.unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+    // Generated from `wow_message_parser/wowm/world/battleground/msg_battleground_player_positions.wowm` line 30.
+    #[cfg(feature = "async-std")]
+    #[cfg_attr(feature = "async-std", async_std::test)]
+    async fn astd_msg_battleground_player_positions_server0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::astd_read_unencrypted(&mut async_std::io::Cursor::new(&RAW0)).await.unwrap();
+        let t = match t {
+            ServerOpcodeMessage::MSG_BATTLEGROUND_PLAYER_POSITIONS(t) => t,
+            opcode => panic!("incorrect opcode. Expected MSG_BATTLEGROUND_PLAYER_POSITIONS, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(t.size() + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.astd_write_unencrypted_server(&mut async_std::io::Cursor::new(&mut dest)).await.unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+}
+
+#[cfg(all(feature = "tbc", test))]
+mod test_tbc {
+    #![allow(clippy::missing_const_for_fn)]
+    use super::*;
+    use super::super::*;
+    use crate::tbc::opcodes::ServerOpcodeMessage;
+    use crate::Guid;
+    use crate::tbc::*;
+
+    const HEADER_SIZE: usize = 2 + 2;
+    const RAW0: [u8; 9] = [ 0x00, 0x07, 0xE9, 0x02, 0x00, 0x00, 0x00, 0x00, 0x00, ];
+
+    pub(crate) fn expected0() -> MSG_BATTLEGROUND_PLAYER_POSITIONS_Server {
+        MSG_BATTLEGROUND_PLAYER_POSITIONS_Server {
+            teammates: vec![ ],
+            carriers: vec![ ],
+        }
+
+    }
+
+    // Generated from `wow_message_parser/wowm/world/battleground/msg_battleground_player_positions.wowm` line 30.
+    #[cfg(feature = "sync")]
+    #[cfg_attr(feature = "sync", test)]
+    fn msg_battleground_player_positions_server0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::read_unencrypted(&mut std::io::Cursor::new(&RAW0)).unwrap();
+        let t = match t {
+            ServerOpcodeMessage::MSG_BATTLEGROUND_PLAYER_POSITIONS(t) => t,
+            opcode => panic!("incorrect opcode. Expected MSG_BATTLEGROUND_PLAYER_POSITIONS, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(t.size() + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.write_unencrypted_server(&mut std::io::Cursor::new(&mut dest)).unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+    // Generated from `wow_message_parser/wowm/world/battleground/msg_battleground_player_positions.wowm` line 30.
+    #[cfg(feature = "tokio")]
+    #[cfg_attr(feature = "tokio", tokio::test)]
+    async fn tokio_msg_battleground_player_positions_server0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::tokio_read_unencrypted(&mut std::io::Cursor::new(&RAW0)).await.unwrap();
+        let t = match t {
+            ServerOpcodeMessage::MSG_BATTLEGROUND_PLAYER_POSITIONS(t) => t,
+            opcode => panic!("incorrect opcode. Expected MSG_BATTLEGROUND_PLAYER_POSITIONS, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(t.size() + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.tokio_write_unencrypted_server(&mut std::io::Cursor::new(&mut dest)).await.unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+    // Generated from `wow_message_parser/wowm/world/battleground/msg_battleground_player_positions.wowm` line 30.
+    #[cfg(feature = "async-std")]
+    #[cfg_attr(feature = "async-std", async_std::test)]
+    async fn astd_msg_battleground_player_positions_server0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::astd_read_unencrypted(&mut async_std::io::Cursor::new(&RAW0)).await.unwrap();
+        let t = match t {
+            ServerOpcodeMessage::MSG_BATTLEGROUND_PLAYER_POSITIONS(t) => t,
+            opcode => panic!("incorrect opcode. Expected MSG_BATTLEGROUND_PLAYER_POSITIONS, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(t.size() + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.astd_write_unencrypted_server(&mut async_std::io::Cursor::new(&mut dest)).await.unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+}
+
+#[cfg(all(feature = "wrath", test))]
+mod test_wrath {
+    #![allow(clippy::missing_const_for_fn)]
+    use super::*;
+    use super::super::*;
+    use crate::wrath::opcodes::ServerOpcodeMessage;
+    use crate::Guid;
+    use crate::wrath::*;
+
+    const HEADER_SIZE: usize = 2 + 2;
+    const RAW0: [u8; 9] = [ 0x00, 0x07, 0xE9, 0x02, 0x00, 0x00, 0x00, 0x00, 0x00, ];
+
+    pub(crate) fn expected0() -> MSG_BATTLEGROUND_PLAYER_POSITIONS_Server {
+        MSG_BATTLEGROUND_PLAYER_POSITIONS_Server {
+            teammates: vec![ ],
+            carriers: vec![ ],
+        }
+
+    }
+
+    // Generated from `wow_message_parser/wowm/world/battleground/msg_battleground_player_positions.wowm` line 30.
+    #[cfg(feature = "sync")]
+    #[cfg_attr(feature = "sync", test)]
+    fn msg_battleground_player_positions_server0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::read_unencrypted(&mut std::io::Cursor::new(&RAW0)).unwrap();
+        let t = match t {
+            ServerOpcodeMessage::MSG_BATTLEGROUND_PLAYER_POSITIONS(t) => t,
+            opcode => panic!("incorrect opcode. Expected MSG_BATTLEGROUND_PLAYER_POSITIONS, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(t.size() + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.write_unencrypted_server(&mut std::io::Cursor::new(&mut dest)).unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+    // Generated from `wow_message_parser/wowm/world/battleground/msg_battleground_player_positions.wowm` line 30.
+    #[cfg(feature = "tokio")]
+    #[cfg_attr(feature = "tokio", tokio::test)]
+    async fn tokio_msg_battleground_player_positions_server0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::tokio_read_unencrypted(&mut std::io::Cursor::new(&RAW0)).await.unwrap();
+        let t = match t {
+            ServerOpcodeMessage::MSG_BATTLEGROUND_PLAYER_POSITIONS(t) => t,
+            opcode => panic!("incorrect opcode. Expected MSG_BATTLEGROUND_PLAYER_POSITIONS, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(t.size() + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.tokio_write_unencrypted_server(&mut std::io::Cursor::new(&mut dest)).await.unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+    // Generated from `wow_message_parser/wowm/world/battleground/msg_battleground_player_positions.wowm` line 30.
+    #[cfg(feature = "async-std")]
+    #[cfg_attr(feature = "async-std", async_std::test)]
+    async fn astd_msg_battleground_player_positions_server0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::astd_read_unencrypted(&mut async_std::io::Cursor::new(&RAW0)).await.unwrap();
+        let t = match t {
+            ServerOpcodeMessage::MSG_BATTLEGROUND_PLAYER_POSITIONS(t) => t,
+            opcode => panic!("incorrect opcode. Expected MSG_BATTLEGROUND_PLAYER_POSITIONS, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(t.size() + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.astd_write_unencrypted_server(&mut async_std::io::Cursor::new(&mut dest)).await.unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
 }
 

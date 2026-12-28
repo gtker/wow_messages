@@ -1,3 +1,10 @@
 smsg SMSG_BATTLEFIELD_LOSE = 0x0240 {} {
     versions = "1.12";
 }
+
+test SMSG_BATTLEFIELD_LOSE {} [
+    0x00, 0x02, /* size */
+    0x40, 0x02, /* opcode */
+] {
+    versions = "1.12";
+}

@@ -1,3 +1,10 @@
-#tag_all versions "1 2 3";
+cmsg MSG_PVP_LOG_DATA_Client = 0x02E0 {} {
+    versions = "1 2 3";
+}
 
-cmsg MSG_PVP_LOG_DATA_Client = 0x02E0 {}
+test MSG_PVP_LOG_DATA_Client {} [
+    0x00, 0x04, /* size */
+    0xE0, 0x02, 0x00, 0x00, /* opcode */
+] {
+    versions = "1.12";
+}

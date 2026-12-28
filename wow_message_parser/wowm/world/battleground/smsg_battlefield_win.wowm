@@ -1,3 +1,10 @@
 smsg SMSG_BATTLEFIELD_WIN = 0x023F {} {
     versions = "1.12";
 }
+
+test SMSG_BATTLEFIELD_WIN {} [
+    0x00, 0x02, /* size */
+    0x3F, 0x02, /* opcode */
+] {
+    versions = "1.12";
+}

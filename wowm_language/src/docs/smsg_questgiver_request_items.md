@@ -55,6 +55,31 @@ SMSG have a header of 4 bytes.
 | - | 4 / Little | u32 | flags2 | cmangos/vmangos/mangoszero: set to 0x04 |
 | - | 4 / Little | u32 | flags3 | cmangos/vmangos/mangoszero: set to 0x08 |
 
+### Examples
+
+#### Example 1
+
+```c
+0, 133, // size
+139, 1, // opcode (395)
+148, 57, 0, 247, 59, 0, 48, 241, // npc: Guid
+180, 32, 0, 0, // quest_id: u32
+70, 105, 103, 104, 116, 32, 102, 111, 114, 32, 87, 97, 114, 115, 111, 110, 103, 32, 71, 117, 108, 99, 104, 0, // title: CString
+89, 111, 117, 39, 118, 101, 32, 99, 111, 109, 101, 32, 98, 97, 99, 107, 32, 119, 105, 116, 104, 32, 110, 101, 119, 115, 32, 102, 114, 111, 109, 32, 116, 104, 101, 32, 102, 114, 111, 110, 116, 44, 32, 36, 78, 63, 0, // request_items_text: CString
+0, 0, 0, 0, // emote_delay: u32
+1, 0, 0, 0, // emote: u32
+0, 0, 0, 0, // auto_finish: Bool32
+0, 0, 0, 0, // required_money: Gold
+1, 0, 0, 0, // amount_of_required_items: u32
+78, 80, 0, 0, // [0].QuestItemRequirement.item: Item
+3, 0, 0, 0, // [0].QuestItemRequirement.item_count: u32
+251, 78, 0, 0, // [0].QuestItemRequirement.item_display_id: u32
+// required_items: QuestItemRequirement[amount_of_required_items]
+2, 0, 0, 0, // unknown1: u32
+3, 0, 0, 0, // completable: QuestCompletable COMPLETEABLE (3)
+4, 0, 0, 0, // flags2: u32
+8, 0, 0, 0, // flags3: u32
+```
 ## Client Version 2.4.3
 
 mangoszero/vmangos: Quests that don't require items use the `RequestItemsText` field to store the text that is shown when you talk to the quest giver while the quest is incomplete. Therefore the text should not be shown for them when the quest is complete. For quests that do require items, it is self explanatory.

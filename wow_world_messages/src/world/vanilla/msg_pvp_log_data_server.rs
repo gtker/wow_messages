@@ -1,11 +1,10 @@
 use std::io::{Read, Write};
 
-use crate::Guid;
 use crate::vanilla::{
-    BattlegroundEndStatus, BattlegroundPlayer, BattlegroundWinner, PvpRank,
+    BattlegroundEndStatus, BattlegroundPlayer, BattlegroundWinner,
 };
 
-/// Auto generated from the original `wowm` in file [`wow_message_parser/wowm/world/pvp/msg_pvp_log_data_server.wowm:28`](https://github.com/gtker/wow_messages/tree/main/wow_message_parser/wowm/world/pvp/msg_pvp_log_data_server.wowm#L28):
+/// Auto generated from the original `wowm` in file [`wow_message_parser/wowm/world/pvp/msg_pvp_log_data_server.wowm:32`](https://github.com/gtker/wow_messages/tree/main/wow_message_parser/wowm/world/pvp/msg_pvp_log_data_server.wowm#L32):
 /// ```text
 /// smsg MSG_PVP_LOG_DATA_Server = 0x02E0 {
 ///     BattlegroundEndStatus status;
@@ -76,99 +75,6 @@ impl crate::Message for MSG_PVP_LOG_DATA_Server {
     #[cfg(feature = "print-testcase")]
     fn message_name(&self) -> &'static str {
         "MSG_PVP_LOG_DATA_Server"
-    }
-
-    #[cfg(feature = "print-testcase")]
-    fn to_test_case_string(&self) -> Option<String> {
-        use std::fmt::Write;
-        use crate::traits::Message;
-
-        let mut s = String::new();
-
-        writeln!(s, "test MSG_PVP_LOG_DATA_Server {{").unwrap();
-        // Members
-        writeln!(s, "    status = {};", BattlegroundEndStatus::try_from(self.status.as_int()).unwrap().as_test_case_value()).unwrap();
-        match &self.status {
-            crate::vanilla::MSG_PVP_LOG_DATA_Server_BattlegroundEndStatus::Ended {
-                winner,
-            } => {
-                writeln!(s, "    winner = {};", winner.as_test_case_value()).unwrap();
-            }
-            _ => {}
-        }
-
-        writeln!(s, "    amount_of_players = {};", self.players.len()).unwrap();
-        writeln!(s, "    players = [").unwrap();
-        for v in self.players.as_slice() {
-            writeln!(s, "        {{").unwrap();
-            // Members
-            writeln!(s, "            player = {};", v.player.guid()).unwrap();
-            writeln!(s, "            rank = {};", v.rank.as_test_case_value()).unwrap();
-            writeln!(s, "            killing_blows = {};", v.killing_blows).unwrap();
-            writeln!(s, "            honorable_kills = {};", v.honorable_kills).unwrap();
-            writeln!(s, "            deaths = {};", v.deaths).unwrap();
-            writeln!(s, "            bonus_honor = {};", v.bonus_honor).unwrap();
-            writeln!(s, "            amount_of_extra_fields = {};", v.fields.len()).unwrap();
-            writeln!(s, "            fields = [").unwrap();
-            for v in v.fields.as_slice() {
-                write!(s, "{v:#04X}, ").unwrap();
-            }
-            writeln!(s, "            ];").unwrap();
-
-            writeln!(s, "        }},").unwrap();
-        }
-        writeln!(s, "    ];").unwrap();
-
-        writeln!(s, "}} [").unwrap();
-
-        let [a, b] = (u16::try_from(self.size() + 2).unwrap()).to_be_bytes();
-        writeln!(s, "    {a:#04X}, {b:#04X}, /* size */").unwrap();
-        let [a, b] = 736_u16.to_le_bytes();
-        writeln!(s, "    {a:#04X}, {b:#04X}, /* opcode */").unwrap();
-        let mut bytes: Vec<u8> = Vec::new();
-        self.write_into_vec(&mut bytes).unwrap();
-        let mut bytes = bytes.into_iter();
-
-        crate::util::write_bytes(&mut s, &mut bytes, 1, "status", "    ");
-        match &self.status {
-            crate::vanilla::MSG_PVP_LOG_DATA_Server_BattlegroundEndStatus::Ended {
-                winner,
-            } => {
-                crate::util::write_bytes(&mut s, &mut bytes, 1, "winner", "    ");
-            }
-            _ => {}
-        }
-
-        crate::util::write_bytes(&mut s, &mut bytes, 4, "amount_of_players", "    ");
-        if !self.players.is_empty() {
-            writeln!(s, "    /* players: BattlegroundPlayer[amount_of_players] start */").unwrap();
-            for (i, v) in self.players.iter().enumerate() {
-                writeln!(s, "    /* players: BattlegroundPlayer[amount_of_players] {i} start */").unwrap();
-                crate::util::write_bytes(&mut s, &mut bytes, 8, "player", "        ");
-                crate::util::write_bytes(&mut s, &mut bytes, 4, "rank", "        ");
-                crate::util::write_bytes(&mut s, &mut bytes, 4, "killing_blows", "        ");
-                crate::util::write_bytes(&mut s, &mut bytes, 4, "honorable_kills", "        ");
-                crate::util::write_bytes(&mut s, &mut bytes, 4, "deaths", "        ");
-                crate::util::write_bytes(&mut s, &mut bytes, 4, "bonus_honor", "        ");
-                crate::util::write_bytes(&mut s, &mut bytes, 4, "amount_of_extra_fields", "        ");
-                if !v.fields.is_empty() {
-                    writeln!(s, "    /* fields: u32[amount_of_extra_fields] start */").unwrap();
-                    for (i, v) in v.fields.iter().enumerate() {
-                        crate::util::write_bytes(&mut s, &mut bytes, 4, &format!("fields {i}"), "        ");
-                    }
-                    writeln!(s, "    /* fields: u32[amount_of_extra_fields] end */").unwrap();
-                }
-                writeln!(s, "    /* players: BattlegroundPlayer[amount_of_players] {i} end */").unwrap();
-            }
-            writeln!(s, "    /* players: BattlegroundPlayer[amount_of_players] end */").unwrap();
-        }
-
-
-        writeln!(s, "] {{").unwrap();
-        writeln!(s, "    versions = \"{}\";", std::env::var("WOWM_TEST_CASE_WORLD_VERSION").unwrap_or("1.12".to_string())).unwrap();
-        writeln!(s, "}}\n").unwrap();
-
-        Some(s)
     }
 
     fn size_without_header(&self) -> u32 {
@@ -264,5 +170,113 @@ impl MSG_PVP_LOG_DATA_Server_BattlegroundEndStatus {
             _ => 1,
         }
     }
+}
+
+#[cfg(test)]
+mod test {
+    #![allow(clippy::missing_const_for_fn)]
+    use super::*;
+    use super::super::*;
+    use crate::vanilla::opcodes::ServerOpcodeMessage;
+    use crate::Guid;
+    use crate::vanilla::*;
+
+    const HEADER_SIZE: usize = 2 + 2;
+    const RAW0: [u8; 89] = [ 0x00, 0x57, 0xE0, 0x02, 0x00, 0x02, 0x00, 0x00, 0x00,
+         0x05, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+         0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+         0x30, 0x00, 0x00, 0x00, 0x02, 0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00,
+         0x00, 0x00, 0x00, 0x00, 0x09, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+         0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+         0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x02, 0x00, 0x00, 0x00,
+         0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, ];
+
+    pub(crate) fn expected0() -> MSG_PVP_LOG_DATA_Server {
+        MSG_PVP_LOG_DATA_Server {
+            status: MSG_PVP_LOG_DATA_Server_BattlegroundEndStatus::NotEnded,
+            players: vec![
+                BattlegroundPlayer {
+                    player: Guid::new(0x5),
+                    rank: PvpRank::NoRank,
+                    killing_blows: 0x0,
+                    honorable_kills: 0x0,
+                    deaths: 0x0,
+                    bonus_honor: 0x30,
+                    fields: vec![ 0x01, 0x00, ],
+                },
+                BattlegroundPlayer {
+                    player: Guid::new(0x9),
+                    rank: PvpRank::NoRank,
+                    killing_blows: 0x0,
+                    honorable_kills: 0x0,
+                    deaths: 0x0,
+                    bonus_honor: 0x0,
+                    fields: vec![ 0x00, 0x00, ],
+                },
+            ],
+        }
+
+    }
+
+    // Generated from `wow_message_parser/wowm/world/pvp/msg_pvp_log_data_server.wowm` line 46.
+    #[cfg(feature = "sync")]
+    #[cfg_attr(feature = "sync", test)]
+    fn msg_pvp_log_data_server0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::read_unencrypted(&mut std::io::Cursor::new(&RAW0)).unwrap();
+        let t = match t {
+            ServerOpcodeMessage::MSG_PVP_LOG_DATA(t) => t,
+            opcode => panic!("incorrect opcode. Expected MSG_PVP_LOG_DATA, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(t.size() + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.write_unencrypted_server(&mut std::io::Cursor::new(&mut dest)).unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+    // Generated from `wow_message_parser/wowm/world/pvp/msg_pvp_log_data_server.wowm` line 46.
+    #[cfg(feature = "tokio")]
+    #[cfg_attr(feature = "tokio", tokio::test)]
+    async fn tokio_msg_pvp_log_data_server0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::tokio_read_unencrypted(&mut std::io::Cursor::new(&RAW0)).await.unwrap();
+        let t = match t {
+            ServerOpcodeMessage::MSG_PVP_LOG_DATA(t) => t,
+            opcode => panic!("incorrect opcode. Expected MSG_PVP_LOG_DATA, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(t.size() + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.tokio_write_unencrypted_server(&mut std::io::Cursor::new(&mut dest)).await.unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+    // Generated from `wow_message_parser/wowm/world/pvp/msg_pvp_log_data_server.wowm` line 46.
+    #[cfg(feature = "async-std")]
+    #[cfg_attr(feature = "async-std", async_std::test)]
+    async fn astd_msg_pvp_log_data_server0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::astd_read_unencrypted(&mut async_std::io::Cursor::new(&RAW0)).await.unwrap();
+        let t = match t {
+            ServerOpcodeMessage::MSG_PVP_LOG_DATA(t) => t,
+            opcode => panic!("incorrect opcode. Expected MSG_PVP_LOG_DATA, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(t.size() + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.astd_write_unencrypted_server(&mut async_std::io::Cursor::new(&mut dest)).await.unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
 }
 

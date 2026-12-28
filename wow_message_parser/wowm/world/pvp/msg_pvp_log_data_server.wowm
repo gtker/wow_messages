@@ -1,14 +1,16 @@
-#tag_all versions "1.12";
-
 enum BattlegroundEndStatus : u8 {
     NOT_ENDED = 0;
     ENDED     = 1;
+} {
+    versions = "1.12";
 }
 
 enum BattlegroundWinner : u8 {
     HORDE    = 0;
     ALLIANCE = 1;
     NONE     = 2;
+} {
+    versions = "1.12";
 }
 
 struct BattlegroundPlayer {
@@ -23,6 +25,8 @@ struct BattlegroundPlayer {
     /// WSG expects 2: Flag captures and flag returns
     /// AB expects 2: Bases assaulted and bases defended
     u32[amount_of_extra_fields] fields;
+} {
+    versions = "1.12";
 }
 
 smsg MSG_PVP_LOG_DATA_Server = 0x02E0 {
@@ -35,4 +39,72 @@ smsg MSG_PVP_LOG_DATA_Server = 0x02E0 {
         valid_range = "0 80";
     }
     BattlegroundPlayer[amount_of_players] players;
+} {
+    versions = "1.12";
+}
+
+test MSG_PVP_LOG_DATA_Server {
+    status = NOT_ENDED;
+    amount_of_players = 2;
+    players = [
+        {
+            player = 5;
+            rank = NO_RANK;
+            killing_blows = 0;
+            honorable_kills = 0;
+            deaths = 0;
+            bonus_honor = 48;
+            amount_of_extra_fields = 2;
+            fields = [
+                0x01, 0x00,
+            ];
+        },
+        {
+            player = 9;
+            rank = NO_RANK;
+            killing_blows = 0;
+            honorable_kills = 0;
+            deaths = 0;
+            bonus_honor = 0;
+            amount_of_extra_fields = 2;
+            fields = [
+                0x00, 0x00,
+            ];
+        },
+    ];
+} [
+    0x00, 0x57, /* size */
+    0xE0, 0x02, /* opcode */
+    0x00, /* status */
+    0x02, 0x00, 0x00, 0x00, /* amount_of_players */
+    /* players: BattlegroundPlayer[amount_of_players] start */
+    /* players: BattlegroundPlayer[amount_of_players] 0 start */
+    0x05, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, /* player */
+    0x00, 0x00, 0x00, 0x00, /* rank */
+    0x00, 0x00, 0x00, 0x00, /* killing_blows */
+    0x00, 0x00, 0x00, 0x00, /* honorable_kills */
+    0x00, 0x00, 0x00, 0x00, /* deaths */
+    0x30, 0x00, 0x00, 0x00, /* bonus_honor */
+    0x02, 0x00, 0x00, 0x00, /* amount_of_extra_fields */
+    /* fields: u32[amount_of_extra_fields] start */
+    0x01, 0x00, 0x00, 0x00, /* fields 0 */
+    0x00, 0x00, 0x00, 0x00, /* fields 1 */
+    /* fields: u32[amount_of_extra_fields] end */
+    /* players: BattlegroundPlayer[amount_of_players] 0 end */
+    /* players: BattlegroundPlayer[amount_of_players] 1 start */
+    0x09, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, /* player */
+    0x00, 0x00, 0x00, 0x00, /* rank */
+    0x00, 0x00, 0x00, 0x00, /* killing_blows */
+    0x00, 0x00, 0x00, 0x00, /* honorable_kills */
+    0x00, 0x00, 0x00, 0x00, /* deaths */
+    0x00, 0x00, 0x00, 0x00, /* bonus_honor */
+    0x02, 0x00, 0x00, 0x00, /* amount_of_extra_fields */
+    /* fields: u32[amount_of_extra_fields] start */
+    0x00, 0x00, 0x00, 0x00, /* fields 0 */
+    0x00, 0x00, 0x00, 0x00, /* fields 1 */
+    /* fields: u32[amount_of_extra_fields] end */
+    /* players: BattlegroundPlayer[amount_of_players] 1 end */
+    /* players: BattlegroundPlayer[amount_of_players] end */
+] {
+    versions = "1.12";
 }
