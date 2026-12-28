@@ -80,12 +80,18 @@ impl Tests {
     }
 }
 
-/// Searches for `test name` not followed by something that could continue the name.
+/// Searches for a `test name` that applies to the client version.
 fn contains_test(contents: &str, name: &str) -> bool {
+    // Cheap check first since this runs for every message
     let needle = format!("test {name}");
-    contents.match_indices(&needle).any(|(i, _)| {
+    let possible = contents.match_indices(&needle).any(|(i, _)| {
         !contents[i + needle.len()..].starts_with(|c: char| c.is_alphanumeric() || c == '_')
-    })
+    });
+
+    possible
+        && parse_objects(contents)
+            .iter()
+            .any(|o| o.keyword == "test" && o.name == name && o.covers_client_version())
 }
 
 fn find_definition<'a>(files: &'a [(PathBuf, String)], name: &str) -> Option<&'a PathBuf> {
@@ -191,7 +197,7 @@ fn parse_objects(contents: &str) -> Vec<Object> {
             if !line.starts_with(char::is_whitespace) && TOP_LEVEL_KEYWORDS.contains(&keyword) {
                 objects.push(Object {
                     keyword: keyword.to_string(),
-                    name: name.to_string(),
+                    name: name.trim_end_matches('{').to_string(),
                     versions: Vec::new(),
                 });
                 continue;
@@ -231,11 +237,17 @@ mod tests {
 
     #[test]
     fn test_search() {
-        let contents = "test SMSG_A {\n}\ntest SMSG_B_C {\n}\n";
+        let contents = "test SMSG_A {\n} [\n] {\n    versions = \"1.12\";\n}\n\ntest SMSG_B_C {\n} [\n] {\n    versions = \"1\";\n}\n\ntest SMSG_D {\n} [\n] {\n    versions = \"2.4.3 3.3.5\";\n}\n";
         assert!(contains_test(contents, "SMSG_A"));
         assert!(contains_test(contents, "SMSG_B_C"));
         assert!(!contains_test(contents, "SMSG_B"));
         assert!(!contains_test(contents, "SMSG_C"));
+        assert!(!contains_test(contents, "SMSG_D"));
+
+        let contents = "#tag_all versions \"2.4.3\";\n\ntest SMSG_E {\n} [\n] {\n    versions = \"1.12\";\n}\n";
+        assert!(contains_test(contents, "SMSG_E"));
+        let contents = "#tag_all versions \"2.4.3\";\n\ntest SMSG_E {\n} [\n]\n";
+        assert!(!contains_test(contents, "SMSG_E"));
     }
 
     #[test]
