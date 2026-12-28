@@ -264,17 +264,27 @@ fn print_array_ty(
 }
 
 fn print_size_before_variable(s: &mut Writer, e: &Container, variable_name: &str) {
+    let mut names = Vec::new();
+    assert!(
+        definitions_before_variable(e.members(), variable_name, &mut names),
+        "{variable_name} not found in {}",
+        e.name()
+    );
+
+    let all_members = e.rust_object().all_members();
+    let members = names.iter().map(|name| {
+        *all_members
+            .iter()
+            .find(|m| m.name() == *name)
+            .unwrap_or_else(|| panic!("{name} not found in {}", e.name()))
+    });
+
     s.body_closing_with_semicolon("let mut current_size =", |s| {
-        if e.rust_object().members().len() == 1 {
+        if names.is_empty() {
             s.wln("0");
         }
 
-        for (i, m) in e.rust_object().members().iter().enumerate() {
-            if m.name() == variable_name {
-                // Fields after the endless array should not be counted here
-                break;
-            }
-
+        for (i, m) in members.clone().enumerate() {
             if i != 0 {
                 s.w("+ ");
             } else {
@@ -302,6 +312,46 @@ fn print_size_before_variable(s: &mut Writer, e: &Container, variable_name: &str
             print_size_of_ty_rust_view(s, m, "");
         }
     });
+}
+
+// Names of definitions read before variable_name.
+// Only the branches of if statements that contain variable_name are counted,
+// since it is unknown which other branches were read.
+fn definitions_before_variable<'a>(
+    members: &'a [StructMember],
+    variable_name: &str,
+    out: &mut Vec<&'a str>,
+) -> bool {
+    for m in members {
+        match m {
+            StructMember::Definition(d) => {
+                if d.name() == variable_name {
+                    return true;
+                }
+                out.push(d.name());
+            }
+            StructMember::IfStatement(statement) => {
+                let branches = std::iter::once(statement.members())
+                    .chain(statement.else_ifs().iter().map(|a| a.members()))
+                    .chain(std::iter::once(statement.else_members()));
+
+                for branch in branches {
+                    let mut inner = out.clone();
+                    if definitions_before_variable(branch, variable_name, &mut inner) {
+                        *out = inner;
+                        return true;
+                    }
+                }
+            }
+            StructMember::OptionalStatement(optional) => {
+                if definitions_before_variable(optional.members(), variable_name, out) {
+                    return true;
+                }
+            }
+        }
+    }
+
+    false
 }
 
 fn print_read_definition(

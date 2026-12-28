@@ -3,7 +3,7 @@ use std::io::{Read, Write};
 use crate::Guid;
 use wow_world_base::shared::raid_target_index_vanilla_tbc_wrath::RaidTargetIndex;
 
-/// Auto generated from the original `wowm` in file [`wow_message_parser/wowm/world/raid/raid_target.wowm:23`](https://github.com/gtker/wow_messages/tree/main/wow_message_parser/wowm/world/raid/raid_target.wowm#L23):
+/// Auto generated from the original `wowm` in file [`wow_message_parser/wowm/world/raid/raid_target.wowm:31`](https://github.com/gtker/wow_messages/tree/main/wow_message_parser/wowm/world/raid/raid_target.wowm#L31):
 /// ```text
 /// struct RaidTargetUpdate {
 ///     RaidTargetIndex index;

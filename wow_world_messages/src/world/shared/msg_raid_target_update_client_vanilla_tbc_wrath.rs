@@ -3,7 +3,7 @@ use std::io::{Read, Write};
 use crate::Guid;
 use wow_world_base::shared::raid_target_index_vanilla_tbc_wrath::RaidTargetIndex;
 
-/// Auto generated from the original `wowm` in file [`wow_message_parser/wowm/world/raid/raid_target.wowm:41`](https://github.com/gtker/wow_messages/tree/main/wow_message_parser/wowm/world/raid/raid_target.wowm#L41):
+/// Auto generated from the original `wowm` in file [`wow_message_parser/wowm/world/raid/raid_target.wowm:66`](https://github.com/gtker/wow_messages/tree/main/wow_message_parser/wowm/world/raid/raid_target.wowm#L66):
 /// ```text
 /// cmsg MSG_RAID_TARGET_UPDATE_Client = 0x0321 {
 ///     RaidTargetIndex target_index;
@@ -14,31 +14,28 @@ use wow_world_base::shared::raid_target_index_vanilla_tbc_wrath::RaidTargetIndex
 /// ```
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord)]
 pub enum MSG_RAID_TARGET_UPDATE_Client {
-    Unknown0 {
+    Star {
         target: Guid,
     },
-    Unknown1 {
+    Circle {
         target: Guid,
     },
-    Unknown2 {
+    Diamond {
         target: Guid,
     },
-    Unknown3 {
+    Triangle {
         target: Guid,
     },
-    Unknown4 {
+    Moon {
         target: Guid,
     },
-    Unknown5 {
+    Square {
         target: Guid,
     },
-    Unknown6 {
+    Cross {
         target: Guid,
     },
-    Unknown7 {
-        target: Guid,
-    },
-    Unknown8 {
+    Skull {
         target: Guid,
     },
     RequestIcons,
@@ -55,75 +52,67 @@ impl MSG_RAID_TARGET_UPDATE_Client {
         let target_index = crate::util::read_u8_le(&mut r)?.try_into()?;
 
         let target_index_if = match target_index {
-            RaidTargetIndex::Unknown0 => {
+            RaidTargetIndex::Star => {
                 // target: Guid
                 let target = crate::util::read_guid(&mut r)?;
 
-                MSG_RAID_TARGET_UPDATE_Client::Unknown0 {
+                MSG_RAID_TARGET_UPDATE_Client::Star {
                     target,
                 }
             }
-            RaidTargetIndex::Unknown1 => {
+            RaidTargetIndex::Circle => {
                 // target: Guid
                 let target = crate::util::read_guid(&mut r)?;
 
-                MSG_RAID_TARGET_UPDATE_Client::Unknown1 {
+                MSG_RAID_TARGET_UPDATE_Client::Circle {
                     target,
                 }
             }
-            RaidTargetIndex::Unknown2 => {
+            RaidTargetIndex::Diamond => {
                 // target: Guid
                 let target = crate::util::read_guid(&mut r)?;
 
-                MSG_RAID_TARGET_UPDATE_Client::Unknown2 {
+                MSG_RAID_TARGET_UPDATE_Client::Diamond {
                     target,
                 }
             }
-            RaidTargetIndex::Unknown3 => {
+            RaidTargetIndex::Triangle => {
                 // target: Guid
                 let target = crate::util::read_guid(&mut r)?;
 
-                MSG_RAID_TARGET_UPDATE_Client::Unknown3 {
+                MSG_RAID_TARGET_UPDATE_Client::Triangle {
                     target,
                 }
             }
-            RaidTargetIndex::Unknown4 => {
+            RaidTargetIndex::Moon => {
                 // target: Guid
                 let target = crate::util::read_guid(&mut r)?;
 
-                MSG_RAID_TARGET_UPDATE_Client::Unknown4 {
+                MSG_RAID_TARGET_UPDATE_Client::Moon {
                     target,
                 }
             }
-            RaidTargetIndex::Unknown5 => {
+            RaidTargetIndex::Square => {
                 // target: Guid
                 let target = crate::util::read_guid(&mut r)?;
 
-                MSG_RAID_TARGET_UPDATE_Client::Unknown5 {
+                MSG_RAID_TARGET_UPDATE_Client::Square {
                     target,
                 }
             }
-            RaidTargetIndex::Unknown6 => {
+            RaidTargetIndex::Cross => {
                 // target: Guid
                 let target = crate::util::read_guid(&mut r)?;
 
-                MSG_RAID_TARGET_UPDATE_Client::Unknown6 {
+                MSG_RAID_TARGET_UPDATE_Client::Cross {
                     target,
                 }
             }
-            RaidTargetIndex::Unknown7 => {
+            RaidTargetIndex::Skull => {
                 // target: Guid
                 let target = crate::util::read_guid(&mut r)?;
 
-                MSG_RAID_TARGET_UPDATE_Client::Unknown7 {
-                    target,
-                }
-            }
-            RaidTargetIndex::Unknown8 => {
-                // target: Guid
-                let target = crate::util::read_guid(&mut r)?;
-
-                MSG_RAID_TARGET_UPDATE_Client::Unknown8 {
+                MSG_RAID_TARGET_UPDATE_Client::Skull {
                     target,
                 }
             }
@@ -152,63 +141,56 @@ impl crate::Message for MSG_RAID_TARGET_UPDATE_Client {
         w.write_all(&(self.as_int().to_le_bytes()))?;
 
         match &self {
-            MSG_RAID_TARGET_UPDATE_Client::Unknown0 {
+            MSG_RAID_TARGET_UPDATE_Client::Star {
                 target,
             } => {
                 // target: Guid
                 w.write_all(&target.guid().to_le_bytes())?;
 
             }
-            MSG_RAID_TARGET_UPDATE_Client::Unknown1 {
+            MSG_RAID_TARGET_UPDATE_Client::Circle {
                 target,
             } => {
                 // target: Guid
                 w.write_all(&target.guid().to_le_bytes())?;
 
             }
-            MSG_RAID_TARGET_UPDATE_Client::Unknown2 {
+            MSG_RAID_TARGET_UPDATE_Client::Diamond {
                 target,
             } => {
                 // target: Guid
                 w.write_all(&target.guid().to_le_bytes())?;
 
             }
-            MSG_RAID_TARGET_UPDATE_Client::Unknown3 {
+            MSG_RAID_TARGET_UPDATE_Client::Triangle {
                 target,
             } => {
                 // target: Guid
                 w.write_all(&target.guid().to_le_bytes())?;
 
             }
-            MSG_RAID_TARGET_UPDATE_Client::Unknown4 {
+            MSG_RAID_TARGET_UPDATE_Client::Moon {
                 target,
             } => {
                 // target: Guid
                 w.write_all(&target.guid().to_le_bytes())?;
 
             }
-            MSG_RAID_TARGET_UPDATE_Client::Unknown5 {
+            MSG_RAID_TARGET_UPDATE_Client::Square {
                 target,
             } => {
                 // target: Guid
                 w.write_all(&target.guid().to_le_bytes())?;
 
             }
-            MSG_RAID_TARGET_UPDATE_Client::Unknown6 {
+            MSG_RAID_TARGET_UPDATE_Client::Cross {
                 target,
             } => {
                 // target: Guid
                 w.write_all(&target.guid().to_le_bytes())?;
 
             }
-            MSG_RAID_TARGET_UPDATE_Client::Unknown7 {
-                target,
-            } => {
-                // target: Guid
-                w.write_all(&target.guid().to_le_bytes())?;
-
-            }
-            MSG_RAID_TARGET_UPDATE_Client::Unknown8 {
+            MSG_RAID_TARGET_UPDATE_Client::Skull {
                 target,
             } => {
                 // target: Guid
@@ -239,55 +221,49 @@ impl crate::wrath::ClientMessage for MSG_RAID_TARGET_UPDATE_Client {}
 impl MSG_RAID_TARGET_UPDATE_Client {
     pub(crate) const fn size(&self) -> usize {
         (match self {
-            Self::Unknown0 {
+            Self::Star {
                 ..
             } => {
                 1
                 + 8 // target: Guid
             }
-            Self::Unknown1 {
+            Self::Circle {
                 ..
             } => {
                 1
                 + 8 // target: Guid
             }
-            Self::Unknown2 {
+            Self::Diamond {
                 ..
             } => {
                 1
                 + 8 // target: Guid
             }
-            Self::Unknown3 {
+            Self::Triangle {
                 ..
             } => {
                 1
                 + 8 // target: Guid
             }
-            Self::Unknown4 {
+            Self::Moon {
                 ..
             } => {
                 1
                 + 8 // target: Guid
             }
-            Self::Unknown5 {
+            Self::Square {
                 ..
             } => {
                 1
                 + 8 // target: Guid
             }
-            Self::Unknown6 {
+            Self::Cross {
                 ..
             } => {
                 1
                 + 8 // target: Guid
             }
-            Self::Unknown7 {
-                ..
-            } => {
-                1
-                + 8 // target: Guid
-            }
-            Self::Unknown8 {
+            Self::Skull {
                 ..
             } => {
                 1
@@ -308,15 +284,14 @@ impl Default for MSG_RAID_TARGET_UPDATE_Client {
 impl MSG_RAID_TARGET_UPDATE_Client {
     pub(crate) const fn as_int(&self) -> u8 {
         match self {
-            Self::Unknown0 { .. } => 0,
-            Self::Unknown1 { .. } => 1,
-            Self::Unknown2 { .. } => 2,
-            Self::Unknown3 { .. } => 3,
-            Self::Unknown4 { .. } => 4,
-            Self::Unknown5 { .. } => 5,
-            Self::Unknown6 { .. } => 6,
-            Self::Unknown7 { .. } => 7,
-            Self::Unknown8 { .. } => 8,
+            Self::Star { .. } => 0,
+            Self::Circle { .. } => 1,
+            Self::Diamond { .. } => 2,
+            Self::Triangle { .. } => 3,
+            Self::Moon { .. } => 4,
+            Self::Square { .. } => 5,
+            Self::Cross { .. } => 6,
+            Self::Skull { .. } => 7,
             Self::RequestIcons => 255,
         }
     }
@@ -326,15 +301,14 @@ impl MSG_RAID_TARGET_UPDATE_Client {
 impl std::fmt::Display for MSG_RAID_TARGET_UPDATE_Client {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         match self {
-            Self::Unknown0{ .. } => f.write_str("Unknown0"),
-            Self::Unknown1{ .. } => f.write_str("Unknown1"),
-            Self::Unknown2{ .. } => f.write_str("Unknown2"),
-            Self::Unknown3{ .. } => f.write_str("Unknown3"),
-            Self::Unknown4{ .. } => f.write_str("Unknown4"),
-            Self::Unknown5{ .. } => f.write_str("Unknown5"),
-            Self::Unknown6{ .. } => f.write_str("Unknown6"),
-            Self::Unknown7{ .. } => f.write_str("Unknown7"),
-            Self::Unknown8{ .. } => f.write_str("Unknown8"),
+            Self::Star{ .. } => f.write_str("Star"),
+            Self::Circle{ .. } => f.write_str("Circle"),
+            Self::Diamond{ .. } => f.write_str("Diamond"),
+            Self::Triangle{ .. } => f.write_str("Triangle"),
+            Self::Moon{ .. } => f.write_str("Moon"),
+            Self::Square{ .. } => f.write_str("Square"),
+            Self::Cross{ .. } => f.write_str("Cross"),
+            Self::Skull{ .. } => f.write_str("Skull"),
             Self::RequestIcons => f.write_str("RequestIcons"),
         }
     }
@@ -354,12 +328,12 @@ mod test_vanilla {
          0x00, 0x00, 0x00, 0x00, 0x00, 0x00, ];
 
     pub(crate) fn expected0() -> MSG_RAID_TARGET_UPDATE_Client {
-        MSG_RAID_TARGET_UPDATE_Client::Unknown0 {
+        MSG_RAID_TARGET_UPDATE_Client::Star {
             target: Guid::new(0x3),
         }
     }
 
-    // Generated from `wow_message_parser/wowm/world/raid/raid_target.wowm` line 50.
+    // Generated from `wow_message_parser/wowm/world/raid/raid_target.wowm` line 75.
     #[cfg(feature = "sync")]
     #[cfg_attr(feature = "sync", test)]
     fn msg_raid_target_update_client0() {
@@ -379,7 +353,7 @@ mod test_vanilla {
         assert_eq!(dest, RAW0);
     }
 
-    // Generated from `wow_message_parser/wowm/world/raid/raid_target.wowm` line 50.
+    // Generated from `wow_message_parser/wowm/world/raid/raid_target.wowm` line 75.
     #[cfg(feature = "tokio")]
     #[cfg_attr(feature = "tokio", tokio::test)]
     async fn tokio_msg_raid_target_update_client0() {
@@ -399,7 +373,7 @@ mod test_vanilla {
         assert_eq!(dest, RAW0);
     }
 
-    // Generated from `wow_message_parser/wowm/world/raid/raid_target.wowm` line 50.
+    // Generated from `wow_message_parser/wowm/world/raid/raid_target.wowm` line 75.
     #[cfg(feature = "async-std")]
     #[cfg_attr(feature = "async-std", async_std::test)]
     async fn astd_msg_raid_target_update_client0() {
@@ -435,12 +409,12 @@ mod test_tbc {
          0x00, 0x00, 0x00, 0x00, 0x00, 0x00, ];
 
     pub(crate) fn expected0() -> MSG_RAID_TARGET_UPDATE_Client {
-        MSG_RAID_TARGET_UPDATE_Client::Unknown0 {
+        MSG_RAID_TARGET_UPDATE_Client::Star {
             target: Guid::new(0x3),
         }
     }
 
-    // Generated from `wow_message_parser/wowm/world/raid/raid_target.wowm` line 50.
+    // Generated from `wow_message_parser/wowm/world/raid/raid_target.wowm` line 75.
     #[cfg(feature = "sync")]
     #[cfg_attr(feature = "sync", test)]
     fn msg_raid_target_update_client0() {
@@ -460,7 +434,7 @@ mod test_tbc {
         assert_eq!(dest, RAW0);
     }
 
-    // Generated from `wow_message_parser/wowm/world/raid/raid_target.wowm` line 50.
+    // Generated from `wow_message_parser/wowm/world/raid/raid_target.wowm` line 75.
     #[cfg(feature = "tokio")]
     #[cfg_attr(feature = "tokio", tokio::test)]
     async fn tokio_msg_raid_target_update_client0() {
@@ -480,7 +454,7 @@ mod test_tbc {
         assert_eq!(dest, RAW0);
     }
 
-    // Generated from `wow_message_parser/wowm/world/raid/raid_target.wowm` line 50.
+    // Generated from `wow_message_parser/wowm/world/raid/raid_target.wowm` line 75.
     #[cfg(feature = "async-std")]
     #[cfg_attr(feature = "async-std", async_std::test)]
     async fn astd_msg_raid_target_update_client0() {
@@ -516,12 +490,12 @@ mod test_wrath {
          0x00, 0x00, 0x00, 0x00, 0x00, 0x00, ];
 
     pub(crate) fn expected0() -> MSG_RAID_TARGET_UPDATE_Client {
-        MSG_RAID_TARGET_UPDATE_Client::Unknown0 {
+        MSG_RAID_TARGET_UPDATE_Client::Star {
             target: Guid::new(0x3),
         }
     }
 
-    // Generated from `wow_message_parser/wowm/world/raid/raid_target.wowm` line 50.
+    // Generated from `wow_message_parser/wowm/world/raid/raid_target.wowm` line 75.
     #[cfg(feature = "sync")]
     #[cfg_attr(feature = "sync", test)]
     fn msg_raid_target_update_client0() {
@@ -541,7 +515,7 @@ mod test_wrath {
         assert_eq!(dest, RAW0);
     }
 
-    // Generated from `wow_message_parser/wowm/world/raid/raid_target.wowm` line 50.
+    // Generated from `wow_message_parser/wowm/world/raid/raid_target.wowm` line 75.
     #[cfg(feature = "tokio")]
     #[cfg_attr(feature = "tokio", tokio::test)]
     async fn tokio_msg_raid_target_update_client0() {
@@ -561,7 +535,7 @@ mod test_wrath {
         assert_eq!(dest, RAW0);
     }
 
-    // Generated from `wow_message_parser/wowm/world/raid/raid_target.wowm` line 50.
+    // Generated from `wow_message_parser/wowm/world/raid/raid_target.wowm` line 75.
     #[cfg(feature = "async-std")]
     #[cfg_attr(feature = "async-std", async_std::test)]
     async fn astd_msg_raid_target_update_client0() {

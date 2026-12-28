@@ -22298,9 +22298,9 @@
       },
       "messages": 907,
       "implemented_messages": 907,
-      "messages_with_tests": 173,
+      "messages_with_tests": 172,
       "implemented_percentage": 100.0,
-      "tests_percentage": 19.07387
+      "tests_percentage": 18.963615
     }
   ],
   "integer_type_information": {
@@ -167183,76 +167183,84 @@
         "definer_type": "Enum",
         "enumerators": [
           {
-            "name": "UNKNOWN0",
+            "name": "STAR",
             "value": {
               "value": "0",
               "original_string": "0"
             },
-            "tags": {}
+            "tags": {
+              "comment": "Yellow four-pointed star."
+            }
           },
           {
-            "name": "UNKNOWN1",
+            "name": "CIRCLE",
             "value": {
               "value": "1",
               "original_string": "1"
             },
-            "tags": {}
+            "tags": {
+              "comment": "Orange circle."
+            }
           },
           {
-            "name": "UNKNOWN2",
+            "name": "DIAMOND",
             "value": {
               "value": "2",
               "original_string": "2"
             },
-            "tags": {}
+            "tags": {
+              "comment": "Purple diamond."
+            }
           },
           {
-            "name": "UNKNOWN3",
+            "name": "TRIANGLE",
             "value": {
               "value": "3",
               "original_string": "3"
             },
-            "tags": {}
+            "tags": {
+              "comment": "Green triangle."
+            }
           },
           {
-            "name": "UNKNOWN4",
+            "name": "MOON",
             "value": {
               "value": "4",
               "original_string": "4"
             },
-            "tags": {}
+            "tags": {
+              "comment": "White crescent moon."
+            }
           },
           {
-            "name": "UNKNOWN5",
+            "name": "SQUARE",
             "value": {
               "value": "5",
               "original_string": "5"
             },
-            "tags": {}
+            "tags": {
+              "comment": "Blue square."
+            }
           },
           {
-            "name": "UNKNOWN6",
+            "name": "CROSS",
             "value": {
               "value": "6",
               "original_string": "6"
             },
-            "tags": {}
+            "tags": {
+              "comment": "Red cross."
+            }
           },
           {
-            "name": "UNKNOWN7",
+            "name": "SKULL",
             "value": {
               "value": "7",
               "original_string": "7"
             },
-            "tags": {}
-          },
-          {
-            "name": "UNKNOWN8",
-            "value": {
-              "value": "8",
-              "original_string": "8"
-            },
-            "tags": {}
+            "tags": {
+              "comment": "White skull."
+            }
           },
           {
             "name": "REQUEST_ICONS",
@@ -167260,7 +167268,9 @@
               "value": "255",
               "original_string": "0xFF"
             },
-            "tags": {}
+            "tags": {
+              "comment": "Only sent by the client to request the full list of icons."
+            }
           }
         ],
         "integer_type": "U8",
@@ -167305,7 +167315,7 @@
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/raid/raid_target.wowm",
           "start_position": 8,
-          "end_position": 21
+          "end_position": 29
         }
       },
       {
@@ -268320,8 +268330,8 @@
         "tests": [],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/raid/raid_target.wowm",
-          "start_position": 23,
-          "end_position": 28
+          "start_position": 31,
+          "end_position": 36
         },
         "only_has_io_error": false,
         "has_manual_size_field": false,
@@ -768069,313 +768079,6 @@
         "optional": null
       },
       {
-        "name": "MSG_RAID_TARGET_UPDATE_Client",
-        "object_type": {
-          "container_type_tag": "CMsg",
-          "opcode": 801
-        },
-        "sizes": {
-          "constant_sized": false,
-          "minimum_size": 1,
-          "maximum_size": 9
-        },
-        "members": [
-          {
-            "struct_member_tag": "Definition",
-            "struct_member_content": {
-              "name": "target_index",
-              "data_type": {
-                "data_type_tag": "Enum",
-                "type_name": "RaidTargetIndex",
-                "integer_type": "U8",
-                "tags": {
-                  "version": {
-                    "version_type_tag": "world",
-                    "version_type": {
-                      "world_version_tag": "specific",
-                      "versions": [
-                        {
-                          "major": 1,
-                          "minor": null,
-                          "patch": null,
-                          "build": null
-                        },
-                        {
-                          "major": 2,
-                          "minor": null,
-                          "patch": null,
-                          "build": null
-                        },
-                        {
-                          "major": 3,
-                          "minor": null,
-                          "patch": null,
-                          "build": null
-                        }
-                      ]
-                    }
-                  }
-                },
-                "upcast": false
-              },
-              "constant_value": null,
-              "used_as_size_in": null,
-              "size_of_fields_before_size": null,
-              "used_in_if": true,
-              "tags": {}
-            }
-          },
-          {
-            "struct_member_tag": "IfStatement",
-            "struct_member_content": {
-              "variable_name": "target_index",
-              "values": [
-                "UNKNOWN0",
-                "UNKNOWN1",
-                "UNKNOWN2",
-                "UNKNOWN3",
-                "UNKNOWN4",
-                "UNKNOWN5",
-                "UNKNOWN6",
-                "UNKNOWN7",
-                "UNKNOWN8"
-              ],
-              "members": [
-                {
-                  "struct_member_tag": "Definition",
-                  "struct_member_content": {
-                    "name": "target",
-                    "data_type": {
-                      "data_type_tag": "Guid"
-                    },
-                    "constant_value": null,
-                    "used_as_size_in": null,
-                    "size_of_fields_before_size": null,
-                    "used_in_if": false,
-                    "tags": {}
-                  }
-                }
-              ],
-              "else_if_statements": [],
-              "original_type": {
-                "data_type_tag": "Enum",
-                "type_name": "RaidTargetIndex",
-                "integer_type": "U8",
-                "tags": {
-                  "version": {
-                    "version_type_tag": "world",
-                    "version_type": {
-                      "world_version_tag": "specific",
-                      "versions": [
-                        {
-                          "major": 1,
-                          "minor": null,
-                          "patch": null,
-                          "build": null
-                        },
-                        {
-                          "major": 2,
-                          "minor": null,
-                          "patch": null,
-                          "build": null
-                        },
-                        {
-                          "major": 3,
-                          "minor": null,
-                          "patch": null,
-                          "build": null
-                        }
-                      ]
-                    }
-                  }
-                },
-                "upcast": false
-              },
-              "definer_type": "Enum",
-              "part_of_separate_if_statement": false,
-              "is_else_if_flag": false
-            }
-          }
-        ],
-        "tags": {
-          "version": {
-            "version_type_tag": "world",
-            "version_type": {
-              "world_version_tag": "specific",
-              "versions": [
-                {
-                  "major": 1,
-                  "minor": null,
-                  "patch": null,
-                  "build": null
-                },
-                {
-                  "major": 2,
-                  "minor": null,
-                  "patch": null,
-                  "build": null
-                },
-                {
-                  "major": 3,
-                  "minor": null,
-                  "patch": null,
-                  "build": null
-                }
-              ]
-            }
-          }
-        },
-        "tests": [
-          {
-            "subject": "MSG_RAID_TARGET_UPDATE_Client",
-            "members": [
-              {
-                "variable_name": "target_index",
-                "value": {
-                  "test_value_tag": "Enum",
-                  "content": {
-                    "value": "0",
-                    "original_string": "UNKNOWN0"
-                  }
-                },
-                "tags": {}
-              },
-              {
-                "variable_name": "target",
-                "value": {
-                  "test_value_tag": "Guid",
-                  "content": {
-                    "value": "3",
-                    "original_string": "3"
-                  }
-                },
-                "tags": {}
-              }
-            ],
-            "raw_bytes": [
-              0,
-              13,
-              33,
-              3,
-              0,
-              0,
-              0,
-              3,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0,
-              0
-            ],
-            "tags": {
-              "version": {
-                "version_type_tag": "world",
-                "version_type": {
-                  "world_version_tag": "specific",
-                  "versions": [
-                    {
-                      "major": 1,
-                      "minor": 12,
-                      "patch": null,
-                      "build": null
-                    }
-                  ]
-                }
-              }
-            },
-            "file_info": {
-              "file_name": "wow_message_parser/wowm/world/raid/raid_target.wowm",
-              "start_position": 50,
-              "end_position": 60
-            }
-          }
-        ],
-        "file_info": {
-          "file_name": "wow_message_parser/wowm/world/raid/raid_target.wowm",
-          "start_position": 41,
-          "end_position": 48
-        },
-        "only_has_io_error": false,
-        "has_manual_size_field": false,
-        "manual_size_subtraction": null,
-        "prepared_objects": [
-          {
-            "name": "target_index",
-            "enumerators": {
-              "UNKNOWN0": [
-                {
-                  "name": "target",
-                  "is_elseif_flag": false,
-                  "enum_part_of_separate_statements": false
-                }
-              ],
-              "UNKNOWN1": [
-                {
-                  "name": "target",
-                  "is_elseif_flag": false,
-                  "enum_part_of_separate_statements": false
-                }
-              ],
-              "UNKNOWN2": [
-                {
-                  "name": "target",
-                  "is_elseif_flag": false,
-                  "enum_part_of_separate_statements": false
-                }
-              ],
-              "UNKNOWN3": [
-                {
-                  "name": "target",
-                  "is_elseif_flag": false,
-                  "enum_part_of_separate_statements": false
-                }
-              ],
-              "UNKNOWN4": [
-                {
-                  "name": "target",
-                  "is_elseif_flag": false,
-                  "enum_part_of_separate_statements": false
-                }
-              ],
-              "UNKNOWN5": [
-                {
-                  "name": "target",
-                  "is_elseif_flag": false,
-                  "enum_part_of_separate_statements": false
-                }
-              ],
-              "UNKNOWN6": [
-                {
-                  "name": "target",
-                  "is_elseif_flag": false,
-                  "enum_part_of_separate_statements": false
-                }
-              ],
-              "UNKNOWN7": [
-                {
-                  "name": "target",
-                  "is_elseif_flag": false,
-                  "enum_part_of_separate_statements": false
-                }
-              ],
-              "UNKNOWN8": [
-                {
-                  "name": "target",
-                  "is_elseif_flag": false,
-                  "enum_part_of_separate_statements": false
-                }
-              ]
-            },
-            "is_elseif_flag": false,
-            "enum_part_of_separate_statements": false,
-            "definer_type": "Enum"
-          }
-        ],
-        "optional": null
-      },
-      {
         "name": "MSG_RAID_TARGET_UPDATE_Server",
         "object_type": {
           "container_type_tag": "SMsg",
@@ -768384,7 +768087,7 @@
         "sizes": {
           "constant_sized": false,
           "minimum_size": 1,
-          "maximum_size": 73
+          "maximum_size": 65536
         },
         "members": [
           {
@@ -768550,8 +768253,8 @@
                           "tests": [],
                           "file_info": {
                             "file_name": "wow_message_parser/wowm/world/raid/raid_target.wowm",
-                            "start_position": 23,
-                            "end_position": 28
+                            "start_position": 31,
+                            "end_position": 36
                           },
                           "only_has_io_error": false,
                           "has_manual_size_field": false,
@@ -768573,8 +768276,7 @@
                         }
                       },
                       "size": {
-                        "array_size_tag": "Fixed",
-                        "size": "8"
+                        "array_size_tag": "Endless"
                       },
                       "compressed": false
                     },
@@ -768582,7 +768284,9 @@
                     "used_as_size_in": null,
                     "size_of_fields_before_size": null,
                     "used_in_if": false,
-                    "tags": {}
+                    "tags": {
+                      "comment": "Only icons that are set are sent."
+                    }
                   }
                 }
               ],
@@ -768701,8 +768405,8 @@
                             "tests": [],
                             "file_info": {
                               "file_name": "wow_message_parser/wowm/world/raid/raid_target.wowm",
-                              "start_position": 23,
-                              "end_position": 28
+                              "start_position": 31,
+                              "end_position": 36
                             },
                             "only_has_io_error": false,
                             "has_manual_size_field": false,
@@ -768727,7 +768431,9 @@
                         "used_as_size_in": null,
                         "size_of_fields_before_size": null,
                         "used_in_if": false,
-                        "tags": {}
+                        "tags": {
+                          "comment": "A zero `guid` clears the icon."
+                        }
                       }
                     }
                   ],
@@ -768828,12 +768534,6 @@
                   "minor": null,
                   "patch": null,
                   "build": null
-                },
-                {
-                  "major": 3,
-                  "minor": null,
-                  "patch": null,
-                  "build": null
                 }
               ]
             }
@@ -768867,7 +768567,7 @@
                           "test_value_tag": "Enum",
                           "content": {
                             "value": "0",
-                            "original_string": "UNKNOWN0"
+                            "original_string": "STAR"
                           }
                         },
                         "tags": {}
@@ -768923,15 +768623,173 @@
             },
             "file_info": {
               "file_name": "wow_message_parser/wowm/world/raid/raid_target.wowm",
-              "start_position": 62,
-              "end_position": 78
+              "start_position": 87,
+              "end_position": 103
+            }
+          },
+          {
+            "subject": "MSG_RAID_TARGET_UPDATE_Server",
+            "members": [
+              {
+                "variable_name": "update_type",
+                "value": {
+                  "test_value_tag": "Enum",
+                  "content": {
+                    "value": "1",
+                    "original_string": "FULL"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "raid_targets",
+                "value": {
+                  "test_value_tag": "ArrayOfSubObject",
+                  "content": {
+                    "type_name": "RaidTargetUpdate",
+                    "members": [
+                      [
+                        {
+                          "variable_name": "index",
+                          "value": {
+                            "test_value_tag": "Enum",
+                            "content": {
+                              "value": "0",
+                              "original_string": "STAR"
+                            }
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "guid",
+                          "value": {
+                            "test_value_tag": "Guid",
+                            "content": {
+                              "value": "2",
+                              "original_string": "2"
+                            }
+                          },
+                          "tags": {}
+                        }
+                      ],
+                      [
+                        {
+                          "variable_name": "index",
+                          "value": {
+                            "test_value_tag": "Enum",
+                            "content": {
+                              "value": "2",
+                              "original_string": "DIAMOND"
+                            }
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "guid",
+                          "value": {
+                            "test_value_tag": "Guid",
+                            "content": {
+                              "value": "6",
+                              "original_string": "6"
+                            }
+                          },
+                          "tags": {}
+                        }
+                      ],
+                      [
+                        {
+                          "variable_name": "index",
+                          "value": {
+                            "test_value_tag": "Enum",
+                            "content": {
+                              "value": "3",
+                              "original_string": "TRIANGLE"
+                            }
+                          },
+                          "tags": {}
+                        },
+                        {
+                          "variable_name": "guid",
+                          "value": {
+                            "test_value_tag": "Guid",
+                            "content": {
+                              "value": "17379391013998563920",
+                              "original_string": "17379391013998563920"
+                            }
+                          },
+                          "tags": {}
+                        }
+                      ]
+                    ],
+                    "size": {
+                      "array_size_tag": "Endless"
+                    }
+                  }
+                },
+                "tags": {}
+              }
+            ],
+            "raw_bytes": [
+              0,
+              30,
+              33,
+              3,
+              1,
+              0,
+              2,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              2,
+              6,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              3,
+              80,
+              18,
+              0,
+              26,
+              12,
+              0,
+              48,
+              241
+            ],
+            "tags": {
+              "version": {
+                "version_type_tag": "world",
+                "version_type": {
+                  "world_version_tag": "specific",
+                  "versions": [
+                    {
+                      "major": 1,
+                      "minor": 12,
+                      "patch": null,
+                      "build": null
+                    }
+                  ]
+                }
+              }
+            },
+            "file_info": {
+              "file_name": "wow_message_parser/wowm/world/raid/raid_target.wowm",
+              "start_position": 105,
+              "end_position": 141
             }
           }
         ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/raid/raid_target.wowm",
-          "start_position": 30,
-          "end_position": 39
+          "start_position": 38,
+          "end_position": 49
         },
         "only_has_io_error": false,
         "has_manual_size_field": false,
@@ -768948,6 +768806,816 @@
                 }
               ],
               "PARTIAL": [
+                {
+                  "name": "raid_target",
+                  "is_elseif_flag": false,
+                  "enum_part_of_separate_statements": false
+                }
+              ]
+            },
+            "is_elseif_flag": false,
+            "enum_part_of_separate_statements": false,
+            "definer_type": "Enum"
+          }
+        ],
+        "optional": null
+      },
+      {
+        "name": "MSG_RAID_TARGET_UPDATE_Client",
+        "object_type": {
+          "container_type_tag": "CMsg",
+          "opcode": 801
+        },
+        "sizes": {
+          "constant_sized": false,
+          "minimum_size": 1,
+          "maximum_size": 9
+        },
+        "members": [
+          {
+            "struct_member_tag": "Definition",
+            "struct_member_content": {
+              "name": "target_index",
+              "data_type": {
+                "data_type_tag": "Enum",
+                "type_name": "RaidTargetIndex",
+                "integer_type": "U8",
+                "tags": {
+                  "version": {
+                    "version_type_tag": "world",
+                    "version_type": {
+                      "world_version_tag": "specific",
+                      "versions": [
+                        {
+                          "major": 1,
+                          "minor": null,
+                          "patch": null,
+                          "build": null
+                        },
+                        {
+                          "major": 2,
+                          "minor": null,
+                          "patch": null,
+                          "build": null
+                        },
+                        {
+                          "major": 3,
+                          "minor": null,
+                          "patch": null,
+                          "build": null
+                        }
+                      ]
+                    }
+                  }
+                },
+                "upcast": false
+              },
+              "constant_value": null,
+              "used_as_size_in": null,
+              "size_of_fields_before_size": null,
+              "used_in_if": true,
+              "tags": {}
+            }
+          },
+          {
+            "struct_member_tag": "IfStatement",
+            "struct_member_content": {
+              "variable_name": "target_index",
+              "values": [
+                "STAR",
+                "CIRCLE",
+                "DIAMOND",
+                "TRIANGLE",
+                "MOON",
+                "SQUARE",
+                "CROSS",
+                "SKULL"
+              ],
+              "members": [
+                {
+                  "struct_member_tag": "Definition",
+                  "struct_member_content": {
+                    "name": "target",
+                    "data_type": {
+                      "data_type_tag": "Guid"
+                    },
+                    "constant_value": null,
+                    "used_as_size_in": null,
+                    "size_of_fields_before_size": null,
+                    "used_in_if": false,
+                    "tags": {}
+                  }
+                }
+              ],
+              "else_if_statements": [],
+              "original_type": {
+                "data_type_tag": "Enum",
+                "type_name": "RaidTargetIndex",
+                "integer_type": "U8",
+                "tags": {
+                  "version": {
+                    "version_type_tag": "world",
+                    "version_type": {
+                      "world_version_tag": "specific",
+                      "versions": [
+                        {
+                          "major": 1,
+                          "minor": null,
+                          "patch": null,
+                          "build": null
+                        },
+                        {
+                          "major": 2,
+                          "minor": null,
+                          "patch": null,
+                          "build": null
+                        },
+                        {
+                          "major": 3,
+                          "minor": null,
+                          "patch": null,
+                          "build": null
+                        }
+                      ]
+                    }
+                  }
+                },
+                "upcast": false
+              },
+              "definer_type": "Enum",
+              "part_of_separate_if_statement": false,
+              "is_else_if_flag": false
+            }
+          }
+        ],
+        "tags": {
+          "version": {
+            "version_type_tag": "world",
+            "version_type": {
+              "world_version_tag": "specific",
+              "versions": [
+                {
+                  "major": 1,
+                  "minor": null,
+                  "patch": null,
+                  "build": null
+                },
+                {
+                  "major": 2,
+                  "minor": null,
+                  "patch": null,
+                  "build": null
+                },
+                {
+                  "major": 3,
+                  "minor": null,
+                  "patch": null,
+                  "build": null
+                }
+              ]
+            }
+          }
+        },
+        "tests": [
+          {
+            "subject": "MSG_RAID_TARGET_UPDATE_Client",
+            "members": [
+              {
+                "variable_name": "target_index",
+                "value": {
+                  "test_value_tag": "Enum",
+                  "content": {
+                    "value": "0",
+                    "original_string": "STAR"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "target",
+                "value": {
+                  "test_value_tag": "Guid",
+                  "content": {
+                    "value": "3",
+                    "original_string": "3"
+                  }
+                },
+                "tags": {}
+              }
+            ],
+            "raw_bytes": [
+              0,
+              13,
+              33,
+              3,
+              0,
+              0,
+              0,
+              3,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "tags": {
+              "version": {
+                "version_type_tag": "world",
+                "version_type": {
+                  "world_version_tag": "specific",
+                  "versions": [
+                    {
+                      "major": 1,
+                      "minor": 12,
+                      "patch": null,
+                      "build": null
+                    }
+                  ]
+                }
+              }
+            },
+            "file_info": {
+              "file_name": "wow_message_parser/wowm/world/raid/raid_target.wowm",
+              "start_position": 75,
+              "end_position": 85
+            }
+          }
+        ],
+        "file_info": {
+          "file_name": "wow_message_parser/wowm/world/raid/raid_target.wowm",
+          "start_position": 66,
+          "end_position": 73
+        },
+        "only_has_io_error": false,
+        "has_manual_size_field": false,
+        "manual_size_subtraction": null,
+        "prepared_objects": [
+          {
+            "name": "target_index",
+            "enumerators": {
+              "CIRCLE": [
+                {
+                  "name": "target",
+                  "is_elseif_flag": false,
+                  "enum_part_of_separate_statements": false
+                }
+              ],
+              "CROSS": [
+                {
+                  "name": "target",
+                  "is_elseif_flag": false,
+                  "enum_part_of_separate_statements": false
+                }
+              ],
+              "DIAMOND": [
+                {
+                  "name": "target",
+                  "is_elseif_flag": false,
+                  "enum_part_of_separate_statements": false
+                }
+              ],
+              "MOON": [
+                {
+                  "name": "target",
+                  "is_elseif_flag": false,
+                  "enum_part_of_separate_statements": false
+                }
+              ],
+              "SKULL": [
+                {
+                  "name": "target",
+                  "is_elseif_flag": false,
+                  "enum_part_of_separate_statements": false
+                }
+              ],
+              "SQUARE": [
+                {
+                  "name": "target",
+                  "is_elseif_flag": false,
+                  "enum_part_of_separate_statements": false
+                }
+              ],
+              "STAR": [
+                {
+                  "name": "target",
+                  "is_elseif_flag": false,
+                  "enum_part_of_separate_statements": false
+                }
+              ],
+              "TRIANGLE": [
+                {
+                  "name": "target",
+                  "is_elseif_flag": false,
+                  "enum_part_of_separate_statements": false
+                }
+              ]
+            },
+            "is_elseif_flag": false,
+            "enum_part_of_separate_statements": false,
+            "definer_type": "Enum"
+          }
+        ],
+        "optional": null
+      },
+      {
+        "name": "MSG_RAID_TARGET_UPDATE_Server",
+        "object_type": {
+          "container_type_tag": "SMsg",
+          "opcode": 801
+        },
+        "sizes": {
+          "constant_sized": false,
+          "minimum_size": 1,
+          "maximum_size": 65536
+        },
+        "members": [
+          {
+            "struct_member_tag": "Definition",
+            "struct_member_content": {
+              "name": "update_type",
+              "data_type": {
+                "data_type_tag": "Enum",
+                "type_name": "RaidTargetUpdateType",
+                "integer_type": "U8",
+                "tags": {
+                  "version": {
+                    "version_type_tag": "world",
+                    "version_type": {
+                      "world_version_tag": "specific",
+                      "versions": [
+                        {
+                          "major": 1,
+                          "minor": null,
+                          "patch": null,
+                          "build": null
+                        },
+                        {
+                          "major": 2,
+                          "minor": null,
+                          "patch": null,
+                          "build": null
+                        },
+                        {
+                          "major": 3,
+                          "minor": null,
+                          "patch": null,
+                          "build": null
+                        }
+                      ]
+                    }
+                  }
+                },
+                "upcast": false
+              },
+              "constant_value": null,
+              "used_as_size_in": null,
+              "size_of_fields_before_size": null,
+              "used_in_if": true,
+              "tags": {}
+            }
+          },
+          {
+            "struct_member_tag": "IfStatement",
+            "struct_member_content": {
+              "variable_name": "update_type",
+              "values": [
+                "FULL"
+              ],
+              "members": [
+                {
+                  "struct_member_tag": "Definition",
+                  "struct_member_content": {
+                    "name": "raid_targets",
+                    "data_type": {
+                      "data_type_tag": "Array",
+                      "inner_type": {
+                        "array_type_tag": "Struct",
+                        "struct_data": {
+                          "name": "RaidTargetUpdate",
+                          "object_type": {
+                            "container_type_tag": "Struct"
+                          },
+                          "sizes": {
+                            "constant_sized": true,
+                            "minimum_size": 9,
+                            "maximum_size": 9
+                          },
+                          "members": [
+                            {
+                              "struct_member_tag": "Definition",
+                              "struct_member_content": {
+                                "name": "index",
+                                "data_type": {
+                                  "data_type_tag": "Enum",
+                                  "type_name": "RaidTargetIndex",
+                                  "integer_type": "U8",
+                                  "tags": {
+                                    "version": {
+                                      "version_type_tag": "world",
+                                      "version_type": {
+                                        "world_version_tag": "specific",
+                                        "versions": [
+                                          {
+                                            "major": 1,
+                                            "minor": null,
+                                            "patch": null,
+                                            "build": null
+                                          },
+                                          {
+                                            "major": 2,
+                                            "minor": null,
+                                            "patch": null,
+                                            "build": null
+                                          },
+                                          {
+                                            "major": 3,
+                                            "minor": null,
+                                            "patch": null,
+                                            "build": null
+                                          }
+                                        ]
+                                      }
+                                    }
+                                  },
+                                  "upcast": false
+                                },
+                                "constant_value": null,
+                                "used_as_size_in": null,
+                                "size_of_fields_before_size": null,
+                                "used_in_if": false,
+                                "tags": {}
+                              }
+                            },
+                            {
+                              "struct_member_tag": "Definition",
+                              "struct_member_content": {
+                                "name": "guid",
+                                "data_type": {
+                                  "data_type_tag": "Guid"
+                                },
+                                "constant_value": null,
+                                "used_as_size_in": null,
+                                "size_of_fields_before_size": null,
+                                "used_in_if": false,
+                                "tags": {}
+                              }
+                            }
+                          ],
+                          "tags": {
+                            "version": {
+                              "version_type_tag": "world",
+                              "version_type": {
+                                "world_version_tag": "specific",
+                                "versions": [
+                                  {
+                                    "major": 1,
+                                    "minor": null,
+                                    "patch": null,
+                                    "build": null
+                                  },
+                                  {
+                                    "major": 2,
+                                    "minor": null,
+                                    "patch": null,
+                                    "build": null
+                                  },
+                                  {
+                                    "major": 3,
+                                    "minor": null,
+                                    "patch": null,
+                                    "build": null
+                                  }
+                                ]
+                              }
+                            }
+                          },
+                          "tests": [],
+                          "file_info": {
+                            "file_name": "wow_message_parser/wowm/world/raid/raid_target.wowm",
+                            "start_position": 31,
+                            "end_position": 36
+                          },
+                          "only_has_io_error": false,
+                          "has_manual_size_field": false,
+                          "manual_size_subtraction": null,
+                          "prepared_objects": [
+                            {
+                              "name": "index",
+                              "is_elseif_flag": false,
+                              "enum_part_of_separate_statements": false,
+                              "definer_type": "Enum"
+                            },
+                            {
+                              "name": "guid",
+                              "is_elseif_flag": false,
+                              "enum_part_of_separate_statements": false
+                            }
+                          ],
+                          "optional": null
+                        }
+                      },
+                      "size": {
+                        "array_size_tag": "Endless"
+                      },
+                      "compressed": false
+                    },
+                    "constant_value": null,
+                    "used_as_size_in": null,
+                    "size_of_fields_before_size": null,
+                    "used_in_if": false,
+                    "tags": {
+                      "comment": "Only icons that are set are sent."
+                    }
+                  }
+                }
+              ],
+              "else_if_statements": [
+                {
+                  "variable_name": "update_type",
+                  "values": [
+                    "PARTIAL"
+                  ],
+                  "members": [
+                    {
+                      "struct_member_tag": "Definition",
+                      "struct_member_content": {
+                        "name": "owner",
+                        "data_type": {
+                          "data_type_tag": "Guid"
+                        },
+                        "constant_value": null,
+                        "used_as_size_in": null,
+                        "size_of_fields_before_size": null,
+                        "used_in_if": false,
+                        "tags": {
+                          "comment": "Player that set the icon."
+                        }
+                      }
+                    },
+                    {
+                      "struct_member_tag": "Definition",
+                      "struct_member_content": {
+                        "name": "raid_target",
+                        "data_type": {
+                          "data_type_tag": "Struct",
+                          "struct_data": {
+                            "name": "RaidTargetUpdate",
+                            "object_type": {
+                              "container_type_tag": "Struct"
+                            },
+                            "sizes": {
+                              "constant_sized": true,
+                              "minimum_size": 9,
+                              "maximum_size": 9
+                            },
+                            "members": [
+                              {
+                                "struct_member_tag": "Definition",
+                                "struct_member_content": {
+                                  "name": "index",
+                                  "data_type": {
+                                    "data_type_tag": "Enum",
+                                    "type_name": "RaidTargetIndex",
+                                    "integer_type": "U8",
+                                    "tags": {
+                                      "version": {
+                                        "version_type_tag": "world",
+                                        "version_type": {
+                                          "world_version_tag": "specific",
+                                          "versions": [
+                                            {
+                                              "major": 1,
+                                              "minor": null,
+                                              "patch": null,
+                                              "build": null
+                                            },
+                                            {
+                                              "major": 2,
+                                              "minor": null,
+                                              "patch": null,
+                                              "build": null
+                                            },
+                                            {
+                                              "major": 3,
+                                              "minor": null,
+                                              "patch": null,
+                                              "build": null
+                                            }
+                                          ]
+                                        }
+                                      }
+                                    },
+                                    "upcast": false
+                                  },
+                                  "constant_value": null,
+                                  "used_as_size_in": null,
+                                  "size_of_fields_before_size": null,
+                                  "used_in_if": false,
+                                  "tags": {}
+                                }
+                              },
+                              {
+                                "struct_member_tag": "Definition",
+                                "struct_member_content": {
+                                  "name": "guid",
+                                  "data_type": {
+                                    "data_type_tag": "Guid"
+                                  },
+                                  "constant_value": null,
+                                  "used_as_size_in": null,
+                                  "size_of_fields_before_size": null,
+                                  "used_in_if": false,
+                                  "tags": {}
+                                }
+                              }
+                            ],
+                            "tags": {
+                              "version": {
+                                "version_type_tag": "world",
+                                "version_type": {
+                                  "world_version_tag": "specific",
+                                  "versions": [
+                                    {
+                                      "major": 1,
+                                      "minor": null,
+                                      "patch": null,
+                                      "build": null
+                                    },
+                                    {
+                                      "major": 2,
+                                      "minor": null,
+                                      "patch": null,
+                                      "build": null
+                                    },
+                                    {
+                                      "major": 3,
+                                      "minor": null,
+                                      "patch": null,
+                                      "build": null
+                                    }
+                                  ]
+                                }
+                              }
+                            },
+                            "tests": [],
+                            "file_info": {
+                              "file_name": "wow_message_parser/wowm/world/raid/raid_target.wowm",
+                              "start_position": 31,
+                              "end_position": 36
+                            },
+                            "only_has_io_error": false,
+                            "has_manual_size_field": false,
+                            "manual_size_subtraction": null,
+                            "prepared_objects": [
+                              {
+                                "name": "index",
+                                "is_elseif_flag": false,
+                                "enum_part_of_separate_statements": false,
+                                "definer_type": "Enum"
+                              },
+                              {
+                                "name": "guid",
+                                "is_elseif_flag": false,
+                                "enum_part_of_separate_statements": false
+                              }
+                            ],
+                            "optional": null
+                          }
+                        },
+                        "constant_value": null,
+                        "used_as_size_in": null,
+                        "size_of_fields_before_size": null,
+                        "used_in_if": false,
+                        "tags": {
+                          "comment": "A zero `guid` clears the icon."
+                        }
+                      }
+                    }
+                  ],
+                  "else_if_statements": [],
+                  "original_type": {
+                    "data_type_tag": "Enum",
+                    "type_name": "RaidTargetUpdateType",
+                    "integer_type": "U8",
+                    "tags": {
+                      "version": {
+                        "version_type_tag": "world",
+                        "version_type": {
+                          "world_version_tag": "specific",
+                          "versions": [
+                            {
+                              "major": 1,
+                              "minor": null,
+                              "patch": null,
+                              "build": null
+                            },
+                            {
+                              "major": 2,
+                              "minor": null,
+                              "patch": null,
+                              "build": null
+                            },
+                            {
+                              "major": 3,
+                              "minor": null,
+                              "patch": null,
+                              "build": null
+                            }
+                          ]
+                        }
+                      }
+                    },
+                    "upcast": false
+                  },
+                  "definer_type": "Enum",
+                  "part_of_separate_if_statement": false,
+                  "is_else_if_flag": false
+                }
+              ],
+              "original_type": {
+                "data_type_tag": "Enum",
+                "type_name": "RaidTargetUpdateType",
+                "integer_type": "U8",
+                "tags": {
+                  "version": {
+                    "version_type_tag": "world",
+                    "version_type": {
+                      "world_version_tag": "specific",
+                      "versions": [
+                        {
+                          "major": 1,
+                          "minor": null,
+                          "patch": null,
+                          "build": null
+                        },
+                        {
+                          "major": 2,
+                          "minor": null,
+                          "patch": null,
+                          "build": null
+                        },
+                        {
+                          "major": 3,
+                          "minor": null,
+                          "patch": null,
+                          "build": null
+                        }
+                      ]
+                    }
+                  }
+                },
+                "upcast": false
+              },
+              "definer_type": "Enum",
+              "part_of_separate_if_statement": false,
+              "is_else_if_flag": false
+            }
+          }
+        ],
+        "tags": {
+          "version": {
+            "version_type_tag": "world",
+            "version_type": {
+              "world_version_tag": "specific",
+              "versions": [
+                {
+                  "major": 3,
+                  "minor": 3,
+                  "patch": 5,
+                  "build": null
+                }
+              ]
+            }
+          }
+        },
+        "tests": [],
+        "file_info": {
+          "file_name": "wow_message_parser/wowm/world/raid/raid_target.wowm",
+          "start_position": 51,
+          "end_position": 64
+        },
+        "only_has_io_error": false,
+        "has_manual_size_field": false,
+        "manual_size_subtraction": null,
+        "prepared_objects": [
+          {
+            "name": "update_type",
+            "enumerators": {
+              "FULL": [
+                {
+                  "name": "raid_targets",
+                  "is_elseif_flag": false,
+                  "enum_part_of_separate_statements": false
+                }
+              ],
+              "PARTIAL": [
+                {
+                  "name": "owner",
+                  "is_elseif_flag": false,
+                  "enum_part_of_separate_statements": false
+                },
                 {
                   "name": "raid_target",
                   "is_elseif_flag": false,

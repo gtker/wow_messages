@@ -1,76 +1,80 @@
 /// Auto generated from the original `wowm` in file [`wow_message_parser/wowm/world/raid/raid_target.wowm:8`](https://github.com/gtker/wow_messages/tree/main/wow_message_parser/wowm/world/raid/raid_target.wowm#L8):
 /// ```text
 /// enum RaidTargetIndex : u8 {
-///     UNKNOWN0 = 0;
-///     UNKNOWN1 = 1;
-///     UNKNOWN2 = 2;
-///     UNKNOWN3 = 3;
-///     UNKNOWN4 = 4;
-///     UNKNOWN5 = 5;
-///     UNKNOWN6 = 6;
-///     UNKNOWN7 = 7;
-///     UNKNOWN8 = 8;
+///     STAR = 0;
+///     CIRCLE = 1;
+///     DIAMOND = 2;
+///     TRIANGLE = 3;
+///     MOON = 4;
+///     SQUARE = 5;
+///     CROSS = 6;
+///     SKULL = 7;
 ///     REQUEST_ICONS = 0xFF;
 /// }
 /// ```
 #[derive(Debug, Default, PartialEq, Eq, Hash, Ord, PartialOrd, Copy, Clone)]
 #[cfg_attr(feature = "serde", derive(serde::Deserialize, serde::Serialize))]
 pub enum RaidTargetIndex {
+    /// Yellow four-pointed star.
     #[default]
-    Unknown0,
-    Unknown1,
-    Unknown2,
-    Unknown3,
-    Unknown4,
-    Unknown5,
-    Unknown6,
-    Unknown7,
-    Unknown8,
+    Star,
+    /// Orange circle.
+    Circle,
+    /// Purple diamond.
+    Diamond,
+    /// Green triangle.
+    Triangle,
+    /// White crescent moon.
+    Moon,
+    /// Blue square.
+    Square,
+    /// Red cross.
+    Cross,
+    /// White skull.
+    Skull,
+    /// Only sent by the client to request the full list of icons.
     RequestIcons,
 }
 
 impl RaidTargetIndex {
     pub const fn as_int(&self) -> u8 {
         match self {
-            Self::Unknown0 => 0x0,
-            Self::Unknown1 => 0x1,
-            Self::Unknown2 => 0x2,
-            Self::Unknown3 => 0x3,
-            Self::Unknown4 => 0x4,
-            Self::Unknown5 => 0x5,
-            Self::Unknown6 => 0x6,
-            Self::Unknown7 => 0x7,
-            Self::Unknown8 => 0x8,
+            Self::Star => 0x0,
+            Self::Circle => 0x1,
+            Self::Diamond => 0x2,
+            Self::Triangle => 0x3,
+            Self::Moon => 0x4,
+            Self::Square => 0x5,
+            Self::Cross => 0x6,
+            Self::Skull => 0x7,
             Self::RequestIcons => 0xff,
         }
     }
 
-    pub const fn variants() -> [Self; 10] {
+    pub const fn variants() -> [Self; 9] {
         [
-            Self::Unknown0,
-            Self::Unknown1,
-            Self::Unknown2,
-            Self::Unknown3,
-            Self::Unknown4,
-            Self::Unknown5,
-            Self::Unknown6,
-            Self::Unknown7,
-            Self::Unknown8,
+            Self::Star,
+            Self::Circle,
+            Self::Diamond,
+            Self::Triangle,
+            Self::Moon,
+            Self::Square,
+            Self::Cross,
+            Self::Skull,
             Self::RequestIcons,
         ]
     }
 
     pub const fn from_int(value: u8) -> Result<Self, crate::errors::EnumError> {
         match value {
-            0 => Ok(Self::Unknown0),
-            1 => Ok(Self::Unknown1),
-            2 => Ok(Self::Unknown2),
-            3 => Ok(Self::Unknown3),
-            4 => Ok(Self::Unknown4),
-            5 => Ok(Self::Unknown5),
-            6 => Ok(Self::Unknown6),
-            7 => Ok(Self::Unknown7),
-            8 => Ok(Self::Unknown8),
+            0 => Ok(Self::Star),
+            1 => Ok(Self::Circle),
+            2 => Ok(Self::Diamond),
+            3 => Ok(Self::Triangle),
+            4 => Ok(Self::Moon),
+            5 => Ok(Self::Square),
+            6 => Ok(Self::Cross),
+            7 => Ok(Self::Skull),
             255 => Ok(Self::RequestIcons),
             v => Err(crate::errors::EnumError::new(NAME, v as i128),)
         }
@@ -81,15 +85,14 @@ impl RaidTargetIndex {
 impl RaidTargetIndex {
     pub const fn as_test_case_value(&self) -> &'static str {
         match self {
-            Self::Unknown0 => "UNKNOWN0",
-            Self::Unknown1 => "UNKNOWN1",
-            Self::Unknown2 => "UNKNOWN2",
-            Self::Unknown3 => "UNKNOWN3",
-            Self::Unknown4 => "UNKNOWN4",
-            Self::Unknown5 => "UNKNOWN5",
-            Self::Unknown6 => "UNKNOWN6",
-            Self::Unknown7 => "UNKNOWN7",
-            Self::Unknown8 => "UNKNOWN8",
+            Self::Star => "STAR",
+            Self::Circle => "CIRCLE",
+            Self::Diamond => "DIAMOND",
+            Self::Triangle => "TRIANGLE",
+            Self::Moon => "MOON",
+            Self::Square => "SQUARE",
+            Self::Cross => "CROSS",
+            Self::Skull => "SKULL",
             Self::RequestIcons => "REQUEST_ICONS",
         }
     }
@@ -101,15 +104,14 @@ const NAME: &str = "RaidTargetIndex";
 impl std::fmt::Display for RaidTargetIndex {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         f.write_str(match self {
-            Self::Unknown0 => "Unknown0",
-            Self::Unknown1 => "Unknown1",
-            Self::Unknown2 => "Unknown2",
-            Self::Unknown3 => "Unknown3",
-            Self::Unknown4 => "Unknown4",
-            Self::Unknown5 => "Unknown5",
-            Self::Unknown6 => "Unknown6",
-            Self::Unknown7 => "Unknown7",
-            Self::Unknown8 => "Unknown8",
+            Self::Star => "Star",
+            Self::Circle => "Circle",
+            Self::Diamond => "Diamond",
+            Self::Triangle => "Triangle",
+            Self::Moon => "Moon",
+            Self::Square => "Square",
+            Self::Cross => "Cross",
+            Self::Skull => "Skull",
             Self::RequestIcons => "RequestIcons",
         })
     }

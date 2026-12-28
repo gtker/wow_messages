@@ -12188,6 +12188,7 @@ impl ServerOpcodeMessage {
             Self::SMSG_INSTANCE_RESET(c) => crate::Message::to_test_case_string(c),
             Self::SMSG_INSTANCE_RESET_FAILED(c) => crate::Message::to_test_case_string(c),
             Self::SMSG_UPDATE_LAST_INSTANCE(c) => crate::Message::to_test_case_string(c),
+            Self::MSG_RAID_TARGET_UPDATE(c) => crate::Message::to_test_case_string(c.as_ref()),
             Self::SMSG_PET_ACTION_SOUND(c) => crate::Message::to_test_case_string(c.as_ref()),
             Self::SMSG_PET_DISMISS_SOUND(c) => crate::Message::to_test_case_string(c.as_ref()),
             Self::SMSG_GM_TICKET_STATUS_UPDATE(c) => crate::Message::to_test_case_string(c),

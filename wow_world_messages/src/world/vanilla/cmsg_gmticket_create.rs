@@ -82,6 +82,7 @@ impl CMSG_GMTICKET_CREATE {
                         + 12 // position: Vector3d
                         + message.len() + 1 // message: CString
                         + reserved_for_future_use.len() + 1 // reserved_for_future_use: CString
+                        + 4 // chat_data_line_count: u32
                     };
                     current_size += 4; // compressed_chat_data_decompressed_size: u32
                     let mut compressed_chat_data = Vec::with_capacity(body_size as usize - current_size);

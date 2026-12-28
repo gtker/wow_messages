@@ -6,15 +6,23 @@ enum RaidTargetUpdateType : u8 {
 }
 
 enum RaidTargetIndex : u8 {
-    UNKNOWN0      = 0;
-    UNKNOWN1      = 1;
-    UNKNOWN2      = 2;
-    UNKNOWN3      = 3;
-    UNKNOWN4      = 4;
-    UNKNOWN5      = 5;
-    UNKNOWN6      = 6;
-    UNKNOWN7      = 7;
-    UNKNOWN8      = 8;
+    /// Yellow four-pointed star.
+    STAR          = 0;
+    /// Orange circle.
+    CIRCLE        = 1;
+    /// Purple diamond.
+    DIAMOND       = 2;
+    /// Green triangle.
+    TRIANGLE      = 3;
+    /// White crescent moon.
+    MOON          = 4;
+    /// Blue square.
+    SQUARE        = 5;
+    /// Red cross.
+    CROSS         = 6;
+    /// White skull.
+    SKULL         = 7;
+    /// Only sent by the client to request the full list of icons.
     REQUEST_ICONS = 0xFF;
 } {
     versions = "1 2 3";
@@ -30,12 +38,29 @@ struct RaidTargetUpdate {
 smsg MSG_RAID_TARGET_UPDATE_Server = 0x0321 {
     RaidTargetUpdateType update_type;
     if (update_type == FULL) {
-        RaidTargetUpdate[8] raid_targets;
+        /// Only icons that are set are sent.
+        RaidTargetUpdate[-] raid_targets;
     } else if (update_type == PARTIAL) {
+        /// A zero `guid` clears the icon.
         RaidTargetUpdate raid_target;
     }
 } {
-    versions = "1 2 3";
+    versions = "1 2";
+}
+
+smsg MSG_RAID_TARGET_UPDATE_Server = 0x0321 {
+    RaidTargetUpdateType update_type;
+    if (update_type == FULL) {
+        /// Only icons that are set are sent.
+        RaidTargetUpdate[-] raid_targets;
+    } else if (update_type == PARTIAL) {
+        /// Player that set the icon.
+        Guid owner;
+        /// A zero `guid` clears the icon.
+        RaidTargetUpdate raid_target;
+    }
+} {
+    versions = "3.3.5";
 }
 
 cmsg MSG_RAID_TARGET_UPDATE_Client = 0x0321 {
@@ -48,7 +73,7 @@ cmsg MSG_RAID_TARGET_UPDATE_Client = 0x0321 {
 }
 
 test MSG_RAID_TARGET_UPDATE_Client {
-    target_index = UNKNOWN0;
+    target_index = STAR;
     target = 3;
 } [
     0x00, 0x0D, /* size */
@@ -62,7 +87,7 @@ test MSG_RAID_TARGET_UPDATE_Client {
 test MSG_RAID_TARGET_UPDATE_Server {
     update_type = PARTIAL;
     raid_target = {
-        index = UNKNOWN0;
+        index = STAR;
         guid = 3;
     };
 } [
@@ -73,6 +98,44 @@ test MSG_RAID_TARGET_UPDATE_Server {
     0x00, /* index */
     0x03, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, /* guid */
     /* raid_target: RaidTargetUpdate end */
+] {
+    versions = "1.12";
+}
+
+test MSG_RAID_TARGET_UPDATE_Server {
+    update_type = FULL;
+    raid_targets = [
+        {
+            index = STAR;
+            guid = 2;
+        },
+        {
+            index = DIAMOND;
+            guid = 6;
+        },
+        {
+            index = TRIANGLE;
+            guid = 17379391013998563920;
+        },
+    ];
+} [
+    0x00, 0x1E, /* size */
+    0x21, 0x03, /* opcode */
+    0x01, /* update_type */
+    /* raid_targets: RaidTargetUpdate[-] start */
+    /* raid_targets: RaidTargetUpdate[-] 0 start */
+    0x00, /* index */
+    0x02, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, /* guid */
+    /* raid_targets: RaidTargetUpdate[-] 0 end */
+    /* raid_targets: RaidTargetUpdate[-] 1 start */
+    0x02, /* index */
+    0x06, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, /* guid */
+    /* raid_targets: RaidTargetUpdate[-] 1 end */
+    /* raid_targets: RaidTargetUpdate[-] 2 start */
+    0x03, /* index */
+    0x50, 0x12, 0x00, 0x1A, 0x0C, 0x00, 0x30, 0xF1, /* guid */
+    /* raid_targets: RaidTargetUpdate[-] 2 end */
+    /* raid_targets: RaidTargetUpdate[-] end */
 ] {
     versions = "1.12";
 }

@@ -821,7 +821,7 @@ pub(crate) mod msg_raid_ready_check_finished_client;
 pub use msg_raid_ready_check_finished_client::*;
 pub use crate::shared::msg_raid_ready_check_server_vanilla_tbc_wrath::*;
 pub use crate::shared::msg_raid_target_update_client_vanilla_tbc_wrath::*;
-pub use crate::shared::msg_raid_target_update_server_vanilla_tbc_wrath::*;
+pub use crate::shared::msg_raid_target_update_server_vanilla_tbc::*;
 pub use crate::shared::msg_random_roll_client_vanilla_tbc_wrath::*;
 pub use crate::shared::msg_random_roll_server_vanilla_tbc_wrath::*;
 pub use crate::shared::msg_save_guild_emblem_client_vanilla_tbc_wrath::*;
