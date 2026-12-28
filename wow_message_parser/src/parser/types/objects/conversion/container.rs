@@ -713,7 +713,14 @@ fn convert_parsed_test_case_value_to_test_case_value(
                 }
                 TestValue::Flag(v)
             } else if let Some(e) = get_definer(enums, s, c.tags()) {
-                let v = e.get_field_with_name(&value).unwrap().value().int();
+                let v = e
+                    .get_field_with_name(&value)
+                    .expect(&format!(
+                        "Unable to find enumerator '{value}' in {}",
+                        e.name()
+                    ))
+                    .value()
+                    .int();
                 TestValue::Enum(ContainerValue::new(v, value))
             } else {
                 let related = get_related(containers, definers, s);
