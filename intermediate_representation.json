@@ -22272,9 +22272,9 @@
       },
       "messages": 634,
       "implemented_messages": 634,
-      "messages_with_tests": 430,
+      "messages_with_tests": 432,
       "implemented_percentage": 100.0,
-      "tests_percentage": 67.82334
+      "tests_percentage": 68.1388
     },
     {
       "version": {
@@ -22285,9 +22285,9 @@
       },
       "messages": 746,
       "implemented_messages": 746,
-      "messages_with_tests": 262,
+      "messages_with_tests": 264,
       "implemented_percentage": 100.0,
-      "tests_percentage": 35.120644
+      "tests_percentage": 35.38874
     },
     {
       "version": {
@@ -600140,7 +600140,92 @@
             }
           }
         },
-        "tests": [],
+        "tests": [
+          {
+            "subject": "CMSG_SELL_ITEM",
+            "members": [
+              {
+                "variable_name": "vendor",
+                "value": {
+                  "test_value_tag": "Guid",
+                  "content": {
+                    "value": "17379391187441504407",
+                    "original_string": "17379391187441504407"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "item",
+                "value": {
+                  "test_value_tag": "Guid",
+                  "content": {
+                    "value": "4611686018427388135",
+                    "original_string": "4611686018427388135"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "amount",
+                "value": {
+                  "test_value_tag": "Integer",
+                  "content": {
+                    "value": "0",
+                    "original_string": "0"
+                  }
+                },
+                "tags": {}
+              }
+            ],
+            "raw_bytes": [
+              0,
+              21,
+              160,
+              1,
+              0,
+              0,
+              151,
+              80,
+              1,
+              124,
+              52,
+              0,
+              48,
+              241,
+              231,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              64,
+              0
+            ],
+            "tags": {
+              "version": {
+                "version_type_tag": "world",
+                "version_type": {
+                  "world_version_tag": "specific",
+                  "versions": [
+                    {
+                      "major": 1,
+                      "minor": 12,
+                      "patch": null,
+                      "build": null
+                    }
+                  ]
+                }
+              }
+            },
+            "file_info": {
+              "file_name": "wow_message_parser/wowm/world/item/cmsg_sell_item.wowm",
+              "start_position": 9,
+              "end_position": 21
+            }
+          }
+        ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/item/cmsg_sell_item.wowm",
           "start_position": 1,
@@ -600324,15 +600409,15 @@
             },
             "file_info": {
               "file_name": "wow_message_parser/wowm/world/item/cmsg_sell_item.wowm",
-              "start_position": 17,
-              "end_position": 29
+              "start_position": 31,
+              "end_position": 43
             }
           }
         ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/item/cmsg_sell_item.wowm",
-          "start_position": 9,
-          "end_position": 15
+          "start_position": 23,
+          "end_position": 29
         },
         "only_has_io_error": true,
         "has_manual_size_field": false,
@@ -600784,7 +600869,100 @@
             }
           }
         },
-        "tests": [],
+        "tests": [
+          {
+            "subject": "CMSG_BUY_ITEM",
+            "members": [
+              {
+                "variable_name": "vendor",
+                "value": {
+                  "test_value_tag": "Guid",
+                  "content": {
+                    "value": "17379391187441504407",
+                    "original_string": "17379391187441504407"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "item",
+                "value": {
+                  "test_value_tag": "Integer",
+                  "content": {
+                    "value": "17402",
+                    "original_string": "17402"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "amount",
+                "value": {
+                  "test_value_tag": "Integer",
+                  "content": {
+                    "value": "1",
+                    "original_string": "1"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "unknown1",
+                "value": {
+                  "test_value_tag": "Integer",
+                  "content": {
+                    "value": "1",
+                    "original_string": "1"
+                  }
+                },
+                "tags": {}
+              }
+            ],
+            "raw_bytes": [
+              0,
+              18,
+              162,
+              1,
+              0,
+              0,
+              151,
+              80,
+              1,
+              124,
+              52,
+              0,
+              48,
+              241,
+              250,
+              67,
+              0,
+              0,
+              1,
+              1
+            ],
+            "tags": {
+              "version": {
+                "version_type_tag": "world",
+                "version_type": {
+                  "world_version_tag": "specific",
+                  "versions": [
+                    {
+                      "major": 1,
+                      "minor": 12,
+                      "patch": null,
+                      "build": null
+                    }
+                  ]
+                }
+              }
+            },
+            "file_info": {
+              "file_name": "wow_message_parser/wowm/world/item/cmsg_buy_item.wowm",
+              "start_position": 11,
+              "end_position": 25
+            }
+          }
+        ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/item/cmsg_buy_item.wowm",
           "start_position": 1,
@@ -601026,15 +601204,15 @@
             },
             "file_info": {
               "file_name": "wow_message_parser/wowm/world/item/cmsg_buy_item.wowm",
-              "start_position": 21,
-              "end_position": 37
+              "start_position": 37,
+              "end_position": 53
             }
           }
         ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/item/cmsg_buy_item.wowm",
-          "start_position": 11,
-          "end_position": 19
+          "start_position": 27,
+          "end_position": 35
         },
         "only_has_io_error": true,
         "has_manual_size_field": false,

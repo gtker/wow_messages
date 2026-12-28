@@ -2,7 +2,7 @@ use std::io::{Read, Write};
 
 use crate::Guid;
 
-/// Auto generated from the original `wowm` in file [`wow_message_parser/wowm/world/item/cmsg_sell_item.wowm:9`](https://github.com/gtker/wow_messages/tree/main/wow_message_parser/wowm/world/item/cmsg_sell_item.wowm#L9):
+/// Auto generated from the original `wowm` in file [`wow_message_parser/wowm/world/item/cmsg_sell_item.wowm:23`](https://github.com/gtker/wow_messages/tree/main/wow_message_parser/wowm/world/item/cmsg_sell_item.wowm#L23):
 /// ```text
 /// cmsg CMSG_SELL_ITEM = 0x01A0 {
 ///     Guid vendor;
@@ -99,7 +99,7 @@ mod test {
 
     }
 
-    // Generated from `wow_message_parser/wowm/world/item/cmsg_sell_item.wowm` line 17.
+    // Generated from `wow_message_parser/wowm/world/item/cmsg_sell_item.wowm` line 31.
     #[cfg(feature = "sync")]
     #[cfg_attr(feature = "sync", test)]
     fn cmsg_sell_item0() {
@@ -119,7 +119,7 @@ mod test {
         assert_eq!(dest, RAW0);
     }
 
-    // Generated from `wow_message_parser/wowm/world/item/cmsg_sell_item.wowm` line 17.
+    // Generated from `wow_message_parser/wowm/world/item/cmsg_sell_item.wowm` line 31.
     #[cfg(feature = "tokio")]
     #[cfg_attr(feature = "tokio", tokio::test)]
     async fn tokio_cmsg_sell_item0() {
@@ -139,7 +139,7 @@ mod test {
         assert_eq!(dest, RAW0);
     }
 
-    // Generated from `wow_message_parser/wowm/world/item/cmsg_sell_item.wowm` line 17.
+    // Generated from `wow_message_parser/wowm/world/item/cmsg_sell_item.wowm` line 31.
     #[cfg(feature = "async-std")]
     #[cfg_attr(feature = "async-std", async_std::test)]
     async fn astd_cmsg_sell_item0() {

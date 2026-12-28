@@ -6,6 +6,20 @@ cmsg CMSG_SELL_ITEM = 0x01A0 {
     versions = "1 2";
 }
 
+test CMSG_SELL_ITEM {
+    vendor = 17379391187441504407;
+    item = 4611686018427388135;
+    amount = 0;
+} [
+    0x00, 0x15, /* size */
+    0xA0, 0x01, 0x00, 0x00, /* opcode */
+    0x97, 0x50, 0x01, 0x7C, 0x34, 0x00, 0x30, 0xF1, /* vendor */
+    0xE7, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x40, /* item */
+    0x00, /* amount */
+] {
+    versions = "1.12";
+}
+
 cmsg CMSG_SELL_ITEM = 0x01A0 {
     Guid vendor;
     Guid item;

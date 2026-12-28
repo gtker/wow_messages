@@ -2667,8 +2667,6 @@ impl ClientOpcodeMessage {
             Self::CMSG_QUESTLOG_SWAP_QUEST(c) => crate::Message::to_test_case_string(c),
             Self::CMSG_QUEST_CONFIRM_ACCEPT(c) => crate::Message::to_test_case_string(c),
             Self::CMSG_PUSHQUESTTOPARTY(c) => crate::Message::to_test_case_string(c),
-            Self::CMSG_SELL_ITEM(c) => crate::Message::to_test_case_string(c.as_ref()),
-            Self::CMSG_BUY_ITEM(c) => crate::Message::to_test_case_string(c.as_ref()),
             Self::CMSG_BUY_ITEM_IN_SLOT(c) => crate::Message::to_test_case_string(c.as_ref()),
             Self::CMSG_TAXIQUERYAVAILABLENODES(c) => crate::Message::to_test_case_string(c),
             Self::CMSG_ACTIVATETAXI(c) => crate::Message::to_test_case_string(c.as_ref()),
