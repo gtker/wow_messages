@@ -74,6 +74,7 @@ pub use wow_world_base::shared::raid_group_error_vanilla_tbc_wrath::*;
 pub use wow_world_base::shared::raid_instance_message_vanilla_tbc::*;
 pub use wow_world_base::shared::raid_target_index_vanilla_tbc_wrath::*;
 pub use wow_world_base::shared::raid_target_update_type_vanilla_tbc_wrath::*;
+pub use wow_world_base::shared::read_item_failed_reason_vanilla_tbc_wrath::*;
 pub use wow_world_base::shared::sell_item_result_vanilla_tbc::*;
 pub use wow_world_base::shared::server_message_type_vanilla_tbc::*;
 pub use wow_world_base::shared::sheath_state_vanilla_tbc_wrath::*;

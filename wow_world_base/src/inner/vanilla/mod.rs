@@ -173,6 +173,7 @@ pub use crate::shared::raid_group_error_vanilla_tbc_wrath::*;
 pub use crate::shared::raid_instance_message_vanilla_tbc::*;
 pub use crate::shared::raid_target_index_vanilla_tbc_wrath::*;
 pub use crate::shared::raid_target_update_type_vanilla_tbc_wrath::*;
+pub use crate::shared::read_item_failed_reason_vanilla_tbc_wrath::*;
 pub(crate) mod roll_vote;
 pub use roll_vote::*;
 pub(crate) mod scalp;

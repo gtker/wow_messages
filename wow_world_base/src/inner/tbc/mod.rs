@@ -157,6 +157,7 @@ pub use crate::shared::raid_group_error_vanilla_tbc_wrath::*;
 pub use crate::shared::raid_instance_message_vanilla_tbc::*;
 pub use crate::shared::raid_target_index_vanilla_tbc_wrath::*;
 pub use crate::shared::raid_target_update_type_vanilla_tbc_wrath::*;
+pub use crate::shared::read_item_failed_reason_vanilla_tbc_wrath::*;
 pub use crate::shared::realm_split_state_tbc_wrath::*;
 pub use crate::shared::refer_a_friend_error_tbc_wrath::*;
 pub use crate::shared::roll_vote_tbc_wrath::*;

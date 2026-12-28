@@ -3538,6 +3538,12 @@
                 NULL, HFILL
             }
         },
+        { &hf_woww_read_item_failed_reason,
+            { "Read Item Failed Reason", "woww.read.item.failed.reason",
+                FT_UINT8, BASE_HEX_DEC, VALS(e_read_item_failed_reason_strings), 0,
+                NULL, HFILL
+            }
+        },
         { &hf_woww_realm_name,
             { "Realm Name", "woww.realm.name",
                 FT_STRINGZ, BASE_NONE, NULL, 0,

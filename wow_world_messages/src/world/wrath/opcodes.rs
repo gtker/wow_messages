@@ -7609,7 +7609,7 @@ pub enum ServerOpcodeMessage {
     SMSG_UPDATE_OBJECT(Box<SMSG_UPDATE_OBJECT>),
     SMSG_DESTROY_OBJECT(Box<SMSG_DESTROY_OBJECT>),
     SMSG_READ_ITEM_OK(SMSG_READ_ITEM_OK),
-    SMSG_READ_ITEM_FAILED(SMSG_READ_ITEM_FAILED),
+    SMSG_READ_ITEM_FAILED(Box<SMSG_READ_ITEM_FAILED>),
     SMSG_ITEM_COOLDOWN(Box<SMSG_ITEM_COOLDOWN>),
     SMSG_GAMEOBJECT_CUSTOM_ANIM(Box<SMSG_GAMEOBJECT_CUSTOM_ANIM>),
     MSG_MOVE_TELEPORT(Box<MSG_MOVE_TELEPORT_Server>),
@@ -8134,7 +8134,7 @@ impl ServerOpcodeMessage {
             0x00A9 => Ok(Self::SMSG_UPDATE_OBJECT(Box::new(<SMSG_UPDATE_OBJECT as crate::Message>::read_body::<crate::traits::private::Internal>(&mut r, body_size).map_err(|a| a.opcode_convert())?))),
             0x00AA => Ok(Self::SMSG_DESTROY_OBJECT(Box::new(<SMSG_DESTROY_OBJECT as crate::Message>::read_body::<crate::traits::private::Internal>(&mut r, body_size).map_err(|a| a.opcode_convert())?))),
             0x00AE => Ok(Self::SMSG_READ_ITEM_OK(<SMSG_READ_ITEM_OK as crate::Message>::read_body::<crate::traits::private::Internal>(&mut r, body_size).map_err(|a| a.opcode_convert())?)),
-            0x00AF => Ok(Self::SMSG_READ_ITEM_FAILED(<SMSG_READ_ITEM_FAILED as crate::Message>::read_body::<crate::traits::private::Internal>(&mut r, body_size).map_err(|a| a.opcode_convert())?)),
+            0x00AF => Ok(Self::SMSG_READ_ITEM_FAILED(Box::new(<SMSG_READ_ITEM_FAILED as crate::Message>::read_body::<crate::traits::private::Internal>(&mut r, body_size).map_err(|a| a.opcode_convert())?))),
             0x00B0 => Ok(Self::SMSG_ITEM_COOLDOWN(Box::new(<SMSG_ITEM_COOLDOWN as crate::Message>::read_body::<crate::traits::private::Internal>(&mut r, body_size).map_err(|a| a.opcode_convert())?))),
             0x00B3 => Ok(Self::SMSG_GAMEOBJECT_CUSTOM_ANIM(Box::new(<SMSG_GAMEOBJECT_CUSTOM_ANIM as crate::Message>::read_body::<crate::traits::private::Internal>(&mut r, body_size).map_err(|a| a.opcode_convert())?))),
             0x00C5 => Ok(Self::MSG_MOVE_TELEPORT(Box::new(<MSG_MOVE_TELEPORT_Server as crate::Message>::read_body::<crate::traits::private::Internal>(&mut r, body_size).map_err(|a| a.opcode_convert())?))),
@@ -11964,7 +11964,7 @@ impl ServerOpcodeMessage {
             Self::SMSG_CHANNEL_NOTIFY(c) => crate::Message::to_test_case_string(c.as_ref()),
             Self::SMSG_CHANNEL_LIST(c) => crate::Message::to_test_case_string(c.as_ref()),
             Self::SMSG_DESTROY_OBJECT(c) => crate::Message::to_test_case_string(c.as_ref()),
-            Self::SMSG_READ_ITEM_FAILED(c) => crate::Message::to_test_case_string(c),
+            Self::SMSG_READ_ITEM_FAILED(c) => crate::Message::to_test_case_string(c.as_ref()),
             Self::SMSG_ITEM_COOLDOWN(c) => crate::Message::to_test_case_string(c.as_ref()),
             Self::SMSG_GAMEOBJECT_CUSTOM_ANIM(c) => crate::Message::to_test_case_string(c.as_ref()),
             Self::MSG_MOVE_TELEPORT(c) => crate::Message::to_test_case_string(c.as_ref()),
@@ -13847,7 +13847,7 @@ impl From<SMSG_READ_ITEM_OK> for ServerOpcodeMessage {
 
 impl From<SMSG_READ_ITEM_FAILED> for ServerOpcodeMessage {
     fn from(c: SMSG_READ_ITEM_FAILED) -> Self {
-        Self::SMSG_READ_ITEM_FAILED(c)
+        Self::SMSG_READ_ITEM_FAILED(Box::new(c))
     }
 }
 

@@ -201,6 +201,8 @@ pub mod raid_instance_message_vanilla_tbc;
 pub mod raid_target_index_vanilla_tbc_wrath;
 #[cfg(any(feature = "shared", feature = "vanilla", feature = "tbc", feature = "wrath"))]
 pub mod raid_target_update_type_vanilla_tbc_wrath;
+#[cfg(any(feature = "shared", feature = "vanilla", feature = "tbc", feature = "wrath"))]
+pub mod read_item_failed_reason_vanilla_tbc_wrath;
 #[cfg(any(feature = "shared", feature = "tbc", feature = "wrath"))]
 pub mod realm_split_state_tbc_wrath;
 #[cfg(any(feature = "shared", feature = "tbc", feature = "wrath"))]

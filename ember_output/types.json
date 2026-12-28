@@ -6945,6 +6945,15 @@
         "PARTIAL": 0
       }
     },
+    "ReadItemFailedReason": {
+      "kind": "enum",
+      "underlying": "uint8",
+      "values": {
+        "CLOSE": 2,
+        "SHOW_TEXT": 0,
+        "TRANSLATING": 1
+      }
+    },
     "ReputationFlags": {
       "kind": "flags",
       "underlying": "uint8",

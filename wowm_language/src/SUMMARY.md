@@ -246,6 +246,7 @@
 - [RaidTargetIndex](docs/raidtargetindex.md)
 - [RaidTargetUpdateType](docs/raidtargetupdatetype.md)
 - [RandomBg](docs/randombg.md)
+- [ReadItemFailedReason](docs/readitemfailedreason.md)
 - [RealmSplitState](docs/realmsplitstate.md)
 - [ReferAFriendError](docs/referafrienderror.md)
 - [RelationType](docs/relationtype.md)

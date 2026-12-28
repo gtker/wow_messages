@@ -4,8 +4,30 @@
   "direction": "server",
   "fields": [
     {
-      "name": "guid",
+      "name": "item",
       "type": "uint64"
+    },
+    {
+      "name": "reason",
+      "type": "ReadItemFailedReason"
+    },
+    {
+      "type": "if_chain",
+      "branches": [
+        {
+          "when": {
+            "op": "eq",
+            "field": "reason",
+            "value": "TRANSLATING"
+          },
+          "fields": [
+            {
+              "name": "delay",
+              "type": "Milliseconds"
+            }
+          ]
+        }
+      ]
     }
   ]
 }

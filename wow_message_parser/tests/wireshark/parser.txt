@@ -6266,7 +6266,11 @@
             ptvcursor_add(ptv, hf_woww_time_left, 4, ENC_LITTLE_ENDIAN);
             break;
         case SMSG_READ_ITEM_FAILED:
-            ptvcursor_add(ptv, hf_woww_guid, 8, ENC_LITTLE_ENDIAN);
+            ptvcursor_add(ptv, hf_woww_item, 8, ENC_LITTLE_ENDIAN);
+            ptvcursor_add_ret_uint(ptv, hf_woww_read_item_failed_reason, 1, ENC_LITTLE_ENDIAN, &reason);
+            if (reason == READ_ITEM_FAILED_REASON_TRANSLATING) {
+                ptvcursor_add(ptv, hf_woww_delay, 4, ENC_LITTLE_ENDIAN);
+            }
             break;
         case SMSG_READ_ITEM_OK:
             ptvcursor_add(ptv, hf_woww_guid, 8, ENC_LITTLE_ENDIAN);

@@ -8769,6 +8769,18 @@ static const value_string e_raid_instance_message_strings[] =  {
 };
 
 typedef enum {
+    READ_ITEM_FAILED_REASON_SHOW_TEXT = 0x0,
+    READ_ITEM_FAILED_REASON_TRANSLATING = 0x1,
+    READ_ITEM_FAILED_REASON_CLOSE = 0x2,
+} e_read_item_failed_reason;
+static const value_string e_read_item_failed_reason_strings[] =  {
+    { READ_ITEM_FAILED_REASON_SHOW_TEXT, "Show Text" },
+    { READ_ITEM_FAILED_REASON_TRANSLATING, "Translating" },
+    { READ_ITEM_FAILED_REASON_CLOSE, "Close" },
+    { 0, NULL }
+};
+
+typedef enum {
     SELL_ITEM_RESULT_CANT_FIND_ITEM = 0x1,
     SELL_ITEM_RESULT_CANT_SELL_ITEM = 0x2,
     SELL_ITEM_RESULT_CANT_FIND_VENDOR = 0x3,

@@ -588,6 +588,7 @@ static int hf_woww_rank_names;
 static int hf_woww_rank_progress_bar;
 static int hf_woww_raw_data;
 static int hf_woww_read_by_gm;
+static int hf_woww_read_item_failed_reason;
 static int hf_woww_realm_name;
 static int hf_woww_receiver;
 static int hf_woww_records;
