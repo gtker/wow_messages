@@ -1,3 +1,10 @@
-#tag_all versions "1 2 3";
+cmsg CMSG_BUSY_TRADE = 0x0118 {} {
+    versions = "1 2 3";
+}
 
-cmsg CMSG_BUSY_TRADE = 0x0118 {}
+test CMSG_BUSY_TRADE {} [
+    0x00, 0x04, /* size */
+    0x18, 0x01, 0x00, 0x00, /* opcode */
+] {
+    versions = "1.12";
+}

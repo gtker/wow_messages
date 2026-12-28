@@ -1,7 +1,21 @@
-#tag_all versions "1 2 3";
-
 cmsg CMSG_AUTOSTORE_BAG_ITEM = 0x010B {
     u8 source_bag;
     u8 source_slot;
     u8 destination_bag;
+} {
+    versions = "1 2 3";
+}
+
+test CMSG_AUTOSTORE_BAG_ITEM {
+    source_bag = 255;
+    source_slot = 23;
+    destination_bag = 19;
+} [
+    0x00, 0x07, /* size */
+    0x0B, 0x01, 0x00, 0x00, /* opcode */
+    0xFF, /* source_bag */
+    0x17, /* source_slot */
+    0x13, /* destination_bag */
+] {
+    versions = "1.12";
 }

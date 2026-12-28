@@ -37,6 +37,32 @@ SMSG have a header of 4 bytes.
 | - | 1 / - | u8 | amount_of_entries |  |
 | - | ? / - | [QuestItem](questitem.md)[amount_of_entries] | quest_items |  |
 
+### Examples
+
+#### Example 1
+
+```c
+0, 155, // size
+133, 1, // opcode (389)
+221, 17, 0, 217, 35, 0, 48, 241, // npc: Guid
+83, 116, 97, 110, 100, 32, 97, 116, 32, 97, 116, 116, 101, 110, 116, 105, 111, 110, 44, 32, 115, 111, 108, 100, 105, 101, 114, 33, 36, 66, 36, 66, 87, 73, 78, 75, 89, 33, 32, 83, 79, 85, 78, 68, 32, 79, 70, 70, 33, 0, // title: CString
+0, 0, 0, 0, // emote_delay: u32
+5, 0, 0, 0, // emote: u32
+3, // amount_of_entries: u8
+239, 14, 0, 0, // [0].QuestItem.quest_id: u32
+5, 0, 0, 0, // [0].QuestItem.quest_icon: u32
+52, 0, 0, 0, // [0].QuestItem.level: Level32
+69, 120, 116, 105, 110, 103, 117, 105, 115, 104, 32, 116, 104, 101, 32, 70, 105, 114, 101, 103, 117, 116, 0, // [0].QuestItem.title: CString
+187, 16, 0, 0, // [1].QuestItem.quest_id: u32
+5, 0, 0, 0, // [1].QuestItem.quest_icon: u32
+56, 0, 0, 0, // [1].QuestItem.level: Level32
+70, 73, 70, 84, 89, 33, 32, 89, 69, 80, 33, 0, // [1].QuestItem.title: CString
+190, 16, 0, 0, // [2].QuestItem.quest_id: u32
+5, 0, 0, 0, // [2].QuestItem.quest_icon: u32
+56, 0, 0, 0, // [2].QuestItem.level: Level32
+84, 104, 101, 32, 71, 111, 111, 100, 32, 83, 116, 117, 102, 102, 0, // [2].QuestItem.title: CString
+// quest_items: QuestItem[amount_of_entries]
+```
 ## Client Version 3.3.5
 
 ### Wowm Representation

@@ -11,3 +11,13 @@ smsg SMSG_BINDER_CONFIRM = 0x02EB {
 } {
     versions = "3.3.5";
 }
+
+test SMSG_BINDER_CONFIRM {
+    guid = 17379391075101259745;
+} [
+    0x00, 0x0A, /* size */
+    0xEB, 0x02, /* opcode */
+    0xE1, 0x37, 0x01, 0x54, 0x1A, 0x00, 0x30, 0xF1, /* guid */
+] {
+    versions = "1.12";
+}

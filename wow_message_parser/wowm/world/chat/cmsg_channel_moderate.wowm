@@ -1,5 +1,15 @@
-#tag_all versions "1 2 3";
-
 cmsg CMSG_CHANNEL_MODERATE = 0x00A8 {
     CString channel_name;
+} {
+    versions = "1 2 3";
+}
+
+test CMSG_CHANNEL_MODERATE {
+    channel_name = "Mychannel";
+} [
+    0x00, 0x0E, /* size */
+    0xA8, 0x00, 0x00, 0x00, /* opcode */
+    0x4D, 0x79, 0x63, 0x68, 0x61, 0x6E, 0x6E, 0x65, 0x6C, 0x00, /* channel_name */
+] {
+    versions = "1.12";
 }

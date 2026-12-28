@@ -37,6 +37,20 @@ SMSG have a header of 4 bytes.
 | - | 4 / Little | u32 | amount_of_characters_in_guild |  |
 | - | 4 / Little | u32 | amount_of_accounts_in_guild |  |
 
+### Examples
+
+#### Example 1
+
+```c
+0, 36, // size
+136, 0, // opcode (136)
+77, 121, 32, 71, 117, 105, 108, 100, 32, 78, 97, 109, 101, 0, // guild_name: CString
+27, 0, 0, 0, // created_day: u32
+12, 0, 0, 0, // created_month: u32
+234, 7, 0, 0, // created_year: u32
+1, 0, 0, 0, // amount_of_characters_in_guild: u32
+1, 0, 0, 0, // amount_of_accounts_in_guild: u32
+```
 ## Client Version 3.3.5
 
 ### Wowm Representation

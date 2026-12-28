@@ -1,5 +1,15 @@
-#tag_all versions "1 2 3";
-
 cmsg CMSG_BINDER_ACTIVATE = 0x01B5 {
     Guid guid;
+} {
+    versions = "1 2 3";
+}
+
+test CMSG_BINDER_ACTIVATE {
+    guid = 17379391075101259745;
+} [
+    0x00, 0x0C, /* size */
+    0xB5, 0x01, 0x00, 0x00, /* opcode */
+    0xE1, 0x37, 0x01, 0x54, 0x1A, 0x00, 0x30, 0xF1, /* guid */
+] {
+    versions = "1.12";
 }

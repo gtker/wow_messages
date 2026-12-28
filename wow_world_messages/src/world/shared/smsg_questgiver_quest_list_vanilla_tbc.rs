@@ -1,7 +1,6 @@
 use std::io::{Read, Write};
 
 use crate::Guid;
-use crate::shared::level_vanilla_tbc_wrath::Level;
 use crate::shared::quest_item_vanilla_tbc::QuestItem;
 
 /// Auto generated from the original `wowm` in file [`wow_message_parser/wowm/world/quest/smsg_questgiver_quest_list.wowm:1`](https://github.com/gtker/wow_messages/tree/main/wow_message_parser/wowm/world/quest/smsg_questgiver_quest_list.wowm#L1):
@@ -79,69 +78,6 @@ impl crate::Message for SMSG_QUESTGIVER_QUEST_LIST {
         "SMSG_QUESTGIVER_QUEST_LIST"
     }
 
-    #[cfg(feature = "print-testcase")]
-    fn to_test_case_string(&self) -> Option<String> {
-        use std::fmt::Write;
-        use crate::traits::Message;
-
-        let mut s = String::new();
-
-        writeln!(s, "test SMSG_QUESTGIVER_QUEST_LIST {{").unwrap();
-        // Members
-        writeln!(s, "    npc = {};", self.npc.guid()).unwrap();
-        writeln!(s, "    title = \"{}\";", self.title).unwrap();
-        writeln!(s, "    emote_delay = {};", self.emote_delay).unwrap();
-        writeln!(s, "    emote = {};", self.emote).unwrap();
-        writeln!(s, "    amount_of_entries = {};", self.quest_items.len()).unwrap();
-        writeln!(s, "    quest_items = [").unwrap();
-        for v in self.quest_items.as_slice() {
-            writeln!(s, "        {{").unwrap();
-            // Members
-            writeln!(s, "            quest_id = {};", v.quest_id).unwrap();
-            writeln!(s, "            quest_icon = {};", v.quest_icon).unwrap();
-            writeln!(s, "            level = {};", v.level.as_int()).unwrap();
-            writeln!(s, "            title = \"{}\";", v.title).unwrap();
-
-            writeln!(s, "        }},").unwrap();
-        }
-        writeln!(s, "    ];").unwrap();
-
-        writeln!(s, "}} [").unwrap();
-
-        let [a, b] = (u16::try_from(self.size() + 2).unwrap()).to_be_bytes();
-        writeln!(s, "    {a:#04X}, {b:#04X}, /* size */").unwrap();
-        let [a, b] = 389_u16.to_le_bytes();
-        writeln!(s, "    {a:#04X}, {b:#04X}, /* opcode */").unwrap();
-        let mut bytes: Vec<u8> = Vec::new();
-        self.write_into_vec(&mut bytes).unwrap();
-        let mut bytes = bytes.into_iter();
-
-        crate::util::write_bytes(&mut s, &mut bytes, 8, "npc", "    ");
-        crate::util::write_bytes(&mut s, &mut bytes, self.title.len() + 1, "title", "    ");
-        crate::util::write_bytes(&mut s, &mut bytes, 4, "emote_delay", "    ");
-        crate::util::write_bytes(&mut s, &mut bytes, 4, "emote", "    ");
-        crate::util::write_bytes(&mut s, &mut bytes, 1, "amount_of_entries", "    ");
-        if !self.quest_items.is_empty() {
-            writeln!(s, "    /* quest_items: QuestItem[amount_of_entries] start */").unwrap();
-            for (i, v) in self.quest_items.iter().enumerate() {
-                writeln!(s, "    /* quest_items: QuestItem[amount_of_entries] {i} start */").unwrap();
-                crate::util::write_bytes(&mut s, &mut bytes, 4, "quest_id", "        ");
-                crate::util::write_bytes(&mut s, &mut bytes, 4, "quest_icon", "        ");
-                crate::util::write_bytes(&mut s, &mut bytes, 4, "level", "        ");
-                crate::util::write_bytes(&mut s, &mut bytes, v.title.len() + 1, "title", "        ");
-                writeln!(s, "    /* quest_items: QuestItem[amount_of_entries] {i} end */").unwrap();
-            }
-            writeln!(s, "    /* quest_items: QuestItem[amount_of_entries] end */").unwrap();
-        }
-
-
-        writeln!(s, "] {{").unwrap();
-        writeln!(s, "    versions = \"{}\";", std::env::var("WOWM_TEST_CASE_WORLD_VERSION").unwrap_or("1 2".to_string())).unwrap();
-        writeln!(s, "}}\n").unwrap();
-
-        Some(s)
-    }
-
     fn size_without_header(&self) -> u32 {
         self.size() as u32
     }
@@ -195,5 +131,239 @@ impl SMSG_QUESTGIVER_QUEST_LIST {
         + 1 // amount_of_entries: u8
         + self.quest_items.iter().fold(0, |acc, x| acc + x.size()) // quest_items: QuestItem[amount_of_entries]
     }
+}
+
+#[cfg(all(feature = "vanilla", test))]
+mod test_vanilla {
+    #![allow(clippy::missing_const_for_fn)]
+    use super::*;
+    use super::super::*;
+    use crate::vanilla::opcodes::ServerOpcodeMessage;
+    use crate::Guid;
+    use crate::vanilla::*;
+
+    const HEADER_SIZE: usize = 2 + 2;
+    const RAW0: [u8; 157] = [ 0x00, 0x9B, 0x85, 0x01, 0xDD, 0x11, 0x00, 0xD9, 0x23,
+         0x00, 0x30, 0xF1, 0x53, 0x74, 0x61, 0x6E, 0x64, 0x20, 0x61, 0x74, 0x20,
+         0x61, 0x74, 0x74, 0x65, 0x6E, 0x74, 0x69, 0x6F, 0x6E, 0x2C, 0x20, 0x73,
+         0x6F, 0x6C, 0x64, 0x69, 0x65, 0x72, 0x21, 0x24, 0x42, 0x24, 0x42, 0x57,
+         0x49, 0x4E, 0x4B, 0x59, 0x21, 0x20, 0x53, 0x4F, 0x55, 0x4E, 0x44, 0x20,
+         0x4F, 0x46, 0x46, 0x21, 0x00, 0x00, 0x00, 0x00, 0x00, 0x05, 0x00, 0x00,
+         0x00, 0x03, 0xEF, 0x0E, 0x00, 0x00, 0x05, 0x00, 0x00, 0x00, 0x34, 0x00,
+         0x00, 0x00, 0x45, 0x78, 0x74, 0x69, 0x6E, 0x67, 0x75, 0x69, 0x73, 0x68,
+         0x20, 0x74, 0x68, 0x65, 0x20, 0x46, 0x69, 0x72, 0x65, 0x67, 0x75, 0x74,
+         0x00, 0xBB, 0x10, 0x00, 0x00, 0x05, 0x00, 0x00, 0x00, 0x38, 0x00, 0x00,
+         0x00, 0x46, 0x49, 0x46, 0x54, 0x59, 0x21, 0x20, 0x59, 0x45, 0x50, 0x21,
+         0x00, 0xBE, 0x10, 0x00, 0x00, 0x05, 0x00, 0x00, 0x00, 0x38, 0x00, 0x00,
+         0x00, 0x54, 0x68, 0x65, 0x20, 0x47, 0x6F, 0x6F, 0x64, 0x20, 0x53, 0x74,
+         0x75, 0x66, 0x66, 0x00, ];
+
+    pub(crate) fn expected0() -> SMSG_QUESTGIVER_QUEST_LIST {
+        SMSG_QUESTGIVER_QUEST_LIST {
+            npc: Guid::new(0xF1300023D90011DD),
+            title: String::from("Stand at attention, soldier!$B$BWINKY! SOUND OFF!"),
+            emote_delay: 0x0,
+            emote: 0x5,
+            quest_items: vec![
+                QuestItem {
+                    quest_id: 0xEEF,
+                    quest_icon: 0x5,
+                    level: Level::try_from(0x34).unwrap(),
+                    title: String::from("Extinguish the Firegut"),
+                },
+                QuestItem {
+                    quest_id: 0x10BB,
+                    quest_icon: 0x5,
+                    level: Level::try_from(0x38).unwrap(),
+                    title: String::from("FIFTY! YEP!"),
+                },
+                QuestItem {
+                    quest_id: 0x10BE,
+                    quest_icon: 0x5,
+                    level: Level::try_from(0x38).unwrap(),
+                    title: String::from("The Good Stuff"),
+                },
+            ],
+        }
+
+    }
+
+    // Generated from `wow_message_parser/wowm/world/quest/smsg_questgiver_quest_list.wowm` line 31.
+    #[cfg(feature = "sync")]
+    #[cfg_attr(feature = "sync", test)]
+    fn smsg_questgiver_quest_list0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::read_unencrypted(&mut std::io::Cursor::new(&RAW0)).unwrap();
+        let t = match t {
+            ServerOpcodeMessage::SMSG_QUESTGIVER_QUEST_LIST(t) => t,
+            opcode => panic!("incorrect opcode. Expected SMSG_QUESTGIVER_QUEST_LIST, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(t.size() + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.write_unencrypted_server(&mut std::io::Cursor::new(&mut dest)).unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+    // Generated from `wow_message_parser/wowm/world/quest/smsg_questgiver_quest_list.wowm` line 31.
+    #[cfg(feature = "tokio")]
+    #[cfg_attr(feature = "tokio", tokio::test)]
+    async fn tokio_smsg_questgiver_quest_list0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::tokio_read_unencrypted(&mut std::io::Cursor::new(&RAW0)).await.unwrap();
+        let t = match t {
+            ServerOpcodeMessage::SMSG_QUESTGIVER_QUEST_LIST(t) => t,
+            opcode => panic!("incorrect opcode. Expected SMSG_QUESTGIVER_QUEST_LIST, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(t.size() + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.tokio_write_unencrypted_server(&mut std::io::Cursor::new(&mut dest)).await.unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+    // Generated from `wow_message_parser/wowm/world/quest/smsg_questgiver_quest_list.wowm` line 31.
+    #[cfg(feature = "async-std")]
+    #[cfg_attr(feature = "async-std", async_std::test)]
+    async fn astd_smsg_questgiver_quest_list0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::astd_read_unencrypted(&mut async_std::io::Cursor::new(&RAW0)).await.unwrap();
+        let t = match t {
+            ServerOpcodeMessage::SMSG_QUESTGIVER_QUEST_LIST(t) => t,
+            opcode => panic!("incorrect opcode. Expected SMSG_QUESTGIVER_QUEST_LIST, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(t.size() + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.astd_write_unencrypted_server(&mut async_std::io::Cursor::new(&mut dest)).await.unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+}
+
+#[cfg(all(feature = "tbc", test))]
+mod test_tbc {
+    #![allow(clippy::missing_const_for_fn)]
+    use super::*;
+    use super::super::*;
+    use crate::tbc::opcodes::ServerOpcodeMessage;
+    use crate::Guid;
+    use crate::tbc::*;
+
+    const HEADER_SIZE: usize = 2 + 2;
+    const RAW0: [u8; 157] = [ 0x00, 0x9B, 0x85, 0x01, 0xDD, 0x11, 0x00, 0xD9, 0x23,
+         0x00, 0x30, 0xF1, 0x53, 0x74, 0x61, 0x6E, 0x64, 0x20, 0x61, 0x74, 0x20,
+         0x61, 0x74, 0x74, 0x65, 0x6E, 0x74, 0x69, 0x6F, 0x6E, 0x2C, 0x20, 0x73,
+         0x6F, 0x6C, 0x64, 0x69, 0x65, 0x72, 0x21, 0x24, 0x42, 0x24, 0x42, 0x57,
+         0x49, 0x4E, 0x4B, 0x59, 0x21, 0x20, 0x53, 0x4F, 0x55, 0x4E, 0x44, 0x20,
+         0x4F, 0x46, 0x46, 0x21, 0x00, 0x00, 0x00, 0x00, 0x00, 0x05, 0x00, 0x00,
+         0x00, 0x03, 0xEF, 0x0E, 0x00, 0x00, 0x05, 0x00, 0x00, 0x00, 0x34, 0x00,
+         0x00, 0x00, 0x45, 0x78, 0x74, 0x69, 0x6E, 0x67, 0x75, 0x69, 0x73, 0x68,
+         0x20, 0x74, 0x68, 0x65, 0x20, 0x46, 0x69, 0x72, 0x65, 0x67, 0x75, 0x74,
+         0x00, 0xBB, 0x10, 0x00, 0x00, 0x05, 0x00, 0x00, 0x00, 0x38, 0x00, 0x00,
+         0x00, 0x46, 0x49, 0x46, 0x54, 0x59, 0x21, 0x20, 0x59, 0x45, 0x50, 0x21,
+         0x00, 0xBE, 0x10, 0x00, 0x00, 0x05, 0x00, 0x00, 0x00, 0x38, 0x00, 0x00,
+         0x00, 0x54, 0x68, 0x65, 0x20, 0x47, 0x6F, 0x6F, 0x64, 0x20, 0x53, 0x74,
+         0x75, 0x66, 0x66, 0x00, ];
+
+    pub(crate) fn expected0() -> SMSG_QUESTGIVER_QUEST_LIST {
+        SMSG_QUESTGIVER_QUEST_LIST {
+            npc: Guid::new(0xF1300023D90011DD),
+            title: String::from("Stand at attention, soldier!$B$BWINKY! SOUND OFF!"),
+            emote_delay: 0x0,
+            emote: 0x5,
+            quest_items: vec![
+                QuestItem {
+                    quest_id: 0xEEF,
+                    quest_icon: 0x5,
+                    level: Level::try_from(0x34).unwrap(),
+                    title: String::from("Extinguish the Firegut"),
+                },
+                QuestItem {
+                    quest_id: 0x10BB,
+                    quest_icon: 0x5,
+                    level: Level::try_from(0x38).unwrap(),
+                    title: String::from("FIFTY! YEP!"),
+                },
+                QuestItem {
+                    quest_id: 0x10BE,
+                    quest_icon: 0x5,
+                    level: Level::try_from(0x38).unwrap(),
+                    title: String::from("The Good Stuff"),
+                },
+            ],
+        }
+
+    }
+
+    // Generated from `wow_message_parser/wowm/world/quest/smsg_questgiver_quest_list.wowm` line 31.
+    #[cfg(feature = "sync")]
+    #[cfg_attr(feature = "sync", test)]
+    fn smsg_questgiver_quest_list0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::read_unencrypted(&mut std::io::Cursor::new(&RAW0)).unwrap();
+        let t = match t {
+            ServerOpcodeMessage::SMSG_QUESTGIVER_QUEST_LIST(t) => t,
+            opcode => panic!("incorrect opcode. Expected SMSG_QUESTGIVER_QUEST_LIST, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(t.size() + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.write_unencrypted_server(&mut std::io::Cursor::new(&mut dest)).unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+    // Generated from `wow_message_parser/wowm/world/quest/smsg_questgiver_quest_list.wowm` line 31.
+    #[cfg(feature = "tokio")]
+    #[cfg_attr(feature = "tokio", tokio::test)]
+    async fn tokio_smsg_questgiver_quest_list0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::tokio_read_unencrypted(&mut std::io::Cursor::new(&RAW0)).await.unwrap();
+        let t = match t {
+            ServerOpcodeMessage::SMSG_QUESTGIVER_QUEST_LIST(t) => t,
+            opcode => panic!("incorrect opcode. Expected SMSG_QUESTGIVER_QUEST_LIST, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(t.size() + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.tokio_write_unencrypted_server(&mut std::io::Cursor::new(&mut dest)).await.unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+    // Generated from `wow_message_parser/wowm/world/quest/smsg_questgiver_quest_list.wowm` line 31.
+    #[cfg(feature = "async-std")]
+    #[cfg_attr(feature = "async-std", async_std::test)]
+    async fn astd_smsg_questgiver_quest_list0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::astd_read_unencrypted(&mut async_std::io::Cursor::new(&RAW0)).await.unwrap();
+        let t = match t {
+            ServerOpcodeMessage::SMSG_QUESTGIVER_QUEST_LIST(t) => t,
+            opcode => panic!("incorrect opcode. Expected SMSG_QUESTGIVER_QUEST_LIST, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(t.size() + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.astd_write_unencrypted_server(&mut async_std::io::Cursor::new(&mut dest)).await.unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
 }
 

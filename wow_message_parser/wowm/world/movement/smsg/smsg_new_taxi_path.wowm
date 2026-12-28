@@ -1,3 +1,10 @@
-#tag_all versions "1 2 3";
+smsg SMSG_NEW_TAXI_PATH = 0x01AF {} {
+    versions = "1 2 3";
+}
 
-smsg SMSG_NEW_TAXI_PATH = 0x01AF {}
+test SMSG_NEW_TAXI_PATH {} [
+    0x00, 0x02, /* size */
+    0xAF, 0x01, /* opcode */
+] {
+    versions = "1.12";
+}

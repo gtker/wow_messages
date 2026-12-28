@@ -29,6 +29,16 @@ SMSG have a header of 4 bytes.
 | 0x04 | 8 / Little | [Guid](../types/packed-guid.md) | guid |  |
 | 0x0C | 4 / - | [Area](area.md) | area |  |
 
+### Examples
+
+#### Example 1
+
+```c
+0, 14, // size
+88, 1, // opcode (344)
+225, 55, 1, 84, 26, 0, 48, 241, // guid: Guid
+239, 5, 0, 0, // area: Area STORMWIND_CITY (1519)
+```
 ## Client Version 2.4.3
 
 ### Wowm Representation

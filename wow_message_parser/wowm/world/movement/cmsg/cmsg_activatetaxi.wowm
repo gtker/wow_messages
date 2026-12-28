@@ -1,7 +1,21 @@
-#tag_all versions "1 2 3";
-
 cmsg CMSG_ACTIVATETAXI = 0x01AD {
     Guid guid;
     u32 source_node;
     u32 destination_node;
+} {
+    versions = "1 2 3";
+}
+
+test CMSG_ACTIVATETAXI {
+    guid = 17379390988413306840;
+    source_node = 6;
+    destination_node = 2;
+} [
+    0x00, 0x14, /* size */
+    0xAD, 0x01, 0x00, 0x00, /* opcode */
+    0xD8, 0x07, 0x00, 0x25, 0x06, 0x00, 0x30, 0xF1, /* guid */
+    0x06, 0x00, 0x00, 0x00, /* source_node */
+    0x02, 0x00, 0x00, 0x00, /* destination_node */
+] {
+    versions = "1.12";
 }

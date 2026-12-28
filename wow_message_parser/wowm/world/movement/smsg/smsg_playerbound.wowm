@@ -4,3 +4,15 @@ smsg SMSG_PLAYERBOUND = 0x0158 {
     Guid guid;
     (u32)Area area;
 }
+
+test SMSG_PLAYERBOUND {
+    guid = 17379391075101259745;
+    area = STORMWIND_CITY;
+} [
+    0x00, 0x0E, /* size */
+    0x58, 0x01, /* opcode */
+    0xE1, 0x37, 0x01, 0x54, 0x1A, 0x00, 0x30, 0xF1, /* guid */
+    0xEF, 0x05, 0x00, 0x00, /* area */
+] {
+    versions = "1.12";
+}
