@@ -6471,25 +6471,7 @@
                  || effect == SPELL_EFFECT_UNKNOWN126
                  || effect == SPELL_EFFECT_OPEN_LOCK
                  || effect == SPELL_EFFECT_OPEN_LOCK_ITEM
-                 || effect == SPELL_EFFECT_DISMISS_PET
-                 || effect == SPELL_EFFECT_TRANS_DOOR
-                 || effect == SPELL_EFFECT_SUMMON
-                 || effect == SPELL_EFFECT_SUMMON_PET
-                 || effect == SPELL_EFFECT_SUMMON_WILD
-                 || effect == SPELL_EFFECT_SUMMON_GUARDIAN
-                 || effect == SPELL_EFFECT_SUMMON_TOTEM_SLOT1
-                 || effect == SPELL_EFFECT_SUMMON_TOTEM_SLOT2
-                 || effect == SPELL_EFFECT_SUMMON_TOTEM_SLOT3
-                 || effect == SPELL_EFFECT_SUMMON_TOTEM_SLOT4
-                 || effect == SPELL_EFFECT_SUMMON_POSSESSED
-                 || effect == SPELL_EFFECT_SUMMON_TOTEM
-                 || effect == SPELL_EFFECT_SUMMON_CRITTER
-                 || effect == SPELL_EFFECT_SUMMON_OBJECT_WILD
-                 || effect == SPELL_EFFECT_SUMMON_OBJECT_SLOT1
-                 || effect == SPELL_EFFECT_SUMMON_OBJECT_SLOT2
-                 || effect == SPELL_EFFECT_SUMMON_OBJECT_SLOT3
-                 || effect == SPELL_EFFECT_SUMMON_OBJECT_SLOT4
-                 || effect == SPELL_EFFECT_SUMMON_DEMON) {
+                 || effect == SPELL_EFFECT_DISMISS_PET) {
                     ptvcursor_add(ptv, hf_woww_target, 8, ENC_LITTLE_ENDIAN);
                 }
                 ptvcursor_pop_subtree(ptv);

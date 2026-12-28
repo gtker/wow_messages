@@ -61,25 +61,7 @@ use crate::vanilla::{
 ///         || effect == UNKNOWN126
 ///         || effect == OPEN_LOCK
 ///         || effect == OPEN_LOCK_ITEM
-///         || effect == DISMISS_PET
-///         || effect == TRANS_DOOR
-///         || effect == SUMMON
-///         || effect == SUMMON_PET
-///         || effect == SUMMON_WILD
-///         || effect == SUMMON_GUARDIAN
-///         || effect == SUMMON_TOTEM_SLOT1
-///         || effect == SUMMON_TOTEM_SLOT2
-///         || effect == SUMMON_TOTEM_SLOT3
-///         || effect == SUMMON_TOTEM_SLOT4
-///         || effect == SUMMON_POSSESSED
-///         || effect == SUMMON_TOTEM
-///         || effect == SUMMON_CRITTER
-///         || effect == SUMMON_OBJECT_WILD
-///         || effect == SUMMON_OBJECT_SLOT1
-///         || effect == SUMMON_OBJECT_SLOT2
-///         || effect == SUMMON_OBJECT_SLOT3
-///         || effect == SUMMON_OBJECT_SLOT4
-///         || effect == SUMMON_DEMON) {
+///         || effect == DISMISS_PET) {
 ///         Guid target7;
 ///     }
 /// }
@@ -132,9 +114,7 @@ pub enum SpellLog {
     Weapon,
     Defense,
     PersistentAreaAura,
-    Summon {
-        target7: Guid,
-    },
+    Summon,
     Leap,
     Energize {
         energize_amount: u32,
@@ -155,12 +135,8 @@ pub enum SpellLog {
     },
     Language,
     DualWield,
-    SummonWild {
-        target7: Guid,
-    },
-    SummonGuardian {
-        target7: Guid,
-    },
+    SummonWild,
+    SummonGuardian,
     TeleportUnitsFaceCaster,
     SkillStep,
     AddHonor,
@@ -168,17 +144,13 @@ pub enum SpellLog {
     TradeSkill,
     Stealth,
     Detect,
-    TransDoor {
-        target7: Guid,
-    },
+    TransDoor,
     ForceCriticalHit,
     GuaranteeHit,
     EnchantItem,
     EnchantItemTemporary,
     Tamecreature,
-    SummonPet {
-        target7: Guid,
-    },
+    SummonPet,
     LearnPetSpell,
     WeaponDamage,
     OpenLockItem {
@@ -208,16 +180,10 @@ pub enum SpellLog {
     Pull,
     Pickpocket,
     AddFarsight,
-    SummonPossessed {
-        target7: Guid,
-    },
-    SummonTotem {
-        target7: Guid,
-    },
+    SummonPossessed,
+    SummonTotem,
     HealMechanical,
-    SummonObjectWild {
-        target7: Guid,
-    },
+    SummonObjectWild,
     ScriptEffect,
     Attack,
     Sanctuary {
@@ -230,18 +196,10 @@ pub enum SpellLog {
     Stuck,
     SummonPlayer,
     ActivateObject,
-    SummonTotemSlot1 {
-        target7: Guid,
-    },
-    SummonTotemSlot2 {
-        target7: Guid,
-    },
-    SummonTotemSlot3 {
-        target7: Guid,
-    },
-    SummonTotemSlot4 {
-        target7: Guid,
-    },
+    SummonTotemSlot1,
+    SummonTotemSlot2,
+    SummonTotemSlot3,
+    SummonTotemSlot4,
     ThreatAll {
         target7: Guid,
     },
@@ -250,9 +208,7 @@ pub enum SpellLog {
     SelfResurrect,
     Skinning,
     Charge,
-    SummonCritter {
-        target7: Guid,
-    },
+    SummonCritter,
     KnockBack,
     Disenchant,
     Inebriate,
@@ -263,18 +219,10 @@ pub enum SpellLog {
         target7: Guid,
     },
     Reputation,
-    SummonObjectSlot1 {
-        target7: Guid,
-    },
-    SummonObjectSlot2 {
-        target7: Guid,
-    },
-    SummonObjectSlot3 {
-        target7: Guid,
-    },
-    SummonObjectSlot4 {
-        target7: Guid,
-    },
+    SummonObjectSlot1,
+    SummonObjectSlot2,
+    SummonObjectSlot3,
+    SummonObjectSlot4,
     DispelMechanic {
         target7: Guid,
     },
@@ -285,9 +233,7 @@ pub enum SpellLog {
         target6: Guid,
         unknown5: u32,
     },
-    SummonDemon {
-        target7: Guid,
-    },
+    SummonDemon,
     ResurrectNew {
         target7: Guid,
     },
@@ -404,13 +350,6 @@ impl SpellLog {
                 w.write_all(&item.to_le_bytes())?;
 
             }
-            SpellLog::Summon {
-                target7,
-            } => {
-                // target7: Guid
-                w.write_all(&target7.guid().to_le_bytes())?;
-
-            }
             SpellLog::Energize {
                 energize_amount,
                 energize_power,
@@ -434,34 +373,6 @@ impl SpellLog {
 
             }
             SpellLog::Dispel {
-                target7,
-            } => {
-                // target7: Guid
-                w.write_all(&target7.guid().to_le_bytes())?;
-
-            }
-            SpellLog::SummonWild {
-                target7,
-            } => {
-                // target7: Guid
-                w.write_all(&target7.guid().to_le_bytes())?;
-
-            }
-            SpellLog::SummonGuardian {
-                target7,
-            } => {
-                // target7: Guid
-                w.write_all(&target7.guid().to_le_bytes())?;
-
-            }
-            SpellLog::TransDoor {
-                target7,
-            } => {
-                // target7: Guid
-                w.write_all(&target7.guid().to_le_bytes())?;
-
-            }
-            SpellLog::SummonPet {
                 target7,
             } => {
                 // target7: Guid
@@ -515,27 +426,6 @@ impl SpellLog {
                 w.write_all(&target7.guid().to_le_bytes())?;
 
             }
-            SpellLog::SummonPossessed {
-                target7,
-            } => {
-                // target7: Guid
-                w.write_all(&target7.guid().to_le_bytes())?;
-
-            }
-            SpellLog::SummonTotem {
-                target7,
-            } => {
-                // target7: Guid
-                w.write_all(&target7.guid().to_le_bytes())?;
-
-            }
-            SpellLog::SummonObjectWild {
-                target7,
-            } => {
-                // target7: Guid
-                w.write_all(&target7.guid().to_le_bytes())?;
-
-            }
             SpellLog::Sanctuary {
                 target7,
             } => {
@@ -543,42 +433,7 @@ impl SpellLog {
                 w.write_all(&target7.guid().to_le_bytes())?;
 
             }
-            SpellLog::SummonTotemSlot1 {
-                target7,
-            } => {
-                // target7: Guid
-                w.write_all(&target7.guid().to_le_bytes())?;
-
-            }
-            SpellLog::SummonTotemSlot2 {
-                target7,
-            } => {
-                // target7: Guid
-                w.write_all(&target7.guid().to_le_bytes())?;
-
-            }
-            SpellLog::SummonTotemSlot3 {
-                target7,
-            } => {
-                // target7: Guid
-                w.write_all(&target7.guid().to_le_bytes())?;
-
-            }
-            SpellLog::SummonTotemSlot4 {
-                target7,
-            } => {
-                // target7: Guid
-                w.write_all(&target7.guid().to_le_bytes())?;
-
-            }
             SpellLog::ThreatAll {
-                target7,
-            } => {
-                // target7: Guid
-                w.write_all(&target7.guid().to_le_bytes())?;
-
-            }
-            SpellLog::SummonCritter {
                 target7,
             } => {
                 // target7: Guid
@@ -593,34 +448,6 @@ impl SpellLog {
 
             }
             SpellLog::DismissPet {
-                target7,
-            } => {
-                // target7: Guid
-                w.write_all(&target7.guid().to_le_bytes())?;
-
-            }
-            SpellLog::SummonObjectSlot1 {
-                target7,
-            } => {
-                // target7: Guid
-                w.write_all(&target7.guid().to_le_bytes())?;
-
-            }
-            SpellLog::SummonObjectSlot2 {
-                target7,
-            } => {
-                // target7: Guid
-                w.write_all(&target7.guid().to_le_bytes())?;
-
-            }
-            SpellLog::SummonObjectSlot3 {
-                target7,
-            } => {
-                // target7: Guid
-                w.write_all(&target7.guid().to_le_bytes())?;
-
-            }
-            SpellLog::SummonObjectSlot4 {
                 target7,
             } => {
                 // target7: Guid
@@ -647,13 +474,6 @@ impl SpellLog {
 
                 // unknown5: u32
                 w.write_all(&unknown5.to_le_bytes())?;
-
-            }
-            SpellLog::SummonDemon {
-                target7,
-            } => {
-                // target7: Guid
-                w.write_all(&target7.guid().to_le_bytes())?;
 
             }
             SpellLog::ResurrectNew {
@@ -802,14 +622,7 @@ impl SpellLog {
             SpellEffect::Weapon => SpellLog::Weapon,
             SpellEffect::Defense => SpellLog::Defense,
             SpellEffect::PersistentAreaAura => SpellLog::PersistentAreaAura,
-            SpellEffect::Summon => {
-                // target7: Guid
-                let target7 = crate::util::read_guid(&mut r)?;
-
-                SpellLog::Summon {
-                    target7,
-                }
-            }
+            SpellEffect::Summon => SpellLog::Summon,
             SpellEffect::Leap => SpellLog::Leap,
             SpellEffect::Energize => {
                 // target3: Guid
@@ -851,22 +664,8 @@ impl SpellLog {
             }
             SpellEffect::Language => SpellLog::Language,
             SpellEffect::DualWield => SpellLog::DualWield,
-            SpellEffect::SummonWild => {
-                // target7: Guid
-                let target7 = crate::util::read_guid(&mut r)?;
-
-                SpellLog::SummonWild {
-                    target7,
-                }
-            }
-            SpellEffect::SummonGuardian => {
-                // target7: Guid
-                let target7 = crate::util::read_guid(&mut r)?;
-
-                SpellLog::SummonGuardian {
-                    target7,
-                }
-            }
+            SpellEffect::SummonWild => SpellLog::SummonWild,
+            SpellEffect::SummonGuardian => SpellLog::SummonGuardian,
             SpellEffect::TeleportUnitsFaceCaster => SpellLog::TeleportUnitsFaceCaster,
             SpellEffect::SkillStep => SpellLog::SkillStep,
             SpellEffect::AddHonor => SpellLog::AddHonor,
@@ -874,27 +673,13 @@ impl SpellLog {
             SpellEffect::TradeSkill => SpellLog::TradeSkill,
             SpellEffect::Stealth => SpellLog::Stealth,
             SpellEffect::Detect => SpellLog::Detect,
-            SpellEffect::TransDoor => {
-                // target7: Guid
-                let target7 = crate::util::read_guid(&mut r)?;
-
-                SpellLog::TransDoor {
-                    target7,
-                }
-            }
+            SpellEffect::TransDoor => SpellLog::TransDoor,
             SpellEffect::ForceCriticalHit => SpellLog::ForceCriticalHit,
             SpellEffect::GuaranteeHit => SpellLog::GuaranteeHit,
             SpellEffect::EnchantItem => SpellLog::EnchantItem,
             SpellEffect::EnchantItemTemporary => SpellLog::EnchantItemTemporary,
             SpellEffect::Tamecreature => SpellLog::Tamecreature,
-            SpellEffect::SummonPet => {
-                // target7: Guid
-                let target7 = crate::util::read_guid(&mut r)?;
-
-                SpellLog::SummonPet {
-                    target7,
-                }
-            }
+            SpellEffect::SummonPet => SpellLog::SummonPet,
             SpellEffect::LearnPetSpell => SpellLog::LearnPetSpell,
             SpellEffect::WeaponDamage => SpellLog::WeaponDamage,
             SpellEffect::OpenLockItem => {
@@ -958,31 +743,10 @@ impl SpellLog {
             SpellEffect::Pull => SpellLog::Pull,
             SpellEffect::Pickpocket => SpellLog::Pickpocket,
             SpellEffect::AddFarsight => SpellLog::AddFarsight,
-            SpellEffect::SummonPossessed => {
-                // target7: Guid
-                let target7 = crate::util::read_guid(&mut r)?;
-
-                SpellLog::SummonPossessed {
-                    target7,
-                }
-            }
-            SpellEffect::SummonTotem => {
-                // target7: Guid
-                let target7 = crate::util::read_guid(&mut r)?;
-
-                SpellLog::SummonTotem {
-                    target7,
-                }
-            }
+            SpellEffect::SummonPossessed => SpellLog::SummonPossessed,
+            SpellEffect::SummonTotem => SpellLog::SummonTotem,
             SpellEffect::HealMechanical => SpellLog::HealMechanical,
-            SpellEffect::SummonObjectWild => {
-                // target7: Guid
-                let target7 = crate::util::read_guid(&mut r)?;
-
-                SpellLog::SummonObjectWild {
-                    target7,
-                }
-            }
+            SpellEffect::SummonObjectWild => SpellLog::SummonObjectWild,
             SpellEffect::ScriptEffect => SpellLog::ScriptEffect,
             SpellEffect::Attack => SpellLog::Attack,
             SpellEffect::Sanctuary => {
@@ -1000,38 +764,10 @@ impl SpellLog {
             SpellEffect::Stuck => SpellLog::Stuck,
             SpellEffect::SummonPlayer => SpellLog::SummonPlayer,
             SpellEffect::ActivateObject => SpellLog::ActivateObject,
-            SpellEffect::SummonTotemSlot1 => {
-                // target7: Guid
-                let target7 = crate::util::read_guid(&mut r)?;
-
-                SpellLog::SummonTotemSlot1 {
-                    target7,
-                }
-            }
-            SpellEffect::SummonTotemSlot2 => {
-                // target7: Guid
-                let target7 = crate::util::read_guid(&mut r)?;
-
-                SpellLog::SummonTotemSlot2 {
-                    target7,
-                }
-            }
-            SpellEffect::SummonTotemSlot3 => {
-                // target7: Guid
-                let target7 = crate::util::read_guid(&mut r)?;
-
-                SpellLog::SummonTotemSlot3 {
-                    target7,
-                }
-            }
-            SpellEffect::SummonTotemSlot4 => {
-                // target7: Guid
-                let target7 = crate::util::read_guid(&mut r)?;
-
-                SpellLog::SummonTotemSlot4 {
-                    target7,
-                }
-            }
+            SpellEffect::SummonTotemSlot1 => SpellLog::SummonTotemSlot1,
+            SpellEffect::SummonTotemSlot2 => SpellLog::SummonTotemSlot2,
+            SpellEffect::SummonTotemSlot3 => SpellLog::SummonTotemSlot3,
+            SpellEffect::SummonTotemSlot4 => SpellLog::SummonTotemSlot4,
             SpellEffect::ThreatAll => {
                 // target7: Guid
                 let target7 = crate::util::read_guid(&mut r)?;
@@ -1045,14 +781,7 @@ impl SpellLog {
             SpellEffect::SelfResurrect => SpellLog::SelfResurrect,
             SpellEffect::Skinning => SpellLog::Skinning,
             SpellEffect::Charge => SpellLog::Charge,
-            SpellEffect::SummonCritter => {
-                // target7: Guid
-                let target7 = crate::util::read_guid(&mut r)?;
-
-                SpellLog::SummonCritter {
-                    target7,
-                }
-            }
+            SpellEffect::SummonCritter => SpellLog::SummonCritter,
             SpellEffect::KnockBack => SpellLog::KnockBack,
             SpellEffect::Disenchant => SpellLog::Disenchant,
             SpellEffect::Inebriate => SpellLog::Inebriate,
@@ -1073,38 +802,10 @@ impl SpellLog {
                 }
             }
             SpellEffect::Reputation => SpellLog::Reputation,
-            SpellEffect::SummonObjectSlot1 => {
-                // target7: Guid
-                let target7 = crate::util::read_guid(&mut r)?;
-
-                SpellLog::SummonObjectSlot1 {
-                    target7,
-                }
-            }
-            SpellEffect::SummonObjectSlot2 => {
-                // target7: Guid
-                let target7 = crate::util::read_guid(&mut r)?;
-
-                SpellLog::SummonObjectSlot2 {
-                    target7,
-                }
-            }
-            SpellEffect::SummonObjectSlot3 => {
-                // target7: Guid
-                let target7 = crate::util::read_guid(&mut r)?;
-
-                SpellLog::SummonObjectSlot3 {
-                    target7,
-                }
-            }
-            SpellEffect::SummonObjectSlot4 => {
-                // target7: Guid
-                let target7 = crate::util::read_guid(&mut r)?;
-
-                SpellLog::SummonObjectSlot4 {
-                    target7,
-                }
-            }
+            SpellEffect::SummonObjectSlot1 => SpellLog::SummonObjectSlot1,
+            SpellEffect::SummonObjectSlot2 => SpellLog::SummonObjectSlot2,
+            SpellEffect::SummonObjectSlot3 => SpellLog::SummonObjectSlot3,
+            SpellEffect::SummonObjectSlot4 => SpellLog::SummonObjectSlot4,
             SpellEffect::DispelMechanic => {
                 // target7: Guid
                 let target7 = crate::util::read_guid(&mut r)?;
@@ -1131,14 +832,7 @@ impl SpellLog {
                     unknown5,
                 }
             }
-            SpellEffect::SummonDemon => {
-                // target7: Guid
-                let target7 = crate::util::read_guid(&mut r)?;
-
-                SpellLog::SummonDemon {
-                    target7,
-                }
-            }
+            SpellEffect::SummonDemon => SpellLog::SummonDemon,
             SpellEffect::ResurrectNew => {
                 // target7: Guid
                 let target7 = crate::util::read_guid(&mut r)?;
@@ -1241,12 +935,6 @@ impl SpellLog {
                 4
                 + 4 // item: Item
             }
-            Self::Summon {
-                ..
-            } => {
-                4
-                + 8 // target7: Guid
-            }
             Self::Energize {
                 ..
             } => {
@@ -1262,30 +950,6 @@ impl SpellLog {
                 + 8 // target7: Guid
             }
             Self::Dispel {
-                ..
-            } => {
-                4
-                + 8 // target7: Guid
-            }
-            Self::SummonWild {
-                ..
-            } => {
-                4
-                + 8 // target7: Guid
-            }
-            Self::SummonGuardian {
-                ..
-            } => {
-                4
-                + 8 // target7: Guid
-            }
-            Self::TransDoor {
-                ..
-            } => {
-                4
-                + 8 // target7: Guid
-            }
-            Self::SummonPet {
                 ..
             } => {
                 4
@@ -1324,61 +988,13 @@ impl SpellLog {
                 4
                 + 8 // target7: Guid
             }
-            Self::SummonPossessed {
-                ..
-            } => {
-                4
-                + 8 // target7: Guid
-            }
-            Self::SummonTotem {
-                ..
-            } => {
-                4
-                + 8 // target7: Guid
-            }
-            Self::SummonObjectWild {
-                ..
-            } => {
-                4
-                + 8 // target7: Guid
-            }
             Self::Sanctuary {
                 ..
             } => {
                 4
                 + 8 // target7: Guid
             }
-            Self::SummonTotemSlot1 {
-                ..
-            } => {
-                4
-                + 8 // target7: Guid
-            }
-            Self::SummonTotemSlot2 {
-                ..
-            } => {
-                4
-                + 8 // target7: Guid
-            }
-            Self::SummonTotemSlot3 {
-                ..
-            } => {
-                4
-                + 8 // target7: Guid
-            }
-            Self::SummonTotemSlot4 {
-                ..
-            } => {
-                4
-                + 8 // target7: Guid
-            }
             Self::ThreatAll {
-                ..
-            } => {
-                4
-                + 8 // target7: Guid
-            }
-            Self::SummonCritter {
                 ..
             } => {
                 4
@@ -1391,30 +1007,6 @@ impl SpellLog {
                 + 4 // feed_pet_item: Item
             }
             Self::DismissPet {
-                ..
-            } => {
-                4
-                + 8 // target7: Guid
-            }
-            Self::SummonObjectSlot1 {
-                ..
-            } => {
-                4
-                + 8 // target7: Guid
-            }
-            Self::SummonObjectSlot2 {
-                ..
-            } => {
-                4
-                + 8 // target7: Guid
-            }
-            Self::SummonObjectSlot3 {
-                ..
-            } => {
-                4
-                + 8 // target7: Guid
-            }
-            Self::SummonObjectSlot4 {
                 ..
             } => {
                 4
@@ -1433,12 +1025,6 @@ impl SpellLog {
                 + 4 // item_to_damage: Item
                 + 8 // target6: Guid
                 + 4 // unknown5: u32
-            }
-            Self::SummonDemon {
-                ..
-            } => {
-                4
-                + 8 // target7: Guid
             }
             Self::ResurrectNew {
                 ..
@@ -1514,7 +1100,7 @@ impl SpellLog {
             Self::Weapon => 25,
             Self::Defense => 26,
             Self::PersistentAreaAura => 27,
-            Self::Summon { .. } => 28,
+            Self::Summon => 28,
             Self::Leap => 29,
             Self::Energize { .. } => 30,
             Self::WeaponPercentDamage => 31,
@@ -1527,8 +1113,8 @@ impl SpellLog {
             Self::Dispel { .. } => 38,
             Self::Language => 39,
             Self::DualWield => 40,
-            Self::SummonWild { .. } => 41,
-            Self::SummonGuardian { .. } => 42,
+            Self::SummonWild => 41,
+            Self::SummonGuardian => 42,
             Self::TeleportUnitsFaceCaster => 43,
             Self::SkillStep => 44,
             Self::AddHonor => 45,
@@ -1536,13 +1122,13 @@ impl SpellLog {
             Self::TradeSkill => 47,
             Self::Stealth => 48,
             Self::Detect => 49,
-            Self::TransDoor { .. } => 50,
+            Self::TransDoor => 50,
             Self::ForceCriticalHit => 51,
             Self::GuaranteeHit => 52,
             Self::EnchantItem => 53,
             Self::EnchantItemTemporary => 54,
             Self::Tamecreature => 55,
-            Self::SummonPet { .. } => 56,
+            Self::SummonPet => 56,
             Self::LearnPetSpell => 57,
             Self::WeaponDamage => 58,
             Self::OpenLockItem { .. } => 59,
@@ -1559,10 +1145,10 @@ impl SpellLog {
             Self::Pull => 70,
             Self::Pickpocket => 71,
             Self::AddFarsight => 72,
-            Self::SummonPossessed { .. } => 73,
-            Self::SummonTotem { .. } => 74,
+            Self::SummonPossessed => 73,
+            Self::SummonTotem => 74,
             Self::HealMechanical => 75,
-            Self::SummonObjectWild { .. } => 76,
+            Self::SummonObjectWild => 76,
             Self::ScriptEffect => 77,
             Self::Attack => 78,
             Self::Sanctuary { .. } => 79,
@@ -1573,32 +1159,32 @@ impl SpellLog {
             Self::Stuck => 84,
             Self::SummonPlayer => 85,
             Self::ActivateObject => 86,
-            Self::SummonTotemSlot1 { .. } => 87,
-            Self::SummonTotemSlot2 { .. } => 88,
-            Self::SummonTotemSlot3 { .. } => 89,
-            Self::SummonTotemSlot4 { .. } => 90,
+            Self::SummonTotemSlot1 => 87,
+            Self::SummonTotemSlot2 => 88,
+            Self::SummonTotemSlot3 => 89,
+            Self::SummonTotemSlot4 => 90,
             Self::ThreatAll { .. } => 91,
             Self::EnchantHeldItem => 92,
             Self::SummonPhantasm => 93,
             Self::SelfResurrect => 94,
             Self::Skinning => 95,
             Self::Charge => 96,
-            Self::SummonCritter { .. } => 97,
+            Self::SummonCritter => 97,
             Self::KnockBack => 98,
             Self::Disenchant => 99,
             Self::Inebriate => 100,
             Self::FeedPet { .. } => 101,
             Self::DismissPet { .. } => 102,
             Self::Reputation => 103,
-            Self::SummonObjectSlot1 { .. } => 104,
-            Self::SummonObjectSlot2 { .. } => 105,
-            Self::SummonObjectSlot3 { .. } => 106,
-            Self::SummonObjectSlot4 { .. } => 107,
+            Self::SummonObjectSlot1 => 104,
+            Self::SummonObjectSlot2 => 105,
+            Self::SummonObjectSlot3 => 106,
+            Self::SummonObjectSlot4 => 107,
             Self::DispelMechanic { .. } => 108,
             Self::SummonDeadPet => 109,
             Self::DestroyAllTotems => 110,
             Self::DurabilityDamage { .. } => 111,
-            Self::SummonDemon { .. } => 112,
+            Self::SummonDemon => 112,
             Self::ResurrectNew { .. } => 113,
             Self::AttackMe { .. } => 114,
             Self::DurabilityDamagePct => 115,
@@ -1650,7 +1236,7 @@ impl std::fmt::Display for SpellLog {
             Self::Weapon => f.write_str("Weapon"),
             Self::Defense => f.write_str("Defense"),
             Self::PersistentAreaAura => f.write_str("PersistentAreaAura"),
-            Self::Summon{ .. } => f.write_str("Summon"),
+            Self::Summon => f.write_str("Summon"),
             Self::Leap => f.write_str("Leap"),
             Self::Energize{ .. } => f.write_str("Energize"),
             Self::WeaponPercentDamage => f.write_str("WeaponPercentDamage"),
@@ -1663,8 +1249,8 @@ impl std::fmt::Display for SpellLog {
             Self::Dispel{ .. } => f.write_str("Dispel"),
             Self::Language => f.write_str("Language"),
             Self::DualWield => f.write_str("DualWield"),
-            Self::SummonWild{ .. } => f.write_str("SummonWild"),
-            Self::SummonGuardian{ .. } => f.write_str("SummonGuardian"),
+            Self::SummonWild => f.write_str("SummonWild"),
+            Self::SummonGuardian => f.write_str("SummonGuardian"),
             Self::TeleportUnitsFaceCaster => f.write_str("TeleportUnitsFaceCaster"),
             Self::SkillStep => f.write_str("SkillStep"),
             Self::AddHonor => f.write_str("AddHonor"),
@@ -1672,13 +1258,13 @@ impl std::fmt::Display for SpellLog {
             Self::TradeSkill => f.write_str("TradeSkill"),
             Self::Stealth => f.write_str("Stealth"),
             Self::Detect => f.write_str("Detect"),
-            Self::TransDoor{ .. } => f.write_str("TransDoor"),
+            Self::TransDoor => f.write_str("TransDoor"),
             Self::ForceCriticalHit => f.write_str("ForceCriticalHit"),
             Self::GuaranteeHit => f.write_str("GuaranteeHit"),
             Self::EnchantItem => f.write_str("EnchantItem"),
             Self::EnchantItemTemporary => f.write_str("EnchantItemTemporary"),
             Self::Tamecreature => f.write_str("Tamecreature"),
-            Self::SummonPet{ .. } => f.write_str("SummonPet"),
+            Self::SummonPet => f.write_str("SummonPet"),
             Self::LearnPetSpell => f.write_str("LearnPetSpell"),
             Self::WeaponDamage => f.write_str("WeaponDamage"),
             Self::OpenLockItem{ .. } => f.write_str("OpenLockItem"),
@@ -1695,10 +1281,10 @@ impl std::fmt::Display for SpellLog {
             Self::Pull => f.write_str("Pull"),
             Self::Pickpocket => f.write_str("Pickpocket"),
             Self::AddFarsight => f.write_str("AddFarsight"),
-            Self::SummonPossessed{ .. } => f.write_str("SummonPossessed"),
-            Self::SummonTotem{ .. } => f.write_str("SummonTotem"),
+            Self::SummonPossessed => f.write_str("SummonPossessed"),
+            Self::SummonTotem => f.write_str("SummonTotem"),
             Self::HealMechanical => f.write_str("HealMechanical"),
-            Self::SummonObjectWild{ .. } => f.write_str("SummonObjectWild"),
+            Self::SummonObjectWild => f.write_str("SummonObjectWild"),
             Self::ScriptEffect => f.write_str("ScriptEffect"),
             Self::Attack => f.write_str("Attack"),
             Self::Sanctuary{ .. } => f.write_str("Sanctuary"),
@@ -1709,32 +1295,32 @@ impl std::fmt::Display for SpellLog {
             Self::Stuck => f.write_str("Stuck"),
             Self::SummonPlayer => f.write_str("SummonPlayer"),
             Self::ActivateObject => f.write_str("ActivateObject"),
-            Self::SummonTotemSlot1{ .. } => f.write_str("SummonTotemSlot1"),
-            Self::SummonTotemSlot2{ .. } => f.write_str("SummonTotemSlot2"),
-            Self::SummonTotemSlot3{ .. } => f.write_str("SummonTotemSlot3"),
-            Self::SummonTotemSlot4{ .. } => f.write_str("SummonTotemSlot4"),
+            Self::SummonTotemSlot1 => f.write_str("SummonTotemSlot1"),
+            Self::SummonTotemSlot2 => f.write_str("SummonTotemSlot2"),
+            Self::SummonTotemSlot3 => f.write_str("SummonTotemSlot3"),
+            Self::SummonTotemSlot4 => f.write_str("SummonTotemSlot4"),
             Self::ThreatAll{ .. } => f.write_str("ThreatAll"),
             Self::EnchantHeldItem => f.write_str("EnchantHeldItem"),
             Self::SummonPhantasm => f.write_str("SummonPhantasm"),
             Self::SelfResurrect => f.write_str("SelfResurrect"),
             Self::Skinning => f.write_str("Skinning"),
             Self::Charge => f.write_str("Charge"),
-            Self::SummonCritter{ .. } => f.write_str("SummonCritter"),
+            Self::SummonCritter => f.write_str("SummonCritter"),
             Self::KnockBack => f.write_str("KnockBack"),
             Self::Disenchant => f.write_str("Disenchant"),
             Self::Inebriate => f.write_str("Inebriate"),
             Self::FeedPet{ .. } => f.write_str("FeedPet"),
             Self::DismissPet{ .. } => f.write_str("DismissPet"),
             Self::Reputation => f.write_str("Reputation"),
-            Self::SummonObjectSlot1{ .. } => f.write_str("SummonObjectSlot1"),
-            Self::SummonObjectSlot2{ .. } => f.write_str("SummonObjectSlot2"),
-            Self::SummonObjectSlot3{ .. } => f.write_str("SummonObjectSlot3"),
-            Self::SummonObjectSlot4{ .. } => f.write_str("SummonObjectSlot4"),
+            Self::SummonObjectSlot1 => f.write_str("SummonObjectSlot1"),
+            Self::SummonObjectSlot2 => f.write_str("SummonObjectSlot2"),
+            Self::SummonObjectSlot3 => f.write_str("SummonObjectSlot3"),
+            Self::SummonObjectSlot4 => f.write_str("SummonObjectSlot4"),
             Self::DispelMechanic{ .. } => f.write_str("DispelMechanic"),
             Self::SummonDeadPet => f.write_str("SummonDeadPet"),
             Self::DestroyAllTotems => f.write_str("DestroyAllTotems"),
             Self::DurabilityDamage{ .. } => f.write_str("DurabilityDamage"),
-            Self::SummonDemon{ .. } => f.write_str("SummonDemon"),
+            Self::SummonDemon => f.write_str("SummonDemon"),
             Self::ResurrectNew{ .. } => f.write_str("ResurrectNew"),
             Self::AttackMe{ .. } => f.write_str("AttackMe"),
             Self::DurabilityDamagePct => f.write_str("DurabilityDamagePct"),

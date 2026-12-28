@@ -179194,8 +179194,8 @@
         ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/spell/smsg_spelllogexecute.wowm",
-          "start_position": 215,
-          "end_position": 383
+          "start_position": 197,
+          "end_position": 365
         }
       },
       {
@@ -180550,8 +180550,8 @@
         ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/spell/smsg_spelllogexecute.wowm",
-          "start_position": 429,
-          "end_position": 598
+          "start_position": 411,
+          "end_position": 580
         }
       },
       {
@@ -273742,25 +273742,7 @@
                     "UNKNOWN126",
                     "OPEN_LOCK",
                     "OPEN_LOCK_ITEM",
-                    "DISMISS_PET",
-                    "TRANS_DOOR",
-                    "SUMMON",
-                    "SUMMON_PET",
-                    "SUMMON_WILD",
-                    "SUMMON_GUARDIAN",
-                    "SUMMON_TOTEM_SLOT1",
-                    "SUMMON_TOTEM_SLOT2",
-                    "SUMMON_TOTEM_SLOT3",
-                    "SUMMON_TOTEM_SLOT4",
-                    "SUMMON_POSSESSED",
-                    "SUMMON_TOTEM",
-                    "SUMMON_CRITTER",
-                    "SUMMON_OBJECT_WILD",
-                    "SUMMON_OBJECT_SLOT1",
-                    "SUMMON_OBJECT_SLOT2",
-                    "SUMMON_OBJECT_SLOT3",
-                    "SUMMON_OBJECT_SLOT4",
-                    "SUMMON_DEMON"
+                    "DISMISS_PET"
                   ],
                   "members": [
                     {
@@ -273854,7 +273836,7 @@
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/spell/smsg_spelllogexecute.wowm",
           "start_position": 143,
-          "end_position": 213
+          "end_position": 195
         },
         "only_has_io_error": false,
         "has_manual_size_field": false,
@@ -274083,125 +274065,6 @@
                   "enum_part_of_separate_statements": false
                 }
               ],
-              "SUMMON": [
-                {
-                  "name": "target7",
-                  "is_elseif_flag": false,
-                  "enum_part_of_separate_statements": false
-                }
-              ],
-              "SUMMON_CRITTER": [
-                {
-                  "name": "target7",
-                  "is_elseif_flag": false,
-                  "enum_part_of_separate_statements": false
-                }
-              ],
-              "SUMMON_DEMON": [
-                {
-                  "name": "target7",
-                  "is_elseif_flag": false,
-                  "enum_part_of_separate_statements": false
-                }
-              ],
-              "SUMMON_GUARDIAN": [
-                {
-                  "name": "target7",
-                  "is_elseif_flag": false,
-                  "enum_part_of_separate_statements": false
-                }
-              ],
-              "SUMMON_OBJECT_SLOT1": [
-                {
-                  "name": "target7",
-                  "is_elseif_flag": false,
-                  "enum_part_of_separate_statements": false
-                }
-              ],
-              "SUMMON_OBJECT_SLOT2": [
-                {
-                  "name": "target7",
-                  "is_elseif_flag": false,
-                  "enum_part_of_separate_statements": false
-                }
-              ],
-              "SUMMON_OBJECT_SLOT3": [
-                {
-                  "name": "target7",
-                  "is_elseif_flag": false,
-                  "enum_part_of_separate_statements": false
-                }
-              ],
-              "SUMMON_OBJECT_SLOT4": [
-                {
-                  "name": "target7",
-                  "is_elseif_flag": false,
-                  "enum_part_of_separate_statements": false
-                }
-              ],
-              "SUMMON_OBJECT_WILD": [
-                {
-                  "name": "target7",
-                  "is_elseif_flag": false,
-                  "enum_part_of_separate_statements": false
-                }
-              ],
-              "SUMMON_PET": [
-                {
-                  "name": "target7",
-                  "is_elseif_flag": false,
-                  "enum_part_of_separate_statements": false
-                }
-              ],
-              "SUMMON_POSSESSED": [
-                {
-                  "name": "target7",
-                  "is_elseif_flag": false,
-                  "enum_part_of_separate_statements": false
-                }
-              ],
-              "SUMMON_TOTEM": [
-                {
-                  "name": "target7",
-                  "is_elseif_flag": false,
-                  "enum_part_of_separate_statements": false
-                }
-              ],
-              "SUMMON_TOTEM_SLOT1": [
-                {
-                  "name": "target7",
-                  "is_elseif_flag": false,
-                  "enum_part_of_separate_statements": false
-                }
-              ],
-              "SUMMON_TOTEM_SLOT2": [
-                {
-                  "name": "target7",
-                  "is_elseif_flag": false,
-                  "enum_part_of_separate_statements": false
-                }
-              ],
-              "SUMMON_TOTEM_SLOT3": [
-                {
-                  "name": "target7",
-                  "is_elseif_flag": false,
-                  "enum_part_of_separate_statements": false
-                }
-              ],
-              "SUMMON_TOTEM_SLOT4": [
-                {
-                  "name": "target7",
-                  "is_elseif_flag": false,
-                  "enum_part_of_separate_statements": false
-                }
-              ],
-              "SUMMON_WILD": [
-                {
-                  "name": "target7",
-                  "is_elseif_flag": false,
-                  "enum_part_of_separate_statements": false
-                }
-              ],
               "THREAT": [
                 {
                   "name": "target7",
@@ -274210,13 +274073,6 @@
                 }
               ],
               "THREAT_ALL": [
-                {
-                  "name": "target7",
-                  "is_elseif_flag": false,
-                  "enum_part_of_separate_statements": false
-                }
-              ],
-              "TRANS_DOOR": [
                 {
                   "name": "target7",
                   "is_elseif_flag": false,
@@ -274899,8 +274755,8 @@
         "tests": [],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/spell/smsg_spelllogexecute.wowm",
-          "start_position": 385,
-          "end_position": 427
+          "start_position": 367,
+          "end_position": 409
         },
         "only_has_io_error": false,
         "has_manual_size_field": false,
@@ -275791,8 +275647,8 @@
         "tests": [],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/spell/smsg_spelllogexecute.wowm",
-          "start_position": 600,
-          "end_position": 646
+          "start_position": 582,
+          "end_position": 628
         },
         "only_has_io_error": false,
         "has_manual_size_field": false,
@@ -673455,25 +673311,7 @@
                                 "UNKNOWN126",
                                 "OPEN_LOCK",
                                 "OPEN_LOCK_ITEM",
-                                "DISMISS_PET",
-                                "TRANS_DOOR",
-                                "SUMMON",
-                                "SUMMON_PET",
-                                "SUMMON_WILD",
-                                "SUMMON_GUARDIAN",
-                                "SUMMON_TOTEM_SLOT1",
-                                "SUMMON_TOTEM_SLOT2",
-                                "SUMMON_TOTEM_SLOT3",
-                                "SUMMON_TOTEM_SLOT4",
-                                "SUMMON_POSSESSED",
-                                "SUMMON_TOTEM",
-                                "SUMMON_CRITTER",
-                                "SUMMON_OBJECT_WILD",
-                                "SUMMON_OBJECT_SLOT1",
-                                "SUMMON_OBJECT_SLOT2",
-                                "SUMMON_OBJECT_SLOT3",
-                                "SUMMON_OBJECT_SLOT4",
-                                "SUMMON_DEMON"
+                                "DISMISS_PET"
                               ],
                               "members": [
                                 {
@@ -673567,7 +673405,7 @@
                     "file_info": {
                       "file_name": "wow_message_parser/wowm/world/spell/smsg_spelllogexecute.wowm",
                       "start_position": 143,
-                      "end_position": 213
+                      "end_position": 195
                     },
                     "only_has_io_error": false,
                     "has_manual_size_field": false,
@@ -673796,125 +673634,6 @@
                               "enum_part_of_separate_statements": false
                             }
                           ],
-                          "SUMMON": [
-                            {
-                              "name": "target7",
-                              "is_elseif_flag": false,
-                              "enum_part_of_separate_statements": false
-                            }
-                          ],
-                          "SUMMON_CRITTER": [
-                            {
-                              "name": "target7",
-                              "is_elseif_flag": false,
-                              "enum_part_of_separate_statements": false
-                            }
-                          ],
-                          "SUMMON_DEMON": [
-                            {
-                              "name": "target7",
-                              "is_elseif_flag": false,
-                              "enum_part_of_separate_statements": false
-                            }
-                          ],
-                          "SUMMON_GUARDIAN": [
-                            {
-                              "name": "target7",
-                              "is_elseif_flag": false,
-                              "enum_part_of_separate_statements": false
-                            }
-                          ],
-                          "SUMMON_OBJECT_SLOT1": [
-                            {
-                              "name": "target7",
-                              "is_elseif_flag": false,
-                              "enum_part_of_separate_statements": false
-                            }
-                          ],
-                          "SUMMON_OBJECT_SLOT2": [
-                            {
-                              "name": "target7",
-                              "is_elseif_flag": false,
-                              "enum_part_of_separate_statements": false
-                            }
-                          ],
-                          "SUMMON_OBJECT_SLOT3": [
-                            {
-                              "name": "target7",
-                              "is_elseif_flag": false,
-                              "enum_part_of_separate_statements": false
-                            }
-                          ],
-                          "SUMMON_OBJECT_SLOT4": [
-                            {
-                              "name": "target7",
-                              "is_elseif_flag": false,
-                              "enum_part_of_separate_statements": false
-                            }
-                          ],
-                          "SUMMON_OBJECT_WILD": [
-                            {
-                              "name": "target7",
-                              "is_elseif_flag": false,
-                              "enum_part_of_separate_statements": false
-                            }
-                          ],
-                          "SUMMON_PET": [
-                            {
-                              "name": "target7",
-                              "is_elseif_flag": false,
-                              "enum_part_of_separate_statements": false
-                            }
-                          ],
-                          "SUMMON_POSSESSED": [
-                            {
-                              "name": "target7",
-                              "is_elseif_flag": false,
-                              "enum_part_of_separate_statements": false
-                            }
-                          ],
-                          "SUMMON_TOTEM": [
-                            {
-                              "name": "target7",
-                              "is_elseif_flag": false,
-                              "enum_part_of_separate_statements": false
-                            }
-                          ],
-                          "SUMMON_TOTEM_SLOT1": [
-                            {
-                              "name": "target7",
-                              "is_elseif_flag": false,
-                              "enum_part_of_separate_statements": false
-                            }
-                          ],
-                          "SUMMON_TOTEM_SLOT2": [
-                            {
-                              "name": "target7",
-                              "is_elseif_flag": false,
-                              "enum_part_of_separate_statements": false
-                            }
-                          ],
-                          "SUMMON_TOTEM_SLOT3": [
-                            {
-                              "name": "target7",
-                              "is_elseif_flag": false,
-                              "enum_part_of_separate_statements": false
-                            }
-                          ],
-                          "SUMMON_TOTEM_SLOT4": [
-                            {
-                              "name": "target7",
-                              "is_elseif_flag": false,
-                              "enum_part_of_separate_statements": false
-                            }
-                          ],
-                          "SUMMON_WILD": [
-                            {
-                              "name": "target7",
-                              "is_elseif_flag": false,
-                              "enum_part_of_separate_statements": false
-                            }
-                          ],
                           "THREAT": [
                             {
                               "name": "target7",
@@ -673923,13 +673642,6 @@
                             }
                           ],
                           "THREAT_ALL": [
-                            {
-                              "name": "target7",
-                              "is_elseif_flag": false,
-                              "enum_part_of_separate_statements": false
-                            }
-                          ],
-                          "TRANS_DOOR": [
                             {
                               "name": "target7",
                               "is_elseif_flag": false,
@@ -673996,8 +673708,8 @@
                 "value": {
                   "test_value_tag": "Guid",
                   "content": {
-                    "value": "17379391068944021597",
-                    "original_string": "17379391068944021597"
+                    "value": "17379391157779357131",
+                    "original_string": "0xF130002D9400DDCB"
                   }
                 },
                 "tags": {}
@@ -674007,8 +673719,8 @@
                 "value": {
                   "test_value_tag": "Integer",
                   "content": {
-                    "value": "11939",
-                    "original_string": "11939"
+                    "value": "19569",
+                    "original_string": "19569"
                   }
                 },
                 "tags": {}
@@ -674037,19 +673749,8 @@
                           "value": {
                             "test_value_tag": "Enum",
                             "content": {
-                              "value": "28",
-                              "original_string": "SUMMON"
-                            }
-                          },
-                          "tags": {}
-                        },
-                        {
-                          "variable_name": "target7",
-                          "value": {
-                            "test_value_tag": "Guid",
-                            "content": {
-                              "value": "17383894561666891777",
-                              "original_string": "17383894561666891777"
+                              "value": "41",
+                              "original_string": "SUMMON_WILD"
                             }
                           },
                           "tags": {}
@@ -674067,41 +673768,32 @@
             ],
             "raw_bytes": [
               0,
-              34,
+              25,
               76,
               2,
-              223,
-              93,
-              56,
-              1,
-              229,
-              24,
+              219,
+              203,
+              221,
+              148,
+              45,
               48,
               241,
-              163,
-              46,
+              113,
+              76,
               0,
               0,
               1,
               0,
               0,
               0,
-              28,
+              41,
               0,
               0,
               0,
               1,
               0,
               0,
-              0,
-              1,
-              0,
-              0,
-              1,
-              0,
-              0,
-              64,
-              241
+              0
             ],
             "tags": {
               "version": {
@@ -674121,8 +673813,8 @@
             },
             "file_info": {
               "file_name": "wow_message_parser/wowm/world/spell/smsg_spelllogexecute.wowm",
-              "start_position": 648,
-              "end_position": 673
+              "start_position": 630,
+              "end_position": 649
             }
           }
         ],
@@ -674877,8 +674569,8 @@
                     "tests": [],
                     "file_info": {
                       "file_name": "wow_message_parser/wowm/world/spell/smsg_spelllogexecute.wowm",
-                      "start_position": 385,
-                      "end_position": 427
+                      "start_position": 367,
+                      "end_position": 409
                     },
                     "only_has_io_error": false,
                     "has_manual_size_field": false,
@@ -675896,8 +675588,8 @@
                     "tests": [],
                     "file_info": {
                       "file_name": "wow_message_parser/wowm/world/spell/smsg_spelllogexecute.wowm",
-                      "start_position": 600,
-                      "end_position": 646
+                      "start_position": 582,
+                      "end_position": 628
                     },
                     "only_has_io_error": false,
                     "has_manual_size_field": false,

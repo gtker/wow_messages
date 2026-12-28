@@ -38,14 +38,13 @@ SMSG have a header of 4 bytes.
 #### Example 1
 
 ```c
-0, 34, // size
+0, 25, // size
 76, 2, // opcode (588)
-223, 93, 56, 1, 229, 24, 48, 241, // caster: PackedGuid
-163, 46, 0, 0, // spell: Spell
+219, 203, 221, 148, 45, 48, 241, // caster: PackedGuid
+113, 76, 0, 0, // spell: Spell
 1, 0, 0, 0, // amount_of_effects: u32
-28, 0, 0, 0, // [0].SpellLog.effect: SpellEffect SUMMON (28)
+41, 0, 0, 0, // [0].SpellLog.effect: SpellEffect SUMMON_WILD (41)
 1, 0, 0, 0, // [0].SpellLog.amount_of_logs: u32
-1, 0, 0, 1, 0, 0, 64, 241, // [0].SpellLog.target7: Guid
 // logs: SpellLog[amount_of_effects]
 ```
 ## Client Version 2.4.3

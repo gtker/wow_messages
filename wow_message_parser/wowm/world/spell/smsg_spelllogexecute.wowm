@@ -187,25 +187,7 @@ struct SpellLog {
         || effect == UNKNOWN126
         || effect == OPEN_LOCK
         || effect == OPEN_LOCK_ITEM
-        || effect == DISMISS_PET
-        || effect == TRANS_DOOR
-        || effect == SUMMON
-        || effect == SUMMON_PET
-        || effect == SUMMON_WILD
-        || effect == SUMMON_GUARDIAN
-        || effect == SUMMON_TOTEM_SLOT1
-        || effect == SUMMON_TOTEM_SLOT2
-        || effect == SUMMON_TOTEM_SLOT3
-        || effect == SUMMON_TOTEM_SLOT4
-        || effect == SUMMON_POSSESSED
-        || effect == SUMMON_TOTEM
-        || effect == SUMMON_CRITTER
-        || effect == SUMMON_OBJECT_WILD
-        || effect == SUMMON_OBJECT_SLOT1
-        || effect == SUMMON_OBJECT_SLOT2
-        || effect == SUMMON_OBJECT_SLOT3
-        || effect == SUMMON_OBJECT_SLOT4
-        || effect == SUMMON_DEMON) {
+        || effect == DISMISS_PET) {
         Guid target7;
     }
 } {
@@ -646,28 +628,22 @@ struct SpellLog {
 }
 
 test SMSG_SPELLLOGEXECUTE {
-    caster = 17379391068944021597;
-    spell = 11939;
+    caster = 0xF130002D9400DDCB;
+    spell = 19569;
     amount_of_effects = 1;
     logs = [
         {
-            effect = SUMMON;
-            target7 = 17383894561666891777;
+            effect = SUMMON_WILD;
         },
     ];
 } [
-    0x00, 0x22, /* size */
+    0x00, 0x19, /* size */
     0x4C, 0x02, /* opcode */
-    0xDF, 0x5D, 0x38, 0x01, 0xE5, 0x18, 0x30, 0xF1, /* caster */
-    0xA3, 0x2E, 0x00, 0x00, /* spell */
+    0xDB, 0xCB, 0xDD, 0x94, 0x2D, 0x30, 0xF1, /* caster */
+    0x71, 0x4C, 0x00, 0x00, /* spell */
     0x01, 0x00, 0x00, 0x00, /* amount_of_effects */
-    /* logs: SpellLog[amount_of_effects] start */
-    /* logs: SpellLog[amount_of_effects] 0 start */
-    0x1C, 0x00, 0x00, 0x00, /* effect */
+    0x29, 0x00, 0x00, 0x00, /* effect */
     0x01, 0x00, 0x00, 0x00, /* amount_of_logs */
-    0x01, 0x00, 0x00, 0x01, 0x00, 0x00, 0x40, 0xF1, /* target7 */
-    /* logs: SpellLog[amount_of_effects] 0 end */
-    /* logs: SpellLog[amount_of_effects] end */
 ] {
     versions = "1.12";
 }

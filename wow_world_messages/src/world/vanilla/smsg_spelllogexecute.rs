@@ -117,25 +117,22 @@ mod test {
     use crate::vanilla::*;
 
     const HEADER_SIZE: usize = 2 + 2;
-    const RAW0: [u8; 36] = [ 0x00, 0x22, 0x4C, 0x02, 0xDF, 0x5D, 0x38, 0x01, 0xE5,
-         0x18, 0x30, 0xF1, 0xA3, 0x2E, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00, 0x1C,
-         0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x01, 0x00,
-         0x00, 0x40, 0xF1, ];
+    const RAW0: [u8; 27] = [ 0x00, 0x19, 0x4C, 0x02, 0xDB, 0xCB, 0xDD, 0x94, 0x2D,
+         0x30, 0xF1, 0x71, 0x4C, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00, 0x29, 0x00,
+         0x00, 0x00, 0x01, 0x00, 0x00, 0x00, ];
 
     pub(crate) fn expected0() -> SMSG_SPELLLOGEXECUTE {
         SMSG_SPELLLOGEXECUTE {
-            caster: Guid::new(0xF1300018E501385D),
-            spell: 0x2EA3,
+            caster: Guid::new(0xF130002D9400DDCB),
+            spell: 0x4C71,
             logs: vec![
-                SpellLog::Summon {
-                    target7: Guid::new(0xF140000001000001),
-                }
+                SpellLog::SummonWild
 ,            ],
         }
 
     }
 
-    // Generated from `wow_message_parser/wowm/world/spell/smsg_spelllogexecute.wowm` line 648.
+    // Generated from `wow_message_parser/wowm/world/spell/smsg_spelllogexecute.wowm` line 630.
     #[cfg(feature = "sync")]
     #[cfg_attr(feature = "sync", test)]
     fn smsg_spelllogexecute0() {
@@ -155,7 +152,7 @@ mod test {
         assert_eq!(dest, RAW0);
     }
 
-    // Generated from `wow_message_parser/wowm/world/spell/smsg_spelllogexecute.wowm` line 648.
+    // Generated from `wow_message_parser/wowm/world/spell/smsg_spelllogexecute.wowm` line 630.
     #[cfg(feature = "tokio")]
     #[cfg_attr(feature = "tokio", tokio::test)]
     async fn tokio_smsg_spelllogexecute0() {
@@ -175,7 +172,7 @@ mod test {
         assert_eq!(dest, RAW0);
     }
 
-    // Generated from `wow_message_parser/wowm/world/spell/smsg_spelllogexecute.wowm` line 648.
+    // Generated from `wow_message_parser/wowm/world/spell/smsg_spelllogexecute.wowm` line 630.
     #[cfg(feature = "async-std")]
     #[cfg_attr(feature = "async-std", async_std::test)]
     async fn astd_smsg_spelllogexecute0() {
