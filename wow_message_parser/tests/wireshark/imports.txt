@@ -161,6 +161,7 @@ static int hf_woww_charter_entry;
 static int hf_woww_charter_owner;
 static int hf_woww_chat_credit;
 static int hf_woww_chat_data_line_count;
+static int hf_woww_chat_data_line_times;
 static int hf_woww_chat_notify;
 static int hf_woww_chat_type;
 static int hf_woww_checked_timestamp;

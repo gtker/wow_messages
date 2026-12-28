@@ -34,3 +34,21 @@ pub(crate) fn write_bytes(
     }
     writeln!(s, "/* {name} */").unwrap();
 }
+
+#[cfg(feature = "print-testcase")]
+pub(crate) fn write_bytes_until_end(
+    s: &mut String,
+    bytes: &mut impl Iterator<Item = u8>,
+    name: &str,
+    prefix: &str,
+) {
+    use std::fmt::Write;
+    if let Some(b) = bytes.next() {
+        write!(s, "{prefix}{b:#04X}, ").unwrap();
+    }
+
+    for b in bytes {
+        write!(s, "{b:#04X}, ").unwrap();
+    }
+    writeln!(s, "/* {name} */").unwrap();
+}

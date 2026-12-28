@@ -107,7 +107,8 @@ impl crate::Message for CMSG_UPDATE_ACCOUNT_DATA {
 
         crate::util::write_bytes(&mut s, &mut bytes, 4, "data_type", "    ");
         crate::util::write_bytes(&mut s, &mut bytes, 4, "unix_time", "    ");
-        crate::util::write_bytes(&mut s, &mut bytes, self.compressed_data.len(), "compressed_data", "    ");
+        crate::util::write_bytes(&mut s, &mut bytes, 4, "compressed_data_decompressed_size", "    ");
+        crate::util::write_bytes_until_end(&mut s, &mut bytes, "compressed_data_compressed_data", "    ");
 
 
         writeln!(s, "] {{").unwrap();

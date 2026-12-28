@@ -48,39 +48,6 @@ impl crate::Message for CMSG_GMTICKET_UPDATETEXT {
         "CMSG_GMTICKET_UPDATETEXT"
     }
 
-    #[cfg(feature = "print-testcase")]
-    fn to_test_case_string(&self) -> Option<String> {
-        use std::fmt::Write;
-        use crate::traits::Message;
-
-        let mut s = String::new();
-
-        writeln!(s, "test CMSG_GMTICKET_UPDATETEXT {{").unwrap();
-        // Members
-        writeln!(s, "    ticket_type = {};", self.ticket_type.as_test_case_value()).unwrap();
-        writeln!(s, "    message = \"{}\";", self.message).unwrap();
-
-        writeln!(s, "}} [").unwrap();
-
-        let [a, b] = (u16::try_from(self.size() + 4).unwrap()).to_be_bytes();
-        writeln!(s, "    {a:#04X}, {b:#04X}, /* size */").unwrap();
-        let [a, b, c, d] = 519_u32.to_le_bytes();
-        writeln!(s, "    {a:#04X}, {b:#04X}, {c:#04X}, {d:#04X}, /* opcode */").unwrap();
-        let mut bytes: Vec<u8> = Vec::new();
-        self.write_into_vec(&mut bytes).unwrap();
-        let mut bytes = bytes.into_iter();
-
-        crate::util::write_bytes(&mut s, &mut bytes, 1, "ticket_type", "    ");
-        crate::util::write_bytes(&mut s, &mut bytes, self.message.len() + 1, "message", "    ");
-
-
-        writeln!(s, "] {{").unwrap();
-        writeln!(s, "    versions = \"{}\";", std::env::var("WOWM_TEST_CASE_WORLD_VERSION").unwrap_or("1".to_string())).unwrap();
-        writeln!(s, "}}\n").unwrap();
-
-        Some(s)
-    }
-
     fn size_without_header(&self) -> u32 {
         self.size() as u32
     }
@@ -113,5 +80,108 @@ impl CMSG_GMTICKET_UPDATETEXT {
         1 // ticket_type: GmTicketType
         + self.message.len() + 1 // message: CString
     }
+}
+
+#[cfg(test)]
+mod test {
+    #![allow(clippy::missing_const_for_fn)]
+    use super::*;
+    use super::super::*;
+    use crate::vanilla::opcodes::ClientOpcodeMessage;
+    use crate::vanilla::*;
+
+    const HEADER_SIZE: usize = 2 + 4;
+    const RAW0: [u8; 121] = [ 0x00, 0x77, 0x07, 0x02, 0x00, 0x00, 0x02, 0x54, 0x68,
+         0x69, 0x73, 0x20, 0x69, 0x73, 0x20, 0x74, 0x68, 0x65, 0x20, 0x66, 0x69,
+         0x72, 0x73, 0x74, 0x20, 0x6C, 0x69, 0x6E, 0x65, 0x20, 0x6F, 0x66, 0x20,
+         0x74, 0x68, 0x65, 0x20, 0x74, 0x65, 0x78, 0x74, 0x2E, 0x0A, 0x0A, 0x54,
+         0x68, 0x69, 0x73, 0x20, 0x69, 0x73, 0x20, 0x74, 0x68, 0x65, 0x20, 0x74,
+         0x68, 0x69, 0x72, 0x64, 0x2E, 0x0A, 0x0A, 0x0A, 0x0A, 0x0A, 0x0A, 0x54,
+         0x68, 0x69, 0x73, 0x20, 0x69, 0x73, 0x20, 0x74, 0x68, 0x65, 0x20, 0x6C,
+         0x61, 0x73, 0x74, 0x20, 0x6C, 0x69, 0x6E, 0x65, 0x2E, 0x0A, 0x0A, 0x0A,
+         0x0A, 0x41, 0x42, 0x43, 0x44, 0x45, 0x46, 0x47, 0x48, 0x49, 0x4A, 0x4B,
+         0x4C, 0x4D, 0x4E, 0x4F, 0x50, 0x51, 0x52, 0x53, 0x54, 0x55, 0x56, 0x57,
+         0x58, 0x59, 0x5A, 0x00, ];
+
+    pub(crate) fn expected0() -> CMSG_GMTICKET_UPDATETEXT {
+        CMSG_GMTICKET_UPDATETEXT {
+            ticket_type: GmTicketType::BehaviorHarassment,
+            message: String::from("This is the first line of the text.
+
+This is the third.
+
+
+
+
+
+This is the last line.
+
+
+
+ABCDEFGHIJKLMNOPQRSTUVWXYZ"),
+        }
+
+    }
+
+    // Generated from `wow_message_parser/wowm/world/gamemaster/cmsg_gmticket_updatetext.wowm` line 16.
+    #[cfg(feature = "sync")]
+    #[cfg_attr(feature = "sync", test)]
+    fn cmsg_gmticket_updatetext0() {
+        let expected = expected0();
+        let t = ClientOpcodeMessage::read_unencrypted(&mut std::io::Cursor::new(&RAW0)).unwrap();
+        let t = match t {
+            ClientOpcodeMessage::CMSG_GMTICKET_UPDATETEXT(t) => t,
+            opcode => panic!("incorrect opcode. Expected CMSG_GMTICKET_UPDATETEXT, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(t.size() + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.write_unencrypted_client(&mut std::io::Cursor::new(&mut dest)).unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+    // Generated from `wow_message_parser/wowm/world/gamemaster/cmsg_gmticket_updatetext.wowm` line 16.
+    #[cfg(feature = "tokio")]
+    #[cfg_attr(feature = "tokio", tokio::test)]
+    async fn tokio_cmsg_gmticket_updatetext0() {
+        let expected = expected0();
+        let t = ClientOpcodeMessage::tokio_read_unencrypted(&mut std::io::Cursor::new(&RAW0)).await.unwrap();
+        let t = match t {
+            ClientOpcodeMessage::CMSG_GMTICKET_UPDATETEXT(t) => t,
+            opcode => panic!("incorrect opcode. Expected CMSG_GMTICKET_UPDATETEXT, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(t.size() + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.tokio_write_unencrypted_client(&mut std::io::Cursor::new(&mut dest)).await.unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+    // Generated from `wow_message_parser/wowm/world/gamemaster/cmsg_gmticket_updatetext.wowm` line 16.
+    #[cfg(feature = "async-std")]
+    #[cfg_attr(feature = "async-std", async_std::test)]
+    async fn astd_cmsg_gmticket_updatetext0() {
+        let expected = expected0();
+        let t = ClientOpcodeMessage::astd_read_unencrypted(&mut async_std::io::Cursor::new(&RAW0)).await.unwrap();
+        let t = match t {
+            ClientOpcodeMessage::CMSG_GMTICKET_UPDATETEXT(t) => t,
+            opcode => panic!("incorrect opcode. Expected CMSG_GMTICKET_UPDATETEXT, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(t.size() + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.astd_write_unencrypted_client(&mut async_std::io::Cursor::new(&mut dest)).await.unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
 }
 

@@ -190,7 +190,8 @@ impl crate::Message for CMSG_AUTH_SESSION {
         crate::util::write_bytes(&mut s, &mut bytes, 4, "realm_id", "    ");
         crate::util::write_bytes(&mut s, &mut bytes, 8, "dos_response", "    ");
         crate::util::write_bytes(&mut s, &mut bytes, self.client_proof.len(), "client_proof", "    ");
-        crate::util::write_bytes(&mut s, &mut bytes, self.addon_info.len(), "addon_info", "    ");
+        crate::util::write_bytes(&mut s, &mut bytes, 4, "addon_info_decompressed_size", "    ");
+        crate::util::write_bytes_until_end(&mut s, &mut bytes, "addon_info_compressed_data", "    ");
 
 
         writeln!(s, "] {{").unwrap();

@@ -29,6 +29,16 @@ CMSG have a header of 6 bytes.
 | 0x06 | 1 / - | [GmTicketType](gmtickettype.md) | ticket_type | cmangos does not have this field, vmangos does. |
 | 0x07 | - / - | CString | message |  |
 
+### Examples
+
+#### Example 1
+
+```c
+0, 119, // size
+7, 2, 0, 0, // opcode (519)
+2, // ticket_type: GmTicketType BEHAVIOR_HARASSMENT (2)
+84, 104, 105, 115, 32, 105, 115, 32, 116, 104, 101, 32, 102, 105, 114, 115, 116, 32, 108, 105, 110, 101, 32, 111, 102, 32, 116, 104, 101, 32, 116, 101, 120, 116, 46, 10, 10, 84, 104, 105, 115, 32, 105, 115, 32, 116, 104, 101, 32, 116, 104, 105, 114, 100, 46, 10, 10, 10, 10, 10, 10, 84, 104, 105, 115, 32, 105, 115, 32, 116, 104, 101, 32, 108, 97, 115, 116, 32, 108, 105, 110, 101, 46, 10, 10, 10, 10, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 0, // message: CString
+```
 ## Client Version 2, Client Version 3
 
 No TBC/Wrath emulator has a `GmTicketType` field before `message`, but vmangos does.

@@ -27,3 +27,12 @@ SMSG have a header of 4 bytes.
 | ------ | ----------------- | ---- | ---- | ------- |
 | 0x04 | 4 / - | [GmTicketQueueStatus](gmticketqueuestatus.md) | will_accept_tickets | vmangos: This only disables the ticket UI at client side and is not fully reliable are we sure this is a uint32? Should ask Zor |
 
+### Examples
+
+#### Example 1
+
+```c
+0, 6, // size
+27, 2, // opcode (539)
+1, 0, 0, 0, // will_accept_tickets: GmTicketQueueStatus ENABLED (1)
+```

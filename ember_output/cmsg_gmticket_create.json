@@ -38,6 +38,13 @@
               "type": "uint32"
             },
             {
+              "name": "chat_data_line_times",
+              "type": "u32",
+              "array": {
+                "count_field": "chat_data_line_count"
+              }
+            },
+            {
               "name": "compressed_chat_data",
               "type": "u8",
               "array": {

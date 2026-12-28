@@ -42,6 +42,7 @@
     uint32_t amount_of_zones = 0;
     uint32_t aura_type = 0;
     uint32_t category = 0;
+    uint32_t chat_data_line_count = 0;
     uint32_t chat_type = 0;
     uint32_t cooldown_count = 0;
     uint32_t count = 0;

@@ -217,7 +217,16 @@ fn print_bytes_definition(
         }
 
         Type::Array(array) => {
-            if array.is_byte_array() {
+            if array.compressed() {
+                s.wln(format!(
+                    "crate::util::write_bytes(&mut s, &mut bytes, 4, \"{name}_decompressed_size\", {prefix_text});"
+                ));
+                // Assume that a compressed array will always be the last field in a message
+
+                s.wln(format!(
+                    "crate::util::write_bytes_until_end(&mut s, &mut bytes, \"{name}_compressed_data\", {prefix_text});"
+                ));
+            } else if array.is_byte_array() {
                 s.wln(format!(
                     "crate::util::write_bytes(&mut s, &mut bytes, {var_name}.len(), \"{name}\", {prefix_text});"
                 ));

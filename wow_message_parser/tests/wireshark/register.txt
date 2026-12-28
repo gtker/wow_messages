@@ -976,6 +976,12 @@
                 NULL, HFILL
             }
         },
+        { &hf_woww_chat_data_line_times,
+            { "Chat Data Line Times", "woww.chat.data.line.times",
+                FT_UINT32, BASE_HEX_DEC, NULL, 0,
+                NULL, HFILL
+            }
+        },
         { &hf_woww_chat_notify,
             { "Chat Notify", "woww.chat.notify",
                 FT_UINT8, BASE_HEX_DEC, VALS(e_chat_notify_strings), 0,

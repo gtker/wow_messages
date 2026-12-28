@@ -1,5 +1,15 @@
-#tag_all versions "1 2 3";
-
 smsg SMSG_GMTICKET_UPDATETEXT = 0x0208 {
     GmTicketResponse response;
+} {
+    versions = "1 2 3";
+}
+
+test SMSG_GMTICKET_UPDATETEXT {
+    response = UPDATE_SUCCESS;
+} [
+    0x00, 0x06, /* size */
+    0x08, 0x02, /* opcode */
+    0x04, 0x00, 0x00, 0x00, /* response */
+] {
+    versions = "1.12";
 }

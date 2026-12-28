@@ -15,6 +15,7 @@ use crate::tbc::{
 ///     CString reserved_for_future_use;
 ///     if (category == BEHAVIOR_HARASSMENT) {
 ///         u32 chat_data_line_count;
+///         u32[chat_data_line_count] chat_data_line_times;
 ///         u8[-] compressed_chat_data;
 ///     }
 /// }
@@ -33,7 +34,7 @@ pub struct CMSG_GMTICKET_CREATE {
 impl crate::private::Sealed for CMSG_GMTICKET_CREATE {}
 impl CMSG_GMTICKET_CREATE {
     fn read_inner(mut r: &mut &[u8], body_size: u32) -> Result<Self, crate::errors::ParseErrorKind> {
-        if !(19..=73752).contains(&body_size) {
+        if !(19..=10240).contains(&body_size) {
             return Err(crate::errors::ParseErrorKind::InvalidSize);
         }
 
@@ -65,6 +66,21 @@ impl CMSG_GMTICKET_CREATE {
                 // chat_data_line_count: u32
                 let chat_data_line_count = crate::util::read_u32_le(&mut r)?;
 
+                // chat_data_line_times: u32[chat_data_line_count]
+                let chat_data_line_times = {
+                    let mut chat_data_line_times = Vec::with_capacity(chat_data_line_count as usize);
+
+                    let allocation_size = u64::from(chat_data_line_count) * 4;
+                    if allocation_size > crate::errors::MAX_ALLOCATION_SIZE {
+                        return Err(crate::errors::ParseErrorKind::AllocationTooLargeError(allocation_size));
+                    }
+
+                    for _ in 0..chat_data_line_count {
+                        chat_data_line_times.push(crate::util::read_u32_le(&mut r)?);
+                    }
+                    chat_data_line_times
+                };
+
                 // compressed_chat_data: u8[-]
                 let compressed_chat_data = {
                     let compressed_chat_data_decompressed_size = crate::util::read_u32_le(&mut r)?;
@@ -84,6 +100,7 @@ impl CMSG_GMTICKET_CREATE {
                         + message.len() + 1 // message: CString
                         + reserved_for_future_use.len() + 1 // reserved_for_future_use: CString
                         + 4 // chat_data_line_count: u32
+                        + chat_data_line_times.len() * core::mem::size_of::<u32>() // chat_data_line_times: u32[chat_data_line_count]
                     };
                     current_size += 4; // compressed_chat_data_decompressed_size: u32
                     let mut compressed_chat_data = Vec::with_capacity(body_size as usize - current_size);
@@ -94,7 +111,7 @@ impl CMSG_GMTICKET_CREATE {
                 };
 
                 CMSG_GMTICKET_CREATE_GmTicketType::BehaviorHarassment {
-                    chat_data_line_count,
+                    chat_data_line_times,
                     compressed_chat_data,
                 }
             }
@@ -176,10 +193,15 @@ impl crate::Message for CMSG_GMTICKET_CREATE {
         writeln!(s, "    reserved_for_future_use = \"{}\";", self.reserved_for_future_use).unwrap();
         match &self.category {
             crate::tbc::CMSG_GMTICKET_CREATE_GmTicketType::BehaviorHarassment {
-                chat_data_line_count,
+                chat_data_line_times,
                 compressed_chat_data,
             } => {
-                writeln!(s, "    chat_data_line_count = {};", chat_data_line_count).unwrap();
+                writeln!(s, "    chat_data_line_count = {};", chat_data_line_times.len()).unwrap();
+                writeln!(s, "    chat_data_line_times = [").unwrap();
+                for v in chat_data_line_times.as_slice() {
+                    write!(s, "{v:#04X}, ").unwrap();
+                }
+                writeln!(s, "    ];").unwrap();
                 writeln!(s, "    compressed_chat_data = [").unwrap();
                 for v in compressed_chat_data.as_slice() {
                     write!(s, "{v:#04X}, ").unwrap();
@@ -211,11 +233,19 @@ impl crate::Message for CMSG_GMTICKET_CREATE {
         crate::util::write_bytes(&mut s, &mut bytes, self.reserved_for_future_use.len() + 1, "reserved_for_future_use", "    ");
         match &self.category {
             crate::tbc::CMSG_GMTICKET_CREATE_GmTicketType::BehaviorHarassment {
-                chat_data_line_count,
+                chat_data_line_times,
                 compressed_chat_data,
             } => {
                 crate::util::write_bytes(&mut s, &mut bytes, 4, "chat_data_line_count", "    ");
-                crate::util::write_bytes(&mut s, &mut bytes, compressed_chat_data.len(), "compressed_chat_data", "    ");
+                if !chat_data_line_times.is_empty() {
+                    writeln!(s, "    /* chat_data_line_times: u32[chat_data_line_count] start */").unwrap();
+                    for (i, v) in chat_data_line_times.iter().enumerate() {
+                        crate::util::write_bytes(&mut s, &mut bytes, 4, &format!("chat_data_line_times {i}"), "    ");
+                    }
+                    writeln!(s, "    /* chat_data_line_times: u32[chat_data_line_count] end */").unwrap();
+                }
+                crate::util::write_bytes(&mut s, &mut bytes, 4, "compressed_chat_data_decompressed_size", "    ");
+                crate::util::write_bytes_until_end(&mut s, &mut bytes, "compressed_chat_data_compressed_data", "    ");
             }
             _ => {}
         }
@@ -259,11 +289,16 @@ impl crate::Message for CMSG_GMTICKET_CREATE {
 
         match &self.category {
             CMSG_GMTICKET_CREATE_GmTicketType::BehaviorHarassment {
-                chat_data_line_count,
+                chat_data_line_times,
                 compressed_chat_data,
             } => {
                 // chat_data_line_count: u32
-                w.write_all(&chat_data_line_count.to_le_bytes())?;
+                w.write_all(&(chat_data_line_times.len() as u32).to_le_bytes())?;
+
+                // chat_data_line_times: u32[chat_data_line_count]
+                for i in chat_data_line_times.iter() {
+                    w.write_all(&i.to_le_bytes())?;
+                }
 
                 // compressed_chat_data: u8[-]
                 let decompressed_size: u32 = 1 * compressed_chat_data.len() as u32;
@@ -442,7 +477,7 @@ pub enum CMSG_GMTICKET_CREATE_GmTicketType {
     NotSet,
     Stuck,
     BehaviorHarassment {
-        chat_data_line_count: u32,
+        chat_data_line_times: Vec<u32>,
         compressed_chat_data: Vec<u8>,
     },
     Guild,
@@ -581,11 +616,12 @@ impl CMSG_GMTICKET_CREATE_GmTicketType {
     pub(crate) fn size(&self) -> usize {
         match self {
             Self::BehaviorHarassment {
+                chat_data_line_times,
                 compressed_chat_data,
-                ..
             } => {
                 1
                 + 4 // chat_data_line_count: u32
+                + chat_data_line_times.len() * core::mem::size_of::<u32>() // chat_data_line_times: u32[chat_data_line_count]
                 + crate::util::zlib_compressed_size(compressed_chat_data) + 4 // compressed_chat_data: u8[-]
             }
             _ => 1,

@@ -33,6 +33,20 @@ SMSG have a header of 4 bytes.
 | 0x08 | 4 / Little | u32 | decompressed_size |  |
 | 0x0C | ? / - | u8[-] | compressed_data |  |
 
+### Examples
+
+#### Example 1
+
+```c
+0, 76, // size
+12, 2, // opcode (524)
+6, 0, 0, 0, // data_type: u32
+106, 0, 0, 0, // decompressed_size: u32
+120, 156, 115, 43, 74, 204, 77, 181, 82, 8, 74, 204, 76, 113, 47, 202, 47, 45, 112, 
+42, 45, 41, 201, 207, 51, 228, 114, 3, 137, 251, 164, 150, 165, 230, 88, 41, 24, 
+154, 113, 69, 0, 73, 75, 174, 72, 43, 5, 93, 67, 115, 115, 136, 36, 134, 38, 35, 
+60, 154, 44, 141, 184, 0, 22, 40, 31, 203, // compressed_data: u8[-]
+```
 ## Client Version 2.4.3, Client Version 3
 
 Sent as response to [CMSG_REQUEST_ACCOUNT_DATA](./cmsg_request_account_data.md)

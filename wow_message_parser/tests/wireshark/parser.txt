@@ -680,7 +680,10 @@
             add_cstring(ptv, &hf_woww_message);
             add_cstring(ptv, &hf_woww_reserved_for_future_use);
             if (category == GM_TICKET_TYPE_BEHAVIOR_HARASSMENT) {
-                ptvcursor_add(ptv, hf_woww_chat_data_line_count, 4, ENC_LITTLE_ENDIAN);
+                ptvcursor_add_ret_uint(ptv, hf_woww_chat_data_line_count, 4, ENC_LITTLE_ENDIAN, &chat_data_line_count);
+                for (uint32_t i1 = 0; i1 < chat_data_line_count; ++i1) {
+                    ptvcursor_add(ptv, hf_woww_chat_data_line_times, 4, ENC_LITTLE_ENDIAN);
+                }
                 ptvcursor_add(ptv, hf_woww_decompressed_size, 4, ENC_LITTLE_ENDIAN);
                 compressed_tvb = tvb_child_uncompress_zlib(ptvcursor_tvbuff(ptv), ptvcursor_tvbuff(ptv), ptvcursor_current_offset(ptv), offset_packet_end - ptvcursor_current_offset(ptv));
                 if (compressed_tvb != NULL) {

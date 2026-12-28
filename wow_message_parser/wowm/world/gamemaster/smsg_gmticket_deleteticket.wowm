@@ -1,5 +1,15 @@
-#tag_all versions "1 2 3";
-
 smsg SMSG_GMTICKET_DELETETICKET = 0x0218 {
     GmTicketResponse response;
+} {
+    versions = "1 2 3";
+}
+
+test SMSG_GMTICKET_DELETETICKET {
+    response = TICKET_DELETED;
+} [
+    0x00, 0x06, /* size */
+    0x18, 0x02, /* opcode */
+    0x09, 0x00, 0x00, 0x00, /* response */
+] {
+    versions = "1.12";
 }

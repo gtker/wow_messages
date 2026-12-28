@@ -60,45 +60,6 @@ impl crate::Message for SMSG_UPDATE_ACCOUNT_DATA {
         "SMSG_UPDATE_ACCOUNT_DATA"
     }
 
-    #[cfg(feature = "print-testcase")]
-    fn to_test_case_string(&self) -> Option<String> {
-        use std::fmt::Write;
-        use crate::traits::Message;
-
-        let mut s = String::new();
-
-        writeln!(s, "test SMSG_UPDATE_ACCOUNT_DATA {{").unwrap();
-        // Members
-        writeln!(s, "    data_type = {};", self.data_type).unwrap();
-        writeln!(s, "    decompressed_size = {};", self.decompressed_size).unwrap();
-        writeln!(s, "    compressed_data = [").unwrap();
-        for v in self.compressed_data.as_slice() {
-            write!(s, "{v:#04X}, ").unwrap();
-        }
-        writeln!(s, "    ];").unwrap();
-
-        writeln!(s, "}} [").unwrap();
-
-        let [a, b] = (u16::try_from(self.size() + 2).unwrap()).to_be_bytes();
-        writeln!(s, "    {a:#04X}, {b:#04X}, /* size */").unwrap();
-        let [a, b] = 524_u16.to_le_bytes();
-        writeln!(s, "    {a:#04X}, {b:#04X}, /* opcode */").unwrap();
-        let mut bytes: Vec<u8> = Vec::new();
-        self.write_into_vec(&mut bytes).unwrap();
-        let mut bytes = bytes.into_iter();
-
-        crate::util::write_bytes(&mut s, &mut bytes, 4, "data_type", "    ");
-        crate::util::write_bytes(&mut s, &mut bytes, 4, "decompressed_size", "    ");
-        crate::util::write_bytes(&mut s, &mut bytes, self.compressed_data.len(), "compressed_data", "    ");
-
-
-        writeln!(s, "] {{").unwrap();
-        writeln!(s, "    versions = \"{}\";", std::env::var("WOWM_TEST_CASE_WORLD_VERSION").unwrap_or("1".to_string())).unwrap();
-        writeln!(s, "}}\n").unwrap();
-
-        Some(s)
-    }
-
     fn size_without_header(&self) -> u32 {
         self.size() as u32
     }
@@ -133,5 +94,99 @@ impl SMSG_UPDATE_ACCOUNT_DATA {
         + 4 // decompressed_size: u32
         + self.compressed_data.len() * core::mem::size_of::<u8>() // compressed_data: u8[-]
     }
+}
+
+#[cfg(test)]
+mod test {
+    #![allow(clippy::missing_const_for_fn)]
+    use super::*;
+    use super::super::*;
+    use crate::vanilla::opcodes::ServerOpcodeMessage;
+    use crate::vanilla::*;
+
+    const HEADER_SIZE: usize = 2 + 2;
+    const RAW0: [u8; 78] = [ 0x00, 0x4C, 0x0C, 0x02, 0x06, 0x00, 0x00, 0x00, 0x6A,
+         0x00, 0x00, 0x00, 0x78, 0x9C, 0x73, 0x2B, 0x4A, 0xCC, 0x4D, 0xB5, 0x52,
+         0x08, 0x4A, 0xCC, 0x4C, 0x71, 0x2F, 0xCA, 0x2F, 0x2D, 0x70, 0x2A, 0x2D,
+         0x29, 0xC9, 0xCF, 0x33, 0xE4, 0x72, 0x03, 0x89, 0xFB, 0xA4, 0x96, 0xA5,
+         0xE6, 0x58, 0x29, 0x18, 0x9A, 0x71, 0x45, 0x00, 0x49, 0x4B, 0xAE, 0x48,
+         0x2B, 0x05, 0x5D, 0x43, 0x73, 0x73, 0x88, 0x24, 0x86, 0x26, 0x23, 0x3C,
+         0x9A, 0x2C, 0x8D, 0xB8, 0x00, 0x16, 0x28, 0x1F, 0xCB, ];
+
+    pub(crate) fn expected0() -> SMSG_UPDATE_ACCOUNT_DATA {
+        SMSG_UPDATE_ACCOUNT_DATA {
+            data_type: 0x6,
+            decompressed_size: 0x6A,
+            compressed_data: vec![ 0x78, 0x9C, 0x73, 0x2B, 0x4A, 0xCC, 0x4D, 0xB5,
+                 0x52, 0x08, 0x4A, 0xCC, 0x4C, 0x71, 0x2F, 0xCA, 0x2F, 0x2D, 0x70,
+                 0x2A, 0x2D, 0x29, 0xC9, 0xCF, 0x33, 0xE4, 0x72, 0x03, 0x89, 0xFB,
+                 0xA4, 0x96, 0xA5, 0xE6, 0x58, 0x29, 0x18, 0x9A, 0x71, 0x45, 0x00,
+                 0x49, 0x4B, 0xAE, 0x48, 0x2B, 0x05, 0x5D, 0x43, 0x73, 0x73, 0x88,
+                 0x24, 0x86, 0x26, 0x23, 0x3C, 0x9A, 0x2C, 0x8D, 0xB8, 0x00, 0x16,
+                 0x28, 0x1F, 0xCB, ],
+        }
+
+    }
+
+    // Generated from `wow_message_parser/wowm/world/login_logout/smsg_update_account_data.wowm` line 22.
+    #[cfg(feature = "sync")]
+    #[cfg_attr(feature = "sync", test)]
+    fn smsg_update_account_data0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::read_unencrypted(&mut std::io::Cursor::new(&RAW0)).unwrap();
+        let t = match t {
+            ServerOpcodeMessage::SMSG_UPDATE_ACCOUNT_DATA(t) => t,
+            opcode => panic!("incorrect opcode. Expected SMSG_UPDATE_ACCOUNT_DATA, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(t.size() + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.write_unencrypted_server(&mut std::io::Cursor::new(&mut dest)).unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+    // Generated from `wow_message_parser/wowm/world/login_logout/smsg_update_account_data.wowm` line 22.
+    #[cfg(feature = "tokio")]
+    #[cfg_attr(feature = "tokio", tokio::test)]
+    async fn tokio_smsg_update_account_data0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::tokio_read_unencrypted(&mut std::io::Cursor::new(&RAW0)).await.unwrap();
+        let t = match t {
+            ServerOpcodeMessage::SMSG_UPDATE_ACCOUNT_DATA(t) => t,
+            opcode => panic!("incorrect opcode. Expected SMSG_UPDATE_ACCOUNT_DATA, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(t.size() + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.tokio_write_unencrypted_server(&mut std::io::Cursor::new(&mut dest)).await.unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+    // Generated from `wow_message_parser/wowm/world/login_logout/smsg_update_account_data.wowm` line 22.
+    #[cfg(feature = "async-std")]
+    #[cfg_attr(feature = "async-std", async_std::test)]
+    async fn astd_smsg_update_account_data0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::astd_read_unencrypted(&mut async_std::io::Cursor::new(&RAW0)).await.unwrap();
+        let t = match t {
+            ServerOpcodeMessage::SMSG_UPDATE_ACCOUNT_DATA(t) => t,
+            opcode => panic!("incorrect opcode. Expected SMSG_UPDATE_ACCOUNT_DATA, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(t.size() + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.astd_write_unencrypted_server(&mut async_std::io::Cursor::new(&mut dest)).await.unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
 }
 
