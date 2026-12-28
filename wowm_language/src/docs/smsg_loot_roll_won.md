@@ -41,6 +41,22 @@ SMSG have a header of 4 bytes.
 | 0x24 | 1 / - | u8 | winning_roll | rollnumber related to SMSG_LOOT_ROLL |
 | 0x25 | 1 / - | [RollVote](rollvote.md) | vote | Rolltype related to SMSG_LOOT_ROLL |
 
+### Examples
+
+#### Example 1
+
+```c
+0, 36, // size
+159, 2, // opcode (671)
+7, 222, 0, 69, 47, 0, 48, 241, // looted_target: Guid
+2, 0, 0, 0, // loot_slot: u32
+224, 65, 0, 0, // item: Item
+0, 0, 0, 0, // item_random_suffix: u32
+0, 0, 0, 0, // item_random_property_id: u32
+2, 0, 0, 0, 0, 0, 0, 0, // winning_player: Guid
+35, // winning_roll: u8
+1, // vote: RollVote NEED (1)
+```
 ## Client Version 2, Client Version 3
 
 ### Wowm Representation

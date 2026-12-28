@@ -1,6 +1,18 @@
-#tag_all versions "1 2 3";
-
 smsg SMSG_ITEM_COOLDOWN = 0x00B0 {
     Guid guid;
     Spell id;
+} {
+    versions = "1 2 3";
+}
+
+test SMSG_ITEM_COOLDOWN {
+    guid = 4611686018427387998;
+    id = 265;
+} [
+    0x00, 0x0E, /* size */
+    0xB0, 0x00, /* opcode */
+    0x5E, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x40, /* guid */
+    0x09, 0x01, 0x00, 0x00, /* id */
+] {
+    versions = "1.12";
 }

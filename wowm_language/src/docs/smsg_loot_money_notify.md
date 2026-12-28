@@ -27,6 +27,15 @@ SMSG have a header of 4 bytes.
 | ------ | ----------------- | ---- | ---- | ------- |
 | 0x04 | 4 / Little | u32 | amount |  |
 
+### Examples
+
+#### Example 1
+
+```c
+0, 6, // size
+99, 1, // opcode (355)
+29, 1, 0, 0, // amount: u32
+```
 ## Client Version 3.3.5
 
 ### Wowm Representation

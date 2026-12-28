@@ -32,3 +32,23 @@ smsg SMSG_LOOT_START_ROLL = 0x02A1 {
 } {
     versions = "3.3.5";
 }
+
+test SMSG_LOOT_START_ROLL {
+    creature = 17379391165043891719;
+    loot_slot = 2;
+    item = 16864;
+    item_random_suffix = 0;
+    item_random_property_id = 0;
+    countdown_time = 60000;
+} [
+    0x00, 0x1E, /* size */
+    0xA1, 0x02, /* opcode */
+    0x07, 0xDE, 0x00, 0x45, 0x2F, 0x00, 0x30, 0xF1, /* creature */
+    0x02, 0x00, 0x00, 0x00, /* loot_slot */
+    0xE0, 0x41, 0x00, 0x00, /* item */
+    0x00, 0x00, 0x00, 0x00, /* item_random_suffix */
+    0x00, 0x00, 0x00, 0x00, /* item_random_property_id */
+    0x60, 0xEA, 0x00, 0x00, /* countdown_time */
+] {
+    versions = "1.12";
+}

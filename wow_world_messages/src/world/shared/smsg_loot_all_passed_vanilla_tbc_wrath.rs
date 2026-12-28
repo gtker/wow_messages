@@ -2,7 +2,7 @@ use std::io::{Read, Write};
 
 use crate::Guid;
 
-/// Auto generated from the original `wowm` in file [`wow_message_parser/wowm/world/loot/smsg_loot_all_passed.wowm:3`](https://github.com/gtker/wow_messages/tree/main/wow_message_parser/wowm/world/loot/smsg_loot_all_passed.wowm#L3):
+/// Auto generated from the original `wowm` in file [`wow_message_parser/wowm/world/loot/smsg_loot_all_passed.wowm:1`](https://github.com/gtker/wow_messages/tree/main/wow_message_parser/wowm/world/loot/smsg_loot_all_passed.wowm#L1):
 /// ```text
 /// smsg SMSG_LOOT_ALL_PASSED = 0x029E {
 ///     Guid looted_target;
@@ -63,45 +63,6 @@ impl crate::Message for SMSG_LOOT_ALL_PASSED {
         "SMSG_LOOT_ALL_PASSED"
     }
 
-    #[cfg(feature = "print-testcase")]
-    fn to_test_case_string(&self) -> Option<String> {
-        use std::fmt::Write;
-        use crate::traits::Message;
-
-        let mut s = String::new();
-
-        writeln!(s, "test SMSG_LOOT_ALL_PASSED {{").unwrap();
-        // Members
-        writeln!(s, "    looted_target = {};", self.looted_target.guid()).unwrap();
-        writeln!(s, "    loot_slot = {};", self.loot_slot).unwrap();
-        writeln!(s, "    item = {};", self.item).unwrap();
-        writeln!(s, "    item_random_property_id = {};", self.item_random_property_id).unwrap();
-        writeln!(s, "    item_random_suffix_id = {};", self.item_random_suffix_id).unwrap();
-
-        writeln!(s, "}} [").unwrap();
-
-        let [a, b] = 26_u16.to_be_bytes();
-        writeln!(s, "    {a:#04X}, {b:#04X}, /* size */").unwrap();
-        let [a, b] = 670_u16.to_le_bytes();
-        writeln!(s, "    {a:#04X}, {b:#04X}, /* opcode */").unwrap();
-        let mut bytes: Vec<u8> = Vec::new();
-        self.write_into_vec(&mut bytes).unwrap();
-        let mut bytes = bytes.into_iter();
-
-        crate::util::write_bytes(&mut s, &mut bytes, 8, "looted_target", "    ");
-        crate::util::write_bytes(&mut s, &mut bytes, 4, "loot_slot", "    ");
-        crate::util::write_bytes(&mut s, &mut bytes, 4, "item", "    ");
-        crate::util::write_bytes(&mut s, &mut bytes, 4, "item_random_property_id", "    ");
-        crate::util::write_bytes(&mut s, &mut bytes, 4, "item_random_suffix_id", "    ");
-
-
-        writeln!(s, "] {{").unwrap();
-        writeln!(s, "    versions = \"{}\";", std::env::var("WOWM_TEST_CASE_WORLD_VERSION").unwrap_or("1 2 3".to_string())).unwrap();
-        writeln!(s, "}}\n").unwrap();
-
-        Some(s)
-    }
-
     fn size_without_header(&self) -> u32 {
         24
     }
@@ -139,4 +100,265 @@ impl crate::tbc::ServerMessage for SMSG_LOOT_ALL_PASSED {}
 
 #[cfg(feature = "wrath")]
 impl crate::wrath::ServerMessage for SMSG_LOOT_ALL_PASSED {}
+
+#[cfg(all(feature = "vanilla", test))]
+mod test_vanilla {
+    #![allow(clippy::missing_const_for_fn)]
+    use super::*;
+    use super::super::*;
+    use crate::vanilla::opcodes::ServerOpcodeMessage;
+    use crate::Guid;
+    use crate::vanilla::*;
+
+    const HEADER_SIZE: usize = 2 + 2;
+    const RAW0: [u8; 28] = [ 0x00, 0x1A, 0x9E, 0x02, 0xDC, 0xDD, 0x00, 0x91, 0x2D,
+         0x00, 0x30, 0xF1, 0x00, 0x00, 0x00, 0x00, 0x73, 0x42, 0x00, 0x00, 0x00,
+         0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, ];
+
+    pub(crate) fn expected0() -> SMSG_LOOT_ALL_PASSED {
+        SMSG_LOOT_ALL_PASSED {
+            looted_target: Guid::new(0xF130002D9100DDDC),
+            loot_slot: 0x0,
+            item: 0x4273,
+            item_random_property_id: 0x0,
+            item_random_suffix_id: 0x0,
+        }
+
+    }
+
+    // Generated from `wow_message_parser/wowm/world/loot/smsg_loot_all_passed.wowm` line 12.
+    #[cfg(feature = "sync")]
+    #[cfg_attr(feature = "sync", test)]
+    fn smsg_loot_all_passed0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::read_unencrypted(&mut std::io::Cursor::new(&RAW0)).unwrap();
+        let t = match t {
+            ServerOpcodeMessage::SMSG_LOOT_ALL_PASSED(t) => t,
+            opcode => panic!("incorrect opcode. Expected SMSG_LOOT_ALL_PASSED, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(24 + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.write_unencrypted_server(&mut std::io::Cursor::new(&mut dest)).unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+    // Generated from `wow_message_parser/wowm/world/loot/smsg_loot_all_passed.wowm` line 12.
+    #[cfg(feature = "tokio")]
+    #[cfg_attr(feature = "tokio", tokio::test)]
+    async fn tokio_smsg_loot_all_passed0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::tokio_read_unencrypted(&mut std::io::Cursor::new(&RAW0)).await.unwrap();
+        let t = match t {
+            ServerOpcodeMessage::SMSG_LOOT_ALL_PASSED(t) => t,
+            opcode => panic!("incorrect opcode. Expected SMSG_LOOT_ALL_PASSED, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(24 + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.tokio_write_unencrypted_server(&mut std::io::Cursor::new(&mut dest)).await.unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+    // Generated from `wow_message_parser/wowm/world/loot/smsg_loot_all_passed.wowm` line 12.
+    #[cfg(feature = "async-std")]
+    #[cfg_attr(feature = "async-std", async_std::test)]
+    async fn astd_smsg_loot_all_passed0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::astd_read_unencrypted(&mut async_std::io::Cursor::new(&RAW0)).await.unwrap();
+        let t = match t {
+            ServerOpcodeMessage::SMSG_LOOT_ALL_PASSED(t) => t,
+            opcode => panic!("incorrect opcode. Expected SMSG_LOOT_ALL_PASSED, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(24 + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.astd_write_unencrypted_server(&mut async_std::io::Cursor::new(&mut dest)).await.unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+}
+
+#[cfg(all(feature = "tbc", test))]
+mod test_tbc {
+    #![allow(clippy::missing_const_for_fn)]
+    use super::*;
+    use super::super::*;
+    use crate::tbc::opcodes::ServerOpcodeMessage;
+    use crate::Guid;
+    use crate::tbc::*;
+
+    const HEADER_SIZE: usize = 2 + 2;
+    const RAW0: [u8; 28] = [ 0x00, 0x1A, 0x9E, 0x02, 0xDC, 0xDD, 0x00, 0x91, 0x2D,
+         0x00, 0x30, 0xF1, 0x00, 0x00, 0x00, 0x00, 0x73, 0x42, 0x00, 0x00, 0x00,
+         0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, ];
+
+    pub(crate) fn expected0() -> SMSG_LOOT_ALL_PASSED {
+        SMSG_LOOT_ALL_PASSED {
+            looted_target: Guid::new(0xF130002D9100DDDC),
+            loot_slot: 0x0,
+            item: 0x4273,
+            item_random_property_id: 0x0,
+            item_random_suffix_id: 0x0,
+        }
+
+    }
+
+    // Generated from `wow_message_parser/wowm/world/loot/smsg_loot_all_passed.wowm` line 12.
+    #[cfg(feature = "sync")]
+    #[cfg_attr(feature = "sync", test)]
+    fn smsg_loot_all_passed0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::read_unencrypted(&mut std::io::Cursor::new(&RAW0)).unwrap();
+        let t = match t {
+            ServerOpcodeMessage::SMSG_LOOT_ALL_PASSED(t) => t,
+            opcode => panic!("incorrect opcode. Expected SMSG_LOOT_ALL_PASSED, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(24 + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.write_unencrypted_server(&mut std::io::Cursor::new(&mut dest)).unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+    // Generated from `wow_message_parser/wowm/world/loot/smsg_loot_all_passed.wowm` line 12.
+    #[cfg(feature = "tokio")]
+    #[cfg_attr(feature = "tokio", tokio::test)]
+    async fn tokio_smsg_loot_all_passed0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::tokio_read_unencrypted(&mut std::io::Cursor::new(&RAW0)).await.unwrap();
+        let t = match t {
+            ServerOpcodeMessage::SMSG_LOOT_ALL_PASSED(t) => t,
+            opcode => panic!("incorrect opcode. Expected SMSG_LOOT_ALL_PASSED, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(24 + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.tokio_write_unencrypted_server(&mut std::io::Cursor::new(&mut dest)).await.unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+    // Generated from `wow_message_parser/wowm/world/loot/smsg_loot_all_passed.wowm` line 12.
+    #[cfg(feature = "async-std")]
+    #[cfg_attr(feature = "async-std", async_std::test)]
+    async fn astd_smsg_loot_all_passed0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::astd_read_unencrypted(&mut async_std::io::Cursor::new(&RAW0)).await.unwrap();
+        let t = match t {
+            ServerOpcodeMessage::SMSG_LOOT_ALL_PASSED(t) => t,
+            opcode => panic!("incorrect opcode. Expected SMSG_LOOT_ALL_PASSED, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(24 + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.astd_write_unencrypted_server(&mut async_std::io::Cursor::new(&mut dest)).await.unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+}
+
+#[cfg(all(feature = "wrath", test))]
+mod test_wrath {
+    #![allow(clippy::missing_const_for_fn)]
+    use super::*;
+    use super::super::*;
+    use crate::wrath::opcodes::ServerOpcodeMessage;
+    use crate::Guid;
+    use crate::wrath::*;
+
+    const HEADER_SIZE: usize = 2 + 2;
+    const RAW0: [u8; 28] = [ 0x00, 0x1A, 0x9E, 0x02, 0xDC, 0xDD, 0x00, 0x91, 0x2D,
+         0x00, 0x30, 0xF1, 0x00, 0x00, 0x00, 0x00, 0x73, 0x42, 0x00, 0x00, 0x00,
+         0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, ];
+
+    pub(crate) fn expected0() -> SMSG_LOOT_ALL_PASSED {
+        SMSG_LOOT_ALL_PASSED {
+            looted_target: Guid::new(0xF130002D9100DDDC),
+            loot_slot: 0x0,
+            item: 0x4273,
+            item_random_property_id: 0x0,
+            item_random_suffix_id: 0x0,
+        }
+
+    }
+
+    // Generated from `wow_message_parser/wowm/world/loot/smsg_loot_all_passed.wowm` line 12.
+    #[cfg(feature = "sync")]
+    #[cfg_attr(feature = "sync", test)]
+    fn smsg_loot_all_passed0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::read_unencrypted(&mut std::io::Cursor::new(&RAW0)).unwrap();
+        let t = match t {
+            ServerOpcodeMessage::SMSG_LOOT_ALL_PASSED(t) => t,
+            opcode => panic!("incorrect opcode. Expected SMSG_LOOT_ALL_PASSED, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(24 + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.write_unencrypted_server(&mut std::io::Cursor::new(&mut dest)).unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+    // Generated from `wow_message_parser/wowm/world/loot/smsg_loot_all_passed.wowm` line 12.
+    #[cfg(feature = "tokio")]
+    #[cfg_attr(feature = "tokio", tokio::test)]
+    async fn tokio_smsg_loot_all_passed0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::tokio_read_unencrypted(&mut std::io::Cursor::new(&RAW0)).await.unwrap();
+        let t = match t {
+            ServerOpcodeMessage::SMSG_LOOT_ALL_PASSED(t) => t,
+            opcode => panic!("incorrect opcode. Expected SMSG_LOOT_ALL_PASSED, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(24 + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.tokio_write_unencrypted_server(&mut std::io::Cursor::new(&mut dest)).await.unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+    // Generated from `wow_message_parser/wowm/world/loot/smsg_loot_all_passed.wowm` line 12.
+    #[cfg(feature = "async-std")]
+    #[cfg_attr(feature = "async-std", async_std::test)]
+    async fn astd_smsg_loot_all_passed0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::astd_read_unencrypted(&mut async_std::io::Cursor::new(&RAW0)).await.unwrap();
+        let t = match t {
+            ServerOpcodeMessage::SMSG_LOOT_ALL_PASSED(t) => t,
+            opcode => panic!("incorrect opcode. Expected SMSG_LOOT_ALL_PASSED, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(24 + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.astd_write_unencrypted_server(&mut async_std::io::Cursor::new(&mut dest)).await.unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+}
 

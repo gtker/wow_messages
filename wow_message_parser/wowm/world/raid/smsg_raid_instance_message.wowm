@@ -43,3 +43,17 @@ smsg SMSG_RAID_INSTANCE_MESSAGE = 0x02FA {
 } {
     versions = "3.3.5";
 }
+
+test SMSG_RAID_INSTANCE_MESSAGE {
+    message_type = WELCOME;
+    map = MOLTEN_CORE;
+    time_left = 228211;
+} [
+    0x00, 0x0E, /* size */
+    0xFA, 0x02, /* opcode */
+    0x04, 0x00, 0x00, 0x00, /* message_type */
+    0x99, 0x01, 0x00, 0x00, /* map */
+    0x73, 0x7B, 0x03, 0x00, /* time_left */
+] {
+    versions = "1.12";
+}

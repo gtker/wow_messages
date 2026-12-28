@@ -1,6 +1,18 @@
-#tag_all versions "1 2 3";
-
 cmsg CMSG_ITEM_NAME_QUERY = 0x02C4 {
     Item item;
     Guid guid;
+} {
+    versions = "1 2 3";
+}
+
+test CMSG_ITEM_NAME_QUERY {
+    item = 16811;
+    guid = 0;
+} [
+    0x00, 0x10, /* size */
+    0xC4, 0x02, 0x00, 0x00, /* opcode */
+    0xAB, 0x41, 0x00, 0x00, /* item */
+    0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, /* guid */
+] {
+    versions = "1.12";
 }

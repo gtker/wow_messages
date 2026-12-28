@@ -34,3 +34,27 @@ smsg SMSG_LOOT_ROLL = 0x02A2 {
 } {
     versions = "2.4.3 3";
 }
+
+test SMSG_LOOT_ROLL {
+    creature = 17379391165043891719;
+    loot_slot = 2;
+    player = 3;
+    item = 16864;
+    item_random_suffix = 0;
+    item_random_property_id = 0;
+    roll_number = 128;
+    vote = GREED;
+} [
+    0x00, 0x24, /* size */
+    0xA2, 0x02, /* opcode */
+    0x07, 0xDE, 0x00, 0x45, 0x2F, 0x00, 0x30, 0xF1, /* creature */
+    0x02, 0x00, 0x00, 0x00, /* loot_slot */
+    0x03, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, /* player */
+    0xE0, 0x41, 0x00, 0x00, /* item */
+    0x00, 0x00, 0x00, 0x00, /* item_random_suffix */
+    0x00, 0x00, 0x00, 0x00, /* item_random_property_id */
+    0x80, /* roll_number */
+    0x02, /* vote */
+] {
+    versions = "1.12";
+}

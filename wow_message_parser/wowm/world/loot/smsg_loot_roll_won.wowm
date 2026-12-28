@@ -29,3 +29,27 @@ smsg SMSG_LOOT_ROLL_WON = 0x029F {
 } {
     versions = "2 3";
 }
+
+test SMSG_LOOT_ROLL_WON {
+    looted_target = 17379391165043891719;
+    loot_slot = 2;
+    item = 16864;
+    item_random_suffix = 0;
+    item_random_property_id = 0;
+    winning_player = 2;
+    winning_roll = 35;
+    vote = NEED;
+} [
+    0x00, 0x24, /* size */
+    0x9F, 0x02, /* opcode */
+    0x07, 0xDE, 0x00, 0x45, 0x2F, 0x00, 0x30, 0xF1, /* looted_target */
+    0x02, 0x00, 0x00, 0x00, /* loot_slot */
+    0xE0, 0x41, 0x00, 0x00, /* item */
+    0x00, 0x00, 0x00, 0x00, /* item_random_suffix */
+    0x00, 0x00, 0x00, 0x00, /* item_random_property_id */
+    0x02, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, /* winning_player */
+    0x23, /* winning_roll */
+    0x01, /* vote */
+] {
+    versions = "1.12";
+}

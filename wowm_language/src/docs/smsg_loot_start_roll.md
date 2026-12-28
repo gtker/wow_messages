@@ -37,6 +37,20 @@ SMSG have a header of 4 bytes.
 | 0x18 | 4 / Little | u32 | item_random_property_id |  |
 | 0x1C | 4 / Little | Milliseconds | countdown_time |  |
 
+### Examples
+
+#### Example 1
+
+```c
+0, 30, // size
+161, 2, // opcode (673)
+7, 222, 0, 69, 47, 0, 48, 241, // creature: Guid
+2, 0, 0, 0, // loot_slot: u32
+224, 65, 0, 0, // item: Item
+0, 0, 0, 0, // item_random_suffix: u32
+0, 0, 0, 0, // item_random_property_id: u32
+96, 234, 0, 0, // countdown_time: Milliseconds
+```
 ## Client Version 3.3.5
 
 ### Wowm Representation

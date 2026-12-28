@@ -13,3 +13,17 @@ cmsg CMSG_LOOT_ROLL = 0x02A0 {
 } {
     versions = "2 3";
 }
+
+test CMSG_LOOT_ROLL {
+    item = 17379391165043891719;
+    item_slot = 2;
+    vote = GREED;
+} [
+    0x00, 0x11, /* size */
+    0xA0, 0x02, 0x00, 0x00, /* opcode */
+    0x07, 0xDE, 0x00, 0x45, 0x2F, 0x00, 0x30, 0xF1, /* item */
+    0x02, 0x00, 0x00, 0x00, /* item_slot */
+    0x02, /* vote */
+] {
+    versions = "1.12";
+}

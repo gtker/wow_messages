@@ -1,5 +1,15 @@
-#tag_all versions "1 2 3";
-
 cmsg CMSG_GROUP_SET_LEADER = 0x78 {
     Guid guid;
+} {
+    versions = "1 2 3";
+}
+
+test CMSG_GROUP_SET_LEADER {
+    guid = 3;
+} [
+    0x00, 0x0C, /* size */
+    0x78, 0x00, 0x00, 0x00, /* opcode */
+    0x03, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, /* guid */
+] {
+    versions = "1.12";
 }

@@ -1,8 +1,28 @@
-#tag_all versions "1 2 3";
-
 smsg SMSG_SPELL_UPDATE_CHAIN_TARGETS = 0x0330 {
     Guid caster;
     Spell spell;
     u32 amount_of_targets;
     Guid[amount_of_targets] targets;
+} {
+    versions = "1 2 3";
+}
+
+test SMSG_SPELL_UPDATE_CHAIN_TARGETS {
+    caster = 3;
+    spell = 11700;
+    amount_of_targets = 1;
+    targets = [
+        0xF130001B72000CCA,
+    ];
+} [
+    0x00, 0x1A, /* size */
+    0x30, 0x03, /* opcode */
+    0x03, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, /* caster */
+    0xB4, 0x2D, 0x00, 0x00, /* spell */
+    0x01, 0x00, 0x00, 0x00, /* amount_of_targets */
+    /* targets: Guid[amount_of_targets] start */
+    0xCA, 0x0C, 0x00, 0x72, 0x1B, 0x00, 0x30, 0xF1, /* targets 0 */
+    /* targets: Guid[amount_of_targets] end */
+] {
+    versions = "1.12";
 }

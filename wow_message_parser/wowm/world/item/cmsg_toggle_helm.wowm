@@ -1,3 +1,10 @@
-#tag_all versions "1 2 3";
+cmsg CMSG_TOGGLE_HELM = 0x02B9 {} {
+    versions = "1 2 3";
+}
 
-cmsg CMSG_TOGGLE_HELM = 0x02B9 {}
+test CMSG_TOGGLE_HELM {} [
+    0x00, 0x04, /* size */
+    0xB9, 0x02, 0x00, 0x00, /* opcode */
+] {
+    versions = "1.12";
+}

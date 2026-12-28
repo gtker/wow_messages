@@ -11,3 +11,13 @@ smsg SMSG_LOOT_MONEY_NOTIFY = 0x0163 {
 } {
     versions = "3.3.5";
 }
+
+test SMSG_LOOT_MONEY_NOTIFY {
+    amount = 285;
+} [
+    0x00, 0x06, /* size */
+    0x63, 0x01, /* opcode */
+    0x1D, 0x01, 0x00, 0x00, /* amount */
+] {
+    versions = "1.12";
+}

@@ -31,6 +31,17 @@ CMSG have a header of 6 bytes.
 | 0x0E | 4 / Little | u32 | item_slot |  |
 | 0x12 | 1 / - | [RollVote](rollvote.md) | vote |  |
 
+### Examples
+
+#### Example 1
+
+```c
+0, 17, // size
+160, 2, 0, 0, // opcode (672)
+7, 222, 0, 69, 47, 0, 48, 241, // item: Guid
+2, 0, 0, 0, // item_slot: u32
+2, // vote: RollVote GREED (2)
+```
 ## Client Version 2, Client Version 3
 
 ### Wowm Representation

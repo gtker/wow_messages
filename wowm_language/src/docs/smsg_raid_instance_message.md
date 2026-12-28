@@ -31,6 +31,17 @@ SMSG have a header of 4 bytes.
 | 0x08 | 4 / - | [Map](map.md) | map |  |
 | 0x0C | 4 / Little | u32 | time_left |  |
 
+### Examples
+
+#### Example 1
+
+```c
+0, 14, // size
+250, 2, // opcode (762)
+4, 0, 0, 0, // message_type: RaidInstanceMessage WELCOME (4)
+153, 1, 0, 0, // map: Map MOLTEN_CORE (409)
+115, 123, 3, 0, // time_left: u32
+```
 ## Client Version 2.4.3
 
 ### Wowm Representation
