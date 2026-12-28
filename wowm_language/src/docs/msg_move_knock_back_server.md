@@ -39,6 +39,30 @@ SMSG have a header of 4 bytes.
 | - | 4 / Little | f32 | horizontal_speed | vmangos: horizontal speed |
 | - | 4 / Little | f32 | vertical_speed | vmangos: vertical speed, negative is up |
 
+### Examples
+
+#### Example 1
+
+```c
+0, 64, // size
+241, 0, // opcode (241)
+1, 3, // player: PackedGuid
+5, 32, 0, 0, // MovementInfo.flags: MovementFlags  FORWARD| STRAFE_LEFT| JUMPING (8197)
+4, 229, 60, 0, // MovementInfo.timestamp: u32
+223, 212, 109, 68, // Vector4d.x: f32
+206, 109, 27, 196, // Vector4d.y: f32
+118, 168, 73, 195, // Vector4d.z: f32
+222, 62, 165, 64, // Vector4d.orientation: f32
+0, 0, 0, 0, // MovementInfo.fall_time: f32
+0, 0, 32, 193, // MovementInfo.z_speed: f32
+173, 169, 86, 191, // MovementInfo.cos_angle: f32
+255, 123, 11, 63, // MovementInfo.sin_angle: f32
+0, 0, 160, 64, // MovementInfo.xy_speed: f32
+173, 169, 86, 191, // v_cos: f32
+255, 123, 11, 63, // v_sin: f32
+0, 0, 160, 64, // horizontal_speed: f32
+0, 0, 32, 193, // vertical_speed: f32
+```
 ## Client Version 2.4.3
 
 ### Wowm Representation

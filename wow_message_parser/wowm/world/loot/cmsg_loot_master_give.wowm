@@ -1,7 +1,21 @@
-#tag_all versions "1 2 3";
-
 cmsg CMSG_LOOT_MASTER_GIVE = 0x02A3 {
     Guid loot;
     u8 slot_id;
     Guid player;
+} {
+    versions = "1 2 3";
+}
+
+test CMSG_LOOT_MASTER_GIVE {
+    loot = 17379391163148066156;
+    slot_id = 0;
+    player = 3;
+} [
+    0x00, 0x15, /* size */
+    0xA3, 0x02, 0x00, 0x00, /* opcode */
+    0x6C, 0xDD, 0x00, 0xD4, 0x2E, 0x00, 0x30, 0xF1, /* loot */
+    0x00, /* slot_id */
+    0x03, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, /* player */
+] {
+    versions = "1.12";
 }

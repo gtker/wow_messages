@@ -1,6 +1,16 @@
-#tag_all versions "1 2 3";
-
 smsg SMSG_INSTANCE_SAVE_CREATED = 0x02CB {
     /// All emulators across all versions set to 0
     u32 unknown;
+} {
+    versions = "1 2 3";
+}
+
+test SMSG_INSTANCE_SAVE_CREATED {
+    unknown = 0;
+} [
+    0x00, 0x06, /* size */
+    0xCB, 0x02, /* opcode */
+    0x00, 0x00, 0x00, 0x00, /* unknown */
+] {
+    versions = "1.12";
 }

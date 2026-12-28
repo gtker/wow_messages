@@ -22272,9 +22272,9 @@
       },
       "messages": 634,
       "implemented_messages": 634,
-      "messages_with_tests": 378,
+      "messages_with_tests": 384,
       "implemented_percentage": 100.0,
-      "tests_percentage": 59.621452
+      "tests_percentage": 60.567825
     },
     {
       "version": {
@@ -22285,9 +22285,9 @@
       },
       "messages": 746,
       "implemented_messages": 746,
-      "messages_with_tests": 223,
+      "messages_with_tests": 227,
       "implemented_percentage": 100.0,
-      "tests_percentage": 29.892761
+      "tests_percentage": 30.428955
     },
     {
       "version": {
@@ -22298,9 +22298,9 @@
       },
       "messages": 907,
       "implemented_messages": 907,
-      "messages_with_tests": 201,
+      "messages_with_tests": 205,
       "implemented_percentage": 100.0,
-      "tests_percentage": 22.160969
+      "tests_percentage": 22.601984
     }
   ],
   "integer_type_information": {
@@ -508681,11 +508681,132 @@
             }
           }
         },
-        "tests": [],
+        "tests": [
+          {
+            "subject": "SMSG_MOVE_KNOCK_BACK",
+            "members": [
+              {
+                "variable_name": "guid",
+                "value": {
+                  "test_value_tag": "Guid",
+                  "content": {
+                    "value": "3",
+                    "original_string": "3"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "movement_counter",
+                "value": {
+                  "test_value_tag": "Integer",
+                  "content": {
+                    "value": "1",
+                    "original_string": "1"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "v_cos",
+                "value": {
+                  "test_value_tag": "FloatingPoint",
+                  "content": {
+                    "value": -0.32919338,
+                    "original_string": "-0.32919338"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "v_sin",
+                "value": {
+                  "test_value_tag": "FloatingPoint",
+                  "content": {
+                    "value": -0.9442625,
+                    "original_string": "-0.9442625"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "horizontal_speed",
+                "value": {
+                  "test_value_tag": "FloatingPoint",
+                  "content": {
+                    "value": 5.0,
+                    "original_string": "5.0"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "vertical_speed",
+                "value": {
+                  "test_value_tag": "FloatingPoint",
+                  "content": {
+                    "value": -10.6,
+                    "original_string": "-10.6"
+                  }
+                },
+                "tags": {}
+              }
+            ],
+            "raw_bytes": [
+              0,
+              24,
+              239,
+              0,
+              1,
+              3,
+              1,
+              0,
+              0,
+              0,
+              9,
+              140,
+              168,
+              190,
+              48,
+              187,
+              113,
+              191,
+              0,
+              0,
+              160,
+              64,
+              154,
+              153,
+              41,
+              193
+            ],
+            "tags": {
+              "version": {
+                "version_type_tag": "world",
+                "version_type": {
+                  "world_version_tag": "specific",
+                  "versions": [
+                    {
+                      "major": 1,
+                      "minor": 12,
+                      "patch": null,
+                      "build": null
+                    }
+                  ]
+                }
+              }
+            },
+            "file_info": {
+              "file_name": "wow_message_parser/wowm/world/movement/smsg/smsg_move_knock_back.wowm",
+              "start_position": 18,
+              "end_position": 36
+            }
+          }
+        ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/movement/smsg/smsg_move_knock_back.wowm",
-          "start_position": 3,
-          "end_position": 17
+          "start_position": 1,
+          "end_position": 16
         },
         "only_has_io_error": true,
         "has_manual_size_field": false,
@@ -509522,11 +509643,269 @@
             }
           }
         },
-        "tests": [],
+        "tests": [
+          {
+            "subject": "CMSG_MOVE_KNOCK_BACK_ACK",
+            "members": [
+              {
+                "variable_name": "guid",
+                "value": {
+                  "test_value_tag": "Guid",
+                  "content": {
+                    "value": "3",
+                    "original_string": "3"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "counter",
+                "value": {
+                  "test_value_tag": "Integer",
+                  "content": {
+                    "value": "1",
+                    "original_string": "1"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "info",
+                "value": {
+                  "test_value_tag": "SubObject",
+                  "content": {
+                    "type_name": "MovementInfo",
+                    "members": [
+                      {
+                        "variable_name": "flags",
+                        "value": {
+                          "test_value_tag": "Flag",
+                          "content": [
+                            "FORWARD",
+                            "JUMPING"
+                          ]
+                        },
+                        "tags": {}
+                      },
+                      {
+                        "variable_name": "timestamp",
+                        "value": {
+                          "test_value_tag": "Integer",
+                          "content": {
+                            "value": "13292164",
+                            "original_string": "13292164"
+                          }
+                        },
+                        "tags": {}
+                      },
+                      {
+                        "variable_name": "position",
+                        "value": {
+                          "test_value_tag": "SubObject",
+                          "content": {
+                            "type_name": "Vector4d",
+                            "members": [
+                              {
+                                "variable_name": "x",
+                                "value": {
+                                  "test_value_tag": "FloatingPoint",
+                                  "content": {
+                                    "value": 597.1738,
+                                    "original_string": "597.1738"
+                                  }
+                                },
+                                "tags": {}
+                              },
+                              {
+                                "variable_name": "y",
+                                "value": {
+                                  "test_value_tag": "FloatingPoint",
+                                  "content": {
+                                    "value": -1185.7426,
+                                    "original_string": "-1185.7426"
+                                  }
+                                },
+                                "tags": {}
+                              },
+                              {
+                                "variable_name": "z",
+                                "value": {
+                                  "test_value_tag": "FloatingPoint",
+                                  "content": {
+                                    "value": -195.87363,
+                                    "original_string": "-195.87363"
+                                  }
+                                },
+                                "tags": {}
+                              },
+                              {
+                                "variable_name": "orientation",
+                                "value": {
+                                  "test_value_tag": "FloatingPoint",
+                                  "content": {
+                                    "value": 6.0827966,
+                                    "original_string": "6.0827966"
+                                  }
+                                },
+                                "tags": {}
+                              }
+                            ]
+                          }
+                        },
+                        "tags": {}
+                      },
+                      {
+                        "variable_name": "fall_time",
+                        "value": {
+                          "test_value_tag": "FloatingPoint",
+                          "content": {
+                            "value": 0.0,
+                            "original_string": "0.0"
+                          }
+                        },
+                        "tags": {}
+                      },
+                      {
+                        "variable_name": "z_speed",
+                        "value": {
+                          "test_value_tag": "FloatingPoint",
+                          "content": {
+                            "value": -10.6,
+                            "original_string": "-10.6"
+                          }
+                        },
+                        "tags": {}
+                      },
+                      {
+                        "variable_name": "cos_angle",
+                        "value": {
+                          "test_value_tag": "FloatingPoint",
+                          "content": {
+                            "value": -0.32919338,
+                            "original_string": "-0.32919338"
+                          }
+                        },
+                        "tags": {}
+                      },
+                      {
+                        "variable_name": "sin_angle",
+                        "value": {
+                          "test_value_tag": "FloatingPoint",
+                          "content": {
+                            "value": -0.9442625,
+                            "original_string": "-0.9442625"
+                          }
+                        },
+                        "tags": {}
+                      },
+                      {
+                        "variable_name": "xy_speed",
+                        "value": {
+                          "test_value_tag": "FloatingPoint",
+                          "content": {
+                            "value": 5.0,
+                            "original_string": "5.0"
+                          }
+                        },
+                        "tags": {}
+                      }
+                    ]
+                  }
+                },
+                "tags": {}
+              }
+            ],
+            "raw_bytes": [
+              0,
+              60,
+              240,
+              0,
+              0,
+              0,
+              3,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              1,
+              32,
+              0,
+              0,
+              132,
+              210,
+              202,
+              0,
+              32,
+              75,
+              21,
+              68,
+              195,
+              55,
+              148,
+              196,
+              166,
+              223,
+              67,
+              195,
+              69,
+              166,
+              194,
+              64,
+              0,
+              0,
+              0,
+              0,
+              154,
+              153,
+              41,
+              193,
+              9,
+              140,
+              168,
+              190,
+              48,
+              187,
+              113,
+              191,
+              0,
+              0,
+              160,
+              64
+            ],
+            "tags": {
+              "version": {
+                "version_type_tag": "world",
+                "version_type": {
+                  "world_version_tag": "specific",
+                  "versions": [
+                    {
+                      "major": 1,
+                      "minor": 12,
+                      "patch": null,
+                      "build": null
+                    }
+                  ]
+                }
+              }
+            },
+            "file_info": {
+              "file_name": "wow_message_parser/wowm/world/movement/cmsg/cmsg_move_knock_back_ack.wowm",
+              "start_position": 9,
+              "end_position": 49
+            }
+          }
+        ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/movement/cmsg/cmsg_move_knock_back_ack.wowm",
           "start_position": 3,
-          "end_position": 8
+          "end_position": 9
         },
         "only_has_io_error": true,
         "has_manual_size_field": false,
@@ -510458,7 +510837,7 @@
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/movement/cmsg/cmsg_move_knock_back_ack.wowm",
           "start_position": 3,
-          "end_position": 8
+          "end_position": 9
         },
         "only_has_io_error": true,
         "has_manual_size_field": false,
@@ -511759,7 +512138,7 @@
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/movement/cmsg/cmsg_move_knock_back_ack.wowm",
           "start_position": 3,
-          "end_position": 8
+          "end_position": 9
         },
         "only_has_io_error": true,
         "has_manual_size_field": false,
@@ -512631,7 +513010,303 @@
             }
           }
         },
-        "tests": [],
+        "tests": [
+          {
+            "subject": "MSG_MOVE_KNOCK_BACK_Server",
+            "members": [
+              {
+                "variable_name": "player",
+                "value": {
+                  "test_value_tag": "Guid",
+                  "content": {
+                    "value": "3",
+                    "original_string": "3"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "info",
+                "value": {
+                  "test_value_tag": "SubObject",
+                  "content": {
+                    "type_name": "MovementInfo",
+                    "members": [
+                      {
+                        "variable_name": "flags",
+                        "value": {
+                          "test_value_tag": "Flag",
+                          "content": [
+                            "FORWARD",
+                            "STRAFE_LEFT",
+                            "JUMPING"
+                          ]
+                        },
+                        "tags": {}
+                      },
+                      {
+                        "variable_name": "timestamp",
+                        "value": {
+                          "test_value_tag": "Integer",
+                          "content": {
+                            "value": "3990788",
+                            "original_string": "3990788"
+                          }
+                        },
+                        "tags": {}
+                      },
+                      {
+                        "variable_name": "position",
+                        "value": {
+                          "test_value_tag": "SubObject",
+                          "content": {
+                            "type_name": "Vector4d",
+                            "members": [
+                              {
+                                "variable_name": "x",
+                                "value": {
+                                  "test_value_tag": "FloatingPoint",
+                                  "content": {
+                                    "value": 951.3261,
+                                    "original_string": "951.3261"
+                                  }
+                                },
+                                "tags": {}
+                              },
+                              {
+                                "variable_name": "y",
+                                "value": {
+                                  "test_value_tag": "FloatingPoint",
+                                  "content": {
+                                    "value": -621.7157,
+                                    "original_string": "-621.7157"
+                                  }
+                                },
+                                "tags": {}
+                              },
+                              {
+                                "variable_name": "z",
+                                "value": {
+                                  "test_value_tag": "FloatingPoint",
+                                  "content": {
+                                    "value": -201.65805,
+                                    "original_string": "-201.65805"
+                                  }
+                                },
+                                "tags": {}
+                              },
+                              {
+                                "variable_name": "orientation",
+                                "value": {
+                                  "test_value_tag": "FloatingPoint",
+                                  "content": {
+                                    "value": 5.163924,
+                                    "original_string": "5.163924"
+                                  }
+                                },
+                                "tags": {}
+                              }
+                            ]
+                          }
+                        },
+                        "tags": {}
+                      },
+                      {
+                        "variable_name": "fall_time",
+                        "value": {
+                          "test_value_tag": "FloatingPoint",
+                          "content": {
+                            "value": 0.0,
+                            "original_string": "0.0"
+                          }
+                        },
+                        "tags": {}
+                      },
+                      {
+                        "variable_name": "z_speed",
+                        "value": {
+                          "test_value_tag": "FloatingPoint",
+                          "content": {
+                            "value": -10.0,
+                            "original_string": "-10.0"
+                          }
+                        },
+                        "tags": {}
+                      },
+                      {
+                        "variable_name": "cos_angle",
+                        "value": {
+                          "test_value_tag": "FloatingPoint",
+                          "content": {
+                            "value": -0.83852655,
+                            "original_string": "-0.83852655"
+                          }
+                        },
+                        "tags": {}
+                      },
+                      {
+                        "variable_name": "sin_angle",
+                        "value": {
+                          "test_value_tag": "FloatingPoint",
+                          "content": {
+                            "value": 0.5448608,
+                            "original_string": "0.5448608"
+                          }
+                        },
+                        "tags": {}
+                      },
+                      {
+                        "variable_name": "xy_speed",
+                        "value": {
+                          "test_value_tag": "FloatingPoint",
+                          "content": {
+                            "value": 5.0,
+                            "original_string": "5.0"
+                          }
+                        },
+                        "tags": {}
+                      }
+                    ]
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "v_cos",
+                "value": {
+                  "test_value_tag": "FloatingPoint",
+                  "content": {
+                    "value": -0.83852655,
+                    "original_string": "-0.83852655"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "v_sin",
+                "value": {
+                  "test_value_tag": "FloatingPoint",
+                  "content": {
+                    "value": 0.5448608,
+                    "original_string": "0.5448608"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "horizontal_speed",
+                "value": {
+                  "test_value_tag": "FloatingPoint",
+                  "content": {
+                    "value": 5.0,
+                    "original_string": "5.0"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "vertical_speed",
+                "value": {
+                  "test_value_tag": "FloatingPoint",
+                  "content": {
+                    "value": -10.0,
+                    "original_string": "-10.0"
+                  }
+                },
+                "tags": {}
+              }
+            ],
+            "raw_bytes": [
+              0,
+              64,
+              241,
+              0,
+              1,
+              3,
+              5,
+              32,
+              0,
+              0,
+              4,
+              229,
+              60,
+              0,
+              223,
+              212,
+              109,
+              68,
+              206,
+              109,
+              27,
+              196,
+              118,
+              168,
+              73,
+              195,
+              222,
+              62,
+              165,
+              64,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              32,
+              193,
+              173,
+              169,
+              86,
+              191,
+              255,
+              123,
+              11,
+              63,
+              0,
+              0,
+              160,
+              64,
+              173,
+              169,
+              86,
+              191,
+              255,
+              123,
+              11,
+              63,
+              0,
+              0,
+              160,
+              64,
+              0,
+              0,
+              32,
+              193
+            ],
+            "tags": {
+              "version": {
+                "version_type_tag": "world",
+                "version_type": {
+                  "world_version_tag": "specific",
+                  "versions": [
+                    {
+                      "major": 1,
+                      "minor": 12,
+                      "patch": null,
+                      "build": null
+                    }
+                  ]
+                }
+              }
+            },
+            "file_info": {
+              "file_name": "wow_message_parser/wowm/world/movement/msg/msg_move_knock_back.wowm",
+              "start_position": 28,
+              "end_position": 74
+            }
+          }
+        ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/movement/msg/msg_move_knock_back.wowm",
           "start_position": 2,
@@ -701734,11 +702409,96 @@
             }
           }
         },
-        "tests": [],
+        "tests": [
+          {
+            "subject": "CMSG_LOOT_MASTER_GIVE",
+            "members": [
+              {
+                "variable_name": "loot",
+                "value": {
+                  "test_value_tag": "Guid",
+                  "content": {
+                    "value": "17379391163148066156",
+                    "original_string": "17379391163148066156"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "slot_id",
+                "value": {
+                  "test_value_tag": "Integer",
+                  "content": {
+                    "value": "0",
+                    "original_string": "0"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "player",
+                "value": {
+                  "test_value_tag": "Guid",
+                  "content": {
+                    "value": "3",
+                    "original_string": "3"
+                  }
+                },
+                "tags": {}
+              }
+            ],
+            "raw_bytes": [
+              0,
+              21,
+              163,
+              2,
+              0,
+              0,
+              108,
+              221,
+              0,
+              212,
+              46,
+              0,
+              48,
+              241,
+              0,
+              3,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "tags": {
+              "version": {
+                "version_type_tag": "world",
+                "version_type": {
+                  "world_version_tag": "specific",
+                  "versions": [
+                    {
+                      "major": 1,
+                      "minor": 12,
+                      "patch": null,
+                      "build": null
+                    }
+                  ]
+                }
+              }
+            },
+            "file_info": {
+              "file_name": "wow_message_parser/wowm/world/loot/cmsg_loot_master_give.wowm",
+              "start_position": 9,
+              "end_position": 21
+            }
+          }
+        ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/loot/cmsg_loot_master_give.wowm",
-          "start_position": 3,
-          "end_position": 8
+          "start_position": 1,
+          "end_position": 7
         },
         "only_has_io_error": true,
         "has_manual_size_field": false,
@@ -701840,11 +702600,89 @@
             }
           }
         },
-        "tests": [],
+        "tests": [
+          {
+            "subject": "SMSG_LOOT_MASTER_LIST",
+            "members": [
+              {
+                "variable_name": "amount_of_players",
+                "value": {
+                  "test_value_tag": "Integer",
+                  "content": {
+                    "value": "2",
+                    "original_string": "2"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "guids",
+                "value": {
+                  "test_value_tag": "Array",
+                  "content": {
+                    "values": [
+                      "3",
+                      "2"
+                    ],
+                    "size": {
+                      "array_size_tag": "Variable",
+                      "size": "amount_of_players"
+                    }
+                  }
+                },
+                "tags": {}
+              }
+            ],
+            "raw_bytes": [
+              0,
+              19,
+              164,
+              2,
+              2,
+              3,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              2,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "tags": {
+              "version": {
+                "version_type_tag": "world",
+                "version_type": {
+                  "world_version_tag": "specific",
+                  "versions": [
+                    {
+                      "major": 1,
+                      "minor": 12,
+                      "patch": null,
+                      "build": null
+                    }
+                  ]
+                }
+              }
+            },
+            "file_info": {
+              "file_name": "wow_message_parser/wowm/world/loot/smsg_loot_master_list.wowm",
+              "start_position": 8,
+              "end_position": 23
+            }
+          }
+        ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/loot/smsg_loot_master_list.wowm",
-          "start_position": 3,
-          "end_position": 7
+          "start_position": 1,
+          "end_position": 6
         },
         "only_has_io_error": true,
         "has_manual_size_field": false,
@@ -727540,11 +728378,59 @@
             }
           }
         },
-        "tests": [],
+        "tests": [
+          {
+            "subject": "SMSG_INSTANCE_SAVE_CREATED",
+            "members": [
+              {
+                "variable_name": "unknown",
+                "value": {
+                  "test_value_tag": "Integer",
+                  "content": {
+                    "value": "0",
+                    "original_string": "0"
+                  }
+                },
+                "tags": {}
+              }
+            ],
+            "raw_bytes": [
+              0,
+              6,
+              203,
+              2,
+              0,
+              0,
+              0,
+              0
+            ],
+            "tags": {
+              "version": {
+                "version_type_tag": "world",
+                "version_type": {
+                  "world_version_tag": "specific",
+                  "versions": [
+                    {
+                      "major": 1,
+                      "minor": 12,
+                      "patch": null,
+                      "build": null
+                    }
+                  ]
+                }
+              }
+            },
+            "file_info": {
+              "file_name": "wow_message_parser/wowm/world/raid/smsg_instance_save_created.wowm",
+              "start_position": 8,
+              "end_position": 16
+            }
+          }
+        ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/raid/smsg_instance_save_created.wowm",
-          "start_position": 3,
-          "end_position": 7
+          "start_position": 1,
+          "end_position": 6
         },
         "only_has_io_error": true,
         "has_manual_size_field": false,

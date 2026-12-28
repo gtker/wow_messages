@@ -1,6 +1,23 @@
-#tag_all versions "1 2 3";
-
 smsg SMSG_LOOT_MASTER_LIST = 0x02A4 {
     u8 amount_of_players;
     Guid[amount_of_players] guids;
+} {
+    versions = "1 2 3";
+}
+
+test SMSG_LOOT_MASTER_LIST {
+    amount_of_players = 2;
+    guids = [
+        0x000003, 0x000002,
+    ];
+} [
+    0x00, 0x13, /* size */
+    0xA4, 0x02, /* opcode */
+    0x02, /* amount_of_players */
+    /* guids: Guid[amount_of_players] start */
+    0x03, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, /* guids 0 */
+    0x02, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, /* guids 1 */
+    /* guids: Guid[amount_of_players] end */
+] {
+    versions = "1.12";
 }
