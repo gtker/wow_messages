@@ -67,53 +67,6 @@ impl crate::Message for CMSG_ACTIVATETAXIEXPRESS {
         "CMSG_ACTIVATETAXIEXPRESS"
     }
 
-    #[cfg(feature = "print-testcase")]
-    fn to_test_case_string(&self) -> Option<String> {
-        use std::fmt::Write;
-        use crate::traits::Message;
-
-        let mut s = String::new();
-
-        writeln!(s, "test CMSG_ACTIVATETAXIEXPRESS {{").unwrap();
-        // Members
-        writeln!(s, "    guid = {};", self.guid.guid()).unwrap();
-        writeln!(s, "    total_cost = {};", self.total_cost).unwrap();
-        writeln!(s, "    node_count = {};", self.nodes.len()).unwrap();
-        writeln!(s, "    nodes = [").unwrap();
-        for v in self.nodes.as_slice() {
-            write!(s, "{v:#04X}, ").unwrap();
-        }
-        writeln!(s, "    ];").unwrap();
-
-        writeln!(s, "}} [").unwrap();
-
-        let [a, b] = (u16::try_from(self.size() + 4).unwrap()).to_be_bytes();
-        writeln!(s, "    {a:#04X}, {b:#04X}, /* size */").unwrap();
-        let [a, b, c, d] = 786_u32.to_le_bytes();
-        writeln!(s, "    {a:#04X}, {b:#04X}, {c:#04X}, {d:#04X}, /* opcode */").unwrap();
-        let mut bytes: Vec<u8> = Vec::new();
-        self.write_into_vec(&mut bytes).unwrap();
-        let mut bytes = bytes.into_iter();
-
-        crate::util::write_bytes(&mut s, &mut bytes, 8, "guid", "    ");
-        crate::util::write_bytes(&mut s, &mut bytes, 4, "total_cost", "    ");
-        crate::util::write_bytes(&mut s, &mut bytes, 4, "node_count", "    ");
-        if !self.nodes.is_empty() {
-            writeln!(s, "    /* nodes: u32[node_count] start */").unwrap();
-            for (i, v) in self.nodes.iter().enumerate() {
-                crate::util::write_bytes(&mut s, &mut bytes, 4, &format!("nodes {i}"), "    ");
-            }
-            writeln!(s, "    /* nodes: u32[node_count] end */").unwrap();
-        }
-
-
-        writeln!(s, "] {{").unwrap();
-        writeln!(s, "    versions = \"{}\";", std::env::var("WOWM_TEST_CASE_WORLD_VERSION").unwrap_or("1 2".to_string())).unwrap();
-        writeln!(s, "}}\n").unwrap();
-
-        Some(s)
-    }
-
     fn size_without_header(&self) -> u32 {
         self.size() as u32
     }
@@ -155,5 +108,177 @@ impl CMSG_ACTIVATETAXIEXPRESS {
         + 4 // node_count: u32
         + self.nodes.len() * core::mem::size_of::<u32>() // nodes: u32[node_count]
     }
+}
+
+#[cfg(all(feature = "vanilla", test))]
+mod test_vanilla {
+    #![allow(clippy::missing_const_for_fn)]
+    use super::*;
+    use super::super::*;
+    use crate::vanilla::opcodes::ClientOpcodeMessage;
+    use crate::Guid;
+    use crate::vanilla::*;
+
+    const HEADER_SIZE: usize = 2 + 4;
+    const RAW0: [u8; 34] = [ 0x00, 0x20, 0x12, 0x03, 0x00, 0x00, 0x2A, 0x37, 0x01,
+         0x60, 0x01, 0x00, 0x30, 0xF1, 0x7C, 0x06, 0x00, 0x00, 0x03, 0x00, 0x00,
+         0x00, 0x02, 0x00, 0x00, 0x00, 0x47, 0x00, 0x00, 0x00, 0x4A, 0x00, 0x00,
+         0x00, ];
+
+    pub(crate) fn expected0() -> CMSG_ACTIVATETAXIEXPRESS {
+        CMSG_ACTIVATETAXIEXPRESS {
+            guid: Guid::new(0xF13000016001372A),
+            total_cost: 0x67C,
+            nodes: vec![ 0x02, 0x47, 0x4A, ],
+        }
+
+    }
+
+    // Generated from `wow_message_parser/wowm/world/movement/cmsg/cmsg_activatetaxiexpress.wowm` line 19.
+    #[cfg(feature = "sync")]
+    #[cfg_attr(feature = "sync", test)]
+    fn cmsg_activatetaxiexpress0() {
+        let expected = expected0();
+        let t = ClientOpcodeMessage::read_unencrypted(&mut std::io::Cursor::new(&RAW0)).unwrap();
+        let t = match t {
+            ClientOpcodeMessage::CMSG_ACTIVATETAXIEXPRESS(t) => t,
+            opcode => panic!("incorrect opcode. Expected CMSG_ACTIVATETAXIEXPRESS, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(t.size() + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.write_unencrypted_client(&mut std::io::Cursor::new(&mut dest)).unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+    // Generated from `wow_message_parser/wowm/world/movement/cmsg/cmsg_activatetaxiexpress.wowm` line 19.
+    #[cfg(feature = "tokio")]
+    #[cfg_attr(feature = "tokio", tokio::test)]
+    async fn tokio_cmsg_activatetaxiexpress0() {
+        let expected = expected0();
+        let t = ClientOpcodeMessage::tokio_read_unencrypted(&mut std::io::Cursor::new(&RAW0)).await.unwrap();
+        let t = match t {
+            ClientOpcodeMessage::CMSG_ACTIVATETAXIEXPRESS(t) => t,
+            opcode => panic!("incorrect opcode. Expected CMSG_ACTIVATETAXIEXPRESS, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(t.size() + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.tokio_write_unencrypted_client(&mut std::io::Cursor::new(&mut dest)).await.unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+    // Generated from `wow_message_parser/wowm/world/movement/cmsg/cmsg_activatetaxiexpress.wowm` line 19.
+    #[cfg(feature = "async-std")]
+    #[cfg_attr(feature = "async-std", async_std::test)]
+    async fn astd_cmsg_activatetaxiexpress0() {
+        let expected = expected0();
+        let t = ClientOpcodeMessage::astd_read_unencrypted(&mut async_std::io::Cursor::new(&RAW0)).await.unwrap();
+        let t = match t {
+            ClientOpcodeMessage::CMSG_ACTIVATETAXIEXPRESS(t) => t,
+            opcode => panic!("incorrect opcode. Expected CMSG_ACTIVATETAXIEXPRESS, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(t.size() + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.astd_write_unencrypted_client(&mut async_std::io::Cursor::new(&mut dest)).await.unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+}
+
+#[cfg(all(feature = "tbc", test))]
+mod test_tbc {
+    #![allow(clippy::missing_const_for_fn)]
+    use super::*;
+    use super::super::*;
+    use crate::tbc::opcodes::ClientOpcodeMessage;
+    use crate::Guid;
+    use crate::tbc::*;
+
+    const HEADER_SIZE: usize = 2 + 4;
+    const RAW0: [u8; 34] = [ 0x00, 0x20, 0x12, 0x03, 0x00, 0x00, 0x2A, 0x37, 0x01,
+         0x60, 0x01, 0x00, 0x30, 0xF1, 0x7C, 0x06, 0x00, 0x00, 0x03, 0x00, 0x00,
+         0x00, 0x02, 0x00, 0x00, 0x00, 0x47, 0x00, 0x00, 0x00, 0x4A, 0x00, 0x00,
+         0x00, ];
+
+    pub(crate) fn expected0() -> CMSG_ACTIVATETAXIEXPRESS {
+        CMSG_ACTIVATETAXIEXPRESS {
+            guid: Guid::new(0xF13000016001372A),
+            total_cost: 0x67C,
+            nodes: vec![ 0x02, 0x47, 0x4A, ],
+        }
+
+    }
+
+    // Generated from `wow_message_parser/wowm/world/movement/cmsg/cmsg_activatetaxiexpress.wowm` line 19.
+    #[cfg(feature = "sync")]
+    #[cfg_attr(feature = "sync", test)]
+    fn cmsg_activatetaxiexpress0() {
+        let expected = expected0();
+        let t = ClientOpcodeMessage::read_unencrypted(&mut std::io::Cursor::new(&RAW0)).unwrap();
+        let t = match t {
+            ClientOpcodeMessage::CMSG_ACTIVATETAXIEXPRESS(t) => t,
+            opcode => panic!("incorrect opcode. Expected CMSG_ACTIVATETAXIEXPRESS, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(t.size() + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.write_unencrypted_client(&mut std::io::Cursor::new(&mut dest)).unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+    // Generated from `wow_message_parser/wowm/world/movement/cmsg/cmsg_activatetaxiexpress.wowm` line 19.
+    #[cfg(feature = "tokio")]
+    #[cfg_attr(feature = "tokio", tokio::test)]
+    async fn tokio_cmsg_activatetaxiexpress0() {
+        let expected = expected0();
+        let t = ClientOpcodeMessage::tokio_read_unencrypted(&mut std::io::Cursor::new(&RAW0)).await.unwrap();
+        let t = match t {
+            ClientOpcodeMessage::CMSG_ACTIVATETAXIEXPRESS(t) => t,
+            opcode => panic!("incorrect opcode. Expected CMSG_ACTIVATETAXIEXPRESS, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(t.size() + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.tokio_write_unencrypted_client(&mut std::io::Cursor::new(&mut dest)).await.unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+    // Generated from `wow_message_parser/wowm/world/movement/cmsg/cmsg_activatetaxiexpress.wowm` line 19.
+    #[cfg(feature = "async-std")]
+    #[cfg_attr(feature = "async-std", async_std::test)]
+    async fn astd_cmsg_activatetaxiexpress0() {
+        let expected = expected0();
+        let t = ClientOpcodeMessage::astd_read_unencrypted(&mut async_std::io::Cursor::new(&RAW0)).await.unwrap();
+        let t = match t {
+            ClientOpcodeMessage::CMSG_ACTIVATETAXIEXPRESS(t) => t,
+            opcode => panic!("incorrect opcode. Expected CMSG_ACTIVATETAXIEXPRESS, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(t.size() + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.astd_write_unencrypted_client(&mut async_std::io::Cursor::new(&mut dest)).await.unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
 }
 

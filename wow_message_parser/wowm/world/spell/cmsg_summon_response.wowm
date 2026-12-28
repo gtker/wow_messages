@@ -10,3 +10,13 @@ cmsg CMSG_SUMMON_RESPONSE = 0x02AC {
 } {
     versions = "2.4.3 3";
 }
+
+test CMSG_SUMMON_RESPONSE {
+    summoner = 3;
+} [
+    0x00, 0x0C, /* size */
+    0xAC, 0x02, 0x00, 0x00, /* opcode */
+    0x03, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, /* summoner */
+] {
+    versions = "1.12";
+}

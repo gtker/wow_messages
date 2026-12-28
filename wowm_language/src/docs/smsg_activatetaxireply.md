@@ -27,3 +27,12 @@ SMSG have a header of 4 bytes.
 | ------ | ----------------- | ---- | ---- | ------- |
 | 0x04 | 4 / - | [ActivateTaxiReply](activatetaxireply.md) | reply |  |
 
+### Examples
+
+#### Example 1
+
+```c
+0, 6, // size
+174, 1, // opcode (430)
+0, 0, 0, 0, // reply: ActivateTaxiReply OK (0)
+```

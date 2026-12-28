@@ -1,5 +1,3 @@
-#tag_all versions "1 2 3";
-
 enum ActivateTaxiReply : u32 {
     OK                       = 0;
     UNSPECIFIED_SERVER_ERROR = 1;
@@ -14,8 +12,22 @@ enum ActivateTaxiReply : u32 {
     PLAYER_MOVING            = 10;
     SAME_NODE                = 11;
     NOT_STANDING             = 12;
+} {
+    versions = "1 2 3";
 }
 
 smsg SMSG_ACTIVATETAXIREPLY = 0x01AE {
     ActivateTaxiReply reply;
+} {
+    versions = "1 2 3";
+}
+
+test SMSG_ACTIVATETAXIREPLY {
+    reply = OK;
+} [
+    0x00, 0x06, /* size */
+    0xAE, 0x01, /* opcode */
+    0x00, 0x00, 0x00, 0x00, /* reply */
+] {
+    versions = "1.12";
 }

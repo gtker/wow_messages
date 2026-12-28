@@ -70,3 +70,15 @@ test CMSG_BUYBACK_ITEM {
 ] {
     versions = "3.3.5";
 }
+
+test CMSG_BUYBACK_ITEM {
+    guid = 17379390975931056477;
+    slot = SLOT1;
+} [
+    0x00, 0x10, /* size */
+    0x90, 0x02, 0x00, 0x00, /* opcode */
+    0x5D, 0x01, 0x00, 0x3D, 0x03, 0x00, 0x30, 0xF1, /* guid */
+    0x45, 0x00, 0x00, 0x00, /* slot */
+] {
+    versions = "1.12";
+}

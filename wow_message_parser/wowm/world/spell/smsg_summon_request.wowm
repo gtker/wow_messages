@@ -5,3 +5,17 @@ smsg SMSG_SUMMON_REQUEST = 0x02AB {
     (u32)Area area;
     Milliseconds auto_decline_time;
 }
+
+test SMSG_SUMMON_REQUEST {
+    summoner = 3;
+    area = DUN_MOROGH;
+    auto_decline_time = 120000;
+} [
+    0x00, 0x12, /* size */
+    0xAB, 0x02, /* opcode */
+    0x03, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, /* summoner */
+    0x01, 0x00, 0x00, 0x00, /* area */
+    0xC0, 0xD4, 0x01, 0x00, /* auto_decline_time */
+] {
+    versions = "1.12";
+}

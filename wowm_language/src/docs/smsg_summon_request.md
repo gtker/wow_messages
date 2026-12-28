@@ -31,6 +31,17 @@ SMSG have a header of 4 bytes.
 | 0x0C | 4 / - | [Area](area.md) | area |  |
 | 0x10 | 4 / Little | Milliseconds | auto_decline_time |  |
 
+### Examples
+
+#### Example 1
+
+```c
+0, 18, // size
+171, 2, // opcode (683)
+3, 0, 0, 0, 0, 0, 0, 0, // summoner: Guid
+1, 0, 0, 0, // area: Area DUN_MOROGH (1)
+192, 212, 1, 0, // auto_decline_time: Milliseconds
+```
 ## Client Version 2.4.3
 
 ### Wowm Representation

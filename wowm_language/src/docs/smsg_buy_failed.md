@@ -33,3 +33,14 @@ SMSG have a header of 4 bytes.
 | 0x0C | 4 / Little | Item | item |  |
 | 0x10 | 1 / - | [BuyResult](buyresult.md) | result |  |
 
+### Examples
+
+#### Example 1
+
+```c
+0, 15, // size
+165, 1, // opcode (421)
+93, 1, 0, 61, 3, 0, 48, 241, // guid: Guid
+4, 0, 0, 0, // item: Item
+2, // result: BuyResult NOT_ENOUGH_MONEY (2)
+```

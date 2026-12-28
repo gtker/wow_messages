@@ -29,6 +29,16 @@ CMSG have a header of 6 bytes.
 | 0x06 | 8 / Little | [Guid](../types/packed-guid.md) | guid |  |
 | 0x0E | 4 / - | [BuybackSlot](buybackslot.md) | slot |  |
 
+### Examples
+
+#### Example 1
+
+```c
+0, 16, // size
+144, 2, 0, 0, // opcode (656)
+93, 1, 0, 61, 3, 0, 48, 241, // guid: Guid
+69, 0, 0, 0, // slot: BuybackSlot SLOT1 (69)
+```
 ## Client Version 3
 
 ### Wowm Representation

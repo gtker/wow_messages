@@ -33,6 +33,18 @@ CMSG have a header of 6 bytes.
 | 0x12 | 4 / Little | u32 | node_count |  |
 | 0x16 | ? / - | u32[node_count] | nodes |  |
 
+### Examples
+
+#### Example 1
+
+```c
+0, 32, // size
+18, 3, 0, 0, // opcode (786)
+42, 55, 1, 96, 1, 0, 48, 241, // guid: Guid
+124, 6, 0, 0, // total_cost: u32
+3, 0, 0, 0, // node_count: u32
+2, 0, 0, 0, 71, 0, 0, 0, 74, 0, 0, 0, // nodes: u32[node_count]
+```
 ## Client Version 3.3.5
 
 ### Wowm Representation

@@ -22272,9 +22272,9 @@
       },
       "messages": 634,
       "implemented_messages": 634,
-      "messages_with_tests": 474,
+      "messages_with_tests": 483,
       "implemented_percentage": 100.0,
-      "tests_percentage": 74.763405
+      "tests_percentage": 76.18297
     },
     {
       "version": {
@@ -22285,9 +22285,9 @@
       },
       "messages": 746,
       "implemented_messages": 746,
-      "messages_with_tests": 301,
+      "messages_with_tests": 307,
       "implemented_percentage": 100.0,
-      "tests_percentage": 40.348526
+      "tests_percentage": 41.152813
     },
     {
       "version": {
@@ -22298,9 +22298,9 @@
       },
       "messages": 907,
       "implemented_messages": 907,
-      "messages_with_tests": 268,
+      "messages_with_tests": 272,
       "implemented_percentage": 100.0,
-      "tests_percentage": 29.54796
+      "tests_percentage": 29.988974
     }
   ],
   "integer_type_information": {
@@ -47887,8 +47887,8 @@
         ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/movement/smsg/smsg_activatetaxireply.wowm",
-          "start_position": 3,
-          "end_position": 19
+          "start_position": 1,
+          "end_position": 17
         }
       },
       {
@@ -114020,8 +114020,8 @@
         ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/item/smsg_buy_failed.wowm",
-          "start_position": 3,
-          "end_position": 15
+          "start_position": 1,
+          "end_position": 13
         }
       },
       {
@@ -604196,11 +604196,90 @@
             }
           }
         },
-        "tests": [],
+        "tests": [
+          {
+            "subject": "SMSG_BUY_FAILED",
+            "members": [
+              {
+                "variable_name": "guid",
+                "value": {
+                  "test_value_tag": "Guid",
+                  "content": {
+                    "value": "17379390975931056477",
+                    "original_string": "17379390975931056477"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "item",
+                "value": {
+                  "test_value_tag": "Integer",
+                  "content": {
+                    "value": "4",
+                    "original_string": "4"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "result",
+                "value": {
+                  "test_value_tag": "Enum",
+                  "content": {
+                    "value": "2",
+                    "original_string": "NOT_ENOUGH_MONEY"
+                  }
+                },
+                "tags": {}
+              }
+            ],
+            "raw_bytes": [
+              0,
+              15,
+              165,
+              1,
+              93,
+              1,
+              0,
+              61,
+              3,
+              0,
+              48,
+              241,
+              4,
+              0,
+              0,
+              0,
+              2
+            ],
+            "tags": {
+              "version": {
+                "version_type_tag": "world",
+                "version_type": {
+                  "world_version_tag": "specific",
+                  "versions": [
+                    {
+                      "major": 1,
+                      "minor": 12,
+                      "patch": null,
+                      "build": null
+                    }
+                  ]
+                }
+              }
+            },
+            "file_info": {
+              "file_name": "wow_message_parser/wowm/world/item/smsg_buy_failed.wowm",
+              "start_position": 24,
+              "end_position": 36
+            }
+          }
+        ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/item/smsg_buy_failed.wowm",
           "start_position": 16,
-          "end_position": 21
+          "end_position": 22
         },
         "only_has_io_error": false,
         "has_manual_size_field": false,
@@ -604334,11 +604413,147 @@
             }
           }
         },
-        "tests": [],
+        "tests": [
+          {
+            "subject": "SMSG_SHOWTAXINODES",
+            "members": [
+              {
+                "variable_name": "unknown1",
+                "value": {
+                  "test_value_tag": "Integer",
+                  "content": {
+                    "value": "1",
+                    "original_string": "1"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "guid",
+                "value": {
+                  "test_value_tag": "Guid",
+                  "content": {
+                    "value": "17379390967928403754",
+                    "original_string": "17379390967928403754"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "nearest_node",
+                "value": {
+                  "test_value_tag": "Integer",
+                  "content": {
+                    "value": "2",
+                    "original_string": "2"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "nodes",
+                "value": {
+                  "test_value_tag": "Array",
+                  "content": {
+                    "values": [
+                      "4294967295",
+                      "2684354559",
+                      "7405567",
+                      "0",
+                      "0",
+                      "0",
+                      "0",
+                      "0"
+                    ],
+                    "size": {
+                      "array_size_tag": "Endless"
+                    }
+                  }
+                },
+                "tags": {}
+              }
+            ],
+            "raw_bytes": [
+              0,
+              50,
+              169,
+              1,
+              1,
+              0,
+              0,
+              0,
+              42,
+              55,
+              1,
+              96,
+              1,
+              0,
+              48,
+              241,
+              2,
+              0,
+              0,
+              0,
+              255,
+              255,
+              255,
+              255,
+              255,
+              255,
+              255,
+              159,
+              255,
+              255,
+              112,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "tags": {
+              "version": {
+                "version_type_tag": "world",
+                "version_type": {
+                  "world_version_tag": "specific",
+                  "versions": [
+                    {
+                      "major": 1,
+                      "minor": 12,
+                      "patch": null,
+                      "build": null
+                    }
+                  ]
+                }
+              }
+            },
+            "file_info": {
+              "file_name": "wow_message_parser/wowm/world/movement/smsg/smsg_showtaxinodes.wowm",
+              "start_position": 11,
+              "end_position": 36
+            }
+          }
+        ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/movement/smsg/smsg_showtaxinodes.wowm",
-          "start_position": 3,
-          "end_position": 10
+          "start_position": 1,
+          "end_position": 9
         },
         "only_has_io_error": true,
         "has_manual_size_field": false,
@@ -604920,11 +605135,59 @@
             }
           }
         },
-        "tests": [],
+        "tests": [
+          {
+            "subject": "SMSG_ACTIVATETAXIREPLY",
+            "members": [
+              {
+                "variable_name": "reply",
+                "value": {
+                  "test_value_tag": "Enum",
+                  "content": {
+                    "value": "0",
+                    "original_string": "OK"
+                  }
+                },
+                "tags": {}
+              }
+            ],
+            "raw_bytes": [
+              0,
+              6,
+              174,
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "tags": {
+              "version": {
+                "version_type_tag": "world",
+                "version_type": {
+                  "world_version_tag": "specific",
+                  "versions": [
+                    {
+                      "major": 1,
+                      "minor": 12,
+                      "patch": null,
+                      "build": null
+                    }
+                  ]
+                }
+              }
+            },
+            "file_info": {
+              "file_name": "wow_message_parser/wowm/world/movement/smsg/smsg_activatetaxireply.wowm",
+              "start_position": 25,
+              "end_position": 33
+            }
+          }
+        ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/movement/smsg/smsg_activatetaxireply.wowm",
           "start_position": 19,
-          "end_position": 22
+          "end_position": 23
         },
         "only_has_io_error": false,
         "has_manual_size_field": false,
@@ -666213,7 +666476,61 @@
             }
           }
         },
-        "tests": [],
+        "tests": [
+          {
+            "subject": "CMSG_CHAT_IGNORED",
+            "members": [
+              {
+                "variable_name": "guid",
+                "value": {
+                  "test_value_tag": "Guid",
+                  "content": {
+                    "value": "2",
+                    "original_string": "2"
+                  }
+                },
+                "tags": {}
+              }
+            ],
+            "raw_bytes": [
+              0,
+              12,
+              37,
+              2,
+              0,
+              0,
+              2,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "tags": {
+              "version": {
+                "version_type_tag": "world",
+                "version_type": {
+                  "world_version_tag": "specific",
+                  "versions": [
+                    {
+                      "major": 1,
+                      "minor": 12,
+                      "patch": null,
+                      "build": null
+                    }
+                  ]
+                }
+              }
+            },
+            "file_info": {
+              "file_name": "wow_message_parser/wowm/world/chat/cmsg_chat_ignored.wowm",
+              "start_position": 15,
+              "end_position": 23
+            }
+          }
+        ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/chat/cmsg_chat_ignored.wowm",
           "start_position": 1,
@@ -703808,7 +704125,76 @@
             }
           }
         },
-        "tests": [],
+        "tests": [
+          {
+            "subject": "CMSG_BUYBACK_ITEM",
+            "members": [
+              {
+                "variable_name": "guid",
+                "value": {
+                  "test_value_tag": "Guid",
+                  "content": {
+                    "value": "17379390975931056477",
+                    "original_string": "17379390975931056477"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "slot",
+                "value": {
+                  "test_value_tag": "Enum",
+                  "content": {
+                    "value": "69",
+                    "original_string": "SLOT1"
+                  }
+                },
+                "tags": {}
+              }
+            ],
+            "raw_bytes": [
+              0,
+              16,
+              144,
+              2,
+              0,
+              0,
+              93,
+              1,
+              0,
+              61,
+              3,
+              0,
+              48,
+              241,
+              69,
+              0,
+              0,
+              0
+            ],
+            "tags": {
+              "version": {
+                "version_type_tag": "world",
+                "version_type": {
+                  "world_version_tag": "specific",
+                  "versions": [
+                    {
+                      "major": 1,
+                      "minor": 12,
+                      "patch": null,
+                      "build": null
+                    }
+                  ]
+                }
+              }
+            },
+            "file_info": {
+              "file_name": "wow_message_parser/wowm/world/item/cmsg_buyback_item.wowm",
+              "start_position": 74,
+              "end_position": 84
+            }
+          }
+        ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/item/cmsg_buyback_item.wowm",
           "start_position": 36,
@@ -709927,11 +710313,65 @@
             }
           }
         },
-        "tests": [],
+        "tests": [
+          {
+            "subject": "MSG_TALENT_WIPE_CONFIRM_Client",
+            "members": [
+              {
+                "variable_name": "wiping_npc",
+                "value": {
+                  "test_value_tag": "Guid",
+                  "content": {
+                    "value": "17379390967576029395",
+                    "original_string": "17379390967576029395"
+                  }
+                },
+                "tags": {}
+              }
+            ],
+            "raw_bytes": [
+              0,
+              12,
+              170,
+              2,
+              0,
+              0,
+              211,
+              104,
+              0,
+              75,
+              1,
+              0,
+              48,
+              241
+            ],
+            "tags": {
+              "version": {
+                "version_type_tag": "world",
+                "version_type": {
+                  "world_version_tag": "specific",
+                  "versions": [
+                    {
+                      "major": 1,
+                      "minor": 12,
+                      "patch": null,
+                      "build": null
+                    }
+                  ]
+                }
+              }
+            },
+            "file_info": {
+              "file_name": "wow_message_parser/wowm/world/spell/msg_talent_wipe_confirm_client.wowm",
+              "start_position": 7,
+              "end_position": 15
+            }
+          }
+        ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/spell/msg_talent_wipe_confirm_client.wowm",
-          "start_position": 3,
-          "end_position": 6
+          "start_position": 1,
+          "end_position": 5
         },
         "only_has_io_error": true,
         "has_manual_size_field": false,
@@ -710016,11 +710456,78 @@
             }
           }
         },
-        "tests": [],
+        "tests": [
+          {
+            "subject": "MSG_TALENT_WIPE_CONFIRM_Server",
+            "members": [
+              {
+                "variable_name": "wiping_npc",
+                "value": {
+                  "test_value_tag": "Guid",
+                  "content": {
+                    "value": "17379390967576029395",
+                    "original_string": "17379390967576029395"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "cost_in_copper",
+                "value": {
+                  "test_value_tag": "Integer",
+                  "content": {
+                    "value": "10000",
+                    "original_string": "10000"
+                  }
+                },
+                "tags": {}
+              }
+            ],
+            "raw_bytes": [
+              0,
+              14,
+              170,
+              2,
+              211,
+              104,
+              0,
+              75,
+              1,
+              0,
+              48,
+              241,
+              16,
+              39,
+              0,
+              0
+            ],
+            "tags": {
+              "version": {
+                "version_type_tag": "world",
+                "version_type": {
+                  "world_version_tag": "specific",
+                  "versions": [
+                    {
+                      "major": 1,
+                      "minor": 12,
+                      "patch": null,
+                      "build": null
+                    }
+                  ]
+                }
+              }
+            },
+            "file_info": {
+              "file_name": "wow_message_parser/wowm/world/spell/msg_talent_wipe_confirm_server.wowm",
+              "start_position": 10,
+              "end_position": 20
+            }
+          }
+        ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/spell/msg_talent_wipe_confirm_server.wowm",
-          "start_position": 5,
-          "end_position": 9
+          "start_position": 3,
+          "end_position": 8
         },
         "only_has_io_error": true,
         "has_manual_size_field": false,
@@ -710129,11 +710636,93 @@
             }
           }
         },
-        "tests": [],
+        "tests": [
+          {
+            "subject": "SMSG_SUMMON_REQUEST",
+            "members": [
+              {
+                "variable_name": "summoner",
+                "value": {
+                  "test_value_tag": "Guid",
+                  "content": {
+                    "value": "3",
+                    "original_string": "3"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "area",
+                "value": {
+                  "test_value_tag": "Enum",
+                  "content": {
+                    "value": "1",
+                    "original_string": "DUN_MOROGH"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "auto_decline_time",
+                "value": {
+                  "test_value_tag": "Milliseconds",
+                  "content": {
+                    "value": "120000",
+                    "original_string": "120000"
+                  }
+                },
+                "tags": {}
+              }
+            ],
+            "raw_bytes": [
+              0,
+              18,
+              171,
+              2,
+              3,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              192,
+              212,
+              1,
+              0
+            ],
+            "tags": {
+              "version": {
+                "version_type_tag": "world",
+                "version_type": {
+                  "world_version_tag": "specific",
+                  "versions": [
+                    {
+                      "major": 1,
+                      "minor": 12,
+                      "patch": null,
+                      "build": null
+                    }
+                  ]
+                }
+              }
+            },
+            "file_info": {
+              "file_name": "wow_message_parser/wowm/world/spell/smsg_summon_request.wowm",
+              "start_position": 9,
+              "end_position": 21
+            }
+          }
+        ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/spell/smsg_summon_request.wowm",
           "start_position": 3,
-          "end_position": 8
+          "end_position": 9
         },
         "only_has_io_error": false,
         "has_manual_size_field": false,
@@ -710252,7 +710841,7 @@
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/spell/smsg_summon_request.wowm",
           "start_position": 3,
-          "end_position": 8
+          "end_position": 9
         },
         "only_has_io_error": false,
         "has_manual_size_field": false,
@@ -710371,7 +710960,7 @@
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/spell/smsg_summon_request.wowm",
           "start_position": 3,
-          "end_position": 8
+          "end_position": 9
         },
         "only_has_io_error": false,
         "has_manual_size_field": false,
@@ -710439,7 +711028,61 @@
             }
           }
         },
-        "tests": [],
+        "tests": [
+          {
+            "subject": "CMSG_SUMMON_RESPONSE",
+            "members": [
+              {
+                "variable_name": "summoner",
+                "value": {
+                  "test_value_tag": "Guid",
+                  "content": {
+                    "value": "3",
+                    "original_string": "3"
+                  }
+                },
+                "tags": {}
+              }
+            ],
+            "raw_bytes": [
+              0,
+              12,
+              172,
+              2,
+              0,
+              0,
+              3,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "tags": {
+              "version": {
+                "version_type_tag": "world",
+                "version_type": {
+                  "world_version_tag": "specific",
+                  "versions": [
+                    {
+                      "major": 1,
+                      "minor": 12,
+                      "patch": null,
+                      "build": null
+                    }
+                  ]
+                }
+              }
+            },
+            "file_info": {
+              "file_name": "wow_message_parser/wowm/world/spell/cmsg_summon_response.wowm",
+              "start_position": 14,
+              "end_position": 22
+            }
+          }
+        ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/spell/cmsg_summon_response.wowm",
           "start_position": 1,
@@ -783979,7 +784622,121 @@
             }
           }
         },
-        "tests": [],
+        "tests": [
+          {
+            "subject": "CMSG_ACTIVATETAXIEXPRESS",
+            "members": [
+              {
+                "variable_name": "guid",
+                "value": {
+                  "test_value_tag": "Guid",
+                  "content": {
+                    "value": "17379390967928403754",
+                    "original_string": "17379390967928403754"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "total_cost",
+                "value": {
+                  "test_value_tag": "Integer",
+                  "content": {
+                    "value": "1660",
+                    "original_string": "1660"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "node_count",
+                "value": {
+                  "test_value_tag": "Integer",
+                  "content": {
+                    "value": "3",
+                    "original_string": "3"
+                  }
+                },
+                "tags": {}
+              },
+              {
+                "variable_name": "nodes",
+                "value": {
+                  "test_value_tag": "Array",
+                  "content": {
+                    "values": [
+                      "2",
+                      "71",
+                      "74"
+                    ],
+                    "size": {
+                      "array_size_tag": "Variable",
+                      "size": "node_count"
+                    }
+                  }
+                },
+                "tags": {}
+              }
+            ],
+            "raw_bytes": [
+              0,
+              32,
+              18,
+              3,
+              0,
+              0,
+              42,
+              55,
+              1,
+              96,
+              1,
+              0,
+              48,
+              241,
+              124,
+              6,
+              0,
+              0,
+              3,
+              0,
+              0,
+              0,
+              2,
+              0,
+              0,
+              0,
+              71,
+              0,
+              0,
+              0,
+              74,
+              0,
+              0,
+              0
+            ],
+            "tags": {
+              "version": {
+                "version_type_tag": "world",
+                "version_type": {
+                  "world_version_tag": "specific",
+                  "versions": [
+                    {
+                      "major": 1,
+                      "minor": 12,
+                      "patch": null,
+                      "build": null
+                    }
+                  ]
+                }
+              }
+            },
+            "file_info": {
+              "file_name": "wow_message_parser/wowm/world/movement/cmsg/cmsg_activatetaxiexpress.wowm",
+              "start_position": 19,
+              "end_position": 39
+            }
+          }
+        ],
         "file_info": {
           "file_name": "wow_message_parser/wowm/world/movement/cmsg/cmsg_activatetaxiexpress.wowm",
           "start_position": 1,
