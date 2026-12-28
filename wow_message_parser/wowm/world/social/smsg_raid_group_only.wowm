@@ -1,12 +1,26 @@
-#tag_all versions "1 2 3";
-
 enum RaidGroupError : u32 {
     REQUIRED = 1;
     FULL     = 2;
+} {
+    versions = "1 2 3";
 }
 
 /// used when player leaves raid group inside instance
 smsg SMSG_RAID_GROUP_ONLY = 0x0286 {
     u32 homebind_timer;
     RaidGroupError error;
+} {
+    versions = "1 2 3";
+}
+
+test SMSG_RAID_GROUP_ONLY {
+    homebind_timer = 0;
+    error = REQUIRED;
+} [
+    0x00, 0x0A, /* size */
+    0x86, 0x02, /* opcode */
+    0x00, 0x00, 0x00, 0x00, /* homebind_timer */
+    0x01, 0x00, 0x00, 0x00, /* error */
+] {
+    versions = "1.12";
 }

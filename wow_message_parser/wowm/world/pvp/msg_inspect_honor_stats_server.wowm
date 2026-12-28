@@ -32,3 +32,43 @@ smsg MSG_INSPECT_HONOR_STATS_Server = 0x02D6 {
 } {
     versions = "2.4.3 3";
 }
+
+test MSG_INSPECT_HONOR_STATS_Server {
+    guid = 5;
+    highest_rank = NO_RANK;
+    today_honorable_and_dishonorable = 2;
+    yesterday_honorable = 0;
+    unknown1 = 0;
+    last_week_honorable = 0;
+    unknown2 = 0;
+    this_week_honorable = 2;
+    unknown3 = 0;
+    lifetime_honorable = 2;
+    lifetime_dishonorable = 0;
+    yesterday_honor = 0;
+    last_week_honor = 0;
+    this_week_honor = 269;
+    last_week_standing = NO_RANK;
+    rank_progress_bar = 0;
+} [
+    0x00, 0x34, /* size */
+    0xD6, 0x02, /* opcode */
+    0x05, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, /* guid */
+    0x00, /* highest_rank */
+    0x02, 0x00, 0x00, 0x00, /* today_honorable_and_dishonorable */
+    0x00, 0x00, /* yesterday_honorable */
+    0x00, 0x00, /* unknown1 */
+    0x00, 0x00, /* last_week_honorable */
+    0x00, 0x00, /* unknown2 */
+    0x02, 0x00, /* this_week_honorable */
+    0x00, 0x00, /* unknown3 */
+    0x02, 0x00, 0x00, 0x00, /* lifetime_honorable */
+    0x00, 0x00, 0x00, 0x00, /* lifetime_dishonorable */
+    0x00, 0x00, 0x00, 0x00, /* yesterday_honor */
+    0x00, 0x00, 0x00, 0x00, /* last_week_honor */
+    0x0D, 0x01, 0x00, 0x00, /* this_week_honor */
+    0x00, 0x00, 0x00, 0x00, /* last_week_standing */
+    0x00, /* rank_progress_bar */
+] {
+    versions = "1.12";
+}

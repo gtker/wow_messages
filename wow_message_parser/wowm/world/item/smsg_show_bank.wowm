@@ -1,5 +1,15 @@
-#tag_all versions "1 2 3";
-
 smsg SMSG_SHOW_BANK = 0x01B8 {
     Guid guid;
+} {
+    versions = "1 2 3";
+}
+
+test SMSG_SHOW_BANK {
+    guid = 17379391003244376453;
+} [
+    0x00, 0x0A, /* size */
+    0xB8, 0x01, /* opcode */
+    0x85, 0x31, 0x00, 0x99, 0x09, 0x00, 0x30, 0xF1, /* guid */
+] {
+    versions = "1.12";
 }

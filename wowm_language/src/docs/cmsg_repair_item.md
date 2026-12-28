@@ -29,6 +29,16 @@ CMSG have a header of 6 bytes.
 | 0x06 | 8 / Little | [Guid](../types/packed-guid.md) | npc |  |
 | 0x0E | 8 / Little | [Guid](../types/packed-guid.md) | item |  |
 
+### Examples
+
+#### Example 1
+
+```c
+0, 20, // size
+168, 2, 0, 0, // opcode (680)
+81, 55, 1, 9, 5, 0, 48, 241, // npc: Guid
+203, 0, 0, 0, 0, 0, 0, 64, // item: Guid
+```
 ## Client Version 2.3.2, Client Version 2.3.3, Client Version 2.3.4, Client Version 2.4, Client Version 3
 
 ### Wowm Representation

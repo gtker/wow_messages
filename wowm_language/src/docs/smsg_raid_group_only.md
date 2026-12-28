@@ -31,3 +31,13 @@ SMSG have a header of 4 bytes.
 | 0x04 | 4 / Little | u32 | homebind_timer |  |
 | 0x08 | 4 / - | [RaidGroupError](raidgrouperror.md) | error |  |
 
+### Examples
+
+#### Example 1
+
+```c
+0, 10, // size
+134, 2, // opcode (646)
+0, 0, 0, 0, // homebind_timer: u32
+1, 0, 0, 0, // error: RaidGroupError REQUIRED (1)
+```

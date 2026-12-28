@@ -33,3 +33,14 @@ SMSG have a header of 4 bytes.
 | 0x0C | 4 / Little | Spell | id |  |
 | 0x10 | 4 / - | [TrainingFailureReason](trainingfailurereason.md) | error |  |
 
+### Examples
+
+#### Example 1
+
+```c
+0, 18, // size
+180, 1, // opcode (436)
+82, 55, 1, 91, 46, 0, 48, 241, // guid: Guid
+119, 62, 0, 0, // id: Spell
+2, 0, 0, 0, // error: TrainingFailureReason NOT_ENOUGH_SKILL (2)
+```

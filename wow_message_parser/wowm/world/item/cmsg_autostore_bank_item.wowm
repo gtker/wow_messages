@@ -1,6 +1,18 @@
-#tag_all versions "1 2 3";
-
 cmsg CMSG_AUTOSTORE_BANK_ITEM = 0x0282 {
     u8 bag_index;
     u8 slot_index;
+} {
+    versions = "1 2 3";
+}
+
+test CMSG_AUTOSTORE_BANK_ITEM {
+    bag_index = 255;
+    slot_index = 39;
+} [
+    0x00, 0x06, /* size */
+    0x82, 0x02, 0x00, 0x00, /* opcode */
+    0xFF, /* bag_index */
+    0x27, /* slot_index */
+] {
+    versions = "1.12";
 }

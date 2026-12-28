@@ -1,5 +1,3 @@
-#tag_all versions "1 2 3";
-
 /// These errors are only printed in client console.
 enum TrainingFailureReason : u32 {
     /// Trainer service %d unavailable.
@@ -8,6 +6,8 @@ enum TrainingFailureReason : u32 {
     NOT_ENOUGH_MONEY = 1;
     /// Not enough skill points for trainer service %d.
     NOT_ENOUGH_SKILL = 2;
+} {
+    versions = "1 2 3";
 }
 
 /// No TBC emulators implement this.
@@ -15,4 +15,20 @@ smsg SMSG_TRAINER_BUY_FAILED = 0x01B4 {
     Guid guid;
     Spell id;
     TrainingFailureReason error;
+} {
+    versions = "1 2 3";
+}
+
+test SMSG_TRAINER_BUY_FAILED {
+    guid = 17379391161118046034;
+    id = 15991;
+    error = NOT_ENOUGH_SKILL;
+} [
+    0x00, 0x12, /* size */
+    0xB4, 0x01, /* opcode */
+    0x52, 0x37, 0x01, 0x5B, 0x2E, 0x00, 0x30, 0xF1, /* guid */
+    0x77, 0x3E, 0x00, 0x00, /* id */
+    0x02, 0x00, 0x00, 0x00, /* error */
+] {
+    versions = "1.12";
 }

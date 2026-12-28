@@ -132,67 +132,6 @@ impl crate::Message for MSG_INSPECT_HONOR_STATS_Server {
         "MSG_INSPECT_HONOR_STATS_Server"
     }
 
-    #[cfg(feature = "print-testcase")]
-    fn to_test_case_string(&self) -> Option<String> {
-        use std::fmt::Write;
-        use crate::traits::Message;
-
-        let mut s = String::new();
-
-        writeln!(s, "test MSG_INSPECT_HONOR_STATS_Server {{").unwrap();
-        // Members
-        writeln!(s, "    guid = {};", self.guid.guid()).unwrap();
-        writeln!(s, "    highest_rank = {};", self.highest_rank.as_test_case_value()).unwrap();
-        writeln!(s, "    today_honorable_and_dishonorable = {};", self.today_honorable_and_dishonorable).unwrap();
-        writeln!(s, "    yesterday_honorable = {};", self.yesterday_honorable).unwrap();
-        writeln!(s, "    unknown1 = {};", self.unknown1).unwrap();
-        writeln!(s, "    last_week_honorable = {};", self.last_week_honorable).unwrap();
-        writeln!(s, "    unknown2 = {};", self.unknown2).unwrap();
-        writeln!(s, "    this_week_honorable = {};", self.this_week_honorable).unwrap();
-        writeln!(s, "    unknown3 = {};", self.unknown3).unwrap();
-        writeln!(s, "    lifetime_honorable = {};", self.lifetime_honorable).unwrap();
-        writeln!(s, "    lifetime_dishonorable = {};", self.lifetime_dishonorable).unwrap();
-        writeln!(s, "    yesterday_honor = {};", self.yesterday_honor).unwrap();
-        writeln!(s, "    last_week_honor = {};", self.last_week_honor).unwrap();
-        writeln!(s, "    this_week_honor = {};", self.this_week_honor).unwrap();
-        writeln!(s, "    last_week_standing = {};", self.last_week_standing.as_test_case_value()).unwrap();
-        writeln!(s, "    rank_progress_bar = {};", self.rank_progress_bar).unwrap();
-
-        writeln!(s, "}} [").unwrap();
-
-        let [a, b] = 52_u16.to_be_bytes();
-        writeln!(s, "    {a:#04X}, {b:#04X}, /* size */").unwrap();
-        let [a, b] = 726_u16.to_le_bytes();
-        writeln!(s, "    {a:#04X}, {b:#04X}, /* opcode */").unwrap();
-        let mut bytes: Vec<u8> = Vec::new();
-        self.write_into_vec(&mut bytes).unwrap();
-        let mut bytes = bytes.into_iter();
-
-        crate::util::write_bytes(&mut s, &mut bytes, 8, "guid", "    ");
-        crate::util::write_bytes(&mut s, &mut bytes, 1, "highest_rank", "    ");
-        crate::util::write_bytes(&mut s, &mut bytes, 4, "today_honorable_and_dishonorable", "    ");
-        crate::util::write_bytes(&mut s, &mut bytes, 2, "yesterday_honorable", "    ");
-        crate::util::write_bytes(&mut s, &mut bytes, 2, "unknown1", "    ");
-        crate::util::write_bytes(&mut s, &mut bytes, 2, "last_week_honorable", "    ");
-        crate::util::write_bytes(&mut s, &mut bytes, 2, "unknown2", "    ");
-        crate::util::write_bytes(&mut s, &mut bytes, 2, "this_week_honorable", "    ");
-        crate::util::write_bytes(&mut s, &mut bytes, 2, "unknown3", "    ");
-        crate::util::write_bytes(&mut s, &mut bytes, 4, "lifetime_honorable", "    ");
-        crate::util::write_bytes(&mut s, &mut bytes, 4, "lifetime_dishonorable", "    ");
-        crate::util::write_bytes(&mut s, &mut bytes, 4, "yesterday_honor", "    ");
-        crate::util::write_bytes(&mut s, &mut bytes, 4, "last_week_honor", "    ");
-        crate::util::write_bytes(&mut s, &mut bytes, 4, "this_week_honor", "    ");
-        crate::util::write_bytes(&mut s, &mut bytes, 4, "last_week_standing", "    ");
-        crate::util::write_bytes(&mut s, &mut bytes, 1, "rank_progress_bar", "    ");
-
-
-        writeln!(s, "] {{").unwrap();
-        writeln!(s, "    versions = \"{}\";", std::env::var("WOWM_TEST_CASE_WORLD_VERSION").unwrap_or("1.12".to_string())).unwrap();
-        writeln!(s, "}}\n").unwrap();
-
-        Some(s)
-    }
-
     fn size_without_header(&self) -> u32 {
         50
     }
@@ -257,4 +196,104 @@ impl crate::Message for MSG_INSPECT_HONOR_STATS_Server {
 
 #[cfg(feature = "vanilla")]
 impl crate::vanilla::ServerMessage for MSG_INSPECT_HONOR_STATS_Server {}
+
+#[cfg(test)]
+mod test {
+    #![allow(clippy::missing_const_for_fn)]
+    use super::*;
+    use super::super::*;
+    use crate::vanilla::opcodes::ServerOpcodeMessage;
+    use crate::Guid;
+    use crate::vanilla::*;
+
+    const HEADER_SIZE: usize = 2 + 2;
+    const RAW0: [u8; 54] = [ 0x00, 0x34, 0xD6, 0x02, 0x05, 0x00, 0x00, 0x00, 0x00,
+         0x00, 0x00, 0x00, 0x00, 0x02, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+         0x00, 0x00, 0x00, 0x00, 0x02, 0x00, 0x00, 0x00, 0x02, 0x00, 0x00, 0x00,
+         0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+         0x0D, 0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, ];
+
+    pub(crate) fn expected0() -> MSG_INSPECT_HONOR_STATS_Server {
+        MSG_INSPECT_HONOR_STATS_Server {
+            guid: Guid::new(0x5),
+            highest_rank: PvpRank::NoRank,
+            today_honorable_and_dishonorable: 0x2,
+            yesterday_honorable: 0x0,
+            unknown1: 0x0,
+            last_week_honorable: 0x0,
+            unknown2: 0x0,
+            this_week_honorable: 0x2,
+            unknown3: 0x0,
+            lifetime_honorable: 0x2,
+            lifetime_dishonorable: 0x0,
+            yesterday_honor: 0x0,
+            last_week_honor: 0x0,
+            this_week_honor: 0x10D,
+            last_week_standing: PvpRank::NoRank,
+            rank_progress_bar: 0x0,
+        }
+
+    }
+
+    // Generated from `wow_message_parser/wowm/world/pvp/msg_inspect_honor_stats_server.wowm` line 36.
+    #[cfg(feature = "sync")]
+    #[cfg_attr(feature = "sync", test)]
+    fn msg_inspect_honor_stats_server0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::read_unencrypted(&mut std::io::Cursor::new(&RAW0)).unwrap();
+        let t = match t {
+            ServerOpcodeMessage::MSG_INSPECT_HONOR_STATS(t) => t,
+            opcode => panic!("incorrect opcode. Expected MSG_INSPECT_HONOR_STATS, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(50 + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.write_unencrypted_server(&mut std::io::Cursor::new(&mut dest)).unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+    // Generated from `wow_message_parser/wowm/world/pvp/msg_inspect_honor_stats_server.wowm` line 36.
+    #[cfg(feature = "tokio")]
+    #[cfg_attr(feature = "tokio", tokio::test)]
+    async fn tokio_msg_inspect_honor_stats_server0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::tokio_read_unencrypted(&mut std::io::Cursor::new(&RAW0)).await.unwrap();
+        let t = match t {
+            ServerOpcodeMessage::MSG_INSPECT_HONOR_STATS(t) => t,
+            opcode => panic!("incorrect opcode. Expected MSG_INSPECT_HONOR_STATS, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(50 + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.tokio_write_unencrypted_server(&mut std::io::Cursor::new(&mut dest)).await.unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+    // Generated from `wow_message_parser/wowm/world/pvp/msg_inspect_honor_stats_server.wowm` line 36.
+    #[cfg(feature = "async-std")]
+    #[cfg_attr(feature = "async-std", async_std::test)]
+    async fn astd_msg_inspect_honor_stats_server0() {
+        let expected = expected0();
+        let t = ServerOpcodeMessage::astd_read_unencrypted(&mut async_std::io::Cursor::new(&RAW0)).await.unwrap();
+        let t = match t {
+            ServerOpcodeMessage::MSG_INSPECT_HONOR_STATS(t) => t,
+            opcode => panic!("incorrect opcode. Expected MSG_INSPECT_HONOR_STATS, got {opcode:#?}"),
+        };
+
+        assert_eq!(t.as_ref(), &expected);
+        assert_eq!(50 + HEADER_SIZE, RAW0.len());
+
+        let mut dest = Vec::with_capacity(RAW0.len());
+        expected.astd_write_unencrypted_server(&mut async_std::io::Cursor::new(&mut dest)).await.unwrap();
+
+        assert_eq!(dest, RAW0);
+    }
+
+}
 

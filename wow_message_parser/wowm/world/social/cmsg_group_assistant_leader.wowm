@@ -1,6 +1,18 @@
-#tag_all versions "1 2 3";
-
 cmsg CMSG_GROUP_ASSISTANT_LEADER = 0x028F {
     Guid guid;
     Bool set_assistant;
+} {
+    versions = "1 2 3";
+}
+
+test CMSG_GROUP_ASSISTANT_LEADER {
+    guid = 7;
+    set_assistant = TRUE;
+} [
+    0x00, 0x0D, /* size */
+    0x8F, 0x02, 0x00, 0x00, /* opcode */
+    0x07, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, /* guid */
+    0x01, /* set_assistant */
+] {
+    versions = "1.12";
 }

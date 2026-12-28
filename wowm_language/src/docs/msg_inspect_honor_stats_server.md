@@ -57,6 +57,30 @@ SMSG have a header of 4 bytes.
 | 0x31 | 4 / - | [PvpRank](pvprank.md) | last_week_standing |  |
 | 0x35 | 1 / - | u8 | rank_progress_bar |  |
 
+### Examples
+
+#### Example 1
+
+```c
+0, 52, // size
+214, 2, // opcode (726)
+5, 0, 0, 0, 0, 0, 0, 0, // guid: Guid
+0, // highest_rank: PvpRank NO_RANK (0)
+2, 0, 0, 0, // today_honorable_and_dishonorable: u32
+0, 0, // yesterday_honorable: u16
+0, 0, // unknown1: u16
+0, 0, // last_week_honorable: u16
+0, 0, // unknown2: u16
+2, 0, // this_week_honorable: u16
+0, 0, // unknown3: u16
+2, 0, 0, 0, // lifetime_honorable: u32
+0, 0, 0, 0, // lifetime_dishonorable: u32
+0, 0, 0, 0, // yesterday_honor: u32
+0, 0, 0, 0, // last_week_honor: u32
+13, 1, 0, 0, // this_week_honor: u32
+0, 0, 0, 0, // last_week_standing: PvpRank NO_RANK (0)
+0, // rank_progress_bar: u8
+```
 ## Client Version 2.4.3, Client Version 3
 
 ### Wowm Representation

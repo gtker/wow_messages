@@ -1,5 +1,15 @@
-#tag_all versions "1 2 3";
-
 cmsg MSG_INSPECT_HONOR_STATS_Client = 0x02D6 {
     Guid guid;
+} {
+    versions = "1 2 3";
+}
+
+test MSG_INSPECT_HONOR_STATS_Client {
+    guid = 7;
+} [
+    0x00, 0x0C, /* size */
+    0xD6, 0x02, 0x00, 0x00, /* opcode */
+    0x07, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, /* guid */
+] {
+    versions = "1.12";
 }

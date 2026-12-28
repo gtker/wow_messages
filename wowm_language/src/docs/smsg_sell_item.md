@@ -31,6 +31,17 @@ SMSG have a header of 4 bytes.
 | 0x0C | 8 / Little | [Guid](../types/packed-guid.md) | item |  |
 | 0x14 | 1 / - | [SellItemResult](sellitemresult.md) | result |  |
 
+### Examples
+
+#### Example 1
+
+```c
+0, 19, // size
+161, 1, // opcode (417)
+81, 55, 1, 9, 5, 0, 48, 241, // guid: Guid
+223, 0, 0, 0, 0, 0, 0, 64, // item: Guid
+2, // result: SellItemResult CANT_SELL_ITEM (2)
+```
 ## Client Version 3.3.5
 
 ### Wowm Representation

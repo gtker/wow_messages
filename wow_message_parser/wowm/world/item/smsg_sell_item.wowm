@@ -52,3 +52,17 @@ smsg SMSG_SELL_ITEM = 0x01A1 {
 } {
     versions = "3.3.5";
 }
+
+test SMSG_SELL_ITEM {
+    guid = 17379390983648655185;
+    item = 4611686018427388127;
+    result = CANT_SELL_ITEM;
+} [
+    0x00, 0x13, /* size */
+    0xA1, 0x01, /* opcode */
+    0x51, 0x37, 0x01, 0x09, 0x05, 0x00, 0x30, 0xF1, /* guid */
+    0xDF, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x40, /* item */
+    0x02, /* result */
+] {
+    versions = "1.12";
+}
